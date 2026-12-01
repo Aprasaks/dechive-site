@@ -288,12 +288,17 @@ for (let i = 0; i < tokens.length; i++) {
           rows.push({ _key: key("r"), _type: "tableRow", cells: [] });
         if (["th_open", "td_open"].includes(tokens[i].type)) {
           const cell = tokens[++i];
+          // 표 칸에는 글자와 `코드`만 (코드는 글자로 넣는다. 12/02 K03-19의 `C`·`gamma` 칸이 막혔다)
           if (
             cell.type !== "inline" ||
-            (cell.children ?? []).some((c) => c.type !== "text")
+            (cell.children ?? []).some(
+              (c) => !["text", "code_inline"].includes(c.type),
+            )
           )
             fail("Unsupported table markup");
-          rows.at(-1).cells.push(cell.content);
+          rows
+            .at(-1)
+            .cells.push((cell.children ?? []).map((c) => c.content).join(""));
         }
       }
       if (
