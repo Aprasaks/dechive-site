@@ -169,7 +169,21 @@ let source = match[2];
 const footnotes = new Map();
 source = source.replace(/^\[\^([^\]]+)\]:\s*(.+)$/gm, (_, label, value) => {
   if (footnotes.has(label)) fail("Duplicate footnote: " + label);
-  const links = [...value.matchAll(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g)];
+  let links = [...value.matchAll(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g)];
+  // 2026-12-04 K01-10: "출처 이름, https://..." 처럼 맨 주소로 쓴 각주도 받는다 → [출처 이름](https://...)
+  if (links.length === 0) {
+    const bare = value.match(/https:\/\/[^\s)<>]+/g) ?? [];
+    if (bare.length === 1) {
+      const url = bare[0].replace(/[.,;]+$/, "");
+      const name =
+        value
+          .slice(0, value.indexOf(bare[0]))
+          .replace(/[\s,:·-]+$/, "")
+          .trim() || url;
+      value = "[" + name + "](" + url + ")";
+      links = [[value, name, url]];
+    }
+  }
   if (links.length !== 1)
     fail("Footnote must contain one official HTTPS link: " + label);
   footnotes.set(label, { number: footnotes.size + 1, value, url: links[0][2] });
