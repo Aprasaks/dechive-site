@@ -114,9 +114,40 @@ if (docs.length === 1 && validPublic(pub)) {
   )
     fail("Invalid editorial catalog");
   const slugOf = (t) => t.slug ?? "knowledge-" + t.code.toLowerCase();
+  // 2026-12-03: 승인된 새 주제(additions.json)는 끼울 자리(after) 글 바로 뒤 순서로 본다.
+  let additions = [];
+  try {
+    additions = JSON.parse(
+      fs.readFileSync(
+        path.join(
+          os.homedir(),
+          ".jarvis-lab/knowledge-pilot/catalog/additions.json",
+        ),
+        "utf8",
+      ),
+    ).additions;
+  } catch (e) {
+    if (e.code !== "ENOENT") fail("Invalid additions catalog");
+  }
+  const added = (Array.isArray(additions) ? additions : []).find(
+    (a) =>
+      a &&
+      typeof a.code === "string" &&
+      /^K[0-9]{2}-[0-9]{2}$/.test(a.code) &&
+      !topics.some((t) => t.code === a.code) &&
+      "knowledge-" + a.code.toLowerCase() === slug,
+  );
+  const anchor =
+    added &&
+    (topics.find(
+      (t) => t.code === added.after && t.category === added.category,
+    ) ??
+      topics.filter((t) => t.category === added.category).at(-1));
   const target = topics.find((t) => slugOf(t) === slug);
-  if (!target) fail("Unknown editorial topic");
-  const earlier = topics.filter((t) => t.number < target.number).map(slugOf);
+  if (!target && !anchor) fail("Unknown editorial topic");
+  const earlier = target
+    ? topics.filter((t) => t.number < target.number).map(slugOf)
+    : topics.filter((t) => t.number <= anchor.number).map(slugOf);
   const blockers = await client.fetch(
     '*[_type=="knowledge" && _id in path("drafts.**") && status=="review" && humanVerified==false && slug.current in $earlier]{_id}',
     { earlier },

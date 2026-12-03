@@ -88,7 +88,33 @@ if (fs.existsSync(jobFile)) {
       "utf8",
     ),
   );
-  const topic = catalog.topics.find((t) => t.code === job.code);
+  // 2026-12-03: DECHIVE가 "추가해"로 승인한 새 주제(catalog/additions.json, 코드가 정해진 것)도 받는다.
+  let additions = [];
+  try {
+    additions = JSON.parse(
+      fs.readFileSync(
+        path.join(path.dirname(root), "catalog/additions.json"),
+        "utf8",
+      ),
+    ).additions;
+  } catch (e) {
+    if (e.code !== "ENOENT") fail("Invalid additions catalog");
+  }
+  const added = (Array.isArray(additions) ? additions : []).find(
+    (a) =>
+      a &&
+      a.code === job.code &&
+      /^K[0-9]{2}-[0-9]{2}$/.test(a.code) &&
+      !catalog.topics.some((t) => t.code === a.code) &&
+      catalog.topics.some((t) => t.category === a.category),
+  );
+  const topic =
+    catalog.topics.find((t) => t.code === job.code) ??
+    (added && {
+      code: added.code,
+      title: added.title,
+      category: added.category,
+    });
   if (
     !topic ||
     !path.basename(dir).startsWith(topic.code + "-") ||
