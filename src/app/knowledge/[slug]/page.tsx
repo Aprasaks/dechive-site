@@ -9,6 +9,7 @@ import {
   readingTime,
   splitKnowledgeTitle,
 } from "@/lib/knowledge";
+import { knowledgeNeighbors } from "@/lib/knowledge-order";
 import { getKnowledgePost, getKnowledgePosts } from "@/sanity/lib/knowledge";
 import { knowledgeImageUrl } from "@/sanity/lib/knowledge-image";
 
@@ -60,6 +61,10 @@ export default async function KnowledgeDetailPage({
   }
 
   const { headline, subheading } = splitKnowledgeTitle(post.title);
+  const { previous, next, related } = knowledgeNeighbors(
+    await getKnowledgePosts(),
+    post.slug,
+  );
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -156,6 +161,73 @@ export default async function KnowledgeDetailPage({
                 ))}
               </ul>
             </footer>
+          ) : null}
+
+          {previous || next || related.length > 0 ? (
+            <nav
+              aria-label="이어 읽기"
+              className="mt-14 border-t border-[color:rgb(9_41_68_/_16%)] pt-6"
+            >
+              <p className="text-[11px] font-bold tracking-[0.18em] opacity-55">
+                이어 읽기
+              </p>
+              {previous || next ? (
+                <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                  {previous ? (
+                    <Link
+                      href={`/knowledge/${previous.slug}`}
+                      className="group border border-[color:rgb(9_41_68_/_16%)] p-4 transition-colors hover:border-[var(--terracotta)]"
+                    >
+                      <span className="text-[11px] font-semibold tracking-[0.08em] text-[var(--terracotta)]">
+                        ← 이전 글
+                      </span>
+                      <span className="mt-2 block text-sm leading-6 font-semibold break-keep group-hover:text-[var(--terracotta)]">
+                        {previous.title}
+                      </span>
+                    </Link>
+                  ) : (
+                    <span className="hidden sm:block" />
+                  )}
+                  {next ? (
+                    <Link
+                      href={`/knowledge/${next.slug}`}
+                      className="group border border-[color:rgb(9_41_68_/_16%)] p-4 text-right transition-colors hover:border-[var(--terracotta)]"
+                    >
+                      <span className="text-[11px] font-semibold tracking-[0.08em] text-[var(--terracotta)]">
+                        다음 글 →
+                      </span>
+                      <span className="mt-2 block text-sm leading-6 font-semibold break-keep group-hover:text-[var(--terracotta)]">
+                        {next.title}
+                      </span>
+                    </Link>
+                  ) : null}
+                </div>
+              ) : null}
+              {related.length > 0 ? (
+                <div className="mt-8">
+                  <p className="text-xs font-semibold opacity-60">
+                    {post.category
+                      ? `${post.category}의 다른 글`
+                      : "같은 분야 글"}
+                  </p>
+                  <ul className="mt-3 divide-y divide-[color:rgb(9_41_68_/_12%)]">
+                    {related.map((item) => (
+                      <li key={item.slug}>
+                        <Link
+                          href={`/knowledge/${item.slug}`}
+                          className="block py-3 text-sm leading-6 break-keep transition-colors hover:text-[var(--terracotta)]"
+                        >
+                          {item.title}
+                          <span className="mt-0.5 line-clamp-2 block text-xs leading-5 opacity-55">
+                            {item.summary}
+                          </span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+            </nav>
           ) : null}
 
           <Link
