@@ -218,7 +218,7 @@ export default async function KnowledgeDetailPage({
                           className="block py-3 text-sm leading-6 break-keep transition-colors hover:text-[var(--terracotta)]"
                         >
                           {item.title}
-                          <span className="mt-0.5 line-clamp-2 block text-xs leading-5 opacity-55">
+                          <span className="mt-0.5 line-clamp-2 text-xs leading-5 opacity-55">
                             {item.summary}
                           </span>
                         </Link>
