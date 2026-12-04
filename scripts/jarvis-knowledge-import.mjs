@@ -75,9 +75,9 @@ if (!match) fail("YAML frontmatter required");
 const meta = YAML.parse(match[1], { uniqueKeys: true });
 const title = str(meta.title, "title", 2, 100);
 const summary = str(meta.summary, "summary", 20, 240);
-const slug = str(meta.slug, "slug", 1, 96);
+let slug = str(meta.slug, "slug", 1, 96);
 if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) fail("Invalid slug");
-const category = str(meta.category, "category", 2, 100);
+let category = str(meta.category, "category", 2, 100);
 // For scheduled work, validate the intended topic against the trusted catalog.
 const jobFile = path.join(dir, "job.json");
 if (fs.existsSync(jobFile)) {
@@ -115,6 +115,22 @@ if (fs.existsSync(jobFile)) {
       title: added.title,
       category: added.category,
     });
+  // 2026-12-05: 글쓴이가 frontmatter 분류를 한 글자 틀리게 옮겨("수학"→"후학") 등록이 멈췄다.
+  // 분류·slug는 본문이 아니라 신뢰하는 카탈로그 값이므로, 작업 지시와 카탈로그가 서로 맞으면 카탈로그 값을 쓴다.
+  if (topic && job.category === topic.category && category !== topic.category) {
+    console.error(
+      `category fixed from catalog: ${JSON.stringify(category)} -> ${JSON.stringify(topic.category)}`,
+    );
+    category = topic.category;
+  }
+  const trustedSlug =
+    topic && (topic.slug || "knowledge-" + topic.code.toLowerCase());
+  if (topic && job.slug === trustedSlug && slug !== trustedSlug) {
+    console.error(
+      `slug fixed from catalog: ${JSON.stringify(slug)} -> ${JSON.stringify(trustedSlug)}`,
+    );
+    slug = trustedSlug;
+  }
   if (
     !topic ||
     !path.basename(dir).startsWith(topic.code + "-") ||
