@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -16,6 +17,18 @@ import type { KnowledgeSummary } from "@/sanity/lib/types";
 // Sanity Live keeps active sessions fresh. This timed fallback also catches
 // publications that happen while no browser is connected to the live stream.
 export const revalidate = 60;
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+    types: {
+      "application/rss+xml": [
+        { url: "/knowledge/rss.xml", title: "DECHIVE Knowledge" },
+        { url: "/ai-update/rss.xml", title: "DECHIVE AI Update" },
+      ],
+    },
+  },
+};
 
 const bookCover =
   "https://contents.kyobobook.co.kr/sih/fit-in/150x0/pdt/480D260993540.jpg";

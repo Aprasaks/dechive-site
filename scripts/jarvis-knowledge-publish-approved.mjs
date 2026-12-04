@@ -4,6 +4,8 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { getCliClient } from "sanity/cli";
 
+import { submitIndexNow } from "./indexnow.mjs";
+
 // Only a revision-bound owner approval delivered by the paired Mac may invoke publish.
 const args = process.argv.slice(2).filter((x) => x !== "--");
 const opt = (k) => args[args.indexOf(k) + 1];
@@ -210,6 +212,9 @@ try {
     !html.includes("NEXT_HTTP_ERROR_FALLBACK;404")
   ) {
     console.log("SITE_PUBLIC_CONFIRMED");
+    // 2026-12-04: 검색엔진(IndexNow: Bing·Naver)에 새 글 주소를 바로 알린다. 실패해도 발행 결과는 그대로.
+    const ping = await submitIndexNow([link, "https://dechive.dev/knowledge"]);
+    console.log("INDEXNOW " + (ping.ok ? "OK" : "SKIPPED") + " " + ping.status);
     process.exit(0);
   }
 } catch {}

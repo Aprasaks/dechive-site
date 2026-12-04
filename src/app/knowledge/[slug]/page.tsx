@@ -37,6 +37,8 @@ export async function generateMetadata({
   return {
     title: `${post.title} | DECHIVE`,
     description: post.summary,
+    keywords: post.keywords,
+    alternates: { canonical: `/knowledge/${post.slug}` },
     openGraph: {
       type: "article",
       title: post.title,
@@ -59,9 +61,31 @@ export default async function KnowledgeDetailPage({
 
   const { headline, subheading } = splitKnowledgeTitle(post.title);
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: post.title,
+    description: post.summary,
+    datePublished: post.publishedAt,
+    dateModified: post.publishedAt,
+    image: knowledgeImageUrl(post.thumbnail, 1200, 630),
+    mainEntityOfPage: `https://dechive.dev/knowledge/${post.slug}`,
+    inLanguage: "ko",
+    keywords: post.keywords,
+    articleSection: post.category,
+    author: { "@type": "Organization", name: "DECHIVE" },
+    publisher: { "@type": "Organization", name: "DECHIVE" },
+  };
+
   return (
     <main className="mx-auto w-full max-w-[1240px] px-5 pt-7 pb-16 text-[var(--navy)] sm:px-7 lg:px-10 xl:px-12">
       <article>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
         <header className="grid gap-7 border-b border-[color:rgb(9_41_68_/_18%)] pb-8 lg:grid-cols-[minmax(0,0.46fr)_minmax(0,0.54fr)] lg:items-center lg:gap-12">
           <div>
             <div className="flex flex-wrap items-center gap-3 text-xs tracking-[0.07em]">

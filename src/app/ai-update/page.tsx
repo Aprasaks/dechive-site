@@ -15,6 +15,10 @@ export const metadata: Metadata = {
   title: "AI Update | DECHIVE",
   description:
     "중요한 AI 업데이트와 그 변화가 만드는 실제 가능성을 설명하는 DECHIVE",
+  alternates: {
+    canonical: "/ai-update",
+    types: { "application/rss+xml": "/ai-update/rss.xml" },
+  },
 };
 
 // Keep the published list fresh even when no Sanity Live session is open.

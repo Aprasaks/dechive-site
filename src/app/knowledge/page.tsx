@@ -15,6 +15,7 @@ export const metadata: Metadata = {
   title: "Knowledge | DECHIVE",
   description: "질문하고 확인하며 쌓아가는 DECHIVE의 지식 아카이브",
   alternates: {
+    canonical: "/knowledge",
     types: {
       "application/rss+xml": "/knowledge/rss.xml",
     },

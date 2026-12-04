@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -11,6 +12,15 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://dechive.dev"),
   title: "DECHIVE",
   description: "AI가 만들고 인간이 검증하는 지식 아카이브, DECHIVE",
+  alternates: {
+    types: {
+      "application/rss+xml": [
+        { url: "/knowledge/rss.xml", title: "DECHIVE Knowledge" },
+        { url: "/ai-update/rss.xml", title: "DECHIVE AI Update" },
+      ],
+    },
+  },
+  openGraph: { siteName: "DECHIVE", locale: "ko_KR" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -26,6 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <SiteFooter />
         </div>
         <SanityLive />
+        <Analytics />
       </body>
     </html>
   );
