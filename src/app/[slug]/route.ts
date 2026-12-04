@@ -1,5 +1,6 @@
 import { defineQuery } from "next-sanity";
 
+import { legacyGone } from "@/lib/legacy-gone";
 import { client } from "@/sanity/lib/client";
 
 // 2026-12-04: 9월 개편 전 옛 사이트는 글을 dechive.dev/<slug>에 두었다.
@@ -29,8 +30,5 @@ export async function GET(
     if (found.aiUpdate)
       return Response.redirect(`${SITE_ORIGIN}/ai-update/${slug}`, 308);
   }
-  return new Response(
-    '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>페이지를 찾을 수 없어요 | DECHIVE</title></head><body style="font-family:sans-serif;padding:48px"><h1>이 주소는 사이트 개편으로 바뀌었어요</h1><p><a href="/knowledge">Knowledge 전체 글 보기</a> · <a href="/">DECHIVE 홈</a></p></body></html>',
-    { status: 404, headers: { "Content-Type": "text/html; charset=utf-8" } },
-  );
+  return legacyGone();
 }
