@@ -37,6 +37,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </div>
         <SanityLive />
         <Analytics />
+        {/* DECHIVE 사이트 공통 방문 기록 (2026-12-05, 쿠키·IP 저장 없음) */}
+        <script src="/t.js" defer />
       </body>
     </html>
   );
