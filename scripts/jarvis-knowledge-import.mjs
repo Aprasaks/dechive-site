@@ -27,8 +27,19 @@ if (!["check", "stage"].includes(mode))
 const root = fs.realpathSync(
   path.join(os.homedir(), ".jarvis-lab/knowledge-pilot/runs"),
 );
+// 2026-12-08: 569 목록을 없앴다. 수집실 Knowledge 칸에서 만든 묶음(EIDIS Knowledge 작업대)도 받는다.
+const deskRoot = (() => {
+  try {
+    return fs.realpathSync(
+      path.join(os.homedir(), ".jarvis-lab/knowledge-desk/packages"),
+    );
+  } catch {
+    return null;
+  }
+})();
 const dir = fs.realpathSync(option("--run-dir"));
-if (path.dirname(dir) !== root)
+const isDesk = deskRoot !== null && path.dirname(dir) === deskRoot;
+if (path.dirname(dir) !== root && !isDesk)
   fail("Run directory must be a direct child of the approved runs folder");
 const read = (name) => {
   if (path.basename(name) !== name) fail("Invalid filename");
@@ -80,7 +91,33 @@ if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) fail("Invalid slug");
 let category = str(meta.category, "category", 2, 100);
 // For scheduled work, validate the intended topic against the trusted catalog.
 const jobFile = path.join(dir, "job.json");
-if (fs.existsSync(jobFile)) {
+if (isDesk) {
+  // 작업대 묶음: job.json(겹침 판단에서 정한 slug·분류)이 기준. 승인 대기 상태인 묶음만.
+  const job = JSON.parse(read("job.json").toString("utf8"));
+  const deskMeta = JSON.parse(read("meta.json").toString("utf8"));
+  if (
+    typeof deskMeta.state !== "string" ||
+    !deskMeta.state.startsWith("승인 대기")
+  )
+    fail("Desk package is not waiting for approval");
+  if (
+    !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(job.slug || "") ||
+    deskMeta.slug !== job.slug
+  )
+    fail("Desk job identity mismatch");
+  if (slug !== job.slug) {
+    console.error(
+      `slug fixed from job: ${JSON.stringify(slug)} -> ${JSON.stringify(job.slug)}`,
+    );
+    slug = job.slug;
+  }
+  if (category !== job.category) {
+    console.error(
+      `category fixed from job: ${JSON.stringify(category)} -> ${JSON.stringify(job.category)}`,
+    );
+    category = str(job.category, "category", 2, 100);
+  }
+} else if (fs.existsSync(jobFile)) {
   const job = JSON.parse(read("job.json").toString("utf8"));
   const catalog = JSON.parse(
     fs.readFileSync(

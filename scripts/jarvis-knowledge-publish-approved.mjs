@@ -26,10 +26,24 @@ const root = fs.realpathSync(
 );
 const id = "drafts.knowledge-" + slug,
   publicId = id.slice(7);
+// 2026-12-08: EIDIS Knowledge 작업대 묶음도 (569 목록 없이 각자 승인 · 목차 순서 검사 없음)
+let deskRoot = null;
+try {
+  deskRoot = fs.realpathSync(
+    path.join(os.homedir(), ".jarvis-lab/knowledge-desk/packages"),
+  );
+} catch {}
+const entries = [root, deskRoot]
+  .filter(Boolean)
+  .flatMap((base) =>
+    fs
+      .readdirSync(base, { withFileTypes: true })
+      .map((entry) => ({ base, entry })),
+  );
 const matches = [];
-for (const entry of fs.readdirSync(root, { withFileTypes: true })) {
+for (const { base, entry } of entries) {
   if (!entry.isDirectory() || entry.isSymbolicLink()) continue;
-  const dir = path.join(root, entry.name);
+  const dir = path.join(base, entry.name);
   const read = (name) => {
     const f = path.join(dir, name),
       stat = fs.lstatSync(f);
@@ -97,68 +111,8 @@ if (docs.length === 1 && validPublic(pub)) {
     console.log("EXACT_DRAFT_READY");
     process.exit(0);
   }
-  // Check the live draft queue in canonical editorial order immediately
-  // before the existing revision-bound transaction. Never rewrite old dates.
-  const catalog = JSON.parse(
-    fs.readFileSync(
-      path.join(
-        os.homedir(),
-        ".jarvis-lab/knowledge-pilot/catalog/topics.json",
-      ),
-      "utf8",
-    ),
-  );
-  const topics = catalog.topics;
-  if (
-    !Array.isArray(topics) ||
-    topics.length !== 569 ||
-    topics.some((t, i) => t.number !== i + 1)
-  )
-    fail("Invalid editorial catalog");
-  const slugOf = (t) => t.slug ?? "knowledge-" + t.code.toLowerCase();
-  // 2026-12-03: 승인된 새 주제(additions.json)는 끼울 자리(after) 글 바로 뒤 순서로 본다.
-  let additions = [];
-  try {
-    additions = JSON.parse(
-      fs.readFileSync(
-        path.join(
-          os.homedir(),
-          ".jarvis-lab/knowledge-pilot/catalog/additions.json",
-        ),
-        "utf8",
-      ),
-    ).additions;
-  } catch (e) {
-    if (e.code !== "ENOENT") fail("Invalid additions catalog");
-  }
-  const added = (Array.isArray(additions) ? additions : []).find(
-    (a) =>
-      a &&
-      typeof a.code === "string" &&
-      /^K[0-9]{2}-[0-9]{2}$/.test(a.code) &&
-      !topics.some((t) => t.code === a.code) &&
-      "knowledge-" + a.code.toLowerCase() === slug,
-  );
-  const anchor =
-    added &&
-    (topics.find(
-      (t) => t.code === added.after && t.category === added.category,
-    ) ??
-      topics.filter((t) => t.category === added.category).at(-1));
-  const target = topics.find((t) => slugOf(t) === slug);
-  if (!target && !anchor) fail("Unknown editorial topic");
-  const earlier = target
-    ? topics.filter((t) => t.number < target.number).map(slugOf)
-    : topics.filter((t) => t.number <= anchor.number).map(slugOf);
-  const blockers = await client.fetch(
-    '*[_type=="knowledge" && _id in path("drafts.**") && status=="review" && humanVerified==false && slug.current in $earlier]{_id}',
-    { earlier },
-  );
-  if (!Array.isArray(blockers)) fail("Invalid review queue");
-  if (blockers.length) {
-    console.log("EARLIER_REVIEW_PENDING");
-    process.exit(4);
-  }
+  // 2026-12-08 DECHIVE "569개의 주제를 다 없애": 목차 순서 검사(EARLIER_REVIEW_PENDING)는 없앴다.
+  // Knowledge는 이제 글마다 따로 승인한다. 승인한 원고 버전(rev)·그림 해시 검사는 위에서 그대로 한다.
   const { _id, _rev, _createdAt, _updatedAt, ...fields } = draft;
   const publishedAt = new Date().toISOString();
   // Revision precondition and create (never replace) in one transaction.
