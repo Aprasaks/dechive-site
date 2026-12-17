@@ -21,6 +21,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: { siteName: "DECHIVE", locale: "ko_KR" },
+  other: { "google-adsense-account": "ca-pub-4611005224374273" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
