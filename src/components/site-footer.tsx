@@ -30,6 +30,9 @@ export function SiteFooter() {
           <p className="mt-1.5 text-[11px] tracking-[0.04em] opacity-60">
             AI creates, Humans verify
           </p>
+          <p className="mt-1 text-[11px] tracking-[0.02em] opacity-60">
+            © Dechive AI Center · Business Registration No. 170-09-03667
+          </p>
         </div>
 
         <nav
