@@ -82,9 +82,8 @@ export default async function Home() {
           AI creates. Humans verify.
         </p>
         <p className="mt-3 max-w-[44rem] text-[15px] leading-7 opacity-72 sm:text-base">
-          DECHIVE keeps the original record of what we actually run with AI:
-          daily AI updates and how to use them, and the knowledge behind them,
-          each checked by a person before it is published.
+          DECHIVE records what changes in AI, how to use it, and the knowledge
+          behind it — each piece checked by a person before it is published.
         </p>
       </section>
 
