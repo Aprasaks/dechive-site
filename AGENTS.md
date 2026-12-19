@@ -18,9 +18,10 @@ Read these before touching content:
 - `README.md` — what the site is, note properties, body syntax, publish flow.
 - `분류 지도.md` — the fixed Knowledge category map, allowed tags and boundary
   rules. Every Knowledge piece names one category and at most three of its tags.
+- `글쓰기 규칙.md` — how to write a new English piece: titles that get
+  clicked, bodies AI answers can cite, accuracy, images, property templates.
 - `번역 규칙.md` — how old Korean pieces are translated to English.
-- `검색 노출.md` — SEO/AEO/GEO state, the ordered to-do list, and how to write
-  pieces for search and AI answers.
+- `검색 노출.md` — SEO/AEO/GEO state and what has been done on the site.
 
 Publish flow: draft in `초안/<slug>.md` → `npm run try-draft -- <draft>`
 (runs content, build and check on a copy of the vault, then restores the repo)
