@@ -4,7 +4,8 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "DECHIVE",
     short_name: "DECHIVE",
-    description: "AI가 만들고 인간이 검증하는 지식 아카이브, DECHIVE",
+    description:
+      "AI creates. Humans verify. What changes in AI, how to use it, and the knowledge behind it.",
     start_url: "/",
     display: "standalone",
     background_color: "#f4efe6",

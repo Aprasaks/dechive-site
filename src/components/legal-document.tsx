@@ -16,7 +16,6 @@ type RelatedLink = {
 type LegalDocumentProps = {
   eyebrow: string;
   title: string;
-  englishTitle: string;
   description: string;
   effectiveDate: string;
   sections: LegalSection[];
@@ -26,14 +25,16 @@ type LegalDocumentProps = {
 export function LegalDocument({
   eyebrow,
   title,
-  englishTitle,
   description,
   effectiveDate,
   sections,
   relatedLinks = [],
 }: LegalDocumentProps) {
   return (
-    <main className="mx-auto w-full max-w-[1440px] px-5 pt-4 pb-8 text-[var(--navy)] sm:px-7 lg:px-10 xl:px-12">
+    <main
+      lang="en"
+      className="mx-auto w-full max-w-[1440px] px-5 pt-4 pb-8 text-[var(--navy)] sm:px-7 lg:px-10 xl:px-12"
+    >
       <section className="grid gap-7 border-b border-[color:rgb(9_41_68_/_18%)] py-7 lg:grid-cols-[minmax(0,0.64fr)_minmax(280px,0.36fr)] lg:items-end lg:gap-12 lg:py-10">
         <div>
           <div className="flex items-center gap-4 text-[11px] tracking-[0.12em]">
@@ -49,20 +50,18 @@ export function LegalDocument({
           <p className="mt-5 max-w-3xl text-sm leading-7 opacity-68 sm:text-[15px]">
             {description}
           </p>
-          <p className="mt-5 text-[11px] tracking-[0.06em] opacity-50">
-            시행일 {effectiveDate}
-          </p>
         </div>
 
         <div className="border-l border-[color:rgb(9_41_68_/_20%)] pl-6 lg:pb-1">
           <p className="text-[10px] font-semibold tracking-[0.2em] text-[var(--terracotta)]">
-            LEGAL DOCUMENT
+            EFFECTIVE DATE
           </p>
           <p className="font-editorial mt-3 text-2xl leading-tight font-semibold sm:text-3xl">
-            {englishTitle}
+            {effectiveDate}
           </p>
           <p className="mt-4 max-w-xs text-xs leading-5 opacity-56">
-            읽기 쉽고 명확한 언어로 이용자와 서비스의 기준을 설명합니다.
+            Written in plain language, so you know what we do and what we
+            expect.
           </p>
         </div>
       </section>
@@ -94,7 +93,7 @@ export function LegalDocument({
 
         <aside className="border-t border-[color:rgb(9_41_68_/_14%)] py-6 lg:border-t-0 lg:border-l lg:pl-7 xl:pl-8">
           <div className="lg:sticky lg:top-[calc(var(--header-height)+24px)]">
-            <h2 className="font-editorial text-lg font-semibold">문서 목차</h2>
+            <h2 className="font-editorial text-lg font-semibold">Contents</h2>
             <ol className="mt-3 divide-y divide-[color:rgb(9_41_68_/_11%)] border-y border-[color:rgb(9_41_68_/_13%)]">
               {sections.map((section) => (
                 <li key={section.id}>
@@ -114,7 +113,7 @@ export function LegalDocument({
             {relatedLinks.length > 0 ? (
               <section className="mt-6">
                 <h2 className="font-editorial text-lg font-semibold">
-                  관련 안내
+                  Related
                 </h2>
                 <div className="mt-3 space-y-2">
                   {relatedLinks.map((link) => (

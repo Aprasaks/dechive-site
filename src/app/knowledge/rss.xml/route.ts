@@ -36,7 +36,7 @@ export async function GET() {
     "<channel>",
     "<title>DECHIVE Knowledge</title>",
     `<link>${SITE_ORIGIN}/knowledge</link>`,
-    "<description>질문하고 확인하며 쌓아가는 DECHIVE의 지식 아카이브</description>",
+    "<description>The concepts behind AI, explained step by step</description>",
     "<language>ko</language>",
     `<lastBuildDate>${new Date(lastBuildDate).toUTCString()}</lastBuildDate>`,
     items,

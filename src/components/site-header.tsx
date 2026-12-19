@@ -17,7 +17,7 @@ export function SiteHeader() {
         <Link
           href="/"
           className="flex items-center gap-2 text-sm font-bold tracking-[0.24em] sm:text-[15px]"
-          aria-label="DECHIVE 홈"
+          aria-label="DECHIVE home"
         >
           <Image
             src="/brand/dechive-mark.png"
@@ -32,7 +32,7 @@ export function SiteHeader() {
 
         <nav
           className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-7 lg:flex xl:gap-9"
-          aria-label="주요 메뉴"
+          aria-label="Main menu"
         >
           {navigation.map((item) => (
             <Link

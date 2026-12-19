@@ -80,7 +80,7 @@ const components: PortableTextComponents = {
       return (
         <div
           role="region"
-          aria-label={table.caption || "비교 표"}
+          aria-label={table.caption || "Comparison table"}
           tabIndex={0}
           className="my-8 overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--terracotta)]"
         >

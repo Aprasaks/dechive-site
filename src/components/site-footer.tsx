@@ -19,7 +19,7 @@ export function SiteFooter() {
           <Link
             href="/"
             className="inline-flex items-center gap-1.5 text-[11px] leading-none font-bold tracking-[0.2em]"
-            aria-label="DECHIVE 홈"
+            aria-label="DECHIVE home"
           >
             <Image
               src="/brand/dechive-mark.png"

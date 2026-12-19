@@ -11,7 +11,8 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL("https://dechive.dev"),
   title: "DECHIVE",
-  description: "AI가 만들고 인간이 검증하는 지식 아카이브, DECHIVE",
+  description:
+    "AI creates. Humans verify. What changes in AI, how to use it, and the knowledge behind it.",
   alternates: {
     types: {
       "application/rss+xml": [
@@ -20,14 +21,14 @@ export const metadata: Metadata = {
       ],
     },
   },
-  openGraph: { siteName: "DECHIVE", locale: "ko_KR" },
+  openGraph: { siteName: "DECHIVE", locale: "en_US" },
   other: { "google-adsense-account": "ca-pub-4611005224374273" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="ko"
+      lang="en"
       className={`${body.variable} ${editorial.variable} ${handwriting.variable}`}
     >
       <body>

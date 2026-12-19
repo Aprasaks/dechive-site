@@ -13,7 +13,8 @@ import type { KnowledgeSummary } from "@/lib/content/types";
 
 export const metadata: Metadata = {
   title: "Knowledge | DECHIVE",
-  description: "질문하고 확인하며 쌓아가는 DECHIVE의 지식 아카이브",
+  description:
+    "The concepts behind AI, explained step by step and checked by a person before they are published.",
   alternates: {
     canonical: "/knowledge",
     types: {
@@ -54,10 +55,10 @@ export default async function KnowledgePage() {
             KNOWLEDGE
           </p>
           <h1 className="font-editorial mt-4 text-4xl font-semibold">
-            아직 발행된 글이 없습니다
+            Nothing published yet
           </h1>
           <p className="mt-4 text-sm opacity-60">
-            검증을 마친 글을 발행하면 이곳에 표시됩니다.
+            Pieces appear here once they are checked and published.
           </p>
         </div>
       </main>
@@ -97,14 +98,14 @@ export default async function KnowledgePage() {
             href={`/knowledge/${featured.slug}`}
             className="mt-7 w-fit border-b border-[var(--terracotta)] pb-1 text-sm font-semibold text-[var(--terracotta)] transition-opacity hover:opacity-60"
           >
-            읽어보기 →
+            Read →
           </Link>
         </div>
 
         <Link
           href={`/knowledge/${featured.slug}`}
           className="relative block aspect-[16/9] overflow-hidden border border-[color:rgb(9_41_68_/_14%)] bg-[var(--background)]"
-          aria-label={`${featured.title} 읽기`}
+          aria-label={`Read: ${featured.title}`}
         >
           <KnowledgeImage post={featured} priority />
         </Link>
@@ -125,7 +126,7 @@ export default async function KnowledgePage() {
                 <Link
                   href={`/knowledge/${post.slug}`}
                   className="relative block aspect-[16/9] overflow-hidden border border-[color:rgb(9_41_68_/_14%)] bg-[var(--background)]"
-                  aria-label={`${post.title} 읽기`}
+                  aria-label={`Read: ${post.title}`}
                 >
                   <KnowledgeImage post={post} />
                 </Link>
@@ -160,7 +161,7 @@ export default async function KnowledgePage() {
           </div>
         ) : (
           <p className="mt-4 border-y border-[color:rgb(9_41_68_/_16%)] py-8 text-sm opacity-55">
-            다음 Knowledge 글을 준비하고 있습니다.
+            More Knowledge is on its way.
           </p>
         )}
       </section>

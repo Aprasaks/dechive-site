@@ -12,9 +12,9 @@ import { knowledgeImageUrl } from "@/lib/content/image";
 import type { AiUpdateSummary } from "@/lib/content/types";
 
 export const metadata: Metadata = {
-  title: "AI Update | DECHIVE",
+  title: "AI Updates | DECHIVE",
   description:
-    "중요한 AI 업데이트와 그 변화가 만드는 실제 가능성을 설명하는 DECHIVE",
+    "What changed in AI and what you can do with it, checked by a person before it is published.",
   alternates: {
     canonical: "/ai-update",
     types: { "application/rss+xml": "/ai-update/rss.xml" },
@@ -54,11 +54,10 @@ export default async function AiUpdatePage() {
             AI UPDATE
           </p>
           <h1 className="font-editorial mt-4 text-4xl font-semibold">
-            첫 번째 AI Update를 준비하고 있습니다
+            The first AI Update is on its way
           </h1>
           <p className="mt-4 max-w-xl text-sm leading-6 opacity-60">
-            중요한 변화가 무엇인지, 그리고 그 변화로 무엇을 할 수 있는지 확인해
-            전하겠습니다.
+            Each update covers what changed and what you can do with it.
           </p>
         </div>
       </main>
@@ -89,14 +88,14 @@ export default async function AiUpdatePage() {
             href={`/ai-update/${featured.slug}`}
             className="mt-5 w-fit border border-[var(--terracotta)] px-5 py-2.5 text-xs font-semibold text-[var(--terracotta)] transition-colors hover:bg-[var(--terracotta)] hover:text-[#fffaf2]"
           >
-            자세히 보기 →
+            Read →
           </Link>
         </div>
 
         <Link
           href={`/ai-update/${featured.slug}`}
           className="relative block aspect-[16/9] overflow-hidden border border-[color:rgb(9_41_68_/_14%)] bg-[var(--background)]"
-          aria-label={`${featured.title} 자세히 보기`}
+          aria-label={`Read: ${featured.title}`}
         >
           <UpdateImage update={featured} priority />
         </Link>
@@ -125,7 +124,7 @@ export default async function AiUpdatePage() {
                     <Link
                       href={`/ai-update/${update.slug}`}
                       className="relative block aspect-[16/9] overflow-hidden border border-[color:rgb(9_41_68_/_14%)] bg-[var(--background)]"
-                      aria-label={`${update.title} 자세히 보기`}
+                      aria-label={`Read: ${update.title}`}
                     >
                       <UpdateImage update={update} />
                     </Link>

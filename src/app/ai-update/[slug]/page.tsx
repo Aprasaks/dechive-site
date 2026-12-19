@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 
 import { AiUpdateBody } from "@/components/ai-update-body";
 import { formatUpdateDate, formatUpdateTime } from "@/lib/ai-update";
+import { pieceLang } from "@/lib/content/lang";
 import { readingTime } from "@/lib/knowledge";
 import { getAiUpdate, getAiUpdates } from "@/lib/content/ai-update";
 import { knowledgeImageUrl } from "@/lib/content/image";
@@ -67,7 +68,7 @@ export default async function AiUpdateDetailPage({
 
   return (
     <main className="mx-auto w-full max-w-[1240px] px-5 pt-7 pb-16 text-[var(--navy)] sm:px-7 lg:px-10 xl:px-12">
-      <article>
+      <article lang={pieceLang(update.title)}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -136,7 +137,7 @@ export default async function AiUpdateDetailPage({
               WHAT CHANGED
             </p>
             <h2 className="font-editorial mt-3 mb-6 text-3xl font-semibold tracking-[-0.025em]">
-              무엇이 바뀌는가
+              What changes
             </h2>
             <AiUpdateBody value={update.changes} />
           </section>
@@ -146,7 +147,7 @@ export default async function AiUpdateDetailPage({
               WHAT WE CAN DO
             </p>
             <h2 className="font-editorial mt-3 mb-6 text-3xl font-semibold tracking-[-0.025em]">
-              이 변화로 무엇을 할 수 있는가
+              What you can do with it
             </h2>
             <AiUpdateBody value={update.possibilities} />
           </section>
@@ -157,7 +158,7 @@ export default async function AiUpdateDetailPage({
                 OFFICIAL LINK
               </p>
               <p className="mt-1 text-sm opacity-65">
-                원문과 세부 정보는 공식 발표에서 확인할 수 있습니다.
+                The original announcement has the full details.
               </p>
             </div>
             <a
@@ -174,7 +175,7 @@ export default async function AiUpdateDetailPage({
             href="/ai-update"
             className="mt-10 inline-block border-b border-[var(--terracotta)] pb-1 text-sm font-semibold text-[var(--terracotta)] transition-opacity hover:opacity-60"
           >
-            ← AI Update 목록
+            ← All AI Updates
           </Link>
         </div>
       </article>

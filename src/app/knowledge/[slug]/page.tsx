@@ -11,6 +11,7 @@ import {
 } from "@/lib/knowledge";
 import { knowledgeNeighbors } from "@/lib/knowledge-order";
 import { getKnowledgePost, getKnowledgePosts } from "@/lib/content/knowledge";
+import { pieceLang } from "@/lib/content/lang";
 import { knowledgeImageUrl } from "@/lib/content/image";
 
 type KnowledgePageProps = {
@@ -84,7 +85,7 @@ export default async function KnowledgeDetailPage({
 
   return (
     <main className="mx-auto w-full max-w-[1240px] px-5 pt-7 pb-16 text-[var(--navy)] sm:px-7 lg:px-10 xl:px-12">
-      <article>
+      <article lang={pieceLang(post.title)}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -165,11 +166,11 @@ export default async function KnowledgeDetailPage({
 
           {previous || next || related.length > 0 ? (
             <nav
-              aria-label="이어 읽기"
+              aria-label="Keep reading"
               className="mt-14 border-t border-[color:rgb(9_41_68_/_16%)] pt-6"
             >
               <p className="text-[11px] font-bold tracking-[0.18em] opacity-55">
-                이어 읽기
+                Keep reading
               </p>
               {previous || next ? (
                 <div className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -179,7 +180,7 @@ export default async function KnowledgeDetailPage({
                       className="group border border-[color:rgb(9_41_68_/_16%)] p-4 transition-colors hover:border-[var(--terracotta)]"
                     >
                       <span className="text-[11px] font-semibold tracking-[0.08em] text-[var(--terracotta)]">
-                        ← 이전 글
+                        ← Previous
                       </span>
                       <span className="mt-2 block text-sm leading-6 font-semibold break-keep group-hover:text-[var(--terracotta)]">
                         {previous.title}
@@ -194,7 +195,7 @@ export default async function KnowledgeDetailPage({
                       className="group border border-[color:rgb(9_41_68_/_16%)] p-4 text-right transition-colors hover:border-[var(--terracotta)]"
                     >
                       <span className="text-[11px] font-semibold tracking-[0.08em] text-[var(--terracotta)]">
-                        다음 글 →
+                        Next →
                       </span>
                       <span className="mt-2 block text-sm leading-6 font-semibold break-keep group-hover:text-[var(--terracotta)]">
                         {next.title}
@@ -207,8 +208,8 @@ export default async function KnowledgeDetailPage({
                 <div className="mt-8">
                   <p className="text-xs font-semibold opacity-60">
                     {post.category
-                      ? `${post.category}의 다른 글`
-                      : "같은 분야 글"}
+                      ? `More in ${post.category}`
+                      : "More in this section"}
                   </p>
                   <ul className="mt-3 divide-y divide-[color:rgb(9_41_68_/_12%)]">
                     {related.map((item) => (
@@ -234,7 +235,7 @@ export default async function KnowledgeDetailPage({
             href="/knowledge"
             className="mt-10 inline-block border-b border-[var(--terracotta)] pb-1 text-sm font-semibold text-[var(--terracotta)] transition-opacity hover:opacity-60"
           >
-            ← Knowledge 목록
+            ← All Knowledge
           </Link>
         </div>
       </article>

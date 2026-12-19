@@ -1,27 +1,31 @@
 import type { Metadata } from "next";
 
+import Link from "next/link";
+
 import { LegalDocument } from "@/components/legal-document";
 
 export const metadata: Metadata = {
   title: "Terms | DECHIVE",
-  description: "DECHIVE 웹사이트와 콘텐츠 이용에 관한 기본 약관",
+  description: "The basic terms for using the DECHIVE website and its content.",
 };
 
 const sections = [
   {
     id: "agreement",
     number: "01",
-    title: "약관의 적용",
+    title: "Applying these terms",
     content: (
       <>
         <p>
-          이 이용약관은 DECHIVE 웹사이트와 이곳에서 제공하는 글, 실습, AI
-          업데이트 및 도서 관련 정보의 이용 조건을 정합니다. 사이트를 이용하면
-          이 약관과 개인정보처리방침에 동의한 것으로 봅니다.
+          These Terms of Use set the conditions for using the DECHIVE website
+          and the AI Updates, Knowledge pieces, and other information published
+          on it. By using the site, you agree to these terms and to the Privacy
+          Policy.
         </p>
         <p>
-          특정 콘텐츠나 기능에 별도 조건이 표시된 경우에는 해당 조건이 이 약관과
-          함께 적용되며, 서로 충돌하는 범위에서는 별도 조건이 우선합니다.
+          Where specific content or a feature shows its own conditions, those
+          conditions apply together with these terms, and take priority where
+          the two conflict.
         </p>
       </>
     ),
@@ -29,19 +33,20 @@ const sections = [
   {
     id: "service",
     number: "02",
-    title: "서비스의 성격",
+    title: "What the service is",
     content: (
       <>
         <p>
-          DECHIVE는 AI, 데이터, 기술과 제작에 관한 교육·정보 콘텐츠를
-          제공합니다. 콘텐츠는 이해와 판단을 돕기 위한 일반 정보이며, 법률,
-          의료, 세무, 투자 또는 그 밖의 전문 자문을 대신하지 않습니다.
+          DECHIVE publishes educational and informational content about AI,
+          data, technology, and making things. The content is general
+          information to help you understand and decide; it does not replace
+          legal, medical, tax, investment, or other professional advice.
         </p>
         <p>
-          일부 콘텐츠 제작 과정에 AI 도구가 활용될 수 있으나, 게시 전 사람이
-          검토하고 설명할 수 있는 정보를 제공하는 것을 편집 원칙으로 합니다.
-          그럼에도 정보의 완전성·정확성·최신성을 모든 상황에서 보장하지는
-          않습니다.
+          AI tools may be used to make some content, but our editorial principle
+          is that a person reviews every piece before it is published. Even so,
+          we cannot guarantee that information is complete, accurate, or current
+          in every situation.
         </p>
       </>
     ),
@@ -49,18 +54,19 @@ const sections = [
   {
     id: "acceptable-use",
     number: "03",
-    title: "허용되는 이용과 금지 행위",
+    title: "Allowed and prohibited use",
     content: (
       <>
         <p>
-          이용자는 개인적인 학습, 비상업적 연구 및 정당한 인용 범위에서 사이트를
-          이용할 수 있습니다. 인용할 때에는 출처와 원문 링크를 명확히 표시해야
-          합니다.
+          You may use the site for personal learning, non-commercial research,
+          and fair quotation. When you quote, clearly credit DECHIVE and link to
+          the original piece.
         </p>
         <p>
-          서비스 방해, 보안 우회, 악성 코드 배포, 자동화된 과도한 접근, 콘텐츠
-          무단 복제·재판매, 타인의 권리 침해, 허위 정보 전파 또는 관련 법령을
-          위반하는 방식의 이용은 금지됩니다.
+          You may not disrupt the service, bypass security, spread malicious
+          code, access the site with excessive automation, copy or resell
+          content without permission, infringe others&apos; rights, spread false
+          information, or use the site in any way that breaks the law.
         </p>
       </>
     ),
@@ -68,18 +74,19 @@ const sections = [
   {
     id: "intellectual-property",
     number: "04",
-    title: "콘텐츠와 지식재산권",
+    title: "Content and intellectual property",
     content: (
       <>
         <p>
-          별도로 표시되지 않는 한 DECHIVE가 직접 제작한 텍스트, 편집 구성,
-          그래픽, 로고 및 자료에 관한 권리는 DECHIVE 또는 정당한 권리자에게
-          있습니다.
+          Unless stated otherwise, rights to the text, editorial structure,
+          graphics, logos, and materials made by DECHIVE belong to DECHIVE or
+          the rightful owner.
         </p>
         <p>
-          법령이 허용하는 범위를 넘어 콘텐츠를 복제, 수정, 배포, 판매,
-          데이터베이스화하거나 AI 학습용 데이터로 대량 수집하려면 사전 허락이
-          필요합니다. 제3자 자료의 권리는 각 권리자에게 귀속됩니다.
+          Copying, modifying, distributing, selling, or compiling the content
+          into a database, or collecting it in bulk as AI training data, beyond
+          what the law allows requires prior permission. Rights to third-party
+          material belong to their owners.
         </p>
       </>
     ),
@@ -87,17 +94,19 @@ const sections = [
   {
     id: "external-services",
     number: "05",
-    title: "외부 링크와 도서 구매",
+    title: "Outside links",
     content: (
       <>
         <p>
-          사이트에는 서점, 원문 자료 및 다른 외부 서비스로 이동하는 링크가
-          포함될 수 있습니다. 외부 사이트의 콘텐츠, 개인정보 처리, 가격, 결제,
-          환불 및 서비스 제공 조건은 해당 사업자가 정합니다.
+          The site may link to official announcements, source material, and
+          other outside services. The content, privacy practices, prices,
+          payments, refunds, and terms of those sites are set by their
+          operators.
         </p>
         <p>
-          DECHIVE는 외부 거래의 판매 당사자가 아니며, 외부 링크 이용으로
-          발생하는 문제에 대해서는 해당 사업자의 정책과 관계 법령이 적용됩니다.
+          DECHIVE is not a party to any transaction on an outside site, and
+          issues arising from using outside links are governed by that
+          operator&apos;s policies and applicable law.
         </p>
       </>
     ),
@@ -105,19 +114,20 @@ const sections = [
   {
     id: "advertising",
     number: "06",
-    title: "광고와 제휴 콘텐츠",
+    title: "Advertising and sponsored content",
     content: (
       <>
         <p>
-          DECHIVE는 서비스 운영을 위해 Google AdSense를 포함한 제3자 광고를
-          게재할 수 있습니다. 광고는 광고임을 알아볼 수 있도록 콘텐츠와
-          구분하며, 맞춤 광고와 쿠키에 관한 자세한 내용은 개인정보처리방침에서
-          확인할 수 있습니다.
+          DECHIVE may show third-party ads, including Google AdSense, to run the
+          service. Ads are kept recognizable as ads and separate from the
+          content. Details on personalized ads and cookies are in the Privacy
+          Policy.
         </p>
         <p>
-          협찬 또는 경제적 이해관계가 있는 콘텐츠는 이용자가 그 관계를 알 수
-          있도록 명확히 표시합니다. 광고주의 주장, 제품 및 외부 서비스에 대한
-          책임은 해당 광고주 또는 제공자에게 있습니다.
+          Sponsored content, or content where we have a financial interest, is
+          clearly labelled so you know about that relationship. Advertisers and
+          providers are responsible for their own claims, products, and
+          services.
         </p>
       </>
     ),
@@ -125,18 +135,19 @@ const sections = [
   {
     id: "availability",
     number: "07",
-    title: "서비스 변경과 이용 제한",
+    title: "Changes to the service and restrictions",
     content: (
       <>
         <p>
-          DECHIVE는 콘텐츠를 추가·수정·삭제하거나 사이트의 전부 또는 일부를
-          변경·중단할 수 있습니다. 가능한 경우 중요한 변경을 사전에 알리지만,
-          보안 또는 긴급한 운영상 사유가 있으면 사후에 안내할 수 있습니다.
+          DECHIVE may add, edit, or remove content, and may change or stop all
+          or part of the site. Where possible we announce important changes in
+          advance; for security or urgent operational reasons we may announce
+          them afterwards.
         </p>
         <p>
-          이용자가 이 약관이나 관련 법령을 위반해 서비스 또는 타인에게 피해를 줄
-          우려가 있는 경우, 해당 접근을 제한하거나 필요한 보호 조치를 취할 수
-          있습니다.
+          If a user breaks these terms or the law in a way that may harm the
+          service or others, we may restrict that access or take other necessary
+          protective steps.
         </p>
       </>
     ),
@@ -144,18 +155,19 @@ const sections = [
   {
     id: "disclaimer",
     number: "08",
-    title: "책임의 범위",
+    title: "Limits of responsibility",
     content: (
       <>
         <p>
-          이용자는 콘텐츠를 자신의 상황에 맞게 검토하고 판단할 책임이 있습니다.
-          DECHIVE는 고의 또는 중대한 과실이 없는 한, 무료로 제공되는 정보의
-          이용이나 외부 서비스 연결로 발생한 간접적·부수적 손해에 대해 법령이
-          허용하는 범위에서 책임을 부담하지 않습니다.
+          You are responsible for reviewing the content and judging how it
+          applies to your situation. Except in cases of intent or gross
+          negligence, and to the extent the law allows, DECHIVE is not liable
+          for indirect or incidental damages arising from the use of free
+          information or from links to outside services.
         </p>
         <p>
-          이 조항은 관련 법령에 따라 배제하거나 제한할 수 없는 소비자의 권리와
-          DECHIVE의 책임을 제한하지 않습니다.
+          This section does not limit consumer rights, or DECHIVE&apos;s
+          liability, that cannot be excluded or limited under applicable law.
         </p>
       </>
     ),
@@ -163,19 +175,21 @@ const sections = [
   {
     id: "changes-and-law",
     number: "09",
-    title: "약관 변경과 준거법",
+    title: "Changes and governing law",
     content: (
       <>
         <p>
-          서비스 또는 관련 법령이 변경되면 약관을 수정할 수 있습니다. 중요한
-          변경은 시행 전에 사이트를 통해 알리고, 시행일 이후 사이트를 계속
-          이용하면 변경된 약관이 적용됩니다.
+          These terms may change when the service or the law changes. Important
+          changes are announced on the site before they take effect, and
+          continuing to use the site after the effective date means the updated
+          terms apply.
         </p>
         <p>
-          이 약관은 대한민국 법령을 따릅니다. 분쟁이 발생하면 당사자 간 협의를
-          통해 해결하며, 해결되지 않는 경우 관계 법령이 정한 관할 법원에서
-          처리합니다. 약관에 관한 문의는 사이트 하단의 Contact 채널을 이용해
-          주세요.
+          These terms are governed by the laws of the Republic of Korea.
+          Disputes are first resolved by discussion between the parties; if that
+          fails, they are handled by the court with jurisdiction under
+          applicable law. Questions about these terms can be sent through the{" "}
+          <Link href="/contact">Contact</Link> page.
         </p>
       </>
     ),
@@ -186,15 +200,14 @@ export default function TermsPage() {
   return (
     <LegalDocument
       eyebrow="TERMS"
-      title="이용약관"
-      englishTitle="Terms of Use"
-      description="DECHIVE의 콘텐츠를 신뢰할 수 있는 방식으로 제공하고 이용하기 위해 필요한 기본 원칙을 안내합니다."
-      effectiveDate="2026.09.15"
+      title="Terms of Use"
+      description="The basic rules for publishing DECHIVE's content in a trustworthy way, and for using it."
+      effectiveDate="2026.12.20"
       sections={sections}
       relatedLinks={[
-        { label: "개인정보처리방침", href: "/privacy" },
+        { label: "Privacy Policy", href: "/privacy" },
         {
-          label: "Google 게시자 정책",
+          label: "Google Publisher Policies",
           href: "https://support.google.com/publisherpolicies/",
           external: true,
         },
