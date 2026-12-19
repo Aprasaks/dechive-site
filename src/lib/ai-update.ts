@@ -1,4 +1,4 @@
-import type { AiUpdateSummary } from "@/sanity/lib/types";
+import type { AiUpdateSummary } from "@/lib/content/types";
 
 const SEOUL_TIME_ZONE = "Asia/Seoul";
 

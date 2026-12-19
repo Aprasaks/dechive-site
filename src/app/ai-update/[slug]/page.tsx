@@ -6,8 +6,8 @@ import { notFound } from "next/navigation";
 import { AiUpdateBody } from "@/components/ai-update-body";
 import { formatUpdateDate, formatUpdateTime } from "@/lib/ai-update";
 import { readingTime } from "@/lib/knowledge";
-import { getAiUpdate, getAiUpdates } from "@/sanity/lib/ai-update";
-import { knowledgeImageUrl } from "@/sanity/lib/knowledge-image";
+import { getAiUpdate, getAiUpdates } from "@/lib/content/ai-update";
+import { knowledgeImageUrl } from "@/lib/content/image";
 
 type AiUpdatePageProps = {
   params: Promise<{ slug: string }>;

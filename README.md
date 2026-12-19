@@ -6,7 +6,20 @@ DECHIVE는 누구나 AI를 쉽게 이해하고 직접 사용해본 뒤, 그 결�
 
 - Live: https://dechive.dev
 - Repository preview: https://dechive-site.vercel.app
-- Stack: Next.js · TypeScript · Sanity · Tailwind CSS · Vercel
+- Stack: Next.js · TypeScript · Tailwind CSS · Vercel (no CMS, no database)
+
+## Content
+
+Originals live only in the Obsidian vault: `플랫폼/dechive.dev/` — `글/` (published,
+`kind: knowledge | ai-update`), `초안/`, `media/`, `목록.md` (Knowledge categories).
+
+```bash
+npm run content   # vault -> src/content/*.json + public/media/* (commit both)
+npm run build
+```
+
+`DECHIVE_DEV_VAULT` overrides the vault folder. Old addresses: `/<slug>` 308 → current
+article; `/archive`, `/deep-dive`, `/en`, `/logs`, `/practice`, `/jarvis-remote` answer 410.
 
 ---
 
@@ -88,7 +101,7 @@ Practice 역시 단순 튜토리얼이 아니라 다음 과정으로 설계합�
 
 - **Next.js 16 / React 19**
 - **TypeScript**
-- **Sanity / Portable Text**
+- **Portable Text** (rendered from vault markdown)
 - **Tailwind CSS**
 - **Vercel**
 

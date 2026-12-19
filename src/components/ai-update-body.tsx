@@ -2,11 +2,11 @@ import { PortableText, type PortableTextComponents } from "@portabletext/react";
 import type { PortableTextBlock } from "@portabletext/types";
 import Image from "next/image";
 
-import { knowledgeImageUrl } from "@/sanity/lib/knowledge-image";
+import { knowledgeImageUrl } from "@/lib/content/image";
 import type {
   AiUpdateBodyBlock,
   AiUpdateRelatedImage,
-} from "@/sanity/lib/types";
+} from "@/lib/content/types";
 
 type AiUpdateBodyProps = {
   value: AiUpdateBodyBlock[] | PortableTextBlock[];

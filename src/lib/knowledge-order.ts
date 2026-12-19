@@ -1,5 +1,5 @@
 import codes from "@/data/knowledge-codes.json";
-import type { KnowledgeSummary } from "@/sanity/lib/types";
+import type { KnowledgeSummary } from "@/lib/content/types";
 
 // 2026-12-04 이어 읽기: Knowledge는 K01-01 → K01-02처럼 순서가 있는 커리큘럼이다.
 // 옛 글은 고유 slug라 코드표(knowledge-codes.json)로, 새 글은 slug(knowledge-k03-12) 자체에서 코드를 읽는다.

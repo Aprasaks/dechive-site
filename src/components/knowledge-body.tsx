@@ -1,12 +1,12 @@
 import { PortableText, type PortableTextComponents } from "@portabletext/react";
 import Image from "next/image";
 
-import { knowledgeImageUrl } from "@/sanity/lib/knowledge-image";
+import { knowledgeImageUrl } from "@/lib/content/image";
 import type {
   KnowledgeBodyBlock,
   KnowledgeBodyImage,
   KnowledgeTable,
-} from "@/sanity/lib/types";
+} from "@/lib/content/types";
 
 type KnowledgeBodyProps = {
   value: KnowledgeBodyBlock[];

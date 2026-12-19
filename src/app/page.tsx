@@ -2,21 +2,16 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
-import { practices } from "@/data/practices";
 import { formatUpdateDate } from "@/lib/ai-update";
 import {
   formatPublishedDate,
   readingTime,
   splitKnowledgeTitle,
 } from "@/lib/knowledge";
-import { getAiUpdates } from "@/sanity/lib/ai-update";
-import { getKnowledgePosts } from "@/sanity/lib/knowledge";
-import { knowledgeImageUrl } from "@/sanity/lib/knowledge-image";
-import type { KnowledgeSummary } from "@/sanity/lib/types";
-
-// Sanity Live keeps active sessions fresh. This timed fallback also catches
-// publications that happen while no browser is connected to the live stream.
-export const revalidate = 60;
+import { getAiUpdates } from "@/lib/content/ai-update";
+import { getKnowledgePosts } from "@/lib/content/knowledge";
+import { knowledgeImageUrl } from "@/lib/content/image";
+import type { KnowledgeSummary } from "@/lib/content/types";
 
 export const metadata: Metadata = {
   alternates: {
@@ -82,7 +77,6 @@ export default async function Home() {
   ]);
   const aiUpdates = allAiUpdates.slice(0, 4);
   const featuredAiUpdate = aiUpdates[0];
-  const featuredPractice = practices[0];
   const [featuredKnowledge, ...moreKnowledge] = knowledgePosts;
   const { headline, subheading } = splitKnowledgeTitle(
     featuredKnowledge?.title ?? "Dataset이란 무엇인가",
@@ -251,42 +245,10 @@ export default async function Home() {
               </h3>
             </article>
           )}
-
-          <article>
-            <Link
-              href={featuredPractice.detailHref}
-              aria-label={`${featuredPractice.title} 살펴보기`}
-              className="group grid grid-cols-[124px_minmax(0,1fr)] items-center gap-4 py-4 outline-none focus-visible:ring-2 focus-visible:ring-[var(--terracotta)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--background)] sm:grid-cols-[168px_minmax(0,1fr)] lg:grid-cols-[132px_minmax(0,1fr)] lg:py-1 lg:pl-6 xl:grid-cols-[148px_minmax(0,1fr)]"
-            >
-              <div className="relative aspect-[4/3] overflow-hidden bg-[#e9dfd0]">
-                <Image
-                  src={featuredPractice.image}
-                  alt={featuredPractice.imageAlt}
-                  fill
-                  sizes="(min-width: 1280px) 148px, (min-width: 1024px) 132px, (min-width: 640px) 168px, 124px"
-                  className="object-cover"
-                />
-              </div>
-              <div className="flex min-w-0 flex-col justify-center">
-                <p className="text-[11px] font-bold tracking-[0.14em] text-[var(--terracotta)]">
-                  PRACTICE
-                </p>
-                <h3 className="font-editorial mt-1.5 line-clamp-3 text-base leading-snug font-semibold transition-opacity group-hover:opacity-60">
-                  {featuredPractice.title}
-                </h3>
-                <p className="mt-1 line-clamp-2 text-xs leading-5 opacity-68">
-                  {featuredPractice.description}
-                </p>
-                <p className="mt-1 text-[11px] opacity-48">
-                  {featuredPractice.difficulty} · {featuredPractice.duration}
-                </p>
-              </div>
-            </Link>
-          </article>
         </div>
       </section>
 
-      <section className="grid border-b border-[color:rgb(9_41_68_/_18%)] lg:grid-cols-3 lg:divide-x lg:divide-[color:rgb(9_41_68_/_14%)]">
+      <section className="grid border-b border-[color:rgb(9_41_68_/_18%)] lg:grid-cols-2 lg:divide-x lg:divide-[color:rgb(9_41_68_/_14%)]">
         <div className="py-5 lg:pr-6">
           <div className="flex items-center justify-between">
             <SectionHeading>KNOWLEDGE</SectionHeading>
@@ -413,59 +375,6 @@ export default async function Home() {
               첫 번째 AI Update를 준비하고 있습니다.
             </p>
           )}
-        </div>
-
-        <div className="border-t border-[color:rgb(9_41_68_/_14%)] py-5 lg:border-t-0 lg:pl-6">
-          <div className="flex items-center justify-between">
-            <SectionHeading>PRACTICE</SectionHeading>
-            <Link
-              href="/practice"
-              className="text-xs text-[var(--terracotta)] transition-opacity hover:opacity-60"
-            >
-              더보기 →
-            </Link>
-          </div>
-
-          <div className="mt-3">
-            {practices.map((practice) => (
-              <article
-                key={practice.slug}
-                className="grid grid-cols-[minmax(112px,0.44fr)_minmax(0,0.56fr)] gap-4 border-t border-[color:rgb(9_41_68_/_12%)] py-4 first:border-t-0 first:pt-0"
-              >
-                <Link
-                  href={practice.detailHref}
-                  className="relative aspect-[16/9] overflow-hidden bg-[#e9dfd0]"
-                >
-                  <Image
-                    src={practice.image}
-                    alt={practice.imageAlt}
-                    fill
-                    sizes="(max-width: 1024px) 44vw, 220px"
-                    className="object-cover transition-transform duration-500 hover:scale-[1.02]"
-                  />
-                  <span className="font-editorial absolute top-2 left-2 flex size-7 items-center justify-center bg-[#fffaf2] text-[10px] text-[var(--terracotta)]">
-                    {practice.number}
-                  </span>
-                </Link>
-                <div className="self-center">
-                  <h3 className="font-editorial text-base leading-snug font-semibold">
-                    <Link
-                      href={practice.detailHref}
-                      className="transition-opacity hover:opacity-60"
-                    >
-                      {practice.title}
-                    </Link>
-                  </h3>
-                  <p className="mt-1 text-xs leading-5 opacity-62">
-                    {practice.description}
-                  </p>
-                  <p className="mt-1.5 text-[11px] opacity-48">
-                    {practice.difficulty} · {practice.duration}
-                  </p>
-                </div>
-              </article>
-            ))}
-          </div>
         </div>
       </section>
 

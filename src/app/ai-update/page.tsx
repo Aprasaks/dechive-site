@@ -7,9 +7,9 @@ import {
   formatUpdateTime,
   groupAiUpdates,
 } from "@/lib/ai-update";
-import { getAiUpdates } from "@/sanity/lib/ai-update";
-import { knowledgeImageUrl } from "@/sanity/lib/knowledge-image";
-import type { AiUpdateSummary } from "@/sanity/lib/types";
+import { getAiUpdates } from "@/lib/content/ai-update";
+import { knowledgeImageUrl } from "@/lib/content/image";
+import type { AiUpdateSummary } from "@/lib/content/types";
 
 export const metadata: Metadata = {
   title: "AI Update | DECHIVE",
@@ -20,9 +20,6 @@ export const metadata: Metadata = {
     types: { "application/rss+xml": "/ai-update/rss.xml" },
   },
 };
-
-// Keep the published list fresh even when no Sanity Live session is open.
-export const revalidate = 60;
 
 function UpdateImage({
   update,

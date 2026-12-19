@@ -1,53 +1,21 @@
 import type { MetadataRoute } from "next";
-import { defineQuery } from "next-sanity";
 
-import { practices } from "@/data/practices";
-import { client } from "@/sanity/lib/client";
+import { getAiUpdates } from "@/lib/content/ai-update";
+import { getKnowledgePosts } from "@/lib/content/knowledge";
 
 const SITE_URL = "https://dechive.dev";
 
-const sitemapContentQuery = defineQuery(`{
-  "knowledge": *[
-    _type == "knowledge" &&
-    status == "published" &&
-    humanVerified == true &&
-    defined(slug.current)
-  ] {
-    "slug": slug.current,
-    "lastModified": _updatedAt
-  },
-  "aiUpdates": *[
-    _type == "aiUpdate" &&
-    status == "published" &&
-    defined(slug.current)
-  ] {
-    "slug": slug.current,
-    "lastModified": _updatedAt
-  }
-}`);
-
-type SitemapDocument = {
-  slug: string;
-  lastModified: string;
-};
-
-type SitemapContent = {
-  knowledge: SitemapDocument[];
-  aiUpdates: SitemapDocument[];
-};
-
-export const revalidate = 3600;
-
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const content = await client.fetch<SitemapContent>(
-    sitemapContentQuery,
-    {},
-    {
-      perspective: "published",
-      useCdn: false,
-      next: { revalidate, tags: ["sitemap"] },
-    },
-  );
+  const content = {
+    knowledge: (await getKnowledgePosts()).map((p) => ({
+      slug: p.slug,
+      lastModified: p.updatedAt,
+    })),
+    aiUpdates: (await getAiUpdates()).map((p) => ({
+      slug: p.slug,
+      lastModified: p.updatedAt,
+    })),
+  };
 
   const staticPages: MetadataRoute.Sitemap = [
     { url: SITE_URL, changeFrequency: "daily", priority: 1 },
@@ -60,21 +28,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${SITE_URL}/ai-update`,
       changeFrequency: "daily",
       priority: 0.9,
-    },
-    {
-      url: `${SITE_URL}/practice`,
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    ...practices.map((practice) => ({
-      url: `${SITE_URL}${practice.detailHref}`,
-      changeFrequency: "weekly" as const,
-      priority: 0.75,
-    })),
-    {
-      url: `${SITE_URL}/practice/sns-sales`,
-      changeFrequency: "weekly",
-      priority: 0.65,
     },
     {
       url: `${SITE_URL}/books`,

@@ -7,9 +7,9 @@ import {
   readingTime,
   splitKnowledgeTitle,
 } from "@/lib/knowledge";
-import { getKnowledgePosts } from "@/sanity/lib/knowledge";
-import { knowledgeImageUrl } from "@/sanity/lib/knowledge-image";
-import type { KnowledgeSummary } from "@/sanity/lib/types";
+import { getKnowledgePosts } from "@/lib/content/knowledge";
+import { knowledgeImageUrl } from "@/lib/content/image";
+import type { KnowledgeSummary } from "@/lib/content/types";
 
 export const metadata: Metadata = {
   title: "Knowledge | DECHIVE",
@@ -21,10 +21,6 @@ export const metadata: Metadata = {
     },
   },
 };
-
-// Sanity Live keeps active sessions fresh. This timed fallback also catches
-// publications that happen while no browser is connected to the live stream.
-export const revalidate = 60;
 
 function KnowledgeImage({
   post,
@@ -61,7 +57,7 @@ export default async function KnowledgePage() {
             아직 발행된 글이 없습니다
           </h1>
           <p className="mt-4 text-sm opacity-60">
-            Sanity에서 검증을 마친 글을 발행하면 이곳에 표시됩니다.
+            검증을 마친 글을 발행하면 이곳에 표시됩니다.
           </p>
         </div>
       </main>

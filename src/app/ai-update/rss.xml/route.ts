@@ -1,6 +1,4 @@
-import { getAiUpdates } from "@/sanity/lib/ai-update";
-
-export const revalidate = 60;
+import { getAiUpdates } from "@/lib/content/ai-update";
 
 const SITE_ORIGIN = "https://dechive.dev";
 const MAX_RSS_ITEMS = 100;

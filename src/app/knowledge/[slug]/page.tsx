@@ -10,8 +10,8 @@ import {
   splitKnowledgeTitle,
 } from "@/lib/knowledge";
 import { knowledgeNeighbors } from "@/lib/knowledge-order";
-import { getKnowledgePost, getKnowledgePosts } from "@/sanity/lib/knowledge";
-import { knowledgeImageUrl } from "@/sanity/lib/knowledge-image";
+import { getKnowledgePost, getKnowledgePosts } from "@/lib/content/knowledge";
+import { knowledgeImageUrl } from "@/lib/content/image";
 
 type KnowledgePageProps = {
   params: Promise<{ slug: string }>;

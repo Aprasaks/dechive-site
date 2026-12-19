@@ -1,6 +1,4 @@
-import { getKnowledgePosts } from "@/sanity/lib/knowledge";
-
-export const revalidate = 60;
+import { getKnowledgePosts } from "@/lib/content/knowledge";
 
 const SITE_ORIGIN = "https://dechive.dev";
 const MAX_RSS_ITEMS = 100;
