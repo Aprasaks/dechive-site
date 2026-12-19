@@ -25,17 +25,6 @@ export const metadata: Metadata = {
   },
 };
 
-const bookCover =
-  "https://contents.kyobobook.co.kr/sih/fit-in/150x0/pdt/480D260993540.jpg";
-
-const books = [
-  {
-    title: "만들기전에 검증하라",
-    description: "바이브코딩, 1인기업, AI SaaS의 착각들",
-    meta: "윤강혁 · e퍼플 · 2026.09.04",
-  },
-];
-
 function SectionHeading({ children }: { children: React.ReactNode }) {
   return (
     <h2 className="text-sm font-bold tracking-[0.22em] text-[var(--navy)] sm:text-base">
@@ -76,15 +65,30 @@ export default async function Home() {
     getAiUpdates(),
   ]);
   const aiUpdates = allAiUpdates.slice(0, 4);
-  const featuredAiUpdate = aiUpdates[0];
-  const [featuredKnowledge, ...moreKnowledge] = knowledgePosts;
+  // The hero shows the newest piece; the Knowledge column continues from the next one.
+  const [featuredKnowledge, columnKnowledge, ...moreKnowledge] = knowledgePosts;
+  const restKnowledge = moreKnowledge.slice(0, 2);
   const { headline, subheading } = splitKnowledgeTitle(
-    featuredKnowledge?.title ?? "Dataset이란 무엇인가",
+    featuredKnowledge?.title ?? "",
   );
 
   return (
     <main className="mx-auto w-full max-w-[1440px] px-5 pt-4 pb-8 text-[var(--navy)] sm:px-7 lg:px-10 xl:px-12">
-      <section className="grid gap-6 border-b border-[color:rgb(9_41_68_/_18%)] pb-5 lg:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)] lg:items-stretch lg:gap-9">
+      <section className="border-b border-[color:rgb(9_41_68_/_18%)] py-6 sm:py-8">
+        <p className="text-[11px] font-bold tracking-[0.22em] text-[var(--terracotta)]">
+          INDEPENDENT RESEARCH &amp; ENGINEERING
+        </p>
+        <p className="font-editorial mt-3 text-[1.9rem] leading-tight font-semibold tracking-[-0.03em] sm:text-[2.4rem]">
+          AI creates. Humans verify.
+        </p>
+        <p className="mt-3 max-w-[44rem] text-[15px] leading-7 opacity-72 sm:text-base">
+          DECHIVE keeps the original record of what we actually run with AI:
+          daily AI updates and how to use them, and the knowledge behind them,
+          each checked by a person before it is published.
+        </p>
+      </section>
+
+      <section className="grid gap-6 border-b border-[color:rgb(9_41_68_/_18%)] py-5 lg:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)] lg:items-stretch lg:gap-9">
         <div className="flex flex-col justify-center py-4 lg:pr-3">
           <div className="mb-4 flex items-center gap-4 text-xs tracking-[0.08em]">
             <span className="font-bold text-[var(--terracotta)]">
@@ -101,7 +105,7 @@ export default async function Home() {
             </time>
           </div>
 
-          <h1 className="font-editorial break-keep">
+          <h1 className="font-editorial break-keep" lang="ko">
             <span className="block text-[2rem] leading-[1.18] font-semibold tracking-[-0.035em] text-balance sm:text-[2.2rem] lg:text-[2.45rem]">
               {headline}
             </span>
@@ -112,8 +116,7 @@ export default async function Home() {
             ) : null}
           </h1>
           <p className="mt-4 max-w-[35rem] text-[15px] leading-7 opacity-72 sm:text-base">
-            {featuredKnowledge?.summary ??
-              "데이터셋은 단순한 데이터의 모음이 아니라, 세상을 이해하고 문제를 해결하기 위한 출발점입니다. 무엇을 담고, 어떻게 만들며, 어떤 가치를 가질 수 있는지 데이터셋의 본질을 살펴봅니다."}
+            {featuredKnowledge?.summary}
           </p>
           <Link
             href={
@@ -123,7 +126,7 @@ export default async function Home() {
             }
             className="mt-5 w-fit bg-[var(--terracotta)] px-6 py-3 text-sm font-semibold text-[#fffaf2]"
           >
-            읽어보기 <span aria-hidden="true">→</span>
+            Read <span aria-hidden="true">→</span>
           </Link>
         </div>
 
@@ -131,7 +134,7 @@ export default async function Home() {
           <Link
             href={`/knowledge/${featuredKnowledge.slug}`}
             className="relative block aspect-[16/9] overflow-hidden border border-[color:rgb(9_41_68_/_14%)] bg-[var(--background)]"
-            aria-label={`${featuredKnowledge.title} 읽기`}
+            aria-label={`Read: ${featuredKnowledge.title}`}
           >
             <KnowledgeImage
               post={featuredKnowledge}
@@ -146,198 +149,22 @@ export default async function Home() {
                 DECHIVE KNOWLEDGE
               </p>
               <p className="font-editorial mt-3 max-w-sm text-2xl leading-snug font-semibold">
-                첫 번째 이야기를 준비하고 있습니다.
+                The first piece is on its way.
               </p>
             </div>
           </div>
         )}
       </section>
 
-      <section className="border-b border-[color:rgb(9_41_68_/_18%)] py-4">
-        <SectionHeading>LATEST</SectionHeading>
-        <div className="mt-3 grid divide-y divide-[color:rgb(9_41_68_/_14%)] border-y border-[color:rgb(9_41_68_/_14%)] lg:grid-cols-3 lg:divide-x lg:divide-y-0 lg:border-y-0">
-          {featuredKnowledge ? (
-            <article>
-              <Link
-                href={`/knowledge/${featuredKnowledge.slug}`}
-                className="group grid grid-cols-[124px_minmax(0,1fr)] items-center gap-4 py-4 outline-none focus-visible:ring-2 focus-visible:ring-[var(--terracotta)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--background)] sm:grid-cols-[168px_minmax(0,1fr)] lg:grid-cols-[132px_minmax(0,1fr)] lg:py-1 lg:pr-6 xl:grid-cols-[148px_minmax(0,1fr)]"
-                aria-label={`${featuredKnowledge.title} 읽기`}
-              >
-                <div className="relative aspect-[4/3] overflow-hidden bg-[var(--background)]">
-                  <KnowledgeImage
-                    post={featuredKnowledge}
-                    sizes="(min-width: 1280px) 148px, (min-width: 1024px) 132px, (min-width: 640px) 168px, 124px"
-                  />
-                </div>
-                <div className="flex min-w-0 flex-col justify-center">
-                  <p className="text-[11px] font-bold tracking-[0.14em] text-[var(--terracotta)]">
-                    KNOWLEDGE
-                  </p>
-                  <h3 className="font-editorial mt-1.5 line-clamp-3 text-base leading-snug font-semibold transition-opacity group-hover:opacity-60">
-                    {featuredKnowledge.title}
-                  </h3>
-                  <p className="mt-1 line-clamp-2 text-xs leading-5 opacity-68">
-                    {featuredKnowledge.summary}
-                  </p>
-                  <p className="mt-1 text-[11px] opacity-48">
-                    {readingTime(featuredKnowledge.bodyText)} min read
-                  </p>
-                </div>
-              </Link>
-            </article>
-          ) : (
-            <article className="flex min-h-28 flex-col justify-center py-4 lg:pr-6">
-              <p className="text-[11px] font-bold tracking-[0.14em] text-[var(--terracotta)]">
-                KNOWLEDGE
-              </p>
-              <h3 className="font-editorial mt-1.5 text-base leading-snug font-semibold">
-                첫 Knowledge를 준비하고 있습니다
-              </h3>
-            </article>
-          )}
-
-          {featuredAiUpdate ? (
-            <article>
-              <Link
-                href={`/ai-update/${featuredAiUpdate.slug}`}
-                aria-label={`${featuredAiUpdate.title} 자세히 보기`}
-                className="group grid grid-cols-[124px_minmax(0,1fr)] items-center gap-4 py-4 outline-none focus-visible:ring-2 focus-visible:ring-[var(--terracotta)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--background)] sm:grid-cols-[168px_minmax(0,1fr)] lg:grid-cols-[132px_minmax(0,1fr)] lg:px-6 lg:py-1 xl:grid-cols-[148px_minmax(0,1fr)]"
-              >
-                <div className="relative aspect-[4/3] overflow-hidden bg-[var(--background)]">
-                  <Image
-                    src={knowledgeImageUrl(
-                      featuredAiUpdate.thumbnail,
-                      800,
-                      600,
-                    )}
-                    alt={featuredAiUpdate.thumbnail.alt}
-                    fill
-                    sizes="(min-width: 1280px) 148px, (min-width: 1024px) 132px, (min-width: 640px) 168px, 124px"
-                    className="object-cover"
-                  />
-                </div>
-                <div className="flex min-w-0 flex-col justify-center">
-                  <p className="text-[11px] font-bold tracking-[0.14em] text-[var(--terracotta)]">
-                    AI UPDATE
-                  </p>
-                  <h3 className="font-editorial mt-1.5 line-clamp-3 text-base leading-snug font-semibold transition-opacity group-hover:opacity-60">
-                    {featuredAiUpdate.title}
-                  </h3>
-                  <p className="mt-1 line-clamp-2 text-xs leading-5 opacity-68">
-                    {featuredAiUpdate.summary}
-                  </p>
-                  <time
-                    className="mt-1 text-[11px] opacity-48"
-                    dateTime={featuredAiUpdate.publishedAt}
-                  >
-                    {formatUpdateDate(featuredAiUpdate.publishedAt)}
-                  </time>
-                </div>
-              </Link>
-            </article>
-          ) : (
-            <article className="flex min-h-28 flex-col justify-center py-4 lg:px-6">
-              <p className="text-[11px] font-bold tracking-[0.14em] text-[var(--terracotta)]">
-                AI UPDATE
-              </p>
-              <h3 className="font-editorial mt-1.5 text-base leading-snug font-semibold">
-                첫 AI Update를 준비하고 있습니다
-              </h3>
-            </article>
-          )}
-        </div>
-      </section>
-
       <section className="grid border-b border-[color:rgb(9_41_68_/_18%)] lg:grid-cols-2 lg:divide-x lg:divide-[color:rgb(9_41_68_/_14%)]">
         <div className="py-5 lg:pr-6">
           <div className="flex items-center justify-between">
-            <SectionHeading>KNOWLEDGE</SectionHeading>
-            <Link
-              href="/knowledge"
-              className="text-xs text-[var(--terracotta)] transition-opacity hover:opacity-60"
-            >
-              더보기 →
-            </Link>
-          </div>
-
-          {featuredKnowledge ? (
-            <>
-              <Link
-                href={`/knowledge/${featuredKnowledge.slug}`}
-                className="relative mt-3 block aspect-[16/9] overflow-hidden border border-[color:rgb(9_41_68_/_14%)] bg-[var(--background)]"
-                aria-label={`${featuredKnowledge.title} 읽기`}
-              >
-                <KnowledgeImage
-                  post={featuredKnowledge}
-                  sizes="(min-width: 1024px) 31vw, 100vw"
-                />
-              </Link>
-              <h3 className="font-editorial mt-3 text-lg font-semibold">
-                <Link
-                  href={`/knowledge/${featuredKnowledge.slug}`}
-                  className="transition-opacity hover:opacity-60"
-                >
-                  {featuredKnowledge.title}
-                </Link>
-              </h3>
-              <p className="mt-1 text-xs leading-5 opacity-62">
-                {featuredKnowledge.summary}
-              </p>
-              <p className="mt-1.5 text-xs opacity-48">
-                {readingTime(featuredKnowledge.bodyText)} min read
-              </p>
-
-              {moreKnowledge.length > 0 ? (
-                <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
-                  {moreKnowledge.slice(0, 2).map((post) => (
-                    <article
-                      key={post._id}
-                      className="grid grid-cols-[72px_1fr] gap-3 border-t border-[color:rgb(9_41_68_/_12%)] pt-3"
-                    >
-                      <Link
-                        href={`/knowledge/${post.slug}`}
-                        className="relative block aspect-[16/9] overflow-hidden bg-[var(--background)]"
-                        aria-label={`${post.title} 읽기`}
-                      >
-                        <KnowledgeImage post={post} sizes="72px" />
-                      </Link>
-                      <div>
-                        <h4 className="font-editorial text-sm leading-snug font-semibold">
-                          <Link
-                            href={`/knowledge/${post.slug}`}
-                            className="transition-opacity hover:opacity-60"
-                          >
-                            {post.title}
-                          </Link>
-                        </h4>
-                        <p className="mt-1 text-[11px] opacity-48">
-                          {readingTime(post.bodyText)} min read
-                        </p>
-                      </div>
-                    </article>
-                  ))}
-                </div>
-              ) : (
-                <p className="mt-4 border-t border-[color:rgb(9_41_68_/_12%)] pt-3 text-[11px] opacity-48">
-                  다음 Knowledge 글을 준비하고 있습니다.
-                </p>
-              )}
-            </>
-          ) : (
-            <p className="mt-3 border-y border-[color:rgb(9_41_68_/_12%)] py-8 text-xs leading-5 opacity-50">
-              첫 번째 Knowledge를 준비하고 있습니다.
-            </p>
-          )}
-        </div>
-
-        <div className="border-t border-[color:rgb(9_41_68_/_14%)] py-5 lg:border-t-0 lg:px-6">
-          <div className="flex items-center justify-between">
-            <SectionHeading>AI UPDATE</SectionHeading>
+            <SectionHeading>AI UPDATES</SectionHeading>
             <Link
               href="/ai-update"
               className="text-xs text-[var(--terracotta)] transition-opacity hover:opacity-60"
             >
-              더보기 →
+              View all →
             </Link>
           </div>
 
@@ -372,55 +199,89 @@ export default async function Home() {
             </div>
           ) : (
             <p className="mt-3 border-y border-[color:rgb(9_41_68_/_12%)] py-8 text-xs leading-5 opacity-50">
-              첫 번째 AI Update를 준비하고 있습니다.
+              The first AI Update is on its way.
             </p>
           )}
         </div>
-      </section>
-
-      <section className="py-5">
-        <div className="flex items-center justify-between">
-          <SectionHeading>BOOKS</SectionHeading>
-          <Link
-            href="/books"
-            className="text-xs text-[var(--terracotta)] transition-opacity hover:opacity-60"
-          >
-            자세히 보기 →
-          </Link>
-        </div>
-
-        <div className="mt-3 grid gap-5 md:grid-cols-[170px_minmax(0,1fr)]">
-          <p className="text-sm leading-6 opacity-60 md:pr-6">
-            좋은 책은 좋은 질문을 남깁니다.
-          </p>
-
-          {books.map((book) => (
+        <div className="border-t border-[color:rgb(9_41_68_/_14%)] py-5 lg:border-t-0 lg:pl-6">
+          <div className="flex items-center justify-between">
+            <SectionHeading>KNOWLEDGE</SectionHeading>
             <Link
-              key={book.title}
-              href="/books"
-              className="grid max-w-xl grid-cols-[72px_1fr] items-center gap-4 transition-opacity hover:opacity-70 md:border-l md:border-[color:rgb(9_41_68_/_14%)] md:pl-6"
-              aria-label={`${book.title} 자세히 보기`}
+              href="/knowledge"
+              className="text-xs text-[var(--terracotta)] transition-opacity hover:opacity-60"
             >
-              <div className="relative aspect-[3/4] overflow-hidden border border-[color:rgb(9_41_68_/_14%)] bg-[#e8ddc9]">
-                <Image
-                  src={bookCover}
-                  alt="만들기전에 검증하라 표지"
-                  fill
-                  sizes="72px"
-                  className="object-cover"
-                />
-              </div>
-              <div className="min-w-0">
-                <h3 className="font-editorial text-base leading-snug font-semibold">
-                  {book.title}
-                </h3>
-                <p className="mt-1 text-xs leading-5 opacity-58">
-                  {book.description}
-                </p>
-                <p className="mt-1.5 text-[11px] opacity-42">{book.meta}</p>
-              </div>
+              View all →
             </Link>
-          ))}
+          </div>
+
+          {columnKnowledge ? (
+            <>
+              <Link
+                href={`/knowledge/${columnKnowledge.slug}`}
+                className="relative mt-3 block aspect-[16/9] overflow-hidden border border-[color:rgb(9_41_68_/_14%)] bg-[var(--background)]"
+                aria-label={`Read: ${columnKnowledge.title}`}
+              >
+                <KnowledgeImage
+                  post={columnKnowledge}
+                  sizes="(min-width: 1024px) 31vw, 100vw"
+                />
+              </Link>
+              <h3 className="font-editorial mt-3 text-lg font-semibold">
+                <Link
+                  href={`/knowledge/${columnKnowledge.slug}`}
+                  className="transition-opacity hover:opacity-60"
+                >
+                  {columnKnowledge.title}
+                </Link>
+              </h3>
+              <p className="mt-1 text-xs leading-5 opacity-62">
+                {columnKnowledge.summary}
+              </p>
+              <p className="mt-1.5 text-xs opacity-48">
+                {readingTime(columnKnowledge.bodyText)} min read
+              </p>
+
+              {restKnowledge.length > 0 ? (
+                <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+                  {restKnowledge.map((post) => (
+                    <article
+                      key={post._id}
+                      className="grid grid-cols-[72px_1fr] gap-3 border-t border-[color:rgb(9_41_68_/_12%)] pt-3"
+                    >
+                      <Link
+                        href={`/knowledge/${post.slug}`}
+                        className="relative block aspect-[16/9] overflow-hidden bg-[var(--background)]"
+                        aria-label={`Read: ${post.title}`}
+                      >
+                        <KnowledgeImage post={post} sizes="72px" />
+                      </Link>
+                      <div>
+                        <h4 className="font-editorial text-sm leading-snug font-semibold">
+                          <Link
+                            href={`/knowledge/${post.slug}`}
+                            className="transition-opacity hover:opacity-60"
+                          >
+                            {post.title}
+                          </Link>
+                        </h4>
+                        <p className="mt-1 text-[11px] opacity-48">
+                          {readingTime(post.bodyText)} min read
+                        </p>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              ) : (
+                <p className="mt-4 border-t border-[color:rgb(9_41_68_/_12%)] pt-3 text-[11px] opacity-48">
+                  More Knowledge is on its way.
+                </p>
+              )}
+            </>
+          ) : (
+            <p className="mt-3 border-y border-[color:rgb(9_41_68_/_12%)] py-8 text-xs leading-5 opacity-50">
+              The first Knowledge piece is on its way.
+            </p>
+          )}
         </div>
       </section>
     </main>

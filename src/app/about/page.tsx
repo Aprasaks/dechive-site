@@ -62,16 +62,6 @@ const archives = [
     description: "매일 달라지는 AI의 중요한 변화",
     href: "/ai-update",
   },
-  {
-    title: "Practice",
-    description: "직접 만들고 결과를 확인하는 실습",
-    href: "/practice",
-  },
-  {
-    title: "Books",
-    description: "질문과 검증을 오래 남기는 책",
-    href: "/books",
-  },
 ];
 
 export const metadata: Metadata = {

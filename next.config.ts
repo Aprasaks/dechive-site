@@ -11,8 +11,6 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       { source: "/privacy-policy", destination: "/privacy", permanent: true },
-      { source: "/book", destination: "/books", permanent: true },
-      { source: "/book/:path*", destination: "/books", permanent: true },
       { source: "/lecture", destination: "/practice", permanent: true },
       {
         source: "/knowledge/training-vs-inference",
@@ -20,15 +18,6 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
     ];
-  },
-  images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "contents.kyobobook.co.kr",
-        pathname: "/sih/fit-in/**",
-      },
-    ],
   },
 };
 
