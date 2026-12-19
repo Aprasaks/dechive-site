@@ -14,6 +14,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
+import prettier from "prettier";
 import sharp from "sharp";
 
 const root = process.cwd();
@@ -346,11 +347,19 @@ aiUpdates.sort(byDate);
 
 // ---------- write ----------
 fs.mkdirSync(OUT, { recursive: true });
-const write = (f, v) =>
-  fs.writeFileSync(path.join(OUT, f), JSON.stringify(v) + "\n");
-write("knowledge.json", knowledge);
-write("ai-update.json", aiUpdates);
-write(
+// Write in the repo's Prettier style, so a run with no content change leaves git clean.
+const write = async (f, v) => {
+  const file = path.join(OUT, f);
+  const options = (await prettier.resolveConfig(file)) ?? {};
+  const text = await prettier.format(JSON.stringify(v), {
+    ...options,
+    filepath: file,
+  });
+  fs.writeFileSync(file, text);
+};
+await write("knowledge.json", knowledge);
+await write("ai-update.json", aiUpdates);
+await write(
   "categories.json",
   cats.map(({ slug, layer, title, description }) => ({
     slug,
