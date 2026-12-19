@@ -11,7 +11,7 @@ DECHIVE는 누구나 AI를 쉽게 이해하고 직접 사용해본 뒤, 그 결�
 ## Content
 
 Originals live only in the Obsidian vault: `플랫폼/dechive.dev/` — `글/` (published,
-`kind: knowledge | ai-update`), `초안/`, `media/`, `목록.md` (Knowledge categories).
+`kind: knowledge | ai-update`), `초안/`, `media/`, `분류 지도.md` (Knowledge categories and allowed tags; the build refuses a piece whose category or tags are not on the map).
 
 ```bash
 npm run content   # vault -> src/content/*.json + public/media/* (commit both)

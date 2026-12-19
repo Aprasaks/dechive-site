@@ -8,8 +8,29 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
-## AI Update 발행 시간
+## Content lives in Obsidian, not here
 
-- 사용자 요청(2026-10-16): 원고를 늦게 전달받아도 AI Update의 표시 시간은 항상 한국시간 낮 12:00입니다.
-- 원고의 기록 날짜를 유지하고 Sanity `publishedAt`을 해당 날짜의 `03:00:00.000Z`로 저장하세요. 원고에 날짜가 없으면 한국시간의 오늘 날짜를 사용하세요.
-- 공식 발표 일시와 조사 기준은 본문에서 별도로 보존하세요. Knowledge에는 이 규칙을 적용하지 않습니다.
+This repo holds code only. Every piece (Knowledge and AI Updates) is a markdown
+note in the Obsidian vault folder `플랫폼/dechive.dev` (iCloud:
+`~/Library/Mobile Documents/iCloud~md~obsidian/Documents/플랫폼/dechive.dev`).
+Read these before touching content:
+
+- `README.md` — what the site is, note properties, body syntax, publish flow.
+- `분류 지도.md` — the fixed Knowledge category map, allowed tags and boundary
+  rules. Every Knowledge piece names one category and at most three of its tags.
+- `번역 규칙.md` — how old Korean pieces are translated to English.
+
+Publish flow: note approved by the owner → `글/` → `npm run content` (writes
+`src/content/*.json` and `public/media/`) → check locally → commit and push
+(Vercel deploys main). `npm run content` refuses unknown categories or tags;
+fix the note, never the check. Do not add drafts, research or raw data to this
+repo.
+
+## AI Update publish time
+
+- Owner's rule (2026-10-16): an AI Update always shows 12:00 KST, even if the
+  manuscript arrives late.
+- Keep the manuscript's date and set the note's `published` to that date at
+  `03:00:00.000Z`. If the manuscript has no date, use today's date in KST.
+- Keep the official announcement time and research cut-off in the body. This
+  rule does not apply to Knowledge.
