@@ -277,6 +277,9 @@ const slugs = new Set();
 for (const name of fs.readdirSync(path.join(VAULT, "글")).sort()) {
   if (!name.endsWith(".md")) continue;
   const { meta, body } = readNote(path.join(VAULT, "글", name));
+  // Keys only need to be unique within a piece; counting per piece keeps every
+  // other piece's JSON unchanged when a note is added or renamed.
+  keyN = 0;
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(meta.slug ?? ""))
     throw Error(`bad slug in ${name}`);
   const k = `${meta.kind}:${meta.slug}`;

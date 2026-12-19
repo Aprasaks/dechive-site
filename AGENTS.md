@@ -20,11 +20,13 @@ Read these before touching content:
   rules. Every Knowledge piece names one category and at most three of its tags.
 - `번역 규칙.md` — how old Korean pieces are translated to English.
 
-Publish flow: note approved by the owner → `글/` → `npm run content` (writes
+Publish flow: draft in `초안/<slug>.md` → `npm run try-draft -- <draft>`
+(runs content, build and check on a copy of the vault, then restores the repo)
+→ note approved by the owner → `글/<slug>.md` → `npm run content` (writes
 `src/content/*.json` and `public/media/`) → check locally → commit and push
-(Vercel deploys main). `npm run content` refuses unknown categories or tags;
-fix the note, never the check. Do not add drafts, research or raw data to this
-repo.
+(Vercel deploys main). `npm run content` refuses unknown categories or tags
+and media names without `-<width>x<height>`; fix the note, never the check.
+Do not add drafts, research or raw data to this repo.
 
 ## AI Update publish time
 
