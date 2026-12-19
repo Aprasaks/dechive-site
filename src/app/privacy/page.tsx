@@ -52,6 +52,21 @@ const sections = [
           않는 통계로만 보여 줍니다.
         </p>
         <p>
+          더 자세한 이용 현황을 보기 위해 Google LLC의 Google 애널리틱스 4도
+          사용합니다. Google 애널리틱스는 쿠키를 이용해 방문한 페이지, 머문
+          시간, 기기·브라우저 종류, 대략적인 지역 같은 정보를 모으며, 이 정보는
+          Google의 해외 서버에서 처리될 수 있습니다. DECHIVE는 모인 통계만 보고
+          개인을 알아보지 않습니다. 원하지 않으면 브라우저에서 쿠키를 막거나{" "}
+          <a
+            href="https://tools.google.com/dlpage/gaoptout?hl=ko"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Google 애널리틱스 차단 부가기능
+          </a>
+          을 설치하면 됩니다.
+        </p>
+        <p>
           DECHIVE가 운영하는 사이트(dechive.dev, dechive.wiki, dechive.app,
           letter.dechive.app, 군산.com)는 하루 방문자 수를 세기 위해 같은 방문
           기록 스크립트(dechive.dev/t.js)를 씁니다. 방문한 페이지 주소와 들어온
@@ -189,6 +204,10 @@ const sections = [
           통해 접수할 수 있습니다. 요청 내용은 본인 확인이 필요한 범위에서 관련
           법령에 따라 처리합니다.
         </p>
+        <p>
+          운영: Dechive AI Center (사업자등록번호 170-09-03667) · 개인정보
+          보호책임자: 윤강혁
+        </p>
       </>
     ),
   },
@@ -201,7 +220,7 @@ export default function PrivacyPage() {
       title="개인정보처리방침"
       englishTitle="Privacy Policy"
       description="DECHIVE는 이용자의 정보를 필요한 범위에서만 다루며, 쿠키와 광고 데이터가 어떻게 사용되는지 투명하게 설명합니다."
-      effectiveDate="2026.09.15"
+      effectiveDate="2026.12.19"
       sections={sections}
       relatedLinks={[
         {

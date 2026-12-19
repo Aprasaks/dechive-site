@@ -1,3 +1,4 @@
+import Script from "next/script";
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 
@@ -40,6 +41,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Analytics />
         {/* DECHIVE 사이트 공통 방문 기록 (2026-12-05, 쿠키·IP 저장 없음) */}
         <script src="/t.js" defer />
+        {/* Google Analytics 4 (dechive.dev property), described at /privacy */}
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-Y08SJBLW8G"
+          strategy="afterInteractive"
+        />
+        <Script id="ga4" strategy="afterInteractive">
+          {`if(!/^(localhost|127\\.)/.test(location.hostname)){window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-Y08SJBLW8G');}`}
+        </Script>
       </body>
     </html>
   );
