@@ -5,69 +5,68 @@ const principles = [
   {
     number: "01",
     english: "CREATE",
-    title: "AI로 더 빠르게 만듭니다",
+    title: "AI does the heavy lifting",
     description:
-      "아이디어를 글과 이미지, 코드와 결과물로 옮기는 과정에서 AI를 적극적으로 활용합니다.",
+      "We use AI to research, draft, and make the images and code that go into each piece.",
   },
   {
     number: "02",
     english: "VERIFY",
-    title: "사람이 끝까지 확인합니다",
+    title: "A person checks to the end",
     description:
-      "그럴듯한 답에 멈추지 않고 출처와 맥락, 결과와 한계를 사람이 직접 살펴봅니다.",
+      "We don't stop at a plausible answer. Sources, context, results, and limits are checked by a person.",
   },
   {
     number: "03",
     english: "ARCHIVE",
-    title: "배운 것을 지식으로 남깁니다",
+    title: "What we check stays findable",
     description:
-      "확인한 내용과 직접 해본 경험을 흩어두지 않고 다시 꺼내 쓸 수 있도록 차곡차곡 기록합니다.",
+      "Checked work is kept as a record, at a stable address, so it can be found and used again.",
   },
 ];
 
-const learningSteps = [
+const steps = [
   {
     number: "01",
-    title: "쉽게 이해하고",
-    description:
-      "어려운 AI와 데이터 개념을 누구나 이해할 수 있는 언어로 풉니다.",
+    title: "Draft",
+    description: "AI drafts from official sources and first-hand material.",
   },
   {
     number: "02",
-    title: "직접 해보고",
+    title: "Check",
     description:
-      "읽는 데서 끝내지 않고 작은 실습과 프로젝트로 직접 확인합니다.",
+      "Claims are checked against their sources. What can't be confirmed is left out.",
   },
   {
     number: "03",
-    title: "다시 설명하고",
-    description: "배운 것을 자신의 언어로 정리하며 진짜 내 지식으로 만듭니다.",
+    title: "Approve",
+    description: "Nothing is published until a person approves it.",
   },
   {
     number: "04",
-    title: "함께 쌓아갑니다",
+    title: "Keep",
     description:
-      "각자의 질문과 검증 경험이 다음 사람을 위한 지식이 되게 합니다.",
+      "Published pieces keep their address. Corrections are made in place.",
   },
 ];
 
 const archives = [
   {
-    title: "Knowledge",
-    description: "오래 남겨야 할 개념과 생각",
-    href: "/knowledge",
+    title: "AI Updates",
+    description: "What changed in AI, and how to use it",
+    href: "/ai-update",
   },
   {
-    title: "AI Update",
-    description: "매일 달라지는 AI의 중요한 변화",
-    href: "/ai-update",
+    title: "Knowledge",
+    description: "The concepts behind it, explained step by step",
+    href: "/knowledge",
   },
 ];
 
 export const metadata: Metadata = {
   title: "About | DECHIVE",
   description:
-    "AI는 만들고 인간은 검증합니다. 누구나 AI를 쉽게 배우고 직접 확인하며 지식을 함께 쌓는 DECHIVE를 소개합니다.",
+    "AI creates. Humans verify. DECHIVE records what changes in AI, how to use it, and the knowledge behind it, each piece checked by a person before it is published.",
 };
 
 function NumberedHeading({
@@ -89,7 +88,10 @@ function NumberedHeading({
 
 export default function AboutPage() {
   return (
-    <main className="mx-auto w-full max-w-[1440px] px-5 pt-4 pb-8 text-[var(--navy)] sm:px-7 lg:px-10 xl:px-12">
+    <main
+      lang="en"
+      className="mx-auto w-full max-w-[1440px] px-5 pt-4 pb-8 text-[var(--navy)] sm:px-7 lg:px-10 xl:px-12"
+    >
       <section className="grid gap-7 border-b border-[color:rgb(9_41_68_/_18%)] py-7 lg:grid-cols-[minmax(0,0.58fr)_minmax(360px,0.42fr)] lg:items-stretch lg:gap-12 lg:py-9">
         <div className="flex flex-col justify-center">
           <div className="flex items-center gap-4 text-[11px] tracking-[0.12em]">
@@ -99,14 +101,15 @@ export default function AboutPage() {
           </div>
 
           <h1 className="font-editorial mt-5 text-[2.45rem] leading-[1.16] font-semibold tracking-[-0.05em] sm:text-5xl lg:text-[3.25rem]">
-            AI는 만들고,
+            AI creates.
             <br />
-            인간은 검증합니다.
+            Humans verify.
           </h1>
           <p className="mt-5 max-w-2xl text-sm leading-7 opacity-68 sm:text-[15px]">
-            DECHIVE는 누구나 AI를 쉽게 이해하고 사용할 수 있도록 지식을
-            정리합니다. AI가 만들어낸 가능성을 사람이 직접 확인하고, 배운 것과
-            해본 것을 함께 쌓아 더 나은 질문으로 이어갑니다.
+            DECHIVE is an independent publication by Dechive AI Center, based in
+            Korea. We record what changes in AI, how to use it, and the
+            knowledge behind it. AI helps make every piece; a person checks
+            every piece before it is published.
           </p>
         </div>
 
@@ -138,16 +141,16 @@ export default function AboutPage() {
               </div>
             </div>
             <p className="font-editorial mt-7 text-center text-base leading-7 text-[var(--terracotta)]">
-              만들 수 있다는 가능성을,
+              From what can be made,
               <br />
-              믿을 수 있는 지식으로.
+              to what can be trusted.
             </p>
           </div>
         </div>
       </section>
 
       <section className="border-b border-[color:rgb(9_41_68_/_14%)] py-6">
-        <NumberedHeading number="01">DECHIVE가 믿는 것</NumberedHeading>
+        <NumberedHeading number="01">What we hold to</NumberedHeading>
         <div className="mt-5 grid gap-3 sm:pl-9 md:grid-cols-3">
           {principles.map((principle) => (
             <article
@@ -174,11 +177,9 @@ export default function AboutPage() {
       </section>
 
       <section className="border-b border-[color:rgb(9_41_68_/_14%)] py-6">
-        <NumberedHeading number="02">
-          누구나 AI를 쉽게 사용하기까지
-        </NumberedHeading>
+        <NumberedHeading number="02">How a piece is made</NumberedHeading>
         <div className="mt-5 divide-y divide-[color:rgb(9_41_68_/_12%)] border-y border-[color:rgb(9_41_68_/_14%)] sm:ml-9 lg:grid lg:grid-cols-4 lg:divide-x lg:divide-y-0">
-          {learningSteps.map((step) => (
+          {steps.map((step) => (
             <article key={step.number} className="px-4 py-5 lg:px-5">
               <span className="font-editorial text-sm text-[var(--terracotta)]">
                 {step.number}
@@ -195,7 +196,7 @@ export default function AboutPage() {
       </section>
 
       <section className="border-b border-[color:rgb(9_41_68_/_14%)] py-6">
-        <NumberedHeading number="03">모든 지식을 한곳에</NumberedHeading>
+        <NumberedHeading number="03">What you will find</NumberedHeading>
         <div className="mt-5 grid gap-0 border-y border-[color:rgb(9_41_68_/_14%)] sm:ml-9 md:grid-cols-2 xl:grid-cols-4 xl:divide-x xl:divide-[color:rgb(9_41_68_/_12%)]">
           {archives.map((archive) => (
             <Link
@@ -225,22 +226,25 @@ export default function AboutPage() {
       <section className="grid gap-6 py-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
         <div>
           <p className="text-[10px] font-bold tracking-[0.2em] text-[var(--terracotta)]">
-            LEARN · VERIFY · ARCHIVE
+            A NOTE ON LANGUAGE
           </p>
           <h2 className="font-editorial mt-3 text-2xl leading-snug font-semibold sm:text-3xl">
-            같이 배우고, 같이 확인하고,
-            <br className="sm:hidden" /> 같이 쌓아갑니다.
+            Most pieces are in Korean for now.
           </h2>
           <p className="mt-3 max-w-2xl text-xs leading-6 opacity-62 sm:text-[13px]">
-            정답을 대신 말해주는 곳이 아니라, 더 좋은 질문을 발견하고 직접
-            확인할 수 있도록 돕는 지식 아카이브가 되겠습니다.
+            New pieces are written in English, and older ones are being
+            translated one by one at the same address. Questions or corrections:{" "}
+            <Link href="/contact" className="underline underline-offset-2">
+              contact us
+            </Link>
+            .
           </p>
         </div>
         <Link
           href="/knowledge"
           className="inline-flex h-10 w-fit items-center border border-[var(--terracotta)] px-5 text-xs font-semibold text-[var(--terracotta)] transition-colors hover:bg-[var(--terracotta)] hover:text-[#fffaf2]"
         >
-          지식 둘러보기 →
+          Browse Knowledge →
         </Link>
       </section>
     </main>
