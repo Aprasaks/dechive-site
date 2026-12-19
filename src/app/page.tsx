@@ -11,6 +11,7 @@ import {
 import { getAiUpdates } from "@/lib/content/ai-update";
 import { getKnowledgePosts } from "@/lib/content/knowledge";
 import { knowledgeImageUrl } from "@/lib/content/image";
+import { pieceLang } from "@/lib/content/lang";
 import type { KnowledgeSummary } from "@/lib/content/types";
 
 export const metadata: Metadata = {
@@ -104,7 +105,10 @@ export default async function Home() {
             </time>
           </div>
 
-          <h1 className="font-editorial break-keep" lang="ko">
+          <h1
+            className="font-editorial break-keep"
+            lang={pieceLang(featuredKnowledge?.title ?? "")}
+          >
             <span className="block text-[2rem] leading-[1.18] font-semibold tracking-[-0.035em] text-balance sm:text-[2.2rem] lg:text-[2.45rem]">
               {headline}
             </span>
@@ -114,7 +118,10 @@ export default async function Home() {
               </span>
             ) : null}
           </h1>
-          <p className="mt-4 max-w-[35rem] text-[15px] leading-7 opacity-72 sm:text-base">
+          <p
+            className="mt-4 max-w-[35rem] text-[15px] leading-7 opacity-72 sm:text-base"
+            lang={pieceLang(featuredKnowledge?.title ?? "")}
+          >
             {featuredKnowledge?.summary}
           </p>
           <Link
@@ -180,7 +187,7 @@ export default async function Home() {
                   >
                     {formatUpdateDate(update.publishedAt)}
                   </time>
-                  <div>
+                  <div lang={pieceLang(update.title)}>
                     <h3 className="font-editorial text-sm leading-snug font-semibold">
                       <Link
                         href={`/ai-update/${update.slug}`}
@@ -225,7 +232,10 @@ export default async function Home() {
                   sizes="(min-width: 1024px) 31vw, 100vw"
                 />
               </Link>
-              <h3 className="font-editorial mt-3 text-lg font-semibold">
+              <h3
+                className="font-editorial mt-3 text-lg font-semibold"
+                lang={pieceLang(columnKnowledge.title)}
+              >
                 <Link
                   href={`/knowledge/${columnKnowledge.slug}`}
                   className="transition-opacity hover:opacity-60"
@@ -233,7 +243,10 @@ export default async function Home() {
                   {columnKnowledge.title}
                 </Link>
               </h3>
-              <p className="mt-1 text-xs leading-5 opacity-62">
+              <p
+                className="mt-1 text-xs leading-5 opacity-62"
+                lang={pieceLang(columnKnowledge.title)}
+              >
                 {columnKnowledge.summary}
               </p>
               <p className="mt-1.5 text-xs opacity-48">
@@ -255,7 +268,10 @@ export default async function Home() {
                         <KnowledgeImage post={post} sizes="72px" />
                       </Link>
                       <div>
-                        <h4 className="font-editorial text-sm leading-snug font-semibold">
+                        <h4
+                          className="font-editorial text-sm leading-snug font-semibold"
+                          lang={pieceLang(post.title)}
+                        >
                           <Link
                             href={`/knowledge/${post.slug}`}
                             className="transition-opacity hover:opacity-60"
