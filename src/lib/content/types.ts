@@ -55,7 +55,12 @@ export type KnowledgeSummary = {
   slug: string;
   publishedAt: string;
   updatedAt: string;
+  /** Display name of the category from the vault's 분류 지도. */
   category?: string;
+  categorySlug?: string;
+  /** foundations = ordered course; topics = standalone pieces. */
+  layer?: "foundations" | "topics";
+  tags: string[];
   keywords: string[];
   thumbnail: KnowledgeImage;
   bodyText: string;

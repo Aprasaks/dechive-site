@@ -1,8 +1,9 @@
 import codes from "@/data/knowledge-codes.json";
 import type { KnowledgeSummary } from "@/lib/content/types";
 
-// 2026-12-04 이어 읽기: Knowledge는 K01-01 → K01-02처럼 순서가 있는 커리큘럼이다.
-// 옛 글은 고유 slug라 코드표(knowledge-codes.json)로, 새 글은 slug(knowledge-k03-12) 자체에서 코드를 읽는다.
+// Foundations pieces carry a course code (K01-01 …). Older pieces have their
+// own slugs, so the code comes from knowledge-codes.json; newer ones carry it in
+// the slug itself (knowledge-k03-12).
 const slugCodes: Record<string, string> = codes;
 
 export function knowledgeCode(slug: string): string | null {
@@ -12,7 +13,7 @@ export function knowledgeCode(slug: string): string | null {
 }
 
 function orderKey(post: KnowledgeSummary): string {
-  // 코드가 없는 글은 맨 뒤, 발행 순
+  // Course pieces without a code go last in their course, by publish date.
   return knowledgeCode(post.slug) ?? "Z" + post.publishedAt;
 }
 
@@ -22,31 +23,46 @@ export type KnowledgeNeighbors = {
   related: KnowledgeSummary[];
 };
 
+// Foundations is one ordered course (K01 → K02 → K03), so Previous / Next walk
+// it in code order. Topic pieces stand alone: no Previous / Next, only the
+// nearest pieces (by date) from the same category.
 export function knowledgeNeighbors(
   posts: KnowledgeSummary[],
   slug: string,
   relatedCount = 3,
 ): KnowledgeNeighbors {
-  const ordered = [...posts].sort((a, b) =>
-    orderKey(a).localeCompare(orderKey(b)),
-  );
-  const index = ordered.findIndex((post) => post.slug === slug);
-  if (index < 0) return { previous: null, next: null, related: [] };
-  const current = ordered[index];
-  const previous = index > 0 ? ordered[index - 1] : null;
-  const next = index < ordered.length - 1 ? ordered[index + 1] : null;
-  const taken = new Set([slug, previous?.slug, next?.slug]);
-  // 같은 분야에서 순서가 가까운 글부터
-  const related = ordered
-    .map((post, i) => ({ post, distance: Math.abs(i - index) }))
+  const current = posts.find((post) => post.slug === slug);
+  if (!current) return { previous: null, next: null, related: [] };
+
+  if (current.layer === "foundations") {
+    const course = posts
+      .filter((post) => post.layer === "foundations")
+      .sort((a, b) => orderKey(a).localeCompare(orderKey(b)));
+    const index = course.findIndex((post) => post.slug === slug);
+    return {
+      previous: index > 0 ? course[index - 1] : null,
+      next: index < course.length - 1 ? course[index + 1] : null,
+      related: [],
+    };
+  }
+
+  const time = (post: KnowledgeSummary) => Date.parse(post.publishedAt);
+  const related = posts
     .filter(
-      ({ post }) =>
-        !taken.has(post.slug) &&
-        current.category &&
-        post.category === current.category,
+      (post) =>
+        post.slug !== slug &&
+        current.categorySlug &&
+        post.categorySlug === current.categorySlug,
     )
-    .sort((a, b) => a.distance - b.distance)
-    .slice(0, relatedCount)
-    .map(({ post }) => post);
-  return { previous, next, related };
+    .sort(
+      (a, b) =>
+        Math.abs(time(a) - time(current)) - Math.abs(time(b) - time(current)),
+    )
+    .slice(0, relatedCount);
+  return { previous: null, next: null, related };
+}
+
+/** Course pieces in reading order (for the Knowledge index). */
+export function sortByCourseOrder(posts: KnowledgeSummary[]) {
+  return [...posts].sort((a, b) => orderKey(a).localeCompare(orderKey(b)));
 }

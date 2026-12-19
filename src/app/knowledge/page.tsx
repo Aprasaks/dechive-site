@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
+import { formatPublishedDate, splitKnowledgeTitle } from "@/lib/knowledge";
 import {
-  formatPublishedDate,
-  readingTime,
-  splitKnowledgeTitle,
-} from "@/lib/knowledge";
-import { getKnowledgePosts } from "@/lib/content/knowledge";
+  getKnowledgePosts,
+  knowledgeCategories,
+} from "@/lib/content/knowledge";
+import { pieceLang } from "@/lib/content/lang";
+import { knowledgeCode, sortByCourseOrder } from "@/lib/knowledge-order";
 import { knowledgeImageUrl } from "@/lib/content/image";
 import type { KnowledgeSummary } from "@/lib/content/types";
 
@@ -45,7 +46,7 @@ function KnowledgeImage({
 
 export default async function KnowledgePage() {
   const posts = await getKnowledgePosts();
-  const [featured, ...latest] = posts;
+  const [featured] = posts;
 
   if (!featured) {
     return (
@@ -111,60 +112,87 @@ export default async function KnowledgePage() {
         </Link>
       </section>
 
-      <section className="py-6">
-        <h2 className="text-sm font-bold tracking-[0.24em] sm:text-base">
-          LATEST KNOWLEDGE
-        </h2>
+      <nav
+        aria-label="Knowledge sections"
+        className="flex flex-wrap gap-x-5 gap-y-2 border-b border-[color:rgb(9_41_68_/_14%)] py-4 text-xs"
+      >
+        {knowledgeCategories.map((category) => (
+          <a
+            key={category.slug}
+            href={`#${category.slug}`}
+            className="transition-colors hover:text-[var(--terracotta)]"
+          >
+            {category.title}{" "}
+            <span className="opacity-45">
+              {posts.filter((p) => p.categorySlug === category.slug).length}
+            </span>
+          </a>
+        ))}
+      </nav>
 
-        {latest.length > 0 ? (
-          <div className="mt-4 divide-y divide-[color:rgb(9_41_68_/_14%)] border-y border-[color:rgb(9_41_68_/_16%)]">
-            {latest.map((post) => (
-              <article
-                key={post._id}
-                className="grid gap-4 py-5 sm:grid-cols-[minmax(180px,0.34fr)_minmax(0,0.66fr)] sm:items-center sm:gap-6 lg:grid-cols-[minmax(260px,0.3fr)_minmax(0,0.7fr)] lg:gap-8"
-              >
-                <Link
-                  href={`/knowledge/${post.slug}`}
-                  className="relative block aspect-[16/9] overflow-hidden border border-[color:rgb(9_41_68_/_14%)] bg-[var(--background)]"
-                  aria-label={`Read: ${post.title}`}
-                >
-                  <KnowledgeImage post={post} />
-                </Link>
-
-                <div className="min-w-0">
-                  <div className="flex items-center gap-3 text-[11px] tracking-[0.06em]">
-                    <span className="font-bold text-[var(--terracotta)]">
-                      {post.category?.toUpperCase() ?? "KNOWLEDGE"}
-                    </span>
-                    <span className="h-px w-4 bg-[var(--terracotta)] opacity-60" />
-                    <time className="opacity-48" dateTime={post.publishedAt}>
-                      {formatPublishedDate(post.publishedAt)}
-                    </time>
-                  </div>
-                  <h3 className="font-editorial mt-2 text-xl leading-snug font-semibold sm:text-[1.35rem]">
-                    <Link
-                      href={`/knowledge/${post.slug}`}
-                      className="transition-opacity hover:opacity-60"
-                    >
-                      {post.title}
-                    </Link>
-                  </h3>
-                  <p className="mt-1.5 max-w-3xl text-xs leading-5 opacity-62 sm:text-[13px]">
-                    {post.summary}
-                  </p>
-                  <p className="mt-2 text-[11px] opacity-48">
-                    {readingTime(post.bodyText)} min read
-                  </p>
-                </div>
-              </article>
-            ))}
-          </div>
-        ) : (
-          <p className="mt-4 border-y border-[color:rgb(9_41_68_/_16%)] py-8 text-sm opacity-55">
-            More Knowledge is on its way.
+      {(["foundations", "topics"] as const).map((layer) => (
+        <section
+          key={layer}
+          className="border-b border-[color:rgb(9_41_68_/_14%)] py-7 last:border-b-0"
+        >
+          <h2 className="text-sm font-bold tracking-[0.24em] sm:text-base">
+            {layer === "foundations" ? "FOUNDATIONS" : "TOPICS"}
+          </h2>
+          <p className="mt-2 max-w-2xl text-xs leading-5 opacity-60 sm:text-[13px]">
+            {layer === "foundations"
+              ? "A course to read in order, from what AI is to how machine learning works."
+              : "Standalone pieces on what is happening in AI, grouped by subject. Newest first."}
           </p>
-        )}
-      </section>
+          <div className="mt-5 grid gap-x-10 gap-y-8 lg:grid-cols-2">
+            {knowledgeCategories
+              .filter((category) => category.layer === layer)
+              .map((category) => {
+                const inCategory = posts.filter(
+                  (p) => p.categorySlug === category.slug,
+                );
+                const items =
+                  layer === "foundations"
+                    ? sortByCourseOrder(inCategory)
+                    : inCategory;
+                return (
+                  <section
+                    key={category.slug}
+                    id={category.slug}
+                    className="scroll-mt-20"
+                  >
+                    <h3 className="font-editorial text-xl font-semibold">
+                      {category.title}{" "}
+                      <span className="text-sm font-normal opacity-45">
+                        {items.length}
+                      </span>
+                    </h3>
+                    <p className="mt-1 text-xs leading-5 opacity-58">
+                      {category.description}
+                    </p>
+                    <ol className="mt-3 divide-y divide-[color:rgb(9_41_68_/_11%)] border-y border-[color:rgb(9_41_68_/_14%)]">
+                      {items.map((post) => (
+                        <li key={post._id}>
+                          <Link
+                            href={`/knowledge/${post.slug}`}
+                            lang={pieceLang(post.title)}
+                            className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-4 py-2.5 text-sm leading-6 transition-colors hover:text-[var(--terracotta)]"
+                          >
+                            <span className="break-keep">{post.title}</span>
+                            <span className="text-[11px] whitespace-nowrap opacity-45">
+                              {layer === "foundations"
+                                ? (knowledgeCode(post.slug) ?? "")
+                                : formatPublishedDate(post.publishedAt)}
+                            </span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ol>
+                  </section>
+                );
+              })}
+          </div>
+        </section>
+      ))}
     </main>
   );
 }

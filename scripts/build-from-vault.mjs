@@ -4,8 +4,8 @@
 //   node scripts/build-from-vault.mjs          write src/content/*.json + public/media/*
 //   DECHIVE_DEV_VAULT=<dir> overrides the vault folder (플랫폼/dechive.dev).
 //
-// Vault layout: 글/*.md (published; `kind: knowledge | ai-update`), media/, 목록.md
-// (Knowledge categories). 초안/ and 조사 기록/ are never read.
+// Vault layout: 글/*.md (published; `kind: knowledge | ai-update`), media/, 분류 지도.md
+// (Knowledge categories and allowed tags, in its ```json block). 초안/ and 조사 기록/ are never read.
 // Body markdown is a small fixed subset (paragraph, ##/###, >, -/1. lists, tables,
 // images with a title caption, "Table: caption" above a table, ``` code, **strong**, *em*, `code`, [link](url)),
 // turned back into the Portable Text blocks the page components render.
@@ -265,9 +265,10 @@ function imageField(meta, type = "image") {
 }
 
 // ---------- read vault ----------
-const catsMd = fs.readFileSync(path.join(VAULT, "목록.md"), "utf8");
-const cats = JSON.parse(catsMd.match(/```json\n([\s\S]*?)\n```/)[1]);
-const catTitle = Object.fromEntries(cats.map((c) => [c.slug, c.title]));
+const mapMd = fs.readFileSync(path.join(VAULT, "분류 지도.md"), "utf8");
+const cats = JSON.parse(mapMd.match(/```json\n([\s\S]*?)\n```/)[1]);
+const catBySlug = Object.fromEntries(cats.map((c) => [c.slug, c]));
+const problems = [];
 
 const knowledge = [];
 const aiUpdates = [];
@@ -290,11 +291,26 @@ for (const name of fs.readdirSync(path.join(VAULT, "글")).sort()) {
   };
   if (meta.kind === "knowledge") {
     const blocks = parseBody(body, mediaRef, "bodyImage");
-    if (!catTitle[meta.category])
-      throw Error(`unknown category ${meta.category} in ${name}`);
+    // Every piece sits in exactly one category from the map, with at most
+    // three of that category's tags. Anything else stops the build.
+    const cat = catBySlug[meta.category];
+    const tags = meta.tags ?? [];
+    if (!cat)
+      problems.push(
+        `${name}: category "${meta.category ?? ""}" is not in the map`,
+      );
+    else {
+      if (tags.length > 3) problems.push(`${name}: more than 3 tags`);
+      for (const t of tags)
+        if (!cat.tags.includes(t))
+          problems.push(`${name}: tag "${t}" is not allowed in ${cat.slug}`);
+    }
     knowledge.push({
       ...common,
-      category: catTitle[meta.category],
+      category: cat?.title,
+      categorySlug: cat?.slug,
+      layer: cat?.layer,
+      tags,
       keywords: meta.keywords ?? [],
       thumbnail: imageField(meta),
       bodyText: `${ptText(blocks)} ${tableText(blocks)}`,
@@ -317,6 +333,12 @@ for (const name of fs.readdirSync(path.join(VAULT, "글")).sort()) {
     });
   } else throw Error(`unknown kind in ${name}`);
 }
+if (problems.length) {
+  console.error(
+    `Not published — fix these in the vault:\n- ${problems.join("\n- ")}`,
+  );
+  process.exit(1);
+}
 const byDate = (a, b) =>
   b.publishedAt.localeCompare(a.publishedAt) || a.slug.localeCompare(b.slug);
 knowledge.sort(byDate);
@@ -328,6 +350,15 @@ const write = (f, v) =>
   fs.writeFileSync(path.join(OUT, f), JSON.stringify(v) + "\n");
 write("knowledge.json", knowledge);
 write("ai-update.json", aiUpdates);
+write(
+  "categories.json",
+  cats.map(({ slug, layer, title, description }) => ({
+    slug,
+    layer,
+    title,
+    description,
+  })),
+);
 
 // Each image: <stem>-640.webp (cards), <stem>-1600.webp (pages), <stem>-og.jpg (1200x630 share).
 fs.mkdirSync(MEDIA_OUT, { recursive: true });
