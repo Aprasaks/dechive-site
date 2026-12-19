@@ -213,7 +213,7 @@ const sections = [
         </p>
         <p>
           Operator: Dechive AI Center (Business Registration No. 170-09-03667) ·
-          Privacy officer: <span lang="ko">윤강혁</span>
+          Privacy officer: YOON KANGHYEOK
         </p>
       </>
     ),
