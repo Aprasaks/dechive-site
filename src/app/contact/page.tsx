@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 
 const inquiryTypes = [
   {
@@ -32,11 +33,12 @@ const contactDetails = [
   },
 ];
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact | DECHIVE",
   description:
     "Contact DECHIVE for corrections, questions about a piece, or work on AI tools and workflows.",
-};
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (

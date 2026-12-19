@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { pageMetadata } from "@/lib/seo";
 
 const principles = [
   {
@@ -63,11 +64,12 @@ const archives = [
   },
 ];
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About | DECHIVE",
   description:
     "AI creates. Humans verify. DECHIVE records what changes in AI, how to use it, and the knowledge behind it, each piece checked by a person before it is published.",
-};
+  path: "/about",
+});
 
 function NumberedHeading({
   number,

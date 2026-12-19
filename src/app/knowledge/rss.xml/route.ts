@@ -37,7 +37,7 @@ export async function GET() {
     "<title>DECHIVE Knowledge</title>",
     `<link>${SITE_ORIGIN}/knowledge</link>`,
     "<description>The concepts behind AI, explained step by step</description>",
-    "<language>ko</language>",
+    "<language>en</language>",
     `<lastBuildDate>${new Date(lastBuildDate).toUTCString()}</lastBuildDate>`,
     items,
     "</channel>",

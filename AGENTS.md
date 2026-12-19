@@ -19,12 +19,14 @@ Read these before touching content:
 - `분류 지도.md` — the fixed Knowledge category map, allowed tags and boundary
   rules. Every Knowledge piece names one category and at most three of its tags.
 - `번역 규칙.md` — how old Korean pieces are translated to English.
+- `검색 노출.md` — SEO/AEO/GEO state, the ordered to-do list, and how to write
+  pieces for search and AI answers.
 
 Publish flow: draft in `초안/<slug>.md` → `npm run try-draft -- <draft>`
 (runs content, build and check on a copy of the vault, then restores the repo)
 → note approved by the owner → `글/<slug>.md` → `npm run content` (writes
 `src/content/*.json` and `public/media/`) → check locally → commit and push
-(Vercel deploys main). `npm run content` refuses unknown categories or tags
+(Vercel deploys main) → `node scripts/indexnow.mjs <new urls>`. `npm run content` refuses unknown categories or tags
 and media names without `-<width>x<height>`; fix the note, never the check.
 Do not add drafts, research or raw data to this repo.
 

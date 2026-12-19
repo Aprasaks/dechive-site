@@ -5,14 +5,20 @@ import { Analytics } from "@vercel/analytics/next";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { body, editorial, handwriting } from "@/lib/fonts";
+import {
+  DEFAULT_SHARE_IMAGE,
+  ogBase,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_URL,
+} from "@/lib/seo";
 
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://dechive.dev"),
-  title: "DECHIVE",
-  description:
-    "AI creates. Humans verify. What changes in AI, how to use it, and the knowledge behind it.",
+  metadataBase: new URL(SITE_URL),
+  title: SITE_NAME,
+  description: SITE_DESCRIPTION,
   alternates: {
     types: {
       "application/rss+xml": [
@@ -21,7 +27,8 @@ export const metadata: Metadata = {
       ],
     },
   },
-  openGraph: { siteName: "DECHIVE", locale: "en_US" },
+  openGraph: { ...ogBase, type: "website", images: [DEFAULT_SHARE_IMAGE] },
+  twitter: { card: "summary_large_image", images: [DEFAULT_SHARE_IMAGE.url] },
   other: { "google-adsense-account": "ca-pub-4611005224374273" },
 };
 

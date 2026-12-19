@@ -13,10 +13,24 @@ import { getKnowledgePosts } from "@/lib/content/knowledge";
 import { knowledgeImageUrl } from "@/lib/content/image";
 import { pieceLang } from "@/lib/content/lang";
 import type { KnowledgeSummary } from "@/lib/content/types";
+import {
+  jsonLdScript,
+  pageMetadata,
+  SITE_DESCRIPTION,
+  website,
+} from "@/lib/seo";
+
+const home = pageMetadata({
+  title: "DECHIVE — AI creates. Humans verify.",
+  description: SITE_DESCRIPTION,
+  path: "/",
+});
 
 export const metadata: Metadata = {
+  ...home,
+  title: { absolute: "DECHIVE — AI creates. Humans verify." },
   alternates: {
-    canonical: "/",
+    ...home.alternates,
     types: {
       "application/rss+xml": [
         { url: "/knowledge/rss.xml", title: "DECHIVE Knowledge" },
@@ -75,6 +89,10 @@ export default async function Home() {
 
   return (
     <main className="mx-auto w-full max-w-[1440px] px-5 pt-4 pb-8 text-[var(--navy)] sm:px-7 lg:px-10 xl:px-12">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdScript(website) }}
+      />
       <section className="border-b border-[color:rgb(9_41_68_/_18%)] py-6 sm:py-8">
         <p className="text-[11px] font-bold tracking-[0.22em] text-[var(--terracotta)]">
           INDEPENDENT RESEARCH &amp; ENGINEERING

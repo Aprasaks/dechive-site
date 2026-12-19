@@ -37,7 +37,7 @@ export async function GET() {
     "<title>DECHIVE AI Update</title>",
     `<link>${SITE_ORIGIN}/ai-update</link>`,
     "<description>What changed in AI and what you can do with it</description>",
-    "<language>ko</language>",
+    "<language>en</language>",
     `<lastBuildDate>${new Date(lastBuildDate).toUTCString()}</lastBuildDate>`,
     items,
     "</channel>",

@@ -10,13 +10,19 @@ import {
 import { getAiUpdates } from "@/lib/content/ai-update";
 import { knowledgeImageUrl } from "@/lib/content/image";
 import type { AiUpdateSummary } from "@/lib/content/types";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+const page = pageMetadata({
   title: "AI Updates | DECHIVE",
   description:
     "What changed in AI and what you can do with it, checked by a person before it is published.",
+  path: "/ai-update",
+});
+
+export const metadata: Metadata = {
+  ...page,
   alternates: {
-    canonical: "/ai-update",
+    ...page.alternates,
     types: { "application/rss+xml": "/ai-update/rss.xml" },
   },
 };

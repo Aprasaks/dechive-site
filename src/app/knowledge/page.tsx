@@ -11,16 +11,20 @@ import { pieceLang } from "@/lib/content/lang";
 import { knowledgeCode, sortByCourseOrder } from "@/lib/knowledge-order";
 import { knowledgeImageUrl } from "@/lib/content/image";
 import type { KnowledgeSummary } from "@/lib/content/types";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+const page = pageMetadata({
   title: "Knowledge | DECHIVE",
   description:
     "The concepts behind AI, explained step by step and checked by a person before they are published.",
+  path: "/knowledge",
+});
+
+export const metadata: Metadata = {
+  ...page,
   alternates: {
-    canonical: "/knowledge",
-    types: {
-      "application/rss+xml": "/knowledge/rss.xml",
-    },
+    ...page.alternates,
+    types: { "application/rss+xml": "/knowledge/rss.xml" },
   },
 };
 

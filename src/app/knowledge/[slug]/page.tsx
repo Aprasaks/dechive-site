@@ -13,6 +13,13 @@ import { knowledgeNeighbors } from "@/lib/knowledge-order";
 import { getKnowledgePost, getKnowledgePosts } from "@/lib/content/knowledge";
 import { pieceLang } from "@/lib/content/lang";
 import { knowledgeImageUrl } from "@/lib/content/image";
+import {
+  articleLd,
+  breadcrumbs,
+  jsonLdScript,
+  laterDate,
+  ogBase,
+} from "@/lib/seo";
 
 type KnowledgePageProps = {
   params: Promise<{ slug: string }>;
@@ -42,12 +49,20 @@ export async function generateMetadata({
     keywords: post.keywords,
     alternates: { canonical: `/knowledge/${post.slug}` },
     openGraph: {
+      ...ogBase,
       type: "article",
       title: post.title,
       description: post.summary,
+      url: `/knowledge/${post.slug}`,
       publishedTime: post.publishedAt,
-      images: [{ url: image, alt: post.thumbnail.alt }],
+      modifiedTime: laterDate(post.publishedAt, post.updatedAt),
+      section: post.category,
+      tags: post.keywords,
+      images: [
+        { url: image, width: 1200, height: 630, alt: post.thumbnail.alt },
+      ],
     },
+    twitter: { card: "summary_large_image", images: [image] },
   };
 }
 
@@ -67,21 +82,29 @@ export default async function KnowledgeDetailPage({
     post.slug,
   );
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: post.title,
-    description: post.summary,
-    datePublished: post.publishedAt,
-    dateModified: post.publishedAt,
-    image: knowledgeImageUrl(post.thumbnail, 1200, 630),
-    mainEntityOfPage: `https://dechive.dev/knowledge/${post.slug}`,
-    inLanguage: "ko",
-    keywords: post.keywords,
-    articleSection: post.category,
-    author: { "@type": "Organization", name: "DECHIVE" },
-    publisher: { "@type": "Organization", name: "DECHIVE" },
-  };
+  const path = `/knowledge/${post.slug}`;
+  const jsonLd = jsonLdScript(
+    articleLd({
+      type: "Article",
+      title: post.title,
+      summary: post.summary,
+      path,
+      publishedAt: post.publishedAt,
+      updatedAt: post.updatedAt,
+      image: knowledgeImageUrl(post.thumbnail, 1200, 630),
+      extra: { keywords: post.keywords, articleSection: post.category },
+    }),
+    breadcrumbs([
+      { name: "Home", path: "/" },
+      { name: "Knowledge", path: "/knowledge" },
+      { name: post.title, path },
+    ]),
+  );
+  const updatedLabel = formatPublishedDate(post.updatedAt);
+  const showUpdated =
+    Boolean(post.updatedAt) &&
+    updatedLabel !== formatPublishedDate(post.publishedAt) &&
+    laterDate(post.publishedAt, post.updatedAt) === post.updatedAt;
 
   return (
     <main className="mx-auto w-full max-w-[1240px] px-5 pt-7 pb-16 text-[var(--navy)] sm:px-7 lg:px-10 xl:px-12">
@@ -89,7 +112,7 @@ export default async function KnowledgeDetailPage({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+            __html: jsonLd,
           }}
         />
         <header className="grid gap-7 border-b border-[color:rgb(9_41_68_/_18%)] pb-8 lg:grid-cols-[minmax(0,0.46fr)_minmax(0,0.54fr)] lg:items-center lg:gap-12">
@@ -102,6 +125,15 @@ export default async function KnowledgeDetailPage({
               <time className="opacity-50" dateTime={post.publishedAt}>
                 {formatPublishedDate(post.publishedAt)}
               </time>
+              {showUpdated ? (
+                <>
+                  <span className="opacity-30">·</span>
+                  <span className="opacity-50">
+                    Updated{" "}
+                    <time dateTime={post.updatedAt}>{updatedLabel}</time>
+                  </span>
+                </>
+              ) : null}
               <span className="opacity-30">·</span>
               <span className="opacity-50">
                 {readingTime(post.bodyText)} min read

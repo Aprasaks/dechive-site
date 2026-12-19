@@ -3,11 +3,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { LegalDocument } from "@/components/legal-document";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Terms | DECHIVE",
   description: "The basic terms for using the DECHIVE website and its content.",
-};
+  path: "/terms",
+});
 
 const sections = [
   {

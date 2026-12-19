@@ -9,6 +9,13 @@ import { pieceLang } from "@/lib/content/lang";
 import { readingTime } from "@/lib/knowledge";
 import { getAiUpdate, getAiUpdates } from "@/lib/content/ai-update";
 import { knowledgeImageUrl } from "@/lib/content/image";
+import {
+  articleLd,
+  breadcrumbs,
+  jsonLdScript,
+  laterDate,
+  ogBase,
+} from "@/lib/seo";
 
 type AiUpdatePageProps = {
   params: Promise<{ slug: string }>;
@@ -35,12 +42,19 @@ export async function generateMetadata({
     description: update.summary,
     alternates: { canonical: `/ai-update/${update.slug}` },
     openGraph: {
+      ...ogBase,
       type: "article",
       title: update.title,
       description: update.summary,
+      url: `/ai-update/${update.slug}`,
       publishedTime: update.publishedAt,
-      images: [{ url: image, alt: update.thumbnail.alt }],
+      modifiedTime: laterDate(update.publishedAt, update.updatedAt),
+      section: "AI Updates",
+      images: [
+        { url: image, width: 1200, height: 630, alt: update.thumbnail.alt },
+      ],
     },
+    twitter: { card: "summary_large_image", images: [image] },
   };
 }
 
@@ -52,19 +66,32 @@ export default async function AiUpdateDetailPage({
 
   if (!update) notFound();
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "NewsArticle",
-    headline: update.title,
-    description: update.summary,
-    datePublished: update.publishedAt,
-    dateModified: update.publishedAt,
-    image: knowledgeImageUrl(update.thumbnail, 1200, 630),
-    mainEntityOfPage: `https://dechive.dev/ai-update/${update.slug}`,
-    isBasedOn: update.officialLink,
-    author: { "@type": "Organization", name: "DECHIVE" },
-    publisher: { "@type": "Organization", name: "DECHIVE" },
-  };
+  const path = `/ai-update/${update.slug}`;
+  const jsonLd = jsonLdScript(
+    articleLd({
+      type: "NewsArticle",
+      title: update.title,
+      summary: update.summary,
+      path,
+      publishedAt: update.publishedAt,
+      updatedAt: update.updatedAt,
+      image: knowledgeImageUrl(update.thumbnail, 1200, 630),
+      extra: {
+        articleSection: "AI Updates",
+        ...(update.officialLink ? { isBasedOn: update.officialLink } : {}),
+      },
+    }),
+    breadcrumbs([
+      { name: "Home", path: "/" },
+      { name: "AI Updates", path: "/ai-update" },
+      { name: update.title, path },
+    ]),
+  );
+  const showUpdated =
+    Boolean(update.updatedAt) &&
+    formatUpdateDate(update.updatedAt) !==
+      formatUpdateDate(update.publishedAt) &&
+    laterDate(update.publishedAt, update.updatedAt) === update.updatedAt;
 
   return (
     <main className="mx-auto w-full max-w-[1240px] px-5 pt-7 pb-16 text-[var(--navy)] sm:px-7 lg:px-10 xl:px-12">
@@ -72,7 +99,7 @@ export default async function AiUpdateDetailPage({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+            __html: jsonLd,
           }}
         />
 
@@ -87,6 +114,17 @@ export default async function AiUpdateDetailPage({
                 {formatUpdateDate(update.publishedAt)} ·{" "}
                 {formatUpdateTime(update.publishedAt)}
               </time>
+              {showUpdated ? (
+                <>
+                  <span className="opacity-30">·</span>
+                  <span className="opacity-50">
+                    Updated{" "}
+                    <time dateTime={update.updatedAt}>
+                      {formatUpdateDate(update.updatedAt)}
+                    </time>
+                  </span>
+                </>
+              ) : null}
               <span className="opacity-30">·</span>
               <span className="opacity-50">
                 {readingTime(update.bodyText)} min read
