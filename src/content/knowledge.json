@@ -1,28 +1,28 @@
 [
   {
     "_id": "knowledge-what-is-parallel-processing-in-ai",
-    "title": "AI의 병렬 처리란 무엇일까 — 여러 일을 한꺼번에 하면 왜 빨라질까",
-    "summary": "병렬 처리는 서로 독립적인 일을 나누어 동시에 실행하고 결과를 합치는 방식입니다. AI 작업에서 빨라지는 조건, 순차 처리와의 차이, GPU와의 관계, 병목과 검증 기준을 살펴봅니다.",
+    "title": "What is parallel processing in AI — Why does doing several things at once make it faster?",
+    "summary": "Parallel processing splits independent work, runs the pieces at the same time and combines the results. This piece covers when it actually speeds up AI work, how it differs from sequential processing, where GPUs come in, and how to find bottlenecks and check the gains.",
     "slug": "what-is-parallel-processing-in-ai",
     "publishedAt": "2026-12-17T13:54:36.252Z",
-    "updatedAt": "2026-12-17T13:54:36Z",
+    "updatedAt": "2026-12-20T00:00:00Z",
     "category": "Infrastructure",
     "categorySlug": "infrastructure",
     "layer": "topics",
     "tags": ["compute", "chips"],
     "keywords": [
-      "병렬 처리",
       "parallel processing",
       "AI",
       "GPU",
-      "동시성",
-      "병목",
-      "지연 시간"
+      "concurrency",
+      "batching",
+      "bottleneck",
+      "latency"
     ],
     "thumbnail": {
       "_type": "image",
-      "alt": "어두운 남색 서재의 오른쪽 책상 위에 나란히 놓인 네 장의 빈 작업 카드와 황동 스탠드",
-      "caption": "독립된 일을 나누어 함께 처리할 수 있을 때 전체 기다림을 줄일 수 있습니다. · DECHIVE",
+      "alt": "Four blank work cards laid side by side on a desk under a brass lamp, on the right of a dark navy study",
+      "caption": "When work can be split into independent pieces and done together, the total wait gets shorter. · DECHIVE",
       "asset": {
         "_id": "3bcc26a2b029d08304186f4f1174564f368951ed-1672x941",
         "url": "/media/3bcc26a2b029d08304186f4f1174564f368951ed-1672x941",
@@ -35,7 +35,7 @@
         }
       }
     },
-    "bodyText": "병렬 처리(parallel processing)는 서로 독립적으로 진행할 수 있는 일을 여러 실행 자원에 나누어 같은 시간대에 처리하는 방식입니다. 일을 한 줄로 끝낸 뒤 다음 일을 시작하는 대신, 나눌 수 있는 부분을 함께 시작하고 마지막에 결과를 모읍니다. AI에서는 여러 입력을 계산하거나, 큰 계산을 작은 조각으로 나누거나, 하나의 콘텐츠 제작 과정에서 독립적인 산출물을 동시에 준비할 때 이 원리가 쓰입니다.\n\n최근 Anthropic은 Claude for PowerPoint가 여러 슬라이드를 한 번에 만들어 전체 덱을 더 빨리 돌려준다고 알렸습니다.[1] 이 사실은 “여러 일을 함께 한다”는 사용자 관점의 예시입니다. 다만 그 문구만으로 모델·서버·슬라이드 생성 과정이 정확히 어떻게 구현됐는지는 알 수 없습니다. 이 글은 특정 제품의 내부 구조가 아니라, 그 뒤에 있는 오래 가는 원리를 설명합니다.\n\n순서대로 하는 일과 함께 하는 일\n\n순차 처리에서는 작업 A가 끝나야 B를 시작하고, B가 끝나야 C를 시작합니다. 각 작업이 3초씩 걸리면 기다림은 대략 9초입니다. 반대로 A·B·C가 서로의 중간 결과를 필요로 하지 않고 실행 자원도 셋 있다면, 세 작업을 함께 시작할 수 있습니다. 이때 이상적으로는 가장 오래 걸린 작업 시간에 가깝게 끝납니다.\n\n여기서 “한꺼번에”는 마법처럼 계산량을 없앤다는 뜻이 아닙니다. 같은 총일을 여러 사람이 나눠 하는 것처럼, 사용 가능한 처리 장치·서버·스레드가 겹치는 시간에 일을 맡습니다. 일을 나누고 배정하고 결과를 합치는 비용도 새로 생깁니다.\n\n왜 빨라질까?\n\n핵심은 겹칠 수 있는 대기 시간을 줄이는 것입니다. 예를 들어 긴 문서에서 서로 독립적인 세 부분의 요약을 만든 뒤 하나의 개요로 합친다고 해 봅시다. 세 부분이 서로의 초안을 기다리지 않아도 된다면 요약은 함께 만들 수 있습니다. 이후 합치는 단계만 기다리면 됩니다.\n\n이 흐름에서 실제 완료 시간은 흔히 다음 네 부분으로 생각할 수 있습니다.\n\n작업을 나누고 입력을 준비하는 시간\n\n각 작업이 동시에 실행되는 시간\n\n가장 늦게 끝나는 작업을 기다리는 시간\n\n결과를 확인하고 합치는 시간\n\n따라서 작업이 모두 3초라고 해서 항상 정확히 3초에 끝나는 것은 아닙니다. 분해와 병합에 1초가 들고 한 작업이 5초 걸리면, 전체는 대략 그 5초와 앞뒤 비용의 영향을 받습니다. 일의 수보다 가장 긴 경로가 중요해지는 이유입니다.\n\nAI에서는 어디에서 일어날까?\n\n병렬 처리는 한 층에서만 일어나지 않습니다. 사용자에게 보이는 작업 흐름에서는 독립된 슬라이드·문서 조각·검색 결과를 동시에 준비할 수 있습니다. 모델을 학습하거나 실행하는 계산 층에서는 많은 숫자 계산을 동시에 처리할 수 있습니다.\n\nGPU는 이 계산 층을 이해하는 대표적인 예입니다. NVIDIA는 GPU를 많은 처리 요소와 메모리 계층을 가진 고도로 병렬적인 구조로 설명하고, 딥러닝 연산이 벡터 내적들의 집합으로 볼 수 있다고 안내합니다.[2] GPU는 많은 스레드를 동시에 실행해 병렬 자원을 활용하며, 충분한 수의 작업 블록이 있어야 여러 처리 장치를 고르게 활용할 수 있습니다.[2] 즉 GPU가 있다고 해서 모든 AI 작업이 자동으로 빨라지는 것이 아니라, 계산을 함께 실행하기 좋은 형태로 나눌 수 있어야 합니다.\n\nCUDA의 설명에서도 같은 구분을 볼 수 있습니다. GPU에서 실행되는 커널은 여러 스레드가 같은 종류의 계산을 각 데이터 조각에 적용하는 방식으로 실행됩니다.[3] 예를 들어 큰 행렬의 여러 원소 계산은 서로 독립적인 경우가 많아 병렬화하기 좋습니다. 반면 “앞 토큰을 만든 뒤 다음 토큰을 만든다”처럼 이전 결과가 다음 단계의 입력인 과정은 그 의존 구간을 마음대로 동시에 실행할 수 없습니다.\n\n동시성, 병렬성, 배치 처리를 구분하자\n\n이 말들은 자주 섞여 쓰이지만 질문이 다릅니다.\n\n동시성은 한 실행 자원이 빠르게 번갈아 일을 진행해도 성립할 수 있습니다. 병렬성은 겹치는 순간에 둘 이상의 실행 자원이 실제 일을 해야 합니다. 배치 처리는 처리 장치를 잘 채워 효율을 높일 수 있지만, 개별 요청을 즉시 끝내는 것과는 다른 목표일 수 있습니다. 예를 들어 요청을 더 모아 배치를 키우면 처리량은 좋아질 수 있지만, 먼저 온 요청의 대기 시간은 늘 수 있습니다.\n\n언제 효과가 작거나 오히려 느릴까?\n\n작업 사이에 강한 의존성이 있으면 병렬화할 수 있는 부분이 작습니다. 초안의 사실 확인이 끝나야 결론을 쓸 수 있다면, 결론 작성은 사실 확인과 완전히 함께 시작할 수 없습니다. 공유 파일·데이터베이스·메모리처럼 한 자원을 모두가 차례로 써야 하는 경우도 대기열을 만듭니다.\n\n또한 작은 작업을 너무 잘게 쪼개면 배정·통신·재조립 비용이 계산 시간보다 커질 수 있습니다. NVIDIA의 성능 안내는 GPU 성능이 메모리 대역폭, 연산 대역폭, 지연 시간의 제한을 받는다고 설명합니다.[2] 여러 작업이 같은 메모리나 네트워크를 놓고 경쟁하면, 처리 장치를 늘려도 그 병목은 그대로 남을 수 있습니다.\n\n결과를 합치는 단계도 중요합니다. 여러 요약이 동시에 만들어졌더라도 용어, 숫자, 형식이 서로 맞는지 확인하는 병합 작업이 필요합니다. 병렬 처리는 정확성 검토를 생략하는 기법이 아닙니다. 독립적으로 만든 결과의 일관성을 확인하는 지점을 설계해야 합니다.\n\n효과를 어떻게 확인할까?\n\n“더 빨라 보인다”만으로 병렬 처리가 성공했다고 판단하기는 어렵습니다. 같은 입력과 같은 품질 기준에서 순차 방식과 비교해야 합니다.\n\n시작부터 최종 결과까지의 지연 시간과, 일정 시간 동안 끝낸 작업 수를 함께 기록합니다.\n\n작업별 시작·종료 시각을 남겨 실제로 겹쳐 실행됐는지 확인합니다.\n\n가장 늦은 작업, 대기열, 메모리·네트워크 사용량을 살펴 병목을 찾습니다.\n\n병합 뒤 결과를 순차 방식의 기준 결과와 비교해 누락·중복·불일치가 없는지 점검합니다.\n\n작업 수와 입력 크기를 바꿔 보며, 더 많은 병렬성이 언제부터 이득을 잃는지 측정합니다.\n\n병렬 처리는 “많이 동시에 돌린다”가 아니라 독립적인 일을 알맞게 나누고, 필요한 자원을 확보하고, 가장 느린 구간과 병합 비용까지 관리하는 방법입니다. 이 조건이 맞을 때, 사용자는 같은 종류의 결과를 더 일찍 받을 수 있습니다.\n\n확인한 자료\n\nAnthropic, “Changelog” — Claude for PowerPoint가 여러 슬라이드를 병렬로 생성해 전체 덱을 더 빨리 돌려준다는 변경 사항.\n\nNVIDIA, “GPU Performance Background User’s Guide” — GPU 병렬 실행 모델, 작업 블록 활용, 메모리·연산·지연 시간의 성능 제한.\n\nNVIDIA, “CUDA Refresher: The CUDA Programming Model” — 커널, 스레드·블록 구조와 GPU에서의 병렬 실행 설명. 방식 시작 조건 세 작업이 각각 3초일 때의 예 핵심 제약 순차 처리 앞 작업의 완료 약 9초 작업 사이 의존성 병렬 처리 각 작업이 독립적이고 자원이 있음 이상적으로 약 3초 가장 늦은 작업, 조율 비용 개념 묻는 질문 예 동시성 여러 일을 번갈아 관리할 수 있는가? 서버가 여러 요청을 기다리며 처리함 병렬성 여러 일이 실제로 같은 시간에 실행되는가? 여러 처리 장치가 독립 계산을 함께 수행함 배치 처리 비슷한 입력을 묶어 한 번에 계산하는가? 여러 이미지의 모델 추론을 한 묶음으로 실행함",
+    "bodyText": "Parallel processing is a way of splitting work that can proceed independently across several execution resources so the pieces run in the same stretch of time. Instead of finishing one task before starting the next, you start every part that can be separated at once and gather the results at the end. In AI, the idea shows up when a system computes many inputs, breaks one large calculation into small chunks, or prepares independent outputs at the same time within one piece of content.\n\nAnthropic recently announced that Claude for PowerPoint builds several slides at once and returns the full deck faster.[1] That is an example of \"doing several things together\" as a user sees it. The wording alone does not tell us exactly how the model, the servers or the slide-building steps are implemented. This piece is not about any one product's internals; it explains the lasting principle behind them.\n\nDoing things in order versus doing them together\n\nIn sequential processing, task B starts only when A finishes, and C only when B finishes. If each takes 3 seconds, you wait about 9 seconds. If A, B and C do not need each other's intermediate results and there are three execution resources available, all three can start together. Ideally the whole job then finishes in about the time of the slowest task.\n\n\"At once\" does not mean the computation magically disappears. Like several people sharing the same total workload, the available processors, servers or threads take on work during overlapping time. Splitting the work, assigning it and combining the results also add new costs.\n\nWhy does it get faster?\n\nThe key is cutting the waiting time that can overlap. Say you summarise three independent sections of a long document and then merge them into one outline. If no section has to wait for another's draft, the three summaries can be written together. After that, you only wait for the merge step.\n\nIn this flow, the real finish time can usually be thought of in four parts.\n\nTime to split the work and prepare the inputs\n\nTime the tasks spend running at the same time\n\nTime spent waiting for the slowest task\n\nTime to check and combine the results\n\nSo three 3-second tasks do not always finish in exactly 3 seconds. If splitting and merging take 1 second and one task takes 5 seconds, the total is shaped by that 5 seconds plus the costs before and after. That is why the longest path matters more than the number of tasks.\n\nWhere does it happen in AI?\n\nParallel processing does not happen at just one layer. In the workflow a user sees, independent slides, document sections or search results can be prepared at the same time. In the compute layer that trains or runs a model, huge numbers of arithmetic operations can be processed at once.\n\nGPUs are the classic example of that compute layer. NVIDIA describes the GPU as a highly parallel processor with many processing elements and a memory hierarchy, and notes that deep learning operations can be viewed as collections of dot products.[2] A GPU uses its parallel resources by running many threads at once, and it needs enough blocks of work to keep all of its processing units evenly busy.[2] In other words, having a GPU does not automatically make every AI task faster; the computation has to be divided into a shape that can run together.\n\nNVIDIA's explanation of CUDA draws the same line. A kernel running on the GPU is executed by many threads, each applying the same kind of computation to its own piece of data.[3] Computing the many elements of a large matrix, for instance, is often independent work and parallelises well. A process where each step's input is the previous result, such as \"generate one token, then the next,\" cannot run those dependent steps at the same time.\n\nConcurrency, parallelism and batching are different\n\nThese words are often used interchangeably, but they answer different questions.\n\nConcurrency can exist even when one execution resource switches quickly between jobs. Parallelism needs two or more execution resources doing real work at overlapping moments. Batching can raise efficiency by keeping processors full, but that can be a different goal from finishing each request right away. Collecting more requests into a bigger batch may improve throughput while making the earliest request wait longer.\n\nWhen is the gain small, or even negative?\n\nWhen tasks depend heavily on each other, only a small part of the work can be parallelised. If the conclusion can only be written after the draft's facts are checked, writing the conclusion cannot fully start alongside the fact-check. A shared resource that everyone must use in turn, such as a shared file, database or memory, also creates a queue.\n\nSplitting small jobs too finely can make the cost of assigning, communicating and reassembling larger than the computation itself. NVIDIA's performance guide explains that GPU performance is limited by memory bandwidth, math bandwidth and latency.[2] If many tasks compete for the same memory or network, adding processors can leave that bottleneck in place.\n\nThe merge step matters too. Even when several summaries are produced at once, someone still has to check that terms, numbers and formats agree. Parallel processing is not a way to skip review for accuracy. You need to design a point where results produced independently are checked for consistency.\n\nHow do you check whether it worked?\n\n\"It feels faster\" is not enough to say parallel processing succeeded. Compare it with the sequential approach on the same inputs and the same quality bar.\n\nRecord both the latency from start to final result and the number of tasks finished in a given time.\n\nLog each task's start and end times to confirm the tasks really overlapped.\n\nLook at the slowest task, the queues, and memory and network usage to find the bottleneck.\n\nCompare the merged result with a baseline from the sequential approach to catch anything missing, duplicated or inconsistent.\n\nVary the number of tasks and the input size to measure where more parallelism stops paying off.\n\nParallel processing is not \"run lots of things at once.\" It is a way of dividing independent work sensibly, securing the resources it needs, and managing the slowest stretch and the merge cost. When those conditions hold, users get the same kind of result sooner.\n\nSources checked\n\nAnthropic, \"Changelog\" — the change in which Claude for PowerPoint generates several slides in parallel and returns the full deck faster.\n\nNVIDIA, \"GPU Performance Background User's Guide\" — the GPU parallel execution model, keeping blocks of work busy, and the memory, math and latency limits on performance.\n\nNVIDIA, \"CUDA Refresher: The CUDA Programming Model\" — kernels, the thread and block structure, and how parallel execution works on a GPU. Approach When a task can start Example: three tasks of 3 seconds each Main constraint Sequential When the previous task is done About 9 seconds Dependencies between tasks Parallel When tasks are independent and resources are free About 3 seconds, ideally The slowest task, coordination cost Concept The question it asks Example Concurrency Can several jobs be managed by switching between them? A server handles many requests while some are waiting Parallelism Do several jobs actually run at the same moment? Several processing units carry out independent computations together Batching Are similar inputs grouped and computed in one go? Model inference for many images runs as one batch",
     "body": [
       {
         "_type": "block",
@@ -47,19 +47,19 @@
             "_type": "span",
             "_key": "s6ru",
             "marks": [],
-            "text": "병렬 처리(parallel processing)는 "
+            "text": "Parallel processing is "
           },
           {
             "_type": "span",
             "_key": "s6rv",
             "marks": ["strong"],
-            "text": "서로 독립적으로 진행할 수 있는 일을 여러 실행 자원에 나누어 같은 시간대에 처리하는 방식"
+            "text": "a way of splitting work that can proceed independently across several execution resources so the pieces run in the same stretch of time"
           },
           {
             "_type": "span",
             "_key": "s6rw",
             "marks": [],
-            "text": "입니다. 일을 한 줄로 끝낸 뒤 다음 일을 시작하는 대신, 나눌 수 있는 부분을 함께 시작하고 마지막에 결과를 모읍니다. AI에서는 여러 입력을 계산하거나, 큰 계산을 작은 조각으로 나누거나, 하나의 콘텐츠 제작 과정에서 독립적인 산출물을 동시에 준비할 때 이 원리가 쓰입니다."
+            "text": ". Instead of finishing one task before starting the next, you start every part that can be separated at once and gather the results at the end. In AI, the idea shows up when a system computes many inputs, breaks one large calculation into small chunks, or prepares independent outputs at the same time within one piece of content."
           }
         ]
       },
@@ -80,14 +80,14 @@
             "_type": "span",
             "_key": "s6ry",
             "marks": [],
-            "text": "최근 Anthropic은 Claude for PowerPoint가 여러 슬라이드를 한 번에 만들어 전체 덱을 더 빨리 돌려준다고 알렸습니다."
+            "text": "Anthropic recently announced that Claude for PowerPoint builds several slides at once and returns the full deck faster."
           },
           { "_type": "span", "_key": "s6s0", "marks": ["l6rz"], "text": "[1]" },
           {
             "_type": "span",
             "_key": "s6s1",
             "marks": [],
-            "text": " 이 사실은 “여러 일을 함께 한다”는 사용자 관점의 예시입니다. 다만 그 문구만으로 모델·서버·슬라이드 생성 과정이 정확히 어떻게 구현됐는지는 알 수 없습니다. 이 글은 특정 제품의 내부 구조가 아니라, 그 뒤에 있는 오래 가는 원리를 설명합니다."
+            "text": " That is an example of \"doing several things together\" as a user sees it. The wording alone does not tell us exactly how the model, the servers or the slide-building steps are implemented. This piece is not about any one product's internals; it explains the lasting principle behind them."
           }
         ]
       },
@@ -101,7 +101,7 @@
             "_type": "span",
             "_key": "s6s3",
             "marks": [],
-            "text": "순서대로 하는 일과 함께 하는 일"
+            "text": "Doing things in order versus doing them together"
           }
         ]
       },
@@ -115,7 +115,7 @@
             "_type": "span",
             "_key": "s6s5",
             "marks": [],
-            "text": "순차 처리에서는 작업 A가 끝나야 B를 시작하고, B가 끝나야 C를 시작합니다. 각 작업이 3초씩 걸리면 기다림은 대략 9초입니다. 반대로 A·B·C가 서로의 중간 결과를 필요로 하지 않고 실행 자원도 셋 있다면, 세 작업을 함께 시작할 수 있습니다. 이때 이상적으로는 가장 오래 걸린 작업 시간에 가깝게 끝납니다."
+            "text": "In sequential processing, task B starts only when A finishes, and C only when B finishes. If each takes 3 seconds, you wait about 9 seconds. If A, B and C do not need each other's intermediate results and there are three execution resources available, all three can start together. Ideally the whole job then finishes in about the time of the slowest task."
           }
         ]
       },
@@ -127,30 +127,30 @@
             "_type": "tableRow",
             "_key": "r6s7",
             "cells": [
-              "방식",
-              "시작 조건",
-              "세 작업이 각각 3초일 때의 예",
-              "핵심 제약"
+              "Approach",
+              "When a task can start",
+              "Example: three tasks of 3 seconds each",
+              "Main constraint"
             ]
           },
           {
             "_type": "tableRow",
             "_key": "r6s8",
             "cells": [
-              "순차 처리",
-              "앞 작업의 완료",
-              "약 9초",
-              "작업 사이 의존성"
+              "Sequential",
+              "When the previous task is done",
+              "About 9 seconds",
+              "Dependencies between tasks"
             ]
           },
           {
             "_type": "tableRow",
             "_key": "r6s9",
             "cells": [
-              "병렬 처리",
-              "각 작업이 독립적이고 자원이 있음",
-              "이상적으로 약 3초",
-              "가장 늦은 작업, 조율 비용"
+              "Parallel",
+              "When tasks are independent and resources are free",
+              "About 3 seconds, ideally",
+              "The slowest task, coordination cost"
             ]
           }
         ]
@@ -165,7 +165,7 @@
             "_type": "span",
             "_key": "s6sb",
             "marks": [],
-            "text": "여기서 “한꺼번에”는 마법처럼 계산량을 없앤다는 뜻이 아닙니다. 같은 총일을 여러 사람이 나눠 하는 것처럼, 사용 가능한 처리 장치·서버·스레드가 겹치는 시간에 일을 맡습니다. 일을 나누고 배정하고 결과를 합치는 비용도 새로 생깁니다."
+            "text": "\"At once\" does not mean the computation magically disappears. Like several people sharing the same total workload, the available processors, servers or threads take on work during overlapping time. Splitting the work, assigning it and combining the results also add new costs."
           }
         ]
       },
@@ -179,7 +179,7 @@
             "_type": "span",
             "_key": "s6sd",
             "marks": [],
-            "text": "왜 빨라질까?"
+            "text": "Why does it get faster?"
           }
         ]
       },
@@ -189,26 +189,31 @@
         "style": "normal",
         "markDefs": [],
         "children": [
-          { "_type": "span", "_key": "s6sf", "marks": [], "text": "핵심은 " },
+          {
+            "_type": "span",
+            "_key": "s6sf",
+            "marks": [],
+            "text": "The key is "
+          },
           {
             "_type": "span",
             "_key": "s6sg",
             "marks": ["strong"],
-            "text": "겹칠 수 있는 대기 시간을 줄이는 것"
+            "text": "cutting the waiting time that can overlap"
           },
           {
             "_type": "span",
             "_key": "s6sh",
             "marks": [],
-            "text": "입니다. 예를 들어 긴 문서에서 서로 독립적인 세 부분의 요약을 만든 뒤 하나의 개요로 합친다고 해 봅시다. 세 부분이 서로의 초안을 기다리지 않아도 된다면 요약은 함께 만들 수 있습니다. 이후 합치는 단계만 기다리면 됩니다."
+            "text": ". Say you summarise three independent sections of a long document and then merge them into one outline. If no section has to wait for another's draft, the three summaries can be written together. After that, you only wait for the merge step."
           }
         ]
       },
       {
         "_type": "bodyImage",
         "_key": "i6sj",
-        "alt": "한 요청을 세 개의 독립 작업으로 나누어 동시에 실행한 뒤 결과를 모으는 병렬 처리 흐름도",
-        "caption": "병렬 처리는 독립 작업을 함께 실행하지만, 최종 완료 시간은 가장 늦게 끝나는 작업의 영향을 받습니다. · DECHIVE",
+        "alt": "Flow diagram of parallel processing: one request split into three independent tasks that run at the same time, with the results gathered at the end",
+        "caption": "Parallel processing runs independent tasks together, but the finish time still depends on the task that ends last. · DECHIVE",
         "asset": {
           "_id": "a7ef1a86ca25c3ddd6e53a6dd08617a819264a4f-1672x941",
           "url": "/media/a7ef1a86ca25c3ddd6e53a6dd08617a819264a4f-1672x941",
@@ -231,7 +236,7 @@
             "_type": "span",
             "_key": "s6sk",
             "marks": [],
-            "text": "이 흐름에서 실제 완료 시간은 흔히 다음 네 부분으로 생각할 수 있습니다."
+            "text": "In this flow, the real finish time can usually be thought of in four parts."
           }
         ]
       },
@@ -245,7 +250,7 @@
             "_type": "span",
             "_key": "s6sm",
             "marks": [],
-            "text": "작업을 나누고 입력을 준비하는 시간"
+            "text": "Time to split the work and prepare the inputs"
           }
         ],
         "listItem": "number",
@@ -261,7 +266,7 @@
             "_type": "span",
             "_key": "s6so",
             "marks": [],
-            "text": "각 작업이 동시에 실행되는 시간"
+            "text": "Time the tasks spend running at the same time"
           }
         ],
         "listItem": "number",
@@ -277,7 +282,7 @@
             "_type": "span",
             "_key": "s6sq",
             "marks": [],
-            "text": "가장 늦게 끝나는 작업을 기다리는 시간"
+            "text": "Time spent waiting for the slowest task"
           }
         ],
         "listItem": "number",
@@ -293,7 +298,7 @@
             "_type": "span",
             "_key": "s6ss",
             "marks": [],
-            "text": "결과를 확인하고 합치는 시간"
+            "text": "Time to check and combine the results"
           }
         ],
         "listItem": "number",
@@ -309,19 +314,19 @@
             "_type": "span",
             "_key": "s6su",
             "marks": [],
-            "text": "따라서 작업이 모두 3초라고 해서 항상 정확히 3초에 끝나는 것은 아닙니다. 분해와 병합에 1초가 들고 한 작업이 5초 걸리면, 전체는 대략 그 5초와 앞뒤 비용의 영향을 받습니다. 일의 수보다 "
+            "text": "So three 3-second tasks do not always finish in exactly 3 seconds. If splitting and merging take 1 second and one task takes 5 seconds, the total is shaped by that 5 seconds plus the costs before and after. That is why the "
           },
           {
             "_type": "span",
             "_key": "s6sv",
             "marks": ["strong"],
-            "text": "가장 긴 경로"
+            "text": "longest path"
           },
           {
             "_type": "span",
             "_key": "s6sw",
             "marks": [],
-            "text": "가 중요해지는 이유입니다."
+            "text": " matters more than the number of tasks."
           }
         ]
       },
@@ -335,7 +340,7 @@
             "_type": "span",
             "_key": "s6sy",
             "marks": [],
-            "text": "AI에서는 어디에서 일어날까?"
+            "text": "Where does it happen in AI?"
           }
         ]
       },
@@ -349,7 +354,7 @@
             "_type": "span",
             "_key": "s6t0",
             "marks": [],
-            "text": "병렬 처리는 한 층에서만 일어나지 않습니다. 사용자에게 보이는 작업 흐름에서는 독립된 슬라이드·문서 조각·검색 결과를 동시에 준비할 수 있습니다. 모델을 학습하거나 실행하는 계산 층에서는 많은 숫자 계산을 동시에 처리할 수 있습니다."
+            "text": "Parallel processing does not happen at just one layer. In the workflow a user sees, independent slides, document sections or search results can be prepared at the same time. In the compute layer that trains or runs a model, huge numbers of arithmetic operations can be processed at once."
           }
         ]
       },
@@ -376,21 +381,21 @@
             "_type": "span",
             "_key": "s6t2",
             "marks": [],
-            "text": "GPU는 이 계산 층을 이해하는 대표적인 예입니다. NVIDIA는 GPU를 많은 처리 요소와 메모리 계층을 가진 고도로 병렬적인 구조로 설명하고, 딥러닝 연산이 벡터 내적들의 집합으로 볼 수 있다고 안내합니다."
+            "text": "GPUs are the classic example of that compute layer. NVIDIA describes the GPU as a highly parallel processor with many processing elements and a memory hierarchy, and notes that deep learning operations can be viewed as collections of dot products."
           },
           { "_type": "span", "_key": "s6t4", "marks": ["l6t3"], "text": "[2]" },
           {
             "_type": "span",
             "_key": "s6t5",
             "marks": [],
-            "text": " GPU는 많은 스레드를 동시에 실행해 병렬 자원을 활용하며, 충분한 수의 작업 블록이 있어야 여러 처리 장치를 고르게 활용할 수 있습니다."
+            "text": " A GPU uses its parallel resources by running many threads at once, and it needs enough blocks of work to keep all of its processing units evenly busy."
           },
           { "_type": "span", "_key": "s6t7", "marks": ["l6t6"], "text": "[2]" },
           {
             "_type": "span",
             "_key": "s6t8",
             "marks": [],
-            "text": " 즉 GPU가 있다고 해서 모든 AI 작업이 자동으로 빨라지는 것이 아니라, 계산을 함께 실행하기 좋은 형태로 나눌 수 있어야 합니다."
+            "text": " In other words, having a GPU does not automatically make every AI task faster; the computation has to be divided into a shape that can run together."
           }
         ]
       },
@@ -411,14 +416,14 @@
             "_type": "span",
             "_key": "s6ta",
             "marks": [],
-            "text": "CUDA의 설명에서도 같은 구분을 볼 수 있습니다. GPU에서 실행되는 커널은 여러 스레드가 같은 종류의 계산을 각 데이터 조각에 적용하는 방식으로 실행됩니다."
+            "text": "NVIDIA's explanation of CUDA draws the same line. A kernel running on the GPU is executed by many threads, each applying the same kind of computation to its own piece of data."
           },
           { "_type": "span", "_key": "s6tc", "marks": ["l6tb"], "text": "[3]" },
           {
             "_type": "span",
             "_key": "s6td",
             "marks": [],
-            "text": " 예를 들어 큰 행렬의 여러 원소 계산은 서로 독립적인 경우가 많아 병렬화하기 좋습니다. 반면 “앞 토큰을 만든 뒤 다음 토큰을 만든다”처럼 이전 결과가 다음 단계의 입력인 과정은 그 의존 구간을 마음대로 동시에 실행할 수 없습니다."
+            "text": " Computing the many elements of a large matrix, for instance, is often independent work and parallelises well. A process where each step's input is the previous result, such as \"generate one token, then the next,\" cannot run those dependent steps at the same time."
           }
         ]
       },
@@ -432,7 +437,7 @@
             "_type": "span",
             "_key": "s6tf",
             "marks": [],
-            "text": "동시성, 병렬성, 배치 처리를 구분하자"
+            "text": "Concurrency, parallelism and batching are different"
           }
         ]
       },
@@ -446,7 +451,7 @@
             "_type": "span",
             "_key": "s6th",
             "marks": [],
-            "text": "이 말들은 자주 섞여 쓰이지만 질문이 다릅니다."
+            "text": "These words are often used interchangeably, but they answer different questions."
           }
         ]
       },
@@ -457,33 +462,33 @@
           {
             "_type": "tableRow",
             "_key": "r6tj",
-            "cells": ["개념", "묻는 질문", "예"]
+            "cells": ["Concept", "The question it asks", "Example"]
           },
           {
             "_type": "tableRow",
             "_key": "r6tk",
             "cells": [
-              "동시성",
-              "여러 일을 번갈아 관리할 수 있는가?",
-              "서버가 여러 요청을 기다리며 처리함"
+              "Concurrency",
+              "Can several jobs be managed by switching between them?",
+              "A server handles many requests while some are waiting"
             ]
           },
           {
             "_type": "tableRow",
             "_key": "r6tl",
             "cells": [
-              "병렬성",
-              "여러 일이 실제로 같은 시간에 실행되는가?",
-              "여러 처리 장치가 독립 계산을 함께 수행함"
+              "Parallelism",
+              "Do several jobs actually run at the same moment?",
+              "Several processing units carry out independent computations together"
             ]
           },
           {
             "_type": "tableRow",
             "_key": "r6tm",
             "cells": [
-              "배치 처리",
-              "비슷한 입력을 묶어 한 번에 계산하는가?",
-              "여러 이미지의 모델 추론을 한 묶음으로 실행함"
+              "Batching",
+              "Are similar inputs grouped and computed in one go?",
+              "Model inference for many images runs as one batch"
             ]
           }
         ]
@@ -498,7 +503,7 @@
             "_type": "span",
             "_key": "s6to",
             "marks": [],
-            "text": "동시성은 한 실행 자원이 빠르게 번갈아 일을 진행해도 성립할 수 있습니다. 병렬성은 겹치는 순간에 둘 이상의 실행 자원이 실제 일을 해야 합니다. 배치 처리는 처리 장치를 잘 채워 효율을 높일 수 있지만, 개별 요청을 즉시 끝내는 것과는 다른 목표일 수 있습니다. 예를 들어 요청을 더 모아 배치를 키우면 처리량은 좋아질 수 있지만, 먼저 온 요청의 대기 시간은 늘 수 있습니다."
+            "text": "Concurrency can exist even when one execution resource switches quickly between jobs. Parallelism needs two or more execution resources doing real work at overlapping moments. Batching can raise efficiency by keeping processors full, but that can be a different goal from finishing each request right away. Collecting more requests into a bigger batch may improve throughput while making the earliest request wait longer."
           }
         ]
       },
@@ -512,7 +517,7 @@
             "_type": "span",
             "_key": "s6tq",
             "marks": [],
-            "text": "언제 효과가 작거나 오히려 느릴까?"
+            "text": "When is the gain small, or even negative?"
           }
         ]
       },
@@ -526,7 +531,7 @@
             "_type": "span",
             "_key": "s6ts",
             "marks": [],
-            "text": "작업 사이에 강한 의존성이 있으면 병렬화할 수 있는 부분이 작습니다. 초안의 사실 확인이 끝나야 결론을 쓸 수 있다면, 결론 작성은 사실 확인과 완전히 함께 시작할 수 없습니다. 공유 파일·데이터베이스·메모리처럼 한 자원을 모두가 차례로 써야 하는 경우도 대기열을 만듭니다."
+            "text": "When tasks depend heavily on each other, only a small part of the work can be parallelised. If the conclusion can only be written after the draft's facts are checked, writing the conclusion cannot fully start alongside the fact-check. A shared resource that everyone must use in turn, such as a shared file, database or memory, also creates a queue."
           }
         ]
       },
@@ -547,14 +552,14 @@
             "_type": "span",
             "_key": "s6tu",
             "marks": [],
-            "text": "또한 작은 작업을 너무 잘게 쪼개면 배정·통신·재조립 비용이 계산 시간보다 커질 수 있습니다. NVIDIA의 성능 안내는 GPU 성능이 메모리 대역폭, 연산 대역폭, 지연 시간의 제한을 받는다고 설명합니다."
+            "text": "Splitting small jobs too finely can make the cost of assigning, communicating and reassembling larger than the computation itself. NVIDIA's performance guide explains that GPU performance is limited by memory bandwidth, math bandwidth and latency."
           },
           { "_type": "span", "_key": "s6tw", "marks": ["l6tv"], "text": "[2]" },
           {
             "_type": "span",
             "_key": "s6tx",
             "marks": [],
-            "text": " 여러 작업이 같은 메모리나 네트워크를 놓고 경쟁하면, 처리 장치를 늘려도 그 병목은 그대로 남을 수 있습니다."
+            "text": " If many tasks compete for the same memory or network, adding processors can leave that bottleneck in place."
           }
         ]
       },
@@ -568,7 +573,7 @@
             "_type": "span",
             "_key": "s6tz",
             "marks": [],
-            "text": "결과를 합치는 단계도 중요합니다. 여러 요약이 동시에 만들어졌더라도 용어, 숫자, 형식이 서로 맞는지 확인하는 병합 작업이 필요합니다. 병렬 처리는 정확성 검토를 생략하는 기법이 아닙니다. 독립적으로 만든 결과의 일관성을 확인하는 지점을 설계해야 합니다."
+            "text": "The merge step matters too. Even when several summaries are produced at once, someone still has to check that terms, numbers and formats agree. Parallel processing is not a way to skip review for accuracy. You need to design a point where results produced independently are checked for consistency."
           }
         ]
       },
@@ -582,7 +587,7 @@
             "_type": "span",
             "_key": "s6u1",
             "marks": [],
-            "text": "효과를 어떻게 확인할까?"
+            "text": "How do you check whether it worked?"
           }
         ]
       },
@@ -596,7 +601,7 @@
             "_type": "span",
             "_key": "s6u3",
             "marks": [],
-            "text": "“더 빨라 보인다”만으로 병렬 처리가 성공했다고 판단하기는 어렵습니다. 같은 입력과 같은 품질 기준에서 순차 방식과 비교해야 합니다."
+            "text": "\"It feels faster\" is not enough to say parallel processing succeeded. Compare it with the sequential approach on the same inputs and the same quality bar."
           }
         ]
       },
@@ -610,7 +615,7 @@
             "_type": "span",
             "_key": "s6u5",
             "marks": [],
-            "text": "시작부터 최종 결과까지의 지연 시간과, 일정 시간 동안 끝낸 작업 수를 함께 기록합니다."
+            "text": "Record both the latency from start to final result and the number of tasks finished in a given time."
           }
         ],
         "listItem": "number",
@@ -626,7 +631,7 @@
             "_type": "span",
             "_key": "s6u7",
             "marks": [],
-            "text": "작업별 시작·종료 시각을 남겨 실제로 겹쳐 실행됐는지 확인합니다."
+            "text": "Log each task's start and end times to confirm the tasks really overlapped."
           }
         ],
         "listItem": "number",
@@ -642,7 +647,7 @@
             "_type": "span",
             "_key": "s6u9",
             "marks": [],
-            "text": "가장 늦은 작업, 대기열, 메모리·네트워크 사용량을 살펴 병목을 찾습니다."
+            "text": "Look at the slowest task, the queues, and memory and network usage to find the bottleneck."
           }
         ],
         "listItem": "number",
@@ -658,7 +663,7 @@
             "_type": "span",
             "_key": "s6ub",
             "marks": [],
-            "text": "병합 뒤 결과를 순차 방식의 기준 결과와 비교해 누락·중복·불일치가 없는지 점검합니다."
+            "text": "Compare the merged result with a baseline from the sequential approach to catch anything missing, duplicated or inconsistent."
           }
         ],
         "listItem": "number",
@@ -674,7 +679,7 @@
             "_type": "span",
             "_key": "s6ud",
             "marks": [],
-            "text": "작업 수와 입력 크기를 바꿔 보며, 더 많은 병렬성이 언제부터 이득을 잃는지 측정합니다."
+            "text": "Vary the number of tasks and the input size to measure where more parallelism stops paying off."
           }
         ],
         "listItem": "number",
@@ -690,19 +695,19 @@
             "_type": "span",
             "_key": "s6uf",
             "marks": [],
-            "text": "병렬 처리는 “많이 동시에 돌린다”가 아니라 "
+            "text": "Parallel processing is not \"run lots of things at once.\" It is "
           },
           {
             "_type": "span",
             "_key": "s6ug",
             "marks": ["strong"],
-            "text": "독립적인 일을 알맞게 나누고, 필요한 자원을 확보하고, 가장 느린 구간과 병합 비용까지 관리하는 방법"
+            "text": "a way of dividing independent work sensibly, securing the resources it needs, and managing the slowest stretch and the merge cost"
           },
           {
             "_type": "span",
             "_key": "s6uh",
             "marks": [],
-            "text": "입니다. 이 조건이 맞을 때, 사용자는 같은 종류의 결과를 더 일찍 받을 수 있습니다."
+            "text": ". When those conditions hold, users get the same kind of result sooner."
           }
         ]
       },
@@ -716,7 +721,7 @@
             "_type": "span",
             "_key": "s6uj",
             "marks": [],
-            "text": "확인한 자료"
+            "text": "Sources checked"
           }
         ]
       },
@@ -737,7 +742,7 @@
             "_type": "span",
             "_key": "s6ul",
             "marks": [],
-            "text": "Anthropic, “"
+            "text": "Anthropic, \""
           },
           {
             "_type": "span",
@@ -749,7 +754,7 @@
             "_type": "span",
             "_key": "s6uo",
             "marks": [],
-            "text": "” — Claude for PowerPoint가 여러 슬라이드를 병렬로 생성해 전체 덱을 더 빨리 돌려준다는 변경 사항."
+            "text": "\" — the change in which Claude for PowerPoint generates several slides in parallel and returns the full deck faster."
           }
         ],
         "listItem": "number",
@@ -768,18 +773,23 @@
           }
         ],
         "children": [
-          { "_type": "span", "_key": "s6uq", "marks": [], "text": "NVIDIA, “" },
+          {
+            "_type": "span",
+            "_key": "s6uq",
+            "marks": [],
+            "text": "NVIDIA, \""
+          },
           {
             "_type": "span",
             "_key": "s6us",
             "marks": ["l6ur"],
-            "text": "GPU Performance Background User’s Guide"
+            "text": "GPU Performance Background User's Guide"
           },
           {
             "_type": "span",
             "_key": "s6ut",
             "marks": [],
-            "text": "” — GPU 병렬 실행 모델, 작업 블록 활용, 메모리·연산·지연 시간의 성능 제한."
+            "text": "\" — the GPU parallel execution model, keeping blocks of work busy, and the memory, math and latency limits on performance."
           }
         ],
         "listItem": "number",
@@ -798,7 +808,12 @@
           }
         ],
         "children": [
-          { "_type": "span", "_key": "s6uv", "marks": [], "text": "NVIDIA, “" },
+          {
+            "_type": "span",
+            "_key": "s6uv",
+            "marks": [],
+            "text": "NVIDIA, \""
+          },
           {
             "_type": "span",
             "_key": "s6ux",
@@ -809,7 +824,7 @@
             "_type": "span",
             "_key": "s6uy",
             "marks": [],
-            "text": "” — 커널, 스레드·블록 구조와 GPU에서의 병렬 실행 설명."
+            "text": "\" — kernels, the thread and block structure, and how parallel execution works on a GPU."
           }
         ],
         "listItem": "number",
