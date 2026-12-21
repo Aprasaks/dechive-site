@@ -9,6 +9,7 @@ import {
 } from "@/lib/ai-update";
 import { getAiUpdates } from "@/lib/content/ai-update";
 import { knowledgeImageUrl } from "@/lib/content/image";
+import { pieceLang } from "@/lib/content/lang";
 import type { AiUpdateSummary } from "@/lib/content/types";
 import { pageMetadata } from "@/lib/seo";
 
@@ -84,10 +85,16 @@ export default async function AiUpdatePage() {
             </time>
           </div>
 
-          <h1 className="font-editorial mt-4 text-[2.15rem] leading-[1.17] font-semibold tracking-[-0.045em] sm:text-[2.75rem] lg:text-[3rem]">
+          <h1
+            lang={pieceLang(featured.title)}
+            className="font-editorial mt-4 text-[1.9rem] leading-[1.2] font-semibold tracking-[-0.03em] text-balance break-keep sm:text-[2.2rem] lg:text-[2.45rem]"
+          >
             {featured.title}
           </h1>
-          <p className="mt-4 max-w-xl text-[13px] leading-6 opacity-66 sm:text-sm">
+          <p
+            lang={pieceLang(featured.title)}
+            className="mt-4 max-w-xl text-[13px] leading-6 opacity-66 sm:text-sm"
+          >
             {featured.summary}
           </p>
           <Link
@@ -100,7 +107,7 @@ export default async function AiUpdatePage() {
 
         <Link
           href={`/ai-update/${featured.slug}`}
-          className="relative block aspect-[16/9] overflow-hidden border border-[color:rgb(9_41_68_/_14%)] bg-[var(--background)]"
+          className="relative block aspect-[16/9] w-full self-center overflow-hidden border border-[color:rgb(9_41_68_/_14%)] bg-[var(--background)]"
           aria-label={`Read: ${featured.title}`}
         >
           <UpdateImage update={featured} priority />
@@ -135,9 +142,9 @@ export default async function AiUpdatePage() {
                       <UpdateImage update={update} />
                     </Link>
 
-                    <div className="min-w-0">
+                    <div className="min-w-0" lang={pieceLang(update.title)}>
                       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                        <h4 className="font-editorial text-base leading-snug font-semibold sm:text-lg">
+                        <h4 className="font-editorial text-base leading-snug font-semibold break-keep sm:text-lg">
                           <Link
                             href={`/ai-update/${update.slug}`}
                             className="transition-opacity hover:opacity-60"

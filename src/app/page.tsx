@@ -157,7 +157,7 @@ export default async function Home() {
         {featuredKnowledge ? (
           <Link
             href={`/knowledge/${featuredKnowledge.slug}`}
-            className="relative block aspect-[16/9] overflow-hidden border border-[color:rgb(9_41_68_/_14%)] bg-[var(--background)]"
+            className="relative block aspect-[16/9] w-full self-center overflow-hidden border border-[color:rgb(9_41_68_/_14%)] bg-[var(--background)]"
             aria-label={`Read: ${featuredKnowledge.title}`}
           >
             <KnowledgeImage
@@ -167,7 +167,7 @@ export default async function Home() {
             />
           </Link>
         ) : (
-          <div className="flex aspect-[16/9] items-end border border-[color:rgb(9_41_68_/_14%)] bg-[var(--navy)] p-6 text-[#fffaf2] sm:p-8">
+          <div className="flex aspect-[16/9] w-full items-end self-center border border-[color:rgb(9_41_68_/_14%)] bg-[var(--navy)] p-6 text-[#fffaf2] sm:p-8">
             <div>
               <p className="text-[10px] font-bold tracking-[0.22em] text-[color:rgb(255_250_242_/_58%)]">
                 DECHIVE KNOWLEDGE

@@ -109,7 +109,7 @@ export default async function KnowledgePage() {
 
         <Link
           href={`/knowledge/${featured.slug}`}
-          className="relative block aspect-[16/9] overflow-hidden border border-[color:rgb(9_41_68_/_14%)] bg-[var(--background)]"
+          className="relative block aspect-[16/9] w-full self-center overflow-hidden border border-[color:rgb(9_41_68_/_14%)] bg-[var(--background)]"
           aria-label={`Read: ${featured.title}`}
         >
           <KnowledgeImage post={featured} priority />
