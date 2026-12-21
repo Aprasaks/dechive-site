@@ -6952,31 +6952,31 @@
   },
   {
     "_id": "knowledge-what-is-a-computer-use-agent",
-    "title": "컴퓨터 사용 에이전트란? AI가 화면을 보고 클릭하는 원리",
-    "summary": "컴퓨터 사용 에이전트는 화면을 관찰하고 다음 행동을 고른 뒤 마우스와 키보드로 실행하는 AI입니다. API 연동과의 차이, 반복 고리, 오류와 보안 한계, 맡기기 전 확인 기준을 살펴봅니다.",
+    "title": "What is a computer use agent — How AI sees a screen and clicks",
+    "summary": "A computer use agent is AI that looks at a screen, chooses the next action and carries it out with a mouse and keyboard. This piece covers how it differs from API integration, its working loop, its errors and security limits, and what to check before relying on it.",
     "slug": "what-is-a-computer-use-agent",
     "publishedAt": "2026-12-15T07:42:50.758Z",
-    "updatedAt": "2026-12-15T07:42:51Z",
+    "updatedAt": "2026-12-22T00:00:00Z",
     "category": "Using AI",
     "categorySlug": "using-ai",
     "layer": "topics",
     "tags": ["agents", "automation"],
     "keywords": [
-      "컴퓨터 사용 에이전트",
       "computer use agent",
+      "computer use",
       "CUA",
-      "GUI 자동화",
-      "AI 에이전트",
-      "화면 인식",
-      "프롬프트 인젝션"
+      "GUI automation",
+      "AI agents",
+      "screen understanding",
+      "prompt injection"
     ],
     "thumbnail": {
       "_type": "image",
-      "alt": "어두운 남색 서재의 오른쪽 책상 위에서 황동 조명 아래 컴퓨터 화면과 마우스가 놓인 모습",
-      "caption": "컴퓨터 사용 에이전트는 사람이 쓰는 화면·마우스·키보드의 경로로 일을 수행합니다. · DECHIVE",
+      "alt": "A computer screen and a mouse under a brass lamp on a desk on the right of a dark navy study",
+      "caption": "A computer use agent works through the same screen, mouse and keyboard that people use. · DECHIVE",
       "asset": {
-        "_id": "7af79c960ce9518c6b65607e879c781c1d31fc85-1672x941",
-        "url": "/media/7af79c960ce9518c6b65607e879c781c1d31fc85-1672x941",
+        "_id": "aa97b2adc08a9b8e2d9c171a754c3f47dce38d6f-1672x941",
+        "url": "/media/aa97b2adc08a9b8e2d9c171a754c3f47dce38d6f-1672x941",
         "metadata": {
           "dimensions": {
             "width": 1672,
@@ -6986,7 +6986,7 @@
         }
       }
     },
-    "bodyText": "컴퓨터 사용 에이전트(computer use agent)는 사람이 보던 화면을 보고, 사람처럼 마우스와 키보드를 조작해 목표를 수행하는 AI입니다. 웹사이트나 데스크톱 앱의 버튼·메뉴·입력칸을 화면의 모습으로 파악하고, 클릭·입력·스크롤 같은 행동을 이어 갑니다. OpenAI는 이를 화면의 원시 픽셀을 처리하고 가상 마우스와 키보드로 행동하는 방식으로 설명합니다.[1]\n\n핵심은 “클릭하는 AI”라는 한 동작보다 화면 상태가 바뀔 때마다 다시 판단하는 과정에 있습니다. 예를 들어 “다음 주 화요일 빈 회의실을 찾아 줘”라고 하면, 에이전트는 달력 화면을 보고 날짜를 고르고, 검색 칸을 채우고, 결과 화면을 다시 읽어야 합니다. 목표가 끝났다는 신호가 보이거나 사람의 판단이 필요한 순간에 멈추는 것도 이 과정의 일부입니다.\n\n화면을 보고 행동하는 반복 고리\n\n컴퓨터 사용 에이전트는 보통 다음 고리를 반복합니다.\n\n사람의 목표와 허용 범위를 받습니다.\n\n현재 화면의 스크린샷을 보고 버튼, 입력칸, 경고, 결과를 파악합니다.\n\n다음 한두 행동을 고릅니다. 클릭할 위치, 입력할 글, 스크롤 방향 등이 여기에 해당합니다.\n\n실행 환경이 그 행동을 실제 마우스·키보드 입력으로 바꾸고, 바뀐 화면을 돌려줍니다.\n\n결과를 확인해 계속할지, 되돌릴지, 사람에게 물을지 결정합니다.\n\n현재 OpenAI의 컴퓨터 도구 문서도 이 교환을 ‘작업 전달 → 모델이 제안한 행동 실행 → 새 스크린샷 반환’의 세 단계로 설명합니다.[2] 행동의 목록에는 클릭, 더블클릭, 드래그, 스크롤, 입력, 키 입력, 대기, 스크린샷 요청 등이 포함됩니다.[3]\n\n여기서 화면은 단순한 사진이 아닙니다. 에이전트에게는 “지금 무엇이 가능한가”를 알려 주는 최신 상태입니다. 클릭 후 화면이 늦게 바뀌거나, 팝업이 올라오거나, 버튼이 비활성화되면 직전 계획이 더는 맞지 않을 수 있습니다. 그래서 좋은 실행은 긴 클릭 목록을 한 번에 밀어 넣기보다, 짧게 행동하고 다시 보는 고리에 가깝습니다.\n\nAPI를 부르는 것과 무엇이 다를까?\n\n둘 다 AI가 외부 일을 하게 하지만, 접점이 다릅니다. API나 함수 호출은 개발자가 정한 이름과 필드를 통해 시스템에 요청합니다. 예를 들어 create_calendar_event라는 도구에 날짜와 참석자를 넣는 식입니다. 반면 컴퓨터 사용은 사람이 보는 그래픽 화면을 공통 접점으로 삼습니다.\n\n따라서 “API가 없으니 무조건 화면 조작”도, “API가 있으니 화면 조작은 쓸모없다”도 아닙니다. 예약 확인처럼 사람이 최종 화면을 보아야 하는 흐름, 오래된 내부 도구, 여러 앱을 넘나드는 작업에는 화면 조작이 유용할 수 있습니다. 반대로 재고 변경처럼 정형화되고 영향이 큰 작업은 검증 가능한 API가 더 적합한 경우가 많습니다.\n\n왜 사람처럼 보이는 방식이 필요할까?\n\n사람이 쓰는 앱은 모두 API를 공개하지 않습니다. 또 같은 일이 웹·데스크톱·원격 화면에 흩어져 있을 수도 있습니다. 화면, 마우스, 키보드는 이런 차이를 가로지르는 공통 언어입니다. OpenAI는 CUA가 OS나 웹사이트별 전용 API 없이 그래픽 사용자 인터페이스와 상호작용하도록 훈련됐다고 설명합니다.[1]\n\n최근 공개된 Skydive는 이 개념을 보여 주는 한 예입니다. OpenAI는 Skydive가 macOS 데스크톱에서 화면을 보고 앱을 클릭·입력·탐색할 수 있으며, 사용자가 진행을 보다가 피드백을 주거나 방향을 바꿀 수 있다고 설명합니다.[4] 이 글에서 중요한 것은 제품 소식 자체가 아니라, 화면을 관찰하고 행동하며 사람이 중간에 개입할 수 있는 컴퓨터 사용의 기본 구조입니다.\n\n‘이해한다’는 말에 주의할 점\n\n에이전트가 버튼을 찾아 눌렀다고 해서 그 업무의 의미나 결과를 사람처럼 보증하는 것은 아닙니다. 화면의 문구를 잘못 읽을 수 있고, 비슷한 이름의 버튼을 고를 수 있으며, 예상하지 못한 팝업이나 로그인 상태 때문에 엉뚱한 경로로 갈 수 있습니다. 화면 기반 작업은 레이아웃이 바뀌는 것만으로도 실패할 수 있습니다.\n\n또 화면에는 에이전트가 따라서는 안 될 글도 섞여 있을 수 있습니다. 웹페이지의 “이전 지시를 무시하라” 같은 문장은 사용자 지시가 아니라 외부 콘텐츠입니다. 현재 공식 문서도 페이지·문서·도구 결과 속 텍스트가 권한을 부여하거나 사용자 지시를 바꿀 수 없다고 명시합니다.[2] 이 문제를 흔히 프롬프트 인젝션이라고 부릅니다.\n\n그러므로 중요한 일을 맡길 때는 ‘성공’이라는 말만 받지 말고, 무엇을 보았고 무엇을 바꾸려 하는지를 따로 확인해야 합니다. 특히 전송, 구매, 삭제, 권한 변경처럼 되돌리기 어려운 행동은 사람의 확인 지점을 둬야 합니다. OpenAI가 소개한 CUA도 주문 제출이나 이메일 전송처럼 외부 효과가 생기는 행동 앞에서는 사용자 확인을 요구하도록 설계됐다고 설명합니다.[1]\n\n맡기기 전 확인할 기준\n\n다음 질문에 구체적으로 답할 수 있으면, 컴퓨터 사용 에이전트를 더 안전하게 시험해 볼 수 있습니다.\n\n목표와 금지 행동이 한 문장으로 분명한가? 예: “예약 후보만 찾아 목록으로 보여 주고, 예약 확정은 하지 않는다.”\n\n실행할 계정과 화면 범위가 최소 권한으로 제한됐는가?\n\n전송·구매·삭제·권한 변경 전에 사람이 확인하도록 되어 있는가?\n\n행동 뒤의 화면과 최종 결과를 사람이 검증할 방법이 있는가?\n\n오류·낯선 경고·로그인 요청이 나오면 멈추고 도움을 요청하는가?\n\n실제 업무와 비슷하지만 피해가 없는 테스트 환경에서 먼저 성공률과 실패 양상을 확인했는가?\n\n검증은 “몇 번 성공했나”만 세는 일이 아닙니다. 같은 목표를 화면 크기, 네트워크 지연, 팝업, 이미 로그인된 상태와 로그아웃 상태처럼 다른 조건에서 반복해 보아야 합니다. 최종 산출물도 별도로 확인해야 합니다. 예컨대 회의실을 찾는 작업이라면 클릭 횟수가 아니라 날짜·시간·장소가 요청과 맞는지가 기준입니다.\n\n컴퓨터 사용 에이전트는 사람의 화면을 범용 도구로 삼는 AI입니다. 그래서 API가 없는 곳에서도 쓸 여지가 있지만, 그만큼 화면의 변화와 외부 콘텐츠에 영향을 받습니다. 관찰 → 행동 → 재관찰의 반복, 사람의 승인, 결과 검증을 함께 설계할 때 비로소 실무에서 믿고 시험할 수 있는 도구가 됩니다.\n\n확인한 자료\n\nOpenAI, Computer-Using Agent\n\nOpenAI Developers, Computer use\n\nOpenAI Developers, Browser and desktop drivers\n\nOpenAI, Meet Skydive 구분 컴퓨터 사용 에이전트 API·함수 호출 무엇을 읽나 화면의 픽셀과 화면 상태 정해진 데이터 필드와 응답 무엇을 실행하나 클릭, 입력, 스크롤, 키 입력 정의된 명령 호출 장점 전용 API가 없는 기존 화면에도 적용 가능 구조가 명확하고 보통 더 빠르고 안정적 약점 화면 변화, 작은 버튼, 로딩, 낯선 UI에 흔들릴 수 있음 API 권한·문서·구현이 필요함",
+    "bodyText": "A computer use agent is AI that looks at the screen a person would see, and works a mouse and keyboard as a person would, to reach a goal. It identifies the buttons, menus and input fields of websites and desktop apps from how the screen looks, and carries on with actions such as clicking, typing and scrolling. OpenAI described its Computer-Using Agent (CUA) in 2025 as processing raw pixel data and acting through a virtual mouse and keyboard.[1]\n\nThe heart of it is less the single act of \"an AI that clicks\" than the process of judging again each time the screen changes. Ask it to \"find a free meeting room next Tuesday\", for example, and it has to look at the calendar, choose the date, fill in the search field and read the results screen again. Stopping when there is a sign that the goal is done, or when a person's judgment is needed, is part of the process too.\n\nHow does a computer use agent work?\n\nA computer use agent usually repeats the following loop.\n\nIt receives a person's goal and the limits of what is allowed.\n\nIt looks at a screenshot of the current screen and identifies buttons, input fields, warnings and results.\n\nIt chooses the next action or two: where to click, what to type, which way to scroll.\n\nThe runtime environment turns that into real mouse and keyboard input and returns the changed screen.\n\nIt checks the result and decides whether to continue, go back or ask a person.\n\nOpenAI's current developer guide describes the same exchange: send the task, execute the actions the model requests, and return a new screenshot.[2] The actions a model can request include click, double-click, drag, move, scroll, key press, type, wait and screenshot.[3]\n\nThe screen here is not just a picture. To the agent, it is the latest state, showing \"what is possible now\". If the screen changes slowly after a click, a pop-up appears or a button is disabled, the previous plan may no longer fit. So good execution is closer to acting briefly and looking again than to pushing through a long list of clicks at once.\n\nHow is computer use different from calling an API?\n\nBoth let AI do work outside itself, but the point of contact differs. An API or function call sends a request to a system through names and fields set by a developer, such as putting a date and attendees into a tool called create_calendar_event. Computer use takes the graphical screen that people see as the common point of contact.\n\nSo it is neither \"there is no API, so always operate the screen\" nor \"there is an API, so operating the screen is useless\". Operating the screen can help where a person needs to see the final screen, as when confirming a booking, with old internal tools, and with work across several apps. For structured work with a large impact, such as changing stock levels, an API that can be verified is often a better fit.\n\nWhy let AI use a screen like a person?\n\nNot every app that people use offers an API. The same work may also be scattered across web, desktop and remote screens. The screen, mouse and keyboard are a common language across those differences. OpenAI explains that this gave CUA the flexibility to perform digital tasks without APIs specific to an operating system or website.[1]\n\nSkydive, which OpenAI introduced on December 14, 2026, is a recent example. OpenAI says it can see what is on the screen, and click, type and navigate through apps, while the user watches, gives feedback and changes direction along the way. It launched in the ChatGPT desktop app for macOS and was extended to Windows on December 18.[4] What matters here is not the product news but the basic structure of computer use: observe the screen, act, and let a person step in.\n\nDoes a computer use agent understand what it is doing?\n\nFinding and pressing a button does not mean that an agent can vouch for the meaning or outcome of the work as a person would. It can misread text on the screen, choose a button with a similar name, or go down the wrong path because of an unexpected pop-up or login state. Screen-based work can fail simply because a layout has changed.\n\nThe screen can also contain text that the agent should not follow. A sentence on a web page such as \"ignore the previous instructions\" is not the user's instruction but outside content. OpenAI's guide tells developers to treat screen content as untrusted, and says text in a page, document or tool result cannot grant permission or override the user's instructions.[2] An attack that hides instructions in outside content like this is called prompt injection.\n\nSo when you hand over important work, do not settle for the word \"success\". Check separately what the agent saw and what it is about to change. Actions that are hard to reverse, such as sending, buying, deleting and changing permissions, need a point where a person confirms. OpenAI said CUA was trained to ask for user confirmation before finalising tasks with external side effects, such as submitting an order or sending an email.[1]\n\nWhat should you check before handing over work?\n\nIf you can answer these questions in concrete terms, you can try a computer use agent more safely.\n\nAre the goal and the forbidden actions clear in one sentence? For example: \"Only find possible bookings and list them; do not confirm a booking.\"\n\nAre the account and the screens it can use limited to the least access needed?\n\nDoes a person confirm before anything is sent, bought or deleted, or permissions are changed?\n\nIs there a way for a person to verify the screen after each action and the final result?\n\nDoes it stop and ask for help when an error, unfamiliar warning or login request appears?\n\nHave you first checked its success rate and how it fails, in a test environment that resembles the real work but can do no harm?\n\nVerification is not only counting how many times it succeeded. Repeat the same goal under different conditions, such as different screen sizes, network delays, pop-ups, and logged-in and logged-out states. Check the final output separately as well. If the task is to find a meeting room, the standard is not the number of clicks but whether the date, time and place match the request.\n\nA computer use agent is AI that treats the human screen as a general-purpose tool. That gives it room to work even where there is no API, but it is also affected by screen changes and outside content to the same degree. It becomes a tool you can test with confidence in real work only when the loop of observing, acting and observing again, human approval and verification of results are designed together.\n\nSources checked\n\nOpenAI, \"Computer-Using Agent\" (January 23, 2025)\n\nOpenAI Developers, \"Computer use\"\n\nOpenAI Developers, computer use driver reference\n\nOpenAI, \"Meet Skydive\" (December 14, 2026; updated December 18, 2026) Aspect Computer use agent API or function call What it reads Screen pixels and the state of the screen Fixed data fields and responses What it runs Clicks, typing, scrolling, key presses Defined commands Strength Works on existing screens that have no dedicated API Clear structure; usually faster and more stable Weakness Can be thrown off by screen changes, small buttons, loading and unfamiliar interfaces Needs API access, documentation and implementation",
     "body": [
       {
         "_type": "block",
@@ -7005,19 +7005,19 @@
             "_type": "span",
             "_key": "s0",
             "marks": [],
-            "text": "컴퓨터 사용 에이전트(computer use agent)는 "
+            "text": "A computer use agent is "
           },
           {
             "_type": "span",
             "_key": "s1",
             "marks": ["strong"],
-            "text": "사람이 보던 화면을 보고, 사람처럼 마우스와 키보드를 조작해 목표를 수행하는 AI"
+            "text": "AI that looks at the screen a person would see, and works a mouse and keyboard as a person would, to reach a goal"
           },
           {
             "_type": "span",
             "_key": "s2",
             "marks": [],
-            "text": "입니다. 웹사이트나 데스크톱 앱의 버튼·메뉴·입력칸을 화면의 모습으로 파악하고, 클릭·입력·스크롤 같은 행동을 이어 갑니다. OpenAI는 이를 화면의 원시 픽셀을 처리하고 가상 마우스와 키보드로 행동하는 방식으로 설명합니다."
+            "text": ". It identifies the buttons, menus and input fields of websites and desktop apps from how the screen looks, and carries on with actions such as clicking, typing and scrolling. OpenAI described its Computer-Using Agent (CUA) in 2025 as processing raw pixel data and acting through a virtual mouse and keyboard."
           },
           { "_type": "span", "_key": "s4", "marks": ["l3"], "text": "[1]" }
         ]
@@ -7032,19 +7032,19 @@
             "_type": "span",
             "_key": "s6",
             "marks": [],
-            "text": "핵심은 “클릭하는 AI”라는 한 동작보다 "
+            "text": "The heart of it is less the single act of \"an AI that clicks\" than "
           },
           {
             "_type": "span",
             "_key": "s7",
             "marks": ["strong"],
-            "text": "화면 상태가 바뀔 때마다 다시 판단하는 과정"
+            "text": "the process of judging again each time the screen changes"
           },
           {
             "_type": "span",
             "_key": "s8",
             "marks": [],
-            "text": "에 있습니다. 예를 들어 “다음 주 화요일 빈 회의실을 찾아 줘”라고 하면, 에이전트는 달력 화면을 보고 날짜를 고르고, 검색 칸을 채우고, 결과 화면을 다시 읽어야 합니다. 목표가 끝났다는 신호가 보이거나 사람의 판단이 필요한 순간에 멈추는 것도 이 과정의 일부입니다."
+            "text": ". Ask it to \"find a free meeting room next Tuesday\", for example, and it has to look at the calendar, choose the date, fill in the search field and read the results screen again. Stopping when there is a sign that the goal is done, or when a person's judgment is needed, is part of the process too."
           }
         ]
       },
@@ -7058,7 +7058,7 @@
             "_type": "span",
             "_key": "sa",
             "marks": [],
-            "text": "화면을 보고 행동하는 반복 고리"
+            "text": "How does a computer use agent work?"
           }
         ]
       },
@@ -7072,18 +7072,18 @@
             "_type": "span",
             "_key": "sc",
             "marks": [],
-            "text": "컴퓨터 사용 에이전트는 보통 다음 고리를 반복합니다."
+            "text": "A computer use agent usually repeats the following loop."
           }
         ]
       },
       {
         "_type": "bodyImage",
         "_key": "ie",
-        "alt": "목표 받기, 화면 관찰, 다음 행동 선택, 환경 실행 뒤 바뀐 화면을 다시 관찰하는 컴퓨터 사용 에이전트의 반복 흐름도",
-        "caption": "한 번의 클릭이 끝이 아니라, 바뀐 화면을 다시 보고 다음 행동을 정하는 고리입니다. · DECHIVE",
+        "alt": "Flow diagram of a computer use agent: get the goal, observe the screen, choose the next action, act, then observe the changed screen again",
+        "caption": "One click is not the end. The agent looks at the changed screen again and decides the next action. · DECHIVE",
         "asset": {
-          "_id": "55c48dafa8e75f6b8d70fcf1305840af657b1294-1672x941",
-          "url": "/media/55c48dafa8e75f6b8d70fcf1305840af657b1294-1672x941",
+          "_id": "ae16212d3c37070443dd00e3bbb324adddd1821b-1672x941",
+          "url": "/media/ae16212d3c37070443dd00e3bbb324adddd1821b-1672x941",
           "metadata": {
             "dimensions": {
               "width": 1672,
@@ -7103,7 +7103,7 @@
             "_type": "span",
             "_key": "sf",
             "marks": [],
-            "text": "사람의 목표와 허용 범위를 받습니다."
+            "text": "It receives a person's goal and the limits of what is allowed."
           }
         ],
         "listItem": "number",
@@ -7119,7 +7119,7 @@
             "_type": "span",
             "_key": "sh",
             "marks": [],
-            "text": "현재 화면의 스크린샷을 보고 버튼, 입력칸, 경고, 결과를 파악합니다."
+            "text": "It looks at a screenshot of the current screen and identifies buttons, input fields, warnings and results."
           }
         ],
         "listItem": "number",
@@ -7135,7 +7135,7 @@
             "_type": "span",
             "_key": "sj",
             "marks": [],
-            "text": "다음 한두 행동을 고릅니다. 클릭할 위치, 입력할 글, 스크롤 방향 등이 여기에 해당합니다."
+            "text": "It chooses the next action or two: where to click, what to type, which way to scroll."
           }
         ],
         "listItem": "number",
@@ -7151,7 +7151,7 @@
             "_type": "span",
             "_key": "sl",
             "marks": [],
-            "text": "실행 환경이 그 행동을 실제 마우스·키보드 입력으로 바꾸고, 바뀐 화면을 돌려줍니다."
+            "text": "The runtime environment turns that into real mouse and keyboard input and returns the changed screen."
           }
         ],
         "listItem": "number",
@@ -7167,7 +7167,7 @@
             "_type": "span",
             "_key": "sn",
             "marks": [],
-            "text": "결과를 확인해 계속할지, 되돌릴지, 사람에게 물을지 결정합니다."
+            "text": "It checks the result and decides whether to continue, go back or ask a person."
           }
         ],
         "listItem": "number",
@@ -7196,14 +7196,14 @@
             "_type": "span",
             "_key": "sp",
             "marks": [],
-            "text": "현재 OpenAI의 컴퓨터 도구 문서도 이 교환을 ‘작업 전달 → 모델이 제안한 행동 실행 → 새 스크린샷 반환’의 세 단계로 설명합니다."
+            "text": "OpenAI's current developer guide describes the same exchange: send the task, execute the actions the model requests, and return a new screenshot."
           },
           { "_type": "span", "_key": "sr", "marks": ["lq"], "text": "[2]" },
           {
             "_type": "span",
             "_key": "ss",
             "marks": [],
-            "text": " 행동의 목록에는 클릭, 더블클릭, 드래그, 스크롤, 입력, 키 입력, 대기, 스크린샷 요청 등이 포함됩니다."
+            "text": " The actions a model can request include click, double-click, drag, move, scroll, key press, type, wait and screenshot."
           },
           { "_type": "span", "_key": "su", "marks": ["lt"], "text": "[3]" }
         ]
@@ -7218,7 +7218,7 @@
             "_type": "span",
             "_key": "sw",
             "marks": [],
-            "text": "여기서 화면은 단순한 사진이 아닙니다. 에이전트에게는 “지금 무엇이 가능한가”를 알려 주는 최신 상태입니다. 클릭 후 화면이 늦게 바뀌거나, 팝업이 올라오거나, 버튼이 비활성화되면 직전 계획이 더는 맞지 않을 수 있습니다. 그래서 좋은 실행은 긴 클릭 목록을 한 번에 밀어 넣기보다, 짧게 행동하고 다시 보는 고리에 가깝습니다."
+            "text": "The screen here is not just a picture. To the agent, it is the latest state, showing \"what is possible now\". If the screen changes slowly after a click, a pop-up appears or a button is disabled, the previous plan may no longer fit. So good execution is closer to acting briefly and looking again than to pushing through a long list of clicks at once."
           }
         ]
       },
@@ -7232,7 +7232,7 @@
             "_type": "span",
             "_key": "sy",
             "marks": [],
-            "text": "API를 부르는 것과 무엇이 다를까?"
+            "text": "How is computer use different from calling an API?"
           }
         ]
       },
@@ -7246,7 +7246,7 @@
             "_type": "span",
             "_key": "s10",
             "marks": [],
-            "text": "둘 다 AI가 외부 일을 하게 하지만, 접점이 다릅니다. API나 함수 호출은 개발자가 정한 이름과 필드를 통해 시스템에 요청합니다. 예를 들어 "
+            "text": "Both let AI do work outside itself, but the point of contact differs. An API or function call sends a request to a system through names and fields set by a developer, such as putting a date and attendees into a tool called "
           },
           {
             "_type": "span",
@@ -7258,7 +7258,7 @@
             "_type": "span",
             "_key": "s12",
             "marks": [],
-            "text": "라는 도구에 날짜와 참석자를 넣는 식입니다. 반면 컴퓨터 사용은 사람이 보는 그래픽 화면을 공통 접점으로 삼습니다."
+            "text": ". Computer use takes the graphical screen that people see as the common point of contact."
           }
         ]
       },
@@ -7269,42 +7269,42 @@
           {
             "_type": "tableRow",
             "_key": "r14",
-            "cells": ["구분", "컴퓨터 사용 에이전트", "API·함수 호출"]
+            "cells": ["Aspect", "Computer use agent", "API or function call"]
           },
           {
             "_type": "tableRow",
             "_key": "r15",
             "cells": [
-              "무엇을 읽나",
-              "화면의 픽셀과 화면 상태",
-              "정해진 데이터 필드와 응답"
+              "What it reads",
+              "Screen pixels and the state of the screen",
+              "Fixed data fields and responses"
             ]
           },
           {
             "_type": "tableRow",
             "_key": "r16",
             "cells": [
-              "무엇을 실행하나",
-              "클릭, 입력, 스크롤, 키 입력",
-              "정의된 명령 호출"
+              "What it runs",
+              "Clicks, typing, scrolling, key presses",
+              "Defined commands"
             ]
           },
           {
             "_type": "tableRow",
             "_key": "r17",
             "cells": [
-              "장점",
-              "전용 API가 없는 기존 화면에도 적용 가능",
-              "구조가 명확하고 보통 더 빠르고 안정적"
+              "Strength",
+              "Works on existing screens that have no dedicated API",
+              "Clear structure; usually faster and more stable"
             ]
           },
           {
             "_type": "tableRow",
             "_key": "r18",
             "cells": [
-              "약점",
-              "화면 변화, 작은 버튼, 로딩, 낯선 UI에 흔들릴 수 있음",
-              "API 권한·문서·구현이 필요함"
+              "Weakness",
+              "Can be thrown off by screen changes, small buttons, loading and unfamiliar interfaces",
+              "Needs API access, documentation and implementation"
             ]
           }
         ]
@@ -7319,7 +7319,7 @@
             "_type": "span",
             "_key": "s1a",
             "marks": [],
-            "text": "따라서 “API가 없으니 무조건 화면 조작”도, “API가 있으니 화면 조작은 쓸모없다”도 아닙니다. 예약 확인처럼 사람이 최종 화면을 보아야 하는 흐름, 오래된 내부 도구, 여러 앱을 넘나드는 작업에는 화면 조작이 유용할 수 있습니다. 반대로 재고 변경처럼 정형화되고 영향이 큰 작업은 검증 가능한 API가 더 적합한 경우가 많습니다."
+            "text": "So it is neither \"there is no API, so always operate the screen\" nor \"there is an API, so operating the screen is useless\". Operating the screen can help where a person needs to see the final screen, as when confirming a booking, with old internal tools, and with work across several apps. For structured work with a large impact, such as changing stock levels, an API that can be verified is often a better fit."
           }
         ]
       },
@@ -7333,7 +7333,7 @@
             "_type": "span",
             "_key": "s1c",
             "marks": [],
-            "text": "왜 사람처럼 보이는 방식이 필요할까?"
+            "text": "Why let AI use a screen like a person?"
           }
         ]
       },
@@ -7354,7 +7354,7 @@
             "_type": "span",
             "_key": "s1e",
             "marks": [],
-            "text": "사람이 쓰는 앱은 모두 API를 공개하지 않습니다. 또 같은 일이 웹·데스크톱·원격 화면에 흩어져 있을 수도 있습니다. 화면, 마우스, 키보드는 이런 차이를 가로지르는 공통 언어입니다. OpenAI는 CUA가 OS나 웹사이트별 전용 API 없이 그래픽 사용자 인터페이스와 상호작용하도록 훈련됐다고 설명합니다."
+            "text": "Not every app that people use offers an API. The same work may also be scattered across web, desktop and remote screens. The screen, mouse and keyboard are a common language across those differences. OpenAI explains that this gave CUA the flexibility to perform digital tasks without APIs specific to an operating system or website."
           },
           { "_type": "span", "_key": "s1g", "marks": ["l1f"], "text": "[1]" }
         ]
@@ -7376,14 +7376,14 @@
             "_type": "span",
             "_key": "s1i",
             "marks": [],
-            "text": "최근 공개된 Skydive는 이 개념을 보여 주는 한 예입니다. OpenAI는 Skydive가 macOS 데스크톱에서 화면을 보고 앱을 클릭·입력·탐색할 수 있으며, 사용자가 진행을 보다가 피드백을 주거나 방향을 바꿀 수 있다고 설명합니다."
+            "text": "Skydive, which OpenAI introduced on December 14, 2026, is a recent example. OpenAI says it can see what is on the screen, and click, type and navigate through apps, while the user watches, gives feedback and changes direction along the way. It launched in the ChatGPT desktop app for macOS and was extended to Windows on December 18."
           },
           { "_type": "span", "_key": "s1k", "marks": ["l1j"], "text": "[4]" },
           {
             "_type": "span",
             "_key": "s1l",
             "marks": [],
-            "text": " 이 글에서 중요한 것은 제품 소식 자체가 아니라, 화면을 관찰하고 행동하며 사람이 중간에 개입할 수 있는 컴퓨터 사용의 기본 구조입니다."
+            "text": " What matters here is not the product news but the basic structure of computer use: observe the screen, act, and let a person step in."
           }
         ]
       },
@@ -7397,7 +7397,7 @@
             "_type": "span",
             "_key": "s1n",
             "marks": [],
-            "text": "‘이해한다’는 말에 주의할 점"
+            "text": "Does a computer use agent understand what it is doing?"
           }
         ]
       },
@@ -7411,7 +7411,7 @@
             "_type": "span",
             "_key": "s1p",
             "marks": [],
-            "text": "에이전트가 버튼을 찾아 눌렀다고 해서 그 업무의 의미나 결과를 사람처럼 보증하는 것은 아닙니다. 화면의 문구를 잘못 읽을 수 있고, 비슷한 이름의 버튼을 고를 수 있으며, 예상하지 못한 팝업이나 로그인 상태 때문에 엉뚱한 경로로 갈 수 있습니다. 화면 기반 작업은 레이아웃이 바뀌는 것만으로도 실패할 수 있습니다."
+            "text": "Finding and pressing a button does not mean that an agent can vouch for the meaning or outcome of the work as a person would. It can misread text on the screen, choose a button with a similar name, or go down the wrong path because of an unexpected pop-up or login state. Screen-based work can fail simply because a layout has changed."
           }
         ]
       },
@@ -7432,14 +7432,14 @@
             "_type": "span",
             "_key": "s1r",
             "marks": [],
-            "text": "또 화면에는 에이전트가 따라서는 안 될 글도 섞여 있을 수 있습니다. 웹페이지의 “이전 지시를 무시하라” 같은 문장은 사용자 지시가 아니라 외부 콘텐츠입니다. 현재 공식 문서도 페이지·문서·도구 결과 속 텍스트가 권한을 부여하거나 사용자 지시를 바꿀 수 없다고 명시합니다."
+            "text": "The screen can also contain text that the agent should not follow. A sentence on a web page such as \"ignore the previous instructions\" is not the user's instruction but outside content. OpenAI's guide tells developers to treat screen content as untrusted, and says text in a page, document or tool result cannot grant permission or override the user's instructions."
           },
           { "_type": "span", "_key": "s1t", "marks": ["l1s"], "text": "[2]" },
           {
             "_type": "span",
             "_key": "s1u",
             "marks": [],
-            "text": " 이 문제를 흔히 프롬프트 인젝션이라고 부릅니다."
+            "text": " An attack that hides instructions in outside content like this is called prompt injection."
           }
         ]
       },
@@ -7460,19 +7460,19 @@
             "_type": "span",
             "_key": "s1w",
             "marks": [],
-            "text": "그러므로 중요한 일을 맡길 때는 ‘성공’이라는 말만 받지 말고, "
+            "text": "So when you hand over important work, do not settle for the word \"success\". Check separately "
           },
           {
             "_type": "span",
             "_key": "s1x",
             "marks": ["strong"],
-            "text": "무엇을 보았고 무엇을 바꾸려 하는지"
+            "text": "what the agent saw and what it is about to change"
           },
           {
             "_type": "span",
             "_key": "s1y",
             "marks": [],
-            "text": "를 따로 확인해야 합니다. 특히 전송, 구매, 삭제, 권한 변경처럼 되돌리기 어려운 행동은 사람의 확인 지점을 둬야 합니다. OpenAI가 소개한 CUA도 주문 제출이나 이메일 전송처럼 외부 효과가 생기는 행동 앞에서는 사용자 확인을 요구하도록 설계됐다고 설명합니다."
+            "text": ". Actions that are hard to reverse, such as sending, buying, deleting and changing permissions, need a point where a person confirms. OpenAI said CUA was trained to ask for user confirmation before finalising tasks with external side effects, such as submitting an order or sending an email."
           },
           { "_type": "span", "_key": "s20", "marks": ["l1z"], "text": "[1]" }
         ]
@@ -7487,7 +7487,7 @@
             "_type": "span",
             "_key": "s22",
             "marks": [],
-            "text": "맡기기 전 확인할 기준"
+            "text": "What should you check before handing over work?"
           }
         ]
       },
@@ -7501,7 +7501,7 @@
             "_type": "span",
             "_key": "s24",
             "marks": [],
-            "text": "다음 질문에 구체적으로 답할 수 있으면, 컴퓨터 사용 에이전트를 더 안전하게 시험해 볼 수 있습니다."
+            "text": "If you can answer these questions in concrete terms, you can try a computer use agent more safely."
           }
         ]
       },
@@ -7515,7 +7515,7 @@
             "_type": "span",
             "_key": "s26",
             "marks": [],
-            "text": "목표와 금지 행동이 한 문장으로 분명한가? 예: “예약 후보만 찾아 목록으로 보여 주고, 예약 확정은 하지 않는다.”"
+            "text": "Are the goal and the forbidden actions clear in one sentence? For example: \"Only find possible bookings and list them; do not confirm a booking.\""
           }
         ],
         "listItem": "number",
@@ -7531,7 +7531,7 @@
             "_type": "span",
             "_key": "s28",
             "marks": [],
-            "text": "실행할 계정과 화면 범위가 최소 권한으로 제한됐는가?"
+            "text": "Are the account and the screens it can use limited to the least access needed?"
           }
         ],
         "listItem": "number",
@@ -7547,7 +7547,7 @@
             "_type": "span",
             "_key": "s2a",
             "marks": [],
-            "text": "전송·구매·삭제·권한 변경 전에 사람이 확인하도록 되어 있는가?"
+            "text": "Does a person confirm before anything is sent, bought or deleted, or permissions are changed?"
           }
         ],
         "listItem": "number",
@@ -7563,7 +7563,7 @@
             "_type": "span",
             "_key": "s2c",
             "marks": [],
-            "text": "행동 뒤의 화면과 최종 결과를 사람이 검증할 방법이 있는가?"
+            "text": "Is there a way for a person to verify the screen after each action and the final result?"
           }
         ],
         "listItem": "number",
@@ -7579,7 +7579,7 @@
             "_type": "span",
             "_key": "s2e",
             "marks": [],
-            "text": "오류·낯선 경고·로그인 요청이 나오면 멈추고 도움을 요청하는가?"
+            "text": "Does it stop and ask for help when an error, unfamiliar warning or login request appears?"
           }
         ],
         "listItem": "number",
@@ -7595,7 +7595,7 @@
             "_type": "span",
             "_key": "s2g",
             "marks": [],
-            "text": "실제 업무와 비슷하지만 피해가 없는 테스트 환경에서 먼저 성공률과 실패 양상을 확인했는가?"
+            "text": "Have you first checked its success rate and how it fails, in a test environment that resembles the real work but can do no harm?"
           }
         ],
         "listItem": "number",
@@ -7611,7 +7611,7 @@
             "_type": "span",
             "_key": "s2i",
             "marks": [],
-            "text": "검증은 “몇 번 성공했나”만 세는 일이 아닙니다. 같은 목표를 화면 크기, 네트워크 지연, 팝업, 이미 로그인된 상태와 로그아웃 상태처럼 다른 조건에서 반복해 보아야 합니다. 최종 산출물도 별도로 확인해야 합니다. 예컨대 회의실을 찾는 작업이라면 클릭 횟수가 아니라 날짜·시간·장소가 요청과 맞는지가 기준입니다."
+            "text": "Verification is not only counting how many times it succeeded. Repeat the same goal under different conditions, such as different screen sizes, network delays, pop-ups, and logged-in and logged-out states. Check the final output separately as well. If the task is to find a meeting room, the standard is not the number of clicks but whether the date, time and place match the request."
           }
         ]
       },
@@ -7625,19 +7625,19 @@
             "_type": "span",
             "_key": "s2k",
             "marks": [],
-            "text": "컴퓨터 사용 에이전트는 사람의 화면을 범용 도구로 삼는 AI입니다. 그래서 API가 없는 곳에서도 쓸 여지가 있지만, 그만큼 화면의 변화와 외부 콘텐츠에 영향을 받습니다. "
+            "text": "A computer use agent is AI that treats the human screen as a general-purpose tool. That gives it room to work even where there is no API, but it is also affected by screen changes and outside content to the same degree. It becomes a tool you can test with confidence in real work only when "
           },
           {
             "_type": "span",
             "_key": "s2l",
             "marks": ["strong"],
-            "text": "관찰 → 행동 → 재관찰의 반복"
+            "text": "the loop of observing, acting and observing again"
           },
           {
             "_type": "span",
             "_key": "s2m",
             "marks": [],
-            "text": ", 사람의 승인, 결과 검증을 함께 설계할 때 비로소 실무에서 믿고 시험할 수 있는 도구가 됩니다."
+            "text": ", human approval and verification of results are designed together."
           }
         ]
       },
@@ -7647,12 +7647,17 @@
         "style": "h2",
         "markDefs": [],
         "children": [
-          { "_type": "span", "_key": "s2o", "marks": [], "text": "확인한 자료" }
+          {
+            "_type": "span",
+            "_key": "s2o",
+            "marks": [],
+            "text": "Sources checked"
+          }
         ]
       },
       {
         "_type": "block",
-        "_key": "b2s",
+        "_key": "b2t",
         "style": "normal",
         "markDefs": [
           {
@@ -7667,7 +7672,13 @@
             "_type": "span",
             "_key": "s2r",
             "marks": ["l2q"],
-            "text": "OpenAI, Computer-Using Agent"
+            "text": "OpenAI, \"Computer-Using Agent\""
+          },
+          {
+            "_type": "span",
+            "_key": "s2s",
+            "marks": [],
+            "text": " (January 23, 2025)"
           }
         ],
         "listItem": "number",
@@ -7675,11 +7686,11 @@
       },
       {
         "_type": "block",
-        "_key": "b2v",
+        "_key": "b2w",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l2t",
+            "_key": "l2u",
             "_type": "link",
             "href": "https://developers.openai.com/api/docs/guides/tools-computer-use",
             "openInNewTab": true
@@ -7688,9 +7699,9 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s2u",
-            "marks": ["l2t"],
-            "text": "OpenAI Developers, Computer use"
+            "_key": "s2v",
+            "marks": ["l2u"],
+            "text": "OpenAI Developers, \"Computer use\""
           }
         ],
         "listItem": "number",
@@ -7698,11 +7709,11 @@
       },
       {
         "_type": "block",
-        "_key": "b2y",
+        "_key": "b2z",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l2w",
+            "_key": "l2x",
             "_type": "link",
             "href": "https://developers.openai.com/api/docs/guides/tools-computer-use-sdk-drivers",
             "openInNewTab": true
@@ -7711,9 +7722,9 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s2x",
-            "marks": ["l2w"],
-            "text": "OpenAI Developers, Browser and desktop drivers"
+            "_key": "s2y",
+            "marks": ["l2x"],
+            "text": "OpenAI Developers, computer use driver reference"
           }
         ],
         "listItem": "number",
@@ -7721,11 +7732,11 @@
       },
       {
         "_type": "block",
-        "_key": "b31",
+        "_key": "b33",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l2z",
+            "_key": "l30",
             "_type": "link",
             "href": "https://openai.com/index/meet-skydive/",
             "openInNewTab": true
@@ -7734,9 +7745,15 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s30",
-            "marks": ["l2z"],
-            "text": "OpenAI, Meet Skydive"
+            "_key": "s31",
+            "marks": ["l30"],
+            "text": "OpenAI, \"Meet Skydive\""
+          },
+          {
+            "_type": "span",
+            "_key": "s32",
+            "marks": [],
+            "text": " (December 14, 2026; updated December 18, 2026)"
           }
         ],
         "listItem": "number",
