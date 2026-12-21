@@ -6170,31 +6170,31 @@
   },
   {
     "_id": "knowledge-what-is-an-ai-model-router",
-    "title": "AI 모델 라우터란 무엇일까 — 질문마다 다른 모델을 고르는 방법",
-    "summary": "AI 모델 라우터는 들어온 질문의 성격과 운영 조건을 보고 여러 모델 가운데 실행할 모델을 고르는 계층입니다. 자동 선택의 이점, 한계, 그리고 비용·품질·지연 시간을 함께 검증하는 방법을 알아봅니다.",
+    "title": "What is an AI model router — How each question gets its own model",
+    "summary": "An AI model router is a layer that looks at each request and the operating conditions, then picks which of several models should run it. This piece covers the benefits and limits of automatic selection, and how to test cost, quality and latency together.",
     "slug": "what-is-an-ai-model-router",
     "publishedAt": "2026-12-15T07:42:55.811Z",
-    "updatedAt": "2026-12-15T07:42:55Z",
+    "updatedAt": "2026-12-22T00:00:00Z",
     "category": "How AI Works",
     "categorySlug": "how-ai-works",
     "layer": "topics",
     "tags": ["model-types", "efficiency"],
     "keywords": [
-      "AI 모델 라우터",
-      "모델 선택",
-      "멀티 모델",
-      "LLM",
-      "비용 최적화",
-      "품질 평가",
-      "프롬프트 캐시"
+      "AI model router",
+      "model selection",
+      "multi-model",
+      "LLM routing",
+      "cost optimisation",
+      "quality evaluation",
+      "prompt caching"
     ],
     "thumbnail": {
       "_type": "image",
-      "alt": "어두운 남색 서재의 오른쪽 책상 위에 황동 조명과 세 장의 무문 카드가 놓인 모습",
-      "caption": "한 가지 질문도 필요한 일의 성격에 따라 다른 경로로 보낼 수 있습니다. · DECHIVE",
+      "alt": "A brass lamp and three cards without text on a desk on the right of a dark navy study",
+      "caption": "Even a single question can be sent down a different path depending on the work it needs. · DECHIVE",
       "asset": {
-        "_id": "380d884feb32996e8d30c6edb72203aad212ad87-1672x941",
-        "url": "/media/380d884feb32996e8d30c6edb72203aad212ad87-1672x941",
+        "_id": "400b8512a1fb260ce6108f2a76e5662772cf6b7a-1672x941",
+        "url": "/media/400b8512a1fb260ce6108f2a76e5662772cf6b7a-1672x941",
         "metadata": {
           "dimensions": {
             "width": 1672,
@@ -6204,7 +6204,7 @@
         }
       }
     },
-    "bodyText": "AI 모델 라우터(model router)는 들어온 요청을 보고, 미리 준비한 여러 AI 모델 가운데 이번 요청을 처리할 모델을 고르는 중간 계층입니다. 앱은 하나의 창구에 질문을 보내지만, 뒤에서는 짧고 반복적인 일에는 빠른 모델을, 여러 단계를 따져야 하는 일에는 더 강한 모델을 보낼 수 있습니다. 핵심은 “가장 좋은 모델 하나”를 정하는 일이 아니라, 질문마다 충분한 품질을 내는 선택을 운영 기준 안에서 반복하는 일입니다.\n\n최근 Anthropic은 Claude Enterprise의 Auto를 예로, 새 대화의 첫 메시지에서 작업 유형을 보고 Haiku·Sonnet·Opus와 노력 수준을 고른다고 설명했습니다. 간단한 요약과 데이터 추출, 일상적인 문서 작업, 여러 단계의 분석·계획을 서로 다른 예로 듭니다.[1] 이것은 제품 소식이지만, 모델 라우터를 이해하는 좋은 출발점입니다. 제품명과 모델 구성은 바뀔 수 있어도, 요청을 분류하고 후보를 제한한 뒤 목적에 맞게 보내는 구조는 오래 남습니다.\n\n왜 한 모델로만 처리하지 않을까?\n\n모델마다 강점과 비용이 같지 않습니다. 작은 모델은 짧은 분류·추출·요약을 빠르게 처리할 수 있고, 더 큰 모델은 긴 문맥, 복잡한 추론, 도구 호출처럼 어려운 일에 더 적합할 수 있습니다. 모든 요청에 가장 강한 모델을 쓰면 단순한 요청에도 같은 비용과 대기 시간을 지불할 수 있습니다. 반대로 가장 싼 모델만 고정하면 중요한 요청에서 품질이 부족할 수 있습니다.\n\n라우터는 이 선택을 요청이 들어오는 순간에 합니다. Microsoft Foundry의 공식 설명도 라우터가 요청의 복잡도, 추론 필요성, 작업 유형을 바탕으로 후보 모델의 순위를 매기고, 설정한 품질·비용 목표를 적용한다고 설명합니다.[2] 따라서 라우터는 답을 직접 쓰는 모델과 다릅니다. 보통은 “누가 답할지”를 정하고, 선택된 모델이 실제 응답을 생성합니다.\n\n라우터는 무엇을 보고 고를까?\n\n가장 단순한 라우터는 사람이 만든 규칙을 씁니다. 예를 들어 “JSON 출력이 필요하면 A”, “100자 이내 요약이면 B”, “법무 검토 요청이면 C”처럼 분기할 수 있습니다. 더 자동화된 라우터는 질문의 텍스트와 대화 문맥을 분석해 모델별 성공 가능성을 추정합니다. 실제 구현은 다르지만, 대체로 다음 네 가지를 함께 봅니다.\n\n작업의 성격과 난이도: 단순 추출인지, 여러 단계의 추론·계획인지 구분합니다.\n\n기능 조건: 이미지 입력, 도구 호출, JSON 형식, 긴 문맥처럼 반드시 지원해야 하는 기능을 먼저 확인합니다.\n\n운영 목표: 품질 우선, 비용 우선, 또는 두 기준의 균형 중 무엇을 택할지 적용합니다.\n\n현재 상태: 허용된 모델인지, 지역·용량·정책 조건을 만족하는지, 실패하면 어디로 대체할지를 확인합니다.\n\n여기서 중요한 순서는 후보를 먼저 걸러 내고, 그 안에서 고르는 것입니다. 예를 들어 함수 호출이 필수인 요청을 함수 호출을 못 하는 모델로 보내면, 아무리 비용이 낮아도 성공할 수 없습니다. Microsoft Foundry도 모델 풀이 요청의 이미지 입력·도구·JSON 스키마 같은 요구를 지원하는지 먼저 확인한 뒤 순위를 매긴다고 문서화합니다.[2]\n\n‘자동 모델 선택’과 같은 말일까?\n\n가까운 개념이지만 범위가 다릅니다. 자동 모델 선택은 사용자나 앱이 매번 모델명을 고르지 않아도 되게 하는 기능의 모습입니다. 모델 라우터는 그 자동 선택을 구현하는 선택 계층을 가리키는 경우가 많습니다. 라우터는 자동 선택뿐 아니라, 장애가 난 모델의 대체 경로, 조직이 허용한 모델 목록, 비용 한도 같은 정책도 함께 다룰 수 있습니다.\n\n또한 라우터는 모델 앙상블과도 다릅니다. 앙상블은 여러 모델의 답을 모두 만들고 투표·결합할 수 있습니다. 라우터는 보통 한 요청을 한 모델에 보냅니다. 둘을 함께 쓸 수도 있지만, “여러 답을 합친다”와 “한 모델을 고른다”는 별개의 결정입니다.\n\n대화가 길어지면 왜 선택이 어려워질까?\n\n한 번의 질문만 보면 매 요청마다 가장 적합한 모델을 새로 고르는 방식이 자연스럽습니다. 그러나 대화는 앞선 메시지를 계속 참조합니다. 중간에 모델을 바꾸면 새 모델이 이전 문맥을 다시 읽어야 하고, 응답의 말투나 판단이 달라질 수도 있습니다. 같은 모델이 이어서 처리할 때 사용할 수 있는 프롬프트 캐시도 끊길 수 있습니다.\n\n그래서 일부 라우터는 대화 단위의 고정성(session affinity)을 둡니다. Anthropic의 Auto는 구체적인 작업을 고른 뒤에는 대체로 같은 모델에 대화를 유지해 프롬프트 캐시를 보존한다고 설명합니다.[1] 반대로 Microsoft Foundry는 기본적으로 요청마다 선택을 반복하되, 선택적으로 이전 모델을 우선 시도하는 전략을 제공합니다.[2] 어느 쪽이 맞는지는 정답이 아니라, 요청별 최적화와 대화의 연속성 사이의 선택입니다.\n\n라우터가 보장하지 않는 것\n\n라우터는 “이 질문에는 이 모델이 더 나을 것 같다”는 선택을 할 뿐, 답의 사실성·안전성·규정 준수를 보장하지 않습니다. 어려운 요청을 강한 모델에 보냈더라도 근거 확인, 권한 통제, 사람의 검토가 필요한 일은 그대로 남습니다. 특히 법률·의료·금융처럼 오류 비용이 큰 업무는 라우터가 고른 모델에만 맡기지 말고 별도의 검토 경로를 설계해야 합니다.\n\n비용 절감도 자동으로 보장되지 않습니다. 복잡한 요청이 많은 조직이라면 강한 모델의 사용 비중이 높아질 수 있습니다. Anthropic은 자사 시험에서 전체 비용이 대체로 중립적이었지만 조직마다 달랐고, 기존에 작은 모델을 기본으로 썼다면 비용이 조금 늘 수 있다고 안내합니다.[1] 라우터는 비용을 없애는 장치가 아니라, 설정한 목표 안에서 비용·품질·지연 시간을 배분하는 장치입니다.\n\n마지막으로 라우터의 판단도 바뀔 수 있습니다. 후보 모델의 버전, 가격, 사용 가능 지역, 정책, 라우팅 모델 자체가 달라지면 같은 문장이 다른 경로를 탈 수 있습니다. 중요한 업무에서 “항상 같은 모델”이 요구된다면 자동 라우팅보다 특정 모델을 직접 지정하는 편이 더 알맞을 수 있습니다.[2]\n\n제대로 작동하는지 어떻게 검증할까?\n\n라우터는 켠 뒤 평균 비용만 보면 부족합니다. 실제 업무를 대표하는 고정 평가 세트를 만들고, 기존의 단일 모델 경로와 같은 조건에서 비교해야 합니다. Microsoft Foundry도 운영 트래픽을 옮기기 전에 자신의 프롬프트로 품질·비용·지연 시간을 비교하고, 한 번에 하나의 설정만 바꿔 다시 평가하라고 권합니다.[2]\n\n다음 표는 실무에서 확인할 최소 기준입니다.\n\n특히 경로 기록은 필수에 가깝습니다. 사용자가 “왜 이번 답이 달라졌나”를 물었을 때, 어떤 모델이 처리했고 대체가 있었는지를 모르면 개선할 수 없습니다. 다만 기록에는 프롬프트와 개인정보가 들어갈 수 있으므로, 필요한 메타데이터만 남기고 보존·접근 정책을 먼저 정해야 합니다.\n\n모델 라우터를 한 문장으로 줄이면 여러 모델을 준비해 두고, 매 요청의 요구와 조직의 제약을 함께 고려해 실행 경로를 고르는 운영 장치입니다. 라우터가 좋은 선택을 하려면 좋은 후보 모델만큼이나, 허용 범위와 평가 기준, 그리고 선택 결과를 확인하는 관측 체계가 필요합니다.\n\n확인한 자료\n\nAnthropic, Introducing a model router for Claude Enterprise\n\nMicrosoft Learn, How model router works 구분 모델 라우터 모델 앙상블 주된 결정 이번 요청을 처리할 모델 하나를 선택 여러 모델의 결과를 결합 비용과 지연 선택된 경로 중심으로 발생 여러 번 실행한 만큼 늘 수 있음 주된 목적 요청별 적합성·운영 효율 여러 답을 조합해 안정성·성능을 높임 확인 항목 볼 질문 기록할 값 품질 중요한 요청의 정답·형식·안전 기준을 통과하는가? 작업별 성공률, 오류 사례 비용 단일 모델 기준과 비교해 총비용이 어떻게 달라졌는가? 요청당 비용, 모델별 사용 비율 지연 선택 과정과 응답 시간이 사용 경험을 해치지 않는가? 평균과 상위 지연 시간 경로 어떤 요청이 어느 모델로 갔는가? 선택 모델, 대체 발생, 실패 사유 정책 허용하지 않은 모델이나 기능으로 빠져나가지 않는가? 후보 목록, 접근·지역·기능 검사 결과",
+    "bodyText": "An AI model router is a middle layer that looks at an incoming request and picks which of several prepared AI models should handle it. The app sends every question to one place, but behind it, short and repetitive work can go to a fast model and work that needs several steps of reasoning can go to a more powerful one. The point is not to settle on \"the one best model\". It is to keep making a choice that gives good enough quality for each question, within set operating rules.\n\nOne recent example is Auto, a model router for Claude Enterprise that Anthropic released in beta on December 14, 2026. It reads the first message of each new chat and chooses the model (Haiku, Sonnet or Opus) and the effort level. Anthropic's examples are summarising an email thread or extracting data for Haiku, everyday document work for Sonnet, and multi-step analysis and planning for Opus.[1] Product names and line-ups will change, but the structure of classifying a request, narrowing the candidates and sending it where it fits will last longer.\n\nWhy not use one model for everything?\n\nModels differ in strengths and cost. A small model can handle short classification, extraction and summaries quickly, while a larger one may suit harder work such as long context, complex reasoning and tool calls. If you use the most powerful model for every request, you may pay the same cost and waiting time for simple ones. If you fix on the cheapest model, quality may fall short on important requests.\n\nA router makes this choice when the request arrives. Microsoft's documentation for the model router in Foundry says it ranks eligible models using the text of each request, including its complexity, reasoning needs and task type, and then applies the chosen balance of quality and cost.[2] So a router is different from the model that writes the answer. It usually decides \"who should answer\", and the selected model generates the actual response.\n\nWhat does a router look at when it chooses?\n\nThe simplest router uses rules written by people. It might branch like this: \"if JSON output is needed, use A\", \"if it is a summary under 100 words, use B\", \"if it is a legal review, use C\". A more automated router analyses the text of the question and the conversation so far, and estimates how likely each model is to do well. Implementations differ, but most consider these four things together.\n\nThe nature and difficulty of the task: is it simple extraction, or reasoning and planning over several steps?\n\nRequired features: image input, tool calls, JSON format, long context and anything else the model must support are checked first.\n\nOperating goal: quality first, cost first or a balance of the two.\n\nCurrent conditions: whether the model is allowed, whether region, capacity and policy conditions are met, and where to go if it fails.\n\nThe order matters: filter the candidates first, then choose among them. If a request that must call a function goes to a model that cannot call functions, it cannot succeed, however low the cost. Microsoft likewise documents that its router first keeps only the models that support what the request needs, such as function tools, JSON schema output or image input, and ranks them after that.[2]\n\nIs a model router the same as automatic model selection?\n\nThe ideas are close, but their scope differs. Automatic model selection describes what the feature looks like: neither the user nor the app has to choose a model name each time. A model router usually refers to the selection layer that makes this work. As well as choosing automatically, a router can handle policies such as a fallback path when a model fails, a list of models the organisation allows and spending limits.\n\nA router is also different from a model ensemble. An ensemble can have several models produce answers and then vote on or combine them. A router usually sends one request to one model. They can be used together, but \"combine several answers\" and \"choose one model\" are separate decisions.\n\nWhy does routing get harder in long conversations?\n\nIf you look at one question at a time, picking the most suitable model for every request seems natural. But a conversation keeps referring to earlier messages. If the model changes in the middle, the new one has to read the earlier context again, and the tone or judgment of the answers may shift. It can also break the prompt cache, which lets the same model reuse earlier content instead of reprocessing it.\n\nSo some routers keep a conversation on one model, which is called session affinity. Anthropic says that once Auto has picked a model for a specific task, the rest of the conversation generally stays on it to preserve the prompt cache.[1] Microsoft Foundry, by contrast, chooses again for every request by default, and offers session affinity as an option in preview.[2] Neither is the one right answer. It is a choice between optimising each request and keeping the conversation continuous.\n\nWhat does a model router not guarantee?\n\nA router only decides that \"this model will probably do better on this question\". It does not guarantee that the answer is factual, safe or compliant. Even when a hard request goes to a powerful model, the need to check sources, control permissions and have a person review the work remains. For work where mistakes are costly, such as law, medicine and finance, do not rely only on the model the router picked; design a separate review path.\n\nLower cost is not guaranteed either. An organisation with many complex requests may end up using powerful models more. Anthropic says that Auto was roughly cost neutral overall in its own testing, that results varied by organisation, and that those that previously defaulted to smaller models tended to pay slightly more.[1] A router does not remove cost. It distributes cost, quality and latency within the goal you set.\n\nFinally, a router's decisions can change. If the versions, prices, regions or policies of the candidate models change, or the routing model itself does, the same sentence may take a different path. When every request must use the same model, Microsoft advises choosing a direct model deployment instead of a router.[2]\n\nHow do you check that a router works well?\n\nLooking only at average cost after switching a router on is not enough. Build a fixed evaluation set that represents real work, and compare the router with your existing single-model path under the same conditions. Microsoft also recommends comparing quality, cost and latency on your own prompts before moving production traffic, and changing one routing setting at a time before running the evaluation again.[2]\n\nThe table below shows a minimum set of checks for practical use.\n\nPath records are close to essential. When a user asks \"why is this answer different?\", you cannot improve anything if you do not know which model handled it and whether there was a fallback. Records can contain prompts and personal information, though, so keep only the metadata you need and set retention and access policies first.\n\nIn one sentence, a model router is an operating mechanism that keeps several models ready and chooses a path for each request, weighing what it needs against the organisation's constraints. To choose well, it needs more than good candidate models. It also needs clear limits, evaluation criteria and monitoring that shows what was chosen.\n\nSources checked\n\nAnthropic, \"Introducing a model router for Claude Enterprise\" (December 14, 2026)\n\nMicrosoft Learn, \"How model router works\" Aspect Model router Model ensemble Main decision Choose one model to handle this request Combine the results of several models Cost and latency Arise mainly from the selected path Can grow with the number of runs Main purpose Fit for each request and efficient operation More stable or better results from several answers Check Question to ask What to record Quality Do important requests pass the standards for correctness, format and safety? Success rate by task, error cases Cost How has total cost changed compared with a single model? Cost per request, share of use by model Latency Do selection and response time harm the experience? Average and slowest response times Path Which request went to which model? Selected model, fallbacks, reasons for failure Policy Is anything escaping to a model or feature that is not allowed? Candidate list, results of access, region and feature checks",
     "body": [
       {
         "_type": "block",
@@ -6216,27 +6216,27 @@
             "_type": "span",
             "_key": "s0",
             "marks": [],
-            "text": "AI 모델 라우터(model router)는 "
+            "text": "An AI model router is "
           },
           {
             "_type": "span",
             "_key": "s1",
             "marks": ["strong"],
-            "text": "들어온 요청을 보고, 미리 준비한 여러 AI 모델 가운데 이번 요청을 처리할 모델을 고르는 중간 계층"
+            "text": "a middle layer that looks at an incoming request and picks which of several prepared AI models should handle it"
           },
           {
             "_type": "span",
             "_key": "s2",
             "marks": [],
-            "text": "입니다. 앱은 하나의 창구에 질문을 보내지만, 뒤에서는 짧고 반복적인 일에는 빠른 모델을, 여러 단계를 따져야 하는 일에는 더 강한 모델을 보낼 수 있습니다. 핵심은 “가장 좋은 모델 하나”를 정하는 일이 아니라, "
+            "text": ". The app sends every question to one place, but behind it, short and repetitive work can go to a fast model and work that needs several steps of reasoning can go to a more powerful one. The point is not to settle on \"the one best model\". It is "
           },
           {
             "_type": "span",
             "_key": "s3",
             "marks": ["strong"],
-            "text": "질문마다 충분한 품질을 내는 선택을 운영 기준 안에서 반복하는 일"
+            "text": "to keep making a choice that gives good enough quality for each question, within set operating rules"
           },
-          { "_type": "span", "_key": "s4", "marks": [], "text": "입니다." }
+          { "_type": "span", "_key": "s4", "marks": [], "text": "." }
         ]
       },
       {
@@ -6256,14 +6256,14 @@
             "_type": "span",
             "_key": "s6",
             "marks": [],
-            "text": "최근 Anthropic은 Claude Enterprise의 Auto를 예로, 새 대화의 첫 메시지에서 작업 유형을 보고 Haiku·Sonnet·Opus와 노력 수준을 고른다고 설명했습니다. 간단한 요약과 데이터 추출, 일상적인 문서 작업, 여러 단계의 분석·계획을 서로 다른 예로 듭니다."
+            "text": "One recent example is Auto, a model router for Claude Enterprise that Anthropic released in beta on December 14, 2026. It reads the first message of each new chat and chooses the model (Haiku, Sonnet or Opus) and the effort level. Anthropic's examples are summarising an email thread or extracting data for Haiku, everyday document work for Sonnet, and multi-step analysis and planning for Opus."
           },
           { "_type": "span", "_key": "s8", "marks": ["l7"], "text": "[1]" },
           {
             "_type": "span",
             "_key": "s9",
             "marks": [],
-            "text": " 이것은 제품 소식이지만, 모델 라우터를 이해하는 좋은 출발점입니다. 제품명과 모델 구성은 바뀔 수 있어도, 요청을 분류하고 후보를 제한한 뒤 목적에 맞게 보내는 구조는 오래 남습니다."
+            "text": " Product names and line-ups will change, but the structure of classifying a request, narrowing the candidates and sending it where it fits will last longer."
           }
         ]
       },
@@ -6277,7 +6277,7 @@
             "_type": "span",
             "_key": "sb",
             "marks": [],
-            "text": "왜 한 모델로만 처리하지 않을까?"
+            "text": "Why not use one model for everything?"
           }
         ]
       },
@@ -6291,7 +6291,7 @@
             "_type": "span",
             "_key": "sd",
             "marks": [],
-            "text": "모델마다 강점과 비용이 같지 않습니다. 작은 모델은 짧은 분류·추출·요약을 빠르게 처리할 수 있고, 더 큰 모델은 긴 문맥, 복잡한 추론, 도구 호출처럼 어려운 일에 더 적합할 수 있습니다. 모든 요청에 가장 강한 모델을 쓰면 단순한 요청에도 같은 비용과 대기 시간을 지불할 수 있습니다. 반대로 가장 싼 모델만 고정하면 중요한 요청에서 품질이 부족할 수 있습니다."
+            "text": "Models differ in strengths and cost. A small model can handle short classification, extraction and summaries quickly, while a larger one may suit harder work such as long context, complex reasoning and tool calls. If you use the most powerful model for every request, you may pay the same cost and waiting time for simple ones. If you fix on the cheapest model, quality may fall short on important requests."
           }
         ]
       },
@@ -6303,7 +6303,7 @@
           {
             "_key": "li",
             "_type": "link",
-            "href": "https://learn.microsoft.com/azure/foundry/openai/concepts/model-router-how-it-works",
+            "href": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-router-how-it-works",
             "openInNewTab": true
           }
         ],
@@ -6312,26 +6312,26 @@
             "_type": "span",
             "_key": "sf",
             "marks": [],
-            "text": "라우터는 이 선택을 요청이 들어오는 순간에 합니다. Microsoft Foundry의 공식 설명도 라우터가 요청의 복잡도, 추론 필요성, 작업 유형을 바탕으로 "
+            "text": "A router makes this choice when the request arrives. Microsoft's documentation for the model router in Foundry says it "
           },
           {
             "_type": "span",
             "_key": "sg",
             "marks": ["strong"],
-            "text": "후보 모델의 순위를 매기고"
+            "text": "ranks eligible models"
           },
           {
             "_type": "span",
             "_key": "sh",
             "marks": [],
-            "text": ", 설정한 품질·비용 목표를 적용한다고 설명합니다."
+            "text": " using the text of each request, including its complexity, reasoning needs and task type, and then applies the chosen balance of quality and cost."
           },
           { "_type": "span", "_key": "sj", "marks": ["li"], "text": "[2]" },
           {
             "_type": "span",
             "_key": "sk",
             "marks": [],
-            "text": " 따라서 라우터는 답을 직접 쓰는 모델과 다릅니다. 보통은 “누가 답할지”를 정하고, 선택된 모델이 실제 응답을 생성합니다."
+            "text": " So a router is different from the model that writes the answer. It usually decides \"who should answer\", and the selected model generates the actual response."
           }
         ]
       },
@@ -6345,7 +6345,7 @@
             "_type": "span",
             "_key": "sm",
             "marks": [],
-            "text": "라우터는 무엇을 보고 고를까?"
+            "text": "What does a router look at when it chooses?"
           }
         ]
       },
@@ -6359,7 +6359,7 @@
             "_type": "span",
             "_key": "so",
             "marks": [],
-            "text": "가장 단순한 라우터는 사람이 만든 규칙을 씁니다. 예를 들어 “JSON 출력이 필요하면 A”, “100자 이내 요약이면 B”, “법무 검토 요청이면 C”처럼 분기할 수 있습니다. 더 자동화된 라우터는 질문의 텍스트와 대화 문맥을 분석해 모델별 성공 가능성을 추정합니다. 실제 구현은 다르지만, 대체로 다음 네 가지를 함께 봅니다."
+            "text": "The simplest router uses rules written by people. It might branch like this: \"if JSON output is needed, use A\", \"if it is a summary under 100 words, use B\", \"if it is a legal review, use C\". A more automated router analyses the text of the question and the conversation so far, and estimates how likely each model is to do well. Implementations differ, but most consider these four things together."
           }
         ]
       },
@@ -6373,7 +6373,7 @@
             "_type": "span",
             "_key": "sq",
             "marks": [],
-            "text": "작업의 성격과 난이도: 단순 추출인지, 여러 단계의 추론·계획인지 구분합니다."
+            "text": "The nature and difficulty of the task: is it simple extraction, or reasoning and planning over several steps?"
           }
         ],
         "listItem": "number",
@@ -6389,7 +6389,7 @@
             "_type": "span",
             "_key": "ss",
             "marks": [],
-            "text": "기능 조건: 이미지 입력, 도구 호출, JSON 형식, 긴 문맥처럼 반드시 지원해야 하는 기능을 먼저 확인합니다."
+            "text": "Required features: image input, tool calls, JSON format, long context and anything else the model must support are checked first."
           }
         ],
         "listItem": "number",
@@ -6405,7 +6405,7 @@
             "_type": "span",
             "_key": "su",
             "marks": [],
-            "text": "운영 목표: 품질 우선, 비용 우선, 또는 두 기준의 균형 중 무엇을 택할지 적용합니다."
+            "text": "Operating goal: quality first, cost first or a balance of the two."
           }
         ],
         "listItem": "number",
@@ -6421,7 +6421,7 @@
             "_type": "span",
             "_key": "sw",
             "marks": [],
-            "text": "현재 상태: 허용된 모델인지, 지역·용량·정책 조건을 만족하는지, 실패하면 어디로 대체할지를 확인합니다."
+            "text": "Current conditions: whether the model is allowed, whether region, capacity and policy conditions are met, and where to go if it fails."
           }
         ],
         "listItem": "number",
@@ -6430,11 +6430,11 @@
       {
         "_type": "bodyImage",
         "_key": "iy",
-        "alt": "질문이 모델 라우터를 거쳐 빠른 모델, 범용 모델, 강한 모델의 세 경로로 나뉘는 흐름도",
-        "caption": "라우터는 질문의 성격과 운영 기준을 함께 보아, 미리 허용한 모델 풀 안에서 경로를 고릅니다. · DECHIVE",
+        "alt": "Flow diagram in which a question passes through a model router and splits into three paths: a fast model, a general model and a powerful model",
+        "caption": "A router weighs the nature of the question and the operating rules, and picks a path within a pool of models approved in advance. · DECHIVE",
         "asset": {
-          "_id": "b3c89e81a81a642ce78dca29ed216fe07044871a-1672x941",
-          "url": "/media/b3c89e81a81a642ce78dca29ed216fe07044871a-1672x941",
+          "_id": "16e1543e38b310b0b1e044211577d8685b6e9eba-1672x941",
+          "url": "/media/16e1543e38b310b0b1e044211577d8685b6e9eba-1672x941",
           "metadata": {
             "dimensions": {
               "width": 1672,
@@ -6452,7 +6452,7 @@
           {
             "_key": "l12",
             "_type": "link",
-            "href": "https://learn.microsoft.com/azure/foundry/openai/concepts/model-router-how-it-works",
+            "href": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-router-how-it-works",
             "openInNewTab": true
           }
         ],
@@ -6461,19 +6461,19 @@
             "_type": "span",
             "_key": "sz",
             "marks": [],
-            "text": "여기서 중요한 순서는 "
+            "text": "The order matters: "
           },
           {
             "_type": "span",
             "_key": "s10",
             "marks": ["strong"],
-            "text": "후보를 먼저 걸러 내고, 그 안에서 고르는 것"
+            "text": "filter the candidates first, then choose among them"
           },
           {
             "_type": "span",
             "_key": "s11",
             "marks": [],
-            "text": "입니다. 예를 들어 함수 호출이 필수인 요청을 함수 호출을 못 하는 모델로 보내면, 아무리 비용이 낮아도 성공할 수 없습니다. Microsoft Foundry도 모델 풀이 요청의 이미지 입력·도구·JSON 스키마 같은 요구를 지원하는지 먼저 확인한 뒤 순위를 매긴다고 문서화합니다."
+            "text": ". If a request that must call a function goes to a model that cannot call functions, it cannot succeed, however low the cost. Microsoft likewise documents that its router first keeps only the models that support what the request needs, such as function tools, JSON schema output or image input, and ranks them after that."
           },
           { "_type": "span", "_key": "s13", "marks": ["l12"], "text": "[2]" }
         ]
@@ -6488,7 +6488,7 @@
             "_type": "span",
             "_key": "s15",
             "marks": [],
-            "text": "‘자동 모델 선택’과 같은 말일까?"
+            "text": "Is a model router the same as automatic model selection?"
           }
         ]
       },
@@ -6502,31 +6502,31 @@
             "_type": "span",
             "_key": "s17",
             "marks": [],
-            "text": "가까운 개념이지만 범위가 다릅니다. 자동 모델 선택은 사용자나 앱이 매번 모델명을 고르지 않아도 되게 하는 "
+            "text": "The ideas are close, but their scope differs. Automatic model selection describes "
           },
           {
             "_type": "span",
             "_key": "s18",
             "marks": ["strong"],
-            "text": "기능의 모습"
+            "text": "what the feature looks like"
           },
           {
             "_type": "span",
             "_key": "s19",
             "marks": [],
-            "text": "입니다. 모델 라우터는 그 자동 선택을 구현하는 "
+            "text": ": neither the user nor the app has to choose a model name each time. A model router usually refers to "
           },
           {
             "_type": "span",
             "_key": "s1a",
             "marks": ["strong"],
-            "text": "선택 계층"
+            "text": "the selection layer"
           },
           {
             "_type": "span",
             "_key": "s1b",
             "marks": [],
-            "text": "을 가리키는 경우가 많습니다. 라우터는 자동 선택뿐 아니라, 장애가 난 모델의 대체 경로, 조직이 허용한 모델 목록, 비용 한도 같은 정책도 함께 다룰 수 있습니다."
+            "text": " that makes this work. As well as choosing automatically, a router can handle policies such as a fallback path when a model fails, a list of models the organisation allows and spending limits."
           }
         ]
       },
@@ -6540,7 +6540,7 @@
             "_type": "span",
             "_key": "s1d",
             "marks": [],
-            "text": "또한 라우터는 모델 앙상블과도 다릅니다. 앙상블은 여러 모델의 답을 모두 만들고 투표·결합할 수 있습니다. 라우터는 보통 한 요청을 한 모델에 보냅니다. 둘을 함께 쓸 수도 있지만, “여러 답을 합친다”와 “한 모델을 고른다”는 별개의 결정입니다."
+            "text": "A router is also different from a model ensemble. An ensemble can have several models produce answers and then vote on or combine them. A router usually sends one request to one model. They can be used together, but \"combine several answers\" and \"choose one model\" are separate decisions."
           }
         ]
       },
@@ -6551,33 +6551,33 @@
           {
             "_type": "tableRow",
             "_key": "r1f",
-            "cells": ["구분", "모델 라우터", "모델 앙상블"]
+            "cells": ["Aspect", "Model router", "Model ensemble"]
           },
           {
             "_type": "tableRow",
             "_key": "r1g",
             "cells": [
-              "주된 결정",
-              "이번 요청을 처리할 모델 하나를 선택",
-              "여러 모델의 결과를 결합"
+              "Main decision",
+              "Choose one model to handle this request",
+              "Combine the results of several models"
             ]
           },
           {
             "_type": "tableRow",
             "_key": "r1h",
             "cells": [
-              "비용과 지연",
-              "선택된 경로 중심으로 발생",
-              "여러 번 실행한 만큼 늘 수 있음"
+              "Cost and latency",
+              "Arise mainly from the selected path",
+              "Can grow with the number of runs"
             ]
           },
           {
             "_type": "tableRow",
             "_key": "r1i",
             "cells": [
-              "주된 목적",
-              "요청별 적합성·운영 효율",
-              "여러 답을 조합해 안정성·성능을 높임"
+              "Main purpose",
+              "Fit for each request and efficient operation",
+              "More stable or better results from several answers"
             ]
           }
         ]
@@ -6592,7 +6592,7 @@
             "_type": "span",
             "_key": "s1k",
             "marks": [],
-            "text": "대화가 길어지면 왜 선택이 어려워질까?"
+            "text": "Why does routing get harder in long conversations?"
           }
         ]
       },
@@ -6606,7 +6606,7 @@
             "_type": "span",
             "_key": "s1m",
             "marks": [],
-            "text": "한 번의 질문만 보면 매 요청마다 가장 적합한 모델을 새로 고르는 방식이 자연스럽습니다. 그러나 대화는 앞선 메시지를 계속 참조합니다. 중간에 모델을 바꾸면 새 모델이 이전 문맥을 다시 읽어야 하고, 응답의 말투나 판단이 달라질 수도 있습니다. 같은 모델이 이어서 처리할 때 사용할 수 있는 프롬프트 캐시도 끊길 수 있습니다."
+            "text": "If you look at one question at a time, picking the most suitable model for every request seems natural. But a conversation keeps referring to earlier messages. If the model changes in the middle, the new one has to read the earlier context again, and the tone or judgment of the answers may shift. It can also break the prompt cache, which lets the same model reuse earlier content instead of reprocessing it."
           }
         ]
       },
@@ -6624,7 +6624,7 @@
           {
             "_key": "l1s",
             "_type": "link",
-            "href": "https://learn.microsoft.com/azure/foundry/openai/concepts/model-router-how-it-works",
+            "href": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-router-how-it-works",
             "openInNewTab": true
           }
         ],
@@ -6633,29 +6633,29 @@
             "_type": "span",
             "_key": "s1o",
             "marks": [],
-            "text": "그래서 일부 라우터는 대화 단위의 고정성(session affinity)을 둡니다. Anthropic의 Auto는 구체적인 작업을 고른 뒤에는 대체로 같은 모델에 대화를 유지해 프롬프트 캐시를 보존한다고 설명합니다."
+            "text": "So some routers keep a conversation on one model, which is called session affinity. Anthropic says that once Auto has picked a model for a specific task, the rest of the conversation generally stays on it to preserve the prompt cache."
           },
           { "_type": "span", "_key": "s1q", "marks": ["l1p"], "text": "[1]" },
           {
             "_type": "span",
             "_key": "s1r",
             "marks": [],
-            "text": " 반대로 Microsoft Foundry는 기본적으로 요청마다 선택을 반복하되, 선택적으로 이전 모델을 우선 시도하는 전략을 제공합니다."
+            "text": " Microsoft Foundry, by contrast, chooses again for every request by default, and offers session affinity as an option in preview."
           },
           { "_type": "span", "_key": "s1t", "marks": ["l1s"], "text": "[2]" },
           {
             "_type": "span",
             "_key": "s1u",
             "marks": [],
-            "text": " 어느 쪽이 맞는지는 정답이 아니라, "
+            "text": " Neither is the one right answer. It is "
           },
           {
             "_type": "span",
             "_key": "s1v",
             "marks": ["strong"],
-            "text": "요청별 최적화와 대화의 연속성 사이의 선택"
+            "text": "a choice between optimising each request and keeping the conversation continuous"
           },
-          { "_type": "span", "_key": "s1w", "marks": [], "text": "입니다." }
+          { "_type": "span", "_key": "s1w", "marks": [], "text": "." }
         ]
       },
       {
@@ -6668,7 +6668,7 @@
             "_type": "span",
             "_key": "s1y",
             "marks": [],
-            "text": "라우터가 보장하지 않는 것"
+            "text": "What does a model router not guarantee?"
           }
         ]
       },
@@ -6682,7 +6682,7 @@
             "_type": "span",
             "_key": "s20",
             "marks": [],
-            "text": "라우터는 “이 질문에는 이 모델이 더 나을 것 같다”는 선택을 할 뿐, 답의 사실성·안전성·규정 준수를 보장하지 않습니다. 어려운 요청을 강한 모델에 보냈더라도 근거 확인, 권한 통제, 사람의 검토가 필요한 일은 그대로 남습니다. 특히 법률·의료·금융처럼 오류 비용이 큰 업무는 라우터가 고른 모델에만 맡기지 말고 별도의 검토 경로를 설계해야 합니다."
+            "text": "A router only decides that \"this model will probably do better on this question\". It does not guarantee that the answer is factual, safe or compliant. Even when a hard request goes to a powerful model, the need to check sources, control permissions and have a person review the work remains. For work where mistakes are costly, such as law, medicine and finance, do not rely only on the model the router picked; design a separate review path."
           }
         ]
       },
@@ -6703,14 +6703,14 @@
             "_type": "span",
             "_key": "s22",
             "marks": [],
-            "text": "비용 절감도 자동으로 보장되지 않습니다. 복잡한 요청이 많은 조직이라면 강한 모델의 사용 비중이 높아질 수 있습니다. Anthropic은 자사 시험에서 전체 비용이 대체로 중립적이었지만 조직마다 달랐고, 기존에 작은 모델을 기본으로 썼다면 비용이 조금 늘 수 있다고 안내합니다."
+            "text": "Lower cost is not guaranteed either. An organisation with many complex requests may end up using powerful models more. Anthropic says that Auto was roughly cost neutral overall in its own testing, that results varied by organisation, and that those that previously defaulted to smaller models tended to pay slightly more."
           },
           { "_type": "span", "_key": "s24", "marks": ["l23"], "text": "[1]" },
           {
             "_type": "span",
             "_key": "s25",
             "marks": [],
-            "text": " 라우터는 비용을 없애는 장치가 아니라, 설정한 목표 안에서 비용·품질·지연 시간을 배분하는 장치입니다."
+            "text": " A router does not remove cost. It distributes cost, quality and latency within the goal you set."
           }
         ]
       },
@@ -6722,7 +6722,7 @@
           {
             "_key": "l28",
             "_type": "link",
-            "href": "https://learn.microsoft.com/azure/foundry/openai/concepts/model-router-how-it-works",
+            "href": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-router-how-it-works",
             "openInNewTab": true
           }
         ],
@@ -6731,7 +6731,7 @@
             "_type": "span",
             "_key": "s27",
             "marks": [],
-            "text": "마지막으로 라우터의 판단도 바뀔 수 있습니다. 후보 모델의 버전, 가격, 사용 가능 지역, 정책, 라우팅 모델 자체가 달라지면 같은 문장이 다른 경로를 탈 수 있습니다. 중요한 업무에서 “항상 같은 모델”이 요구된다면 자동 라우팅보다 특정 모델을 직접 지정하는 편이 더 알맞을 수 있습니다."
+            "text": "Finally, a router's decisions can change. If the versions, prices, regions or policies of the candidate models change, or the routing model itself does, the same sentence may take a different path. When every request must use the same model, Microsoft advises choosing a direct model deployment instead of a router."
           },
           { "_type": "span", "_key": "s29", "marks": ["l28"], "text": "[2]" }
         ]
@@ -6746,7 +6746,7 @@
             "_type": "span",
             "_key": "s2b",
             "marks": [],
-            "text": "제대로 작동하는지 어떻게 검증할까?"
+            "text": "How do you check that a router works well?"
           }
         ]
       },
@@ -6758,7 +6758,7 @@
           {
             "_key": "l2e",
             "_type": "link",
-            "href": "https://learn.microsoft.com/azure/foundry/openai/concepts/model-router-how-it-works",
+            "href": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-router-how-it-works",
             "openInNewTab": true
           }
         ],
@@ -6767,7 +6767,7 @@
             "_type": "span",
             "_key": "s2d",
             "marks": [],
-            "text": "라우터는 켠 뒤 평균 비용만 보면 부족합니다. 실제 업무를 대표하는 고정 평가 세트를 만들고, 기존의 단일 모델 경로와 같은 조건에서 비교해야 합니다. Microsoft Foundry도 운영 트래픽을 옮기기 전에 자신의 프롬프트로 품질·비용·지연 시간을 비교하고, 한 번에 하나의 설정만 바꿔 다시 평가하라고 권합니다."
+            "text": "Looking only at average cost after switching a router on is not enough. Build a fixed evaluation set that represents real work, and compare the router with your existing single-model path under the same conditions. Microsoft also recommends comparing quality, cost and latency on your own prompts before moving production traffic, and changing one routing setting at a time before running the evaluation again."
           },
           { "_type": "span", "_key": "s2f", "marks": ["l2e"], "text": "[2]" }
         ]
@@ -6782,7 +6782,7 @@
             "_type": "span",
             "_key": "s2h",
             "marks": [],
-            "text": "다음 표는 실무에서 확인할 최소 기준입니다."
+            "text": "The table below shows a minimum set of checks for practical use."
           }
         ]
       },
@@ -6793,51 +6793,51 @@
           {
             "_type": "tableRow",
             "_key": "r2j",
-            "cells": ["확인 항목", "볼 질문", "기록할 값"]
+            "cells": ["Check", "Question to ask", "What to record"]
           },
           {
             "_type": "tableRow",
             "_key": "r2k",
             "cells": [
-              "품질",
-              "중요한 요청의 정답·형식·안전 기준을 통과하는가?",
-              "작업별 성공률, 오류 사례"
+              "Quality",
+              "Do important requests pass the standards for correctness, format and safety?",
+              "Success rate by task, error cases"
             ]
           },
           {
             "_type": "tableRow",
             "_key": "r2l",
             "cells": [
-              "비용",
-              "단일 모델 기준과 비교해 총비용이 어떻게 달라졌는가?",
-              "요청당 비용, 모델별 사용 비율"
+              "Cost",
+              "How has total cost changed compared with a single model?",
+              "Cost per request, share of use by model"
             ]
           },
           {
             "_type": "tableRow",
             "_key": "r2m",
             "cells": [
-              "지연",
-              "선택 과정과 응답 시간이 사용 경험을 해치지 않는가?",
-              "평균과 상위 지연 시간"
+              "Latency",
+              "Do selection and response time harm the experience?",
+              "Average and slowest response times"
             ]
           },
           {
             "_type": "tableRow",
             "_key": "r2n",
             "cells": [
-              "경로",
-              "어떤 요청이 어느 모델로 갔는가?",
-              "선택 모델, 대체 발생, 실패 사유"
+              "Path",
+              "Which request went to which model?",
+              "Selected model, fallbacks, reasons for failure"
             ]
           },
           {
             "_type": "tableRow",
             "_key": "r2o",
             "cells": [
-              "정책",
-              "허용하지 않은 모델이나 기능으로 빠져나가지 않는가?",
-              "후보 목록, 접근·지역·기능 검사 결과"
+              "Policy",
+              "Is anything escaping to a model or feature that is not allowed?",
+              "Candidate list, results of access, region and feature checks"
             ]
           }
         ]
@@ -6852,7 +6852,7 @@
             "_type": "span",
             "_key": "s2q",
             "marks": [],
-            "text": "특히 경로 기록은 필수에 가깝습니다. 사용자가 “왜 이번 답이 달라졌나”를 물었을 때, 어떤 모델이 처리했고 대체가 있었는지를 모르면 개선할 수 없습니다. 다만 기록에는 프롬프트와 개인정보가 들어갈 수 있으므로, 필요한 메타데이터만 남기고 보존·접근 정책을 먼저 정해야 합니다."
+            "text": "Path records are close to essential. When a user asks \"why is this answer different?\", you cannot improve anything if you do not know which model handled it and whether there was a fallback. Records can contain prompts and personal information, though, so keep only the metadata you need and set retention and access policies first."
           }
         ]
       },
@@ -6866,19 +6866,19 @@
             "_type": "span",
             "_key": "s2s",
             "marks": [],
-            "text": "모델 라우터를 한 문장으로 줄이면 "
+            "text": "In one sentence, a model router is "
           },
           {
             "_type": "span",
             "_key": "s2t",
             "marks": ["strong"],
-            "text": "여러 모델을 준비해 두고, 매 요청의 요구와 조직의 제약을 함께 고려해 실행 경로를 고르는 운영 장치"
+            "text": "an operating mechanism that keeps several models ready and chooses a path for each request, weighing what it needs against the organisation's constraints"
           },
           {
             "_type": "span",
             "_key": "s2u",
             "marks": [],
-            "text": "입니다. 라우터가 좋은 선택을 하려면 좋은 후보 모델만큼이나, 허용 범위와 평가 기준, 그리고 선택 결과를 확인하는 관측 체계가 필요합니다."
+            "text": ". To choose well, it needs more than good candidate models. It also needs clear limits, evaluation criteria and monitoring that shows what was chosen."
           }
         ]
       },
@@ -6888,12 +6888,17 @@
         "style": "h2",
         "markDefs": [],
         "children": [
-          { "_type": "span", "_key": "s2w", "marks": [], "text": "확인한 자료" }
+          {
+            "_type": "span",
+            "_key": "s2w",
+            "marks": [],
+            "text": "Sources checked"
+          }
         ]
       },
       {
         "_type": "block",
-        "_key": "b30",
+        "_key": "b31",
         "style": "normal",
         "markDefs": [
           {
@@ -6908,7 +6913,13 @@
             "_type": "span",
             "_key": "s2z",
             "marks": ["l2y"],
-            "text": "Anthropic, Introducing a model router for Claude Enterprise"
+            "text": "Anthropic, \"Introducing a model router for Claude Enterprise\""
+          },
+          {
+            "_type": "span",
+            "_key": "s30",
+            "marks": [],
+            "text": " (December 14, 2026)"
           }
         ],
         "listItem": "number",
@@ -6916,22 +6927,22 @@
       },
       {
         "_type": "block",
-        "_key": "b33",
+        "_key": "b34",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l31",
+            "_key": "l32",
             "_type": "link",
-            "href": "https://learn.microsoft.com/azure/foundry/openai/concepts/model-router-how-it-works",
+            "href": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-router-how-it-works",
             "openInNewTab": true
           }
         ],
         "children": [
           {
             "_type": "span",
-            "_key": "s32",
-            "marks": ["l31"],
-            "text": "Microsoft Learn, How model router works"
+            "_key": "s33",
+            "marks": ["l32"],
+            "text": "Microsoft Learn, \"How model router works\""
           }
         ],
         "listItem": "number",
