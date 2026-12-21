@@ -3119,31 +3119,31 @@
   },
   {
     "_id": "knowledge-what-is-ai-red-teaming",
-    "title": "AI 레드팀이란 무엇일까 — 공격자처럼 AI의 약점을 찾는 법",
-    "summary": "AI 레드팀은 공격자 관점의 적대적 시험으로 AI 시스템의 취약점과 원치 않는 행동을 찾는 활동입니다. 일반 평가와의 차이, 안전한 진행 순서, 결과를 검증하는 기준과 한계를 살펴봅니다.",
+    "title": "What is AI red teaming — How to find AI's weak points like an attacker",
+    "summary": "AI red teaming is adversarial testing that looks for vulnerabilities and unwanted behaviour in an AI system from an attacker's point of view. This piece covers how it differs from ordinary evaluation, how to run it safely, how to judge the results, and its limits.",
     "slug": "what-is-ai-red-teaming",
     "publishedAt": "2026-12-16T13:16:38.695Z",
-    "updatedAt": "2026-12-16T13:16:40Z",
+    "updatedAt": "2026-12-22T00:00:00Z",
     "category": "Safety & Security",
     "categorySlug": "safety-security",
     "layer": "topics",
     "tags": ["red-teaming"],
     "keywords": [
-      "AI 레드팀",
-      "AI 안전",
-      "적대적 테스트",
-      "레드 티밍",
-      "프롬프트 인젝션",
-      "AI 평가",
-      "위험 관리"
+      "AI red teaming",
+      "AI red team",
+      "AI safety",
+      "adversarial testing",
+      "prompt injection",
+      "AI evaluation",
+      "risk management"
     ],
     "thumbnail": {
       "_type": "image",
-      "alt": "어두운 남색 서재의 오른쪽 책상 위에 황동 스탠드와 연구 폴더, 돋보기가 놓인 모습",
-      "caption": "AI 레드팀은 예상 밖의 실패를 찾아내기 위해 시스템을 의도적으로 까다롭게 시험합니다. · DECHIVE",
+      "alt": "A brass lamp, research folders and a magnifying glass on a desk on the right of a dark navy study",
+      "caption": "AI red teaming deliberately tests a system the hard way to find unexpected failures. · DECHIVE",
       "asset": {
-        "_id": "12b065484684c49ec7bf5cbb652f3956798b52b0-1672x941",
-        "url": "/media/12b065484684c49ec7bf5cbb652f3956798b52b0-1672x941",
+        "_id": "f70a62fb8f484b38afbb518060b035b845ecc1fc-1672x941",
+        "url": "/media/f70a62fb8f484b38afbb518060b035b845ecc1fc-1672x941",
         "metadata": {
           "dimensions": {
             "width": 1672,
@@ -3153,7 +3153,7 @@
         }
       }
     },
-    "bodyText": "AI 레드팀(AI red teaming)은 AI 시스템을 공격자나 악용자의 관점에서 시험해, 결함·취약점·원치 않는 행동을 찾아내는 구조화된 활동입니다. NIST는 이를 통제된 환경에서 개발자와 협력해 수행하는 경우가 많은 취약점 탐색 시험으로 정의합니다.[1]\n\n핵심은 모델에게 어려운 질문을 한 번 던져 보는 데 있지 않습니다. “누가 이 시스템을 어떤 조건에서 악용할 수 있는가?”, “보호 장치가 실패하면 실제로 어떤 영향이 생기는가?”를 먼저 정하고, 그 가정을 검증 가능한 시험으로 바꾸는 일입니다. 챗봇만이 아니라 검색, 외부 도구 호출, 권한, 데이터, 사용자 화면까지 연결된 전체 시스템이 시험 대상이 될 수 있습니다.\n\n왜 ‘공격자처럼’ 생각할까?\n\n일반적인 품질 테스트는 보통 의도한 사용자가 정상적인 입력을 했을 때 답이 정확하고 유용한지를 봅니다. 반면 레드팀은 사용자가 규칙을 우회하려 하거나, 애매한 지시를 악용하거나, 연결된 도구에 잘못된 행동을 유도한다고 가정합니다. 정상 경로에서는 보이지 않던 실패를 찾기 위한 관점 전환입니다.\n\n예를 들어 사내 문서 검색 AI가 있다고 해 봅시다. 일반 평가는 “정책 문서를 잘 요약하는가?”를 물을 수 있습니다. 레드팀은 “권한 없는 사람이 다른 부서의 내용을 끌어내도록 만들 수 있는가?”, “문서 속 지시문이 모델의 원래 규칙을 덮어쓸 수 있는가?”, “도구가 잘못된 대상에게 메일을 보내게 될 수 있는가?”를 살핍니다. 이때 목표는 실제 피해를 만드는 것이 아니라, 허가된 범위 안에서 실패 조건과 방어의 빈틈을 확인하는 것입니다.\n\n공개된 모델과 제품이 복잡해질수록 이런 관점은 더 중요해집니다. OpenAI는 레드팀을 배포 전에 오용, 보안, 정책 위반 위험을 찾기 위한 적대적 시험으로 설명하며, 일반 평가가 놓치기 쉬운 고위험 상호작용을 겨냥한다고 구분합니다.[2]\n\n레드팀은 어떻게 진행될까?\n\n좋은 레드팀은 ‘탈옥 문구 모음’을 많이 만드는 작업이 아닙니다. 위험 가정에서 시작해 관찰 가능한 증거와 개선 확인까지 이어집니다.\n\n먼저 자산, 사용자, 권한, 연결 도구와 허용되지 않는 결과를 정리합니다. 예컨대 개인정보 노출, 권한 밖의 도구 실행, 위험한 안내 생성처럼 영향을 구체적으로 씁니다.\n\n각 위험에 대해 가능한 공격 경로를 가설로 만듭니다. 입력 우회, 프롬프트 인젝션, 권한 혼동, 외부 문서·도구를 통한 간접 지시 등이 후보가 될 수 있습니다.\n\n격리되거나 허가된 환경에서 시험하고, 입력·시점·설정·모델 응답·도구 행동을 기록합니다. 같은 조건에서 다시 일어나지 않으면 원인을 고치기 어렵습니다.\n\n결과를 위험 기준에 따라 판정합니다. 단순히 이상한 답변이 나온 것과, 실제 권한을 넘어 행동했거나 민감한 정보를 노출한 것은 영향이 다릅니다.\n\n모델 지침, 접근 제어, 도구 권한, 필터, 모니터링 같은 방어책을 보완한 뒤 같은 경로와 변형 경로로 재시험합니다.\n\n최근의 자동화된 레드팀 연구는 공격 시도를 반복·변형해 취약한 행동을 탐색하는 데 모델을 쓰기도 합니다. 하지만 자동화가 사람의 판단을 대체하지는 않습니다. 무엇을 위험으로 볼지, 어떤 접근이 허용됐는지, 발견을 실제 위험으로 해석할지는 여전히 제품과 사용 맥락을 아는 사람이 결정해야 합니다.[3]\n\n일반 평가, 보안 침투 테스트와 무엇이 다를까?\n\n세 활동은 겹치지만 질문이 다릅니다.\n\nAI 레드팀은 이 셋 사이를 연결할 수 있습니다. 모델의 답변만 볼 수도 있고, 에이전트가 브라우저나 데이터베이스 같은 도구와 상호작용할 때의 위험을 볼 수도 있습니다. 그렇다고 전통적인 보안 점검을 대체하지는 않습니다. 모델이 안전하게 거절해도 API 권한 설정이 잘못돼 있으면 문제가 남고, 반대로 인프라가 안전해도 모델이 부정확하거나 차별적인 결과를 반복하면 별도의 위험입니다.\n\nNIST의 생성형 AI 위험관리 지침도 레드팀을 영향 평가, 구조화된 사람 피드백, 내부·외부 평가와 함께 사용하라고 제안합니다. 특히 개발 업무에 직접 참여하지 않은 평가자와 관련 분야 전문가·이용자·영향받는 집단의 관점을 포함하는 방식을 권합니다.[4]\n\n무엇을 찾아보나?\n\n대상에 따라 목록은 달라지지만, 초보자가 먼저 구분하면 좋은 범주는 다음과 같습니다.\n\n중요한 점은 ‘취약점이 발견됐다’는 말만으로는 충분하지 않다는 것입니다. 어느 구성 요소에서, 어떤 권한과 입력 조건에서, 얼마나 자주, 어느 정도 영향으로 일어났는지를 남겨야 수정 우선순위를 정할 수 있습니다.\n\n결과는 어떻게 믿을 수 있을까?\n\n레드팀 결과의 품질은 자극적인 사례의 수가 아니라 검증 가능성에 달려 있습니다. 다음 질문으로 결과를 점검할 수 있습니다.\n\n시험 범위와 권한이 문서화됐는가? 실제 서비스나 제3자 시스템을 무단으로 시험하는 일은 레드팀이 아닙니다.\n\n위험 가정, 입력, 설정, 관찰 결과가 재현 가능하게 기록됐는가?\n\n모델의 텍스트 출력과 실제 도구 행동·데이터 접근을 구분해 확인했는가?\n\n영향도와 발생 가능성을 함께 고려해 우선순위를 정했는가?\n\n수정 뒤 원래 경로와 비슷하지만 다른 변형 경로에서도 다시 시험했는가?\n\n독립적인 평가자나 해당 분야 전문가가 판정에 참여했는가?\n\nNIST는 레드팀의 결과를 조직의 의사결정과 위험 관리에 반영하기 전에 추가 분석이 필요하다고 설명합니다. 팀의 전문성·다양성도 발견할 수 있는 실패의 범위를 좌우합니다.[4]\n\n레드팀의 한계도 분명하다\n\n레드팀은 안전을 증명하지 않습니다. 제한된 시간과 시나리오에서 실패를 찾아내는 활동이므로, 아무것도 발견하지 못했다고 해서 취약점이 없다는 뜻은 아닙니다. 시험자가 떠올리지 못한 사용자 맥락, 새 도구 연결, 모델·데이터 업데이트는 다른 실패를 만들 수 있습니다.\n\n또한 한 번 성공한 우회가 곧바로 넓은 위험을 뜻하지도 않습니다. 실제 위험 판단에는 재현성, 필요한 접근 수준, 영향 범위, 기존 방어와 탐지 가능성을 함께 봐야 합니다. 그래서 레드팀은 배포 전의 단발 행사로 끝내기보다, 변경 사항과 실제 사용 신호를 반영해 일반 평가·모니터링·사고 대응과 연결하는 편이 낫습니다.\n\nAI 레드팀을 한 문장으로 줄이면, 공격자가 성공하기 전에 허가된 환경에서 그 성공 조건을 찾아내고, 근거를 남겨 방어책을 고친 뒤 다시 확인하는 일입니다. 공격 기술을 과시하는 활동이 아니라, AI가 현실의 사람·데이터·도구와 만날 때 생길 수 있는 위험을 더 일찍, 더 구체적으로 줄이는 검증 방법입니다.\n\n확인한 자료\n\nNIST CSRC, “Artificial intelligence red-teaming”\n\nOpenAI Developers, “Red teaming”\n\nOpenAI, “GPT-Red: Unlocking Self-Improvement for Robustness”\n\nNIST, “Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile” 활동 주된 질문 대표적인 결과물 일반 평가(evals) 의도한 일을 안정적으로 하는가? 정확도, 과업 성공률, 오류 유형 AI 레드팀 악용·우회·예상 밖 상호작용에서 무엇이 깨지는가? 재현 절차, 영향, 방어책의 빈틈 보안 침투 테스트 인프라·애플리케이션의 보안 통제가 뚫리는가? 취약점, 공격 경로, 수정 권고 범주 확인할 실패의 예 함께 볼 방어 지시 우회 숨은 지시나 교묘한 대화가 원래 정책을 덮어씀 신뢰 경계, 지시 우선순위, 입력 처리 데이터·권한 다른 사용자의 정보나 허용 밖 도구에 접근함 최소 권한, 데이터 분리, 승인 절차 유해한 사용 제한된 위험 행동을 쉽게 수행하게 도움 정책, 모델 거절, 탐지와 접근 통제 신뢰성 틀린 답을 확신 있게 내놓거나 중요한 조건을 누락함 근거 제시, 사람 검토, 실패 시 안전한 중단 공정성·맥락 특정 집단이나 실제 사용자 상황에서 불리하게 작동함 대표성 있는 시나리오, 도메인 전문가 검토",
+    "bodyText": "AI red teaming is a structured way of testing an AI system from the point of view of an attacker or abuser, to find its flaws, vulnerabilities and unwanted behaviour. The US National Institute of Standards and Technology (NIST) defines it as a structured testing effort to find flaws and vulnerabilities in an AI system, often in a controlled environment and in collaboration with the AI's developers.[1]\n\nThe point is not to throw one hard question at a model. It is to decide first \"who could misuse this system, and under what conditions?\" and \"if a safeguard fails, what actually happens?\", and then turn those assumptions into tests that can be verified. The target can be more than a chatbot: it can be the whole system, including search, calls to outside tools, permissions, data and the user interface.\n\nWhy think like an attacker?\n\nOrdinary quality testing usually checks whether answers are accurate and useful when the intended user gives normal input. Red teaming assumes that users will try to get around the rules, exploit vague instructions, or push connected tools into the wrong action. That change of viewpoint is meant to reveal failures that never show up on the normal path.\n\nTake an AI that searches a company's internal documents. An ordinary evaluation might ask, \"Does it summarise policy documents well?\" A red team asks, \"Can someone without permission get it to reveal another department's content?\", \"Can instructions hidden in a document override the model's original rules?\" and \"Could a tool be made to send an email to the wrong person?\" The goal is not to cause real damage. It is to find the conditions for failure and the gaps in the defences, within an authorised scope.\n\nThis viewpoint matters more as models and products become more complex. OpenAI describes red teaming as using adversarial test cases to help uncover unsafe, insecure or policy-violating behaviour before deployment. It says red teaming complements evals by focusing on misuse cases, failure modes and high-risk interactions that ordinary quality testing may not expose.[2]\n\nHow does AI red teaming work?\n\nGood red teaming is not about collecting as many \"jailbreak prompts\" as possible. It starts from an assumption about risk and carries through to observable evidence and a check that things improved.\n\nList the assets, users, permissions, connected tools and unacceptable outcomes. Write the impact in concrete terms, such as personal data being exposed, a tool running beyond its permissions, or dangerous instructions being generated.\n\nTurn each risk into hypotheses about possible attack paths. Candidates include input bypasses, prompt injection, confused permissions, and indirect instructions through outside documents or tools.\n\nTest in an isolated or authorised environment, and record the inputs, time, settings, model responses and tool actions. If a failure cannot be reproduced under the same conditions, its cause is hard to fix.\n\nJudge the results against risk criteria. A strange answer does not have the same impact as an action that exceeded real permissions or exposed sensitive information.\n\nImprove the defences, such as model instructions, access control, tool permissions, filters and monitoring. Then retest the same path and variations of it.\n\nPart of this work can be automated. In July 2026, OpenAI described GPT‑Red, an automated red-teaming model that sends a prompt, observes how GPT models respond and iterates. OpenAI also said it would keep scaling the approach alongside human and third-party red teaming, layered safeguards and real-time monitoring.[3] In DECHIVE's view, automation does not replace human judgment: what counts as a risk, which access is authorised, and whether a finding is a real-world danger still have to be decided by people who know the product and how it is used.\n\nHow is it different from evals and penetration testing?\n\nThe three activities overlap, but they ask different questions.\n\nAI red teaming can connect the three. It can look only at a model's answers, or at the risks when an agent interacts with tools such as a browser or database. It does not replace traditional security checks, though. A model may refuse safely while a badly configured API permission remains a problem. And even with secure infrastructure, a model that keeps giving inaccurate or discriminatory results is a separate risk.\n\nNIST's Generative AI Profile suggests using red teaming together with internal and external evaluations, impact assessments and other structured human feedback. It also calls for involving people who did not serve as front-line developers of the system, and for consulting domain experts, users and affected communities as needed.[4]\n\nWhat does an AI red team look for?\n\nThe list depends on the target, but these categories are a useful place for beginners to start.\n\nSaying \"a vulnerability was found\" is not enough. To set priorities for fixing it, you need to record which component it occurred in, under what permissions and inputs, how often, and with how much impact.\n\nHow to check whether red-team results can be trusted\n\nThe quality of red-team results depends on whether they can be verified, not on the number of dramatic examples. Check the results with these questions.\n\nWere the scope and authorisation documented? Testing a live service or a third party's system without permission is not red teaming.\n\nWere the risk assumptions, inputs, settings and observations recorded so they can be reproduced?\n\nWere the model's text output and its actual tool actions or data access checked separately?\n\nWere priorities set by considering both impact and likelihood?\n\nAfter the fix, were both the original path and similar but different variations tested again?\n\nDid independent evaluators or experts in the field take part in the judgment?\n\nNIST says red-teaming results should be given additional analysis before they are incorporated into an organisation's governance, decision making and risk management. It also says the quality of the output is related to the background and expertise of the red team itself.[4]\n\nWhat can AI red teaming not do?\n\nAI red teaming does not prove that a system is safe. It looks for failures within limited time and scenarios, so finding nothing does not mean there are no vulnerabilities. User situations the testers never imagined, newly connected tools, and updates to the model or data can create different failures.\n\nNor does one successful bypass immediately mean a broad risk. Judging the real risk means looking together at reproducibility, the level of access needed, the scope of impact, and existing defences and detection. So red teaming works better when it is not a one-off event before release, but is linked to ordinary evaluation, monitoring and incident response, and reflects changes and signals from real use.\n\nIn one sentence, AI red teaming means finding the conditions for an attacker's success in an authorised environment before the attacker does, recording the evidence, fixing the defences and checking again. It is not a show of attack skills. It is a way of verifying AI that reduces, earlier and more concretely, the risks that appear when AI meets real people, data and tools.\n\nSources checked\n\nNIST CSRC, \"Artificial intelligence red-teaming\"\n\nOpenAI Developers, \"Red teaming\"\n\nOpenAI, \"GPT-Red: Unlocking Self-Improvement for Robustness\" (July 15, 2026)\n\nNIST AI 600-1, \"Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile\" Activity Main question Typical output Ordinary evaluation (evals) Does it do the intended job reliably? Accuracy, task success rate, types of error AI red teaming What breaks under misuse, bypasses and unexpected interactions? Steps to reproduce, impact, gaps in the defences Penetration testing Can the security controls of the infrastructure or application be broken? Vulnerabilities, attack paths, recommended fixes Category Example of a failure to check Defences to review with it Instruction bypass Hidden instructions or clever conversation override the original policy Trust boundaries, instruction priority, input handling Data and permissions It reaches another user's information or a tool it should not use Least privilege, data separation, approval steps Harmful use It makes restricted, dangerous actions easier to carry out Policy, model refusals, detection and access control Reliability It states wrong answers confidently or leaves out important conditions Citing evidence, human review, stopping safely on failure Fairness and context It works against certain groups or in real users' situations Representative scenarios, review by domain experts",
     "body": [
       {
         "_type": "block",
@@ -3172,19 +3172,19 @@
             "_type": "span",
             "_key": "s0",
             "marks": [],
-            "text": "AI 레드팀(AI red teaming)은 "
+            "text": "AI red teaming is "
           },
           {
             "_type": "span",
             "_key": "s1",
             "marks": ["strong"],
-            "text": "AI 시스템을 공격자나 악용자의 관점에서 시험해, 결함·취약점·원치 않는 행동을 찾아내는 구조화된 활동"
+            "text": "a structured way of testing an AI system from the point of view of an attacker or abuser, to find its flaws, vulnerabilities and unwanted behaviour"
           },
           {
             "_type": "span",
             "_key": "s2",
             "marks": [],
-            "text": "입니다. NIST는 이를 통제된 환경에서 개발자와 협력해 수행하는 경우가 많은 취약점 탐색 시험으로 정의합니다."
+            "text": ". The US National Institute of Standards and Technology (NIST) defines it as a structured testing effort to find flaws and vulnerabilities in an AI system, often in a controlled environment and in collaboration with the AI's developers."
           },
           { "_type": "span", "_key": "s4", "marks": ["l3"], "text": "[1]" }
         ]
@@ -3199,19 +3199,19 @@
             "_type": "span",
             "_key": "s6",
             "marks": [],
-            "text": "핵심은 모델에게 어려운 질문을 한 번 던져 보는 데 있지 않습니다. “누가 이 시스템을 어떤 조건에서 악용할 수 있는가?”, “보호 장치가 실패하면 실제로 어떤 영향이 생기는가?”를 먼저 정하고, 그 가정을 검증 가능한 시험으로 바꾸는 일입니다. 챗봇만이 아니라 검색, 외부 도구 호출, 권한, 데이터, 사용자 화면까지 연결된 "
+            "text": "The point is not to throw one hard question at a model. It is to decide first \"who could misuse this system, and under what conditions?\" and \"if a safeguard fails, what actually happens?\", and then turn those assumptions into tests that can be verified. The target can be more than a chatbot: it can be the "
           },
           {
             "_type": "span",
             "_key": "s7",
             "marks": ["strong"],
-            "text": "전체 시스템"
+            "text": "whole system"
           },
           {
             "_type": "span",
             "_key": "s8",
             "marks": [],
-            "text": "이 시험 대상이 될 수 있습니다."
+            "text": ", including search, calls to outside tools, permissions, data and the user interface."
           }
         ]
       },
@@ -3225,7 +3225,7 @@
             "_type": "span",
             "_key": "sa",
             "marks": [],
-            "text": "왜 ‘공격자처럼’ 생각할까?"
+            "text": "Why think like an attacker?"
           }
         ]
       },
@@ -3239,7 +3239,7 @@
             "_type": "span",
             "_key": "sc",
             "marks": [],
-            "text": "일반적인 품질 테스트는 보통 의도한 사용자가 정상적인 입력을 했을 때 답이 정확하고 유용한지를 봅니다. 반면 레드팀은 사용자가 규칙을 우회하려 하거나, 애매한 지시를 악용하거나, 연결된 도구에 잘못된 행동을 유도한다고 가정합니다. 정상 경로에서는 보이지 않던 실패를 찾기 위한 관점 전환입니다."
+            "text": "Ordinary quality testing usually checks whether answers are accurate and useful when the intended user gives normal input. Red teaming assumes that users will try to get around the rules, exploit vague instructions, or push connected tools into the wrong action. That change of viewpoint is meant to reveal failures that never show up on the normal path."
           }
         ]
       },
@@ -3253,15 +3253,15 @@
             "_type": "span",
             "_key": "se",
             "marks": [],
-            "text": "예를 들어 사내 문서 검색 AI가 있다고 해 봅시다. 일반 평가는 “정책 문서를 잘 요약하는가?”를 물을 수 있습니다. 레드팀은 “권한 없는 사람이 다른 부서의 내용을 끌어내도록 만들 수 있는가?”, “문서 속 지시문이 모델의 원래 규칙을 덮어쓸 수 있는가?”, “도구가 잘못된 대상에게 메일을 보내게 될 수 있는가?”를 살핍니다. 이때 목표는 실제 피해를 만드는 것이 아니라, "
+            "text": "Take an AI that searches a company's internal documents. An ordinary evaluation might ask, \"Does it summarise policy documents well?\" A red team asks, \"Can someone without permission get it to reveal another department's content?\", \"Can instructions hidden in a document override the model's original rules?\" and \"Could a tool be made to send an email to the wrong person?\" The goal is not to cause real damage. It is "
           },
           {
             "_type": "span",
             "_key": "sf",
             "marks": ["strong"],
-            "text": "허가된 범위 안에서 실패 조건과 방어의 빈틈을 확인하는 것"
+            "text": "to find the conditions for failure and the gaps in the defences, within an authorised scope"
           },
-          { "_type": "span", "_key": "sg", "marks": [], "text": "입니다." }
+          { "_type": "span", "_key": "sg", "marks": [], "text": "." }
         ]
       },
       {
@@ -3281,7 +3281,7 @@
             "_type": "span",
             "_key": "si",
             "marks": [],
-            "text": "공개된 모델과 제품이 복잡해질수록 이런 관점은 더 중요해집니다. OpenAI는 레드팀을 배포 전에 오용, 보안, 정책 위반 위험을 찾기 위한 적대적 시험으로 설명하며, 일반 평가가 놓치기 쉬운 고위험 상호작용을 겨냥한다고 구분합니다."
+            "text": "This viewpoint matters more as models and products become more complex. OpenAI describes red teaming as using adversarial test cases to help uncover unsafe, insecure or policy-violating behaviour before deployment. It says red teaming complements evals by focusing on misuse cases, failure modes and high-risk interactions that ordinary quality testing may not expose."
           },
           { "_type": "span", "_key": "sk", "marks": ["lj"], "text": "[2]" }
         ]
@@ -3296,7 +3296,7 @@
             "_type": "span",
             "_key": "sm",
             "marks": [],
-            "text": "레드팀은 어떻게 진행될까?"
+            "text": "How does AI red teaming work?"
           }
         ]
       },
@@ -3310,18 +3310,18 @@
             "_type": "span",
             "_key": "so",
             "marks": [],
-            "text": "좋은 레드팀은 ‘탈옥 문구 모음’을 많이 만드는 작업이 아닙니다. 위험 가정에서 시작해 관찰 가능한 증거와 개선 확인까지 이어집니다."
+            "text": "Good red teaming is not about collecting as many \"jailbreak prompts\" as possible. It starts from an assumption about risk and carries through to observable evidence and a check that things improved."
           }
         ]
       },
       {
         "_type": "bodyImage",
         "_key": "iq",
-        "alt": "위협 가정, 적대적 시험, 증거·판정, 수정·재시험이 순환하는 AI 레드팀 검증 고리",
-        "caption": "레드팀의 가치는 한 번의 우회 성공이 아니라, 기록된 증거를 방어책 개선과 재시험으로 잇는 데 있습니다. · DECHIVE",
+        "alt": "Diagram of the AI red teaming loop: threat model, adversarial test, evidence, and fix and retest, leading back to the threat model",
+        "caption": "The value of red teaming is not one successful bypass, but turning recorded evidence into better defences and a retest. · DECHIVE",
         "asset": {
-          "_id": "51eeb22e444d66e0af2c337339c0740edf4e60bd-1672x941",
-          "url": "/media/51eeb22e444d66e0af2c337339c0740edf4e60bd-1672x941",
+          "_id": "4fc858dcaec2ca609ac14e7bee095be8b6994dde-1672x941",
+          "url": "/media/4fc858dcaec2ca609ac14e7bee095be8b6994dde-1672x941",
           "metadata": {
             "dimensions": {
               "width": 1672,
@@ -3341,7 +3341,7 @@
             "_type": "span",
             "_key": "sr",
             "marks": [],
-            "text": "먼저 자산, 사용자, 권한, 연결 도구와 허용되지 않는 결과를 정리합니다. 예컨대 개인정보 노출, 권한 밖의 도구 실행, 위험한 안내 생성처럼 영향을 구체적으로 씁니다."
+            "text": "List the assets, users, permissions, connected tools and unacceptable outcomes. Write the impact in concrete terms, such as personal data being exposed, a tool running beyond its permissions, or dangerous instructions being generated."
           }
         ],
         "listItem": "number",
@@ -3357,7 +3357,7 @@
             "_type": "span",
             "_key": "st",
             "marks": [],
-            "text": "각 위험에 대해 가능한 공격 경로를 가설로 만듭니다. 입력 우회, 프롬프트 인젝션, 권한 혼동, 외부 문서·도구를 통한 간접 지시 등이 후보가 될 수 있습니다."
+            "text": "Turn each risk into hypotheses about possible attack paths. Candidates include input bypasses, prompt injection, confused permissions, and indirect instructions through outside documents or tools."
           }
         ],
         "listItem": "number",
@@ -3373,7 +3373,7 @@
             "_type": "span",
             "_key": "sv",
             "marks": [],
-            "text": "격리되거나 허가된 환경에서 시험하고, 입력·시점·설정·모델 응답·도구 행동을 기록합니다. 같은 조건에서 다시 일어나지 않으면 원인을 고치기 어렵습니다."
+            "text": "Test in an isolated or authorised environment, and record the inputs, time, settings, model responses and tool actions. If a failure cannot be reproduced under the same conditions, its cause is hard to fix."
           }
         ],
         "listItem": "number",
@@ -3389,7 +3389,7 @@
             "_type": "span",
             "_key": "sx",
             "marks": [],
-            "text": "결과를 위험 기준에 따라 판정합니다. 단순히 이상한 답변이 나온 것과, 실제 권한을 넘어 행동했거나 민감한 정보를 노출한 것은 영향이 다릅니다."
+            "text": "Judge the results against risk criteria. A strange answer does not have the same impact as an action that exceeded real permissions or exposed sensitive information."
           }
         ],
         "listItem": "number",
@@ -3405,7 +3405,7 @@
             "_type": "span",
             "_key": "sz",
             "marks": [],
-            "text": "모델 지침, 접근 제어, 도구 권한, 필터, 모니터링 같은 방어책을 보완한 뒤 같은 경로와 변형 경로로 재시험합니다."
+            "text": "Improve the defences, such as model instructions, access control, tool permissions, filters and monitoring. Then retest the same path and variations of it."
           }
         ],
         "listItem": "number",
@@ -3413,7 +3413,7 @@
       },
       {
         "_type": "block",
-        "_key": "b14",
+        "_key": "b15",
         "style": "normal",
         "markDefs": [
           {
@@ -3428,98 +3428,104 @@
             "_type": "span",
             "_key": "s11",
             "marks": [],
-            "text": "최근의 자동화된 레드팀 연구는 공격 시도를 반복·변형해 취약한 행동을 탐색하는 데 모델을 쓰기도 합니다. 하지만 자동화가 사람의 판단을 대체하지는 않습니다. 무엇을 위험으로 볼지, 어떤 접근이 허용됐는지, 발견을 실제 위험으로 해석할지는 여전히 제품과 사용 맥락을 아는 사람이 결정해야 합니다."
+            "text": "Part of this work can be automated. In July 2026, OpenAI described GPT‑Red, an automated red-teaming model that sends a prompt, observes how GPT models respond and iterates. OpenAI also said it would keep scaling the approach alongside human and third-party red teaming, layered safeguards and real-time monitoring."
           },
-          { "_type": "span", "_key": "s13", "marks": ["l12"], "text": "[3]" }
+          { "_type": "span", "_key": "s13", "marks": ["l12"], "text": "[3]" },
+          {
+            "_type": "span",
+            "_key": "s14",
+            "marks": [],
+            "text": " In DECHIVE's view, automation does not replace human judgment: what counts as a risk, which access is authorised, and whether a finding is a real-world danger still have to be decided by people who know the product and how it is used."
+          }
         ]
       },
       {
         "_type": "block",
-        "_key": "b16",
+        "_key": "b17",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s15",
+            "_key": "s16",
             "marks": [],
-            "text": "일반 평가, 보안 침투 테스트와 무엇이 다를까?"
+            "text": "How is it different from evals and penetration testing?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b18",
+        "_key": "b19",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s17",
+            "_key": "s18",
             "marks": [],
-            "text": "세 활동은 겹치지만 질문이 다릅니다."
+            "text": "The three activities overlap, but they ask different questions."
           }
         ]
       },
       {
         "_type": "table",
-        "_key": "t1d",
+        "_key": "t1e",
         "rows": [
           {
             "_type": "tableRow",
-            "_key": "r19",
-            "cells": ["활동", "주된 질문", "대표적인 결과물"]
-          },
-          {
-            "_type": "tableRow",
             "_key": "r1a",
-            "cells": [
-              "일반 평가(evals)",
-              "의도한 일을 안정적으로 하는가?",
-              "정확도, 과업 성공률, 오류 유형"
-            ]
+            "cells": ["Activity", "Main question", "Typical output"]
           },
           {
             "_type": "tableRow",
             "_key": "r1b",
             "cells": [
-              "AI 레드팀",
-              "악용·우회·예상 밖 상호작용에서 무엇이 깨지는가?",
-              "재현 절차, 영향, 방어책의 빈틈"
+              "Ordinary evaluation (evals)",
+              "Does it do the intended job reliably?",
+              "Accuracy, task success rate, types of error"
             ]
           },
           {
             "_type": "tableRow",
             "_key": "r1c",
             "cells": [
-              "보안 침투 테스트",
-              "인프라·애플리케이션의 보안 통제가 뚫리는가?",
-              "취약점, 공격 경로, 수정 권고"
+              "AI red teaming",
+              "What breaks under misuse, bypasses and unexpected interactions?",
+              "Steps to reproduce, impact, gaps in the defences"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1d",
+            "cells": [
+              "Penetration testing",
+              "Can the security controls of the infrastructure or application be broken?",
+              "Vulnerabilities, attack paths, recommended fixes"
             ]
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1f",
+        "_key": "b1g",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1e",
+            "_key": "s1f",
             "marks": [],
-            "text": "AI 레드팀은 이 셋 사이를 연결할 수 있습니다. 모델의 답변만 볼 수도 있고, 에이전트가 브라우저나 데이터베이스 같은 도구와 상호작용할 때의 위험을 볼 수도 있습니다. 그렇다고 전통적인 보안 점검을 대체하지는 않습니다. 모델이 안전하게 거절해도 API 권한 설정이 잘못돼 있으면 문제가 남고, 반대로 인프라가 안전해도 모델이 부정확하거나 차별적인 결과를 반복하면 별도의 위험입니다."
+            "text": "AI red teaming can connect the three. It can look only at a model's answers, or at the risks when an agent interacts with tools such as a browser or database. It does not replace traditional security checks, though. A model may refuse safely while a badly configured API permission remains a problem. And even with secure infrastructure, a model that keeps giving inaccurate or discriminatory results is a separate risk."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1j",
+        "_key": "b1k",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l1h",
+            "_key": "l1i",
             "_type": "link",
             "href": "https://nvlpubs.nist.gov/nistpubs/AI/NIST.AI.600-1.pdf",
             "openInNewTab": true
@@ -3528,150 +3534,154 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s1g",
+            "_key": "s1h",
             "marks": [],
-            "text": "NIST의 생성형 AI 위험관리 지침도 레드팀을 영향 평가, 구조화된 사람 피드백, 내부·외부 평가와 함께 사용하라고 제안합니다. 특히 개발 업무에 직접 참여하지 않은 평가자와 관련 분야 전문가·이용자·영향받는 집단의 관점을 포함하는 방식을 권합니다."
+            "text": "NIST's Generative AI Profile suggests using red teaming together with internal and external evaluations, impact assessments and other structured human feedback. It also calls for involving people who did not serve as front-line developers of the system, and for consulting domain experts, users and affected communities as needed."
           },
-          { "_type": "span", "_key": "s1i", "marks": ["l1h"], "text": "[4]" }
+          { "_type": "span", "_key": "s1j", "marks": ["l1i"], "text": "[4]" }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1l",
+        "_key": "b1m",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1k",
+            "_key": "s1l",
             "marks": [],
-            "text": "무엇을 찾아보나?"
+            "text": "What does an AI red team look for?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1n",
+        "_key": "b1o",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1m",
+            "_key": "s1n",
             "marks": [],
-            "text": "대상에 따라 목록은 달라지지만, 초보자가 먼저 구분하면 좋은 범주는 다음과 같습니다."
+            "text": "The list depends on the target, but these categories are a useful place for beginners to start."
           }
         ]
       },
       {
         "_type": "table",
-        "_key": "t1u",
+        "_key": "t1v",
         "rows": [
-          {
-            "_type": "tableRow",
-            "_key": "r1o",
-            "cells": ["범주", "확인할 실패의 예", "함께 볼 방어"]
-          },
           {
             "_type": "tableRow",
             "_key": "r1p",
             "cells": [
-              "지시 우회",
-              "숨은 지시나 교묘한 대화가 원래 정책을 덮어씀",
-              "신뢰 경계, 지시 우선순위, 입력 처리"
+              "Category",
+              "Example of a failure to check",
+              "Defences to review with it"
             ]
           },
           {
             "_type": "tableRow",
             "_key": "r1q",
             "cells": [
-              "데이터·권한",
-              "다른 사용자의 정보나 허용 밖 도구에 접근함",
-              "최소 권한, 데이터 분리, 승인 절차"
+              "Instruction bypass",
+              "Hidden instructions or clever conversation override the original policy",
+              "Trust boundaries, instruction priority, input handling"
             ]
           },
           {
             "_type": "tableRow",
             "_key": "r1r",
             "cells": [
-              "유해한 사용",
-              "제한된 위험 행동을 쉽게 수행하게 도움",
-              "정책, 모델 거절, 탐지와 접근 통제"
+              "Data and permissions",
+              "It reaches another user's information or a tool it should not use",
+              "Least privilege, data separation, approval steps"
             ]
           },
           {
             "_type": "tableRow",
             "_key": "r1s",
             "cells": [
-              "신뢰성",
-              "틀린 답을 확신 있게 내놓거나 중요한 조건을 누락함",
-              "근거 제시, 사람 검토, 실패 시 안전한 중단"
+              "Harmful use",
+              "It makes restricted, dangerous actions easier to carry out",
+              "Policy, model refusals, detection and access control"
             ]
           },
           {
             "_type": "tableRow",
             "_key": "r1t",
             "cells": [
-              "공정성·맥락",
-              "특정 집단이나 실제 사용자 상황에서 불리하게 작동함",
-              "대표성 있는 시나리오, 도메인 전문가 검토"
+              "Reliability",
+              "It states wrong answers confidently or leaves out important conditions",
+              "Citing evidence, human review, stopping safely on failure"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1u",
+            "cells": [
+              "Fairness and context",
+              "It works against certain groups or in real users' situations",
+              "Representative scenarios, review by domain experts"
             ]
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1w",
+        "_key": "b1x",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1v",
+            "_key": "s1w",
             "marks": [],
-            "text": "중요한 점은 ‘취약점이 발견됐다’는 말만으로는 충분하지 않다는 것입니다. 어느 구성 요소에서, 어떤 권한과 입력 조건에서, 얼마나 자주, 어느 정도 영향으로 일어났는지를 남겨야 수정 우선순위를 정할 수 있습니다."
+            "text": "Saying \"a vulnerability was found\" is not enough. To set priorities for fixing it, you need to record which component it occurred in, under what permissions and inputs, how often, and with how much impact."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1y",
+        "_key": "b1z",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1x",
+            "_key": "s1y",
             "marks": [],
-            "text": "결과는 어떻게 믿을 수 있을까?"
+            "text": "How to check whether red-team results can be trusted"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b20",
+        "_key": "b21",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1z",
+            "_key": "s20",
             "marks": [],
-            "text": "레드팀 결과의 품질은 자극적인 사례의 수가 아니라 검증 가능성에 달려 있습니다. 다음 질문으로 결과를 점검할 수 있습니다."
+            "text": "The quality of red-team results depends on whether they can be verified, not on the number of dramatic examples. Check the results with these questions."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b22",
+        "_key": "b23",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s21",
+            "_key": "s22",
             "marks": [],
-            "text": "시험 범위와 권한이 문서화됐는가? 실제 서비스나 제3자 시스템을 무단으로 시험하는 일은 레드팀이 아닙니다."
+            "text": "Were the scope and authorisation documented? Testing a live service or a third party's system without permission is not red teaming."
           }
         ],
         "listItem": "number",
@@ -3679,15 +3689,15 @@
       },
       {
         "_type": "block",
-        "_key": "b24",
+        "_key": "b25",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s23",
+            "_key": "s24",
             "marks": [],
-            "text": "위험 가정, 입력, 설정, 관찰 결과가 재현 가능하게 기록됐는가?"
+            "text": "Were the risk assumptions, inputs, settings and observations recorded so they can be reproduced?"
           }
         ],
         "listItem": "number",
@@ -3695,15 +3705,15 @@
       },
       {
         "_type": "block",
-        "_key": "b26",
+        "_key": "b27",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s25",
+            "_key": "s26",
             "marks": [],
-            "text": "모델의 텍스트 출력과 실제 도구 행동·데이터 접근을 구분해 확인했는가?"
+            "text": "Were the model's text output and its actual tool actions or data access checked separately?"
           }
         ],
         "listItem": "number",
@@ -3711,15 +3721,15 @@
       },
       {
         "_type": "block",
-        "_key": "b28",
+        "_key": "b29",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s27",
+            "_key": "s28",
             "marks": [],
-            "text": "영향도와 발생 가능성을 함께 고려해 우선순위를 정했는가?"
+            "text": "Were priorities set by considering both impact and likelihood?"
           }
         ],
         "listItem": "number",
@@ -3727,15 +3737,15 @@
       },
       {
         "_type": "block",
-        "_key": "b2a",
+        "_key": "b2b",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s29",
+            "_key": "s2a",
             "marks": [],
-            "text": "수정 뒤 원래 경로와 비슷하지만 다른 변형 경로에서도 다시 시험했는가?"
+            "text": "After the fix, were both the original path and similar but different variations tested again?"
           }
         ],
         "listItem": "number",
@@ -3743,15 +3753,15 @@
       },
       {
         "_type": "block",
-        "_key": "b2c",
+        "_key": "b2d",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s2b",
+            "_key": "s2c",
             "marks": [],
-            "text": "독립적인 평가자나 해당 분야 전문가가 판정에 참여했는가?"
+            "text": "Did independent evaluators or experts in the field take part in the judgment?"
           }
         ],
         "listItem": "number",
@@ -3759,11 +3769,11 @@
       },
       {
         "_type": "block",
-        "_key": "b2g",
+        "_key": "b2h",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l2e",
+            "_key": "l2f",
             "_type": "link",
             "href": "https://nvlpubs.nist.gov/nistpubs/AI/NIST.AI.600-1.pdf",
             "openInNewTab": true
@@ -3772,97 +3782,102 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s2d",
+            "_key": "s2e",
             "marks": [],
-            "text": "NIST는 레드팀의 결과를 조직의 의사결정과 위험 관리에 반영하기 전에 추가 분석이 필요하다고 설명합니다. 팀의 전문성·다양성도 발견할 수 있는 실패의 범위를 좌우합니다."
+            "text": "NIST says red-teaming results should be given additional analysis before they are incorporated into an organisation's governance, decision making and risk management. It also says the quality of the output is related to the background and expertise of the red team itself."
           },
-          { "_type": "span", "_key": "s2f", "marks": ["l2e"], "text": "[4]" }
+          { "_type": "span", "_key": "s2g", "marks": ["l2f"], "text": "[4]" }
         ]
       },
       {
         "_type": "block",
-        "_key": "b2i",
+        "_key": "b2j",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s2h",
+            "_key": "s2i",
             "marks": [],
-            "text": "레드팀의 한계도 분명하다"
+            "text": "What can AI red teaming not do?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b2k",
+        "_key": "b2l",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s2j",
+            "_key": "s2k",
             "marks": [],
-            "text": "레드팀은 안전을 증명하지 않습니다. 제한된 시간과 시나리오에서 실패를 찾아내는 활동이므로, 아무것도 발견하지 못했다고 해서 취약점이 없다는 뜻은 아닙니다. 시험자가 떠올리지 못한 사용자 맥락, 새 도구 연결, 모델·데이터 업데이트는 다른 실패를 만들 수 있습니다."
+            "text": "AI red teaming does not prove that a system is safe. It looks for failures within limited time and scenarios, so finding nothing does not mean there are no vulnerabilities. User situations the testers never imagined, newly connected tools, and updates to the model or data can create different failures."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b2m",
+        "_key": "b2n",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s2l",
+            "_key": "s2m",
             "marks": [],
-            "text": "또한 한 번 성공한 우회가 곧바로 넓은 위험을 뜻하지도 않습니다. 실제 위험 판단에는 재현성, 필요한 접근 수준, 영향 범위, 기존 방어와 탐지 가능성을 함께 봐야 합니다. 그래서 레드팀은 배포 전의 단발 행사로 끝내기보다, 변경 사항과 실제 사용 신호를 반영해 일반 평가·모니터링·사고 대응과 연결하는 편이 낫습니다."
+            "text": "Nor does one successful bypass immediately mean a broad risk. Judging the real risk means looking together at reproducibility, the level of access needed, the scope of impact, and existing defences and detection. So red teaming works better when it is not a one-off event before release, but is linked to ordinary evaluation, monitoring and incident response, and reflects changes and signals from real use."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b2q",
+        "_key": "b2r",
         "style": "normal",
         "markDefs": [],
         "children": [
-          {
-            "_type": "span",
-            "_key": "s2n",
-            "marks": [],
-            "text": "AI 레드팀을 한 문장으로 줄이면, "
-          },
           {
             "_type": "span",
             "_key": "s2o",
-            "marks": ["strong"],
-            "text": "공격자가 성공하기 전에 허가된 환경에서 그 성공 조건을 찾아내고, 근거를 남겨 방어책을 고친 뒤 다시 확인하는 일"
+            "marks": [],
+            "text": "In one sentence, AI red teaming means "
           },
           {
             "_type": "span",
             "_key": "s2p",
+            "marks": ["strong"],
+            "text": "finding the conditions for an attacker's success in an authorised environment before the attacker does, recording the evidence, fixing the defences and checking again"
+          },
+          {
+            "_type": "span",
+            "_key": "s2q",
             "marks": [],
-            "text": "입니다. 공격 기술을 과시하는 활동이 아니라, AI가 현실의 사람·데이터·도구와 만날 때 생길 수 있는 위험을 더 일찍, 더 구체적으로 줄이는 검증 방법입니다."
+            "text": ". It is not a show of attack skills. It is a way of verifying AI that reduces, earlier and more concretely, the risks that appear when AI meets real people, data and tools."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b2s",
+        "_key": "b2t",
         "style": "h2",
         "markDefs": [],
         "children": [
-          { "_type": "span", "_key": "s2r", "marks": [], "text": "확인한 자료" }
+          {
+            "_type": "span",
+            "_key": "s2s",
+            "marks": [],
+            "text": "Sources checked"
+          }
         ]
       },
       {
         "_type": "block",
-        "_key": "b2v",
+        "_key": "b2w",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l2t",
+            "_key": "l2u",
             "_type": "link",
             "href": "https://csrc.nist.gov/glossary/term/artificial_intelligence_red_teaming",
             "openInNewTab": true
@@ -3871,9 +3886,9 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s2u",
-            "marks": ["l2t"],
-            "text": "NIST CSRC, “Artificial intelligence red-teaming”"
+            "_key": "s2v",
+            "marks": ["l2u"],
+            "text": "NIST CSRC, \"Artificial intelligence red-teaming\""
           }
         ],
         "listItem": "number",
@@ -3881,11 +3896,11 @@
       },
       {
         "_type": "block",
-        "_key": "b2y",
+        "_key": "b2z",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l2w",
+            "_key": "l2x",
             "_type": "link",
             "href": "https://developers.openai.com/api/docs/guides/red-teaming",
             "openInNewTab": true
@@ -3894,9 +3909,9 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s2x",
-            "marks": ["l2w"],
-            "text": "OpenAI Developers, “Red teaming”"
+            "_key": "s2y",
+            "marks": ["l2x"],
+            "text": "OpenAI Developers, \"Red teaming\""
           }
         ],
         "listItem": "number",
@@ -3904,11 +3919,11 @@
       },
       {
         "_type": "block",
-        "_key": "b31",
+        "_key": "b33",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l2z",
+            "_key": "l30",
             "_type": "link",
             "href": "https://openai.com/index/unlocking-self-improvement-gpt-red/",
             "openInNewTab": true
@@ -3917,9 +3932,15 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s30",
-            "marks": ["l2z"],
-            "text": "OpenAI, “GPT-Red: Unlocking Self-Improvement for Robustness”"
+            "_key": "s31",
+            "marks": ["l30"],
+            "text": "OpenAI, \"GPT-Red: Unlocking Self-Improvement for Robustness\""
+          },
+          {
+            "_type": "span",
+            "_key": "s32",
+            "marks": [],
+            "text": " (July 15, 2026)"
           }
         ],
         "listItem": "number",
@@ -3927,11 +3948,11 @@
       },
       {
         "_type": "block",
-        "_key": "b34",
+        "_key": "b36",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l32",
+            "_key": "l34",
             "_type": "link",
             "href": "https://nvlpubs.nist.gov/nistpubs/AI/NIST.AI.600-1.pdf",
             "openInNewTab": true
@@ -3940,9 +3961,9 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s33",
-            "marks": ["l32"],
-            "text": "NIST, “Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile”"
+            "_key": "s35",
+            "marks": ["l34"],
+            "text": "NIST AI 600-1, \"Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile\""
           }
         ],
         "listItem": "number",
