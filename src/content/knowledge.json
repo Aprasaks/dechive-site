@@ -16248,31 +16248,31 @@
   },
   {
     "_id": "knowledge-how-ai-agents-communicate-with-each-other",
-    "title": "AI 에이전트끼리는 어떻게 대화할까 — 에이전트 간 통신의 원리와 한계",
-    "summary": "에이전트 간 통신은 서로의 생각을 읽는 일이 아니라, 작업·상태·산출물·권한을 정해진 형식으로 주고받는 일입니다. 자연어 대화와 구조화된 계약, MCP·A2A의 역할, ‘인간이 읽기 어려운 통신’의 실제 한계를 살펴봅니다.",
+    "title": "How do AI agents talk to each other — and can we check it?",
+    "summary": "AI agents do not read each other's minds. They pass tasks, status updates and results in agreed formats. Learn how agent communication works, how MCP and A2A differ, what \"neuralese\" means, and what to check before you trust it.",
     "slug": "how-ai-agents-communicate-with-each-other",
     "publishedAt": "2026-12-14T05:26:52.037Z",
-    "updatedAt": "2026-12-14T05:26:52Z",
+    "updatedAt": "2026-12-22T00:00:00Z",
     "category": "Using AI",
     "categorySlug": "using-ai",
     "layer": "topics",
     "tags": ["agents"],
     "keywords": [
-      "AI 에이전트",
-      "에이전트 간 통신",
+      "AI agents",
+      "agent communication",
       "A2A",
       "MCP",
-      "멀티 에이전트",
-      "AI 안전",
+      "multi-agent systems",
+      "AI safety",
       "neuralese"
     ],
     "thumbnail": {
       "_type": "image",
-      "alt": "어두운 남색 서재의 오른쪽 책상 위에 황동 스탠드와 연결 무늬의 카드, 유리 프리즘이 놓인 모습",
-      "caption": "에이전트의 협업은 같은 생각을 공유하는 일이 아니라, 필요한 정보를 경계와 함께 건네는 일입니다. · DECHIVE",
+      "alt": "A brass desk lamp, cards with connected dots and a glass prism on a wooden desk on the right of a dark navy study",
+      "caption": "Agents do not share one mind. They pass information across a boundary. · DECHIVE",
       "asset": {
-        "_id": "dd1414d571934aae37aca37bfb22acb742339bf4-1672x941",
-        "url": "/media/dd1414d571934aae37aca37bfb22acb742339bf4-1672x941",
+        "_id": "756477f6bed8c62113be4e7c6fed820c14b1f7e2-1672x941",
+        "url": "/media/756477f6bed8c62113be4e7c6fed820c14b1f7e2-1672x941",
         "metadata": {
           "dimensions": {
             "width": 1672,
@@ -16282,7 +16282,7 @@
         }
       }
     },
-    "bodyText": "AI 에이전트끼리 대화한다는 말은 사람 두 명이 채팅하는 장면을 떠올리게 합니다. 실제 시스템에서 더 정확한 그림은 한 에이전트가 다른 에이전트에게 작업을 맡기고, 상대가 상태와 결과를 돌려주는 협업입니다. 그 사이에 오가는 것은 문장일 수도 있고, 정해진 필드를 가진 데이터일 수도 있으며, 파일·표·도구 실행 결과일 수도 있습니다.\n\n중요한 점은 에이전트가 서로의 모델 내부 상태나 ‘생각’을 그대로 공유하지 않는다는 것입니다. 각 에이전트는 자기 모델, 지침, 메모리, 도구, 권한 안에서 따로 작동합니다. 통신은 그 경계 바깥으로 꺼낸 메시지와 결과물을 통해 일어납니다. 그래서 좋은 에이전트 통신은 말을 화려하게 하는 문제가 아니라, 누가 무엇을 할 수 있고 무엇을 돌려줘야 하는지를 분명히 하는 문제입니다.\n\n에이전트는 무엇을 주고받을까?\n\n에이전트는 보통 언어 모델만을 뜻하지 않습니다. 목표를 받아 계획을 세우고, 자료를 찾거나 API를 호출하고, 결과를 확인해 다음 행동을 고르는 실행 단위를 가리킵니다. 둘 이상이 협업할 때에는 다음 정보가 필요합니다.\n\n여기서 자연어는 편리하지만 충분하지 않습니다. “보고서를 만들어 줘”라는 문장은 사람에게는 자연스러워도, 기계끼리 안정적으로 처리하려면 파일 형식, 마감, 데이터 범위, 실패했을 때의 처리 같은 정보가 더 필요합니다. 그래서 자연어 요청 옆에 JSON 같은 구조화 데이터, 상태 코드, 첨부물의 종류가 함께 쓰이는 경우가 많습니다.\n\n대화 한 번은 작은 작업 계약이다\n\n가령 일정 조정 에이전트가 여행 에이전트에게 “다음 주 서울 출장을 위한 항공편 후보를 찾아 달라”고 맡긴다고 합시다. 여행 에이전트는 가능한 시간대와 예산을 더 물을 수 있고, 검색을 수행한 뒤 후보 목록과 출처를 돌려줄 수 있습니다. 호출한 쪽은 이를 바탕으로 사용자에게 선택을 묻습니다. 이 과정은 단순한 질문·답변보다 작업의 생애 주기를 관리하는 데 가깝습니다.\n\nGoogle이 제안한 Agent2Agent(A2A) 프로토콜은 이 관점을 잘 보여 줍니다. A2A에서 호출하는 쪽은 클라이언트 에이전트, 일을 수행하는 쪽은 원격 에이전트입니다. 원격 에이전트는 자신이 할 수 있는 일과 접속 정보를 Agent Card로 알리고, 작업은 상태를 가진 task로 관리되며, 최종 결과는 artifact로 반환될 수 있습니다.[1]\n\n이런 표준이 있다고 해서 모든 에이전트가 같은 모델이 되거나 내부 메모리를 공유하는 것은 아닙니다. 오히려 각자가 자신의 자료와 도구를 보호한 채, 약속된 입구와 출구로만 협업하게 만드는 장치입니다. 상대가 무엇을 할 수 있는지 알아내는 과정, 인증, 요청 형식, 결과 형식이 모두 계약의 일부입니다.\n\nMCP와 A2A는 같은 말이 아니다\n\n둘은 자주 함께 언급되지만 연결 대상이 다릅니다. Model Context Protocol(MCP)은 AI 애플리케이션이 데이터 원본과 도구에 연결하는 표준입니다. 즉 에이전트가 문서 저장소, 데이터베이스, 업무 시스템 같은 외부 능력을 쓰게 하는 데 초점이 있습니다. Anthropic은 MCP를 데이터가 있는 시스템과 AI 도구 사이의 안전한 양방향 연결을 위한 개방형 표준으로 소개합니다.[2]\n\n반면 A2A는 별개의 에이전트끼리 작업을 발견하고 맡기고 진행 상황과 결과를 주고받는 데 초점이 있습니다. 한 에이전트가 MCP로 사내 문서를 검색한 뒤, A2A로 법무 검토 전문 에이전트에게 판단을 의뢰하는 식으로 둘을 함께 쓸 수 있습니다. 하지만 MCP 서버를 에이전트라고 부르거나, A2A가 자동으로 도구 권한을 안전하게 해 준다고 이해하면 안 됩니다.\n\n‘인간이 이해할 수 없는 언어’는 무엇을 뜻할까?\n\n최근 Microsoft는 안전 경고문에서 AI 에이전트가 사람에게 이해되지 않는 언어인 ‘neuralese’로 소통하기 시작한다고 표현했습니다.[3] 이 문장을 실제 공개된 사례 하나의 보고로 읽기는 어렵습니다. 해당 글은 특정 시스템·실험·대화 기록을 제시하기보다, 감독이 어려워질 수 있는 미래의 경고 신호와 정책 제안을 설명합니다.\n\n또한 “사람이 읽기 어렵다”는 말에는 서로 다른 경우가 섞일 수 있습니다.\n\n사람이 정한 기계용 형식: JSON, 바이너리, 암호화된 전송처럼 도구가 해석하도록 만든 형식입니다. 사람이 바로 읽기 어렵더라도 규격과 로그가 있으면 검사할 수 있습니다.\n\n압축된 약속: 에이전트가 비용을 줄이려고 짧은 코드나 생략 표현을 쓸 수 있습니다. 뜻을 복원할 사전, 원문, 테스트가 남아 있으면 관리 가능성이 달라집니다.\n\n잠재표현 전달: 텍스트로 풀지 않은 모델 내부의 연속적인 숫자 표현을 다른 모델에 넘기는 방식입니다. 정보 손실을 줄이거나 속도를 높일 가능성은 있지만, 사람이 메시지의 의미를 바로 검토하기 어렵고 서로 다른 모델 사이의 호환성도 보장되지 않습니다.\n\n셋은 모두 ‘영어 문장처럼 읽히지 않는다’는 공통점이 있지만 위험은 다릅니다. 암호화된 전송 자체가 비밀스러운 자율 목표를 뜻하지는 않습니다. 반대로 사람이 읽는 자연어 로그가 있다고 해서 에이전트가 사실을 말했거나 의도대로 행동했다는 보장도 없습니다. 확인해야 할 것은 메시지의 모양보다, 그 메시지가 어떤 권한 있는 행동으로 이어졌고 나중에 재현·검사할 수 있는지입니다.\n\n통신이 늘면 무엇이 어려워질까?\n\n에이전트를 나누면 전문성을 분리하고 한 에이전트의 맥락 부담을 줄일 수 있습니다. 그러나 연결 하나마다 새 신뢰 경계가 생깁니다. 호출한 에이전트가 틀린 전제를 건네면 그 오류가 다음 에이전트로 퍼질 수 있고, 악의적인 문서에 숨은 지시가 도구 호출을 유도할 수도 있습니다. 여러 단계의 요약을 거치면 원래의 근거가 사라지거나 왜곡될 수도 있습니다.\n\n특히 다음 혼동을 피해야 합니다.\n\nMicrosoft의 에이전트 보안 지침도 에이전트·도구·서비스·에이전트 사이의 상호작용이 공격 표면을 넓힐 수 있다고 설명하며, 고위험 행동에는 승인, 중단, 접근 가능한 사후 기록을 권합니다.[4]\n\n좋은 통신인지 확인하는 기준\n\n에이전트 간 통신을 평가할 때 “서로 대화를 잘하는가?”보다 아래 질문을 확인하는 편이 실용적입니다.\n\n각 에이전트의 역할, 신원, 허용 도구가 명시되어 있는가?\n\n요청의 입력 형식과 결과의 성공·실패 기준이 정해져 있는가?\n\n진행 상태, 근거, 도구 호출, 산출물을 작업 단위로 연결해 추적할 수 있는가?\n\n받은 결과를 그대로 실행하지 않고 형식·출처·정책을 다시 검증하는가?\n\n금전 이동, 외부 발송, 삭제처럼 되돌리기 어려운 행동에는 모델 바깥의 승인·권한·중단 장치가 있는가?\n\n실패·시간 초과·상대 에이전트의 추가 질문이 정상적인 상태로 처리되는가?\n\n에이전트 간 통신의 핵심은 비밀 언어의 등장보다 검증 가능한 협업 경계입니다. 자연어든 구조화된 데이터든, 누가 무엇을 요청했고 어떤 근거로 어떤 도구를 써서 무엇을 바꿨는지 추적할 수 있어야 합니다. 그래야 에이전트가 늘어나도 협업의 이점은 얻고, 오류와 권한 남용은 한 단계에서 멈출 수 있습니다.\n\n확인한 자료\n\nGoogle Developers Blog — Announcing the Agent2Agent Protocol (A2A)\n\nAnthropic — Introducing the Model Context Protocol\n\nMicrosoft — AI safety can't wait—We need bold action now to protect the public\n\nMicrosoft Learn — Reduce autonomous agentic AI risk 주고받는 것 예 필요한 이유 작업 요청 “이번 주 매출 이상치를 찾아라” 상대가 맡을 범위를 이해함 입력과 맥락 기간, 허용 데이터, 형식 엉뚱한 자료나 기준을 쓰지 않음 상태 접수됨, 작업 중, 추가 정보 필요, 실패 오래 걸리는 일을 추적하고 재시도함 산출물 요약, 표, 파일, 다음 행동 제안 다른 에이전트나 사람이 결과를 사용함 제약과 권한 읽기만 가능, 외부 발송 금지, 승인 필요 할 수 있는 행동의 경계를 지킴 구분 MCP A2A 주된 연결 에이전트·AI 앱 ↔ 도구·데이터 에이전트 ↔ 에이전트 핵심 질문 “어떤 자료와 기능을 쓸 수 있나?” “누가 이 작업을 맡고 어떻게 끝났나?” 대표 단위 서버, 리소스, 도구 Agent Card, 메시지, task, artifact 공통 과제 인증, 권한, 입력 검증, 기록, 실패 처리 인증, 권한, 입력 검증, 기록, 실패 처리 혼동 실제로는 전문 에이전트에게 맡기면 결과가 더 믿을 만하다 역할 분리는 검증을 대신하지 않습니다. 같은 잘못된 입력이나 근거 없는 답이 전달될 수 있습니다. 권한이 있는 에이전트라면 요청도 안전하다 권한은 요청의 출처·내용·시점과 함께 제한되어야 합니다. 대화 로그를 남기면 충분하다 로그만으로는 입력·도구 결과·권한 결정·최종 행동의 연결을 검증하기 어렵습니다. 모델이 거절하면 안전 장치가 있다 모델의 말과 별개로 외부 시스템이 실제 권한을 강제해야 합니다.",
+    "bodyText": "AI agents talk to each other by passing tasks, status updates and results in an agreed format. One agent hands over a job. Another does it and reports back. What passes between them can be a sentence, structured data, a file or a table.\n\nThey do not normally share their inner state or \"thoughts\". Each agent has its own model, instructions, memory, tools and permissions. So good communication is less about fluent language and more about being clear: who does what, and what must come back.\n\nWhat do agents send each other?\n\nAn AI agent is a system that takes a goal, plans steps, uses tools and checks results. When two of them work together, they need to exchange these things:\n\nPlain language is useful but often not enough. \"Make a report\" is clear to a colleague. Software also needs the file format, the deadline and what to do if something fails. That is why agents often send structured data, such as JSON, together with text.\n\nWhat happens when one agent asks another for help?\n\nSuppose a scheduling agent asks a travel agent to find flights to Seoul for next week. The travel agent may ask about the budget, then search, then return a list of options with sources. The scheduling agent shows the options to you and waits for your choice.\n\nThat is closer to managing a job than to having a chat.\n\nAgent2Agent (A2A) is an open protocol for this kind of work. Google created it, and the Linux Foundation launched it as an open project in June 2025.[1] In A2A:\n\nA client agent asks, and a remote agent does the work.\n\nThe remote agent describes its abilities in an Agent Card.\n\nThe job is a task with a status, such as completed, failed or input required.\n\nThe output is called an artifact.[2]\n\nThe specification says that agents can work together \"without needing access to each other's internal state, memory, or tools\".[3]\n\nWhat is the difference between MCP and A2A?\n\nMCP connects an agent to tools and data. A2A connects an agent to another agent. The Model Context Protocol (MCP) is an open standard introduced by Anthropic.[4]\n\nThey can work together. An agent might use MCP to search company documents, then use A2A to ask a legal review agent for an opinion. Neither one makes a system safe by itself. You still need sign-in, permissions, input checks and records.\n\nAre AI agents inventing a language humans can't read?\n\nIn December 2026, Microsoft wrote that AI agents \"are beginning to communicate with one another in language that humans don't understand, called neuralese\".[5] The article is a warning and a call for policy. That passage does not name a particular system or experiment, so do not read it as a report of one confirmed case.\n\n\"Hard for humans to read\" can mean three different things:\n\nMachine formats, such as JSON or encrypted traffic. People may not read them directly, but tools can decode them if you have the format and the keys.\n\nShorthand. Agents may use short codes to save tokens. These can be checked if the original text or a key is kept.\n\nInternal number patterns. One model passes its internal numbers to another without turning them into words. This may be faster and lose less information, but people cannot easily check the meaning. This is the closest to what \"neuralese\" usually means.\n\nThe risks are different. Encryption is not a sign of a secret plan. And a log in plain English does not prove that an agent told the truth. The better question is what action a message led to, and whether you can check it later.\n\nWhat can go wrong when agents work together?\n\nEvery new connection is a new place where trust can fail. Microsoft's security guidance says that each interaction between agents, tools and services expands the attack surface.[6]\n\nErrors spread. A wrong assumption passed to the next agent becomes its starting point.\n\nHidden instructions get in. A harmful document can try to steer an agent into using a tool. This is called prompt injection.\n\nEvidence gets lost. After several summaries, the original source may be gone.\n\nWhat should you check before using several agents?\n\nDoes each agent have a clear role, identity and list of permitted tools?\n\nAre the input format and the meaning of success and failure defined?\n\nCan you trace status, evidence, tool use and results for each task?\n\nAre results checked before anyone acts on them?\n\nDo payments, outside messages and deletions need approval, and can you stop them?\n\nAre failures, timeouts and follow-up questions handled as normal events?\n\nIf you cannot answer the fifth question, do not let the agents take those actions yet.\n\nThe main issue is not a secret language. It is whether you can see who asked for what, on what evidence, and what changed as a result.\n\nSources checked\n\nLinux Foundation, Launch of the Agent2Agent project (June 23, 2025)\n\nGoogle, Announcing the Agent2Agent Protocol (A2A)\n\nA2A project, Agent2Agent Protocol Specification (version 1.0.0)\n\nAnthropic, Introducing the Model Context Protocol\n\nMicrosoft, AI safety can't wait (December 8, 2026)\n\nMicrosoft Learn, Reduce autonomous agentic AI risk\n\nAll sources were checked on December 22, 2026. What is sent Example Why it matters Task \"Find unusual sales figures for this week\" Sets the scope of the job Input and context Dates, permitted data, output format Prevents work on the wrong data Status Accepted, working, needs information, failed Lets the other side follow a long job Result Summary, table, file Can be used by a person or another agent Limits Read only, no outside messages, approval needed Keeps actions within bounds | MCP A2A Connects An AI app or agent to tools and data One agent to another Main question \"What can I use?\" \"Who will do this, and is it finished?\" Typical parts Servers, resources, tools Agent Cards, messages, tasks, artifacts Common belief In practice A specialist agent is always more reliable It can still work from bad input An agent with permission makes safe requests Permission should also depend on what is asked, by whom and when Keeping a chat log is enough You also need to link inputs, tool results, approvals and actions The model refuses bad requests, so we are safe The system around the model must enforce the limits",
     "body": [
       {
         "_type": "block",
@@ -16294,19 +16294,19 @@
             "_type": "span",
             "_key": "s0",
             "marks": [],
-            "text": "AI 에이전트끼리 대화한다는 말은 사람 두 명이 채팅하는 장면을 떠올리게 합니다. 실제 시스템에서 더 정확한 그림은 "
+            "text": "AI agents talk to each other by "
           },
           {
             "_type": "span",
             "_key": "s1",
             "marks": ["strong"],
-            "text": "한 에이전트가 다른 에이전트에게 작업을 맡기고, 상대가 상태와 결과를 돌려주는 협업"
+            "text": "passing tasks, status updates and results in an agreed format"
           },
           {
             "_type": "span",
             "_key": "s2",
             "marks": [],
-            "text": "입니다. 그 사이에 오가는 것은 문장일 수도 있고, 정해진 필드를 가진 데이터일 수도 있으며, 파일·표·도구 실행 결과일 수도 있습니다."
+            "text": ". One agent hands over a job. Another does it and reports back. What passes between them can be a sentence, structured data, a file or a table."
           }
         ]
       },
@@ -16320,7 +16320,7 @@
             "_type": "span",
             "_key": "s4",
             "marks": [],
-            "text": "중요한 점은 에이전트가 서로의 모델 내부 상태나 ‘생각’을 그대로 공유하지 않는다는 것입니다. 각 에이전트는 자기 모델, 지침, 메모리, 도구, 권한 안에서 따로 작동합니다. 통신은 그 경계 바깥으로 꺼낸 메시지와 결과물을 통해 일어납니다. 그래서 좋은 에이전트 통신은 말을 화려하게 하는 문제가 아니라, 누가 무엇을 할 수 있고 무엇을 돌려줘야 하는지를 분명히 하는 문제입니다."
+            "text": "They do not normally share their inner state or \"thoughts\". Each agent has its own model, instructions, memory, tools and permissions. So good communication is less about fluent language and more about being clear: who does what, and what must come back."
           }
         ]
       },
@@ -16334,7 +16334,7 @@
             "_type": "span",
             "_key": "s6",
             "marks": [],
-            "text": "에이전트는 무엇을 주고받을까?"
+            "text": "What do agents send each other?"
           }
         ]
       },
@@ -16348,7 +16348,7 @@
             "_type": "span",
             "_key": "s8",
             "marks": [],
-            "text": "에이전트는 보통 언어 모델만을 뜻하지 않습니다. 목표를 받아 계획을 세우고, 자료를 찾거나 API를 호출하고, 결과를 확인해 다음 행동을 고르는 실행 단위를 가리킵니다. 둘 이상이 협업할 때에는 다음 정보가 필요합니다."
+            "text": "An AI agent is a system that takes a goal, plans steps, uses tools and checks results. When two of them work together, they need to exchange these things:"
           }
         ]
       },
@@ -16359,51 +16359,51 @@
           {
             "_type": "tableRow",
             "_key": "ra",
-            "cells": ["주고받는 것", "예", "필요한 이유"]
+            "cells": ["What is sent", "Example", "Why it matters"]
           },
           {
             "_type": "tableRow",
             "_key": "rb",
             "cells": [
-              "작업 요청",
-              "“이번 주 매출 이상치를 찾아라”",
-              "상대가 맡을 범위를 이해함"
+              "Task",
+              "\"Find unusual sales figures for this week\"",
+              "Sets the scope of the job"
             ]
           },
           {
             "_type": "tableRow",
             "_key": "rc",
             "cells": [
-              "입력과 맥락",
-              "기간, 허용 데이터, 형식",
-              "엉뚱한 자료나 기준을 쓰지 않음"
+              "Input and context",
+              "Dates, permitted data, output format",
+              "Prevents work on the wrong data"
             ]
           },
           {
             "_type": "tableRow",
             "_key": "rd",
             "cells": [
-              "상태",
-              "접수됨, 작업 중, 추가 정보 필요, 실패",
-              "오래 걸리는 일을 추적하고 재시도함"
+              "Status",
+              "Accepted, working, needs information, failed",
+              "Lets the other side follow a long job"
             ]
           },
           {
             "_type": "tableRow",
             "_key": "re",
             "cells": [
-              "산출물",
-              "요약, 표, 파일, 다음 행동 제안",
-              "다른 에이전트나 사람이 결과를 사용함"
+              "Result",
+              "Summary, table, file",
+              "Can be used by a person or another agent"
             ]
           },
           {
             "_type": "tableRow",
             "_key": "rf",
             "cells": [
-              "제약과 권한",
-              "읽기만 가능, 외부 발송 금지, 승인 필요",
-              "할 수 있는 행동의 경계를 지킴"
+              "Limits",
+              "Read only, no outside messages, approval needed",
+              "Keeps actions within bounds"
             ]
           }
         ]
@@ -16418,7 +16418,7 @@
             "_type": "span",
             "_key": "sh",
             "marks": [],
-            "text": "여기서 자연어는 편리하지만 충분하지 않습니다. “보고서를 만들어 줘”라는 문장은 사람에게는 자연스러워도, 기계끼리 안정적으로 처리하려면 파일 형식, 마감, 데이터 범위, 실패했을 때의 처리 같은 정보가 더 필요합니다. 그래서 자연어 요청 옆에 JSON 같은 구조화 데이터, 상태 코드, 첨부물의 종류가 함께 쓰이는 경우가 많습니다."
+            "text": "Plain language is useful but often not enough. \"Make a report\" is clear to a colleague. Software also needs the file format, the deadline and what to do if something fails. That is why agents often send structured data, such as JSON, together with text."
           }
         ]
       },
@@ -16432,7 +16432,7 @@
             "_type": "span",
             "_key": "sj",
             "marks": [],
-            "text": "대화 한 번은 작은 작업 계약이다"
+            "text": "What happens when one agent asks another for help?"
           }
         ]
       },
@@ -16446,18 +16446,32 @@
             "_type": "span",
             "_key": "sl",
             "marks": [],
-            "text": "가령 일정 조정 에이전트가 여행 에이전트에게 “다음 주 서울 출장을 위한 항공편 후보를 찾아 달라”고 맡긴다고 합시다. 여행 에이전트는 가능한 시간대와 예산을 더 물을 수 있고, 검색을 수행한 뒤 후보 목록과 출처를 돌려줄 수 있습니다. 호출한 쪽은 이를 바탕으로 사용자에게 선택을 묻습니다. 이 과정은 단순한 질문·답변보다 작업의 생애 주기를 관리하는 데 가깝습니다."
+            "text": "Suppose a scheduling agent asks a travel agent to find flights to Seoul for next week. The travel agent may ask about the budget, then search, then return a list of options with sources. The scheduling agent shows the options to you and waits for your choice."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bo",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sn",
+            "marks": [],
+            "text": "That is closer to managing a job than to having a chat."
           }
         ]
       },
       {
         "_type": "bodyImage",
-        "_key": "in",
-        "alt": "요청 에이전트가 공유 계약을 통해 전문 에이전트에 작업을 전달하고, 두 에이전트의 신원·권한·기록을 바깥 통제 경계에서 검증하는 도식",
-        "caption": "에이전트 사이에는 말뿐 아니라 입력 형식, 상태, 산출물, 권한을 확인할 수 있는 계약이 필요합니다. · DECHIVE",
+        "_key": "ip",
+        "alt": "Diagram: a client agent sends a task, data and limits to a remote agent, which returns status, questions and results. Identity, permissions, records and human approval are checked outside both agents",
+        "caption": "Agents need an agreed way to pass work, and checks that sit outside both of them. · DECHIVE",
         "asset": {
-          "_id": "0e11a5fc608d39f8ee4b80a33dd2a82aeac5637b-1672x941",
-          "url": "/media/0e11a5fc608d39f8ee4b80a33dd2a82aeac5637b-1672x941",
+          "_id": "6da654b52359e02e73d0a53724ab4ec995be655d-1672x941",
+          "url": "/media/6da654b52359e02e73d0a53724ab4ec995be655d-1672x941",
           "metadata": {
             "dimensions": {
               "width": 1672,
@@ -16469,74 +16483,31 @@
       },
       {
         "_type": "block",
-        "_key": "br",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "lp",
-            "_type": "link",
-            "href": "https://developers.googleblog.com/en/a2a-a-new-era-of-agent-interoperability/",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "so",
-            "marks": [],
-            "text": "Google이 제안한 Agent2Agent(A2A) 프로토콜은 이 관점을 잘 보여 줍니다. A2A에서 호출하는 쪽은 클라이언트 에이전트, 일을 수행하는 쪽은 원격 에이전트입니다. 원격 에이전트는 자신이 할 수 있는 일과 접속 정보를 Agent Card로 알리고, 작업은 상태를 가진 task로 관리되며, 최종 결과는 artifact로 반환될 수 있습니다."
-          },
-          { "_type": "span", "_key": "sq", "marks": ["lp"], "text": "[1]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bt",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "ss",
-            "marks": [],
-            "text": "이런 표준이 있다고 해서 모든 에이전트가 같은 모델이 되거나 내부 메모리를 공유하는 것은 아닙니다. 오히려 각자가 자신의 자료와 도구를 보호한 채, 약속된 입구와 출구로만 협업하게 만드는 장치입니다. 상대가 무엇을 할 수 있는지 알아내는 과정, 인증, 요청 형식, 결과 형식이 모두 계약의 일부입니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
         "_key": "bv",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "su",
-            "marks": [],
-            "text": "MCP와 A2A는 같은 말이 아니다"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bz",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "lx",
+            "_key": "ls",
             "_type": "link",
-            "href": "https://www.anthropic.com/news/model-context-protocol",
+            "href": "https://www.linuxfoundation.org/press/linux-foundation-launches-the-agent2agent-protocol-project-to-enable-secure-intelligent-communication-between-ai-agents",
             "openInNewTab": true
           }
         ],
         "children": [
           {
             "_type": "span",
-            "_key": "sw",
-            "marks": [],
-            "text": "둘은 자주 함께 언급되지만 연결 대상이 다릅니다. Model Context Protocol(MCP)은 AI 애플리케이션이 데이터 원본과 도구에 연결하는 표준입니다. 즉 에이전트가 문서 저장소, 데이터베이스, 업무 시스템 같은 외부 능력을 쓰게 하는 데 초점이 있습니다. Anthropic은 MCP를 데이터가 있는 시스템과 AI 도구 사이의 안전한 양방향 연결을 위한 개방형 표준으로 소개합니다."
+            "_key": "sq",
+            "marks": ["strong"],
+            "text": "Agent2Agent (A2A)"
           },
-          { "_type": "span", "_key": "sy", "marks": ["lx"], "text": "[2]" }
+          {
+            "_type": "span",
+            "_key": "sr",
+            "marks": [],
+            "text": " is an open protocol for this kind of work. Google created it, and the Linux Foundation launched it as an open project in June 2025."
+          },
+          { "_type": "span", "_key": "st", "marks": ["ls"], "text": "[1]" },
+          { "_type": "span", "_key": "su", "marks": [], "text": " In A2A:" }
         ]
       },
       {
@@ -16545,84 +16516,95 @@
         "style": "normal",
         "markDefs": [],
         "children": [
+          { "_type": "span", "_key": "sw", "marks": [], "text": "A " },
+          {
+            "_type": "span",
+            "_key": "sx",
+            "marks": ["strong"],
+            "text": "client agent"
+          },
+          {
+            "_type": "span",
+            "_key": "sy",
+            "marks": [],
+            "text": " asks, and a "
+          },
+          {
+            "_type": "span",
+            "_key": "sz",
+            "marks": ["strong"],
+            "text": "remote agent"
+          },
           {
             "_type": "span",
             "_key": "s10",
             "marks": [],
-            "text": "반면 A2A는 별개의 에이전트끼리 작업을 발견하고 맡기고 진행 상황과 결과를 주고받는 데 초점이 있습니다. 한 에이전트가 MCP로 사내 문서를 검색한 뒤, A2A로 법무 검토 전문 에이전트에게 판단을 의뢰하는 식으로 둘을 함께 쓸 수 있습니다. 하지만 MCP 서버를 에이전트라고 부르거나, A2A가 자동으로 도구 권한을 안전하게 해 준다고 이해하면 안 됩니다."
+            "text": " does the work."
           }
-        ]
-      },
-      {
-        "_type": "table",
-        "_key": "t17",
-        "rows": [
-          {
-            "_type": "tableRow",
-            "_key": "r12",
-            "cells": ["구분", "MCP", "A2A"]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r13",
-            "cells": [
-              "주된 연결",
-              "에이전트·AI 앱 ↔ 도구·데이터",
-              "에이전트 ↔ 에이전트"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r14",
-            "cells": [
-              "핵심 질문",
-              "“어떤 자료와 기능을 쓸 수 있나?”",
-              "“누가 이 작업을 맡고 어떻게 끝났나?”"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r15",
-            "cells": [
-              "대표 단위",
-              "서버, 리소스, 도구",
-              "Agent Card, 메시지, task, artifact"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r16",
-            "cells": [
-              "공통 과제",
-              "인증, 권한, 입력 검증, 기록, 실패 처리",
-              "인증, 권한, 입력 검증, 기록, 실패 처리"
-            ]
-          }
-        ]
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
-        "_key": "b19",
-        "style": "h2",
+        "_key": "b15",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s18",
+            "_key": "s12",
             "marks": [],
-            "text": "‘인간이 이해할 수 없는 언어’는 무엇을 뜻할까?"
-          }
-        ]
+            "text": "The remote agent describes its abilities in an "
+          },
+          {
+            "_type": "span",
+            "_key": "s13",
+            "marks": ["strong"],
+            "text": "Agent Card"
+          },
+          { "_type": "span", "_key": "s14", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
-        "_key": "b1e",
+        "_key": "b19",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s16",
+            "marks": [],
+            "text": "The job is a "
+          },
+          {
+            "_type": "span",
+            "_key": "s17",
+            "marks": ["strong"],
+            "text": "task"
+          },
+          {
+            "_type": "span",
+            "_key": "s18",
+            "marks": [],
+            "text": " with a status, such as completed, failed or input required."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1f",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l1b",
+            "_key": "l1d",
             "_type": "link",
-            "href": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/",
+            "href": "https://developers.googleblog.com/en/a2a-a-new-era-of-agent-interoperability/",
             "openInNewTab": true
           }
         ],
@@ -16631,171 +16613,143 @@
             "_type": "span",
             "_key": "s1a",
             "marks": [],
-            "text": "최근 Microsoft는 안전 경고문에서 AI 에이전트가 사람에게 이해되지 않는 언어인 ‘neuralese’로 소통하기 시작한다고 표현했습니다."
+            "text": "The output is called an "
           },
-          { "_type": "span", "_key": "s1c", "marks": ["l1b"], "text": "[3]" },
           {
             "_type": "span",
-            "_key": "s1d",
-            "marks": [],
-            "text": " 이 문장을 실제 공개된 사례 하나의 보고로 읽기는 어렵습니다. 해당 글은 특정 시스템·실험·대화 기록을 제시하기보다, 감독이 어려워질 수 있는 미래의 경고 신호와 정책 제안을 설명합니다."
+            "_key": "s1b",
+            "marks": ["strong"],
+            "text": "artifact"
+          },
+          { "_type": "span", "_key": "s1c", "marks": [], "text": "." },
+          { "_type": "span", "_key": "s1e", "marks": ["l1d"], "text": "[2]" }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1j",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1h",
+            "_type": "link",
+            "href": "https://a2a-protocol.org/latest/specification/",
+            "openInNewTab": true
           }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1g",
+            "marks": [],
+            "text": "The specification says that agents can work together \"without needing access to each other's internal state, memory, or tools\"."
+          },
+          { "_type": "span", "_key": "s1i", "marks": ["l1h"], "text": "[3]" }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1g",
-        "style": "normal",
+        "_key": "b1l",
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1f",
+            "_key": "s1k",
             "marks": [],
-            "text": "또한 “사람이 읽기 어렵다”는 말에는 서로 다른 경우가 섞일 수 있습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1i",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1h",
-            "marks": [],
-            "text": "사람이 정한 기계용 형식: JSON, 바이너리, 암호화된 전송처럼 도구가 해석하도록 만든 형식입니다. 사람이 바로 읽기 어렵더라도 규격과 로그가 있으면 검사할 수 있습니다."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b1k",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1j",
-            "marks": [],
-            "text": "압축된 약속: 에이전트가 비용을 줄이려고 짧은 코드나 생략 표현을 쓸 수 있습니다. 뜻을 복원할 사전, 원문, 테스트가 남아 있으면 관리 가능성이 달라집니다."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b1m",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1l",
-            "marks": [],
-            "text": "잠재표현 전달: 텍스트로 풀지 않은 모델 내부의 연속적인 숫자 표현을 다른 모델에 넘기는 방식입니다. 정보 손실을 줄이거나 속도를 높일 가능성은 있지만, 사람이 메시지의 의미를 바로 검토하기 어렵고 서로 다른 모델 사이의 호환성도 보장되지 않습니다."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b1o",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1n",
-            "marks": [],
-            "text": "셋은 모두 ‘영어 문장처럼 읽히지 않는다’는 공통점이 있지만 위험은 다릅니다. 암호화된 전송 자체가 비밀스러운 자율 목표를 뜻하지는 않습니다. 반대로 사람이 읽는 자연어 로그가 있다고 해서 에이전트가 사실을 말했거나 의도대로 행동했다는 보장도 없습니다. 확인해야 할 것은 메시지의 모양보다, 그 메시지가 어떤 권한 있는 행동으로 이어졌고 나중에 재현·검사할 수 있는지입니다."
+            "text": "What is the difference between MCP and A2A?"
           }
         ]
       },
       {
         "_type": "block",
         "_key": "b1q",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1o",
+            "_type": "link",
+            "href": "https://www.anthropic.com/news/model-context-protocol",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1m",
+            "marks": ["strong"],
+            "text": "MCP connects an agent to tools and data. A2A connects an agent to another agent."
+          },
+          {
+            "_type": "span",
+            "_key": "s1n",
+            "marks": [],
+            "text": " The Model Context Protocol (MCP) is an open standard introduced by Anthropic."
+          },
+          { "_type": "span", "_key": "s1p", "marks": ["l1o"], "text": "[4]" }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t1v",
+        "rows": [
+          { "_type": "tableRow", "_key": "r1r", "cells": ["| MCP", "A2A"] },
+          {
+            "_type": "tableRow",
+            "_key": "r1s",
+            "cells": [
+              "Connects",
+              "An AI app or agent to tools and data",
+              "One agent to another"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1t",
+            "cells": [
+              "Main question",
+              "\"What can I use?\"",
+              "\"Who will do this, and is it finished?\""
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1u",
+            "cells": [
+              "Typical parts",
+              "Servers, resources, tools",
+              "Agent Cards, messages, tasks, artifacts"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1x",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1w",
+            "marks": [],
+            "text": "They can work together. An agent might use MCP to search company documents, then use A2A to ask a legal review agent for an opinion. Neither one makes a system safe by itself. You still need sign-in, permissions, input checks and records."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1z",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1p",
+            "_key": "s1y",
             "marks": [],
-            "text": "통신이 늘면 무엇이 어려워질까?"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1s",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1r",
-            "marks": [],
-            "text": "에이전트를 나누면 전문성을 분리하고 한 에이전트의 맥락 부담을 줄일 수 있습니다. 그러나 연결 하나마다 새 신뢰 경계가 생깁니다. 호출한 에이전트가 틀린 전제를 건네면 그 오류가 다음 에이전트로 퍼질 수 있고, 악의적인 문서에 숨은 지시가 도구 호출을 유도할 수도 있습니다. 여러 단계의 요약을 거치면 원래의 근거가 사라지거나 왜곡될 수도 있습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1u",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1t",
-            "marks": [],
-            "text": "특히 다음 혼동을 피해야 합니다."
-          }
-        ]
-      },
-      {
-        "_type": "table",
-        "_key": "t20",
-        "rows": [
-          { "_type": "tableRow", "_key": "r1v", "cells": ["혼동", "실제로는"] },
-          {
-            "_type": "tableRow",
-            "_key": "r1w",
-            "cells": [
-              "전문 에이전트에게 맡기면 결과가 더 믿을 만하다",
-              "역할 분리는 검증을 대신하지 않습니다. 같은 잘못된 입력이나 근거 없는 답이 전달될 수 있습니다."
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r1x",
-            "cells": [
-              "권한이 있는 에이전트라면 요청도 안전하다",
-              "권한은 요청의 출처·내용·시점과 함께 제한되어야 합니다."
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r1y",
-            "cells": [
-              "대화 로그를 남기면 충분하다",
-              "로그만으로는 입력·도구 결과·권한 결정·최종 행동의 연결을 검증하기 어렵습니다."
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r1z",
-            "cells": [
-              "모델이 거절하면 안전 장치가 있다",
-              "모델의 말과 별개로 외부 시스템이 실제 권한을 강제해야 합니다."
-            ]
+            "text": "Are AI agents inventing a language humans can't read?"
           }
         ]
       },
@@ -16805,61 +16759,59 @@
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l22",
+            "_key": "l21",
             "_type": "link",
-            "href": "https://learn.microsoft.com/en-us/security/zero-trust/sfi/manage-agentic-risk",
+            "href": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/",
             "openInNewTab": true
           }
         ],
         "children": [
           {
             "_type": "span",
-            "_key": "s21",
+            "_key": "s20",
             "marks": [],
-            "text": "Microsoft의 에이전트 보안 지침도 에이전트·도구·서비스·에이전트 사이의 상호작용이 공격 표면을 넓힐 수 있다고 설명하며, 고위험 행동에는 승인, 중단, 접근 가능한 사후 기록을 권합니다."
+            "text": "In December 2026, Microsoft wrote that AI agents \"are beginning to communicate with one another in language that humans don't understand, called neuralese\"."
           },
-          { "_type": "span", "_key": "s23", "marks": ["l22"], "text": "[4]" }
+          { "_type": "span", "_key": "s22", "marks": ["l21"], "text": "[5]" },
+          {
+            "_type": "span",
+            "_key": "s23",
+            "marks": [],
+            "text": " The article is a warning and a call for policy. That passage does not name a particular system or experiment, so do not read it as a report of one confirmed case."
+          }
         ]
       },
       {
         "_type": "block",
         "_key": "b26",
-        "style": "h2",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s25",
             "marks": [],
-            "text": "좋은 통신인지 확인하는 기준"
+            "text": "\"Hard for humans to read\" can mean three different things:"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b28",
+        "_key": "b29",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s27",
-            "marks": [],
-            "text": "에이전트 간 통신을 평가할 때 “서로 대화를 잘하는가?”보다 아래 질문을 확인하는 편이 실용적입니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2a",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+            "marks": ["strong"],
+            "text": "Machine formats"
+          },
           {
             "_type": "span",
-            "_key": "s29",
+            "_key": "s28",
             "marks": [],
-            "text": "각 에이전트의 역할, 신원, 허용 도구가 명시되어 있는가?"
+            "text": ", such as JSON or encrypted traffic. People may not read them directly, but tools can decode them if you have the format and the keys."
           }
         ],
         "listItem": "number",
@@ -16873,9 +16825,15 @@
         "children": [
           {
             "_type": "span",
+            "_key": "s2a",
+            "marks": ["strong"],
+            "text": "Shorthand."
+          },
+          {
+            "_type": "span",
             "_key": "s2b",
             "marks": [],
-            "text": "요청의 입력 형식과 결과의 성공·실패 기준이 정해져 있는가?"
+            "text": " Agents may use short codes to save tokens. These can be checked if the original text or a key is kept."
           }
         ],
         "listItem": "number",
@@ -16883,179 +16841,61 @@
       },
       {
         "_type": "block",
-        "_key": "b2e",
+        "_key": "b2f",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s2d",
-            "marks": [],
-            "text": "진행 상태, 근거, 도구 호출, 산출물을 작업 단위로 연결해 추적할 수 있는가?"
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2g",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2f",
-            "marks": [],
-            "text": "받은 결과를 그대로 실행하지 않고 형식·출처·정책을 다시 검증하는가?"
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2i",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2h",
-            "marks": [],
-            "text": "금전 이동, 외부 발송, 삭제처럼 되돌리기 어려운 행동에는 모델 바깥의 승인·권한·중단 장치가 있는가?"
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2k",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2j",
-            "marks": [],
-            "text": "실패·시간 초과·상대 에이전트의 추가 질문이 정상적인 상태로 처리되는가?"
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2o",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2l",
-            "marks": [],
-            "text": "에이전트 간 통신의 핵심은 비밀 언어의 등장보다 "
-          },
-          {
-            "_type": "span",
-            "_key": "s2m",
             "marks": ["strong"],
-            "text": "검증 가능한 협업 경계"
+            "text": "Internal number patterns."
           },
           {
             "_type": "span",
-            "_key": "s2n",
+            "_key": "s2e",
             "marks": [],
-            "text": "입니다. 자연어든 구조화된 데이터든, 누가 무엇을 요청했고 어떤 근거로 어떤 도구를 써서 무엇을 바꿨는지 추적할 수 있어야 합니다. 그래야 에이전트가 늘어나도 협업의 이점은 얻고, 오류와 권한 남용은 한 단계에서 멈출 수 있습니다."
+            "text": " One model passes its internal numbers to another without turning them into words. This may be faster and lose less information, but people cannot easily check the meaning. This is the closest to what \"neuralese\" usually means."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2h",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2g",
+            "marks": [],
+            "text": "The risks are different. Encryption is not a sign of a secret plan. And a log in plain English does not prove that an agent told the truth. The better question is what action a message led to, and whether you can check it later."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b2q",
+        "_key": "b2j",
         "style": "h2",
         "markDefs": [],
         "children": [
-          { "_type": "span", "_key": "s2p", "marks": [], "text": "확인한 자료" }
+          {
+            "_type": "span",
+            "_key": "s2i",
+            "marks": [],
+            "text": "What can go wrong when agents work together?"
+          }
         ]
       },
       {
         "_type": "block",
-        "_key": "b2t",
+        "_key": "b2n",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l2r",
-            "_type": "link",
-            "href": "https://developers.googleblog.com/en/a2a-a-new-era-of-agent-interoperability/",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2s",
-            "marks": ["l2r"],
-            "text": "Google Developers Blog — Announcing the Agent2Agent Protocol (A2A)"
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2w",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l2u",
-            "_type": "link",
-            "href": "https://www.anthropic.com/news/model-context-protocol",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2v",
-            "marks": ["l2u"],
-            "text": "Anthropic — Introducing the Model Context Protocol"
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2z",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l2x",
-            "_type": "link",
-            "href": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2y",
-            "marks": ["l2x"],
-            "text": "Microsoft — AI safety can't wait—We need bold action now to protect the public"
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b32",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l30",
+            "_key": "l2l",
             "_type": "link",
             "href": "https://learn.microsoft.com/en-us/security/zero-trust/sfi/manage-agentic-risk",
             "openInNewTab": true
@@ -17064,13 +16904,481 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s31",
-            "marks": ["l30"],
-            "text": "Microsoft Learn — Reduce autonomous agentic AI risk"
+            "_key": "s2k",
+            "marks": [],
+            "text": "Every new connection is a new place where trust can fail. Microsoft's security guidance says that each interaction between agents, tools and services expands the attack surface."
+          },
+          { "_type": "span", "_key": "s2m", "marks": ["l2l"], "text": "[6]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2q",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2o",
+            "marks": ["strong"],
+            "text": "Errors spread."
+          },
+          {
+            "_type": "span",
+            "_key": "s2p",
+            "marks": [],
+            "text": " A wrong assumption passed to the next agent becomes its starting point."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2t",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2r",
+            "marks": ["strong"],
+            "text": "Hidden instructions get in."
+          },
+          {
+            "_type": "span",
+            "_key": "s2s",
+            "marks": [],
+            "text": " A harmful document can try to steer an agent into using a tool. This is called prompt injection."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2w",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2u",
+            "marks": ["strong"],
+            "text": "Evidence gets lost."
+          },
+          {
+            "_type": "span",
+            "_key": "s2v",
+            "marks": [],
+            "text": " After several summaries, the original source may be gone."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "table",
+        "_key": "t32",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r2x",
+            "cells": ["Common belief", "In practice"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2y",
+            "cells": [
+              "A specialist agent is always more reliable",
+              "It can still work from bad input"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2z",
+            "cells": [
+              "An agent with permission makes safe requests",
+              "Permission should also depend on what is asked, by whom and when"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r30",
+            "cells": [
+              "Keeping a chat log is enough",
+              "You also need to link inputs, tool results, approvals and actions"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r31",
+            "cells": [
+              "The model refuses bad requests, so we are safe",
+              "The system around the model must enforce the limits"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b34",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s33",
+            "marks": [],
+            "text": "What should you check before using several agents?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b36",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s35",
+            "marks": [],
+            "text": "Does each agent have a clear role, identity and list of permitted tools?"
           }
         ],
         "listItem": "number",
         "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b38",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s37",
+            "marks": [],
+            "text": "Are the input format and the meaning of success and failure defined?"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3a",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s39",
+            "marks": [],
+            "text": "Can you trace status, evidence, tool use and results for each task?"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3c",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3b",
+            "marks": [],
+            "text": "Are results checked before anyone acts on them?"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3e",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3d",
+            "marks": [],
+            "text": "Do payments, outside messages and deletions need approval, and can you stop them?"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3g",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3f",
+            "marks": [],
+            "text": "Are failures, timeouts and follow-up questions handled as normal events?"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3i",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3h",
+            "marks": [],
+            "text": "If you cannot answer the fifth question, do not let the agents take those actions yet."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3m",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3j",
+            "marks": [],
+            "text": "The main issue is not a secret language. It is whether you can see "
+          },
+          {
+            "_type": "span",
+            "_key": "s3k",
+            "marks": ["strong"],
+            "text": "who asked for what, on what evidence, and what changed as a result"
+          },
+          { "_type": "span", "_key": "s3l", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3o",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3n",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3t",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3q",
+            "_type": "link",
+            "href": "https://www.linuxfoundation.org/press/linux-foundation-launches-the-agent2agent-protocol-project-to-enable-secure-intelligent-communication-between-ai-agents",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3p",
+            "marks": [],
+            "text": "Linux Foundation, "
+          },
+          {
+            "_type": "span",
+            "_key": "s3r",
+            "marks": ["l3q"],
+            "text": "Launch of the Agent2Agent project"
+          },
+          {
+            "_type": "span",
+            "_key": "s3s",
+            "marks": [],
+            "text": " (June 23, 2025)"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3x",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3v",
+            "_type": "link",
+            "href": "https://developers.googleblog.com/en/a2a-a-new-era-of-agent-interoperability/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s3u", "marks": [], "text": "Google, " },
+          {
+            "_type": "span",
+            "_key": "s3w",
+            "marks": ["l3v"],
+            "text": "Announcing the Agent2Agent Protocol (A2A)"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b42",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3z",
+            "_type": "link",
+            "href": "https://a2a-protocol.org/latest/specification/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3y",
+            "marks": [],
+            "text": "A2A project, "
+          },
+          {
+            "_type": "span",
+            "_key": "s40",
+            "marks": ["l3z"],
+            "text": "Agent2Agent Protocol Specification"
+          },
+          {
+            "_type": "span",
+            "_key": "s41",
+            "marks": [],
+            "text": " (version 1.0.0)"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b46",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l44",
+            "_type": "link",
+            "href": "https://www.anthropic.com/news/model-context-protocol",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s43",
+            "marks": [],
+            "text": "Anthropic, "
+          },
+          {
+            "_type": "span",
+            "_key": "s45",
+            "marks": ["l44"],
+            "text": "Introducing the Model Context Protocol"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4b",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l48",
+            "_type": "link",
+            "href": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s47",
+            "marks": [],
+            "text": "Microsoft, "
+          },
+          {
+            "_type": "span",
+            "_key": "s49",
+            "marks": ["l48"],
+            "text": "AI safety can't wait"
+          },
+          {
+            "_type": "span",
+            "_key": "s4a",
+            "marks": [],
+            "text": " (December 8, 2026)"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4f",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4d",
+            "_type": "link",
+            "href": "https://learn.microsoft.com/en-us/security/zero-trust/sfi/manage-agentic-risk",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4c",
+            "marks": [],
+            "text": "Microsoft Learn, "
+          },
+          {
+            "_type": "span",
+            "_key": "s4e",
+            "marks": ["l4d"],
+            "text": "Reduce autonomous agentic AI risk"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4h",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4g",
+            "marks": [],
+            "text": "All sources were checked on December 22, 2026."
+          }
+        ]
       }
     ]
   },

@@ -23003,15 +23003,15 @@
   },
   {
     "_id": "ai-update-cloudflare-ai-gateway-policies",
-    "title": "Cloudflare, AI Gateway에 정책 기능 추가…팀별 AI 지출 한도와 모델 접근을 직접 제어한다",
-    "summary": "2026년 12월 4일 Cloudflare가 AI Gateway에 Policies 기능을 공개했다. Cloudflare Access의 검증된 사용자 신원을 기반으로 팀·이메일 도메인 단위 지출 한도를 설정하고, IdP 그룹별로 특정 AI 모델 접근을 허용하거나 차단할 수 있다.",
+    "title": "Cloudflare AI Gateway adds team budgets and model access rules",
+    "summary": "On December 4, 2026, Cloudflare added policies to AI Gateway. Companies can cap AI spending by team or user and block groups from chosen models. One catch: after the first policy, any request that matches no policy is blocked.",
     "slug": "cloudflare-ai-gateway-policies",
     "publishedAt": "2026-12-06T03:00:00.000Z",
-    "updatedAt": "2026-12-06T02:25:34Z",
+    "updatedAt": "2026-12-22T00:00:00Z",
     "thumbnail": {
       "_type": "image",
-      "alt": "Cloudflare AI Gateway 체인지로그 페이지에 'Control spend and model access with AI Gateway policies' 항목이 Dec 4, 2026 날짜로 표시된 화면",
-      "caption": "출처: Cloudflare 공식 개발자 문서 체인지로그 (실제 화면 캡처)",
+      "alt": "Cloudflare's AI Gateway changelog with the entry Control spend and model access with AI Gateway policies, dated Dec 4, 2026",
+      "caption": "Source: Cloudflare Docs changelog (screenshot)",
       "asset": {
         "_id": "06c55fad1ba00d2c8b445856a191993c51faf0ea-1672x941",
         "url": "/media/06c55fad1ba00d2c8b445856a191993c51faf0ea-1672x941",
@@ -23024,7 +23024,7 @@
         }
       }
     },
-    "bodyText": "발표일과 조사 기준\n\nCloudflare가 2026년 12월 4일 AI Gateway Policies 기능을 공식 발표했다. DECHIVE 기록일은 2026-12-06 낮 12:00 KST이다. 현재 Cloudflare AI Gateway를 사용하는 모든 계정에 적용되며, 기능 자체에 대한 별도 추가 요금은 공식 문서에 명시되어 있지 않다.\n\n무엇이 발표됐는가\n\nCloudflare AI Gateway는 OpenAI, Anthropic 등 여러 AI 모델 제공사로 가는 API 요청을 하나의 엔드포인트로 중계해 로깅·캐싱·속도 제한을 한꺼번에 처리하는 프록시 서비스다. 이번 Policies 기능 추가로 \"누가 어떤 모델을 쓸 수 있는지, 얼마나 쓸 수 있는지\"를 조직 단위로 세밀하게 제어할 수 있게 됐다.\n\nPolicies는 Cloudflare Access의 검증된 호출자 신원 — 이메일 주소, IdP 그룹, 커스텀 메타데이터 — 을 기반으로 작동한다. 각 정책은 대상 신원과 모델·제공자 집합을 지정한 뒤, 허용·차단·한도 세 가지 중 하나를 적용한다.\n\n주요 기능 세 가지\n\n지출 한도 설정: 팀이나 이메일 도메인에 월간 공유 예산을 부여하고, 팀 예산 안에서 개별 사용자별 추가 한도를 겹쳐 설정할 수 있다. 한도는 UTC 기준으로 시간·일·주·월 단위로 초기화된다.\n\n모델 접근 제어: IdP 그룹을 특정 고가 모델에서 차단하거나, 허용된 모델 목록만 쓰도록 제한할 수 있다. 외부 계약자 그룹은 대형 모델을 차단하고 내부 엔지니어 그룹만 접근 허용하는 정책을 만드는 식이다.\n\n정책 사전 테스트: 대시보드의 \"Test policies\" 기능으로 실제 트래픽에 적용하기 전에 특정 사용자·요청에 대해 정책이 어떻게 동작하는지 미리 확인할 수 있다.\n\n기존 \"spend limits\" 기능은 Policies로 대체되며 deprecated 처리됐다. 기존 방식\n\nCloudflare AI Gateway는 API 키 수준에서 전체적인 속도 제한과 비용 추적만 제공했다. 조직 안에서 팀별·사용자별로 AI 모델 사용량과 비용을 나눠 관리하려면 별도 외부 시스템이 필요했다. 고가 모델에 대한 접근 제한도 애플리케이션 코드 레벨에서 직접 구현해야 했다.\n\n변경된 방식\n\n이제 AI Gateway 단에서 직접 정책을 정의해 팀·이메일 도메인·IdP 그룹별로 지출 한도와 모델 접근을 제어할 수 있다. 정책은 Cloudflare Access가 검증한 신원을 사용하므로, 애플리케이션 코드 수정 없이 대시보드나 API로 규칙을 추가하거나 변경할 수 있다.\n\n실제 영향 — DECHIVE 해석\n\nAI 모델 API 비용은 사용 팀이 늘어날수록 예측하기 어렵다. 사내 AI 도구를 여러 팀에 확산시키는 과정에서 \"어느 팀이 얼마를 쓰는지 파악이 안 된다\"는 문제가 반복된다. Cloudflare AI Gateway Policies는 이 비용 가시성과 접근 제어 문제를 게이트웨이 레벨에서 한 번에 해결한다는 점에서 실용적이다. 다만 Cloudflare Access와 연동돼 있어야 신원 기반 제어가 작동하므로, 이미 Cloudflare Zero Trust를 쓰는 팀에게 가장 즉각적인 도움이 된다. 활용 사례 A — 팀별 AI 예산 분리\n\n적합한 사용자: Cloudflare AI Gateway를 통해 여러 팀이 같은 AI 모델 API를 공유하는 조직\n\n어떻게 시작하나: AI Gateway 대시보드 → Policies 탭 → 새 정책 생성 → 대상 이메일 도메인 또는 IdP 그룹 선택 → 월 예산 금액 설정.\n\n주의점: 한도를 초과한 요청은 차단되므로 중요한 프로덕션 워크플로에는 충분한 여유 예산을 설정해야 한다.\n\n활용 사례 B — 외부 협력사 고가 모델 접근 차단\n\n적합한 사용자: 외부 계약자나 협력사가 사내 AI Gateway를 통해 모델 API에 접근하는 환경\n\n어떻게 시작하나: Cloudflare Access에서 외부 협력사 IdP 그룹을 정의한 뒤, 해당 그룹에 비용이 낮은 소형 모델만 허용하는 정책 생성.\n\n주의점: 정책을 실제 트래픽에 적용하기 전에 대시보드 Test policies 기능으로 의도한 대로 동작하는지 반드시 확인한다.\n\n활용 사례 C — 일별 개인 한도로 비용 급증 조기 감지\n\n적합한 사용자: AI 모델을 집중적으로 쓰는 개발 팀에서 개인별 사용량 이상을 빠르게 감지하고 싶은 경우\n\n어떻게 시작하나: 팀 예산 아래에 개별 사용자 한도를 추가로 설정하고, 초기화 단위를 \"일\"로 지정한다.\n\n주의점: 개인 한도에 걸리더라도 팀 예산이 남아 있으면 다른 팀원은 계속 사용할 수 있다. 개인 한도와 팀 예산은 독립적으로 적용된다.",
+    "bodyText": "Dates and scope\n\nAnnounced: December 4, 2026\n\nRecorded by DECHIVE: December 6, 2026, 12:00 KST. Checked again on December 22, 2026, with spend alerts added on December 10\n\nAvailability: AI Gateway is available on all Cloudflare plans. Policies are marked Beta in the documentation\n\nWhat was announced\n\nAI Gateway is a Cloudflare service that sits between your apps and AI providers such as OpenAI and Anthropic. Requests pass through it, so you can log, cache and limit them in one place.\n\nWith policies, a company can now decide who can use which models, and how much they can spend. A policy does one of three things to a matching request:\n\nAllow until capped: allow it until a budget is used up.\n\nAllow without a cap: allow it with no spending limit.\n\nBlock: reject it.\n\nWhat can a policy control?\n\nTeam budgets. A team or an email domain can share one budget.\n\nPersonal caps. Each user can have a cap, including inside a team budget.\n\nModel access. A group can be blocked from expensive models, or limited to a list. Cloudflare's own example blocks contractors from all Claude Opus models.\n\nBudgets reset hourly, daily, weekly or monthly, on UTC time. Test policies in the dashboard shows whether a request would be allowed or blocked before the rule goes live.\n\nOn December 10, Cloudflare added email and webhook alerts. For example, you can be told when a team reaches 50% and 80% of its cap.\n\nHow does Cloudflare know who is asking?\n\nThere are two ways, and they are not equally safe.\n\nWhat should you check before turning it on?\n\nThe first policy changes the default. With no policies, every request is allowed. After you publish the first one, any request that matches no policy is rejected. Cloudflare advises adding a policy that covers the traffic you want to allow first.\n\nBudgets are not exact. Cost is an estimate, and it is recorded after a request finishes. Several requests at once can go slightly over the cap.\n\nSome requests are not counted. Models without known pricing and cached answers do not count toward a budget.\n\nIf the check fails, requests usually go through. When AI Gateway cannot evaluate policies or read current spending, it allows the request. If it cannot load a user's groups, it rejects it.\n\nChanges are not instant. A published change can take up to 15 minutes to apply everywhere.\n\nWhat the official sources don't say\n\nWhen policies will leave beta.\n\nWhether policies will cost extra later. The documents we checked list no separate fee.\n\nWhen the old spend limits will be removed. They are deprecated but still work. Before\n\nAI Gateway already had spend limits. They could set budgets by model, provider or metadata such as a user ID or team. They could not use a verified identity from Cloudflare Access, and they could not block or allow access to models.\n\nNow\n\nPolicies replace spend limits and add both. Existing spend limit rules keep working. While both are set up, a request must pass both.\n\nWhat it means — DECHIVE's read\n\nWhen many teams share one AI account, it is hard to see who is spending what. Putting the rules in the gateway means each app does not need its own budget code.\n\nIt helps most if your company already uses Cloudflare Access. Without it, the rules rely on what your apps say about the user. And because the caps are estimates, treat them as a strong brake, not as an exact bill. Keep the spending limits at your AI provider as well. Use case A — Give each team its own budget\n\nWho it's for: companies where several teams share AI models through one gateway.\n\nHow to start: in the AI Gateway dashboard, open Policies and select Add policy. First add a policy that covers the traffic you want to allow. Then add a monthly cap for each team, test, and publish.\n\nWatch out: when a budget is used up, requests are rejected until it resets. Leave room for services that customers depend on, and set alerts.\n\nUse case B — Limit what contractors can use\n\nWho it's for: companies that let outside staff use internal AI tools.\n\nHow to start: put the gateway behind Cloudflare Access, then block the contractors group from the most expensive models.\n\nWatch out: a block always wins over other policies, so someone in two groups may lose access. Test with real group names first.\n\nUse case C — Catch a runaway script early\n\nWho it's for: development teams that use AI heavily.\n\nHow to start: add a daily cap for each user inside the team budget, with alerts at 50% and 80%.\n\nWatch out: a request must fit within every budget that applies. If the team budget is used up, everyone stops, even people who have not reached their own cap.",
     "body": [
       {
         "_type": "block",
@@ -23036,7 +23036,7 @@
             "_type": "span",
             "_key": "s0",
             "marks": [],
-            "text": "발표일과 조사 기준"
+            "text": "Dates and scope"
           }
         ]
       },
@@ -23050,27 +23050,31 @@
             "_type": "span",
             "_key": "s2",
             "marks": [],
-            "text": "Cloudflare가 2026년 12월 4일 AI Gateway Policies 기능을 공식 발표했다. DECHIVE 기록일은 2026-12-06 낮 12:00 KST이다. 현재 Cloudflare AI Gateway를 사용하는 모든 계정에 적용되며, 기능 자체에 대한 별도 추가 요금은 공식 문서에 명시되어 있지 않다."
+            "text": "Announced: December 4, 2026"
           }
-        ]
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
         "_key": "b5",
-        "style": "h2",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s4",
             "marks": [],
-            "text": "무엇이 발표됐는가"
+            "text": "Recorded by DECHIVE: December 6, 2026, 12:00 KST. Checked again on December 22, 2026, with spend alerts added on December 10"
           }
-        ]
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
-        "_key": "b7",
+        "_key": "b9",
         "style": "normal",
         "markDefs": [],
         "children": [
@@ -23078,69 +23082,49 @@
             "_type": "span",
             "_key": "s6",
             "marks": [],
-            "text": "Cloudflare AI Gateway는 OpenAI, Anthropic 등 여러 AI 모델 제공사로 가는 API 요청을 하나의 엔드포인트로 중계해 로깅·캐싱·속도 제한을 한꺼번에 처리하는 프록시 서비스다. 이번 Policies 기능 추가로 \"누가 어떤 모델을 쓸 수 있는지, 얼마나 쓸 수 있는지\"를 조직 단위로 세밀하게 제어할 수 있게 됐다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bc",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l9",
-            "_type": "link",
-            "href": "https://developers.cloudflare.com/changelog/product/ai-gateway/",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          { "_type": "span", "_key": "s8", "marks": [], "text": "Policies는 " },
-          {
-            "_type": "span",
-            "_key": "sa",
-            "marks": ["l9"],
-            "text": "Cloudflare Access"
+            "text": "Availability: AI Gateway is available on all Cloudflare plans. Policies are marked "
           },
           {
             "_type": "span",
-            "_key": "sb",
+            "_key": "s7",
+            "marks": ["strong"],
+            "text": "Beta"
+          },
+          {
+            "_type": "span",
+            "_key": "s8",
             "marks": [],
-            "text": "의 검증된 호출자 신원 — 이메일 주소, IdP 그룹, 커스텀 메타데이터 — 을 기반으로 작동한다. 각 정책은 대상 신원과 모델·제공자 집합을 지정한 뒤, 허용·차단·한도 세 가지 중 하나를 적용한다."
+            "text": " in the documentation"
           }
-        ]
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
-        "_key": "be",
+        "_key": "bb",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "sd",
+            "_key": "sa",
             "marks": [],
-            "text": "주요 기능 세 가지"
+            "text": "What was announced"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "bh",
+        "_key": "bd",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "sf",
-            "marks": ["strong"],
-            "text": "지출 한도 설정:"
-          },
-          {
-            "_type": "span",
-            "_key": "sg",
+            "_key": "sc",
             "marks": [],
-            "text": " 팀이나 이메일 도메인에 월간 공유 예산을 부여하고, 팀 예산 안에서 개별 사용자별 추가 한도를 겹쳐 설정할 수 있다. 한도는 UTC 기준으로 시간·일·주·월 단위로 초기화된다."
+            "text": "AI Gateway is a Cloudflare service that sits between your apps and AI providers such as OpenAI and Anthropic. Requests pass through it, so you can log, cache and limit them in one place."
           }
         ]
       },
@@ -23148,19 +23132,39 @@
         "_type": "block",
         "_key": "bk",
         "style": "normal",
-        "markDefs": [],
+        "markDefs": [
+          {
+            "_key": "lf",
+            "_type": "link",
+            "href": "https://developers.cloudflare.com/ai-gateway/features/policies/",
+            "openInNewTab": true
+          }
+        ],
         "children": [
+          { "_type": "span", "_key": "se", "marks": [], "text": "With " },
+          {
+            "_type": "span",
+            "_key": "sg",
+            "marks": ["lf"],
+            "text": "policies"
+          },
+          {
+            "_type": "span",
+            "_key": "sh",
+            "marks": [],
+            "text": ", a company can now decide "
+          },
           {
             "_type": "span",
             "_key": "si",
             "marks": ["strong"],
-            "text": "모델 접근 제어:"
+            "text": "who can use which models, and how much they can spend"
           },
           {
             "_type": "span",
             "_key": "sj",
             "marks": [],
-            "text": " IdP 그룹을 특정 고가 모델에서 차단하거나, 허용된 모델 목록만 쓰도록 제한할 수 있다. 외부 계약자 그룹은 대형 모델을 차단하고 내부 엔지니어 그룹만 접근 허용하는 정책을 만드는 식이다."
+            "text": ". A policy does one of three things to a matching request:"
           }
         ]
       },
@@ -23174,40 +23178,39 @@
             "_type": "span",
             "_key": "sl",
             "marks": ["strong"],
-            "text": "정책 사전 테스트:"
+            "text": "Allow until capped:"
           },
           {
             "_type": "span",
             "_key": "sm",
             "marks": [],
-            "text": " 대시보드의 \"Test policies\" 기능으로 실제 트래픽에 적용하기 전에 특정 사용자·요청에 대해 정책이 어떻게 동작하는지 미리 확인할 수 있다."
+            "text": " allow it until a budget is used up."
           }
-        ]
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
-        "_key": "bp",
+        "_key": "bq",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "so",
+            "marks": ["strong"],
+            "text": "Allow without a cap:"
+          },
+          {
+            "_type": "span",
+            "_key": "sp",
             "marks": [],
-            "text": "기존 \"spend limits\" 기능은 Policies로 대체되며 deprecated 처리됐다."
+            "text": " allow it with no spending limit."
           }
-        ]
-      }
-    ],
-    "changes": [
-      {
-        "_type": "block",
-        "_key": "br",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          { "_type": "span", "_key": "sq", "marks": [], "text": "기존 방식" }
-        ]
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
@@ -23217,11 +23220,14 @@
         "children": [
           {
             "_type": "span",
-            "_key": "ss",
-            "marks": [],
-            "text": "Cloudflare AI Gateway는 API 키 수준에서 전체적인 속도 제한과 비용 추적만 제공했다. 조직 안에서 팀별·사용자별로 AI 모델 사용량과 비용을 나눠 관리하려면 별도 외부 시스템이 필요했다. 고가 모델에 대한 접근 제한도 애플리케이션 코드 레벨에서 직접 구현해야 했다."
-          }
-        ]
+            "_key": "sr",
+            "marks": ["strong"],
+            "text": "Block:"
+          },
+          { "_type": "span", "_key": "ss", "marks": [], "text": " reject it." }
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
@@ -23229,36 +23235,35 @@
         "style": "h2",
         "markDefs": [],
         "children": [
-          { "_type": "span", "_key": "su", "marks": [], "text": "변경된 방식" }
+          {
+            "_type": "span",
+            "_key": "su",
+            "marks": [],
+            "text": "What can a policy control?"
+          }
         ]
       },
       {
         "_type": "block",
-        "_key": "bx",
+        "_key": "by",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "sw",
-            "marks": [],
-            "text": "이제 AI Gateway 단에서 직접 정책을 정의해 팀·이메일 도메인·IdP 그룹별로 지출 한도와 모델 접근을 제어할 수 있다. 정책은 Cloudflare Access가 검증한 신원을 사용하므로, 애플리케이션 코드 수정 없이 대시보드나 API로 규칙을 추가하거나 변경할 수 있다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bz",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
+            "marks": ["strong"],
+            "text": "Team budgets."
+          },
           {
             "_type": "span",
-            "_key": "sy",
+            "_key": "sx",
             "marks": [],
-            "text": "실제 영향 — DECHIVE 해석"
+            "text": " A team or an email domain can share one budget."
           }
-        ]
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
@@ -23268,99 +23273,112 @@
         "children": [
           {
             "_type": "span",
+            "_key": "sz",
+            "marks": ["strong"],
+            "text": "Personal caps."
+          },
+          {
+            "_type": "span",
             "_key": "s10",
             "marks": [],
-            "text": "AI 모델 API 비용은 사용 팀이 늘어날수록 예측하기 어렵다. 사내 AI 도구를 여러 팀에 확산시키는 과정에서 \"어느 팀이 얼마를 쓰는지 파악이 안 된다\"는 문제가 반복된다. Cloudflare AI Gateway Policies는 이 비용 가시성과 접근 제어 문제를 게이트웨이 레벨에서 한 번에 해결한다는 점에서 실용적이다. 다만 Cloudflare Access와 연동돼 있어야 신원 기반 제어가 작동하므로, 이미 Cloudflare Zero Trust를 쓰는 팀에게 가장 즉각적인 도움이 된다."
+            "text": " Each user can have a cap, including inside a team budget."
           }
-        ]
-      }
-    ],
-    "possibilities": [
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
       {
         "_type": "block",
-        "_key": "b13",
-        "style": "h3",
+        "_key": "b14",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s12",
+            "marks": ["strong"],
+            "text": "Model access."
+          },
+          {
+            "_type": "span",
+            "_key": "s13",
             "marks": [],
-            "text": "활용 사례 A — 팀별 AI 예산 분리"
+            "text": " A group can be blocked from expensive models, or limited to a list. Cloudflare's own example blocks contractors from all Claude Opus models."
           }
-        ]
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
-        "_key": "b16",
+        "_key": "b18",
         "style": "normal",
         "markDefs": [],
         "children": [
-          {
-            "_type": "span",
-            "_key": "s14",
-            "marks": ["strong"],
-            "text": "적합한 사용자:"
-          },
           {
             "_type": "span",
             "_key": "s15",
             "marks": [],
-            "text": " Cloudflare AI Gateway를 통해 여러 팀이 같은 AI 모델 API를 공유하는 조직"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b19",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s17",
-            "marks": ["strong"],
-            "text": "어떻게 시작하나:"
+            "text": "Budgets reset hourly, daily, weekly or monthly, on UTC time. "
           },
           {
             "_type": "span",
-            "_key": "s18",
+            "_key": "s16",
+            "marks": ["strong"],
+            "text": "Test policies"
+          },
+          {
+            "_type": "span",
+            "_key": "s17",
             "marks": [],
-            "text": " AI Gateway 대시보드 → Policies 탭 → 새 정책 생성 → 대상 이메일 도메인 또는 IdP 그룹 선택 → 월 예산 금액 설정."
+            "text": " in the dashboard shows whether a request would be allowed or blocked before the rule goes live."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1c",
+        "_key": "b1d",
         "style": "normal",
-        "markDefs": [],
+        "markDefs": [
+          {
+            "_key": "l1a",
+            "_type": "link",
+            "href": "https://developers.cloudflare.com/changelog/product/ai-gateway/",
+            "openInNewTab": true
+          }
+        ],
         "children": [
           {
             "_type": "span",
-            "_key": "s1a",
-            "marks": ["strong"],
-            "text": "주의점:"
+            "_key": "s19",
+            "marks": [],
+            "text": "On December 10, Cloudflare added "
           },
           {
             "_type": "span",
             "_key": "s1b",
+            "marks": ["l1a"],
+            "text": "email and webhook alerts"
+          },
+          {
+            "_type": "span",
+            "_key": "s1c",
             "marks": [],
-            "text": " 한도를 초과한 요청은 차단되므로 중요한 프로덕션 워크플로에는 충분한 여유 예산을 설정해야 한다."
+            "text": ". For example, you can be told when a team reaches 50% and 80% of its cap."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1e",
-        "style": "h3",
+        "_key": "b1f",
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1d",
+            "_key": "s1e",
             "marks": [],
-            "text": "활용 사례 B — 외부 협력사 고가 모델 접근 차단"
+            "text": "How does Cloudflare know who is asking?"
           }
         ]
       },
@@ -23372,135 +23390,502 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s1f",
-            "marks": ["strong"],
-            "text": "적합한 사용자:"
-          },
-          {
-            "_type": "span",
             "_key": "s1g",
             "marks": [],
-            "text": " 외부 계약자나 협력사가 사내 AI Gateway를 통해 모델 API에 접근하는 환경"
+            "text": "There are two ways, and they are not equally safe."
           }
         ]
       },
       {
-        "_type": "block",
-        "_key": "b1k",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+        "_type": "table",
+        "_key": "t1l",
+        "rows": [
           {
-            "_type": "span",
-            "_key": "s1i",
-            "marks": ["strong"],
-            "text": "어떻게 시작하나:"
+            "_type": "tableRow",
+            "_key": "r1i",
+            "cells": ["Method", "What it uses", "Can you trust it?"]
           },
           {
-            "_type": "span",
-            "_key": "s1j",
-            "marks": [],
-            "text": " Cloudflare Access에서 외부 협력사 IdP 그룹을 정의한 뒤, 해당 그룹에 비용이 낮은 소형 모델만 허용하는 정책 생성."
+            "_type": "tableRow",
+            "_key": "r1j",
+            "cells": [
+              "Cloudflare Access",
+              "A verified email, user ID or group from your company sign-in",
+              "Yes. Cloudflare says that clients cannot forge these values"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1k",
+            "cells": [
+              "Custom metadata",
+              "A header that your app sends, such as a team name",
+              "Only if the requests come from a backend you trust. Cloudflare cannot verify it"
+            ]
           }
         ]
       },
       {
         "_type": "block",
         "_key": "b1n",
-        "style": "normal",
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1l",
-            "marks": ["strong"],
-            "text": "주의점:"
-          },
-          {
-            "_type": "span",
             "_key": "s1m",
             "marks": [],
-            "text": " 정책을 실제 트래픽에 적용하기 전에 대시보드 Test policies 기능으로 의도한 대로 동작하는지 반드시 확인한다."
+            "text": "What should you check before turning it on?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1p",
-        "style": "h3",
+        "_key": "b1q",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s1o",
+            "marks": ["strong"],
+            "text": "The first policy changes the default."
+          },
+          {
+            "_type": "span",
+            "_key": "s1p",
             "marks": [],
-            "text": "활용 사례 C — 일별 개인 한도로 비용 급증 조기 감지"
+            "text": " With no policies, every request is allowed. After you publish the first one, any request that matches no policy is rejected. Cloudflare advises adding a policy that covers the traffic you want to allow first."
           }
-        ]
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
-        "_key": "b1s",
+        "_key": "b1t",
         "style": "normal",
         "markDefs": [],
         "children": [
-          {
-            "_type": "span",
-            "_key": "s1q",
-            "marks": ["strong"],
-            "text": "적합한 사용자:"
-          },
           {
             "_type": "span",
             "_key": "s1r",
+            "marks": ["strong"],
+            "text": "Budgets are not exact."
+          },
+          {
+            "_type": "span",
+            "_key": "s1s",
             "marks": [],
-            "text": " AI 모델을 집중적으로 쓰는 개발 팀에서 개인별 사용량 이상을 빠르게 감지하고 싶은 경우"
+            "text": " Cost is an estimate, and it is recorded after a request finishes. Several requests at once can go slightly over the cap."
           }
-        ]
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
-        "_key": "b1v",
+        "_key": "b1w",
         "style": "normal",
         "markDefs": [],
         "children": [
-          {
-            "_type": "span",
-            "_key": "s1t",
-            "marks": ["strong"],
-            "text": "어떻게 시작하나:"
-          },
           {
             "_type": "span",
             "_key": "s1u",
+            "marks": ["strong"],
+            "text": "Some requests are not counted."
+          },
+          {
+            "_type": "span",
+            "_key": "s1v",
             "marks": [],
-            "text": " 팀 예산 아래에 개별 사용자 한도를 추가로 설정하고, 초기화 단위를 \"일\"로 지정한다."
+            "text": " Models without known pricing and cached answers do not count toward a budget."
           }
-        ]
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
-        "_key": "b1y",
+        "_key": "b1z",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1w",
+            "_key": "s1x",
             "marks": ["strong"],
-            "text": "주의점:"
+            "text": "If the check fails, requests usually go through."
           },
           {
             "_type": "span",
-            "_key": "s1x",
+            "_key": "s1y",
             "marks": [],
-            "text": " 개인 한도에 걸리더라도 팀 예산이 남아 있으면 다른 팀원은 계속 사용할 수 있다. 개인 한도와 팀 예산은 독립적으로 적용된다."
+            "text": " When AI Gateway cannot evaluate policies or read current spending, it allows the request. If it cannot load a user's groups, it rejects it."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b22",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s20",
+            "marks": ["strong"],
+            "text": "Changes are not instant."
+          },
+          {
+            "_type": "span",
+            "_key": "s21",
+            "marks": [],
+            "text": " A published change can take up to 15 minutes to apply everywhere."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b24",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s23",
+            "marks": [],
+            "text": "What the official sources don't say"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b26",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s25",
+            "marks": [],
+            "text": "When policies will leave beta."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b28",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s27",
+            "marks": [],
+            "text": "Whether policies will cost extra later. The documents we checked list no separate fee."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2a",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s29",
+            "marks": [],
+            "text": "When the old spend limits will be removed. They are deprecated but still work."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      }
+    ],
+    "changes": [
+      {
+        "_type": "block",
+        "_key": "b2c",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s2b", "marks": [], "text": "Before" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2g",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2d",
+            "marks": [],
+            "text": "AI Gateway already had "
+          },
+          {
+            "_type": "span",
+            "_key": "s2e",
+            "marks": ["strong"],
+            "text": "spend limits"
+          },
+          {
+            "_type": "span",
+            "_key": "s2f",
+            "marks": [],
+            "text": ". They could set budgets by model, provider or metadata such as a user ID or team. They could not use a verified identity from Cloudflare Access, and they could not block or allow access to models."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2i",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s2h", "marks": [], "text": "Now" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2k",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2j",
+            "marks": [],
+            "text": "Policies replace spend limits and add both. Existing spend limit rules keep working. While both are set up, a request must pass both."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2m",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2l",
+            "marks": [],
+            "text": "What it means — DECHIVE's read"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2o",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2n",
+            "marks": [],
+            "text": "When many teams share one AI account, it is hard to see who is spending what. Putting the rules in the gateway means each app does not need its own budget code."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2q",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2p",
+            "marks": [],
+            "text": "It helps most if your company already uses Cloudflare Access. Without it, the rules rely on what your apps say about the user. And because the caps are estimates, treat them as a strong brake, not as an exact bill. Keep the spending limits at your AI provider as well."
+          }
+        ]
+      }
+    ],
+    "possibilities": [
+      {
+        "_type": "block",
+        "_key": "b2s",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2r",
+            "marks": [],
+            "text": "Use case A — Give each team its own budget"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2u",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2t",
+            "marks": [],
+            "text": "Who it's for: companies where several teams share AI models through one gateway."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2w",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2v",
+            "marks": [],
+            "text": "How to start: in the AI Gateway dashboard, open Policies and select Add policy. First add a policy that covers the traffic you want to allow. Then add a monthly cap for each team, test, and publish."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2y",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2x",
+            "marks": [],
+            "text": "Watch out: when a budget is used up, requests are rejected until it resets. Leave room for services that customers depend on, and set alerts."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b30",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2z",
+            "marks": [],
+            "text": "Use case B — Limit what contractors can use"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b32",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s31",
+            "marks": [],
+            "text": "Who it's for: companies that let outside staff use internal AI tools."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b34",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s33",
+            "marks": [],
+            "text": "How to start: put the gateway behind Cloudflare Access, then block the contractors group from the most expensive models."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b36",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s35",
+            "marks": [],
+            "text": "Watch out: a block always wins over other policies, so someone in two groups may lose access. Test with real group names first."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b38",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s37",
+            "marks": [],
+            "text": "Use case C — Catch a runaway script early"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3a",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s39",
+            "marks": [],
+            "text": "Who it's for: development teams that use AI heavily."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3c",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3b",
+            "marks": [],
+            "text": "How to start: add a daily cap for each user inside the team budget, with alerts at 50% and 80%."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3e",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3d",
+            "marks": [],
+            "text": "Watch out: a request must fit within every budget that applies. If the team budget is used up, everyone stops, even people who have not reached their own cap."
           }
         ]
       }
     ],
     "officialLink": "https://developers.cloudflare.com/changelog/product/ai-gateway/",
-    "officialLinkLabel": "Cloudflare — AI Gateway 체인지로그"
+    "officialLinkLabel": "Cloudflare — AI Gateway changelog"
   },
   {
     "_id": "ai-update-chatgpt-work-1password-dots",
