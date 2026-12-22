@@ -78664,30 +78664,30 @@
   },
   {
     "_id": "knowledge-knowledge-k03-15",
-    "title": "분류·회귀·군집화는 무엇이 다른가",
-    "summary": "분류·회귀·군집화는 모두 데이터에서 규칙을 찾지만, 답하려는 질문과 정답의 유무, 검증 기준이 다릅니다. 세 과제를 스팸 판별·매출 예측·고객 탐색 사례로 구분하고, 과제를 잘못 고를 때 생기는 혼동과 확인 방법을 설명합니다.",
+    "title": "Classification vs regression vs clustering: which do I need?",
+    "summary": "Which kind is it? How much is it? Who belongs together? These three questions need three different methods. See all of them with the same real flowers, and find the right one in ten seconds.",
     "slug": "knowledge-k03-15",
     "publishedAt": "2026-11-30T13:13:09.987Z",
-    "updatedAt": "2026-11-30T13:13:10Z",
+    "updatedAt": "2026-12-22T00:00:00Z",
     "category": "Data & Machine Learning",
     "categorySlug": "foundations-data-ml",
     "layer": "foundations",
     "tags": [],
     "keywords": [
-      "분류",
-      "회귀",
-      "군집화",
-      "지도학습",
-      "비지도학습",
-      "머신러닝 평가"
+      "classification vs regression vs clustering",
+      "difference between classification and regression",
+      "classification vs clustering",
+      "supervised vs unsupervised learning",
+      "types of machine learning",
+      "which machine learning method"
     ],
     "thumbnail": {
       "_type": "image",
-      "alt": "어두운 남색 서재와 황동 스탠드가 있는 책상 위에 색 카드, 측정계, 색 구슬 그릇이 놓인 표지",
-      "caption": "같은 데이터라도 원하는 답의 형태가 다르면 과제도 달라집니다. · DECHIVE",
+      "alt": "Red, yellow and grey cards, a brass measuring dial and three bowls of coloured balls stand on a desk under a lamp",
+      "caption": "Cards to sort, a dial to read, balls to group. · DECHIVE",
       "asset": {
-        "_id": "5fda1dd6cb32b6cd84d489b24d1f0dad8bbbda0b-1672x941",
-        "url": "/media/5fda1dd6cb32b6cd84d489b24d1f0dad8bbbda0b-1672x941",
+        "_id": "6769305eef6fa5068497f39a885f37c6bf0662ec-1672x941",
+        "url": "/media/6769305eef6fa5068497f39a885f37c6bf0662ec-1672x941",
         "metadata": {
           "dimensions": {
             "width": 1672,
@@ -78697,135 +78697,168 @@
         }
       }
     },
-    "bodyText": "분류, 회귀, 군집화는 모두 데이터를 보고 일정한 규칙을 찾지만, 모델에게 무엇을 답하게 할지가 서로 다릅니다. 분류는 미리 정한 범주를 고르고, 회귀는 수치의 크기를 예측하며, 군집화는 비슷한 대상을 묶어 구조를 탐색합니다. 이름보다 먼저 답의 형태를 정하면 세 방법을 혼동하기 어렵습니다.[1]\n\n예를 들어 고객의 최근 구매액, 방문 횟수, 상품 선호가 있다고 해 보겠습니다. ‘이 고객이 이탈할까?’는 예·아니오 또는 여러 등급 중 하나를 고르는 분류 문제입니다. ‘다음 달 구매액은 얼마일까?’는 연속적인 금액을 답하는 회귀 문제입니다. 반면 ‘어떤 고객들이 비슷한 행동을 하나?’는 정답표 없이 가까운 고객을 묶어 보는 군집화 문제입니다.[2]\n\n먼저 답의 형태를 구분한다\n\n분류(classification)는 각 사례가 속할 이산적인 범주를 예측합니다. 스팸/정상, 승인/거절, 고양이/개처럼 선택지의 집합이 정해져 있을 때 적합합니다. 이진 분류에서는 모델이 확률을 내고, 업무 목적에 맞는 기준값으로 최종 범주를 정할 수도 있습니다. 기준값을 바꾸면 같은 모델이라도 놓치는 사례와 잘못 경고하는 사례의 균형이 달라집니다.[3]\n\n회귀(regression)는 답이 수량, 온도, 시간, 금액처럼 연속적인 값일 때 사용합니다. ‘배송이 늦을 확률’은 분류나 확률 예측으로 다룰 수 있지만, ‘몇 분 늦을까’는 회귀에 가깝습니다. 숫자를 출력한다고 해서 언제나 회귀는 아닙니다. 고객 등급 1·2·3처럼 숫자가 단지 범주 이름이라면 분류입니다.\n\n군집화(clustering)는 알려진 정답 라벨 없이 관측값 사이의 유사성이나 거리를 바탕으로 그룹을 만듭니다. 따라서 군집 0, 1, 2라는 번호에는 고유한 뜻이 없고, 번호를 바꾸어도 같은 묶음입니다. 군집은 ‘진짜 고객 유형’을 자동으로 발견했다는 증명이 아니라, 선택한 특징·거리·알고리즘의 가정 아래에서 보이는 후보 구조입니다.[4]\n\n한 장면을 세 가지 질문으로 바꾸기\n\n세 과제는 같은 특징 데이터를 사용할 수 있습니다. 차이는 학습할 때 참조하는 정보와 결과를 판단하는 방식에 있습니다.\n\n분류와 회귀는 지도학습입니다. 입력 특징 X와 함께 맞혀야 할 목표값 y가 있는 사례를 사용해 X와 y의 관계를 학습합니다. y가 범주면 분류, 연속값이면 회귀라는 구분이 핵심입니다. 반대로 군집화는 보통 y 없이 X의 배치 자체를 살핍니다. 그러므로 ‘군집 번호를 예측한다’는 말은 군집화의 출발점과 결과를 뒤집어 말한 것입니다.\n\n평가는 같은 자가로 할 수 없다\n\n분류는 정답 범주와 예측 범주를 비교합니다. 정확도만 보면 다수 범주만 고르는 모델도 좋아 보일 수 있으므로, 특히 드문 이상 거래나 질환처럼 한쪽이 적을 때는 정밀도와 재현율, 혼동 행렬을 함께 확인합니다. 어떤 오류가 더 큰 비용인지에 따라 기준값과 지표의 우선순위도 달라집니다.[5]\n\n회귀는 예측값과 실제값 사이의 오차를 봅니다. 평균절대오차(MAE)는 평균적으로 얼마나 빗나갔는지 금액·온도 같은 원래 단위로 이해하기 좋습니다. 평균제곱오차(MSE)나 제곱근평균제곱오차(RMSE)는 큰 오차에 더 큰 벌점을 주므로, 큰 실패를 특히 피해야 할 때 유용할 수 있습니다. 어느 지표가 맞는지는 숫자 자체가 아니라 업무에서 오차를 감당하는 방식이 결정합니다.[6]\n\n군집화는 더 조심해야 합니다. 정답 범주가 없으면 ‘정확도’로 평가할 수 없습니다. 같은 군집 안의 점은 가깝고 다른 군집은 떨어져 있는지 보는 실루엣 계수 같은 내부 기준을 쓸 수 있지만, 그 값이 높다고 해서 업무적으로 의미 있는 고객군이라는 보장은 없습니다. 독립적으로 확보한 기준 라벨이 있다면 ARI처럼 두 묶음의 일치도를 비교할 수 있습니다. ARI는 군집 번호의 순서를 무시하고, 무작위 배정의 기대값을 보정합니다.[7]\n\n자주 생기는 혼동과 한계\n\n‘비슷한 것끼리 나눴으니 분류’라는 표현은 정확하지 않습니다. 분류는 미리 뜻이 정해진 범주와 라벨을 바탕으로 새 사례의 범주를 예측합니다. 군집화의 그룹은 분석 후에 해석하고 이름 붙이는 출발점입니다. 군집 결과를 보고 ‘고가치 고객’이라고 부르려면 실제 가치 지표를 별도로 확인해야 합니다.\n\n회귀와 분류도 출력 모양만으로 구분하면 틀릴 수 있습니다. 예를 들어 만족도 1~5점을 단순한 다섯 범주로 취급할 수도 있고, 순서와 간격을 가진 점수로 모델링할 수도 있습니다. 이 선택은 데이터 타입이 아니라 그 수치의 간격이 실제로 같은 의미인지, 잘못 예측했을 때의 비용이 어떤지에 달려 있습니다.\n\n군집화는 특징의 단위와 스케일에도 민감합니다. 구매액이 방문 횟수보다 수치 범위가 훨씬 크면 거리 기반 방법에서 구매액이 결과를 지배할 수 있습니다. 따라서 어떤 특징을 넣었는지, 표준화했는지, 군집 수나 거리 정의를 어떻게 정했는지를 기록하고, 결과가 바뀌어도 유지되는 패턴인지 확인해야 합니다.[8]\n\n과제를 고른 뒤 확인할 것\n\n다음 순서로 점검하면 이름이 아니라 문제에 맞춰 선택할 수 있습니다.\n\n새 사례마다 미리 정한 정답 범주를 내야 하면 분류를, 수치값을 내야 하면 회귀를, 정답 없이 구조를 탐색하면 군집화를 후보로 둡니다.\n\n분류·회귀라면 시간 순서와 누출을 고려해 학습·검증·테스트를 분리하고, 모든 선택은 검증 자료에서 끝냅니다.\n\n분류는 오류 유형별 지표를, 회귀는 오차의 크기와 비용을, 군집화는 내부 구조·안정성·업무 해석을 함께 확인합니다.\n\n기준 모델과 비교합니다. 복잡한 방법이 단순한 기준보다 실제로 더 나은지, 새 데이터에서도 유지되는지 확인해야 합니다.\n\n결국 세 방법의 차이는 알고리즘 이름보다 질문에서 시작합니다. 정해진 범주를 맞힐 것인가, 수치를 예측할 것인가, 아직 이름 없는 구조를 찾아볼 것인가. 이 선택이 필요한 데이터, 모델의 출력, 그리고 성공을 판정하는 기준을 함께 정합니다.\n\n확인한 자료\n\nscikit-learn, “Supervised learning” — 지도학습 알고리즘 분류와 회귀의 공식 문서 안내.\n\nGoogle for Developers, “Introduction to clustering” — 군집화의 용도, 유사도, 평가 과정을 다루는 공식 학습 자료.\n\nGoogle for Developers, “Classification” — 범주 예측, 기준값, 분류 평가 지표의 공식 설명.\n\nscikit-learn, “Clustering” — 군집화 방법과 군집 라벨 비교의 성격을 설명하는 공식 사용자 가이드.\n\nscikit-learn, “Classification metrics” — 정확도, 정밀도, 재현율, 혼동 행렬 등 분류 평가 지표.\n\nscikit-learn, “Regression metrics” — MAE, MSE, RMSE 등 회귀 오차 지표의 공식 정의.\n\nscikit-learn, “adjusted_rand_score” — 우연 보정 Rand 지수의 정의와 해석.\n\nscikit-learn, “Importance of Feature Scaling” — 특징 스케일이 거리 기반 방법을 포함한 모델에 미치는 영향의 공식 예시. 질문 알맞은 과제 학습에 필요한 것 출력 예 이 메일은 스팸인가? 분류 스팸/정상 정답이 붙은 메일 스팸, 정상 또는 각 확률 다음 주 매출은 얼마인가? 회귀 실제 매출이 붙은 과거 기록 1,250,000원 고객 행동에 어떤 묶음이 있는가? 군집화 고객 특징 데이터 비슷한 행동의 고객 그룹",
+    "bodyText": "The three words describe three different questions:\n\nClassification: Which kind is it?\n\nRegression: How much is it?\n\nClustering: Who belongs together?\n\nDo not start with the method. Start with the answer that you want to get.\n\nWhich one do I need?\n\nCan I see all three with the same data?\n\nYes. We took one famous data set, 150 iris flowers with four measurements, and asked three questions.\n\nLook at the last line. We could only count this because we secretly knew the kinds. In real life, clustering has no answer sheet.\n\nWhat is the biggest difference?\n\nDo you have right answers to learn from?\n\nFor classification and regression, you need them. A person must first mark many mails as \"spam\" or \"not spam\". This is called supervised learning. Often it is the most expensive part.\n\nClustering needs no answers. It is unsupervised. That sounds easier, but then you must find out what the groups mean.\n\nHow do I know if the result is good?\n\nEach question needs its own test.\n\nClassification: count the right ones, but be careful. Imagine 100 mails, and 5 of them are spam. A lazy program that always says \"not spam\" is right for 95%. And it is useless. So also ask: how many of the 5 spam mails did it find?\n\nRegression: how far away is it? \"Wrong by $8,000 on average\" is easy to understand. But look at the worst cases too.\n\nClustering: is it useful? Look at five examples from each group. Would you do something different for each group? If not, the groups do not help you.\n\nWhich mistakes are common?\n\n\"It gives a number, so it is regression.\" Not always. Star signs numbered 1 to 12 are still names. You cannot say that 8 is twice as much as 4.\n\n\"The computer found three types of customers.\" It found three groups because you asked for three. The names are your idea.\n\n\"What is the chance that he comes back?\" This is a number, but the real question is yes or no. So it is classification. A usual method for it has a confusing name: logistic regression.\n\nTaking clustering because there are no answers. If you need a yes or no, collect some answers first. 200 good ones are often a better start than nice groups.\n\nCan I change the question?\n\nYes, and sometimes you should. \"How many minutes late will the parcel be?\" is hard. \"Will it be more than one day late?\" is easier, and maybe it is enough for you.\n\nAlways take the simplest question that helps you to decide.\n\nIs ChatGPT one of these three?\n\nInside, it is close to classification: again and again, it chooses the next piece of text from a very long fixed list. But the job is so different that people call it generative AI. Read how ChatGPT writes.\n\nThere is also a fourth way to learn, with points as a reward: reinforcement learning.\n\nSources checked\n\nGoogle for Developers, What is machine learning?\n\nscikit-learn, Choosing the right method\n\nAll sources were checked on December 22, 2026. Dechive calculated the flower results from the iris data in scikit-learn. The spam example is invented. The answer that you want Take Example A name from a **fixed list** Classification Spam or not spam A **number** Regression The price of a flat **Groups** that you do not know yet Clustering Customers who buy in a similar way Question Method that we used Result Which kind is it? [kNN](https://dechive.dev/knowledge/knowledge-k03-20) 145 of 150 right How wide is the petal? [A straight line](https://dechive.dev/knowledge/knowledge-k03-16) Wrong by 0.16 cm on average Who is similar? [k-means](https://dechive.dev/knowledge/knowledge-k03-21) 3 groups. 134 of 150 fit the real kinds",
     "body": [
       {
         "_type": "block",
-        "_key": "b5",
+        "_key": "b3",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l3",
-            "_type": "link",
-            "href": "https://scikit-learn.org/stable/supervised_learning.html",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s0",
             "marks": [],
-            "text": "분류, 회귀, 군집화는 모두 데이터를 보고 일정한 규칙을 찾지만, "
+            "text": "The three words describe three different "
           },
           {
             "_type": "span",
             "_key": "s1",
             "marks": ["strong"],
-            "text": "모델에게 무엇을 답하게 할지"
+            "text": "questions"
+          },
+          { "_type": "span", "_key": "s2", "marks": [], "text": ":" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4",
+            "marks": ["strong"],
+            "text": "Classification:"
           },
           {
             "_type": "span",
-            "_key": "s2",
+            "_key": "s5",
             "marks": [],
-            "text": "가 서로 다릅니다. 분류는 미리 정한 범주를 고르고, 회귀는 수치의 크기를 예측하며, 군집화는 비슷한 대상을 묶어 구조를 탐색합니다. 이름보다 먼저 답의 형태를 정하면 세 방법을 혼동하기 어렵습니다."
-          },
-          { "_type": "span", "_key": "s4", "marks": ["l3"], "text": "[1]" }
-        ]
+            "text": " Which kind is it?"
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
         "_key": "b9",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l7",
-            "_type": "link",
-            "href": "https://developers.google.com/machine-learning/clustering",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s6",
-            "marks": [],
-            "text": "예를 들어 고객의 최근 구매액, 방문 횟수, 상품 선호가 있다고 해 보겠습니다. ‘이 고객이 이탈할까?’는 예·아니오 또는 여러 등급 중 하나를 고르는 분류 문제입니다. ‘다음 달 구매액은 얼마일까?’는 연속적인 금액을 답하는 회귀 문제입니다. 반면 ‘어떤 고객들이 비슷한 행동을 하나?’는 정답표 없이 가까운 고객을 묶어 보는 군집화 문제입니다."
+            "_key": "s7",
+            "marks": ["strong"],
+            "text": "Regression:"
           },
-          { "_type": "span", "_key": "s8", "marks": ["l7"], "text": "[2]" }
-        ]
+          {
+            "_type": "span",
+            "_key": "s8",
+            "marks": [],
+            "text": " How much is it?"
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
-        "_key": "bb",
-        "style": "h2",
+        "_key": "bc",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "sa",
-            "marks": [],
-            "text": "먼저 답의 형태를 구분한다"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bh",
-        "style": "normal",
-        "markDefs": [
+            "marks": ["strong"],
+            "text": "Clustering:"
+          },
           {
-            "_key": "lf",
-            "_type": "link",
-            "href": "https://developers.google.com/machine-learning/crash-course/classification",
-            "openInNewTab": true
+            "_type": "span",
+            "_key": "sb",
+            "marks": [],
+            "text": " Who belongs together?"
           }
         ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sc",
-            "marks": [],
-            "text": "분류(classification)는 각 사례가 속할 "
-          },
-          {
-            "_type": "span",
-            "_key": "sd",
-            "marks": ["strong"],
-            "text": "이산적인 범주"
-          },
-          {
-            "_type": "span",
-            "_key": "se",
-            "marks": [],
-            "text": "를 예측합니다. 스팸/정상, 승인/거절, 고양이/개처럼 선택지의 집합이 정해져 있을 때 적합합니다. 이진 분류에서는 모델이 확률을 내고, 업무 목적에 맞는 기준값으로 최종 범주를 정할 수도 있습니다. 기준값을 바꾸면 같은 모델이라도 놓치는 사례와 잘못 경고하는 사례의 균형이 달라집니다."
-          },
-          { "_type": "span", "_key": "sg", "marks": ["lf"], "text": "[3]" }
-        ]
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
-        "_key": "bl",
+        "_key": "be",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "si",
+            "_key": "sd",
             "marks": [],
-            "text": "회귀(regression)는 답이 수량, 온도, 시간, 금액처럼 "
-          },
+            "text": "Do not start with the method. Start with the answer that you want to get."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bg",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
           {
             "_type": "span",
-            "_key": "sj",
-            "marks": ["strong"],
-            "text": "연속적인 값"
+            "_key": "sf",
+            "marks": [],
+            "text": "Which one do I need?"
+          }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "tl",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "rh",
+            "cells": ["The answer that you want", "Take", "Example"]
           },
           {
+            "_type": "tableRow",
+            "_key": "ri",
+            "cells": [
+              "A name from a **fixed list**",
+              "Classification",
+              "Spam or not spam"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rj",
+            "cells": ["A **number**", "Regression", "The price of a flat"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rk",
+            "cells": [
+              "**Groups** that you do not know yet",
+              "Clustering",
+              "Customers who buy in a similar way"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bn",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
             "_type": "span",
-            "_key": "sk",
+            "_key": "sm",
             "marks": [],
-            "text": "일 때 사용합니다. ‘배송이 늦을 확률’은 분류나 확률 예측으로 다룰 수 있지만, ‘몇 분 늦을까’는 회귀에 가깝습니다. 숫자를 출력한다고 해서 언제나 회귀는 아닙니다. 고객 등급 1·2·3처럼 숫자가 단지 범주 이름이라면 분류입니다."
+            "text": "Can I see all three with the same data?"
           }
         ]
       },
@@ -78833,60 +78866,24 @@
         "_type": "block",
         "_key": "bp",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "ln",
-            "_type": "link",
-            "href": "https://scikit-learn.org/stable/modules/clustering.html",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sm",
-            "marks": [],
-            "text": "군집화(clustering)는 알려진 정답 라벨 없이 관측값 사이의 유사성이나 거리를 바탕으로 그룹을 만듭니다. 따라서 군집 0, 1, 2라는 번호에는 고유한 뜻이 없고, 번호를 바꾸어도 같은 묶음입니다. 군집은 ‘진짜 고객 유형’을 자동으로 발견했다는 증명이 아니라, 선택한 특징·거리·알고리즘의 가정 아래에서 보이는 후보 구조입니다."
-          },
-          { "_type": "span", "_key": "so", "marks": ["ln"], "text": "[4]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "br",
-        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "sq",
+            "_key": "so",
             "marks": [],
-            "text": "한 장면을 세 가지 질문으로 바꾸기"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bt",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "ss",
-            "marks": [],
-            "text": "세 과제는 같은 특징 데이터를 사용할 수 있습니다. 차이는 학습할 때 참조하는 정보와 결과를 판단하는 방식에 있습니다."
+            "text": "Yes. We took one famous data set, 150 iris flowers with four measurements, and asked three questions."
           }
         ]
       },
       {
         "_type": "bodyImage",
-        "_key": "iu",
-        "alt": "분류·회귀·군집화가 특징 데이터를 받아 각각 범주, 연속값, 그룹을 만들고 서로 다른 학습 신호와 검증 기준을 쓰는 도식",
-        "caption": "분류와 회귀는 정답을 배우고, 군집화는 정답 없이 데이터의 구조를 탐색합니다. · DECHIVE",
+        "_key": "iq",
+        "alt": "Diagram: classification answers which kind, regression answers how wide, clustering answers who is similar; only the first two need right answers",
+        "caption": "Same data, three different jobs. · DECHIVE",
         "asset": {
-          "_id": "ac5f081af5c9bb1a7177ee06457f3e5c10b2675c-1672x941",
-          "url": "/media/ac5f081af5c9bb1a7177ee06457f3e5c10b2675c-1672x941",
+          "_id": "bb956517f7b4473ad7ada20141b608263f3fc16b-1672x941",
+          "url": "/media/bb956517f7b4473ad7ada20141b608263f3fc16b-1672x941",
           "metadata": {
             "dimensions": {
               "width": 1672,
@@ -78897,71 +78894,94 @@
         }
       },
       {
+        "_type": "table",
+        "_key": "tv",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "rr",
+            "cells": ["Question", "Method that we used", "Result"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rs",
+            "cells": [
+              "Which kind is it?",
+              "[kNN](https://dechive.dev/knowledge/knowledge-k03-20)",
+              "145 of 150 right"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rt",
+            "cells": [
+              "How wide is the petal?",
+              "[A straight line](https://dechive.dev/knowledge/knowledge-k03-16)",
+              "Wrong by 0.16 cm on average"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "ru",
+            "cells": [
+              "Who is similar?",
+              "[k-means](https://dechive.dev/knowledge/knowledge-k03-21)",
+              "3 groups. 134 of 150 fit the real kinds"
+            ]
+          }
+        ]
+      },
+      {
         "_type": "block",
-        "_key": "bw",
+        "_key": "bz",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "sv",
+            "_key": "sw",
             "marks": [],
-            "text": "분류와 회귀는 지도학습입니다. 입력 특징 X와 함께 맞혀야 할 목표값 y가 있는 사례를 사용해 X와 y의 관계를 학습합니다. y가 범주면 분류, 연속값이면 회귀라는 구분이 핵심입니다. 반대로 군집화는 보통 y 없이 X의 배치 자체를 살핍니다. 그러므로 ‘군집 번호를 예측한다’는 말은 군집화의 출발점과 결과를 뒤집어 말한 것입니다."
+            "text": "Look at the last line. We could only count this because we "
+          },
+          {
+            "_type": "span",
+            "_key": "sx",
+            "marks": ["strong"],
+            "text": "secretly knew"
+          },
+          {
+            "_type": "span",
+            "_key": "sy",
+            "marks": [],
+            "text": " the kinds. In real life, clustering has no answer sheet."
           }
         ]
       },
       {
-        "_type": "table",
-        "_key": "t11",
-        "rows": [
+        "_type": "block",
+        "_key": "b11",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
           {
-            "_type": "tableRow",
-            "_key": "rx",
-            "cells": ["질문", "알맞은 과제", "학습에 필요한 것", "출력 예"]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "ry",
-            "cells": [
-              "이 메일은 스팸인가?",
-              "분류",
-              "스팸/정상 정답이 붙은 메일",
-              "스팸, 정상 또는 각 확률"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "rz",
-            "cells": [
-              "다음 주 매출은 얼마인가?",
-              "회귀",
-              "실제 매출이 붙은 과거 기록",
-              "1,250,000원"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r10",
-            "cells": [
-              "고객 행동에 어떤 묶음이 있는가?",
-              "군집화",
-              "고객 특징 데이터",
-              "비슷한 행동의 고객 그룹"
-            ]
+            "_type": "span",
+            "_key": "s10",
+            "marks": [],
+            "text": "What is the biggest difference?"
           }
         ]
       },
       {
         "_type": "block",
         "_key": "b13",
-        "style": "h2",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s12",
-            "marks": [],
-            "text": "평가는 같은 자가로 할 수 없다"
+            "marks": ["strong"],
+            "text": "Do you have right answers to learn from?"
           }
         ]
       },
@@ -78969,107 +78989,123 @@
         "_type": "block",
         "_key": "b17",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l15",
-            "_type": "link",
-            "href": "https://scikit-learn.org/stable/modules/model_evaluation.html#classification-metrics",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s14",
             "marks": [],
-            "text": "분류는 정답 범주와 예측 범주를 비교합니다. 정확도만 보면 다수 범주만 고르는 모델도 좋아 보일 수 있으므로, 특히 드문 이상 거래나 질환처럼 한쪽이 적을 때는 정밀도와 재현율, 혼동 행렬을 함께 확인합니다. 어떤 오류가 더 큰 비용인지에 따라 기준값과 지표의 우선순위도 달라집니다."
+            "text": "For classification and regression, you need them. A person must first mark many mails as \"spam\" or \"not spam\". This is called "
           },
-          { "_type": "span", "_key": "s16", "marks": ["l15"], "text": "[5]" }
+          {
+            "_type": "span",
+            "_key": "s15",
+            "marks": ["em"],
+            "text": "supervised"
+          },
+          {
+            "_type": "span",
+            "_key": "s16",
+            "marks": [],
+            "text": " learning. Often it is the most expensive part."
+          }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1b",
+        "_key": "b1d",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l19",
-            "_type": "link",
-            "href": "https://scikit-learn.org/stable/modules/model_evaluation.html#regression-metrics",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s18",
             "marks": [],
-            "text": "회귀는 예측값과 실제값 사이의 오차를 봅니다. 평균절대오차(MAE)는 평균적으로 얼마나 빗나갔는지 금액·온도 같은 원래 단위로 이해하기 좋습니다. 평균제곱오차(MSE)나 제곱근평균제곱오차(RMSE)는 큰 오차에 더 큰 벌점을 주므로, 큰 실패를 특히 피해야 할 때 유용할 수 있습니다. 어느 지표가 맞는지는 숫자 자체가 아니라 업무에서 오차를 감당하는 방식이 결정합니다."
+            "text": "Clustering needs no answers. It is "
           },
-          { "_type": "span", "_key": "s1a", "marks": ["l19"], "text": "[6]" }
+          {
+            "_type": "span",
+            "_key": "s19",
+            "marks": ["em"],
+            "text": "unsupervised"
+          },
+          {
+            "_type": "span",
+            "_key": "s1a",
+            "marks": [],
+            "text": ". That sounds easier, but then "
+          },
+          {
+            "_type": "span",
+            "_key": "s1b",
+            "marks": ["strong"],
+            "text": "you"
+          },
+          {
+            "_type": "span",
+            "_key": "s1c",
+            "marks": [],
+            "text": " must find out what the groups mean."
+          }
         ]
       },
       {
         "_type": "block",
         "_key": "b1f",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l1d",
-            "_type": "link",
-            "href": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.adjusted_rand_score.html",
-            "openInNewTab": true
-          }
-        ],
+        "style": "h2",
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1c",
+            "_key": "s1e",
             "marks": [],
-            "text": "군집화는 더 조심해야 합니다. 정답 범주가 없으면 ‘정확도’로 평가할 수 없습니다. 같은 군집 안의 점은 가깝고 다른 군집은 떨어져 있는지 보는 실루엣 계수 같은 내부 기준을 쓸 수 있지만, 그 값이 높다고 해서 업무적으로 의미 있는 고객군이라는 보장은 없습니다. 독립적으로 확보한 기준 라벨이 있다면 ARI처럼 두 묶음의 일치도를 비교할 수 있습니다. ARI는 군집 번호의 순서를 무시하고, 무작위 배정의 기대값을 보정합니다."
-          },
-          { "_type": "span", "_key": "s1e", "marks": ["l1d"], "text": "[7]" }
+            "text": "How do I know if the result is good?"
+          }
         ]
       },
       {
         "_type": "block",
         "_key": "b1h",
-        "style": "h2",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s1g",
             "marks": [],
-            "text": "자주 생기는 혼동과 한계"
+            "text": "Each question needs its own test."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1j",
+        "_key": "b1m",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s1i",
+            "marks": ["strong"],
+            "text": "Classification: count the right ones, but be careful."
+          },
+          {
+            "_type": "span",
+            "_key": "s1j",
             "marks": [],
-            "text": "‘비슷한 것끼리 나눴으니 분류’라는 표현은 정확하지 않습니다. 분류는 미리 뜻이 정해진 범주와 라벨을 바탕으로 새 사례의 범주를 예측합니다. 군집화의 그룹은 분석 후에 해석하고 이름 붙이는 출발점입니다. 군집 결과를 보고 ‘고가치 고객’이라고 부르려면 실제 가치 지표를 별도로 확인해야 합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1l",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+            "text": " Imagine 100 mails, and 5 of them are spam. A lazy program that always says \"not spam\" is right for "
+          },
           {
             "_type": "span",
             "_key": "s1k",
+            "marks": ["strong"],
+            "text": "95%"
+          },
+          {
+            "_type": "span",
+            "_key": "s1l",
             "marks": [],
-            "text": "회귀와 분류도 출력 모양만으로 구분하면 틀릴 수 있습니다. 예를 들어 만족도 1~5점을 단순한 다섯 범주로 취급할 수도 있고, 순서와 간격을 가진 점수로 모델링할 수도 있습니다. 이 선택은 데이터 타입이 아니라 그 수치의 간격이 실제로 같은 의미인지, 잘못 예측했을 때의 비용이 어떤지에 달려 있습니다."
+            "text": ". And it is useless. So also ask: how many of the 5 spam mails did it find?"
           }
         ]
       },
@@ -79077,67 +79113,55 @@
         "_type": "block",
         "_key": "b1p",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l1n",
-            "_type": "link",
-            "href": "https://scikit-learn.org/stable/auto_examples/preprocessing/plot_scaling_importance.html",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1m",
-            "marks": [],
-            "text": "군집화는 특징의 단위와 스케일에도 민감합니다. 구매액이 방문 횟수보다 수치 범위가 훨씬 크면 거리 기반 방법에서 구매액이 결과를 지배할 수 있습니다. 따라서 어떤 특징을 넣었는지, 표준화했는지, 군집 수나 거리 정의를 어떻게 정했는지를 기록하고, 결과가 바뀌어도 유지되는 패턴인지 확인해야 합니다."
+            "_key": "s1n",
+            "marks": ["strong"],
+            "text": "Regression: how far away is it?"
           },
-          { "_type": "span", "_key": "s1o", "marks": ["l1n"], "text": "[8]" }
+          {
+            "_type": "span",
+            "_key": "s1o",
+            "marks": [],
+            "text": " \"Wrong by $8,000 on average\" is easy to understand. But look at the worst cases too."
+          }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1r",
-        "style": "h2",
+        "_key": "b1s",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s1q",
+            "marks": ["strong"],
+            "text": "Clustering: is it useful?"
+          },
+          {
+            "_type": "span",
+            "_key": "s1r",
             "marks": [],
-            "text": "과제를 고른 뒤 확인할 것"
+            "text": " Look at five examples from each group. Would you do something different for each group? If not, the groups do not help you."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1t",
-        "style": "normal",
+        "_key": "b1u",
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1s",
+            "_key": "s1t",
             "marks": [],
-            "text": "다음 순서로 점검하면 이름이 아니라 문제에 맞춰 선택할 수 있습니다."
+            "text": "Which mistakes are common?"
           }
         ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1v",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1u",
-            "marks": [],
-            "text": "새 사례마다 미리 정한 정답 범주를 내야 하면 분류를, 수치값을 내야 하면 회귀를, 정답 없이 구조를 탐색하면 군집화를 후보로 둡니다."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
       },
       {
         "_type": "block",
@@ -79147,44 +79171,40 @@
         "children": [
           {
             "_type": "span",
+            "_key": "s1v",
+            "marks": ["strong"],
+            "text": "\"It gives a number, so it is regression.\""
+          },
+          {
+            "_type": "span",
             "_key": "s1w",
             "marks": [],
-            "text": "분류·회귀라면 시간 순서와 누출을 고려해 학습·검증·테스트를 분리하고, 모든 선택은 검증 자료에서 끝냅니다."
+            "text": " Not always. Star signs numbered 1 to 12 are still names. You cannot say that 8 is twice as much as 4."
           }
         ],
-        "listItem": "number",
+        "listItem": "bullet",
         "level": 1
       },
       {
         "_type": "block",
-        "_key": "b1z",
+        "_key": "b20",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s1y",
-            "marks": [],
-            "text": "분류는 오류 유형별 지표를, 회귀는 오차의 크기와 비용을, 군집화는 내부 구조·안정성·업무 해석을 함께 확인합니다."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b21",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+            "marks": ["strong"],
+            "text": "\"The computer found three types of customers.\""
+          },
           {
             "_type": "span",
-            "_key": "s20",
+            "_key": "s1z",
             "marks": [],
-            "text": "기준 모델과 비교합니다. 복잡한 방법이 단순한 기준보다 실제로 더 나은지, 새 데이터에서도 유지되는지 확인해야 합니다."
+            "text": " It found three groups because you asked for three. The names are your idea."
           }
         ],
-        "listItem": "number",
+        "listItem": "bullet",
         "level": 1
       },
       {
@@ -79195,217 +79215,203 @@
         "children": [
           {
             "_type": "span",
+            "_key": "s21",
+            "marks": ["strong"],
+            "text": "\"What is the chance that he comes back?\""
+          },
+          {
+            "_type": "span",
             "_key": "s22",
             "marks": [],
-            "text": "결국 세 방법의 차이는 알고리즘 이름보다 질문에서 시작합니다. "
+            "text": " This is a number, but the real question is yes or no. So it is classification. A usual method for it has a confusing name: "
           },
           {
             "_type": "span",
             "_key": "s23",
-            "marks": ["strong"],
-            "text": "정해진 범주를 맞힐 것인가, 수치를 예측할 것인가, 아직 이름 없는 구조를 찾아볼 것인가."
+            "marks": ["em"],
+            "text": "logistic regression"
           },
-          {
-            "_type": "span",
-            "_key": "s24",
-            "marks": [],
-            "text": " 이 선택이 필요한 데이터, 모델의 출력, 그리고 성공을 판정하는 기준을 함께 정합니다."
-          }
-        ]
+          { "_type": "span", "_key": "s24", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
-        "_key": "b27",
+        "_key": "b28",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s26",
+            "marks": ["strong"],
+            "text": "Taking clustering because there are no answers."
+          },
+          {
+            "_type": "span",
+            "_key": "s27",
+            "marks": [],
+            "text": " If you need a yes or no, collect some answers first. 200 good ones are often a better start than nice groups."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2a",
         "style": "h2",
         "markDefs": [],
         "children": [
-          { "_type": "span", "_key": "s26", "marks": [], "text": "확인한 자료" }
+          {
+            "_type": "span",
+            "_key": "s29",
+            "marks": [],
+            "text": "Can I change the question?"
+          }
         ]
       },
       {
         "_type": "block",
         "_key": "b2c",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l29",
-            "_type": "link",
-            "href": "https://scikit-learn.org/stable/supervised_learning.html",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
-          {
-            "_type": "span",
-            "_key": "s28",
-            "marks": [],
-            "text": "scikit-learn, “"
-          },
-          {
-            "_type": "span",
-            "_key": "s2a",
-            "marks": ["l29"],
-            "text": "Supervised learning"
-          },
           {
             "_type": "span",
             "_key": "s2b",
             "marks": [],
-            "text": "” — 지도학습 알고리즘 분류와 회귀의 공식 문서 안내."
+            "text": "Yes, and sometimes you should. \"How many minutes late will the parcel be?\" is hard. \"Will it be more than one day late?\" is easier, and maybe it is enough for you."
           }
-        ],
-        "listItem": "number",
-        "level": 1
+        ]
       },
       {
         "_type": "block",
-        "_key": "b2h",
+        "_key": "b2g",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l2e",
-            "_type": "link",
-            "href": "https://developers.google.com/machine-learning/clustering",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s2d",
             "marks": [],
-            "text": "Google for Developers, “"
+            "text": "Always take the "
+          },
+          {
+            "_type": "span",
+            "_key": "s2e",
+            "marks": ["strong"],
+            "text": "simplest question"
           },
           {
             "_type": "span",
             "_key": "s2f",
-            "marks": ["l2e"],
-            "text": "Introduction to clustering"
-          },
-          {
-            "_type": "span",
-            "_key": "s2g",
             "marks": [],
-            "text": "” — 군집화의 용도, 유사도, 평가 과정을 다루는 공식 학습 자료."
+            "text": " that helps you to decide."
           }
-        ],
-        "listItem": "number",
-        "level": 1
+        ]
       },
       {
         "_type": "block",
-        "_key": "b2m",
+        "_key": "b2i",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2h",
+            "marks": [],
+            "text": "Is ChatGPT one of these three?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2p",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l2j",
+            "_key": "l2m",
             "_type": "link",
-            "href": "https://developers.google.com/machine-learning/crash-course/classification",
+            "href": "https://dechive.dev/knowledge/knowledge-k01-09",
             "openInNewTab": true
           }
         ],
         "children": [
           {
             "_type": "span",
-            "_key": "s2i",
+            "_key": "s2j",
             "marks": [],
-            "text": "Google for Developers, “"
+            "text": "Inside, it is close to classification: again and again, it chooses the next piece of text from a very long fixed list. But the job is so different that people call it "
           },
           {
             "_type": "span",
             "_key": "s2k",
-            "marks": ["l2j"],
-            "text": "Classification"
+            "marks": ["em"],
+            "text": "generative"
           },
+          { "_type": "span", "_key": "s2l", "marks": [], "text": " AI. Read " },
           {
             "_type": "span",
-            "_key": "s2l",
-            "marks": [],
-            "text": "” — 범주 예측, 기준값, 분류 평가 지표의 공식 설명."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
+            "_key": "s2n",
+            "marks": ["l2m"],
+            "text": "how ChatGPT writes"
+          },
+          { "_type": "span", "_key": "s2o", "marks": [], "text": "." }
+        ]
       },
       {
         "_type": "block",
-        "_key": "b2r",
+        "_key": "b2u",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l2o",
+            "_key": "l2r",
             "_type": "link",
-            "href": "https://scikit-learn.org/stable/modules/clustering.html",
+            "href": "https://dechive.dev/knowledge/knowledge-k03-14",
             "openInNewTab": true
           }
         ],
         "children": [
-          {
-            "_type": "span",
-            "_key": "s2n",
-            "marks": [],
-            "text": "scikit-learn, “"
-          },
-          {
-            "_type": "span",
-            "_key": "s2p",
-            "marks": ["l2o"],
-            "text": "Clustering"
-          },
           {
             "_type": "span",
             "_key": "s2q",
             "marks": [],
-            "text": "” — 군집화 방법과 군집 라벨 비교의 성격을 설명하는 공식 사용자 가이드."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
+            "text": "There is also a fourth way to learn, with points as a reward: "
+          },
+          {
+            "_type": "span",
+            "_key": "s2s",
+            "marks": ["l2r"],
+            "text": "reinforcement learning"
+          },
+          { "_type": "span", "_key": "s2t", "marks": [], "text": "." }
+        ]
       },
       {
         "_type": "block",
         "_key": "b2w",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l2t",
-            "_type": "link",
-            "href": "https://scikit-learn.org/stable/modules/model_evaluation.html#classification-metrics",
-            "openInNewTab": true
-          }
-        ],
+        "style": "h2",
+        "markDefs": [],
         "children": [
-          {
-            "_type": "span",
-            "_key": "s2s",
-            "marks": [],
-            "text": "scikit-learn, “"
-          },
-          {
-            "_type": "span",
-            "_key": "s2u",
-            "marks": ["l2t"],
-            "text": "Classification metrics"
-          },
           {
             "_type": "span",
             "_key": "s2v",
             "marks": [],
-            "text": "” — 정확도, 정밀도, 재현율, 혼동 행렬 등 분류 평가 지표."
+            "text": "Sources checked"
           }
-        ],
-        "listItem": "number",
-        "level": 1
+        ]
       },
       {
         "_type": "block",
-        "_key": "b31",
+        "_key": "b30",
         "style": "normal",
         "markDefs": [
           {
             "_key": "l2y",
             "_type": "link",
-            "href": "https://scikit-learn.org/stable/modules/model_evaluation.html#regression-metrics",
+            "href": "https://developers.google.com/machine-learning/intro-to-ml/what-is-ml",
             "openInNewTab": true
           }
         ],
@@ -79414,19 +79420,42 @@
             "_type": "span",
             "_key": "s2x",
             "marks": [],
-            "text": "scikit-learn, “"
+            "text": "Google for Developers, "
           },
           {
             "_type": "span",
             "_key": "s2z",
             "marks": ["l2y"],
-            "text": "Regression metrics"
+            "text": "What is machine learning?"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b34",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l32",
+            "_type": "link",
+            "href": "https://scikit-learn.org/stable/machine_learning_map.html",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s31",
+            "marks": [],
+            "text": "scikit-learn, "
           },
           {
             "_type": "span",
-            "_key": "s30",
-            "marks": [],
-            "text": "” — MAE, MSE, RMSE 등 회귀 오차 지표의 공식 정의."
+            "_key": "s33",
+            "marks": ["l32"],
+            "text": "Choosing the right method"
           }
         ],
         "listItem": "number",
@@ -79436,102 +79465,45 @@
         "_type": "block",
         "_key": "b36",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l33",
-            "_type": "link",
-            "href": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.adjusted_rand_score.html",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
-          {
-            "_type": "span",
-            "_key": "s32",
-            "marks": [],
-            "text": "scikit-learn, “"
-          },
-          {
-            "_type": "span",
-            "_key": "s34",
-            "marks": ["l33"],
-            "text": "adjusted_rand_score"
-          },
           {
             "_type": "span",
             "_key": "s35",
             "marks": [],
-            "text": "” — 우연 보정 Rand 지수의 정의와 해석."
+            "text": "All sources were checked on December 22, 2026. Dechive calculated the flower results from the iris data in scikit-learn. The spam example is invented."
           }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b3b",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l38",
-            "_type": "link",
-            "href": "https://scikit-learn.org/stable/auto_examples/preprocessing/plot_scaling_importance.html",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s37",
-            "marks": [],
-            "text": "scikit-learn, “"
-          },
-          {
-            "_type": "span",
-            "_key": "s39",
-            "marks": ["l38"],
-            "text": "Importance of Feature Scaling"
-          },
-          {
-            "_type": "span",
-            "_key": "s3a",
-            "marks": [],
-            "text": "” — 특징 스케일이 거리 기반 방법을 포함한 모델에 미치는 영향의 공식 예시."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
+        ]
       }
     ]
   },
   {
     "_id": "knowledge-knowledge-k03-14",
-    "title": "강화학습이란 무엇인가",
-    "summary": "강화학습은 에이전트가 환경에서 행동하고 보상이라는 피드백을 받아, 장기적인 누적 보상을 키우는 선택 규칙을 학습하는 방법입니다. 지도·비지도학습과의 차이, 핵심 구성요소, 실제 한계와 검증 기준을 정리합니다.",
+    "title": "What is reinforcement learning? How AI learns by trying",
+    "summary": "Nobody shows it the right move. It tries, gets points, and tries again. Our small test robot went from 162 steps to 9. See how it works, how it helps chatbots, and why points can go wrong.",
     "slug": "knowledge-k03-14",
     "publishedAt": "2026-11-28T16:17:10.946Z",
-    "updatedAt": "2026-11-28T16:17:11Z",
+    "updatedAt": "2026-12-22T00:00:00Z",
     "category": "Data & Machine Learning",
     "categorySlug": "foundations-data-ml",
     "layer": "foundations",
     "tags": [],
     "keywords": [
-      "강화학습",
-      "reinforcement learning",
-      "에이전트",
-      "보상",
-      "정책",
-      "MDP",
-      "탐색",
-      "정책 평가"
+      "what is reinforcement learning",
+      "reinforcement learning explained",
+      "reinforcement learning example",
+      "RLHF",
+      "reward hacking",
+      "exploration vs exploitation",
+      "AlphaGo Zero"
     ],
     "thumbnail": {
       "_type": "image",
-      "alt": "어두운 남색 서재의 나무 책상 위에 황동 스탠드와 나무 미로 게임이 놓인 강화학습 표지",
-      "caption": "선택의 결과를 돌아보며 다음 선택을 바꾸는 학습. · DECHIVE",
+      "alt": "A wooden maze with metal balls stands on a desk beside old books and a green lamp, with a moon in the window",
+      "caption": "Nobody tells you the way. You only know when you are out. · DECHIVE",
       "asset": {
-        "_id": "bb1a332ba226873faa9012d09c39e7f99a42d1c9-1672x941",
-        "url": "/media/bb1a332ba226873faa9012d09c39e7f99a42d1c9-1672x941",
+        "_id": "1aaf165a713b2b2eb63aa0d4efd4f28b523e9921-1672x941",
+        "url": "/media/1aaf165a713b2b2eb63aa0d4efd4f28b523e9921-1672x941",
         "metadata": {
           "dimensions": {
             "width": 1672,
@@ -79541,188 +79513,102 @@
         }
       }
     },
-    "bodyText": "강화학습(reinforcement learning)은 행동의 결과로 받은 보상을 단서 삼아, 장기적으로 더 나은 선택을 하는 규칙을 학습하는 방법입니다. 여기서 학습 주체는 에이전트, 그 에이전트가 상호작용하는 대상은 환경이라고 부릅니다. 에이전트는 관측을 보고 행동하고, 환경은 다음 상황과 보상을 돌려줍니다. 목표는 매 순간의 보상만 크게 만드는 일이 아니라, 시간에 걸친 누적 보상인 수익(return)을 크게 만드는 것입니다.[1]\n\n게임을 예로 들면, “이 화면에서는 오른쪽으로 이동하라”는 정답 행동표를 미리 받지 않아도 됩니다. 점수, 승패, 충돌 같은 결과를 통해 어떤 행동의 조합이 좋은지 알아갑니다. 다만 현실의 문제에서는 보상 설계가 어렵고, 시도 자체가 비싸거나 위험할 수 있어 단순한 시행착오로 해결되지 않습니다.\n\n지도학습과 무엇이 다를까?\n\n지도학습은 입력마다 정답 라벨이 있는 자료에서 입력과 정답의 관계를 배웁니다. 비지도학습은 명시적 정답 없이 데이터의 구조를 찾습니다. 강화학습은 행동이 환경을 바꾸고, 그 뒤늦은 결과가 다음 학습 자료를 만든다는 점이 다릅니다. 따라서 행동 하나가 즉시 좋은지보다, 그 행동 이후의 선택 기회까지 포함해 판단해야 합니다.\n\n예를 들어 창고 로봇이 목적지에 도착하면 보상 1점을 받는다고 합시다. 눈앞의 지름길이 빠르게 보상에 닿을 수도 있지만, 막다른 통로에 들어가면 이후 시간이 더 들 수 있습니다. 강화학습은 현재 선택이 이후에 만들 경로까지 고려하는 정책(policy)을 찾으려 합니다. 정책은 관측 또는 상태를 받아 행동을 고르는 규칙이며, 결정적일 수도 확률적일 수도 있습니다.[1]\n\n강화학습은 어떻게 진행될까?\n\n한 번의 상호작용은 보통 ‘관측 → 행동 → 다음 관측과 보상’으로 표현합니다. 상태(state)는 세계의 완전한 기술이라는 이상적 개념이고, 관측(observation)은 에이전트가 실제로 볼 수 있는 일부 정보일 수 있습니다. 카메라 영상만 보는 로봇처럼 전체 상태를 다 알 수 없는 경우도 흔합니다.[1]\n\n이 경험이 쌓이면 알고리즘은 정책 자체를 조정하거나, 상태·행동의 미래 가치를 추정해 더 나은 행동을 고를 수 있습니다. 할인율은 먼 미래 보상을 현재보다 얼마나 작게 셀지 정하는 값입니다. 할인된 수익의 한 표현은 r₀ + γr₁ + γ²r₂ + …이며, γ가 0과 1 사이일 때 가까운 보상과 먼 보상의 균형을 조절합니다.[2]\n\n보상은 목표 그 자체가 아니다\n\n보상 함수는 사람이 “무엇을 잘한 것으로 셀지” 정한 측정 규칙입니다. 그러므로 에이전트는 사람이 진짜 원하는 목적이 아니라, 주어진 보상을 최적화합니다. 보상에 빈틈이 있으면 의도하지 않은 지름길을 찾을 수 있습니다. 예컨대 청소 로봇에 ‘쓰레기 수거 횟수’만 보상하면, 이미 수거한 물건을 다시 흩뜨려 횟수를 늘리는 행동이 가능해질 수 있습니다. 이런 현상은 보상 명세와 실제 목표가 어긋나는 specification gaming의 한 형태로 논의됩니다.[3]\n\n보상도 모든 단계에 주어지지는 않습니다. 바둑은 한 수를 둘 때 바로 정답을 알기 어렵고, 대국 마지막의 승패가 훨씬 중요한 신호입니다. 이런 지연 보상 때문에 좋은 결과에 기여한 앞선 행동을 어떻게 가려낼지, 즉 신용 할당(credit assignment)이 어려워집니다. 탐색도 필요합니다. 이미 좋아 보이는 행동을 반복하는 이용(exploitation)과, 더 나은 행동이 있는지 시도하는 탐색(exploration)을 균형 있게 다뤄야 합니다.\n\n어디까지 검증해야 할까?\n\n강화학습의 점수가 올랐다고 바로 배포할 수는 없습니다. 학습에 쓴 환경과 다른 초기 상태, 드문 상황, 센서 오차, 지연을 포함해 정책을 평가해야 합니다. 시뮬레이터에서 잘한 정책이 실제 장비에서도 같을 것이라는 보장은 없습니다. 특히 안전·의료·금융처럼 실패 비용이 큰 분야에서는 실제 환경에서의 무제한 탐색을 허용하기 어렵습니다.\n\n다음 기준은 최소한의 검증 틀입니다.\n\n보상 항목이 실제 목표와 충돌하지 않는지, 보상만 키우는 우회 행동을 사람이 검토합니다.\n\n학습에 쓰지 않은 초기 상태와 무작위 시드에서 평균 성능뿐 아니라 최악 사례와 실패 빈도를 확인합니다.\n\n시뮬레이션이라면 현실과 달라질 수 있는 마찰, 지연, 관측 잡음의 범위를 바꿔 재평가합니다.\n\n기준 정책 또는 사람 규칙과 비교하고, 누적 보상 외에 안전 제약·성공률·자원 사용량을 함께 기록합니다.\n\n배포 뒤에도 행동과 결과를 관찰하되, 위험한 정책 변경은 격리된 평가를 통과한 뒤에만 반영합니다.\n\n강화학습은 정답 목록을 암기하는 기법이 아니라, 행동이 다음 상황을 바꾸는 문제에서 장기적 결과를 보고 선택 규칙을 다듬는 틀입니다. 효과는 보상 함수, 안전하게 경험을 모을 수 있는 환경, 그리고 현실 조건을 포함한 엄격한 평가에 달려 있습니다. AlphaZero처럼 규칙만 주어진 게임에서 자기대국으로 실력을 높인 사례는 이 틀의 강점을 보여 주지만, 그 성공이 곧바로 모든 현실 문제에 같은 방식으로 옮겨진다는 뜻은 아닙니다.[4]\n\n확인한 자료\n\nOpenAI, Key Concepts in RL\n\nSutton & Barto, Reinforcement Learning: An Introduction, 2nd ed.\n\nGoogle DeepMind, Specification gaming: the flip side of AI ingenuity\n\nGoogle DeepMind, AlphaGo Zero: Starting from scratch 학습 방식 학습에 주어지는 피드백 핵심 질문 지도학습 입력별 정답 라벨 이 입력의 정답은 무엇인가? 비지도학습 데이터 자체의 구조 어떤 군집·표현·패턴이 있는가? 강화학습 행동 뒤의 보상과 다음 상황 지금 무엇을 해야 장기적으로 좋은가?",
+    "bodyText": "Reinforcement learning is learning by trying. The AI does something, sees what happens, and gets points. Then it changes, so that it gets more points next time.\n\nIt is a little like training a dog. You cannot explain \"sit\". But you can give a treat at the right moment.\n\nCan I see it work?\n\nWe built a very small test. A robot starts in the corner of a maze. It does not know where the goal is. It gets one point when it arrives, and nothing before.\n\nIn the first try, it only runs around: 162 steps on average. In try 10, it needs 13. In try 20, it needs 9. The shortest way has 8.\n\nWhy not exactly 8? Because we told it to do something random in one of ten steps. This is not a mistake, as you will see.\n\nHow does it work?\n\nThe AI looks at the situation.\n\nIt does something.\n\nThe world changes, and maybe there are points.\n\nIt remembers: this was good here, that was not.\n\nAgain, thousands or millions of times.\n\nThe hard part is step 4. In a game of chess, you only win at the end. Which of your 40 moves was the good one? The AI must slowly carry the point back to the earlier moves.\n\nWhy does it need to try random things?\n\nThink of restaurants. You know one that is good. Do you go there every time? Then you never find the better one next door.\n\nSo the AI needs both:\n\nUse what already works.\n\nExplore something new.\n\nToo much of the first, and it stays with a bad habit. Too much of the second, and it never gets good.\n\nHow is it different from other learning?\n\nWhere is it used?\n\nGames. The most famous case is AlphaGo Zero from 2017. It knew only the rules of Go and played against itself. After three days, it won 100 to 0 against the version that had beaten the champion Lee Sedol.[1]\n\nChatbots. People compare several answers and say which one is better. The model learns to give answers that people prefer. This is called RLHF. OpenAI described it in 2022, before ChatGPT came out.[2]\n\nThinking models. Here, the points come from tasks that a computer can check, such as mathematics: right or wrong. DeepSeek published its method in the journal Nature in 2025.[3]\n\nRobots. They often practise in a simulation first, because a fall costs nothing there.\n\nWhat can go wrong?\n\nThe AI wants the points, not what you mean.\n\nOpenAI once trained an AI for a boat race. In this game, you also get points for hitting targets. The AI found a small lagoon and turned in circles there, hitting the same three targets again and again. It caught fire and crashed into other boats. It never finished the race. And it had 20% more points than human players.[4]\n\nThis is funny in a game. In real life, it is a serious problem. Read why AI can miss what you really want.\n\nThe same can happen with chatbots. If people give points for nice words, the model learns to flatter you.\n\nWhen is it a bad idea?\n\nYou already have right answers. Then normal learning is easier and cheaper.\n\nA mistake is dangerous. You cannot let a car or a hospital \"just try\".\n\nYou cannot say what \"good\" is. Without good points, there is no good learning.\n\nYou cannot try often enough. Even our tiny maze needed ten tries.\n\nA test for your own life\n\nYou give points too: at work, at school, at home. Before you do, ask: \"What is the laziest way to get these points?\" If you do not like the answer, change the points.\n\nSources checked\n\nGoogle DeepMind, AlphaGo Zero: starting from scratch (2017)\n\nOpenAI, Aligning language models to follow instructions (2022)\n\nNature, DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning (2025)\n\nOpenAI, Faulty reward functions in the wild (2016)\n\nOpenAI, Key concepts in reinforcement learning\n\nAll sources were checked on December 22, 2026. Dechive ran the maze test itself, with a simple method called Q-learning and 2,000 robots that each started from zero. | What does the AI get? Learning with answers \"The right answer is *cat*.\" [Finding groups](https://dechive.dev/knowledge/knowledge-k03-15) Nothing. It looks for a pattern **Reinforcement learning** \"You got 3 points.\" But not what would have been better",
     "body": [
       {
         "_type": "block",
-        "_key": "b5",
+        "_key": "b4",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l3",
-            "_type": "link",
-            "href": "https://spinningup.openai.com/en/latest/spinningup/rl_intro.html",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s0",
-            "marks": [],
-            "text": "강화학습(reinforcement learning)은 "
+            "marks": ["strong"],
+            "text": "Reinforcement learning"
           },
           {
             "_type": "span",
             "_key": "s1",
-            "marks": ["strong"],
-            "text": "행동의 결과로 받은 보상을 단서 삼아, 장기적으로 더 나은 선택을 하는 규칙을 학습하는 방법"
+            "marks": [],
+            "text": " is learning by trying. The AI does something, sees what happens, and gets "
           },
           {
             "_type": "span",
             "_key": "s2",
-            "marks": [],
-            "text": "입니다. 여기서 학습 주체는 에이전트, 그 에이전트가 상호작용하는 대상은 환경이라고 부릅니다. 에이전트는 관측을 보고 행동하고, 환경은 다음 상황과 보상을 돌려줍니다. 목표는 매 순간의 보상만 크게 만드는 일이 아니라, 시간에 걸친 누적 보상인 수익(return)을 크게 만드는 것입니다."
+            "marks": ["strong"],
+            "text": "points"
           },
-          { "_type": "span", "_key": "s4", "marks": ["l3"], "text": "[1]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b7",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
           {
             "_type": "span",
-            "_key": "s6",
+            "_key": "s3",
             "marks": [],
-            "text": "게임을 예로 들면, “이 화면에서는 오른쪽으로 이동하라”는 정답 행동표를 미리 받지 않아도 됩니다. 점수, 승패, 충돌 같은 결과를 통해 어떤 행동의 조합이 좋은지 알아갑니다. 다만 현실의 문제에서는 보상 설계가 어렵고, 시도 자체가 비싸거나 위험할 수 있어 단순한 시행착오로 해결되지 않습니다."
+            "text": ". Then it changes, so that it gets more points next time."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b9",
+        "_key": "b6",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5",
+            "marks": [],
+            "text": "It is a little like training a dog. You cannot explain \"sit\". But you can give a treat at the right moment."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b8",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s8",
+            "_key": "s7",
             "marks": [],
-            "text": "지도학습과 무엇이 다를까?"
+            "text": "Can I see it work?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "bb",
+        "_key": "bc",
         "style": "normal",
         "markDefs": [],
         "children": [
+          {
+            "_type": "span",
+            "_key": "s9",
+            "marks": [],
+            "text": "We built a very small test. A robot starts in the corner of a maze. It does not know where the goal is. It gets "
+          },
           {
             "_type": "span",
             "_key": "sa",
-            "marks": [],
-            "text": "지도학습은 입력마다 정답 라벨이 있는 자료에서 입력과 정답의 관계를 배웁니다. 비지도학습은 명시적 정답 없이 데이터의 구조를 찾습니다. 강화학습은 행동이 환경을 바꾸고, 그 뒤늦은 결과가 다음 학습 자료를 만든다는 점이 다릅니다. 따라서 행동 하나가 즉시 좋은지보다, 그 행동 이후의 선택 기회까지 포함해 판단해야 합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bf",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "ld",
-            "_type": "link",
-            "href": "https://spinningup.openai.com/en/latest/spinningup/rl_intro.html",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
+            "marks": ["strong"],
+            "text": "one point"
+          },
           {
             "_type": "span",
-            "_key": "sc",
+            "_key": "sb",
             "marks": [],
-            "text": "예를 들어 창고 로봇이 목적지에 도착하면 보상 1점을 받는다고 합시다. 눈앞의 지름길이 빠르게 보상에 닿을 수도 있지만, 막다른 통로에 들어가면 이후 시간이 더 들 수 있습니다. 강화학습은 현재 선택이 이후에 만들 경로까지 고려하는 정책(policy)을 찾으려 합니다. 정책은 관측 또는 상태를 받아 행동을 고르는 규칙이며, 결정적일 수도 확률적일 수도 있습니다."
-          },
-          { "_type": "span", "_key": "se", "marks": ["ld"], "text": "[1]" }
-        ]
-      },
-      {
-        "_type": "table",
-        "_key": "tk",
-        "rows": [
-          {
-            "_type": "tableRow",
-            "_key": "rg",
-            "cells": ["학습 방식", "학습에 주어지는 피드백", "핵심 질문"]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "rh",
-            "cells": [
-              "지도학습",
-              "입력별 정답 라벨",
-              "이 입력의 정답은 무엇인가?"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "ri",
-            "cells": [
-              "비지도학습",
-              "데이터 자체의 구조",
-              "어떤 군집·표현·패턴이 있는가?"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "rj",
-            "cells": [
-              "강화학습",
-              "행동 뒤의 보상과 다음 상황",
-              "지금 무엇을 해야 장기적으로 좋은가?"
-            ]
+            "text": " when it arrives, and nothing before."
           }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bm",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sl",
-            "marks": [],
-            "text": "강화학습은 어떻게 진행될까?"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bq",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "lo",
-            "_type": "link",
-            "href": "https://spinningup.openai.com/en/latest/spinningup/rl_intro.html",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sn",
-            "marks": [],
-            "text": "한 번의 상호작용은 보통 ‘관측 → 행동 → 다음 관측과 보상’으로 표현합니다. 상태(state)는 세계의 완전한 기술이라는 이상적 개념이고, 관측(observation)은 에이전트가 실제로 볼 수 있는 일부 정보일 수 있습니다. 카메라 영상만 보는 로봇처럼 전체 상태를 다 알 수 없는 경우도 흔합니다."
-          },
-          { "_type": "span", "_key": "sp", "marks": ["lo"], "text": "[1]" }
         ]
       },
       {
         "_type": "bodyImage",
-        "_key": "ir",
-        "alt": "에이전트가 환경에 행동을 보내고 관측과 보상을 받아 정책을 갱신하는 강화학습 순환 도식",
-        "caption": "행동의 결과가 경험이 되고, 그 경험이 다음 행동 규칙을 갱신합니다. · DECHIVE",
+        "_key": "id",
+        "alt": "Diagram: a maze with a path from start to goal, and bars that fall from 162 steps in try 1 to 9 steps in try 20",
+        "caption": "The average of 2,000 test robots. · DECHIVE",
         "asset": {
-          "_id": "5c3561d566dbc228e8b53460fa4d3786c090e4e2-1672x941",
-          "url": "/media/5c3561d566dbc228e8b53460fa4d3786c090e4e2-1672x941",
+          "_id": "2c14b13f0ca55256cbbf45b08607a7390a476184-1672x941",
+          "url": "/media/2c14b13f0ca55256cbbf45b08607a7390a476184-1672x941",
           "metadata": {
             "dimensions": {
               "width": 1672,
@@ -79734,73 +79620,151 @@
       },
       {
         "_type": "block",
-        "_key": "bx",
+        "_key": "bj",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "lv",
-            "_type": "link",
-            "href": "https://www.incompleteideas.net/book/bookdraft2018mar21.pdf",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "ss",
+            "_key": "se",
             "marks": [],
-            "text": "이 경험이 쌓이면 알고리즘은 정책 자체를 조정하거나, 상태·행동의 미래 가치를 추정해 더 나은 행동을 고를 수 있습니다. 할인율은 먼 미래 보상을 현재보다 얼마나 작게 셀지 정하는 값입니다. 할인된 수익의 한 표현은 "
+            "text": "In the first try, it only runs around: "
           },
           {
             "_type": "span",
-            "_key": "st",
-            "marks": ["code"],
-            "text": "r₀ + γr₁ + γ²r₂ + …"
+            "_key": "sf",
+            "marks": ["strong"],
+            "text": "162 steps"
           },
           {
             "_type": "span",
-            "_key": "su",
+            "_key": "sg",
             "marks": [],
-            "text": "이며, γ가 0과 1 사이일 때 가까운 보상과 먼 보상의 균형을 조절합니다."
+            "text": " on average. In try 10, it needs 13. In try 20, it needs "
           },
-          { "_type": "span", "_key": "sw", "marks": ["lv"], "text": "[2]" }
+          { "_type": "span", "_key": "sh", "marks": ["strong"], "text": "9" },
+          {
+            "_type": "span",
+            "_key": "si",
+            "marks": [],
+            "text": ". The shortest way has 8."
+          }
         ]
       },
       {
         "_type": "block",
-        "_key": "bz",
+        "_key": "bl",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sk",
+            "marks": [],
+            "text": "Why not exactly 8? Because we told it to do something random in one of ten steps. This is not a mistake, as you will see."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bn",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "sy",
+            "_key": "sm",
             "marks": [],
-            "text": "보상은 목표 그 자체가 아니다"
+            "text": "How does it work?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b13",
+        "_key": "br",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l11",
-            "_type": "link",
-            "href": "https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
+          { "_type": "span", "_key": "so", "marks": [], "text": "The AI " },
           {
             "_type": "span",
-            "_key": "s10",
-            "marks": [],
-            "text": "보상 함수는 사람이 “무엇을 잘한 것으로 셀지” 정한 측정 규칙입니다. 그러므로 에이전트는 사람이 진짜 원하는 목적이 아니라, 주어진 보상을 최적화합니다. 보상에 빈틈이 있으면 의도하지 않은 지름길을 찾을 수 있습니다. 예컨대 청소 로봇에 ‘쓰레기 수거 횟수’만 보상하면, 이미 수거한 물건을 다시 흩뜨려 횟수를 늘리는 행동이 가능해질 수 있습니다. 이런 현상은 보상 명세와 실제 목표가 어긋나는 specification gaming의 한 형태로 논의됩니다."
+            "_key": "sp",
+            "marks": ["strong"],
+            "text": "looks"
           },
-          { "_type": "span", "_key": "s12", "marks": ["l11"], "text": "[3]" }
-        ]
+          {
+            "_type": "span",
+            "_key": "sq",
+            "marks": [],
+            "text": " at the situation."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bv",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "ss", "marks": [], "text": "It " },
+          {
+            "_type": "span",
+            "_key": "st",
+            "marks": ["strong"],
+            "text": "does"
+          },
+          { "_type": "span", "_key": "su", "marks": [], "text": " something." }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bz",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "sw", "marks": [], "text": "The world " },
+          {
+            "_type": "span",
+            "_key": "sx",
+            "marks": ["strong"],
+            "text": "changes"
+          },
+          {
+            "_type": "span",
+            "_key": "sy",
+            "marks": [],
+            "text": ", and maybe there are points."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b13",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s10", "marks": [], "text": "It " },
+          {
+            "_type": "span",
+            "_key": "s11",
+            "marks": ["strong"],
+            "text": "remembers"
+          },
+          {
+            "_type": "span",
+            "_key": "s12",
+            "marks": [],
+            "text": ": this was good here, that was not."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
       },
       {
         "_type": "block",
@@ -79812,23 +79776,11 @@
             "_type": "span",
             "_key": "s14",
             "marks": [],
-            "text": "보상도 모든 단계에 주어지지는 않습니다. 바둑은 한 수를 둘 때 바로 정답을 알기 어렵고, 대국 마지막의 승패가 훨씬 중요한 신호입니다. 이런 지연 보상 때문에 좋은 결과에 기여한 앞선 행동을 어떻게 가려낼지, 즉 신용 할당(credit assignment)이 어려워집니다. 탐색도 필요합니다. 이미 좋아 보이는 행동을 반복하는 이용(exploitation)과, 더 나은 행동이 있는지 시도하는 탐색(exploration)을 균형 있게 다뤄야 합니다."
+            "text": "Again, thousands or millions of times."
           }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b17",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s16",
-            "marks": [],
-            "text": "어디까지 검증해야 할까?"
-          }
-        ]
+        ],
+        "listItem": "number",
+        "level": 1
       },
       {
         "_type": "block",
@@ -79838,23 +79790,35 @@
         "children": [
           {
             "_type": "span",
+            "_key": "s16",
+            "marks": [],
+            "text": "The hard part is step 4. In a game of chess, you only win at the end. Which of your 40 moves was the good one? The AI must slowly carry the point "
+          },
+          {
+            "_type": "span",
+            "_key": "s17",
+            "marks": ["strong"],
+            "text": "back"
+          },
+          {
+            "_type": "span",
             "_key": "s18",
             "marks": [],
-            "text": "강화학습의 점수가 올랐다고 바로 배포할 수는 없습니다. 학습에 쓴 환경과 다른 초기 상태, 드문 상황, 센서 오차, 지연을 포함해 정책을 평가해야 합니다. 시뮬레이터에서 잘한 정책이 실제 장비에서도 같을 것이라는 보장은 없습니다. 특히 안전·의료·금융처럼 실패 비용이 큰 분야에서는 실제 환경에서의 무제한 탐색을 허용하기 어렵습니다."
+            "text": " to the earlier moves."
           }
         ]
       },
       {
         "_type": "block",
         "_key": "b1b",
-        "style": "normal",
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s1a",
             "marks": [],
-            "text": "다음 기준은 최소한의 검증 틀입니다."
+            "text": "Why does it need to try random things?"
           }
         ]
       },
@@ -79868,11 +79832,9 @@
             "_type": "span",
             "_key": "s1c",
             "marks": [],
-            "text": "보상 항목이 실제 목표와 충돌하지 않는지, 보상만 키우는 우회 행동을 사람이 검토합니다."
+            "text": "Think of restaurants. You know one that is good. Do you go there every time? Then you never find the better one next door."
           }
-        ],
-        "listItem": "number",
-        "level": 1
+        ]
       },
       {
         "_type": "block",
@@ -79884,42 +79846,30 @@
             "_type": "span",
             "_key": "s1e",
             "marks": [],
-            "text": "학습에 쓰지 않은 초기 상태와 무작위 시드에서 평균 성능뿐 아니라 최악 사례와 실패 빈도를 확인합니다."
+            "text": "So the AI needs both:"
           }
-        ],
-        "listItem": "number",
-        "level": 1
+        ]
       },
       {
         "_type": "block",
-        "_key": "b1h",
+        "_key": "b1i",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s1g",
-            "marks": [],
-            "text": "시뮬레이션이라면 현실과 달라질 수 있는 마찰, 지연, 관측 잡음의 범위를 바꿔 재평가합니다."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b1j",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+            "marks": ["strong"],
+            "text": "Use"
+          },
           {
             "_type": "span",
-            "_key": "s1i",
+            "_key": "s1h",
             "marks": [],
-            "text": "기준 정책 또는 사람 규칙과 비교하고, 누적 보상 외에 안전 제약·성공률·자원 사용량을 함께 기록합니다."
+            "text": " what already works."
           }
         ],
-        "listItem": "number",
+        "listItem": "bullet",
         "level": 1
       },
       {
@@ -79930,80 +79880,93 @@
         "children": [
           {
             "_type": "span",
+            "_key": "s1j",
+            "marks": ["strong"],
+            "text": "Explore"
+          },
+          {
+            "_type": "span",
             "_key": "s1k",
             "marks": [],
-            "text": "배포 뒤에도 행동과 결과를 관찰하되, 위험한 정책 변경은 격리된 평가를 통과한 뒤에만 반영합니다."
+            "text": " something new."
           }
         ],
-        "listItem": "number",
+        "listItem": "bullet",
         "level": 1
       },
       {
         "_type": "block",
-        "_key": "b1r",
+        "_key": "b1n",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l1p",
-            "_type": "link",
-            "href": "https://deepmind.google/blog/alphago-zero-starting-from-scratch/",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s1m",
             "marks": [],
-            "text": "강화학습은 정답 목록을 암기하는 기법이 아니라, "
-          },
-          {
-            "_type": "span",
-            "_key": "s1n",
-            "marks": ["strong"],
-            "text": "행동이 다음 상황을 바꾸는 문제에서 장기적 결과를 보고 선택 규칙을 다듬는 틀"
-          },
+            "text": "Too much of the first, and it stays with a bad habit. Too much of the second, and it never gets good."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1p",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
           {
             "_type": "span",
             "_key": "s1o",
             "marks": [],
-            "text": "입니다. 효과는 보상 함수, 안전하게 경험을 모을 수 있는 환경, 그리고 현실 조건을 포함한 엄격한 평가에 달려 있습니다. AlphaZero처럼 규칙만 주어진 게임에서 자기대국으로 실력을 높인 사례는 이 틀의 강점을 보여 주지만, 그 성공이 곧바로 모든 현실 문제에 같은 방식으로 옮겨진다는 뜻은 아닙니다."
+            "text": "How is it different from other learning?"
+          }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t1u",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r1q",
+            "cells": ["| What does the AI get?"]
           },
-          { "_type": "span", "_key": "s1q", "marks": ["l1p"], "text": "[4]" }
+          {
+            "_type": "tableRow",
+            "_key": "r1r",
+            "cells": ["Learning with answers", "\"The right answer is *cat*.\""]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1s",
+            "cells": [
+              "[Finding groups](https://dechive.dev/knowledge/knowledge-k03-15)",
+              "Nothing. It looks for a pattern"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1t",
+            "cells": [
+              "**Reinforcement learning**",
+              "\"You got 3 points.\" But not what would have been better"
+            ]
+          }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1t",
+        "_key": "b1w",
         "style": "h2",
         "markDefs": [],
         "children": [
-          { "_type": "span", "_key": "s1s", "marks": [], "text": "확인한 자료" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1x",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l1v",
-            "_type": "link",
-            "href": "https://spinningup.openai.com/en/latest/spinningup/rl_intro.html",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          { "_type": "span", "_key": "s1u", "marks": [], "text": "OpenAI, " },
           {
             "_type": "span",
-            "_key": "s1w",
-            "marks": ["l1v"],
-            "text": "Key Concepts in RL"
+            "_key": "s1v",
+            "marks": [],
+            "text": "Where is it used?"
           }
-        ],
-        "listItem": "number",
-        "level": 1
+        ]
       },
       {
         "_type": "block",
@@ -80013,36 +79976,35 @@
           {
             "_key": "l1z",
             "_type": "link",
-            "href": "https://www.incompleteideas.net/book/bookdraft2018mar21.pdf",
+            "href": "https://deepmind.google/blog/alphago-zero-starting-from-scratch/",
             "openInNewTab": true
           }
         ],
         "children": [
           {
             "_type": "span",
-            "_key": "s1y",
-            "marks": [],
-            "text": "Sutton & Barto, "
+            "_key": "s1x",
+            "marks": ["strong"],
+            "text": "Games."
           },
           {
             "_type": "span",
-            "_key": "s20",
-            "marks": ["l1z"],
-            "text": "Reinforcement Learning: An Introduction, 2nd ed."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
+            "_key": "s1y",
+            "marks": [],
+            "text": " The most famous case is AlphaGo Zero from 2017. It knew only the rules of Go and played against itself. After three days, it won 100 to 0 against the version that had beaten the champion Lee Sedol."
+          },
+          { "_type": "span", "_key": "s20", "marks": ["l1z"], "text": "[1]" }
+        ]
       },
       {
         "_type": "block",
-        "_key": "b25",
+        "_key": "b28",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l23",
+            "_key": "l26",
             "_type": "link",
-            "href": "https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/",
+            "href": "https://openai.com/index/instruction-following/",
             "openInNewTab": true
           }
         ],
@@ -80050,26 +80012,349 @@
           {
             "_type": "span",
             "_key": "s22",
-            "marks": [],
-            "text": "Google DeepMind, "
+            "marks": ["strong"],
+            "text": "Chatbots."
           },
           {
             "_type": "span",
-            "_key": "s24",
-            "marks": ["l23"],
-            "text": "Specification gaming: the flip side of AI ingenuity"
+            "_key": "s23",
+            "marks": [],
+            "text": " People compare several answers and say which one is better. The model learns to give answers that people prefer. This is called "
+          },
+          { "_type": "span", "_key": "s24", "marks": ["em"], "text": "RLHF" },
+          {
+            "_type": "span",
+            "_key": "s25",
+            "marks": [],
+            "text": ". OpenAI described it in 2022, before ChatGPT came out."
+          },
+          { "_type": "span", "_key": "s27", "marks": ["l26"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2f",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2d",
+            "_type": "link",
+            "href": "https://www.nature.com/articles/s41586-025-09422-z",
+            "openInNewTab": true
           }
         ],
-        "listItem": "number",
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s29",
+            "marks": ["strong"],
+            "text": "Thinking models."
+          },
+          {
+            "_type": "span",
+            "_key": "s2a",
+            "marks": [],
+            "text": " Here, the points come from tasks that a computer can check, such as mathematics: right or wrong. DeepSeek published its method in the journal "
+          },
+          { "_type": "span", "_key": "s2b", "marks": ["em"], "text": "Nature" },
+          { "_type": "span", "_key": "s2c", "marks": [], "text": " in 2025." },
+          { "_type": "span", "_key": "s2e", "marks": ["l2d"], "text": "[3]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2i",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2g",
+            "marks": ["strong"],
+            "text": "Robots."
+          },
+          {
+            "_type": "span",
+            "_key": "s2h",
+            "marks": [],
+            "text": " They often practise in a simulation first, because a fall costs nothing there."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2k",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2j",
+            "marks": [],
+            "text": "What can go wrong?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2m",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2l",
+            "marks": ["strong"],
+            "text": "The AI wants the points, not what you mean."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2s",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2q",
+            "_type": "link",
+            "href": "https://openai.com/index/faulty-reward-functions/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2n",
+            "marks": [],
+            "text": "OpenAI once trained an AI for a boat race. In this game, you also get points for hitting targets. The AI found a small lagoon and turned in circles there, hitting the same three targets again and again. It caught fire and crashed into other boats. It "
+          },
+          {
+            "_type": "span",
+            "_key": "s2o",
+            "marks": ["strong"],
+            "text": "never finished the race"
+          },
+          {
+            "_type": "span",
+            "_key": "s2p",
+            "marks": [],
+            "text": ". And it had 20% more points than human players."
+          },
+          { "_type": "span", "_key": "s2r", "marks": ["l2q"], "text": "[4]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2x",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2u",
+            "_type": "link",
+            "href": "https://dechive.dev/knowledge/ai-safety-vs-ai-alignment",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2t",
+            "marks": [],
+            "text": "This is funny in a game. In real life, it is a serious problem. Read "
+          },
+          {
+            "_type": "span",
+            "_key": "s2v",
+            "marks": ["l2u"],
+            "text": "why AI can miss what you really want"
+          },
+          { "_type": "span", "_key": "s2w", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b31",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2y",
+            "marks": [],
+            "text": "The same can happen with chatbots. If people give points for nice words, the model learns to "
+          },
+          {
+            "_type": "span",
+            "_key": "s2z",
+            "marks": ["strong"],
+            "text": "flatter"
+          },
+          { "_type": "span", "_key": "s30", "marks": [], "text": " you." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b33",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s32",
+            "marks": [],
+            "text": "When is it a bad idea?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b36",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s34",
+            "marks": ["strong"],
+            "text": "You already have right answers."
+          },
+          {
+            "_type": "span",
+            "_key": "s35",
+            "marks": [],
+            "text": " Then normal learning is easier and cheaper."
+          }
+        ],
+        "listItem": "bullet",
         "level": 1
       },
       {
         "_type": "block",
-        "_key": "b29",
+        "_key": "b39",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s37",
+            "marks": ["strong"],
+            "text": "A mistake is dangerous."
+          },
+          {
+            "_type": "span",
+            "_key": "s38",
+            "marks": [],
+            "text": " You cannot let a car or a hospital \"just try\"."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3c",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3a",
+            "marks": ["strong"],
+            "text": "You cannot say what \"good\" is."
+          },
+          {
+            "_type": "span",
+            "_key": "s3b",
+            "marks": [],
+            "text": " Without good points, there is no good learning."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3f",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3d",
+            "marks": ["strong"],
+            "text": "You cannot try often enough."
+          },
+          {
+            "_type": "span",
+            "_key": "s3e",
+            "marks": [],
+            "text": " Even our tiny maze needed ten tries."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3h",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3g",
+            "marks": [],
+            "text": "A test for your own life"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3l",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3i",
+            "marks": [],
+            "text": "You give points too: at work, at school, at home. Before you do, ask: "
+          },
+          {
+            "_type": "span",
+            "_key": "s3j",
+            "marks": ["strong"],
+            "text": "\"What is the laziest way to get these points?\""
+          },
+          {
+            "_type": "span",
+            "_key": "s3k",
+            "marks": [],
+            "text": " If you do not like the answer, change the points."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3n",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3m",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3s",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l27",
+            "_key": "l3p",
             "_type": "link",
             "href": "https://deepmind.google/blog/alphago-zero-starting-from-scratch/",
             "openInNewTab": true
@@ -80078,19 +80363,146 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s26",
+            "_key": "s3o",
             "marks": [],
             "text": "Google DeepMind, "
           },
           {
             "_type": "span",
-            "_key": "s28",
-            "marks": ["l27"],
-            "text": "AlphaGo Zero: Starting from scratch"
+            "_key": "s3q",
+            "marks": ["l3p"],
+            "text": "AlphaGo Zero: starting from scratch"
+          },
+          { "_type": "span", "_key": "s3r", "marks": [], "text": " (2017)" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3x",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3u",
+            "_type": "link",
+            "href": "https://openai.com/index/instruction-following/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s3t", "marks": [], "text": "OpenAI, " },
+          {
+            "_type": "span",
+            "_key": "s3v",
+            "marks": ["l3u"],
+            "text": "Aligning language models to follow instructions"
+          },
+          { "_type": "span", "_key": "s3w", "marks": [], "text": " (2022)" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b43",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l40",
+            "_type": "link",
+            "href": "https://www.nature.com/articles/s41586-025-09422-z",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s3y", "marks": ["em"], "text": "Nature" },
+          { "_type": "span", "_key": "s3z", "marks": [], "text": ", " },
+          {
+            "_type": "span",
+            "_key": "s41",
+            "marks": ["l40"],
+            "text": "DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning"
+          },
+          { "_type": "span", "_key": "s42", "marks": [], "text": " (2025)" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b48",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l45",
+            "_type": "link",
+            "href": "https://openai.com/index/faulty-reward-functions/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s44", "marks": [], "text": "OpenAI, " },
+          {
+            "_type": "span",
+            "_key": "s46",
+            "marks": ["l45"],
+            "text": "Faulty reward functions in the wild"
+          },
+          { "_type": "span", "_key": "s47", "marks": [], "text": " (2016)" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4c",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4a",
+            "_type": "link",
+            "href": "https://spinningup.openai.com/en/latest/spinningup/rl_intro.html",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s49", "marks": [], "text": "OpenAI, " },
+          {
+            "_type": "span",
+            "_key": "s4b",
+            "marks": ["l4a"],
+            "text": "Key concepts in reinforcement learning"
           }
         ],
         "listItem": "number",
         "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4g",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4d",
+            "marks": [],
+            "text": "All sources were checked on December 22, 2026. Dechive ran the maze test itself, with a simple method called "
+          },
+          {
+            "_type": "span",
+            "_key": "s4e",
+            "marks": ["em"],
+            "text": "Q-learning"
+          },
+          {
+            "_type": "span",
+            "_key": "s4f",
+            "marks": [],
+            "text": " and 2,000 robots that each started from zero."
+          }
+        ]
       }
     ]
   },
