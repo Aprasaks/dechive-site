@@ -39944,30 +39944,31 @@
   },
   {
     "_id": "knowledge-what-is-cvss-vulnerability-score",
-    "title": "취약점 위험도 9.8점은 무슨 뜻일까 — CVSS 점수 읽는 법",
-    "summary": "CVSS 9.8은 취약점의 공통 특성상 ‘심각’ 등급이라는 뜻입니다. 점수의 버전과 벡터를 읽고, 실제 처리 순서는 자산의 중요도·노출·악용 정보까지 더해 결정하는 법을 설명합니다.",
+    "title": "What does a CVSS score of 9.8 mean — and should you panic?",
+    "summary": "A CVSS score of 9.8 out of 10 means a Critical security weakness: easy to attack and very harmful. It does not tell you if you are in danger. Learn to read the score, its code and three facts about your own system.",
     "slug": "what-is-cvss-vulnerability-score",
     "publishedAt": "2026-12-10T05:10:41.223Z",
-    "updatedAt": "2026-12-10T05:10:41Z",
+    "updatedAt": "2026-12-22T00:00:00Z",
     "category": "Checking AI",
     "categorySlug": "checking-ai",
     "layer": "topics",
     "tags": ["numbers"],
     "keywords": [
       "CVSS",
-      "취약점 위험도",
       "CVSS 9.8",
-      "취약점 우선순위",
-      "CVE",
-      "보안 검증"
+      "CVSS score meaning",
+      "CVE vs CVSS",
+      "critical vulnerability",
+      "CVSS vector",
+      "EPSS"
     ],
     "thumbnail": {
       "_type": "image",
-      "alt": "어두운 남색 서재의 오른쪽 책상 위에서 황동 스탠드와 돋보기가 위험도 게이지가 그려진 검은 노트를 비추는 모습",
-      "caption": "숫자는 경고를 시작하는 공통 언어이고, 대응의 순서는 맥락에서 결정합니다. · DECHIVE",
+      "alt": "A dark notebook with a danger gauge, a magnifying glass and a brass lamp in a dark navy study",
+      "caption": "The number starts the conversation. Your own system decides what comes first. · DECHIVE",
       "asset": {
-        "_id": "cc60eef0d95c219cea27f6c7d13cd2e38bc5d600-1672x941",
-        "url": "/media/cc60eef0d95c219cea27f6c7d13cd2e38bc5d600-1672x941",
+        "_id": "071485260601bf014c77570545730edc633734fb-1672x941",
+        "url": "/media/071485260601bf014c77570545730edc633734fb-1672x941",
         "metadata": {
           "dimensions": {
             "width": 1672,
@@ -39977,214 +39978,65 @@
         }
       }
     },
-    "bodyText": "보안 공지에서 “위험도 9.8점”이라고 보면, 먼저 CVSS(Common Vulnerability Scoring System) 점수가 0~10 범위에서 매우 높은 ‘심각(Critical)’ 구간이라는 뜻으로 읽으면 됩니다. CVSS v3.1과 v4.0 모두 9.0~10.0을 Critical로 분류합니다.[1] 다만 9.8은 “우리 회사가 지금 당장 가장 큰 피해를 입는다”거나 “공격이 이미 일어나고 있다”를 단독으로 뜻하지는 않습니다. 취약점 자체의 성질을 공통 기준으로 표현한 신호이기 때문입니다.\n\n이 구분이 중요한 이유는 숫자가 매우 간결하기 때문입니다. 숫자만 빠르게 공유하기에는 좋지만, 어떤 조건에서 공격되는지와 내 시스템이 그 조건에 놓였는지는 숨깁니다. FIRST는 점수와 함께 그 점수를 만든 벡터 문자열(vector string)도 표시해야 한다고 안내합니다.[2] 9.8이라는 결론보다 그 결론의 근거를 함께 확인해야 하는 이유입니다.\n\nCVSS는 무엇을 재는가?\n\nCVSS는 취약점의 심각도를 일관되게 표현하려는 공개 표준입니다. 특히 기본(Base) 메트릭은 시간이 지나거나 조직의 환경이 달라도 비교적 변하지 않는 취약점의 고유 특성을 나타냅니다. 공격자가 네트워크에서 접근할 수 있는지, 권한이나 사용자 동작이 필요한지, 기밀성·무결성·가용성에 어떤 영향을 주는지 같은 항목이 여기에 들어갑니다.[2]\n\n따라서 점수는 “취약점 자체가 일반적으로 얼마나 심각한가”에 가깝습니다. 인터넷에 노출된 결제 서버와 내부망의 시험 서버가 같은 취약점을 갖고 있어도, 기본 점수는 같을 수 있습니다. 하지만 먼저 고쳐야 할 쪽은 다를 수 있습니다. 자산의 중요도, 실제 노출, 이미 알려진 악용, 우회 통제 같은 정보는 조직마다 다르기 때문입니다.\n\nCVE와 CVSS는 다르다\n\nCVE는 취약점을 식별하는 번호입니다. 예를 들어 CVE-YYYY-NNNN은 “어떤 취약점인지” 가리키는 이름표입니다. CVSS는 그 취약점의 특성을 점수와 벡터로 표현하는 방법입니다. 하나는 식별자이고, 다른 하나는 평가 체계이므로 CVE가 있다고 해서 항상 CVSS 점수가 붙는 것도, 같은 점수의 취약점이 같은 대응 순서를 갖는 것도 아닙니다.\n\n9.8을 읽는 세 단계\n\n9.8점은 “무시해도 되는 문제”가 아니라는 강한 신호입니다. 그러나 바로 패치 순서를 확정하기보다 아래 순서로 읽으면 과장과 누락을 함께 줄일 수 있습니다.\n\n버전을 확인합니다. CVSS:3.1과 CVSS:4.0은 항목과 계산 방식이 다릅니다. 같은 숫자라도 어느 버전인지, v4.0이라면 CVSS-B·CVSS-BT·CVSS-BE·CVSS-BTE 중 무엇인지 함께 봅니다.[4]\n\n벡터를 펼쳐 봅니다. 예를 들어 v3.1의 AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H은 네트워크 공격 가능, 낮은 공격 복잡도, 권한 불필요, 사용자 상호작용 불필요, 기밀성·무결성·가용성에 높은 영향을 뜻하는 조합의 예입니다. 이 벡터는 9.8점이 됩니다.[2]\n\n우리 환경의 사실을 더합니다. 취약 버전이 실제 설치됐는지, 외부에서 닿는지, 중요한 데이터나 서비스가 연결됐는지, 실제 악용 증거나 완화책이 있는지를 확인합니다. 이 단계가 패치·격리·모니터링의 순서를 결정합니다.\n\n벡터는 점수의 설명서다\n\nv3.1에서 자주 보는 기본 메트릭은 다음과 같습니다. 글자만 외우기보다 “공격 경로와 피해 범위의 요약”으로 이해하면 됩니다.\n\n예를 들어 네트워크를 통해 들어오고, 별도 권한이나 피해자의 클릭이 필요 없으며, 데이터 열람·변조·서비스 중단에 큰 영향을 줄 수 있다면 점수가 높아지기 쉽습니다. 반대로 “9.8이니 원격 코드 실행일 것”이라고 추측하면 안 됩니다. 점수는 여러 조합이 낳는 결과이고, 동일한 점수에 서로 다른 벡터가 대응할 수 있습니다. CVSS v4.0 FAQ도 같은 숫자가 서로 다른 취약점 특성에서 나올 수 있으니 메트릭을 맥락에서 평가하라고 설명합니다.[5]\n\n높은 점수와 실제 우선순위는 왜 다를까?\n\n기본 점수는 비교의 출발선입니다. 운영자는 그 위에 위협 정보와 환경 정보를 올려야 합니다. 다음 두 경우를 비교해 보세요.\n\n둘째 사례가 안전하다는 뜻은 아닙니다. 자산 상태나 연결 경로는 바뀔 수 있고, 내부 접근도 공격 경로가 될 수 있습니다. 다만 점수만 복사해 같은 기한을 부여하는 것보다, 실제 도달 가능성과 영향 범위를 확인하는 편이 방어 자원을 더 정확히 씁니다.\n\n“악용이 확인됐는가?”도 별도의 질문입니다. CISA의 Known Exploited Vulnerabilities Catalog는 실제 악용된 취약점 정보를 별도로 제공하며, 연방 기관에 해당 취약점을 정해진 기한 안에 처리하도록 요구합니다.[6] 이처럼 CVSS와 악용 정보는 서로 대신하지 않습니다. 높은 CVSS가 위험 신호라면, 악용 정보는 긴급성을 높이는 독립적인 증거입니다.\n\nv3.1과 v4.0을 섞어 읽지 않는다\n\n기사·벤더 공지에는 아직 v3.1 점수가 많고, CVSS v4.0도 사용됩니다. v4.0은 공격 요구사항(AT)을 추가하고, 기존 Scope를 없앤 대신 취약 시스템과 이후 시스템에 대한 영향을 더 명시적으로 나눕니다. 위협(Threat)과 환경(Environmental) 정보를 더해 더 현실적인 평가를 하도록 설계됐으며, 보조(Supplemental) 메트릭은 최종 점수를 바꾸지 않고 추가 맥락을 제공합니다.[3]\n\n그러므로 “v3.1의 9.8과 v4.0의 9.8 중 어느 쪽이 더 위험한가”처럼 버전이 다른 숫자를 단순 순위로 줄 세우지 않는 편이 좋습니다. 공지에서 적어도 CVSS 버전, 점수 유형, 벡터를 함께 찾아야 합니다. 벡터가 없으면 평가자가 어떤 전제를 놓았는지 재현하거나 검토하기 어렵습니다.\n\n확인할 때는 이 다섯 가지를 남긴다\n\n보안 공지나 AI가 요약한 “위험도 9.8”을 받았다면, 다음 정보를 원문에서 확인해 기록합니다.\n\nCVE 또는 벤더 공지 식별자와 영향받는 제품·버전\n\nCVSS 버전, 점수 유형, 전체 벡터 문자열\n\n실제 설치 여부와 외부·내부 노출 경로\n\n악용 증거, CISA KEV 등 위협 정보, 공개된 완화책\n\n패치 가능 여부, 임시 차단책, 조치 뒤 재검증 방법\n\n최근 보도에서 본 9.8이라는 숫자도 이 틀로 읽으면 됩니다. OpenAI는 Codex Security가 저장소 맥락을 바탕으로 잠재 취약점을 찾고, 격리된 환경에서 재현을 시도해 검증한 뒤 사람이 검토할 수정안을 제안한다고 설명합니다.[7] 도구의 심각도 표시는 조사 후보를 정리하는 데 도움을 주지만, 영향받는 배포 환경과 수정 검증까지 대신하지는 않습니다.\n\n결국 CVSS 9.8은 심각한 취약점 특성의 압축 표기입니다. 숫자를 출발점으로 삼고, 벡터로 왜 높은지 확인한 다음, 내 자산·노출·악용·완화 상태를 더해 실제 대응 순서를 정하는 것이 가장 안전한 읽는 법입니다.\n\n확인한 자료\n\nNVD, CVSS Severity and Metrics\n\nFIRST, CVSS v3.1 Specification Document\n\nFIRST, CVSS v4.0 Specification Document\n\nFIRST, CVSS v4.0 User Guide\n\nFIRST, CVSS v4.0 Frequently Asked Questions\n\nCISA, Known Exploited Vulnerabilities Catalog\n\nOpenAI, Codex Security: now in research preview 표기 묻는 질문 9.8에서 흔히 보이는 방향 AV 공격자는 어디서 접근하는가? 네트워크(N) AC 공격 조건이 얼마나 까다로운가? 낮음(L) PR 공격 전에 권한이 필요한가? 없음(N) UI 다른 사용자의 동작이 필요한가? 없음(N) C/I/A 기밀성·무결성·가용성에 미치는 영향은? 높음(H)이 여러 항목에 있음 상황 기본 점수 현장 판단에 더할 사실 가능한 대응 방향 외부 공개 서비스에 취약한 버전이 설치됨 9.8 인터넷 노출, 민감 데이터, 알려진 악용 긴급 패치 또는 노출 차단을 우선 검토 폐쇄된 시험망의 꺼진 시스템 9.8 외부 경로 없음, 운영 서비스 아님 자산 확인 후 계획된 조치 가능",
+    "bodyText": "A CVSS score of 9.8 means that a security weakness is Critical, the highest group. CVSS gives each weakness a score from 0 to 10.\n\nIt does not mean that someone is attacking you, or even that you have the problem. For that, you must look at your own system.\n\nWhat do the CVSS numbers mean?\n\nVersions 3.1 and 4.0 use the same five names.[1][2]\n\nWhy is it 9.8 and not 10?\n\nThe number is calculated from a few questions. The answers are written in a short code, called a vector. This is a common one for 9.8:\n\nCVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H\n\nIf the harm can also spread to other parts (S:C), the score becomes 10.\n\nSo read the code, not only the number. Two weaknesses can have the same score for different reasons.\n\nWhat is the difference between CVE and CVSS?\n\nCVE is the name of a weakness. It has the form CVE, then a year, then a number.\n\nCVSS is a score that describes how serious it is.\n\nOne is like a passport number. The other is like a temperature.\n\nDoes 9.8 mean that I must fix it first?\n\nOften, but not always. The basic score is the same for everyone. Your situation is not.\n\nSometimes a 7.5 that criminals already use is more urgent than a 9.8 that nobody can reach.\n\nHow do I know if it is being attacked?\n\nTwo free sources help, and neither is part of CVSS:\n\nKEV is a list from the American agency CISA. It shows weaknesses that have really been used in attacks.[3]\n\nEPSS estimates the chance that a weakness will be used in the next 30 days.[4]\n\nIf your weakness is in KEV, do not wait.\n\nCan I compare version 3.1 with version 4.0?\n\nBe careful. The two versions ask different questions and calculate in different ways. The same weakness can get two different scores. Always write the version next to the number: \"9.8 (CVSS 3.1)\".\n\nWhat should I check when AI or the news says \"9.8\"?\n\nWhich product and version has the problem?\n\nDo we use it? If not, you can stop here.\n\nCan someone reach it from the internet?\n\nIs it in KEV?\n\nIs there an update, or a safe way to switch the feature off for now?\n\nAn AI tool can help you to collect these facts. Check the CVE number and the version on the maker's own page, because one wrong digit leads to a different problem.\n\nSources checked\n\nFIRST, CVSS v3.1 specification\n\nFIRST, CVSS v4.0 specification\n\nCISA, Known Exploited Vulnerabilities Catalog\n\nFIRST, Exploit Prediction Scoring System\n\nAll sources were checked on December 22, 2026. Score Name 0.0 None 0.1–3.9 Low 4.0–6.9 Medium 7.0–8.9 High 9.0–10.0 Critical Code In plain words AV:N The attack can come over a network AC:L It is not complicated PR:N The attacker needs no account UI:N Nobody has to click anything S:U The harm stays inside the weak part C:H, I:H, A:H Data can be read, changed and blocked | Online shop server Test computer, switched off Score 9.8 9.8 Can strangers reach it? Yes No Important data? Yes No What to do Fix it now Plan it, and check that it stays off",
     "body": [
       {
         "_type": "block",
-        "_key": "b6",
+        "_key": "b5",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l3",
-            "_type": "link",
-            "href": "https://nvd.nist.gov/vuln-metrics/cvss",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
-          {
-            "_type": "span",
-            "_key": "s0",
-            "marks": [],
-            "text": "보안 공지에서 “위험도 9.8점”이라고 보면, 먼저 "
-          },
+          { "_type": "span", "_key": "s0", "marks": [], "text": "A " },
           {
             "_type": "span",
             "_key": "s1",
             "marks": ["strong"],
-            "text": "CVSS(Common Vulnerability Scoring System) 점수가 0~10 범위에서 매우 높은 ‘심각(Critical)’ 구간"
+            "text": "CVSS score of 9.8"
           },
           {
             "_type": "span",
             "_key": "s2",
             "marks": [],
-            "text": "이라는 뜻으로 읽으면 됩니다. CVSS v3.1과 v4.0 모두 9.0~10.0을 Critical로 분류합니다."
+            "text": " means that a security weakness is "
           },
-          { "_type": "span", "_key": "s4", "marks": ["l3"], "text": "[1]" },
           {
             "_type": "span",
-            "_key": "s5",
+            "_key": "s3",
+            "marks": ["strong"],
+            "text": "Critical"
+          },
+          {
+            "_type": "span",
+            "_key": "s4",
             "marks": [],
-            "text": " 다만 9.8은 “우리 회사가 지금 당장 가장 큰 피해를 입는다”거나 “공격이 이미 일어나고 있다”를 단독으로 뜻하지는 않습니다. 취약점 자체의 성질을 공통 기준으로 표현한 신호이기 때문입니다."
+            "text": ", the highest group. CVSS gives each weakness a score from 0 to 10."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "bd",
+        "_key": "b9",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "la",
-            "_type": "link",
-            "href": "https://www.first.org/cvss/v3.1/specification-document",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
-          {
-            "_type": "span",
-            "_key": "s7",
-            "marks": [],
-            "text": "이 구분이 중요한 이유는 숫자가 매우 간결하기 때문입니다. 숫자만 빠르게 공유하기에는 좋지만, 어떤 조건에서 공격되는지와 내 시스템이 그 조건에 놓였는지는 숨깁니다. FIRST는 점수와 함께 그 점수를 만든 "
-          },
+          { "_type": "span", "_key": "s6", "marks": [], "text": "It does " },
+          { "_type": "span", "_key": "s7", "marks": ["strong"], "text": "not" },
           {
             "_type": "span",
             "_key": "s8",
-            "marks": ["strong"],
-            "text": "벡터 문자열(vector string)"
-          },
-          {
-            "_type": "span",
-            "_key": "s9",
             "marks": [],
-            "text": "도 표시해야 한다고 안내합니다."
-          },
-          { "_type": "span", "_key": "sb", "marks": ["la"], "text": "[2]" },
-          {
-            "_type": "span",
-            "_key": "sc",
-            "marks": [],
-            "text": " 9.8이라는 결론보다 그 결론의 근거를 함께 확인해야 하는 이유입니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bf",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "se",
-            "marks": [],
-            "text": "CVSS는 무엇을 재는가?"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bj",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "lh",
-            "_type": "link",
-            "href": "https://www.first.org/cvss/v3.1/specification-document",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sg",
-            "marks": [],
-            "text": "CVSS는 취약점의 심각도를 일관되게 표현하려는 공개 표준입니다. 특히 기본(Base) 메트릭은 시간이 지나거나 조직의 환경이 달라도 비교적 변하지 않는 취약점의 고유 특성을 나타냅니다. 공격자가 네트워크에서 접근할 수 있는지, 권한이나 사용자 동작이 필요한지, 기밀성·무결성·가용성에 어떤 영향을 주는지 같은 항목이 여기에 들어갑니다."
-          },
-          { "_type": "span", "_key": "si", "marks": ["lh"], "text": "[2]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bl",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sk",
-            "marks": [],
-            "text": "따라서 점수는 “취약점 자체가 일반적으로 얼마나 심각한가”에 가깝습니다. 인터넷에 노출된 결제 서버와 내부망의 시험 서버가 같은 취약점을 갖고 있어도, 기본 점수는 같을 수 있습니다. 하지만 먼저 고쳐야 할 쪽은 다를 수 있습니다. 자산의 중요도, 실제 노출, 이미 알려진 악용, 우회 통제 같은 정보는 조직마다 다르기 때문입니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bn",
-        "style": "h3",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sm",
-            "marks": [],
-            "text": "CVE와 CVSS는 다르다"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "br",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "so",
-            "marks": [],
-            "text": "CVE는 취약점을 식별하는 번호입니다. 예를 들어 "
-          },
-          {
-            "_type": "span",
-            "_key": "sp",
-            "marks": ["code"],
-            "text": "CVE-YYYY-NNNN"
-          },
-          {
-            "_type": "span",
-            "_key": "sq",
-            "marks": [],
-            "text": "은 “어떤 취약점인지” 가리키는 이름표입니다. CVSS는 그 취약점의 특성을 점수와 벡터로 표현하는 방법입니다. 하나는 식별자이고, 다른 하나는 평가 체계이므로 CVE가 있다고 해서 항상 CVSS 점수가 붙는 것도, 같은 점수의 취약점이 같은 대응 순서를 갖는 것도 아닙니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bt",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "ss",
-            "marks": [],
-            "text": "9.8을 읽는 세 단계"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bv",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "su",
-            "marks": [],
-            "text": "9.8점은 “무시해도 되는 문제”가 아니라는 강한 신호입니다. 그러나 바로 패치 순서를 확정하기보다 아래 순서로 읽으면 과장과 누락을 함께 줄일 수 있습니다."
+            "text": " mean that someone is attacking you, or even that you have the problem. For that, you must look at your own system."
           }
         ]
       },
       {
         "_type": "bodyImage",
-        "_key": "iw",
-        "alt": "심각 등급 9.8점에서 점수를 만든 CVSS 벡터를 거쳐 자산·노출·악용 여부로 현장 우선순위를 정하는 흐름도",
-        "caption": "9.8은 중요한 출발점입니다. 벡터와 환경 정보를 더해야 처리 순서가 됩니다. · DECHIVE",
+        "_key": "ia",
+        "alt": "Diagram: first the score, 9.8 of 10 is Critical; then the reason, can they attack over a network with no password; then your system, do we use it, is it online, are there attacks now",
+        "caption": "The score starts the work. Your system sets the order. · DECHIVE",
         "asset": {
-          "_id": "4c2e2fc2660429ba9c8e3b1828cef3416a2b1509-1672x941",
-          "url": "/media/4c2e2fc2660429ba9c8e3b1828cef3416a2b1509-1672x941",
+          "_id": "04b4a9fa1793c64dc2859bf535a0adf562a66c17-1672x941",
+          "url": "/media/04b4a9fa1793c64dc2859bf535a0adf562a66c17-1672x941",
           "metadata": {
             "dimensions": {
               "width": 1672,
@@ -40196,283 +40048,370 @@
       },
       {
         "_type": "block",
-        "_key": "b15",
+        "_key": "bc",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sb",
+            "marks": [],
+            "text": "What do the CVSS numbers mean?"
+          }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "tj",
+        "rows": [
+          { "_type": "tableRow", "_key": "rd", "cells": ["Score", "Name"] },
+          { "_type": "tableRow", "_key": "re", "cells": ["0.0", "None"] },
+          { "_type": "tableRow", "_key": "rf", "cells": ["0.1–3.9", "Low"] },
+          { "_type": "tableRow", "_key": "rg", "cells": ["4.0–6.9", "Medium"] },
+          { "_type": "tableRow", "_key": "rh", "cells": ["7.0–8.9", "High"] },
+          {
+            "_type": "tableRow",
+            "_key": "ri",
+            "cells": ["9.0–10.0", "Critical"]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bp",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l13",
+            "_key": "ll",
             "_type": "link",
-            "href": "https://www.first.org/cvss/v4.0/user-guide.html",
+            "href": "https://www.first.org/cvss/v3.1/specification-document",
+            "openInNewTab": true
+          },
+          {
+            "_key": "ln",
+            "_type": "link",
+            "href": "https://www.first.org/cvss/v4.0/specification-document",
             "openInNewTab": true
           }
         ],
         "children": [
           {
             "_type": "span",
-            "_key": "sx",
-            "marks": ["strong"],
-            "text": "버전을 확인합니다."
-          },
-          { "_type": "span", "_key": "sy", "marks": [], "text": " " },
-          {
-            "_type": "span",
-            "_key": "sz",
-            "marks": ["code"],
-            "text": "CVSS:3.1"
-          },
-          { "_type": "span", "_key": "s10", "marks": [], "text": "과 " },
-          {
-            "_type": "span",
-            "_key": "s11",
-            "marks": ["code"],
-            "text": "CVSS:4.0"
-          },
-          {
-            "_type": "span",
-            "_key": "s12",
+            "_key": "sk",
             "marks": [],
-            "text": "은 항목과 계산 방식이 다릅니다. 같은 숫자라도 어느 버전인지, v4.0이라면 CVSS-B·CVSS-BT·CVSS-BE·CVSS-BTE 중 무엇인지 함께 봅니다."
+            "text": "Versions 3.1 and 4.0 use the same five names."
           },
-          { "_type": "span", "_key": "s14", "marks": ["l13"], "text": "[4]" }
-        ],
-        "listItem": "number",
-        "level": 1
+          { "_type": "span", "_key": "sm", "marks": ["ll"], "text": "[1]" },
+          { "_type": "span", "_key": "so", "marks": ["ln"], "text": "[2]" }
+        ]
       },
       {
         "_type": "block",
-        "_key": "b1c",
-        "style": "normal",
-        "markDefs": [
+        "_key": "br",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
           {
-            "_key": "l1a",
-            "_type": "link",
-            "href": "https://www.first.org/cvss/v3.1/specification-document",
-            "openInNewTab": true
+            "_type": "span",
+            "_key": "sq",
+            "marks": [],
+            "text": "Why is it 9.8 and not 10?"
           }
-        ],
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bv",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "ss",
+            "marks": [],
+            "text": "The number is calculated from a few questions. The answers are written in a short code, called a "
+          },
+          {
+            "_type": "span",
+            "_key": "st",
+            "marks": ["strong"],
+            "text": "vector"
+          },
+          {
+            "_type": "span",
+            "_key": "su",
+            "marks": [],
+            "text": ". This is a common one for 9.8:"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bx",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sw",
+            "marks": ["code"],
+            "text": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+          }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t15",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "ry",
+            "cells": ["Code", "In plain words"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rz",
+            "cells": ["AV:N", "The attack can come over a network"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r10",
+            "cells": ["AC:L", "It is not complicated"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r11",
+            "cells": ["PR:N", "The attacker needs no account"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r12",
+            "cells": ["UI:N", "Nobody has to click anything"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r13",
+            "cells": ["S:U", "The harm stays inside the weak part"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r14",
+            "cells": ["C:H, I:H, A:H", "Data can be read, changed and blocked"]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b17",
+        "style": "normal",
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s16",
-            "marks": ["strong"],
-            "text": "벡터를 펼쳐 봅니다."
-          },
-          {
-            "_type": "span",
-            "_key": "s17",
             "marks": [],
-            "text": " 예를 들어 v3.1의 "
-          },
+            "text": "If the harm can also spread to other parts (S:C), the score becomes 10."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b19",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
           {
             "_type": "span",
             "_key": "s18",
-            "marks": ["code"],
-            "text": "AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
-          },
-          {
-            "_type": "span",
-            "_key": "s19",
             "marks": [],
-            "text": "은 네트워크 공격 가능, 낮은 공격 복잡도, 권한 불필요, 사용자 상호작용 불필요, 기밀성·무결성·가용성에 높은 영향을 뜻하는 조합의 예입니다. 이 벡터는 9.8점이 됩니다."
-          },
-          { "_type": "span", "_key": "s1b", "marks": ["l1a"], "text": "[2]" }
-        ],
-        "listItem": "number",
-        "level": 1
+            "text": "So read the code, not only the number. Two weaknesses can have the same score for different reasons."
+          }
+        ]
       },
       {
         "_type": "block",
-        "_key": "b1f",
+        "_key": "b1b",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1a",
+            "marks": [],
+            "text": "What is the difference between CVE and CVSS?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1g",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1d",
+            "_key": "s1c",
             "marks": ["strong"],
-            "text": "우리 환경의 사실을 더합니다."
+            "text": "CVE"
           },
+          { "_type": "span", "_key": "s1d", "marks": [], "text": " is the " },
+          { "_type": "span", "_key": "s1e", "marks": ["em"], "text": "name" },
           {
             "_type": "span",
-            "_key": "s1e",
+            "_key": "s1f",
             "marks": [],
-            "text": " 취약 버전이 실제 설치됐는지, 외부에서 닿는지, 중요한 데이터나 서비스가 연결됐는지, 실제 악용 증거나 완화책이 있는지를 확인합니다. 이 단계가 패치·격리·모니터링의 순서를 결정합니다."
+            "text": " of a weakness. It has the form CVE, then a year, then a number."
           }
         ],
-        "listItem": "number",
+        "listItem": "bullet",
         "level": 1
       },
       {
         "_type": "block",
-        "_key": "b1h",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1g",
-            "marks": [],
-            "text": "벡터는 점수의 설명서다"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1j",
+        "_key": "b1l",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1i",
+            "_key": "s1h",
+            "marks": ["strong"],
+            "text": "CVSS"
+          },
+          { "_type": "span", "_key": "s1i", "marks": [], "text": " is a " },
+          { "_type": "span", "_key": "s1j", "marks": ["em"], "text": "score" },
+          {
+            "_type": "span",
+            "_key": "s1k",
             "marks": [],
-            "text": "v3.1에서 자주 보는 기본 메트릭은 다음과 같습니다. 글자만 외우기보다 “공격 경로와 피해 범위의 요약”으로 이해하면 됩니다."
-          }
-        ]
-      },
-      {
-        "_type": "table",
-        "_key": "t1q",
-        "rows": [
-          {
-            "_type": "tableRow",
-            "_key": "r1k",
-            "cells": ["표기", "묻는 질문", "9.8에서 흔히 보이는 방향"]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r1l",
-            "cells": ["AV", "공격자는 어디서 접근하는가?", "네트워크(N)"]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r1m",
-            "cells": ["AC", "공격 조건이 얼마나 까다로운가?", "낮음(L)"]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r1n",
-            "cells": ["PR", "공격 전에 권한이 필요한가?", "없음(N)"]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r1o",
-            "cells": ["UI", "다른 사용자의 동작이 필요한가?", "없음(N)"]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r1p",
-            "cells": [
-              "C/I/A",
-              "기밀성·무결성·가용성에 미치는 영향은?",
-              "높음(H)이 여러 항목에 있음"
-            ]
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1u",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l1s",
-            "_type": "link",
-            "href": "https://www.first.org/cvss/v4.0/faq",
-            "openInNewTab": true
+            "text": " that describes how serious it is."
           }
         ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1n",
+        "style": "normal",
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1r",
+            "_key": "s1m",
             "marks": [],
-            "text": "예를 들어 네트워크를 통해 들어오고, 별도 권한이나 피해자의 클릭이 필요 없으며, 데이터 열람·변조·서비스 중단에 큰 영향을 줄 수 있다면 점수가 높아지기 쉽습니다. 반대로 “9.8이니 원격 코드 실행일 것”이라고 추측하면 안 됩니다. 점수는 여러 조합이 낳는 결과이고, 동일한 점수에 서로 다른 벡터가 대응할 수 있습니다. CVSS v4.0 FAQ도 같은 숫자가 서로 다른 취약점 특성에서 나올 수 있으니 메트릭을 맥락에서 평가하라고 설명합니다."
-          },
-          { "_type": "span", "_key": "s1t", "marks": ["l1s"], "text": "[5]" }
+            "text": "One is like a passport number. The other is like a temperature."
+          }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1w",
+        "_key": "b1p",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1v",
+            "_key": "s1o",
             "marks": [],
-            "text": "높은 점수와 실제 우선순위는 왜 다를까?"
+            "text": "Does 9.8 mean that I must fix it first?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1y",
+        "_key": "b1r",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1x",
+            "_key": "s1q",
             "marks": [],
-            "text": "기본 점수는 비교의 출발선입니다. 운영자는 그 위에 위협 정보와 환경 정보를 올려야 합니다. 다음 두 경우를 비교해 보세요."
+            "text": "Often, but not always. The basic score is the same for everyone. Your situation is not."
           }
         ]
       },
       {
         "_type": "table",
-        "_key": "t22",
+        "_key": "t1x",
         "rows": [
           {
             "_type": "tableRow",
-            "_key": "r1z",
-            "cells": [
-              "상황",
-              "기본 점수",
-              "현장 판단에 더할 사실",
-              "가능한 대응 방향"
-            ]
+            "_key": "r1s",
+            "cells": ["| Online shop server", "Test computer, switched off"]
           },
           {
             "_type": "tableRow",
-            "_key": "r20",
-            "cells": [
-              "외부 공개 서비스에 취약한 버전이 설치됨",
-              "9.8",
-              "인터넷 노출, 민감 데이터, 알려진 악용",
-              "긴급 패치 또는 노출 차단을 우선 검토"
-            ]
+            "_key": "r1t",
+            "cells": ["Score", "9.8", "9.8"]
           },
           {
             "_type": "tableRow",
-            "_key": "r21",
+            "_key": "r1u",
+            "cells": ["Can strangers reach it?", "Yes", "No"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1v",
+            "cells": ["Important data?", "Yes", "No"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1w",
             "cells": [
-              "폐쇄된 시험망의 꺼진 시스템",
-              "9.8",
-              "외부 경로 없음, 운영 서비스 아님",
-              "자산 확인 후 계획된 조치 가능"
+              "What to do",
+              "Fix it now",
+              "Plan it, and check that it stays off"
             ]
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b24",
+        "_key": "b1z",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s23",
+            "_key": "s1y",
             "marks": [],
-            "text": "둘째 사례가 안전하다는 뜻은 아닙니다. 자산 상태나 연결 경로는 바뀔 수 있고, 내부 접근도 공격 경로가 될 수 있습니다. 다만 점수만 복사해 같은 기한을 부여하는 것보다, 실제 도달 가능성과 영향 범위를 확인하는 편이 방어 자원을 더 정확히 씁니다."
+            "text": "Sometimes a 7.5 that criminals already use is more urgent than a 9.8 that nobody can reach."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b29",
+        "_key": "b21",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s20",
+            "marks": [],
+            "text": "How do I know if it is being attacked?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b23",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s22",
+            "marks": [],
+            "text": "Two free sources help, and neither is part of CVSS:"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b28",
         "style": "normal",
         "markDefs": [
           {
@@ -40485,124 +40424,124 @@
         "children": [
           {
             "_type": "span",
+            "_key": "s24",
+            "marks": ["strong"],
+            "text": "KEV"
+          },
+          {
+            "_type": "span",
             "_key": "s25",
             "marks": [],
-            "text": "“악용이 확인됐는가?”도 별도의 질문입니다. CISA의 Known Exploited Vulnerabilities Catalog는 실제 악용된 취약점 정보를 별도로 제공하며, 연방 기관에 해당 취약점을 정해진 기한 안에 처리하도록 요구합니다."
+            "text": " is a list from the American agency CISA. It shows weaknesses that have really been used in attacks."
           },
-          { "_type": "span", "_key": "s27", "marks": ["l26"], "text": "[6]" },
-          {
-            "_type": "span",
-            "_key": "s28",
-            "marks": [],
-            "text": " 이처럼 CVSS와 악용 정보는 서로 대신하지 않습니다. 높은 CVSS가 위험 신호라면, 악용 정보는 긴급성을 높이는 독립적인 증거입니다."
-          }
-        ]
+          { "_type": "span", "_key": "s27", "marks": ["l26"], "text": "[3]" }
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
-        "_key": "b2b",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2a",
-            "marks": [],
-            "text": "v3.1과 v4.0을 섞어 읽지 않는다"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2f",
+        "_key": "b2d",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l2d",
+            "_key": "l2b",
             "_type": "link",
-            "href": "https://www.first.org/cvss/v4.0/specification-document",
+            "href": "https://www.first.org/epss/",
             "openInNewTab": true
           }
         ],
         "children": [
           {
             "_type": "span",
-            "_key": "s2c",
-            "marks": [],
-            "text": "기사·벤더 공지에는 아직 v3.1 점수가 많고, CVSS v4.0도 사용됩니다. v4.0은 공격 요구사항(AT)을 추가하고, 기존 Scope를 없앤 대신 취약 시스템과 이후 시스템에 대한 영향을 더 명시적으로 나눕니다. 위협(Threat)과 환경(Environmental) 정보를 더해 더 현실적인 평가를 하도록 설계됐으며, 보조(Supplemental) 메트릭은 최종 점수를 바꾸지 않고 추가 맥락을 제공합니다."
+            "_key": "s29",
+            "marks": ["strong"],
+            "text": "EPSS"
           },
-          { "_type": "span", "_key": "s2e", "marks": ["l2d"], "text": "[3]" }
+          {
+            "_type": "span",
+            "_key": "s2a",
+            "marks": [],
+            "text": " estimates the chance that a weakness will be used in the next 30 days."
+          },
+          { "_type": "span", "_key": "s2c", "marks": ["l2b"], "text": "[4]" }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2f",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2e",
+            "marks": [],
+            "text": "If your weakness is in KEV, do not wait."
+          }
         ]
       },
       {
         "_type": "block",
         "_key": "b2h",
-        "style": "normal",
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s2g",
             "marks": [],
-            "text": "그러므로 “v3.1의 9.8과 v4.0의 9.8 중 어느 쪽이 더 위험한가”처럼 버전이 다른 숫자를 단순 순위로 줄 세우지 않는 편이 좋습니다. 공지에서 적어도 CVSS 버전, 점수 유형, 벡터를 함께 찾아야 합니다. 벡터가 없으면 평가자가 어떤 전제를 놓았는지 재현하거나 검토하기 어렵습니다."
+            "text": "Can I compare version 3.1 with version 4.0?"
           }
         ]
       },
       {
         "_type": "block",
         "_key": "b2j",
-        "style": "h2",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s2i",
             "marks": [],
-            "text": "확인할 때는 이 다섯 가지를 남긴다"
+            "text": "Be careful. The two versions ask different questions and calculate in different ways. The same weakness can get two different scores. Always write the version next to the number: \"9.8 (CVSS 3.1)\"."
           }
         ]
       },
       {
         "_type": "block",
         "_key": "b2l",
-        "style": "normal",
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s2k",
             "marks": [],
-            "text": "보안 공지나 AI가 요약한 “위험도 9.8”을 받았다면, 다음 정보를 원문에서 확인해 기록합니다."
+            "text": "What should I check when AI or the news says \"9.8\"?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b2n",
+        "_key": "b2o",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s2m",
-            "marks": [],
-            "text": "CVE 또는 벤더 공지 식별자와 영향받는 제품·버전"
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2p",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+            "marks": ["strong"],
+            "text": "Which product and version"
+          },
           {
             "_type": "span",
-            "_key": "s2o",
+            "_key": "s2n",
             "marks": [],
-            "text": "CVSS 버전, 점수 유형, 전체 벡터 문자열"
+            "text": " has the problem?"
           }
         ],
         "listItem": "number",
@@ -40616,9 +40555,15 @@
         "children": [
           {
             "_type": "span",
+            "_key": "s2p",
+            "marks": ["strong"],
+            "text": "Do we use it?"
+          },
+          {
+            "_type": "span",
             "_key": "s2q",
             "marks": [],
-            "text": "실제 설치 여부와 외부·내부 노출 경로"
+            "text": " If not, you can stop here."
           }
         ],
         "listItem": "number",
@@ -40626,135 +40571,135 @@
       },
       {
         "_type": "block",
-        "_key": "b2t",
+        "_key": "b2u",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s2s",
-            "marks": [],
-            "text": "악용 증거, CISA KEV 등 위협 정보, 공개된 완화책"
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2v",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2u",
-            "marks": [],
-            "text": "패치 가능 여부, 임시 차단책, 조치 뒤 재검증 방법"
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b30",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l2x",
-            "_type": "link",
-            "href": "https://openai.com/index/codex-security-now-in-research-preview/",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2w",
-            "marks": [],
-            "text": "최근 보도에서 본 9.8이라는 숫자도 이 틀로 읽으면 됩니다. OpenAI는 Codex Security가 저장소 맥락을 바탕으로 잠재 취약점을 찾고, 격리된 환경에서 재현을 시도해 검증한 뒤 사람이 검토할 수정안을 제안한다고 설명합니다."
-          },
-          { "_type": "span", "_key": "s2y", "marks": ["l2x"], "text": "[7]" },
-          {
-            "_type": "span",
-            "_key": "s2z",
-            "marks": [],
-            "text": " 도구의 심각도 표시는 조사 후보를 정리하는 데 도움을 주지만, 영향받는 배포 환경과 수정 검증까지 대신하지는 않습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b34",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          { "_type": "span", "_key": "s31", "marks": [], "text": "결국 " },
-          {
-            "_type": "span",
-            "_key": "s32",
             "marks": ["strong"],
-            "text": "CVSS 9.8은 심각한 취약점 특성의 압축 표기"
+            "text": "Can someone reach it"
           },
           {
             "_type": "span",
-            "_key": "s33",
+            "_key": "s2t",
             "marks": [],
-            "text": "입니다. 숫자를 출발점으로 삼고, 벡터로 왜 높은지 확인한 다음, 내 자산·노출·악용·완화 상태를 더해 실제 대응 순서를 정하는 것이 가장 안전한 읽는 법입니다."
+            "text": " from the internet?"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2w",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2v",
+            "marks": ["strong"],
+            "text": "Is it in KEV?"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2z",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2x",
+            "marks": ["strong"],
+            "text": "Is there an update,"
+          },
+          {
+            "_type": "span",
+            "_key": "s2y",
+            "marks": [],
+            "text": " or a safe way to switch the feature off for now?"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b31",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s30",
+            "marks": [],
+            "text": "An AI tool can help you to collect these facts. Check the CVE number and the version on the maker's own page, because one wrong digit leads to a different problem."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b36",
+        "_key": "b33",
         "style": "h2",
         "markDefs": [],
         "children": [
-          { "_type": "span", "_key": "s35", "marks": [], "text": "확인한 자료" }
+          {
+            "_type": "span",
+            "_key": "s32",
+            "marks": [],
+            "text": "Sources checked"
+          }
         ]
       },
       {
         "_type": "block",
-        "_key": "b39",
+        "_key": "b37",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l37",
-            "_type": "link",
-            "href": "https://nvd.nist.gov/vuln-metrics/cvss",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s38",
-            "marks": ["l37"],
-            "text": "NVD, CVSS Severity and Metrics"
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b3c",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l3a",
+            "_key": "l35",
             "_type": "link",
             "href": "https://www.first.org/cvss/v3.1/specification-document",
             "openInNewTab": true
           }
         ],
         "children": [
+          { "_type": "span", "_key": "s34", "marks": [], "text": "FIRST, " },
           {
             "_type": "span",
-            "_key": "s3b",
-            "marks": ["l3a"],
-            "text": "FIRST, CVSS v3.1 Specification Document"
+            "_key": "s36",
+            "marks": ["l35"],
+            "text": "CVSS v3.1 specification"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3b",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l39",
+            "_type": "link",
+            "href": "https://www.first.org/cvss/v4.0/specification-document",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s38", "marks": [], "text": "FIRST, " },
+          {
+            "_type": "span",
+            "_key": "s3a",
+            "marks": ["l39"],
+            "text": "CVSS v4.0 specification"
           }
         ],
         "listItem": "number",
@@ -40768,16 +40713,17 @@
           {
             "_key": "l3d",
             "_type": "link",
-            "href": "https://www.first.org/cvss/v4.0/specification-document",
+            "href": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
             "openInNewTab": true
           }
         ],
         "children": [
+          { "_type": "span", "_key": "s3c", "marks": [], "text": "CISA, " },
           {
             "_type": "span",
             "_key": "s3e",
             "marks": ["l3d"],
-            "text": "FIRST, CVSS v4.0 Specification Document"
+            "text": "Known Exploited Vulnerabilities Catalog"
           }
         ],
         "listItem": "number",
@@ -40785,22 +40731,23 @@
       },
       {
         "_type": "block",
-        "_key": "b3i",
+        "_key": "b3j",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l3g",
+            "_key": "l3h",
             "_type": "link",
-            "href": "https://www.first.org/cvss/v4.0/user-guide.html",
+            "href": "https://www.first.org/epss/",
             "openInNewTab": true
           }
         ],
         "children": [
+          { "_type": "span", "_key": "s3g", "marks": [], "text": "FIRST, " },
           {
             "_type": "span",
-            "_key": "s3h",
-            "marks": ["l3g"],
-            "text": "FIRST, CVSS v4.0 User Guide"
+            "_key": "s3i",
+            "marks": ["l3h"],
+            "text": "Exploit Prediction Scoring System"
           }
         ],
         "listItem": "number",
@@ -40810,70 +40757,15 @@
         "_type": "block",
         "_key": "b3l",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l3j",
-            "_type": "link",
-            "href": "https://www.first.org/cvss/v4.0/faq",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s3k",
-            "marks": ["l3j"],
-            "text": "FIRST, CVSS v4.0 Frequently Asked Questions"
+            "marks": [],
+            "text": "All sources were checked on December 22, 2026."
           }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b3o",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l3m",
-            "_type": "link",
-            "href": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3n",
-            "marks": ["l3m"],
-            "text": "CISA, Known Exploited Vulnerabilities Catalog"
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b3r",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l3p",
-            "_type": "link",
-            "href": "https://openai.com/index/codex-security-now-in-research-preview/",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3q",
-            "marks": ["l3p"],
-            "text": "OpenAI, Codex Security: now in research preview"
-          }
-        ],
-        "listItem": "number",
-        "level": 1
+        ]
       }
     ]
   },
