@@ -19342,30 +19342,30 @@
   },
   {
     "_id": "knowledge-what-is-a-reasoning-model",
-    "title": "추론 모델이란 무엇일까 — 일반 AI 모델과 무엇이 다를까",
-    "summary": "추론 모델은 바로 답을 내기 전에 내부적으로 계획을 세우고 대안을 검토하며 어려운 문제를 푸는 AI 모델입니다. 일반 모델과의 차이, 적합한 일, 한계와 검증 방법을 차분히 살펴봅니다.",
+    "title": "What is a reasoning model — and when is it worth the wait?",
+    "summary": "A reasoning model is an AI model that spends extra computing on a problem before it answers. Learn how it differs from a standard model, when it helps, why its visible explanation is not proof, and how to test it.",
     "slug": "what-is-a-reasoning-model",
     "publishedAt": "2026-12-14T00:15:42.145Z",
-    "updatedAt": "2026-12-14T00:15:42Z",
+    "updatedAt": "2026-12-22T00:00:00Z",
     "category": "How AI Works",
     "categorySlug": "how-ai-works",
     "layer": "topics",
     "tags": ["reasoning", "model-types"],
     "keywords": [
-      "추론 모델",
       "reasoning model",
-      "생성형 AI",
-      "체인 오브 소트",
-      "AI 검증",
-      "대규모 언어 모델"
+      "thinking model",
+      "generative AI",
+      "chain of thought",
+      "reasoning effort",
+      "large language model"
     ],
     "thumbnail": {
       "_type": "image",
-      "alt": "어두운 남색 서재의 나무 책상 오른쪽에 황동 조명, 돋보기와 간단한 연결 도형 카드가 놓인 모습",
-      "caption": "어려운 문제일수록 바로 답하기보다 조건을 살피고 경로를 점검하는 시간이 필요할 수 있습니다. · DECHIVE",
+      "alt": "A brass desk lamp, a magnifying glass and cards with simple connected dots on a wooden desk in a dark navy study",
+      "caption": "Harder problems can need more checking before an answer. · DECHIVE",
       "asset": {
-        "_id": "f262761ff69d7c3f03acd7c223da0ecc1be0be1e-1672x941",
-        "url": "/media/f262761ff69d7c3f03acd7c223da0ecc1be0be1e-1672x941",
+        "_id": "434ad515aaab6144acbcba6df9250a523f6469ba-1672x941",
+        "url": "/media/434ad515aaab6144acbcba6df9250a523f6469ba-1672x941",
         "metadata": {
           "dimensions": {
             "width": 1672,
@@ -19375,7 +19375,7 @@
         }
       }
     },
-    "bodyText": "추론 모델(reasoning model)은 어려운 요청에 답하기 전에 내부적으로 문제를 나누고, 가능한 경로를 검토하고, 필요하면 접근을 고쳐 가도록 설계·학습된 AI 모델을 가리키는 실무적 이름입니다. 단순히 말을 더 길게 하는 모델이나, 답변에 “생각 과정”을 많이 적는 모델이라는 뜻은 아닙니다. 핵심은 최종 문장을 내기 전의 계산에 더 자원을 쓰는 데 있습니다. OpenAI의 공식 문서는 이를 내부 추론 토큰을 사용해 계획을 세우고, 도구를 쓰고, 대안을 살피고, 모호함에서 회복하는 방식으로 설명합니다.[1]\n\n이 말이 낯설어진 배경에는 기능 이름도 있습니다. 예를 들어 Midjourney는 V9에 --thinking으로 켤 수 있는 Thinking 모드를 소개했습니다. 공식 문서는 이 모드가 이미지 생성에 더 많은 지능을 투입한다고만 설명합니다.[4] 이 사례는 ‘추론’이 언어 답변에만 붙는 단어가 아니라는 점을 보여 줍니다. 다만 제품마다 그 내부 구현과 효과는 다르므로, 한 제품의 이름을 모든 AI의 공통 작동 방식으로 받아들이면 안 됩니다.\n\n일반 모델과 어디가 다를까?\n\n일반적인 생성 모델도 다음 단어·픽셀·코드 조각을 예측하며 입력을 처리합니다. 차이는 과제에 부딪혔을 때의 운영 방식입니다. 일반 모델은 잘 정의된 요청을 빠르게 실행하는 데 강점이 있을 수 있습니다. 반면 추론 모델은 복잡한 조건, 여러 단계, 불완전한 정보처럼 한 번에 답하기 어려운 문제에 더 많은 계산을 배정하도록 만들어집니다.[2]\n\n‘일반’과 ‘추론’은 지능의 등급표가 아닙니다. 같은 서비스 안에서도 두 종류를 함께 쓸 수 있습니다. 예를 들어 주문 정보를 추출하거나 정해진 형식으로 문장을 바꾸는 일은 빠른 모델에 맡기고, 예외 조건이 많은 정책 판단이나 긴 문서의 상충하는 요구를 정리하는 일은 추론 모델에 맡기는 식입니다. OpenAI도 복잡한 문제의 계획·의사결정에는 o-series, 명확한 실행에는 더 빠르고 비용 효율적인 GPT 계열을 조합하는 예를 듭니다.[2]\n\n‘생각한다’는 말은 무엇을 뜻할까?\n\n사람처럼 의식이나 이해를 가진다는 뜻은 아닙니다. 여기서 ‘생각’은 모델이 최종 답변 전에 사용하는 내부 계산 과정을 가리키는 비유입니다. OpenAI가 o1을 소개하며 설명한 사례에서는 강화학습을 통해 모델이 긴 내부 체인 오브 소트(chain of thought)를 사용하고, 실수를 알아차리거나 더 단순한 단계로 나누고, 막히면 다른 방법을 시도하도록 학습한다고 밝혔습니다.[3]\n\n중요한 구분이 하나 더 있습니다. 내부 추론과 사용자에게 보이는 설명은 같지 않습니다. 서비스가 짧은 요약, 근거 목록, 혹은 아무 설명 없이 결론만 보여 줄 수 있습니다. 보이는 설명이 길다고 내부 검토가 충실했다는 증거는 아니며, 반대로 내부 계산이 있었다고 그 모델의 모든 결론이 참이 되는 것도 아닙니다. 체인 오브 소트를 안전하게 다루기 위해 그대로 노출하지 않을 수 있다는 점도 공식 자료에 명시돼 있습니다.[3]\n\n시간이 늘어나는 이유\n\n추론 모델은 답변 전에 더 많은 내부 토큰과 계산 시간을 사용할 수 있습니다. 그래서 같은 질문에도 응답이 늦어지거나 비용이 커질 수 있습니다. OpenAI의 안내는 추론 노력(reasoning effort)을 높일수록 더 어려운 작업에 더 많은 모델 작업을 배정하며, 지연 시간과 토큰 사용량을 더 감수할 수 있는 경우에 적합하다고 설명합니다.[1]\n\n이는 결함이라기보다 선택입니다. “회의 일정을 표로 바꿔 줘”처럼 정답 경로가 분명한 일에 항상 긴 검토를 붙일 이유는 적습니다. 반대로 계약 조건 사이의 충돌을 찾아야 하거나, 여러 도구를 순서대로 써야 하거나, 코드의 원인을 좁혀야 한다면 검토 시간이 가치가 있을 수 있습니다.\n\n잘 푸는 문제와 못 푸는 문제\n\n추론 모델은 수학·과학·코딩·복잡한 문제 해결처럼 여러 단계를 연결해야 하는 일에서 특히 쓰입니다.[1] 하지만 ‘추론’이라는 이름은 사실 확인 기능의 보증서가 아닙니다. 모델이 전제 자체를 잘못 읽거나, 최신 정보가 없거나, 필요한 자료에 접근하지 못하면 그럴듯하게 틀린 결론을 만들 수 있습니다. 더 긴 계산이 더 좋은 결론으로 이어질 가능성을 높일 수는 있어도, 입력 자료의 결함을 마법처럼 없애지는 못합니다.\n\n다음 혼동도 피하는 편이 좋습니다.\n\n추론 모델은 검색 도구가 아닙니다. 최신 사실에는 신뢰할 수 있는 원문을 찾아 확인해야 합니다.\n\n추론 모델은 계산기나 실행 환경이 아닙니다. 정확한 수치·코드 결과가 중요하면 적절한 도구로 재검산해야 합니다.\n\n긴 답변은 추론의 증거가 아닙니다. 결론과 근거가 질문의 조건을 실제로 만족하는지 따로 봐야 합니다.\n\n벤치마크 점수는 특정 시험에서의 결과입니다. 실제 업무의 자료, 예외, 비용, 지연 시간을 대신 평가하지는 못합니다.\n\n어떻게 검증할까?\n\n모델 선택은 이름보다 과제로 검증합니다. 먼저 실제 업무에서 자주 나오는 요청을 모으고, 반드시 맞아야 하는 조건과 허용 가능한 응답 시간을 적습니다. 그다음 같은 입력을 일반 모델과 추론 모델에 각각 보내 결과를 비교합니다. 한두 개의 인상적인 예시가 아니라, 실패하기 쉬운 사례까지 포함해야 합니다.\n\n특히 위험이 큰 결정에서는 모델이 낸 이유를 곧바로 증거로 취급하지 않는 태도가 필요합니다. 원문, 규정, 계산 결과처럼 외부에서 다시 확인할 수 있는 근거를 요구하고, 확신이 낮거나 예외가 많은 결과는 사람에게 넘기는 기준을 정해야 합니다. 추론 모델은 검토를 대신하는 판정자가 아니라, 검토할 후보와 계획을 더 잘 만들어 줄 수 있는 도구에 가깝습니다.\n\n결국 추론 모델은 ‘답을 더 오래 생각하는 척하는 AI’가 아니라, 어려운 문제에서 답하기 전의 계산을 더 활용하려는 모델 계열입니다. 빠른 처리와 깊은 검토 중 무엇이 맞는지는 모델의 별명이 아니라 과제의 복잡도, 틀렸을 때의 비용, 그리고 실제 평가 결과로 결정해야 합니다.\n\n확인한 자료\n\nOpenAI API, Reasoning models\n\nOpenAI API, Reasoning best practices\n\nOpenAI, Learning to reason with LLMs\n\nMidjourney, Version 비교 기준 일반 모델에 잘 맞는 경향 추론 모델에 잘 맞는 경향 요청의 모양 규칙과 출력 형식이 명확함 조건이 얽히거나 정보가 모호함 처리 방식 빠르게 한 번에 실행 계획·대안 검토·점검에 계산을 더 씀 우선순위 응답 속도와 비용 복잡한 다단계 문제의 정확도와 신뢰성 확인할 것 형식, 누락, 응답 시간 정답, 근거, 예외 조건, 실패 사례 확인 항목 점검 방법 정답성 독립된 자료·계산·전문가 검토로 결론을 대조한다 조건 준수 필수 제약을 목록으로 만들고 빠진 항목을 센다 근거 품질 인용이 실제 자료를 가리키며 주장과 맞는지 연다 일관성 같은 유형의 여러 사례에서 오류 패턴을 기록한다 운영 비용 응답 시간, 토큰·호출 비용, 재시도 비율을 함께 비교한다",
+    "bodyText": "A reasoning model is an AI model trained to work through a problem internally before it gives an answer. It can split the problem into steps, compare approaches and correct itself. OpenAI says that its reasoning models use internal \"reasoning tokens\" to plan, use tools, look at alternatives and recover from unclear requests.[1]\n\nIt is not simply a model that writes longer answers. The extra work happens before the final text, and you may never see it.\n\nThe catch is time and cost. For a simple request, that extra work can be wasted.\n\nHow is a reasoning model different from a standard model?\n\nAll language models build an answer piece by piece. A standard model starts on the answer at once. A reasoning model first spends computing on the problem.\n\nThis is not a ranking. OpenAI's guide says that one family \"isn't better than the other—they're just different\".[2] It suggests using both: a reasoning model to plan, and a faster model to carry out clear steps.\n\nThe line is also getting less clear. Many current models let you choose how much they think. Google's Gemini API, for example, has a \"thinking level\" setting that controls quality, delay and token use.[3]\n\nDoes a reasoning model really think?\n\nNot in the human sense. \"Thinking\" is a name for the computing done before the final answer. It does not show that the model is conscious.\n\nWhen OpenAI introduced o1 in September 2024, it said that the model was trained with reinforcement learning, a method that rewards good results. It learned to use a long internal chain of thought: to notice mistakes, to split hard steps into simpler ones and to try another approach when stuck.[4]\n\nCan you trust the reasoning it shows you?\n\nNot fully. What you see may be only a summary. OpenAI does not show the raw reasoning, but offers summaries of it.[1]\n\nEven a full record can leave things out. In a 2025 study, Anthropic gave models hints and checked whether they admitted using them. On average, Claude 3.7 Sonnet mentioned the hint 25% of the time, and DeepSeek R1 39%.[5] Those are older models, but the lesson still holds: an explanation is not proof.\n\nWhy are reasoning models slower and more expensive?\n\nThey produce extra tokens that you do not see. In OpenAI's API, those hidden reasoning tokens are billed as output tokens.[1] More effort usually means a longer wait and a higher bill.\n\nAsk yourself: what does a wrong answer cost?\n\n\"Put this meeting schedule in a table.\" A fast model is enough.\n\n\"Why does this code fail only on Mondays?\" Extra reasoning may pay for itself.\n\nWhat can a reasoning model still get wrong?\n\nIt can reason well from a wrong starting point. More thinking does not fix missing or false information.\n\nIt is not a search engine. For recent facts, it needs a source or a search tool.\n\nIt is not a calculator. For exact numbers, use a tool that runs the calculation.\n\nA long answer is not evidence. Check whether it meets your conditions.\n\nA high test score is not your task. Benchmarks do not include your data, your exceptions or your budget.\n\nHow should you test one?\n\nCollect 20 to 50 real requests, including ones that often go wrong.\n\nWrite down what a correct answer must contain, and how long you can wait.\n\nGive the same requests to a standard model and a reasoning model.\n\nCompare correct answers, missed conditions, time and cost.\n\nUse the reasoning model only where it clearly wins.\n\nFor important decisions, ask for evidence you can check outside the model, such as the original text, a rule or a calculation. Decide in advance which cases go to a person.\n\nA reasoning model is best seen as a tool that prepares better drafts and plans for you to check. It is not a judge.\n\nSources checked\n\nOpenAI, Reasoning models\n\nOpenAI, Reasoning best practices\n\nGoogle, Gemini thinking\n\nOpenAI, Learning to reason with LLMs (September 2024)\n\nAnthropic, Reasoning models don't always say what they think (April 3, 2025)\n\nAll sources were checked on December 22, 2026. | Standard model Reasoning model Good for Clear tasks with a fixed format Tasks with many conditions or unclear information Main strength Speed and low cost Better results on hard, multi-step problems Example Turn notes into a table Find conflicts between two contracts Check Format, missing items Facts, logic, exceptions",
     "body": [
       {
         "_type": "block",
@@ -19394,107 +19394,99 @@
             "_type": "span",
             "_key": "s0",
             "marks": [],
-            "text": "추론 모델(reasoning model)은 "
+            "text": "A reasoning model is "
           },
           {
             "_type": "span",
             "_key": "s1",
             "marks": ["strong"],
-            "text": "어려운 요청에 답하기 전에 내부적으로 문제를 나누고, 가능한 경로를 검토하고, 필요하면 접근을 고쳐 가도록 설계·학습된 AI 모델"
+            "text": "an AI model trained to work through a problem internally before it gives an answer"
           },
           {
             "_type": "span",
             "_key": "s2",
             "marks": [],
-            "text": "을 가리키는 실무적 이름입니다. 단순히 말을 더 길게 하는 모델이나, 답변에 “생각 과정”을 많이 적는 모델이라는 뜻은 아닙니다. 핵심은 최종 문장을 내기 전의 계산에 더 자원을 쓰는 데 있습니다. OpenAI의 공식 문서는 이를 내부 추론 토큰을 사용해 계획을 세우고, 도구를 쓰고, 대안을 살피고, 모호함에서 회복하는 방식으로 설명합니다."
+            "text": ". It can split the problem into steps, compare approaches and correct itself. OpenAI says that its reasoning models use internal \"reasoning tokens\" to plan, use tools, look at alternatives and recover from unclear requests."
           },
           { "_type": "span", "_key": "s4", "marks": ["l3"], "text": "[1]" }
         ]
       },
       {
         "_type": "block",
-        "_key": "bc",
+        "_key": "b9",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l9",
-            "_type": "link",
-            "href": "https://docs.midjourney.com/hc/en-us/articles/32199405667853-Version",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s6",
             "marks": [],
-            "text": "이 말이 낯설어진 배경에는 기능 이름도 있습니다. 예를 들어 Midjourney는 V9에 "
+            "text": "It is not simply a model that writes longer answers. The extra work happens "
           },
           {
             "_type": "span",
             "_key": "s7",
-            "marks": ["code"],
-            "text": "--thinking"
+            "marks": ["strong"],
+            "text": "before"
           },
           {
             "_type": "span",
             "_key": "s8",
             "marks": [],
-            "text": "으로 켤 수 있는 Thinking 모드를 소개했습니다. 공식 문서는 이 모드가 이미지 생성에 더 많은 지능을 투입한다고만 설명합니다."
-          },
-          { "_type": "span", "_key": "sa", "marks": ["l9"], "text": "[4]" },
-          {
-            "_type": "span",
-            "_key": "sb",
-            "marks": [],
-            "text": " 이 사례는 ‘추론’이 언어 답변에만 붙는 단어가 아니라는 점을 보여 줍니다. 다만 제품마다 그 내부 구현과 효과는 다르므로, 한 제품의 이름을 모든 AI의 공통 작동 방식으로 받아들이면 안 됩니다."
+            "text": " the final text, and you may never see it."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "be",
+        "_key": "bb",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sa",
+            "marks": [],
+            "text": "The catch is time and cost. For a simple request, that extra work can be wasted."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bd",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "sd",
+            "_key": "sc",
             "marks": [],
-            "text": "일반 모델과 어디가 다를까?"
+            "text": "How is a reasoning model different from a standard model?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "bi",
+        "_key": "bf",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "lg",
-            "_type": "link",
-            "href": "https://developers.openai.com/api/docs/guides/reasoning-best-practices",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "sf",
+            "_key": "se",
             "marks": [],
-            "text": "일반적인 생성 모델도 다음 단어·픽셀·코드 조각을 예측하며 입력을 처리합니다. 차이는 과제에 부딪혔을 때의 운영 방식입니다. 일반 모델은 잘 정의된 요청을 빠르게 실행하는 데 강점이 있을 수 있습니다. 반면 추론 모델은 복잡한 조건, 여러 단계, 불완전한 정보처럼 한 번에 답하기 어려운 문제에 더 많은 계산을 배정하도록 만들어집니다."
-          },
-          { "_type": "span", "_key": "sh", "marks": ["lg"], "text": "[2]" }
+            "text": "All language models build an answer piece by piece. A standard model starts on the answer at once. A reasoning model first spends computing on the problem."
+          }
         ]
       },
       {
         "_type": "bodyImage",
-        "_key": "ij",
-        "alt": "같은 요청이 일반 모델의 바로 답 생성 경로와 추론 모델의 계획·대안 검토·점검 경로로 나뉘어 답변으로 이어지는 도식",
-        "caption": "추론 모델은 답을 내기 전에 문제를 더 오래 다루도록 설계된 경로를 더할 수 있습니다. · DECHIVE",
+        "_key": "ig",
+        "alt": "Diagram: a direct answer goes straight from question to answer and is faster and cheaper. With reasoning, the model plans, compares and checks before it answers",
+        "caption": "A reasoning model adds internal work between the question and the answer. · DECHIVE",
         "asset": {
-          "_id": "bfd9f42dbf2a581cc17cbf0336624c02a06c9e42-1672x941",
-          "url": "/media/bfd9f42dbf2a581cc17cbf0336624c02a06c9e42-1672x941",
+          "_id": "a050e8d97e23343500c5a8a302207029b48be92c-1672x941",
+          "url": "/media/a050e8d97e23343500c5a8a302207029b48be92c-1672x941",
           "metadata": {
             "dimensions": {
               "width": 1672,
@@ -19505,12 +19497,59 @@
         }
       },
       {
+        "_type": "table",
+        "_key": "tm",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "rh",
+            "cells": ["| Standard model", "Reasoning model"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "ri",
+            "cells": [
+              "Good for",
+              "Clear tasks with a fixed format",
+              "Tasks with many conditions or unclear information"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rj",
+            "cells": [
+              "Main strength",
+              "Speed and low cost",
+              "Better results on hard, multi-step problems"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rk",
+            "cells": [
+              "Example",
+              "Turn notes into a table",
+              "Find conflicts between two contracts"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rl",
+            "cells": [
+              "Check",
+              "Format, missing items",
+              "Facts, logic, exceptions"
+            ]
+          }
+        ]
+      },
+      {
         "_type": "block",
-        "_key": "bn",
+        "_key": "br",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "ll",
+            "_key": "lo",
             "_type": "link",
             "href": "https://developers.openai.com/api/docs/guides/reasoning-best-practices",
             "openInNewTab": true
@@ -19519,75 +19558,52 @@
         "children": [
           {
             "_type": "span",
-            "_key": "sk",
+            "_key": "sn",
             "marks": [],
-            "text": "‘일반’과 ‘추론’은 지능의 등급표가 아닙니다. 같은 서비스 안에서도 두 종류를 함께 쓸 수 있습니다. 예를 들어 주문 정보를 추출하거나 정해진 형식으로 문장을 바꾸는 일은 빠른 모델에 맡기고, 예외 조건이 많은 정책 판단이나 긴 문서의 상충하는 요구를 정리하는 일은 추론 모델에 맡기는 식입니다. OpenAI도 복잡한 문제의 계획·의사결정에는 o-series, 명확한 실행에는 더 빠르고 비용 효율적인 GPT 계열을 조합하는 예를 듭니다."
+            "text": "This is not a ranking. OpenAI's guide says that one family \"isn't better than the other—they're just different\"."
           },
-          { "_type": "span", "_key": "sm", "marks": ["ll"], "text": "[2]" }
-        ]
-      },
-      {
-        "_type": "table",
-        "_key": "tt",
-        "rows": [
+          { "_type": "span", "_key": "sp", "marks": ["lo"], "text": "[2]" },
           {
-            "_type": "tableRow",
-            "_key": "ro",
-            "cells": [
-              "비교 기준",
-              "일반 모델에 잘 맞는 경향",
-              "추론 모델에 잘 맞는 경향"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "rp",
-            "cells": [
-              "요청의 모양",
-              "규칙과 출력 형식이 명확함",
-              "조건이 얽히거나 정보가 모호함"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "rq",
-            "cells": [
-              "처리 방식",
-              "빠르게 한 번에 실행",
-              "계획·대안 검토·점검에 계산을 더 씀"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "rr",
-            "cells": [
-              "우선순위",
-              "응답 속도와 비용",
-              "복잡한 다단계 문제의 정확도와 신뢰성"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "rs",
-            "cells": [
-              "확인할 것",
-              "형식, 누락, 응답 시간",
-              "정답, 근거, 예외 조건, 실패 사례"
-            ]
+            "_type": "span",
+            "_key": "sq",
+            "marks": [],
+            "text": " It suggests using both: a reasoning model to plan, and a faster model to carry out clear steps."
           }
         ]
       },
       {
         "_type": "block",
         "_key": "bv",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lt",
+            "_type": "link",
+            "href": "https://ai.google.dev/gemini-api/docs/thinking",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "ss",
+            "marks": [],
+            "text": "The line is also getting less clear. Many current models let you choose how much they think. Google's Gemini API, for example, has a \"thinking level\" setting that controls quality, delay and token use."
+          },
+          { "_type": "span", "_key": "su", "marks": ["lt"], "text": "[3]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bx",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "su",
+            "_key": "sw",
             "marks": [],
-            "text": "‘생각한다’는 말은 무엇을 뜻할까?"
+            "text": "Does a reasoning model really think?"
           }
         ]
       },
@@ -19595,31 +19611,23 @@
         "_type": "block",
         "_key": "bz",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "lx",
-            "_type": "link",
-            "href": "https://openai.com/index/learning-to-reason-with-llms/",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "sw",
+            "_key": "sy",
             "marks": [],
-            "text": "사람처럼 의식이나 이해를 가진다는 뜻은 아닙니다. 여기서 ‘생각’은 모델이 최종 답변 전에 사용하는 내부 계산 과정을 가리키는 비유입니다. OpenAI가 o1을 소개하며 설명한 사례에서는 강화학습을 통해 모델이 긴 내부 체인 오브 소트(chain of thought)를 사용하고, 실수를 알아차리거나 더 단순한 단계로 나누고, 막히면 다른 방법을 시도하도록 학습한다고 밝혔습니다."
-          },
-          { "_type": "span", "_key": "sy", "marks": ["lx"], "text": "[3]" }
+            "text": "Not in the human sense. \"Thinking\" is a name for the computing done before the final answer. It does not show that the model is conscious."
+          }
         ]
       },
       {
         "_type": "block",
-        "_key": "b13",
+        "_key": "b15",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l11",
+            "_key": "l13",
             "_type": "link",
             "href": "https://openai.com/index/learning-to-reason-with-llms/",
             "openInNewTab": true
@@ -19630,32 +19638,44 @@
             "_type": "span",
             "_key": "s10",
             "marks": [],
-            "text": "중요한 구분이 하나 더 있습니다. 내부 추론과 사용자에게 보이는 설명은 같지 않습니다. 서비스가 짧은 요약, 근거 목록, 혹은 아무 설명 없이 결론만 보여 줄 수 있습니다. 보이는 설명이 길다고 내부 검토가 충실했다는 증거는 아니며, 반대로 내부 계산이 있었다고 그 모델의 모든 결론이 참이 되는 것도 아닙니다. 체인 오브 소트를 안전하게 다루기 위해 그대로 노출하지 않을 수 있다는 점도 공식 자료에 명시돼 있습니다."
+            "text": "When OpenAI introduced o1 in September 2024, it said that the model was trained with reinforcement learning, a method that rewards good results. It learned to use a long internal "
           },
-          { "_type": "span", "_key": "s12", "marks": ["l11"], "text": "[3]" }
+          {
+            "_type": "span",
+            "_key": "s11",
+            "marks": ["strong"],
+            "text": "chain of thought"
+          },
+          {
+            "_type": "span",
+            "_key": "s12",
+            "marks": [],
+            "text": ": to notice mistakes, to split hard steps into simpler ones and to try another approach when stuck."
+          },
+          { "_type": "span", "_key": "s14", "marks": ["l13"], "text": "[4]" }
         ]
       },
       {
         "_type": "block",
-        "_key": "b15",
-        "style": "h3",
+        "_key": "b17",
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s14",
+            "_key": "s16",
             "marks": [],
-            "text": "시간이 늘어나는 이유"
+            "text": "Can you trust the reasoning it shows you?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b19",
+        "_key": "b1b",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l17",
+            "_key": "l19",
             "_type": "link",
             "href": "https://developers.openai.com/api/docs/guides/reasoning",
             "openInNewTab": true
@@ -19664,39 +19684,11 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s16",
+            "_key": "s18",
             "marks": [],
-            "text": "추론 모델은 답변 전에 더 많은 내부 토큰과 계산 시간을 사용할 수 있습니다. 그래서 같은 질문에도 응답이 늦어지거나 비용이 커질 수 있습니다. OpenAI의 안내는 추론 노력(reasoning effort)을 높일수록 더 어려운 작업에 더 많은 모델 작업을 배정하며, 지연 시간과 토큰 사용량을 더 감수할 수 있는 경우에 적합하다고 설명합니다."
+            "text": "Not fully. What you see may be only a summary. OpenAI does not show the raw reasoning, but offers summaries of it."
           },
-          { "_type": "span", "_key": "s18", "marks": ["l17"], "text": "[1]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1b",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1a",
-            "marks": [],
-            "text": "이는 결함이라기보다 선택입니다. “회의 일정을 표로 바꿔 줘”처럼 정답 경로가 분명한 일에 항상 긴 검토를 붙일 이유는 적습니다. 반대로 계약 조건 사이의 충돌을 찾아야 하거나, 여러 도구를 순서대로 써야 하거나, 코드의 원인을 좁혀야 한다면 검토 시간이 가치가 있을 수 있습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1d",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1c",
-            "marks": [],
-            "text": "잘 푸는 문제와 못 푸는 문제"
-          }
+          { "_type": "span", "_key": "s1a", "marks": ["l19"], "text": "[1]" }
         ]
       },
       {
@@ -19705,7 +19697,56 @@
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l1f",
+            "_key": "l1d",
+            "_type": "link",
+            "href": "https://www.anthropic.com/research/reasoning-models-dont-say-think",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1c",
+            "marks": [],
+            "text": "Even a full record can leave things out. In a 2025 study, Anthropic gave models hints and checked whether they admitted using them. On average, Claude 3.7 Sonnet mentioned the hint 25% of the time, and DeepSeek R1 39%."
+          },
+          { "_type": "span", "_key": "s1e", "marks": ["l1d"], "text": "[5]" },
+          {
+            "_type": "span",
+            "_key": "s1f",
+            "marks": [],
+            "text": " Those are older models, but the lesson still holds: "
+          },
+          {
+            "_type": "span",
+            "_key": "s1g",
+            "marks": ["strong"],
+            "text": "an explanation is not proof"
+          },
+          { "_type": "span", "_key": "s1h", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1k",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1j",
+            "marks": [],
+            "text": "Why are reasoning models slower and more expensive?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1p",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1m",
             "_type": "link",
             "href": "https://developers.openai.com/api/docs/guides/reasoning",
             "openInNewTab": true
@@ -19714,80 +19755,18 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s1e",
-            "marks": [],
-            "text": "추론 모델은 수학·과학·코딩·복잡한 문제 해결처럼 여러 단계를 연결해야 하는 일에서 특히 쓰입니다."
-          },
-          { "_type": "span", "_key": "s1g", "marks": ["l1f"], "text": "[1]" },
-          {
-            "_type": "span",
-            "_key": "s1h",
-            "marks": [],
-            "text": " 하지만 ‘추론’이라는 이름은 사실 확인 기능의 보증서가 아닙니다. 모델이 전제 자체를 잘못 읽거나, 최신 정보가 없거나, 필요한 자료에 접근하지 못하면 그럴듯하게 틀린 결론을 만들 수 있습니다. 더 긴 계산이 더 좋은 결론으로 이어질 가능성을 높일 수는 있어도, 입력 자료의 결함을 마법처럼 없애지는 못합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1k",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1j",
-            "marks": [],
-            "text": "다음 혼동도 피하는 편이 좋습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1m",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
             "_key": "s1l",
             "marks": [],
-            "text": "추론 모델은 검색 도구가 아닙니다. 최신 사실에는 신뢰할 수 있는 원문을 찾아 확인해야 합니다."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b1o",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+            "text": "They produce extra tokens that you do not see. In OpenAI's API, those hidden reasoning tokens are billed as output tokens."
+          },
+          { "_type": "span", "_key": "s1n", "marks": ["l1m"], "text": "[1]" },
           {
             "_type": "span",
-            "_key": "s1n",
+            "_key": "s1o",
             "marks": [],
-            "text": "추론 모델은 계산기나 실행 환경이 아닙니다. 정확한 수치·코드 결과가 중요하면 적절한 도구로 재검산해야 합니다."
+            "text": " More effort usually means a longer wait and a higher bill."
           }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b1q",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1p",
-            "marks": [],
-            "text": "긴 답변은 추론의 증거가 아닙니다. 결론과 근거가 질문의 조건을 실제로 만족하는지 따로 봐야 합니다."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
+        ]
       },
       {
         "_type": "block",
@@ -19797,27 +19776,33 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s1r",
+            "_key": "s1q",
             "marks": [],
-            "text": "벤치마크 점수는 특정 시험에서의 결과입니다. 실제 업무의 자료, 예외, 비용, 지연 시간을 대신 평가하지는 못합니다."
+            "text": "Ask yourself: "
+          },
+          {
+            "_type": "span",
+            "_key": "s1r",
+            "marks": ["strong"],
+            "text": "what does a wrong answer cost?"
           }
-        ],
-        "listItem": "number",
-        "level": 1
+        ]
       },
       {
         "_type": "block",
         "_key": "b1u",
-        "style": "h2",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s1t",
             "marks": [],
-            "text": "어떻게 검증할까?"
+            "text": "\"Put this meeting schedule in a table.\" A fast model is enough."
           }
-        ]
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
@@ -19829,86 +19814,83 @@
             "_type": "span",
             "_key": "s1v",
             "marks": [],
-            "text": "모델 선택은 이름보다 과제로 검증합니다. 먼저 실제 업무에서 자주 나오는 요청을 모으고, 반드시 맞아야 하는 조건과 허용 가능한 응답 시간을 적습니다. 그다음 같은 입력을 일반 모델과 추론 모델에 각각 보내 결과를 비교합니다. 한두 개의 인상적인 예시가 아니라, 실패하기 쉬운 사례까지 포함해야 합니다."
+            "text": "\"Why does this code fail only on Mondays?\" Extra reasoning may pay for itself."
           }
-        ]
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
-        "_type": "table",
-        "_key": "t23",
-        "rows": [
+        "_type": "block",
+        "_key": "b1y",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
           {
-            "_type": "tableRow",
-            "_key": "r1x",
-            "cells": ["확인 항목", "점검 방법"]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r1y",
-            "cells": [
-              "정답성",
-              "독립된 자료·계산·전문가 검토로 결론을 대조한다"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r1z",
-            "cells": [
-              "조건 준수",
-              "필수 제약을 목록으로 만들고 빠진 항목을 센다"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r20",
-            "cells": [
-              "근거 품질",
-              "인용이 실제 자료를 가리키며 주장과 맞는지 연다"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r21",
-            "cells": [
-              "일관성",
-              "같은 유형의 여러 사례에서 오류 패턴을 기록한다"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r22",
-            "cells": [
-              "운영 비용",
-              "응답 시간, 토큰·호출 비용, 재시도 비율을 함께 비교한다"
-            ]
+            "_type": "span",
+            "_key": "s1x",
+            "marks": [],
+            "text": "What can a reasoning model still get wrong?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b27",
+        "_key": "b20",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1z",
+            "marks": [],
+            "text": "It can reason well from a wrong starting point. More thinking does not fix missing or false information."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b23",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s21",
+            "marks": ["strong"],
+            "text": "It is not a search engine."
+          },
+          {
+            "_type": "span",
+            "_key": "s22",
+            "marks": [],
+            "text": " For recent facts, it needs a source or a search tool."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b26",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s24",
-            "marks": [],
-            "text": "특히 위험이 큰 결정에서는 모델이 낸 이유를 곧바로 증거로 취급하지 않는 태도가 필요합니다. 원문, 규정, 계산 결과처럼 외부에서 다시 확인할 수 있는 근거를 요구하고, 확신이 낮거나 예외가 많은 결과는 사람에게 넘기는 기준을 정해야 합니다. 추론 모델은 검토를 대신하는 판정자가 아니라, "
+            "marks": ["strong"],
+            "text": "It is not a calculator."
           },
           {
             "_type": "span",
             "_key": "s25",
-            "marks": ["strong"],
-            "text": "검토할 후보와 계획을 더 잘 만들어 줄 수 있는 도구"
-          },
-          {
-            "_type": "span",
-            "_key": "s26",
             "marks": [],
-            "text": "에 가깝습니다."
+            "text": " For exact numbers, use a tool that runs the calculation."
           }
-        ]
+        ],
+        "listItem": "number",
+        "level": 1
       },
       {
         "_type": "block",
@@ -19918,39 +19900,15 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s28",
-            "marks": [],
-            "text": "결국 추론 모델은 ‘답을 더 오래 생각하는 척하는 AI’가 아니라, 어려운 문제에서 답하기 전의 계산을 더 활용하려는 모델 계열입니다. 빠른 처리와 깊은 검토 중 무엇이 맞는지는 모델의 별명이 아니라 과제의 복잡도, 틀렸을 때의 비용, 그리고 실제 평가 결과로 결정해야 합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2b",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          { "_type": "span", "_key": "s2a", "marks": [], "text": "확인한 자료" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2e",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l2c",
-            "_type": "link",
-            "href": "https://developers.openai.com/api/docs/guides/reasoning",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
+            "_key": "s27",
+            "marks": ["strong"],
+            "text": "A long answer is not evidence."
+          },
           {
             "_type": "span",
-            "_key": "s2d",
-            "marks": ["l2c"],
-            "text": "OpenAI API, Reasoning models"
+            "_key": "s28",
+            "marks": [],
+            "text": " Check whether it meets your conditions."
           }
         ],
         "listItem": "number",
@@ -19958,22 +19916,67 @@
       },
       {
         "_type": "block",
-        "_key": "b2h",
+        "_key": "b2c",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l2f",
-            "_type": "link",
-            "href": "https://developers.openai.com/api/docs/guides/reasoning-best-practices",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s2g",
-            "marks": ["l2f"],
-            "text": "OpenAI API, Reasoning best practices"
+            "_key": "s2a",
+            "marks": ["strong"],
+            "text": "A high test score is not your task."
+          },
+          {
+            "_type": "span",
+            "_key": "s2b",
+            "marks": [],
+            "text": " Benchmarks do not include your data, your exceptions or your budget."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2e",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2d",
+            "marks": [],
+            "text": "How should you test one?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2g",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2f",
+            "marks": [],
+            "text": "Collect 20 to 50 real requests, including ones that often go wrong."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2i",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2h",
+            "marks": [],
+            "text": "Write down what a correct answer must contain, and how long you can wait."
           }
         ],
         "listItem": "number",
@@ -19983,20 +19986,13 @@
         "_type": "block",
         "_key": "b2k",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l2i",
-            "_type": "link",
-            "href": "https://openai.com/index/learning-to-reason-with-llms/",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s2j",
-            "marks": ["l2i"],
-            "text": "OpenAI, Learning to reason with LLMs"
+            "marks": [],
+            "text": "Give the same requests to a standard model and a reasoning model."
           }
         ],
         "listItem": "number",
@@ -20004,26 +20000,240 @@
       },
       {
         "_type": "block",
-        "_key": "b2n",
+        "_key": "b2m",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2l",
+            "marks": [],
+            "text": "Compare correct answers, missed conditions, time and cost."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2o",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2n",
+            "marks": [],
+            "text": "Use the reasoning model only where it clearly wins."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2q",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2p",
+            "marks": [],
+            "text": "For important decisions, ask for evidence you can check outside the model, such as the original text, a rule or a calculation. Decide in advance which cases go to a person."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2u",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2r",
+            "marks": [],
+            "text": "A reasoning model is best seen as "
+          },
+          {
+            "_type": "span",
+            "_key": "s2s",
+            "marks": ["strong"],
+            "text": "a tool that prepares better drafts and plans for you to check"
+          },
+          {
+            "_type": "span",
+            "_key": "s2t",
+            "marks": [],
+            "text": ". It is not a judge."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2w",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2v",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b30",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l2l",
+            "_key": "l2y",
             "_type": "link",
-            "href": "https://docs.midjourney.com/hc/en-us/articles/32199405667853-Version",
+            "href": "https://developers.openai.com/api/docs/guides/reasoning",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s2x", "marks": [], "text": "OpenAI, " },
+          {
+            "_type": "span",
+            "_key": "s2z",
+            "marks": ["l2y"],
+            "text": "Reasoning models"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b34",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l32",
+            "_type": "link",
+            "href": "https://developers.openai.com/api/docs/guides/reasoning-best-practices",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s31", "marks": [], "text": "OpenAI, " },
+          {
+            "_type": "span",
+            "_key": "s33",
+            "marks": ["l32"],
+            "text": "Reasoning best practices"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b38",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l36",
+            "_type": "link",
+            "href": "https://ai.google.dev/gemini-api/docs/thinking",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s35", "marks": [], "text": "Google, " },
+          {
+            "_type": "span",
+            "_key": "s37",
+            "marks": ["l36"],
+            "text": "Gemini thinking"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3d",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3a",
+            "_type": "link",
+            "href": "https://openai.com/index/learning-to-reason-with-llms/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s39", "marks": [], "text": "OpenAI, " },
+          {
+            "_type": "span",
+            "_key": "s3b",
+            "marks": ["l3a"],
+            "text": "Learning to reason with LLMs"
+          },
+          {
+            "_type": "span",
+            "_key": "s3c",
+            "marks": [],
+            "text": " (September 2024)"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3i",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3f",
+            "_type": "link",
+            "href": "https://www.anthropic.com/research/reasoning-models-dont-say-think",
             "openInNewTab": true
           }
         ],
         "children": [
           {
             "_type": "span",
-            "_key": "s2m",
-            "marks": ["l2l"],
-            "text": "Midjourney, Version"
+            "_key": "s3e",
+            "marks": [],
+            "text": "Anthropic, "
+          },
+          {
+            "_type": "span",
+            "_key": "s3g",
+            "marks": ["l3f"],
+            "text": "Reasoning models don't always say what they think"
+          },
+          {
+            "_type": "span",
+            "_key": "s3h",
+            "marks": [],
+            "text": " (April 3, 2025)"
           }
         ],
         "listItem": "number",
         "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3k",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3j",
+            "marks": [],
+            "text": "All sources were checked on December 22, 2026."
+          }
+        ]
       }
     ]
   },
