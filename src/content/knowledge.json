@@ -63698,31 +63698,31 @@
   },
   {
     "_id": "knowledge-what-is-an-audio-encoder",
-    "title": "오디오 인코더란? AI가 소리를 숫자로 바꿔 이해하는 방법",
-    "summary": "오디오 인코더는 파형 같은 소리 신호를 모델이 활용할 수 있는 특징 벡터로 바꾸는 신경망입니다. 단순한 파일 압축이나 받아쓰기와의 차이, 학습 방식, 한계와 검증 기준을 차근차근 살펴봅니다.",
+    "title": "How does AI hear you? Audio encoders in simple words",
+    "summary": "AI cannot hear. An audio encoder turns your voice into numbers that another AI can use. See how it works, why it gets some words wrong, and five easy ways to help AI understand you better.",
     "slug": "what-is-an-audio-encoder",
     "publishedAt": "2026-12-08T11:25:00.181Z",
-    "updatedAt": "2026-12-08T11:25:00Z",
+    "updatedAt": "2026-12-22T00:00:00Z",
     "category": "How AI Works",
     "categorySlug": "how-ai-works",
     "layer": "topics",
     "tags": ["voice"],
     "keywords": [
-      "오디오 인코더",
-      "음성 AI",
-      "표현 학습",
-      "특징 벡터",
-      "스펙트로그램",
-      "음성 인식",
-      "오디오 코덱"
+      "how does AI hear",
+      "audio encoder",
+      "voice AI",
+      "speech recognition",
+      "spectrogram",
+      "why AI misunderstands me",
+      "audio embedding"
     ],
     "thumbnail": {
       "_type": "image",
-      "alt": "어두운 남색 서재의 오른쪽 책상 위에 황동 스탠드와 소리 파형 오브제, 푸른 데이터 타일이 놓인 모습",
-      "caption": "소리의 흔적을 다음 모델이 읽을 수 있는 형태로 옮기는 일이 오디오 인코더의 출발점입니다. · DECHIVE",
+      "alt": "A glass block with a golden sound wave stands on a desk beside three blue glass tiles under a green lamp",
+      "caption": "First a wave, then numbers, then an answer. · DECHIVE",
       "asset": {
-        "_id": "a23eb0c8117d5e258d15d0d60ab4886e9fd8a0a2-1672x941",
-        "url": "/media/a23eb0c8117d5e258d15d0d60ab4886e9fd8a0a2-1672x941",
+        "_id": "24fc5ab8e6718caf96c620713f0d1798277f1e96-1672x941",
+        "url": "/media/24fc5ab8e6718caf96c620713f0d1798277f1e96-1672x941",
         "metadata": {
           "dimensions": {
             "width": 1672,
@@ -63732,43 +63732,26 @@
         }
       }
     },
-    "bodyText": "오디오 인코더(audio encoder)는 소리 신호를 받아, 다른 AI 모델이 활용할 수 있는 숫자 표현으로 바꾸는 신경망입니다. 사람에게는 한 문장의 뜻, 말하는 사람의 음색, 주변의 박수 소리가 한꺼번에 들립니다. 컴퓨터가 처음 받는 것은 시간에 따라 흔들리는 값의 긴 열입니다. 인코더는 그 열에서 과제에 쓸 만한 패턴을 골라 표현 벡터(embedding)라는 숫자 묶음으로 내보냅니다.\n\n여기서 “이해한다”는 표현은 주의해서 써야 합니다. 인코더 하나가 사람처럼 뜻을 판단하거나 답변을 만드는 것은 아닙니다. 대개 인코더 뒤에는 받아쓰기, 소리 분류, 화자 구분, 대화형 언어모델처럼 목적이 다른 모델이 붙습니다. 인코더는 그 다음 모델이 소리를 다룰 수 있게 만드는 앞단입니다.\n\n소리는 어떻게 숫자가 될까?\n\n디지털 녹음 파일 안의 소리는 이미 일정한 간격으로 측정한 값들입니다. 이를 파형이라고 부릅니다. 파형의 한 숫자는 그 순간의 진폭을 나타낼 뿐이므로, 숫자 하나만 보고 “안녕하세요”나 “문 닫히는 소리”를 알아낼 수는 없습니다. 시간이 흐르며 어떤 모양이 반복되고, 어느 주파수 대역이 강해지는지처럼 값들의 관계를 함께 봐야 합니다.\n\n입력 형식은 모델마다 다릅니다. 파형을 바로 받는 인코더도 있고, 먼저 짧은 구간마다 주파수 성분을 펼친 스펙트로그램이나 멜 스펙트로그램을 받는 인코더도 있습니다. PyTorch의 오디오 도구도 스펙트로그램을 시간에 따라 달라지는 주파수 구성으로 설명하고, 멜 스펙트로그램은 스펙트로그램에 멜 변환을 적용해 만든다고 안내합니다.[1] 이것은 유용한 입력 표현이지, 그 자체가 ‘의미 이해’는 아닙니다.\n\n파형이나 스펙트로그램은 대체로 길이가 제각각입니다. 2초짜리 짧은 말도 있고 한 시간짜리 회의 녹음도 있습니다. 그래서 실제 시스템은 입력을 일정한 시간 단위로 나누어 처리하고, 필요하면 앞뒤 문맥을 함께 보거나 결과를 다시 합칩니다. 어느 정도로 잘게 나눌지는 정확도뿐 아니라 응답 지연, 메모리, 서비스의 사용 방식에 영향을 줍니다.\n\n인코더는 무엇을 내보낼까?\n\n인코더의 출력은 흔히 1차원 또는 2차원의 실수 배열입니다. 예를 들어 짧은 시간 조각마다 하나의 벡터를 내보내면, 뒤의 모델은 시간 순서가 남아 있는 벡터열을 읽습니다. 반대로 클립 전체를 하나의 벡터로 요약하면, “이 소리는 무엇과 비슷한가”를 비교하는 분류·검색에 쓰기 좋을 수 있습니다. 어느 쪽이 맞는지는 사용 목적이 정합니다.\n\n학습된 인코더는 모든 원본 값을 똑같이 보관하는 대신, 훈련 중에 유용하다고 배운 규칙에 따라 정보를 표현합니다. wav2vec 2.0의 원 논문은 원시 음성을 여러 층의 합성곱 신경망으로 인코딩하고, 그 잠재 표현의 일부를 가린 뒤 주변 문맥과 구별하는 자기지도 과제를 학습하는 방식을 제시합니다.[2] 이처럼 대량의 라벨 없는 음성에서 먼저 표현을 익히고, 나중에 적은 라벨로 특정 과제에 맞추는 방법이 가능합니다.\n\n벡터의 숫자를 사람이 읽을 수는 없다\n\n표현 벡터의 각 자리에는 보통 “이 값은 모음”, “이 값은 박수”처럼 사람이 붙인 이름이 없습니다. 여러 숫자가 함께 작동해 발음, 리듬, 음색, 배경 소리처럼 과제에 유용한 차이를 나타냅니다. 따라서 벡터 두 개가 가깝다는 사실만으로 사람이 납득할 만한 의미가 항상 보장되는 것은 아닙니다. 실제 과제의 정답률과 실패 사례를 통해 확인해야 합니다.\n\n인코더가 남기는 정보도 훈련 목표에 따라 달라집니다. 받아쓰기용으로 훈련한 표현은 말의 내용에 강할 수 있지만, 음악 장르나 기계 고장음의 미세한 차이를 잘 보존한다고 단정할 수 없습니다. 반대로 소리 사건 분류에는 말의 철자보다 경적·빗소리·박수 같은 사건 구분이 더 중요할 수 있습니다. Google의 AudioSet은 10초 동영상 구간에 사람이 확인한 635개 소리 사건 분류를 둔 데이터셋으로, 이런 과제가 ‘소리에서 무엇이 있는지’를 식별하는 문제임을 보여 줍니다.[3]\n\n받아쓰기, 파일 압축과 같은 말일까?\n\n세 용어는 모두 ‘인코딩’을 말하지만 목표가 다릅니다.\n\n음성 인식 시스템에서는 인코더 뒤에 문자 확률을 내는 모델이나 디코더가 붙어 문장을 만듭니다. 그러므로 인코더 출력만으로는 보통 자막이 완성되지 않습니다. 반대로 소리 분류에서는 그 벡터를 받아 “사이렌 있음/없음” 같은 레이블을 예측하는 분류기가 뒤에 붙습니다.\n\n오디오 코덱과 혼동하기도 쉽습니다. 코덱은 저장·전송을 위해 소리를 압축하고 다시 재생하는 데 초점을 둡니다. Meta의 EnCodec 공개 자료도 이를 고음질 신경망 오디오 압축 모델로 소개하며, 인코더·디코더와 양자화 병목을 사용해 재구성 과제를 훈련한다고 설명합니다.[4] 신경망 코덱의 내부 표현을 다른 AI에 쓰는 경우도 있지만, 복원 품질이 좋은 표현과 특정 이해 과제가 잘 되는 표현은 같은 시험으로 검증할 수 없습니다.\n\n어떤 방식으로 학습할까?\n\n학습 방식은 크게 두 흐름으로 생각하면 됩니다. 첫째, 소리와 정답 레이블을 짝지어 주는 지도학습입니다. 음성 구간과 정답 문장, 혹은 녹음과 ‘개 짖는 소리’ 같은 레이블을 주고 그 과제에서 틀린 정도를 줄이도록 훈련합니다. 둘째, 라벨 없는 소리에서 일부를 가리고 주변 문맥과 맞혀 보거나, 서로 대응하는 음성·텍스트를 가깝게 만들며 표현을 먼저 익히는 자기지도·대조학습입니다. wav2vec 2.0은 후자의 대표적인 예로, 라벨 없는 음성 사전학습 뒤에 라벨 데이터로 미세 조정하는 구성을 사용합니다.[2]\n\n좋은 표현은 하나로 정해지지 않는다\n\n‘좋은 인코더’는 모델 크기나 벡터 길이만으로 정할 수 없습니다. 통화 자막이라면 짧은 지연과 잡음 속 인식이 중요할 수 있고, 긴 회의 요약이라면 더 넓은 문맥과 비용이 중요할 수 있습니다. 같은 모델이라도 입력 길이, 샘플레이트, 언어, 마이크 종류가 달라지면 결과가 달라질 수 있습니다.\n\n2026년 12월 4일 카카오는 자체 오디오 인코더 두 종을 공개하며, 이를 Kanana-o에서 음성 이해를 담당하는 구성 요소라고 설명했습니다. 공식 발표에 따르면 이 인코더는 발화 내용과 음향 특징을 언어모델에 전달하고, 80밀리초부터 30초까지 다른 처리 단위를 학습해 실시간 대화와 녹음 파일 처리에 대응하도록 설계됐습니다.[5] 이것은 ‘청크 크기’가 단순 구현 세부가 아니라 서비스의 속도·문맥 선택과 연결된다는 실제 사례입니다.\n\n도입 전에 무엇을 검증할까?\n\n인코더는 벡터를 잘 만드는지 눈으로 직접 판정하기 어렵습니다. 사용할 서비스와 같은 조건에서, 인코더 뒤의 전체 흐름을 시험하는 편이 낫습니다. 아래 질문을 최소한 기록해 두면 모델 이름이나 데모 인상만으로 결론 내리는 일을 줄일 수 있습니다.\n\n평가 자료는 학습과 튜닝에 쓰지 않은 녹음으로 분리해야 합니다. 동일 화자의 거의 같은 발화나 같은 원본의 자른 조각이 학습과 평가에 나뉘면, 인코더가 낯선 소리를 이해한 것처럼 보일 수 있습니다. 또한 점수 하나만 보지 말고 어떤 화자·언어·소음에서 틀렸는지 확인해야 합니다. 인코더가 추출한 패턴은 훈련 자료가 충분히 보여 준 세계 밖에서는 약해질 수 있습니다.\n\n마지막으로, 벡터는 익명화의 보증서가 아닙니다. 서비스 목적에 필요하지 않은 음성·표현을 오래 보관하지 않고, 누가 접근하는지와 어떤 목적으로 재사용하는지를 따로 설계해야 합니다. 기술적 성능 검증과 개인정보·운영 검증은 서로 대신할 수 없습니다.\n\n오디오 인코더를 한 문장으로 정리하면, 소리의 긴 숫자열을 과제에 쓸 만한 특징 벡터로 바꾸는 앞단 신경망입니다. 파형을 숫자로 적는 단계와, 숫자에서 유용한 패턴을 배우는 단계를 구분하고, 그 표현이 실제 서비스의 정확도·지연·안전 조건에서 도움이 되는지 검증할 때 비로소 ‘AI가 소리를 이해한다’는 말을 구체적으로 판단할 수 있습니다.\n\n확인한 자료\n\nPyTorch Torchaudio, Audio Feature Extractions\n\nwav2vec 2.0: A Framework for Self-Supervised Learning of Speech Representations\n\nGoogle Research, Audio Set: An ontology and human-labeled dataset for audio events\n\nMeta AI, EnCodec: High Fidelity Neural Audio Compression\n\n카카오, 자체 오디오 인코더 ‘Kanana-2-audio-encoder’ 오픈소스 공개 구분 주된 출력 성공 기준 오디오 인코더 다음 모델에 넣을 특징 벡터 목표 과제에서 구별에 도움이 되는가 음성 인식 글자·단어 시퀀스 말한 내용을 얼마나 정확히 옮기는가 오디오 코덱 더 작은 비트열과 복원된 소리 적은 전송량으로 소리를 충분히 재생하는가 확인 질문 살펴볼 증거 놓치기 쉬운 점 목표 과제에 맞는가? 독립된 평가 녹음의 문자 오류율, 분류 정확도 등 받아쓰기 성능만으로 모든 소리 이해를 판단하지 않기 실제 환경에서도 버티는가? 잡음, 억양, 마이크, 화자 조건별 오류 조용한 공개 데이터의 평균 점수만 보기 지연과 비용이 맞는가? 청크 길이별 응답 시간, 메모리, 처리량 정확도만 비교하고 실시간 요구를 빼먹기 비교가 공정한가? 같은 데이터 분할, 같은 전처리, 고정된 설정 평가 녹음과 비슷한 원본이 학습에 섞이는 문제 위험을 관리하는가? 저장 기간, 접근 권한, 동의 범위 벡터로 바뀌면 민감성이 사라진다고 가정하기",
+    "bodyText": "An audio encoder is the part of an AI system that turns sound into numbers. These numbers describe useful patterns in the sound, so that another AI can work with them.\n\nThe encoder does not understand you like a person does. It prepares the sound. The next part writes the words, names the sound or gives an answer.\n\nWhat happens when I speak to an AI?\n\nThe microphone measures the sound many thousand times each second. This gives a long list of numbers: the wave.\n\nThe sound is often turned into a picture. It shows which high and low tones are there at each moment. This picture is called a spectrogram.\n\nThe encoder looks for patterns, such as the shape of an \"s\" or the rhythm of a word.\n\nIt gives out a new list of numbers for each short piece of sound.\n\nThe next AI uses them to write text or to answer.\n\nOpenAI's Whisper large-v3, a well-known speech model, uses such a picture with 128 bands from low to high.[1] Other models, such as wav2vec 2.0, start from the wave itself.[2]\n\nCan I read these numbers?\n\nNo. No single number means \"this is an A\" or \"this person is happy\". Only many numbers together carry the information. Even the builders cannot simply read them like a text.\n\nIs it the same as an MP3?\n\nNo. Both make sound into data, but for different reasons.\n\nThe word \"encoder\" is used for all of them. That is why it is confusing.\n\nHow does it learn to listen?\n\nIt gets a very large amount of sound. There are two common ways:\n\nWith text. The AI hears a recording and sees the right words. The first Whisper models learned from 680,000 hours of audio.[3]\n\nWithout text. Parts of the sound are hidden, and the AI has to find out what fits. Later it needs only a little text. In the wav2vec 2.0 study, 53,000 hours without text and only ten minutes with text were enough for a working system.[2]\n\nThe second way can help languages that have few written recordings.\n\nAn encoder can also learn other sounds. Google's AudioSet has 635 kinds, from a dog to a siren.[4]\n\nWhy does AI get my words wrong?\n\nNoise. A fan or music covers small sounds.\n\nNames and special words. The AI did not hear them often.\n\nAn accent or dialect that was rare in the training.\n\nTwo people at once. Their patterns mix.\n\nA very short sentence. There is little to compare with.\n\nIt often fills the gap with a word that sounds likely. So the text can look perfect and still be wrong.\n\nHow can I help AI understand me?\n\nGo closer to the microphone. This often helps more than a new app.\n\nTurn off music and the fan.\n\nSpeak normally. Very slow, chopped speech can make it harder.\n\nWrite names down before you start, if the app allows it.\n\nCheck numbers, names and dates in the result.\n\nIs my voice still private when it is only numbers?\n\nDo not count on it. Numbers from a voice can still hold information about the person. Look in the settings: is the recording saved, for how long, and is it used for training? Ask other people before you record them.\n\nYou can read more about the next steps in how voice AI talks with you and how AI writes meeting notes.\n\nSources checked\n\nOpenAI on Hugging Face, Whisper large-v3\n\nBaevski and others, wav2vec 2.0\n\nRadford and others, Robust speech recognition via large-scale weak supervision\n\nGoogle Research, Audio Set\n\nAll sources were checked on December 22, 2026. | What comes out What is it for? **Audio encoder** Numbers with patterns So that another AI can use the sound **Speech recognition** Text So that you can read what was said **Audio file, such as MP3** A smaller file So that you can **hear** it again",
     "body": [
       {
         "_type": "block",
-        "_key": "b5",
+        "_key": "b3",
         "style": "normal",
         "markDefs": [],
         "children": [
-          {
-            "_type": "span",
-            "_key": "s0",
-            "marks": [],
-            "text": "오디오 인코더(audio encoder)는 "
-          },
+          { "_type": "span", "_key": "s0", "marks": [], "text": "An " },
           {
             "_type": "span",
             "_key": "s1",
             "marks": ["strong"],
-            "text": "소리 신호를 받아, 다른 AI 모델이 활용할 수 있는 숫자 표현으로 바꾸는 신경망"
+            "text": "audio encoder"
           },
           {
             "_type": "span",
             "_key": "s2",
             "marks": [],
-            "text": "입니다. 사람에게는 한 문장의 뜻, 말하는 사람의 음색, 주변의 박수 소리가 한꺼번에 들립니다. 컴퓨터가 처음 받는 것은 시간에 따라 흔들리는 값의 긴 열입니다. 인코더는 그 열에서 과제에 쓸 만한 패턴을 골라 "
-          },
-          {
-            "_type": "span",
-            "_key": "s3",
-            "marks": ["code"],
-            "text": "표현 벡터(embedding)"
-          },
-          {
-            "_type": "span",
-            "_key": "s4",
-            "marks": [],
-            "text": "라는 숫자 묶음으로 내보냅니다."
+            "text": " is the part of an AI system that turns sound into numbers. These numbers describe useful patterns in the sound, so that another AI can work with them."
           }
         ]
       },
@@ -63780,9 +63763,21 @@
         "children": [
           {
             "_type": "span",
+            "_key": "s4",
+            "marks": [],
+            "text": "The encoder does not understand you like a person does. It prepares the sound. The "
+          },
+          {
+            "_type": "span",
+            "_key": "s5",
+            "marks": ["strong"],
+            "text": "next"
+          },
+          {
+            "_type": "span",
             "_key": "s6",
             "marks": [],
-            "text": "여기서 “이해한다”는 표현은 주의해서 써야 합니다. 인코더 하나가 사람처럼 뜻을 판단하거나 답변을 만드는 것은 아닙니다. 대개 인코더 뒤에는 받아쓰기, 소리 분류, 화자 구분, 대화형 언어모델처럼 목적이 다른 모델이 붙습니다. 인코더는 그 다음 모델이 소리를 다룰 수 있게 만드는 앞단입니다."
+            "text": " part writes the words, names the sound or gives an answer."
           }
         ]
       },
@@ -63796,9 +63791,26 @@
             "_type": "span",
             "_key": "s8",
             "marks": [],
-            "text": "소리는 어떻게 숫자가 될까?"
+            "text": "What happens when I speak to an AI?"
           }
         ]
+      },
+      {
+        "_type": "bodyImage",
+        "_key": "ia",
+        "alt": "Diagram: a sound wave goes into an audio encoder, which finds useful patterns and gives numbers to the next AI",
+        "caption": "The encoder is the step between your voice and the answer. · DECHIVE",
+        "asset": {
+          "_id": "d32303310a45ce147cf67ec81392b29509a57313-1672x941",
+          "url": "/media/d32303310a45ce147cf67ec81392b29509a57313-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
       },
       {
         "_type": "block",
@@ -63808,784 +63820,19 @@
         "children": [
           {
             "_type": "span",
-            "_key": "sa",
-            "marks": [],
-            "text": "디지털 녹음 파일 안의 소리는 이미 일정한 간격으로 측정한 값들입니다. 이를 "
-          },
-          {
-            "_type": "span",
             "_key": "sb",
             "marks": ["strong"],
-            "text": "파형"
+            "text": "The microphone measures"
           },
           {
             "_type": "span",
             "_key": "sc",
             "marks": [],
-            "text": "이라고 부릅니다. 파형의 한 숫자는 그 순간의 진폭을 나타낼 뿐이므로, 숫자 하나만 보고 “안녕하세요”나 “문 닫히는 소리”를 알아낼 수는 없습니다. 시간이 흐르며 어떤 모양이 반복되고, 어느 주파수 대역이 강해지는지처럼 값들의 관계를 함께 봐야 합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bk",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "lh",
-            "_type": "link",
-            "href": "https://docs.pytorch.org/audio/stable/tutorials/audio_feature_extractions_tutorial.html",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "se",
-            "marks": [],
-            "text": "입력 형식은 모델마다 다릅니다. 파형을 바로 받는 인코더도 있고, 먼저 짧은 구간마다 주파수 성분을 펼친 "
-          },
-          {
-            "_type": "span",
-            "_key": "sf",
-            "marks": ["strong"],
-            "text": "스펙트로그램"
-          },
-          {
-            "_type": "span",
-            "_key": "sg",
-            "marks": [],
-            "text": "이나 멜 스펙트로그램을 받는 인코더도 있습니다. PyTorch의 오디오 도구도 스펙트로그램을 시간에 따라 달라지는 주파수 구성으로 설명하고, 멜 스펙트로그램은 스펙트로그램에 멜 변환을 적용해 만든다고 안내합니다."
-          },
-          { "_type": "span", "_key": "si", "marks": ["lh"], "text": "[1]" },
-          {
-            "_type": "span",
-            "_key": "sj",
-            "marks": [],
-            "text": " 이것은 유용한 입력 표현이지, 그 자체가 ‘의미 이해’는 아닙니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bm",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sl",
-            "marks": [],
-            "text": "파형이나 스펙트로그램은 대체로 길이가 제각각입니다. 2초짜리 짧은 말도 있고 한 시간짜리 회의 녹음도 있습니다. 그래서 실제 시스템은 입력을 일정한 시간 단위로 나누어 처리하고, 필요하면 앞뒤 문맥을 함께 보거나 결과를 다시 합칩니다. 어느 정도로 잘게 나눌지는 정확도뿐 아니라 응답 지연, 메모리, 서비스의 사용 방식에 영향을 줍니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bo",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sn",
-            "marks": [],
-            "text": "인코더는 무엇을 내보낼까?"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bq",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sp",
-            "marks": [],
-            "text": "인코더의 출력은 흔히 1차원 또는 2차원의 실수 배열입니다. 예를 들어 짧은 시간 조각마다 하나의 벡터를 내보내면, 뒤의 모델은 시간 순서가 남아 있는 벡터열을 읽습니다. 반대로 클립 전체를 하나의 벡터로 요약하면, “이 소리는 무엇과 비슷한가”를 비교하는 분류·검색에 쓰기 좋을 수 있습니다. 어느 쪽이 맞는지는 사용 목적이 정합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bv",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "ls",
-            "_type": "link",
-            "href": "https://arxiv.org/abs/2006.11477",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sr",
-            "marks": [],
-            "text": "학습된 인코더는 모든 원본 값을 똑같이 보관하는 대신, 훈련 중에 유용하다고 배운 규칙에 따라 정보를 표현합니다. wav2vec 2.0의 원 논문은 원시 음성을 여러 층의 합성곱 신경망으로 인코딩하고, 그 잠재 표현의 일부를 가린 뒤 주변 문맥과 구별하는 자기지도 과제를 학습하는 방식을 제시합니다."
-          },
-          { "_type": "span", "_key": "st", "marks": ["ls"], "text": "[2]" },
-          {
-            "_type": "span",
-            "_key": "su",
-            "marks": [],
-            "text": " 이처럼 대량의 라벨 없는 음성에서 먼저 표현을 익히고, 나중에 적은 라벨로 특정 과제에 맞추는 방법이 가능합니다."
-          }
-        ]
-      },
-      {
-        "_type": "bodyImage",
-        "_key": "iw",
-        "alt": "소리 파형이 학습한 오디오 인코더를 거쳐 특징 값이 담긴 표현 벡터로 바뀌는 흐름도",
-        "caption": "인코더의 출력은 소리를 다시 재생하기 위한 정답이 아니라, 다음 모델이 사용할 특징의 묶음입니다. · DECHIVE",
-        "asset": {
-          "_id": "40d1748cb051be0b5ab41e1255acb92fca681953-1672x941",
-          "url": "/media/40d1748cb051be0b5ab41e1255acb92fca681953-1672x941",
-          "metadata": {
-            "dimensions": {
-              "width": 1672,
-              "height": 941,
-              "aspectRatio": 1.7768331562167907
-            }
-          }
-        }
-      },
-      {
-        "_type": "block",
-        "_key": "by",
-        "style": "h3",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sx",
-            "marks": [],
-            "text": "벡터의 숫자를 사람이 읽을 수는 없다"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b10",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sz",
-            "marks": [],
-            "text": "표현 벡터의 각 자리에는 보통 “이 값은 모음”, “이 값은 박수”처럼 사람이 붙인 이름이 없습니다. 여러 숫자가 함께 작동해 발음, 리듬, 음색, 배경 소리처럼 과제에 유용한 차이를 나타냅니다. 따라서 벡터 두 개가 가깝다는 사실만으로 사람이 납득할 만한 의미가 항상 보장되는 것은 아닙니다. 실제 과제의 정답률과 실패 사례를 통해 확인해야 합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b14",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l12",
-            "_type": "link",
-            "href": "https://research.google/pubs/audio-set-an-ontology-and-human-labeled-dataset-for-audio-events/",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s11",
-            "marks": [],
-            "text": "인코더가 남기는 정보도 훈련 목표에 따라 달라집니다. 받아쓰기용으로 훈련한 표현은 말의 내용에 강할 수 있지만, 음악 장르나 기계 고장음의 미세한 차이를 잘 보존한다고 단정할 수 없습니다. 반대로 소리 사건 분류에는 말의 철자보다 경적·빗소리·박수 같은 사건 구분이 더 중요할 수 있습니다. Google의 AudioSet은 10초 동영상 구간에 사람이 확인한 635개 소리 사건 분류를 둔 데이터셋으로, 이런 과제가 ‘소리에서 무엇이 있는지’를 식별하는 문제임을 보여 줍니다."
-          },
-          { "_type": "span", "_key": "s13", "marks": ["l12"], "text": "[3]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b16",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s15",
-            "marks": [],
-            "text": "받아쓰기, 파일 압축과 같은 말일까?"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b18",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s17",
-            "marks": [],
-            "text": "세 용어는 모두 ‘인코딩’을 말하지만 목표가 다릅니다."
-          }
-        ]
-      },
-      {
-        "_type": "table",
-        "_key": "t1d",
-        "rows": [
-          {
-            "_type": "tableRow",
-            "_key": "r19",
-            "cells": ["구분", "주된 출력", "성공 기준"]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r1a",
-            "cells": [
-              "오디오 인코더",
-              "다음 모델에 넣을 특징 벡터",
-              "목표 과제에서 구별에 도움이 되는가"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r1b",
-            "cells": [
-              "음성 인식",
-              "글자·단어 시퀀스",
-              "말한 내용을 얼마나 정확히 옮기는가"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r1c",
-            "cells": [
-              "오디오 코덱",
-              "더 작은 비트열과 복원된 소리",
-              "적은 전송량으로 소리를 충분히 재생하는가"
-            ]
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1f",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1e",
-            "marks": [],
-            "text": "음성 인식 시스템에서는 인코더 뒤에 문자 확률을 내는 모델이나 디코더가 붙어 문장을 만듭니다. 그러므로 인코더 출력만으로는 보통 자막이 완성되지 않습니다. 반대로 소리 분류에서는 그 벡터를 받아 “사이렌 있음/없음” 같은 레이블을 예측하는 분류기가 뒤에 붙습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1l",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l1h",
-            "_type": "link",
-            "href": "https://github.com/facebookresearch/encodec",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1g",
-            "marks": [],
-            "text": "오디오 코덱과 혼동하기도 쉽습니다. 코덱은 저장·전송을 위해 소리를 압축하고 다시 재생하는 데 초점을 둡니다. Meta의 EnCodec 공개 자료도 이를 고음질 신경망 오디오 압축 모델로 소개하며, 인코더·디코더와 양자화 병목을 사용해 재구성 과제를 훈련한다고 설명합니다."
-          },
-          { "_type": "span", "_key": "s1i", "marks": ["l1h"], "text": "[4]" },
-          {
-            "_type": "span",
-            "_key": "s1j",
-            "marks": [],
-            "text": " 신경망 코덱의 내부 표현을 다른 AI에 쓰는 경우도 있지만, "
-          },
-          {
-            "_type": "span",
-            "_key": "s1k",
-            "marks": ["strong"],
-            "text": "복원 품질이 좋은 표현과 특정 이해 과제가 잘 되는 표현은 같은 시험으로 검증할 수 없습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1n",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1m",
-            "marks": [],
-            "text": "어떤 방식으로 학습할까?"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1r",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l1p",
-            "_type": "link",
-            "href": "https://arxiv.org/abs/2006.11477",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1o",
-            "marks": [],
-            "text": "학습 방식은 크게 두 흐름으로 생각하면 됩니다. 첫째, 소리와 정답 레이블을 짝지어 주는 지도학습입니다. 음성 구간과 정답 문장, 혹은 녹음과 ‘개 짖는 소리’ 같은 레이블을 주고 그 과제에서 틀린 정도를 줄이도록 훈련합니다. 둘째, 라벨 없는 소리에서 일부를 가리고 주변 문맥과 맞혀 보거나, 서로 대응하는 음성·텍스트를 가깝게 만들며 표현을 먼저 익히는 자기지도·대조학습입니다. wav2vec 2.0은 후자의 대표적인 예로, 라벨 없는 음성 사전학습 뒤에 라벨 데이터로 미세 조정하는 구성을 사용합니다."
-          },
-          { "_type": "span", "_key": "s1q", "marks": ["l1p"], "text": "[2]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1t",
-        "style": "h3",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1s",
-            "marks": [],
-            "text": "좋은 표현은 하나로 정해지지 않는다"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1v",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1u",
-            "marks": [],
-            "text": "‘좋은 인코더’는 모델 크기나 벡터 길이만으로 정할 수 없습니다. 통화 자막이라면 짧은 지연과 잡음 속 인식이 중요할 수 있고, 긴 회의 요약이라면 더 넓은 문맥과 비용이 중요할 수 있습니다. 같은 모델이라도 입력 길이, 샘플레이트, 언어, 마이크 종류가 달라지면 결과가 달라질 수 있습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b20",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l1x",
-            "_type": "link",
-            "href": "https://www.kakaocorp.com/page/detail/12215",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1w",
-            "marks": [],
-            "text": "2026년 12월 4일 카카오는 자체 오디오 인코더 두 종을 공개하며, 이를 Kanana-o에서 음성 이해를 담당하는 구성 요소라고 설명했습니다. 공식 발표에 따르면 이 인코더는 발화 내용과 음향 특징을 언어모델에 전달하고, 80밀리초부터 30초까지 다른 처리 단위를 학습해 실시간 대화와 녹음 파일 처리에 대응하도록 설계됐습니다."
-          },
-          { "_type": "span", "_key": "s1y", "marks": ["l1x"], "text": "[5]" },
-          {
-            "_type": "span",
-            "_key": "s1z",
-            "marks": [],
-            "text": " 이것은 ‘청크 크기’가 단순 구현 세부가 아니라 서비스의 속도·문맥 선택과 연결된다는 실제 사례입니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b22",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s21",
-            "marks": [],
-            "text": "도입 전에 무엇을 검증할까?"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b24",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s23",
-            "marks": [],
-            "text": "인코더는 벡터를 잘 만드는지 눈으로 직접 판정하기 어렵습니다. 사용할 서비스와 같은 조건에서, 인코더 뒤의 전체 흐름을 시험하는 편이 낫습니다. 아래 질문을 최소한 기록해 두면 모델 이름이나 데모 인상만으로 결론 내리는 일을 줄일 수 있습니다."
-          }
-        ]
-      },
-      {
-        "_type": "table",
-        "_key": "t2b",
-        "rows": [
-          {
-            "_type": "tableRow",
-            "_key": "r25",
-            "cells": ["확인 질문", "살펴볼 증거", "놓치기 쉬운 점"]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r26",
-            "cells": [
-              "목표 과제에 맞는가?",
-              "독립된 평가 녹음의 문자 오류율, 분류 정확도 등",
-              "받아쓰기 성능만으로 모든 소리 이해를 판단하지 않기"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r27",
-            "cells": [
-              "실제 환경에서도 버티는가?",
-              "잡음, 억양, 마이크, 화자 조건별 오류",
-              "조용한 공개 데이터의 평균 점수만 보기"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r28",
-            "cells": [
-              "지연과 비용이 맞는가?",
-              "청크 길이별 응답 시간, 메모리, 처리량",
-              "정확도만 비교하고 실시간 요구를 빼먹기"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r29",
-            "cells": [
-              "비교가 공정한가?",
-              "같은 데이터 분할, 같은 전처리, 고정된 설정",
-              "평가 녹음과 비슷한 원본이 학습에 섞이는 문제"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r2a",
-            "cells": [
-              "위험을 관리하는가?",
-              "저장 기간, 접근 권한, 동의 범위",
-              "벡터로 바뀌면 민감성이 사라진다고 가정하기"
-            ]
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2d",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2c",
-            "marks": [],
-            "text": "평가 자료는 학습과 튜닝에 쓰지 않은 녹음으로 분리해야 합니다. 동일 화자의 거의 같은 발화나 같은 원본의 자른 조각이 학습과 평가에 나뉘면, 인코더가 낯선 소리를 이해한 것처럼 보일 수 있습니다. 또한 점수 하나만 보지 말고 어떤 화자·언어·소음에서 틀렸는지 확인해야 합니다. 인코더가 추출한 패턴은 훈련 자료가 충분히 보여 준 세계 밖에서는 약해질 수 있습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2f",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2e",
-            "marks": [],
-            "text": "마지막으로, 벡터는 익명화의 보증서가 아닙니다. 서비스 목적에 필요하지 않은 음성·표현을 오래 보관하지 않고, 누가 접근하는지와 어떤 목적으로 재사용하는지를 따로 설계해야 합니다. 기술적 성능 검증과 개인정보·운영 검증은 서로 대신할 수 없습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2j",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2g",
-            "marks": [],
-            "text": "오디오 인코더를 한 문장으로 정리하면, "
-          },
-          {
-            "_type": "span",
-            "_key": "s2h",
-            "marks": ["strong"],
-            "text": "소리의 긴 숫자열을 과제에 쓸 만한 특징 벡터로 바꾸는 앞단 신경망"
-          },
-          {
-            "_type": "span",
-            "_key": "s2i",
-            "marks": [],
-            "text": "입니다. 파형을 숫자로 적는 단계와, 숫자에서 유용한 패턴을 배우는 단계를 구분하고, 그 표현이 실제 서비스의 정확도·지연·안전 조건에서 도움이 되는지 검증할 때 비로소 ‘AI가 소리를 이해한다’는 말을 구체적으로 판단할 수 있습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2l",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          { "_type": "span", "_key": "s2k", "marks": [], "text": "확인한 자료" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2o",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l2m",
-            "_type": "link",
-            "href": "https://docs.pytorch.org/audio/stable/tutorials/audio_feature_extractions_tutorial.html",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2n",
-            "marks": ["l2m"],
-            "text": "PyTorch Torchaudio, Audio Feature Extractions"
+            "text": " the sound many thousand times each second. This gives a long list of numbers: the wave."
           }
         ],
         "listItem": "number",
         "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2r",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l2p",
-            "_type": "link",
-            "href": "https://arxiv.org/abs/2006.11477",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2q",
-            "marks": ["l2p"],
-            "text": "wav2vec 2.0: A Framework for Self-Supervised Learning of Speech Representations"
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2u",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l2s",
-            "_type": "link",
-            "href": "https://research.google/pubs/audio-set-an-ontology-and-human-labeled-dataset-for-audio-events/",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2t",
-            "marks": ["l2s"],
-            "text": "Google Research, Audio Set: An ontology and human-labeled dataset for audio events"
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2x",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l2v",
-            "_type": "link",
-            "href": "https://github.com/facebookresearch/encodec",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2w",
-            "marks": ["l2v"],
-            "text": "Meta AI, EnCodec: High Fidelity Neural Audio Compression"
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b30",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l2y",
-            "_type": "link",
-            "href": "https://www.kakaocorp.com/page/detail/12215",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2z",
-            "marks": ["l2y"],
-            "text": "카카오, 자체 오디오 인코더 ‘Kanana-2-audio-encoder’ 오픈소스 공개"
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      }
-    ]
-  },
-  {
-    "_id": "knowledge-what-is-ai-benchmark-model-evaluation",
-    "title": "AI 벤치마크란 무엇일까 — 모델 성능 점수를 읽는 법",
-    "summary": "AI 벤치마크는 정해진 과제와 채점 규칙으로 모델을 비교하는 시험입니다. 점수 하나에 담긴 조건, 지표의 뜻, 실제 사용 성능과의 거리를 읽는 기준을 설명합니다.",
-    "slug": "what-is-ai-benchmark-model-evaluation",
-    "publishedAt": "2026-12-08T11:18:07.238Z",
-    "updatedAt": "2026-12-08T11:18:07Z",
-    "category": "Checking AI",
-    "categorySlug": "checking-ai",
-    "layer": "topics",
-    "tags": ["benchmarks"],
-    "keywords": [
-      "AI 벤치마크",
-      "모델 평가",
-      "AI evals",
-      "정확도",
-      "정밀도",
-      "재현성",
-      "데이터 오염",
-      "LLM 평가"
-    ],
-    "thumbnail": {
-      "_type": "image",
-      "alt": "어두운 남색 서재의 오른쪽 책상 위에 황동 저울과 무표지 시험 카드가 놓인 모습",
-      "caption": "모델의 점수는 정답만이 아니라, 무엇을 어떤 규칙으로 재는지에서 시작합니다. · DECHIVE",
-      "asset": {
-        "_id": "69a94b56ad40ff1eb512483d684bde81c8367b5e-1672x941",
-        "url": "/media/69a94b56ad40ff1eb512483d684bde81c8367b5e-1672x941",
-        "metadata": {
-          "dimensions": {
-            "width": 1672,
-            "height": 941,
-            "aspectRatio": 1.7768331562167907
-          }
-        }
-      }
-    },
-    "bodyText": "AI 벤치마크(benchmark)는 정해진 과제와 채점 규칙으로 AI 모델의 수행을 재는 시험입니다. 모델에 같은 입력을 주고, 미리 정한 기준으로 결과를 판정해 숫자나 등급으로 요약합니다. 그래서 “A 모델이 85점”이라는 말은 모델의 절대적인 지능 등급이 아닙니다. 더 정확히는 특정 과제·데이터·실행 방식·채점 기준에서 얻은 결과입니다.\n\n최근 Google과 Kaggle은 2027년 1월 25일부터 29일까지, 모델·프레임워크·기술 스택을 가리지 않고 에이전트를 평가할 수 있는 반복 가능한 시험을 만드는 5일 과정인 AI Evaluation Intensive를 예고했습니다.[1] 이 소식이 가리키는 핵심은 새 점수표가 아니라, AI를 쓸 때 “잘한다”를 검증 가능한 질문으로 바꾸는 일입니다.\n\n벤치마크와 평가는 어떻게 다를까?\n\n일상적으로는 두 말을 섞어 쓰지만, 구분하면 점수표를 읽기 쉬워집니다. 평가(evaluation) 는 모델이나 AI 시스템이 목적에 맞게 작동하는지 확인하는 전체 활동입니다. 벤치마크 는 그 평가에 쓰는 표준화된 시험 묶음입니다. 문제 또는 작업 환경, 입력 자료, 기대 결과나 판정 기준, 계산 방법이 함께 있어야 다른 사람이 같은 조건을 되풀이할 수 있습니다.\n\n예를 들어 고객 문의를 요약하는 AI를 평가한다고 합시다. 벤치마크는 실제와 비슷한 문의 200건, 좋은 요약의 기준, 개인정보를 빼야 한다는 규칙, 채점 방식으로 구성할 수 있습니다. 평가자는 후보 모델마다 같은 200건과 같은 규칙을 적용합니다. 이때 점수는 모델만의 속성이 아니라 이 시험 설계의 결과입니다.\n\n공개 리더보드에서 자주 보이는 MMLU도 이런 예입니다. 원 논문은 수학·역사·법학·컴퓨터 과학 등을 포함한 57개 과제로 텍스트 모델의 다과제 정확도를 측정하도록 구성했습니다.[2] 반면 제품을 고르려는 팀에는 자기 사용자 언어, 업무 절차, 허용할 수 없는 오류를 반영한 별도 평가가 더 직접적인 근거가 될 수 있습니다. OpenAI의 평가 가이드도 업계 벤치마크, 일반 지표, 제품별 시험을 서로 다른 것으로 구분합니다.[3]\n\n점수는 어떻게 만들어질까?\n\n점수 앞에는 적어도 네 가지 결정이 있습니다. 어떤 질문을 낼지, 모델을 어떤 설정으로 실행할지, 무엇을 정답으로 볼지, 결과를 어떻게 하나의 수로 요약할지입니다. 하나라도 바뀌면 같은 모델의 점수도 달라질 수 있습니다.\n\n1. 평가 과제와 표본\n\n과제는 모델에게 시키는 일입니다. 객관식 문제 풀이, 문서에서 근거 찾기, 코드 수정, 위험한 요청 거절처럼 형태가 다를 수 있습니다. 표본은 그 과제를 대표하도록 고른 실제 사례들입니다. 표본이 영어 짧은 문장에 치우쳤다면, 그 점수로 긴 한국어 업무 문서 성능까지 단정할 수 없습니다.\n\n문제의 난도와 분포도 중요합니다. 쉬운 사례가 대부분이면 점수는 높게 나오지만, 실제 현장의 예외 상황을 잘 다룬다는 뜻은 아닐 수 있습니다. 반대로 보안이나 의료처럼 드물지만 큰 피해가 나는 실패는 평균 점수에 묻힐 수 있습니다. 따라서 “무엇이 들어갔는가”는 점수만큼 중요한 정보입니다.\n\n2. 실행 조건\n\n모델 이름이 같아도 프롬프트, 시스템 지시, 예시 개수, 도구 사용 허용, 검색 연결, 온도 같은 설정에 따라 답이 달라질 수 있습니다. 에이전트 평가라면 사용할 도구, 권한, 시간 제한, 시도 횟수도 조건입니다. 한 번만 실행한 결과인지, 여러 번 실행한 평균인지도 확인해야 합니다.\n\n생성형 AI는 같은 입력에도 출력이 달라질 수 있습니다. 그래서 재현 가능한 평가는 버전, 프롬프트, 실행 환경, 난수 설정, 채점 코드를 기록합니다. Google Research는 같은 코드·데이터·설정으로 실험을 되풀이했을 때 결과가 맞는지를 재현성의 핵심으로 설명합니다.[4]\n\n3. 채점 규칙\n\n정답이 하나인 문제는 자동 채점이 비교적 단순합니다. 선택지가 맞으면 1점, 틀리면 0점처럼 계산할 수 있습니다. 하지만 요약·번역·상담 답변처럼 가능한 좋은 답이 여럿인 작업은 기준표가 필요합니다. 사실이 맞는지, 필요한 정보를 빠뜨리지 않았는지, 금지 정보를 말하지 않았는지처럼 항목을 나누어 사람 또는 자동 채점기가 판정합니다.\n\nLLM으로 답을 채점하는 방식도 쓸 수 있지만, 채점 모델도 편향되거나 문맥을 오해할 수 있습니다. 따라서 일부 표본은 사람이 같은 기준으로 다시 채점해 일치도를 확인하고, 채점 프롬프트와 기준표를 공개하거나 기록하는 편이 안전합니다. 자동 채점과 인간 판단을 함께 사용해 질문을 제대로 측정하는지 확인하라는 권고도 이 이유에서 나옵니다.[3]\n\n4. 요약 지표\n\n가장 익숙한 지표는 정확도입니다. 전체 문제 중 맞힌 비율입니다. 정답 72개를 100문제에서 맞혔다면 정확도는 72%입니다. 그러나 정답의 의미와 오류 비용이 고르지 않으면 정확도만으로 부족합니다.\n\n스팸 탐지를 예로 들면, 정확도 99%여도 모든 메일을 ‘정상’이라고 답하는 모델일 수 있습니다. 스팸이 1%인 데이터에서는 그렇게만 해도 정확도가 높습니다. 이때는 실제 스팸을 얼마나 잡았는지인 재현율과, 스팸이라고 분류한 메일이 얼마나 맞았는지인 정밀도를 같이 봐야 합니다. 점수의 이름과 분모를 확인하는 습관이 필요한 이유입니다.\n\n숫자 하나를 믿기 전에 볼 것\n\n리더보드의 순위는 비교의 출발점일 뿐, 구매나 배포 결정의 끝은 아닙니다. 다음 질문을 순서대로 확인해 보세요.\n\n이 점수는 어떤 과제와 언어, 어떤 난도의 사례에서 나온 것인가?\n\n모델 버전, 프롬프트, 도구 사용, 실행 횟수가 내 사용 환경과 비슷한가?\n\n지표가 내가 피하고 싶은 오류를 드러내는가? 평균 아래의 실패 사례는 무엇인가?\n\n채점자는 누구이며, 사람 판단이나 독립 검토와 얼마나 맞는가?\n\n평가 자료가 공개돼 있었거나 학습 자료와 겹칠 가능성은 없는가?\n\n비용·지연 시간·안전성·개인정보 보호처럼 운영에 필요한 조건도 함께 통과했는가?\n\n특히 마지막 두 질문은 모델 점수표에서 자주 빠집니다. 공개 시험 문제가 학습 자료에 포함됐거나 널리 알려졌다면, 모델이 새로운 문제를 푸는 능력보다 이미 본 패턴을 재현하는 능력이 반영될 수 있습니다. 이를 데이터 오염 또는 벤치마크 오염 문제라고 합니다. 또 벤치마크에 맞춰 반복 최적화하면 시험 점수는 오르지만, 실제 업무로 옮겼을 때 향상이 작을 수 있습니다. OpenAI도 정적 평가의 좋은 범위가 실제 배포 환경에서 같은 행동을 보장하는지 별도로 확인해야 하며, 시험임을 알아차리는 현상이 추정을 왜곡할 수 있다고 설명합니다.[5]\n\n좋은 벤치마크의 조건\n\n좋은 벤치마크에는 만능 문제가 없습니다. 대신 목적에 맞는 설계와 투명성이 있습니다. 먼저 성공과 실패를 문장으로 정의합니다. “답변이 좋다”가 아니라 “근거 문서에 없는 주장을 하지 않고, 필수 항목 세 개를 포함하며, 민감정보를 노출하지 않는다”처럼 관찰 가능한 기준으로 바꿉니다.\n\n그다음 실제 사용 사례와 실패 사례를 함께 모읍니다. 평범한 요청만 넣지 말고, 애매한 표현, 누락된 정보, 긴 대화, 악의적인 지시, 드문 언어와 형식도 목적에 맞게 포함합니다. 모델 교체나 프롬프트 변경 뒤에 같은 시험을 되풀이하면 성능 퇴보를 발견할 수 있습니다. NIST의 AI 위험 관리 프레임워크도 신뢰성 고려사항을 AI 시스템의 설계·개발·사용·평가에 넣는 일을 목표로 둡니다.[6]\n\n마지막으로 결과를 평균 하나로 숨기지 않습니다. 업무 유형, 언어, 난도, 안전 항목처럼 의미 있는 묶음별 점수와 대표 실패 사례를 함께 봅니다. 인원·시간·비용이 허용한다면 보류용 평가 세트를 따로 두고, 개발 중에는 보지 않은 사례로 마지막 확인을 합니다. 이 과정은 모델에 ‘정답 점수’를 붙이는 일이 아니라, 어떤 위험을 감수하고 어떤 품질을 요구할지 팀이 합의하는 일에 가깝습니다.\n\n한 줄 점수의 올바른 읽기\n\n“A 모델이 B 모델보다 3점 높다”는 문장은 조건을 빼면 정보가 적습니다. 더 유용한 문장은 이렇습니다. “이 모델은 이 과제 묶음에서, 이 설정과 채점 기준으로, 이 오류 유형을 덜 냈다.” 이 문장에 답할 수 있을 때 점수는 비교 가능한 근거가 됩니다.\n\nAI 벤치마크는 모델의 모든 능력을 재는 성적표가 아닙니다. 잘 설계한 표본으로 특정 질문에 답하는 측정 도구입니다. 점수를 볼 때 과제, 조건, 채점, 지표, 누락된 위험을 함께 읽으면 화려한 순위표를 실제 선택과 검증에 쓸 수 있습니다.\n\n확인한 자료\n\nGoogle Blog, “Join Google and Kaggle’s new AI Evaluation Intensive”\n\nHendrycks et al., “Measuring Massive Multitask Language Understanding”\n\nOpenAI Developers, “Evaluation best practices”\n\nGoogle Research, “Building better AI benchmarks: How many raters are enough?”\n\nOpenAI, “How we measure alignment”\n\nNIST, “AI Risk Management Framework” 지표 무엇을 묻나 중요한 상황 정확도 전체 중 얼마나 맞았나 각 오류의 비용이 비슷할 때 정밀도 ‘양성’이라고 한 것 중 얼마나 맞았나 잘못된 경보를 줄여야 할 때 재현율 실제 양성을 얼마나 놓치지 않았나 놓침의 비용이 큰 탐지 업무 통과율 정한 조건을 모두 통과한 비율 형식·안전 규칙이 분명한 작업 사람 선호도 두 결과 중 어느 쪽을 더 낫다고 봤나 좋은 답이 여러 개인 생성 작업",
-    "body": [
-      {
-        "_type": "block",
-        "_key": "b5",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s0",
-            "marks": [],
-            "text": "AI 벤치마크(benchmark)는 "
-          },
-          {
-            "_type": "span",
-            "_key": "s1",
-            "marks": ["strong"],
-            "text": "정해진 과제와 채점 규칙으로 AI 모델의 수행을 재는 시험"
-          },
-          {
-            "_type": "span",
-            "_key": "s2",
-            "marks": [],
-            "text": "입니다. 모델에 같은 입력을 주고, 미리 정한 기준으로 결과를 판정해 숫자나 등급으로 요약합니다. 그래서 “A 모델이 85점”이라는 말은 모델의 절대적인 지능 등급이 아닙니다. 더 정확히는 "
-          },
-          {
-            "_type": "span",
-            "_key": "s3",
-            "marks": ["strong"],
-            "text": "특정 과제·데이터·실행 방식·채점 기준에서 얻은 결과"
-          },
-          { "_type": "span", "_key": "s4", "marks": [], "text": "입니다." }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "ba",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l7",
-            "_type": "link",
-            "href": "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s6",
-            "marks": [],
-            "text": "최근 Google과 Kaggle은 2027년 1월 25일부터 29일까지, 모델·프레임워크·기술 스택을 가리지 않고 에이전트를 평가할 수 있는 반복 가능한 시험을 만드는 5일 과정인 AI Evaluation Intensive를 예고했습니다."
-          },
-          { "_type": "span", "_key": "s8", "marks": ["l7"], "text": "[1]" },
-          {
-            "_type": "span",
-            "_key": "s9",
-            "marks": [],
-            "text": " 이 소식이 가리키는 핵심은 새 점수표가 아니라, AI를 쓸 때 “잘한다”를 검증 가능한 질문으로 바꾸는 일입니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bc",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sb",
-            "marks": [],
-            "text": "벤치마크와 평가는 어떻게 다를까?"
-          }
-        ]
       },
       {
         "_type": "block",
@@ -64595,155 +63842,139 @@
         "children": [
           {
             "_type": "span",
-            "_key": "sd",
-            "marks": [],
-            "text": "일상적으로는 두 말을 섞어 쓰지만, 구분하면 점수표를 읽기 쉬워집니다. "
-          },
-          {
-            "_type": "span",
             "_key": "se",
             "marks": ["strong"],
-            "text": "평가(evaluation)"
+            "text": "The sound is often turned into a picture."
           },
           {
             "_type": "span",
             "_key": "sf",
             "marks": [],
-            "text": " 는 모델이나 AI 시스템이 목적에 맞게 작동하는지 확인하는 전체 활동입니다. "
+            "text": " It shows which high and low tones are there at each moment. This picture is called a "
           },
           {
             "_type": "span",
             "_key": "sg",
-            "marks": ["strong"],
-            "text": "벤치마크"
+            "marks": ["em"],
+            "text": "spectrogram"
           },
-          {
-            "_type": "span",
-            "_key": "sh",
-            "marks": [],
-            "text": " 는 그 평가에 쓰는 표준화된 시험 묶음입니다. 문제 또는 작업 환경, 입력 자료, 기대 결과나 판정 기준, 계산 방법이 함께 있어야 다른 사람이 같은 조건을 되풀이할 수 있습니다."
-          }
-        ]
+          { "_type": "span", "_key": "sh", "marks": [], "text": "." }
+        ],
+        "listItem": "number",
+        "level": 1
       },
       {
         "_type": "block",
-        "_key": "bk",
+        "_key": "bl",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "sj",
+            "marks": ["strong"],
+            "text": "The encoder looks for patterns"
+          },
+          {
+            "_type": "span",
+            "_key": "sk",
             "marks": [],
-            "text": "예를 들어 고객 문의를 요약하는 AI를 평가한다고 합시다. 벤치마크는 실제와 비슷한 문의 200건, 좋은 요약의 기준, 개인정보를 빼야 한다는 규칙, 채점 방식으로 구성할 수 있습니다. 평가자는 후보 모델마다 같은 200건과 같은 규칙을 적용합니다. 이때 점수는 모델만의 속성이 아니라 이 시험 설계의 결과입니다."
+            "text": ", such as the shape of an \"s\" or the rhythm of a word."
           }
-        ]
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bo",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sm",
+            "marks": ["strong"],
+            "text": "It gives out a new list of numbers"
+          },
+          {
+            "_type": "span",
+            "_key": "sn",
+            "marks": [],
+            "text": " for each short piece of sound."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
       },
       {
         "_type": "block",
         "_key": "br",
         "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sp",
+            "marks": ["strong"],
+            "text": "The next AI uses them"
+          },
+          {
+            "_type": "span",
+            "_key": "sq",
+            "marks": [],
+            "text": " to write text or to answer."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "by",
+        "style": "normal",
         "markDefs": [
           {
-            "_key": "lm",
+            "_key": "lt",
             "_type": "link",
-            "href": "https://arxiv.org/abs/2009.03300",
+            "href": "https://huggingface.co/openai/whisper-large-v3",
             "openInNewTab": true
           },
           {
-            "_key": "lp",
+            "_key": "lw",
             "_type": "link",
-            "href": "https://developers.openai.com/api/docs/guides/evaluation-best-practices",
+            "href": "https://arxiv.org/abs/2006.11477",
             "openInNewTab": true
           }
         ],
         "children": [
           {
             "_type": "span",
-            "_key": "sl",
-            "marks": [],
-            "text": "공개 리더보드에서 자주 보이는 MMLU도 이런 예입니다. 원 논문은 수학·역사·법학·컴퓨터 과학 등을 포함한 57개 과제로 텍스트 모델의 다과제 정확도를 측정하도록 구성했습니다."
-          },
-          { "_type": "span", "_key": "sn", "marks": ["lm"], "text": "[2]" },
-          {
-            "_type": "span",
-            "_key": "so",
-            "marks": [],
-            "text": " 반면 제품을 고르려는 팀에는 자기 사용자 언어, 업무 절차, 허용할 수 없는 오류를 반영한 별도 평가가 더 직접적인 근거가 될 수 있습니다. OpenAI의 평가 가이드도 업계 벤치마크, 일반 지표, 제품별 시험을 서로 다른 것으로 구분합니다."
-          },
-          { "_type": "span", "_key": "sq", "marks": ["lp"], "text": "[3]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bt",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
             "_key": "ss",
             "marks": [],
-            "text": "점수는 어떻게 만들어질까?"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bv",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+            "text": "OpenAI's Whisper large-v3, a well-known speech model, uses such a picture with 128 bands from low to high."
+          },
+          { "_type": "span", "_key": "su", "marks": ["lt"], "text": "[1]" },
           {
             "_type": "span",
-            "_key": "su",
+            "_key": "sv",
             "marks": [],
-            "text": "점수 앞에는 적어도 네 가지 결정이 있습니다. 어떤 질문을 낼지, 모델을 어떤 설정으로 실행할지, 무엇을 정답으로 볼지, 결과를 어떻게 하나의 수로 요약할지입니다. 하나라도 바뀌면 같은 모델의 점수도 달라질 수 있습니다."
-          }
-        ]
-      },
-      {
-        "_type": "bodyImage",
-        "_key": "iw",
-        "alt": "평가 과제, 모델의 답, 채점 규칙, 점수로 이어지는 AI 벤치마크의 기본 흐름도",
-        "caption": "점수는 평가 과제와 실행 조건, 채점 규칙을 함께 정했을 때만 해석할 수 있습니다. · DECHIVE",
-        "asset": {
-          "_id": "dbff85d2e3ea398ecea6164e2c747a6ba073035f-1672x941",
-          "url": "/media/dbff85d2e3ea398ecea6164e2c747a6ba073035f-1672x941",
-          "metadata": {
-            "dimensions": {
-              "width": 1672,
-              "height": 941,
-              "aspectRatio": 1.7768331562167907
-            }
-          }
-        }
-      },
-      {
-        "_type": "block",
-        "_key": "by",
-        "style": "h3",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sx",
-            "marks": [],
-            "text": "1. 평가 과제와 표본"
-          }
+            "text": " Other models, such as wav2vec 2.0, start from the wave itself."
+          },
+          { "_type": "span", "_key": "sx", "marks": ["lw"], "text": "[2]" }
         ]
       },
       {
         "_type": "block",
         "_key": "b10",
-        "style": "normal",
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "sz",
             "marks": [],
-            "text": "과제는 모델에게 시키는 일입니다. 객관식 문제 풀이, 문서에서 근거 찾기, 코드 수정, 위험한 요청 거절처럼 형태가 다를 수 있습니다. 표본은 그 과제를 대표하도록 고른 실제 사례들입니다. 표본이 영어 짧은 문장에 치우쳤다면, 그 점수로 긴 한국어 업무 문서 성능까지 단정할 수 없습니다."
+            "text": "Can I read these numbers?"
           }
         ]
       },
@@ -64757,21 +63988,21 @@
             "_type": "span",
             "_key": "s11",
             "marks": [],
-            "text": "문제의 난도와 분포도 중요합니다. 쉬운 사례가 대부분이면 점수는 높게 나오지만, 실제 현장의 예외 상황을 잘 다룬다는 뜻은 아닐 수 있습니다. 반대로 보안이나 의료처럼 드물지만 큰 피해가 나는 실패는 평균 점수에 묻힐 수 있습니다. 따라서 “무엇이 들어갔는가”는 점수만큼 중요한 정보입니다."
+            "text": "No. No single number means \"this is an A\" or \"this person is happy\". Only many numbers together carry the information. Even the builders cannot simply read them like a text."
           }
         ]
       },
       {
         "_type": "block",
         "_key": "b14",
-        "style": "h3",
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s13",
             "marks": [],
-            "text": "2. 실행 조건"
+            "text": "Is it the same as an MP3?"
           }
         ]
       },
@@ -64785,93 +64016,87 @@
             "_type": "span",
             "_key": "s15",
             "marks": [],
-            "text": "모델 이름이 같아도 프롬프트, 시스템 지시, 예시 개수, 도구 사용 허용, 검색 연결, 온도 같은 설정에 따라 답이 달라질 수 있습니다. 에이전트 평가라면 사용할 도구, 권한, 시간 제한, 시도 횟수도 조건입니다. 한 번만 실행한 결과인지, 여러 번 실행한 평균인지도 확인해야 합니다."
+            "text": "No. Both make sound into data, but for different reasons."
           }
         ]
       },
       {
-        "_type": "block",
-        "_key": "b1a",
-        "style": "normal",
-        "markDefs": [
+        "_type": "table",
+        "_key": "t1b",
+        "rows": [
           {
-            "_key": "l18",
-            "_type": "link",
-            "href": "https://research.google/blog/building-better-ai-benchmarks-how-many-raters-are-enough/",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s17",
-            "marks": [],
-            "text": "생성형 AI는 같은 입력에도 출력이 달라질 수 있습니다. 그래서 재현 가능한 평가는 버전, 프롬프트, 실행 환경, 난수 설정, 채점 코드를 기록합니다. Google Research는 같은 코드·데이터·설정으로 실험을 되풀이했을 때 결과가 맞는지를 재현성의 핵심으로 설명합니다."
+            "_type": "tableRow",
+            "_key": "r17",
+            "cells": ["| What comes out", "What is it for?"]
           },
-          { "_type": "span", "_key": "s19", "marks": ["l18"], "text": "[4]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1c",
-        "style": "h3",
-        "markDefs": [],
-        "children": [
           {
-            "_type": "span",
-            "_key": "s1b",
-            "marks": [],
-            "text": "3. 채점 규칙"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1e",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1d",
-            "marks": [],
-            "text": "정답이 하나인 문제는 자동 채점이 비교적 단순합니다. 선택지가 맞으면 1점, 틀리면 0점처럼 계산할 수 있습니다. 하지만 요약·번역·상담 답변처럼 가능한 좋은 답이 여럿인 작업은 기준표가 필요합니다. 사실이 맞는지, 필요한 정보를 빠뜨리지 않았는지, 금지 정보를 말하지 않았는지처럼 항목을 나누어 사람 또는 자동 채점기가 판정합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1i",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l1g",
-            "_type": "link",
-            "href": "https://developers.openai.com/api/docs/guides/evaluation-best-practices",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1f",
-            "marks": [],
-            "text": "LLM으로 답을 채점하는 방식도 쓸 수 있지만, 채점 모델도 편향되거나 문맥을 오해할 수 있습니다. 따라서 일부 표본은 사람이 같은 기준으로 다시 채점해 일치도를 확인하고, 채점 프롬프트와 기준표를 공개하거나 기록하는 편이 안전합니다. 자동 채점과 인간 판단을 함께 사용해 질문을 제대로 측정하는지 확인하라는 권고도 이 이유에서 나옵니다."
+            "_type": "tableRow",
+            "_key": "r18",
+            "cells": [
+              "**Audio encoder**",
+              "Numbers with patterns",
+              "So that another AI can use the sound"
+            ]
           },
-          { "_type": "span", "_key": "s1h", "marks": ["l1g"], "text": "[3]" }
+          {
+            "_type": "tableRow",
+            "_key": "r19",
+            "cells": [
+              "**Speech recognition**",
+              "Text",
+              "So that you can read what was said"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1a",
+            "cells": [
+              "**Audio file, such as MP3**",
+              "A smaller file",
+              "So that you can **hear** it again"
+            ]
+          }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1k",
-        "style": "h3",
+        "_key": "b1d",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1j",
+            "_key": "s1c",
             "marks": [],
-            "text": "4. 요약 지표"
+            "text": "The word \"encoder\" is used for all of them. That is why it is confusing."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1f",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1e",
+            "marks": [],
+            "text": "How does it learn to listen?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1h",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1g",
+            "marks": [],
+            "text": "It gets a very large amount of sound. There are two common ways:"
           }
         ]
       },
@@ -64879,71 +64104,73 @@
         "_type": "block",
         "_key": "b1m",
         "style": "normal",
-        "markDefs": [],
+        "markDefs": [
+          {
+            "_key": "l1k",
+            "_type": "link",
+            "href": "https://arxiv.org/abs/2212.04356",
+            "openInNewTab": true
+          }
+        ],
         "children": [
           {
             "_type": "span",
-            "_key": "s1l",
+            "_key": "s1i",
+            "marks": ["strong"],
+            "text": "With text."
+          },
+          {
+            "_type": "span",
+            "_key": "s1j",
             "marks": [],
-            "text": "가장 익숙한 지표는 정확도입니다. 전체 문제 중 맞힌 비율입니다. 정답 72개를 100문제에서 맞혔다면 정확도는 72%입니다. 그러나 정답의 의미와 오류 비용이 고르지 않으면 정확도만으로 부족합니다."
-          }
-        ]
+            "text": " The AI hears a recording and sees the right words. The first Whisper models learned from 680,000 hours of audio."
+          },
+          { "_type": "span", "_key": "s1l", "marks": ["l1k"], "text": "[3]" }
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
-        "_type": "table",
-        "_key": "t1t",
-        "rows": [
+        "_type": "block",
+        "_key": "b1t",
+        "style": "normal",
+        "markDefs": [
           {
-            "_type": "tableRow",
-            "_key": "r1n",
-            "cells": ["지표", "무엇을 묻나", "중요한 상황"]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r1o",
-            "cells": [
-              "정확도",
-              "전체 중 얼마나 맞았나",
-              "각 오류의 비용이 비슷할 때"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r1p",
-            "cells": [
-              "정밀도",
-              "‘양성’이라고 한 것 중 얼마나 맞았나",
-              "잘못된 경보를 줄여야 할 때"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r1q",
-            "cells": [
-              "재현율",
-              "실제 양성을 얼마나 놓치지 않았나",
-              "놓침의 비용이 큰 탐지 업무"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r1r",
-            "cells": [
-              "통과율",
-              "정한 조건을 모두 통과한 비율",
-              "형식·안전 규칙이 분명한 작업"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r1s",
-            "cells": [
-              "사람 선호도",
-              "두 결과 중 어느 쪽을 더 낫다고 봤나",
-              "좋은 답이 여러 개인 생성 작업"
-            ]
+            "_key": "l1r",
+            "_type": "link",
+            "href": "https://arxiv.org/abs/2006.11477",
+            "openInNewTab": true
           }
-        ]
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1n",
+            "marks": ["strong"],
+            "text": "Without text."
+          },
+          {
+            "_type": "span",
+            "_key": "s1o",
+            "marks": [],
+            "text": " Parts of the sound are hidden, and the AI has to find out what fits. Later it needs only a little text. In the wav2vec 2.0 study, 53,000 hours without text and only "
+          },
+          {
+            "_type": "span",
+            "_key": "s1p",
+            "marks": ["strong"],
+            "text": "ten minutes"
+          },
+          {
+            "_type": "span",
+            "_key": "s1q",
+            "marks": [],
+            "text": " with text were enough for a working system."
+          },
+          { "_type": "span", "_key": "s1s", "marks": ["l1r"], "text": "[2]" }
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
@@ -64955,21 +64182,7 @@
             "_type": "span",
             "_key": "s1u",
             "marks": [],
-            "text": "스팸 탐지를 예로 들면, 정확도 99%여도 모든 메일을 ‘정상’이라고 답하는 모델일 수 있습니다. 스팸이 1%인 데이터에서는 그렇게만 해도 정확도가 높습니다. 이때는 실제 스팸을 얼마나 잡았는지인 재현율과, 스팸이라고 분류한 메일이 얼마나 맞았는지인 정밀도를 같이 봐야 합니다. 점수의 이름과 분모를 확인하는 습관이 필요한 이유입니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1x",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1w",
-            "marks": [],
-            "text": "숫자 하나를 믿기 전에 볼 것"
+            "text": "The second way can help languages that have few written recordings."
           }
         ]
       },
@@ -64977,62 +64190,58 @@
         "_type": "block",
         "_key": "b1z",
         "style": "normal",
-        "markDefs": [],
+        "markDefs": [
+          {
+            "_key": "l1x",
+            "_type": "link",
+            "href": "https://research.google/pubs/audio-set-an-ontology-and-human-labeled-dataset-for-audio-events/",
+            "openInNewTab": true
+          }
+        ],
         "children": [
           {
             "_type": "span",
-            "_key": "s1y",
+            "_key": "s1w",
             "marks": [],
-            "text": "리더보드의 순위는 비교의 출발점일 뿐, 구매나 배포 결정의 끝은 아닙니다. 다음 질문을 순서대로 확인해 보세요."
-          }
+            "text": "An encoder can also learn other sounds. Google's AudioSet has 635 kinds, from a dog to a siren."
+          },
+          { "_type": "span", "_key": "s1y", "marks": ["l1x"], "text": "[4]" }
         ]
       },
       {
         "_type": "block",
         "_key": "b21",
-        "style": "normal",
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s20",
             "marks": [],
-            "text": "이 점수는 어떤 과제와 언어, 어떤 난도의 사례에서 나온 것인가?"
+            "text": "Why does AI get my words wrong?"
           }
-        ],
-        "listItem": "number",
-        "level": 1
+        ]
       },
       {
         "_type": "block",
-        "_key": "b23",
+        "_key": "b24",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s22",
-            "marks": [],
-            "text": "모델 버전, 프롬프트, 도구 사용, 실행 횟수가 내 사용 환경과 비슷한가?"
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b25",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+            "marks": ["strong"],
+            "text": "Noise."
+          },
           {
             "_type": "span",
-            "_key": "s24",
+            "_key": "s23",
             "marks": [],
-            "text": "지표가 내가 피하고 싶은 오류를 드러내는가? 평균 아래의 실패 사례는 무엇인가?"
+            "text": " A fan or music covers small sounds."
           }
         ],
-        "listItem": "number",
+        "listItem": "bullet",
         "level": 1
       },
       {
@@ -65043,13 +64252,1004 @@
         "children": [
           {
             "_type": "span",
+            "_key": "s25",
+            "marks": ["strong"],
+            "text": "Names and special words."
+          },
+          {
+            "_type": "span",
             "_key": "s26",
             "marks": [],
-            "text": "채점자는 누구이며, 사람 판단이나 독립 검토와 얼마나 맞는가?"
+            "text": " The AI did not hear them often."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2a",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s28",
+            "marks": ["strong"],
+            "text": "An accent or dialect"
+          },
+          {
+            "_type": "span",
+            "_key": "s29",
+            "marks": [],
+            "text": " that was rare in the training."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2d",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2b",
+            "marks": ["strong"],
+            "text": "Two people at once."
+          },
+          {
+            "_type": "span",
+            "_key": "s2c",
+            "marks": [],
+            "text": " Their patterns mix."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2g",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2e",
+            "marks": ["strong"],
+            "text": "A very short sentence."
+          },
+          {
+            "_type": "span",
+            "_key": "s2f",
+            "marks": [],
+            "text": " There is little to compare with."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2i",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2h",
+            "marks": [],
+            "text": "It often fills the gap with a word that sounds likely. So the text can look perfect and still be wrong."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2k",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2j",
+            "marks": [],
+            "text": "How can I help AI understand me?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2n",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2l",
+            "marks": ["strong"],
+            "text": "Go closer"
+          },
+          {
+            "_type": "span",
+            "_key": "s2m",
+            "marks": [],
+            "text": " to the microphone. This often helps more than a new app."
           }
         ],
         "listItem": "number",
         "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2q",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2o",
+            "marks": ["strong"],
+            "text": "Turn off"
+          },
+          {
+            "_type": "span",
+            "_key": "s2p",
+            "marks": [],
+            "text": " music and the fan."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2t",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2r",
+            "marks": ["strong"],
+            "text": "Speak normally."
+          },
+          {
+            "_type": "span",
+            "_key": "s2s",
+            "marks": [],
+            "text": " Very slow, chopped speech can make it harder."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2w",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2u",
+            "marks": ["strong"],
+            "text": "Write names down"
+          },
+          {
+            "_type": "span",
+            "_key": "s2v",
+            "marks": [],
+            "text": " before you start, if the app allows it."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2z",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2x",
+            "marks": ["strong"],
+            "text": "Check numbers, names and dates"
+          },
+          {
+            "_type": "span",
+            "_key": "s2y",
+            "marks": [],
+            "text": " in the result."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b31",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s30",
+            "marks": [],
+            "text": "Is my voice still private when it is only numbers?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b33",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s32",
+            "marks": [],
+            "text": "Do not count on it. Numbers from a voice can still hold information about the person. Look in the settings: is the recording saved, for how long, and is it used for training? Ask other people before you record them."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3b",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l35",
+            "_type": "link",
+            "href": "https://dechive.dev/knowledge/how-real-time-voice-ai-works",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l38",
+            "_type": "link",
+            "href": "https://dechive.dev/knowledge/how-ai-meeting-notes-work-speech-recognition-summary",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s34",
+            "marks": [],
+            "text": "You can read more about the next steps in "
+          },
+          {
+            "_type": "span",
+            "_key": "s36",
+            "marks": ["l35"],
+            "text": "how voice AI talks with you"
+          },
+          { "_type": "span", "_key": "s37", "marks": [], "text": " and " },
+          {
+            "_type": "span",
+            "_key": "s39",
+            "marks": ["l38"],
+            "text": "how AI writes meeting notes"
+          },
+          { "_type": "span", "_key": "s3a", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3d",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3c",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3h",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3f",
+            "_type": "link",
+            "href": "https://huggingface.co/openai/whisper-large-v3",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3e",
+            "marks": [],
+            "text": "OpenAI on Hugging Face, "
+          },
+          {
+            "_type": "span",
+            "_key": "s3g",
+            "marks": ["l3f"],
+            "text": "Whisper large-v3"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3l",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3j",
+            "_type": "link",
+            "href": "https://arxiv.org/abs/2006.11477",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3i",
+            "marks": [],
+            "text": "Baevski and others, "
+          },
+          {
+            "_type": "span",
+            "_key": "s3k",
+            "marks": ["l3j"],
+            "text": "wav2vec 2.0"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3p",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3n",
+            "_type": "link",
+            "href": "https://arxiv.org/abs/2212.04356",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3m",
+            "marks": [],
+            "text": "Radford and others, "
+          },
+          {
+            "_type": "span",
+            "_key": "s3o",
+            "marks": ["l3n"],
+            "text": "Robust speech recognition via large-scale weak supervision"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3t",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3r",
+            "_type": "link",
+            "href": "https://research.google/pubs/audio-set-an-ontology-and-human-labeled-dataset-for-audio-events/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3q",
+            "marks": [],
+            "text": "Google Research, "
+          },
+          {
+            "_type": "span",
+            "_key": "s3s",
+            "marks": ["l3r"],
+            "text": "Audio Set"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3v",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3u",
+            "marks": [],
+            "text": "All sources were checked on December 22, 2026."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "knowledge-what-is-ai-benchmark-model-evaluation",
+    "title": "Can you trust AI test scores? How to read a benchmark",
+    "summary": "A new AI is \"3 points better\". Does it matter to you? Learn what an AI benchmark is, why OpenAI stopped using a famous test, and how to make your own small test in 15 minutes.",
+    "slug": "what-is-ai-benchmark-model-evaluation",
+    "publishedAt": "2026-12-08T11:18:07.238Z",
+    "updatedAt": "2026-12-22T00:00:00Z",
+    "category": "Checking AI",
+    "categorySlug": "checking-ai",
+    "layer": "topics",
+    "tags": ["benchmarks"],
+    "keywords": [
+      "AI benchmark",
+      "AI test scores",
+      "which AI is best",
+      "AI leaderboard",
+      "SWE-bench",
+      "benchmark contamination",
+      "how to compare AI models"
+    ],
+    "thumbnail": {
+      "_type": "image",
+      "alt": "A brass scale holds a blank card on each side, with more blank cards on the desk below a green lamp",
+      "caption": "A scale is only as good as what you put on it. · DECHIVE",
+      "asset": {
+        "_id": "dde3758ab9d097d11bfbe75cac86053fca1c66cf-1672x941",
+        "url": "/media/dde3758ab9d097d11bfbe75cac86053fca1c66cf-1672x941",
+        "metadata": {
+          "dimensions": {
+            "width": 1672,
+            "height": 941,
+            "aspectRatio": 1.7768331562167907
+          }
+        }
+      }
+    },
+    "bodyText": "An AI benchmark is a test for AI models. All models get the same tasks, and the answers are marked with the same rules. The result is a score.\n\nA score tells you how well a model did in this test. It does not tell you how clever the model is, or if it is the best one for you.\n\nHow is a score made?\n\nFour things decide the number:\n\nThe questions. School maths, programming or medicine? Easy or hard?\n\nThe rules. May the AI search the web? How many tries does it get?\n\nThe marking. Is there one right answer, or does a person or another AI decide?\n\nThe summary. Many results become one number, and the details disappear.\n\nA well-known example is MMLU. It has questions from 57 areas, such as maths, US history and law.[1]\n\nWhy did OpenAI stop using a famous test?\n\nThis story shows the problem well. SWE-bench Verified was one of the most used tests for AI that writes programs. In February 2026, OpenAI said that it would no longer use it to measure its best models. It gave two reasons:[2]\n\nThe test was partly wrong. OpenAI looked closely at tasks that models often failed. In at least 59.4% of these checked tasks, the test refused answers that were correct.\n\nThe answers were known. Models can meet the tasks and solutions during their training.\n\nThe research group Epoch AI also reviewed the test. Its verdict was one word: \"Flawed\".[3]\n\nThe test was not useless. It helped for a time. But tests get old.\n\nWhat does \"contaminated\" mean?\n\nIt means that the AI saw the questions or the answers before the test. Think of a pupil who found the exam paper the night before. The mark is high, but you do not know what the pupil can do.\n\nThis can happen without a trick. The questions are on the internet, and AI models learn from the internet.\n\nCan 99% be a bad score?\n\nYes. Imagine 100 emails, and one of them is spam. A program that always says \"not spam\" is right 99 times. It still misses the only email that matters.\n\nSo ask which mistakes happen, not only how many.\n\nWhat should I ask when I see a score?\n\nHow do I make my own test in 15 minutes?\n\nFor most people, this is more useful than any list.\n\nTake five real tasks from your week: an email, a table, a question that you know the answer to.\n\nWrite down for each one what a good answer must have.\n\nGive the same text to two or three AIs. Start a new chat each time.\n\nHide the names, if you can. Then give 0, 1 or 2 points.\n\nLook at the worst answer of each AI. Could you live with it?\n\nKeep the tasks. Use them again when a new model comes out.\n\nDo not put private data into the test.\n\nSo are benchmarks useless?\n\nNo. They show big steps, and they help to find weak points. Use them to choose two or three models to try. Then let your own tasks decide.\n\nIf you do not know whether you need the strongest model at all, read what a frontier model is.\n\nSources checked\n\nHendrycks and others, Measuring massive multitask language understanding\n\nOpenAI, Why SWE-bench Verified no longer measures frontier coding capabilities (February 23, 2026)\n\nEpoch AI, Benchmark review: SWE-bench Verified\n\nAll sources were checked on December 22, 2026. Question Why it matters Who made the test, and who ran it? A company likes to show its best results Is it about my kind of task? Maths points do not help with letters Is it in my language? Many tests are only in English How big is the difference? One or two points can be chance What does the model cost, and how fast is it? The score does not show this",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "b3",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s0", "marks": [], "text": "An " },
+          {
+            "_type": "span",
+            "_key": "s1",
+            "marks": ["strong"],
+            "text": "AI benchmark"
+          },
+          {
+            "_type": "span",
+            "_key": "s2",
+            "marks": [],
+            "text": " is a test for AI models. All models get the same tasks, and the answers are marked with the same rules. The result is a score."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4",
+            "marks": [],
+            "text": "A score tells you how well a model did "
+          },
+          {
+            "_type": "span",
+            "_key": "s5",
+            "marks": ["strong"],
+            "text": "in this test"
+          },
+          {
+            "_type": "span",
+            "_key": "s6",
+            "marks": [],
+            "text": ". It does not tell you how clever the model is, or if it is the best one for you."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b9",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8",
+            "marks": [],
+            "text": "How is a score made?"
+          }
+        ]
+      },
+      {
+        "_type": "bodyImage",
+        "_key": "ia",
+        "alt": "Diagram: questions, rules and marking lead to a score; seen questions make it too high, a wrong test gives good answers no point",
+        "caption": "A score always belongs to one test. · DECHIVE",
+        "asset": {
+          "_id": "c45184040fbe1a23a670db6b0b2dac59aaab9a64-1672x941",
+          "url": "/media/c45184040fbe1a23a670db6b0b2dac59aaab9a64-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
+        "_type": "block",
+        "_key": "bc",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sb",
+            "marks": [],
+            "text": "Four things decide the number:"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bf",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sd",
+            "marks": ["strong"],
+            "text": "The questions."
+          },
+          {
+            "_type": "span",
+            "_key": "se",
+            "marks": [],
+            "text": " School maths, programming or medicine? Easy or hard?"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bi",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sg",
+            "marks": ["strong"],
+            "text": "The rules."
+          },
+          {
+            "_type": "span",
+            "_key": "sh",
+            "marks": [],
+            "text": " May the AI search the web? How many tries does it get?"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bl",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sj",
+            "marks": ["strong"],
+            "text": "The marking."
+          },
+          {
+            "_type": "span",
+            "_key": "sk",
+            "marks": [],
+            "text": " Is there one right answer, or does a person or another AI decide?"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bo",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sm",
+            "marks": ["strong"],
+            "text": "The summary."
+          },
+          {
+            "_type": "span",
+            "_key": "sn",
+            "marks": [],
+            "text": " Many results become one number, and the details disappear."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bs",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lq",
+            "_type": "link",
+            "href": "https://arxiv.org/abs/2009.03300",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sp",
+            "marks": [],
+            "text": "A well-known example is MMLU. It has questions from 57 areas, such as maths, US history and law."
+          },
+          { "_type": "span", "_key": "sr", "marks": ["lq"], "text": "[1]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bu",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "st",
+            "marks": [],
+            "text": "Why did OpenAI stop using a famous test?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b10",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "ly",
+            "_type": "link",
+            "href": "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sv",
+            "marks": [],
+            "text": "This story shows the problem well. "
+          },
+          {
+            "_type": "span",
+            "_key": "sw",
+            "marks": ["strong"],
+            "text": "SWE-bench Verified"
+          },
+          {
+            "_type": "span",
+            "_key": "sx",
+            "marks": [],
+            "text": " was one of the most used tests for AI that writes programs. In February 2026, OpenAI said that it would no longer use it to measure its best models. It gave two reasons:"
+          },
+          { "_type": "span", "_key": "sz", "marks": ["ly"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b15",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s11",
+            "marks": ["strong"],
+            "text": "The test was partly wrong."
+          },
+          {
+            "_type": "span",
+            "_key": "s12",
+            "marks": [],
+            "text": " OpenAI looked closely at tasks that models often failed. In at least "
+          },
+          {
+            "_type": "span",
+            "_key": "s13",
+            "marks": ["strong"],
+            "text": "59.4%"
+          },
+          {
+            "_type": "span",
+            "_key": "s14",
+            "marks": [],
+            "text": " of these checked tasks, the test refused answers that were correct."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b18",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s16",
+            "marks": ["strong"],
+            "text": "The answers were known."
+          },
+          {
+            "_type": "span",
+            "_key": "s17",
+            "marks": [],
+            "text": " Models can meet the tasks and solutions during their training."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1e",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1c",
+            "_type": "link",
+            "href": "https://epoch.ai/benchmarks/swe-bench-verified/review",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s19",
+            "marks": [],
+            "text": "The research group Epoch AI also reviewed the test. Its verdict was one word: \""
+          },
+          {
+            "_type": "span",
+            "_key": "s1a",
+            "marks": ["strong"],
+            "text": "Flawed"
+          },
+          { "_type": "span", "_key": "s1b", "marks": [], "text": "\"." },
+          { "_type": "span", "_key": "s1d", "marks": ["l1c"], "text": "[3]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1g",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1f",
+            "marks": [],
+            "text": "The test was not useless. It helped for a time. But tests get old."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1i",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1h",
+            "marks": [],
+            "text": "What does \"contaminated\" mean?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1m",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1j",
+            "marks": [],
+            "text": "It means that the AI saw the questions or the answers "
+          },
+          {
+            "_type": "span",
+            "_key": "s1k",
+            "marks": ["strong"],
+            "text": "before"
+          },
+          {
+            "_type": "span",
+            "_key": "s1l",
+            "marks": [],
+            "text": " the test. Think of a pupil who found the exam paper the night before. The mark is high, but you do not know what the pupil can do."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1o",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1n",
+            "marks": [],
+            "text": "This can happen without a trick. The questions are on the internet, and AI models learn from the internet."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1q",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1p",
+            "marks": [],
+            "text": "Can 99% be a bad score?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1s",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1r",
+            "marks": [],
+            "text": "Yes. Imagine 100 emails, and one of them is spam. A program that always says \"not spam\" is right 99 times. It still misses the only email that matters."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1w",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s1t", "marks": [], "text": "So ask " },
+          {
+            "_type": "span",
+            "_key": "s1u",
+            "marks": ["strong"],
+            "text": "which"
+          },
+          {
+            "_type": "span",
+            "_key": "s1v",
+            "marks": [],
+            "text": " mistakes happen, not only how many."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1y",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1x",
+            "marks": [],
+            "text": "What should I ask when I see a score?"
+          }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t25",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r1z",
+            "cells": ["Question", "Why it matters"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r20",
+            "cells": [
+              "Who made the test, and who ran it?",
+              "A company likes to show its best results"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r21",
+            "cells": [
+              "Is it about my kind of task?",
+              "Maths points do not help with letters"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r22",
+            "cells": ["Is it in my language?", "Many tests are only in English"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r23",
+            "cells": [
+              "How big is the difference?",
+              "One or two points can be chance"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r24",
+            "cells": [
+              "What does the model cost, and how fast is it?",
+              "The score does not show this"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b27",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s26",
+            "marks": [],
+            "text": "How do I make my own test in 15 minutes?"
+          }
+        ]
       },
       {
         "_type": "block",
@@ -65061,67 +65261,59 @@
             "_type": "span",
             "_key": "s28",
             "marks": [],
-            "text": "평가 자료가 공개돼 있었거나 학습 자료와 겹칠 가능성은 없는가?"
+            "text": "For most people, this is more useful than any list."
           }
-        ],
-        "listItem": "number",
-        "level": 1
+        ]
       },
       {
         "_type": "block",
-        "_key": "b2b",
+        "_key": "b2d",
         "style": "normal",
         "markDefs": [],
         "children": [
+          { "_type": "span", "_key": "s2a", "marks": [], "text": "Take " },
           {
             "_type": "span",
-            "_key": "s2a",
-            "marks": [],
-            "text": "비용·지연 시간·안전성·개인정보 보호처럼 운영에 필요한 조건도 함께 통과했는가?"
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2f",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l2d",
-            "_type": "link",
-            "href": "https://openai.com/index/how-we-measure-alignment/",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
+            "_key": "s2b",
+            "marks": ["strong"],
+            "text": "five real tasks"
+          },
           {
             "_type": "span",
             "_key": "s2c",
             "marks": [],
-            "text": "특히 마지막 두 질문은 모델 점수표에서 자주 빠집니다. 공개 시험 문제가 학습 자료에 포함됐거나 널리 알려졌다면, 모델이 새로운 문제를 푸는 능력보다 이미 본 패턴을 재현하는 능력이 반영될 수 있습니다. 이를 데이터 오염 또는 벤치마크 오염 문제라고 합니다. 또 벤치마크에 맞춰 반복 최적화하면 시험 점수는 오르지만, 실제 업무로 옮겼을 때 향상이 작을 수 있습니다. OpenAI도 정적 평가의 좋은 범위가 실제 배포 환경에서 같은 행동을 보장하는지 별도로 확인해야 하며, 시험임을 알아차리는 현상이 추정을 왜곡할 수 있다고 설명합니다."
-          },
-          { "_type": "span", "_key": "s2e", "marks": ["l2d"], "text": "[5]" }
-        ]
+            "text": " from your week: an email, a table, a question that you know the answer to."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
       },
       {
         "_type": "block",
         "_key": "b2h",
-        "style": "h2",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s2g",
+            "_key": "s2e",
             "marks": [],
-            "text": "좋은 벤치마크의 조건"
-          }
-        ]
+            "text": "Write down for each one "
+          },
+          {
+            "_type": "span",
+            "_key": "s2f",
+            "marks": ["strong"],
+            "text": "what a good answer must have"
+          },
+          { "_type": "span", "_key": "s2g", "marks": [], "text": "." }
+        ],
+        "listItem": "number",
+        "level": 1
       },
       {
         "_type": "block",
-        "_key": "b2j",
+        "_key": "b2l",
         "style": "normal",
         "markDefs": [],
         "children": [
@@ -65129,31 +65321,18 @@
             "_type": "span",
             "_key": "s2i",
             "marks": [],
-            "text": "좋은 벤치마크에는 만능 문제가 없습니다. 대신 목적에 맞는 설계와 투명성이 있습니다. 먼저 성공과 실패를 문장으로 정의합니다. “답변이 좋다”가 아니라 “근거 문서에 없는 주장을 하지 않고, 필수 항목 세 개를 포함하며, 민감정보를 노출하지 않는다”처럼 관찰 가능한 기준으로 바꿉니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2n",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l2l",
-            "_type": "link",
-            "href": "https://www.nist.gov/itl/ai-risk-management-framework",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
+            "text": "Give the same text to two or three AIs. Start a "
+          },
           {
             "_type": "span",
-            "_key": "s2k",
-            "marks": [],
-            "text": "그다음 실제 사용 사례와 실패 사례를 함께 모읍니다. 평범한 요청만 넣지 말고, 애매한 표현, 누락된 정보, 긴 대화, 악의적인 지시, 드문 언어와 형식도 목적에 맞게 포함합니다. 모델 교체나 프롬프트 변경 뒤에 같은 시험을 되풀이하면 성능 퇴보를 발견할 수 있습니다. NIST의 AI 위험 관리 프레임워크도 신뢰성 고려사항을 AI 시스템의 설계·개발·사용·평가에 넣는 일을 목표로 둡니다."
+            "_key": "s2j",
+            "marks": ["strong"],
+            "text": "new chat"
           },
-          { "_type": "span", "_key": "s2m", "marks": ["l2l"], "text": "[6]" }
-        ]
+          { "_type": "span", "_key": "s2k", "marks": [], "text": " each time." }
+        ],
+        "listItem": "number",
+        "level": 1
       },
       {
         "_type": "block",
@@ -65163,25 +65342,52 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s2o",
+            "_key": "s2m",
             "marks": [],
-            "text": "마지막으로 결과를 평균 하나로 숨기지 않습니다. 업무 유형, 언어, 난도, 안전 항목처럼 의미 있는 묶음별 점수와 대표 실패 사례를 함께 봅니다. 인원·시간·비용이 허용한다면 보류용 평가 세트를 따로 두고, 개발 중에는 보지 않은 사례로 마지막 확인을 합니다. 이 과정은 모델에 ‘정답 점수’를 붙이는 일이 아니라, 어떤 위험을 감수하고 어떤 품질을 요구할지 팀이 합의하는 일에 가깝습니다."
-          }
-        ]
+            "text": "Hide the names, if you can. Then give "
+          },
+          {
+            "_type": "span",
+            "_key": "s2n",
+            "marks": ["strong"],
+            "text": "0, 1 or 2 points"
+          },
+          { "_type": "span", "_key": "s2o", "marks": [], "text": "." }
+        ],
+        "listItem": "number",
+        "level": 1
       },
       {
         "_type": "block",
         "_key": "b2r",
-        "style": "h2",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s2q",
             "marks": [],
-            "text": "한 줄 점수의 올바른 읽기"
+            "text": "Look at the worst answer of each AI. Could you live with it?"
           }
-        ]
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2t",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2s",
+            "marks": [],
+            "text": "Keep the tasks. Use them again when a new model comes out."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
       },
       {
         "_type": "block",
@@ -65191,77 +65397,89 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s2s",
-            "marks": [],
-            "text": "“A 모델이 B 모델보다 3점 높다”는 문장은 조건을 빼면 정보가 적습니다. 더 유용한 문장은 이렇습니다. "
-          },
-          {
-            "_type": "span",
-            "_key": "s2t",
-            "marks": ["strong"],
-            "text": "“이 모델은 이 과제 묶음에서, 이 설정과 채점 기준으로, 이 오류 유형을 덜 냈다.”"
-          },
-          {
-            "_type": "span",
             "_key": "s2u",
             "marks": [],
-            "text": " 이 문장에 답할 수 있을 때 점수는 비교 가능한 근거가 됩니다."
+            "text": "Do not put private data into the test."
           }
         ]
       },
       {
         "_type": "block",
         "_key": "b2x",
-        "style": "normal",
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s2w",
             "marks": [],
-            "text": "AI 벤치마크는 모델의 모든 능력을 재는 성적표가 아닙니다. 잘 설계한 표본으로 특정 질문에 답하는 측정 도구입니다. 점수를 볼 때 과제, 조건, 채점, 지표, 누락된 위험을 함께 읽으면 화려한 순위표를 실제 선택과 검증에 쓸 수 있습니다."
+            "text": "So are benchmarks useless?"
           }
         ]
       },
       {
         "_type": "block",
         "_key": "b2z",
-        "style": "h2",
+        "style": "normal",
         "markDefs": [],
         "children": [
-          { "_type": "span", "_key": "s2y", "marks": [], "text": "확인한 자료" }
+          {
+            "_type": "span",
+            "_key": "s2y",
+            "marks": [],
+            "text": "No. They show big steps, and they help to find weak points. Use them to choose two or three models to try. Then let your own tasks decide."
+          }
         ]
       },
       {
         "_type": "block",
-        "_key": "b32",
+        "_key": "b34",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l30",
+            "_key": "l31",
             "_type": "link",
-            "href": "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/",
+            "href": "https://dechive.dev/knowledge/what-is-a-frontier-model",
             "openInNewTab": true
           }
         ],
         "children": [
           {
             "_type": "span",
-            "_key": "s31",
-            "marks": ["l30"],
-            "text": "Google Blog, “Join Google and Kaggle’s new AI Evaluation Intensive”"
-          }
-        ],
-        "listItem": "number",
-        "level": 1
+            "_key": "s30",
+            "marks": [],
+            "text": "If you do not know whether you need the strongest model at all, read "
+          },
+          {
+            "_type": "span",
+            "_key": "s32",
+            "marks": ["l31"],
+            "text": "what a frontier model is"
+          },
+          { "_type": "span", "_key": "s33", "marks": [], "text": "." }
+        ]
       },
       {
         "_type": "block",
-        "_key": "b35",
+        "_key": "b36",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s35",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3a",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l33",
+            "_key": "l38",
             "_type": "link",
             "href": "https://arxiv.org/abs/2009.03300",
             "openInNewTab": true
@@ -65270,55 +65488,15 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s34",
-            "marks": ["l33"],
-            "text": "Hendrycks et al., “Measuring Massive Multitask Language Understanding”"
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b38",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l36",
-            "_type": "link",
-            "href": "https://developers.openai.com/api/docs/guides/evaluation-best-practices",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
             "_key": "s37",
-            "marks": ["l36"],
-            "text": "OpenAI Developers, “Evaluation best practices”"
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b3b",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l39",
-            "_type": "link",
-            "href": "https://research.google/blog/building-better-ai-benchmarks-how-many-raters-are-enough/",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
+            "marks": [],
+            "text": "Hendrycks and others, "
+          },
           {
             "_type": "span",
-            "_key": "s3a",
-            "marks": ["l39"],
-            "text": "Google Research, “Building better AI benchmarks: How many raters are enough?”"
+            "_key": "s39",
+            "marks": ["l38"],
+            "text": "Measuring massive multitask language understanding"
           }
         ],
         "listItem": "number",
@@ -65326,22 +65504,29 @@
       },
       {
         "_type": "block",
-        "_key": "b3e",
+        "_key": "b3f",
         "style": "normal",
         "markDefs": [
           {
             "_key": "l3c",
             "_type": "link",
-            "href": "https://openai.com/index/how-we-measure-alignment/",
+            "href": "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/",
             "openInNewTab": true
           }
         ],
         "children": [
+          { "_type": "span", "_key": "s3b", "marks": [], "text": "OpenAI, " },
           {
             "_type": "span",
             "_key": "s3d",
             "marks": ["l3c"],
-            "text": "OpenAI, “How we measure alignment”"
+            "text": "Why SWE-bench Verified no longer measures frontier coding capabilities"
+          },
+          {
+            "_type": "span",
+            "_key": "s3e",
+            "marks": [],
+            "text": " (February 23, 2026)"
           }
         ],
         "listItem": "number",
@@ -65349,26 +65534,41 @@
       },
       {
         "_type": "block",
-        "_key": "b3h",
+        "_key": "b3j",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l3f",
+            "_key": "l3h",
             "_type": "link",
-            "href": "https://www.nist.gov/itl/ai-risk-management-framework",
+            "href": "https://epoch.ai/benchmarks/swe-bench-verified/review",
             "openInNewTab": true
           }
         ],
         "children": [
+          { "_type": "span", "_key": "s3g", "marks": [], "text": "Epoch AI, " },
           {
             "_type": "span",
-            "_key": "s3g",
-            "marks": ["l3f"],
-            "text": "NIST, “AI Risk Management Framework”"
+            "_key": "s3i",
+            "marks": ["l3h"],
+            "text": "Benchmark review: SWE-bench Verified"
           }
         ],
         "listItem": "number",
         "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3l",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3k",
+            "marks": [],
+            "text": "All sources were checked on December 22, 2026."
+          }
+        ]
       }
     ]
   },
