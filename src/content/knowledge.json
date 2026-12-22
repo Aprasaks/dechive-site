@@ -80508,30 +80508,31 @@
   },
   {
     "_id": "knowledge-knowledge-k03-13",
-    "title": "준지도학습이란? 적은 정답표와 많은 데이터를 함께 쓰는 법",
-    "summary": "준지도학습은 일부 라벨된 데이터와 더 많은 라벨 없는 데이터를 함께 사용해 모델을 학습하는 방법입니다. 자기학습과 라벨 전파의 원리, 잘못된 의사 라벨의 위험, 공정한 검증 기준을 살펴봅니다.",
+    "title": "What is semi-supervised learning? When you have few answers",
+    "summary": "You have 5 answers and 5,000 questions. Can the questions help? Yes, but not always. In our test, the same trick made one model better and another one worse. See how it works and how to stay safe.",
     "slug": "knowledge-k03-13",
     "publishedAt": "2026-11-28T16:16:49.395Z",
-    "updatedAt": "2026-11-28T16:16:49Z",
+    "updatedAt": "2026-12-22T00:00:00Z",
     "category": "Data & Machine Learning",
     "categorySlug": "foundations-data-ml",
     "layer": "foundations",
     "tags": [],
     "keywords": [
-      "준지도학습",
-      "semi-supervised learning",
-      "자기학습",
-      "의사 라벨",
-      "라벨 전파",
-      "머신러닝"
+      "what is semi-supervised learning",
+      "semi-supervised learning example",
+      "pseudo-labels",
+      "self-training",
+      "label propagation",
+      "FixMatch",
+      "learning with few labels"
     ],
     "thumbnail": {
       "_type": "image",
-      "alt": "어두운 남색 서재의 책상 위에 라벨 표시가 있는 카드와 표시 없는 카드, 데이터 군집 그림이 놓인 모습",
-      "caption": "적은 정답표는 방향을 정하고, 많은 라벨 없는 데이터는 분포의 모양을 보여 줍니다. · DECHIVE",
+      "alt": "Three cards with green check marks lie beside a tall stack of blank cards, a glowing plate and a magnifying glass",
+      "caption": "Three cards are checked. The stack is still waiting. · DECHIVE",
       "asset": {
-        "_id": "f396c37bcb24b2d1f0f96e1732ec4f6393ce79d9-1672x941",
-        "url": "/media/f396c37bcb24b2d1f0f96e1732ec4f6393ce79d9-1672x941",
+        "_id": "99d146543427092480a5e0fe7649178f426b5038-1672x941",
+        "url": "/media/99d146543427092480a5e0fe7649178f426b5038-1672x941",
         "metadata": {
           "dimensions": {
             "width": 1672,
@@ -80541,76 +80542,67 @@
         }
       }
     },
-    "bodyText": "준지도학습(semi-supervised learning)은 학습 데이터 가운데 일부에는 정답 라벨이 있고 나머지에는 라벨이 없는 상황에서 두 종류를 함께 쓰는 학습 방법입니다.[1] 사진 분류를 예로 들면, 사람이 ‘고양이’와 ‘개’라고 확인한 사진은 적지만 정답을 적지 않은 사진은 많이 있을 수 있습니다. 라벨을 만드는 비용이 크고 원본 데이터는 풍부할 때 특히 검토할 만합니다.\n\n중요한 점은 라벨 없는 데이터가 스스로 정답을 말해 주지는 않는다는 것입니다. 이 데이터는 입력들이 어떤 덩어리와 경계를 이루는지에 관한 단서를 제공합니다. 그래서 준지도학습은 라벨된 사례의 신호와 라벨 없는 사례의 구조가 같은 문제를 가리킨다는 가정에 기대며, 이 가정이 틀리면 성능이 좋아진다는 보장은 없습니다.[2]\n\n지도·비지도·자기지도와 구분하기\n\n지도학습은 입력과 정답 쌍으로 예측 규칙을 배웁니다. 비지도학습은 정답 없이 데이터 안의 군집이나 구조를 찾는 데 초점을 둡니다. 준지도학습은 정답이 있는 일부 사례를 기준점으로 삼되, 라벨 없는 사례도 학습 중에 사용한다는 점이 다릅니다.\n\n자기지도학습과도 같은 말은 아닙니다. 자기지도학습은 원본 데이터에서 대리 과제를 만들거나 일부 정보를 가려 맞히게 하는 식으로 학습 신호를 구성하는 넓은 방법군입니다. Google의 용어집은 자기지도를 라벨 없는 예제에서 대리 라벨을 만드는 방법군으로 설명하고, 준지도학습의 한 접근으로 위치시킵니다.[1] 실무 문서에서 두 용어가 섞여 쓰이는 경우가 있어, 이 글에서는 ‘사람이 확인한 일부 라벨 + 라벨 없는 데이터’를 함께 쓰는 좁은 뜻의 준지도학습을 말합니다.\n\n라벨 없는 데이터는 어떻게 쓰일까?\n\n대표적인 방법 하나는 자기학습(self-training) 입니다. 먼저 라벨된 데이터로 초기 분류기를 학습합니다. 다음으로 그 모델이 라벨 없는 데이터에 예측한 결과 중 신뢰도가 높은 것만 골라 의사 라벨(pseudo-label)로 삼고, 이를 학습 데이터에 보태 다시 학습합니다. scikit-learn의 SelfTrainingClassifier도 확률 임계값 또는 신뢰도 상위 사례를 선택해 이 반복을 수행합니다.[2]\n\n다른 계열인 라벨 전파(label propagation)는 모든 항목 사이의 유사도 그래프를 만들고, 가까운 항목 사이로 이미 알려진 라벨을 퍼뜨립니다. 이 방식은 비슷한 사례가 대체로 같은 클래스에 속한다는 구조를 이용합니다. scikit-learn의 LabelPropagation과 LabelSpreading은 이러한 유사도 그래프를 구성하는 모델입니다.[2]\n\n가령 상품 사진 분류에서 검수된 ‘운동화’와 ‘샌들’ 사진이 각각 조금 있고, 분류하지 않은 사진이 많다고 하겠습니다. 초기 모델이 조명과 각도가 달라도 운동화로 일관되게 예측하는 사진은 후보가 될 수 있습니다. 반대로 발등이 가려졌거나 두 범주 경계에 있는 사진은 보류해야 합니다. 높은 확률은 정답 증명이 아니라 현재 모델의 자신감일 뿐입니다.\n\n의사 라벨은 정답이 아니다\n\n초기 모델이 틀린 예측을 높은 신뢰도로 선택하면 그 오류가 다음 학습에 들어갑니다. 반복 과정에서 같은 오류가 강화될 수 있으므로, ‘많은 의사 라벨’ 자체를 목표로 삼으면 안 됩니다. Google Research의 FixMatch 설명도 의사 라벨을 모델의 신뢰도가 높은 경우에만 유지한다고 밝힙니다.[3]\n\n다음 기준을 함께 확인하면 위험을 줄이는 데 도움이 됩니다.\n\n라벨된 검증 세트에서 임계값을 정하고, 테스트 세트는 마지막까지 건드리지 않습니다.\n\n의사 라벨의 클래스별 개수와 신뢰도 분포를 확인해 한 클래스에 쏠리지 않는지 봅니다.\n\n사람이 확인한 라벨만 쓴 기준 모델과 같은 분할에서 비교합니다.\n\n경계 사례와 실제 사용 환경의 실패 사례를 따로 표본 점검합니다.\n\n언제 도움이 되고, 언제 멈춰야 할까?\n\n준지도학습은 라벨이 아주 적고 라벨 없는 데이터가 충분하며, 두 데이터가 같은 모집단에서 온 경우에 더 설득력 있는 후보입니다. 반대로 라벨 없는 데이터가 다른 시기·다른 장비·다른 사용자 집단에서 수집됐다면, 모델은 과제와 관계없는 차이를 배울 수 있습니다. 라벨 전파와 자기학습 모두 데이터 분포에 관한 가정을 필요로 한다는 점을 먼저 확인해야 합니다.[2]\n\n준지도학습은 라벨을 ‘자동으로 만들어 주는’ 기법이 아닙니다. 사람이 확인한 라벨을 기준으로 삼고, 라벨 없는 데이터가 주는 구조적 단서를 제한적으로 활용하며, 독립적인 검증으로 실제 개선을 확인하는 방법입니다. 라벨 품질과 데이터의 일치 여부가 흔들리면, 더 많은 데이터가 오히려 더 큰 오류를 퍼뜨릴 수 있습니다.\n\n확인한 자료\n\nGoogle for Developers, “Machine Learning Glossary” — semi-supervised learning, self-training, self-supervised learning 정의.\n\nscikit-learn, “Semi-supervised learning” — 자기학습의 선택 기준, 라벨 전파와 데이터 분포 가정.\n\nGoogle Research, “FixMatch: Simplifying Semi-Supervised Learning with Consistency and Confidence” — 높은 신뢰도 예측만 의사 라벨로 유지하는 방법. 확인할 질문 확인 방법 경고 신호 라벨 없는 데이터가 같은 문제를 담는가? 수집 시점·출처·입력 형식을 비교 다른 서비스나 장비의 데이터가 섞임 의사 라벨 오류가 늘지 않는가? 사람 검수 표본과 클래스별 오류 비교 특정 클래스의 오답이 반복됨 실제로 이득이 있는가? 고정된 검증 세트에서 기준 모델과 비교 전체 점수만 오르고 중요한 오류는 악화 최종 점수는 공정한가? 분할·임계값을 고정한 뒤 독립 테스트 테스트 결과를 보고 정책을 다시 바꿈",
+    "bodyText": "Semi-supervised learning uses two kinds of examples together: a few with the right answer and many without one.\n\nThis is a very normal situation. Photos cost nothing. But a person who looks at each photo and writes \"cat\" or \"dog\" costs time and money.\n\nHow can examples without answers help?\n\nThey show the shape of the data. Imagine two clouds of points. You know the name of only one point in each cloud. Now you can guess the names of all the others.\n\nThe best-known way is called self-training:\n\nLearn from the few right answers.\n\nGuess the others.\n\nKeep only the guesses that are very sure.\n\nUse them like right answers, and learn again.\n\nThe guesses from step 3 have a name: pseudo-labels. Pseudo means \"not real\". Remember this word.\n\nDoes it really work?\n\nWe tested it with 150 iris flowers of three kinds. We told the computer only a few names. Then a name went from each flower to its nearest neighbour, step by step.\n\nWith one name, it became worse. Why? If the first flower is a strange one, its name goes to the wrong neighbour. Then the next one copies the mistake. And so on.\n\nEven with five names, it was worse in about one of five tests. So never believe that it helped. Measure it.\n\nAre there better methods?\n\nYes. A famous one is FixMatch, from 2020. The AI sees the same photo twice: once almost normal, and once with strong changes. If it is very sure about the first one, it must give the same answer for the second.\n\nWith only 4 answers for each kind, it was right for about 89% of small photos of ten kinds, such as planes, cats and ships.[1] That is a very good result. But such tests use clean data. Yours may not be clean.\n\nWhen should I use it?\n\nThe first line on the right is important. Often, the best trick is boring: ask people for more answers.\n\nHow do I stay safe?\n\nKeep some real answers for the test. Never test with pseudo-labels.\n\nFirst measure the simple way: only the real answers. This is the number to beat.\n\nTake only very sure guesses. \"I do not know\" is a good answer.\n\nLook at 20 pseudo-labels with your own eyes.\n\nCount them. If 95% go to one kind, something is wrong.\n\n\"Very sure\" does not mean \"right\". A model can be very sure and wrong.\n\nIs it the same as self-supervised learning?\n\nNo. The names are only similar.\n\nThey work well together: first learn alone, then use the few answers.\n\nSources checked\n\nSohn and others, FixMatch (2020)\n\nscikit-learn, Semi-supervised learning\n\nAll sources were checked on December 22, 2026. Dechive ran the flower test itself: 4,000 times for each line, with other flowers chosen by chance. It used a very simple method, and it named every flower, also the unsure ones. Other methods can give other numbers. Names for each kind Only these Plus the flowers without a name 1 **87%** 83% 2 90% **92%** 5 93% **95%** 10 94% **96%** Good Bad Answers are expensive, examples are cheap You can get 500 more answers in one afternoon Both parts come **from the same place** The new photos come from another camera or country The groups are clearly different The kinds are very similar | Right answers from people What does it learn from the rest? **Semi**-supervised A few It guesses the missing answers [**Self**-supervised](https://dechive.dev/knowledge/knowledge-k03-12) None at first It makes its own exam, such as a hidden word",
     "body": [
       {
         "_type": "block",
         "_key": "b6",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l3",
-            "_type": "link",
-            "href": "https://developers.google.com/machine-learning/glossary",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s0",
-            "marks": [],
-            "text": "준지도학습(semi-supervised learning)은 "
+            "marks": ["strong"],
+            "text": "Semi-supervised learning"
           },
           {
             "_type": "span",
             "_key": "s1",
-            "marks": ["strong"],
-            "text": "학습 데이터 가운데 일부에는 정답 라벨이 있고 나머지에는 라벨이 없는 상황에서 두 종류를 함께 쓰는 학습 방법"
+            "marks": [],
+            "text": " uses two kinds of examples together: "
           },
-          { "_type": "span", "_key": "s2", "marks": [], "text": "입니다." },
-          { "_type": "span", "_key": "s4", "marks": ["l3"], "text": "[1]" },
           {
             "_type": "span",
-            "_key": "s5",
+            "_key": "s2",
+            "marks": ["strong"],
+            "text": "a few with the right answer"
+          },
+          { "_type": "span", "_key": "s3", "marks": [], "text": " and " },
+          {
+            "_type": "span",
+            "_key": "s4",
+            "marks": ["strong"],
+            "text": "many without one"
+          },
+          { "_type": "span", "_key": "s5", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b8",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7",
             "marks": [],
-            "text": " 사진 분류를 예로 들면, 사람이 ‘고양이’와 ‘개’라고 확인한 사진은 적지만 정답을 적지 않은 사진은 많이 있을 수 있습니다. 라벨을 만드는 비용이 크고 원본 데이터는 풍부할 때 특히 검토할 만합니다."
+            "text": "This is a very normal situation. Photos cost nothing. But a person who looks at each photo and writes \"cat\" or \"dog\" costs time and money."
           }
         ]
       },
       {
         "_type": "block",
         "_key": "ba",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l8",
-            "_type": "link",
-            "href": "https://scikit-learn.org/stable/modules/semi_supervised.html",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s7",
-            "marks": [],
-            "text": "중요한 점은 라벨 없는 데이터가 스스로 정답을 말해 주지는 않는다는 것입니다. 이 데이터는 입력들이 어떤 덩어리와 경계를 이루는지에 관한 단서를 제공합니다. 그래서 준지도학습은 라벨된 사례의 신호와 라벨 없는 사례의 구조가 같은 문제를 가리킨다는 가정에 기대며, 이 가정이 틀리면 성능이 좋아진다는 보장은 없습니다."
-          },
-          { "_type": "span", "_key": "s9", "marks": ["l8"], "text": "[2]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bc",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "sb",
+            "_key": "s9",
             "marks": [],
-            "text": "지도·비지도·자기지도와 구분하기"
+            "text": "How can examples without answers help?"
           }
         ]
       },
@@ -80622,107 +80614,657 @@
         "children": [
           {
             "_type": "span",
+            "_key": "sb",
+            "marks": [],
+            "text": "They show the "
+          },
+          {
+            "_type": "span",
+            "_key": "sc",
+            "marks": ["strong"],
+            "text": "shape"
+          },
+          {
+            "_type": "span",
             "_key": "sd",
             "marks": [],
-            "text": "지도학습은 입력과 정답 쌍으로 예측 규칙을 배웁니다. 비지도학습은 정답 없이 데이터 안의 군집이나 구조를 찾는 데 초점을 둡니다. 준지도학습은 정답이 있는 일부 사례를 기준점으로 삼되, 라벨 없는 사례도 학습 중에 사용한다는 점이 다릅니다."
+            "text": " of the data. Imagine two clouds of points. You know the name of only one point in each cloud. Now you can guess the names of all the others."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "bj",
+        "_key": "bi",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "lg",
-            "_type": "link",
-            "href": "https://developers.google.com/machine-learning/glossary",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "sf",
             "marks": [],
-            "text": "자기지도학습과도 같은 말은 아닙니다. 자기지도학습은 원본 데이터에서 대리 과제를 만들거나 일부 정보를 가려 맞히게 하는 식으로 학습 신호를 구성하는 넓은 방법군입니다. Google의 용어집은 자기지도를 라벨 없는 예제에서 대리 라벨을 만드는 방법군으로 설명하고, 준지도학습의 한 접근으로 위치시킵니다."
+            "text": "The best-known way is called "
           },
-          { "_type": "span", "_key": "sh", "marks": ["lg"], "text": "[1]" },
           {
             "_type": "span",
-            "_key": "si",
-            "marks": [],
-            "text": " 실무 문서에서 두 용어가 섞여 쓰이는 경우가 있어, 이 글에서는 ‘사람이 확인한 일부 라벨 + 라벨 없는 데이터’를 함께 쓰는 좁은 뜻의 준지도학습을 말합니다."
-          }
+            "_key": "sg",
+            "marks": ["em"],
+            "text": "self-training"
+          },
+          { "_type": "span", "_key": "sh", "marks": [], "text": ":" }
         ]
       },
       {
         "_type": "block",
-        "_key": "bl",
-        "style": "h2",
+        "_key": "bk",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "sk",
+            "_key": "sj",
             "marks": [],
-            "text": "라벨 없는 데이터는 어떻게 쓰일까?"
+            "text": "Learn from the few right answers."
           }
-        ]
+        ],
+        "listItem": "number",
+        "level": 1
       },
       {
         "_type": "block",
-        "_key": "bt",
+        "_key": "bm",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "lr",
-            "_type": "link",
-            "href": "https://scikit-learn.org/stable/modules/semi_supervised.html",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "sm",
+            "_key": "sl",
             "marks": [],
-            "text": "대표적인 방법 하나는 "
-          },
+            "text": "Guess the others."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bq",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
           {
             "_type": "span",
             "_key": "sn",
-            "marks": ["strong"],
-            "text": "자기학습(self-training)"
+            "marks": [],
+            "text": "Keep only the guesses that are "
           },
           {
             "_type": "span",
             "_key": "so",
+            "marks": ["strong"],
+            "text": "very sure"
+          },
+          { "_type": "span", "_key": "sp", "marks": [], "text": "." }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bs",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sr",
             "marks": [],
-            "text": " 입니다. 먼저 라벨된 데이터로 초기 분류기를 학습합니다. 다음으로 그 모델이 라벨 없는 데이터에 예측한 결과 중 신뢰도가 높은 것만 골라 의사 라벨(pseudo-label)로 삼고, 이를 학습 데이터에 보태 다시 학습합니다. scikit-learn의 "
+            "text": "Use them like right answers, and learn again."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "by",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "st",
+            "marks": [],
+            "text": "The guesses from step 3 have a name: "
           },
           {
             "_type": "span",
-            "_key": "sp",
-            "marks": ["code"],
-            "text": "SelfTrainingClassifier"
+            "_key": "su",
+            "marks": ["strong"],
+            "text": "pseudo-labels"
           },
+          { "_type": "span", "_key": "sv", "marks": [], "text": ". " },
+          { "_type": "span", "_key": "sw", "marks": ["em"], "text": "Pseudo" },
           {
             "_type": "span",
-            "_key": "sq",
+            "_key": "sx",
             "marks": [],
-            "text": "도 확률 임계값 또는 신뢰도 상위 사례를 선택해 이 반복을 수행합니다."
-          },
-          { "_type": "span", "_key": "ss", "marks": ["lr"], "text": "[2]" }
+            "text": " means \"not real\". Remember this word."
+          }
         ]
       },
       {
         "_type": "block",
-        "_key": "b11",
+        "_key": "b10",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sz",
+            "marks": [],
+            "text": "Does it really work?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b12",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s11",
+            "marks": [],
+            "text": "We tested it with 150 iris flowers of three kinds. We told the computer only a few names. Then a name went from each flower to its nearest neighbour, step by step."
+          }
+        ]
+      },
+      {
+        "_type": "bodyImage",
+        "_key": "i13",
+        "alt": "Diagram: with one name for each kind, the result falls from 87 to 83 percent; with five names for each kind, it goes up from 93 to 95 percent",
+        "caption": "The same trick, two results. · DECHIVE",
+        "asset": {
+          "_id": "ac85e28f915631422acdd8c0fd90359e4bffb99c-1672x941",
+          "url": "/media/ac85e28f915631422acdd8c0fd90359e4bffb99c-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
+        "_type": "table",
+        "_key": "t19",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r14",
+            "cells": [
+              "Names for each kind",
+              "Only these",
+              "Plus the flowers without a name"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r15",
+            "cells": ["1", "**87%**", "83%"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r16",
+            "cells": ["2", "90%", "**92%**"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r17",
+            "cells": ["5", "93%", "**95%**"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r18",
+            "cells": ["10", "94%", "**96%**"]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1d",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1a",
+            "marks": [],
+            "text": "With one name, it became "
+          },
+          {
+            "_type": "span",
+            "_key": "s1b",
+            "marks": ["strong"],
+            "text": "worse"
+          },
+          {
+            "_type": "span",
+            "_key": "s1c",
+            "marks": [],
+            "text": ". Why? If the first flower is a strange one, its name goes to the wrong neighbour. Then the next one copies the mistake. And so on."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1h",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1e",
+            "marks": [],
+            "text": "Even with five names, it was worse in about "
+          },
+          {
+            "_type": "span",
+            "_key": "s1f",
+            "marks": ["strong"],
+            "text": "one of five"
+          },
+          {
+            "_type": "span",
+            "_key": "s1g",
+            "marks": [],
+            "text": " tests. So never believe that it helped. Measure it."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1j",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1i",
+            "marks": [],
+            "text": "Are there better methods?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1n",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1k",
+            "marks": [],
+            "text": "Yes. A famous one is "
+          },
+          {
+            "_type": "span",
+            "_key": "s1l",
+            "marks": ["em"],
+            "text": "FixMatch"
+          },
+          {
+            "_type": "span",
+            "_key": "s1m",
+            "marks": [],
+            "text": ", from 2020. The AI sees the same photo twice: once almost normal, and once with strong changes. If it is very sure about the first one, it must give the same answer for the second."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1u",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "lz",
+            "_key": "l1r",
+            "_type": "link",
+            "href": "https://arxiv.org/abs/2001.07685",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s1o", "marks": [], "text": "With only " },
+          {
+            "_type": "span",
+            "_key": "s1p",
+            "marks": ["strong"],
+            "text": "4 answers for each kind"
+          },
+          {
+            "_type": "span",
+            "_key": "s1q",
+            "marks": [],
+            "text": ", it was right for about 89% of small photos of ten kinds, such as planes, cats and ships."
+          },
+          { "_type": "span", "_key": "s1s", "marks": ["l1r"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s1t",
+            "marks": [],
+            "text": " That is a very good result. But such tests use clean data. Yours may not be clean."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1w",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1v",
+            "marks": [],
+            "text": "When should I use it?"
+          }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t21",
+        "rows": [
+          { "_type": "tableRow", "_key": "r1x", "cells": ["Good", "Bad"] },
+          {
+            "_type": "tableRow",
+            "_key": "r1y",
+            "cells": [
+              "Answers are expensive, examples are cheap",
+              "You can get 500 more answers in one afternoon"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1z",
+            "cells": [
+              "Both parts come **from the same place**",
+              "The new photos come from another camera or country"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r20",
+            "cells": [
+              "The groups are clearly different",
+              "The kinds are very similar"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b25",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s22",
+            "marks": [],
+            "text": "The first line on the right is important. Often, the best trick is boring: "
+          },
+          {
+            "_type": "span",
+            "_key": "s23",
+            "marks": ["strong"],
+            "text": "ask people for more answers"
+          },
+          { "_type": "span", "_key": "s24", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b27",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s26",
+            "marks": [],
+            "text": "How do I stay safe?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2b",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s28", "marks": [], "text": "Keep some " },
+          {
+            "_type": "span",
+            "_key": "s29",
+            "marks": ["strong"],
+            "text": "real"
+          },
+          {
+            "_type": "span",
+            "_key": "s2a",
+            "marks": [],
+            "text": " answers for the test. Never test with pseudo-labels."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2d",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2c",
+            "marks": [],
+            "text": "First measure the simple way: only the real answers. This is the number to beat."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2f",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2e",
+            "marks": [],
+            "text": "Take only very sure guesses. \"I do not know\" is a good answer."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2h",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2g",
+            "marks": [],
+            "text": "Look at 20 pseudo-labels with your own eyes."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2j",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2i",
+            "marks": [],
+            "text": "Count them. If 95% go to one kind, something is wrong."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2l",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2k",
+            "marks": [],
+            "text": "\"Very sure\" does not mean \"right\". A model can be very sure and wrong."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2n",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2m",
+            "marks": [],
+            "text": "Is it the same as self-supervised learning?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2p",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2o",
+            "marks": [],
+            "text": "No. The names are only similar."
+          }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t2t",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r2q",
+            "cells": [
+              "| Right answers from people",
+              "What does it learn from the rest?"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2r",
+            "cells": [
+              "**Semi**-supervised",
+              "A few",
+              "It guesses the missing answers"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2s",
+            "cells": [
+              "[**Self**-supervised](https://dechive.dev/knowledge/knowledge-k03-12)",
+              "None at first",
+              "It makes its own exam, such as a hidden word"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2v",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2u",
+            "marks": [],
+            "text": "They work well together: first learn alone, then use the few answers."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2x",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2w",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b32",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2z",
+            "_type": "link",
+            "href": "https://arxiv.org/abs/2001.07685",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2y",
+            "marks": [],
+            "text": "Sohn and others, "
+          },
+          {
+            "_type": "span",
+            "_key": "s30",
+            "marks": ["l2z"],
+            "text": "FixMatch"
+          },
+          { "_type": "span", "_key": "s31", "marks": [], "text": " (2020)" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b36",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l34",
             "_type": "link",
             "href": "https://scikit-learn.org/stable/modules/semi_supervised.html",
             "openInNewTab": true
@@ -80731,90 +81273,131 @@
         "children": [
           {
             "_type": "span",
-            "_key": "su",
+            "_key": "s33",
             "marks": [],
-            "text": "다른 계열인 라벨 전파(label propagation)는 모든 항목 사이의 유사도 그래프를 만들고, 가까운 항목 사이로 이미 알려진 라벨을 퍼뜨립니다. 이 방식은 비슷한 사례가 대체로 같은 클래스에 속한다는 구조를 이용합니다. scikit-learn의 "
+            "text": "scikit-learn, "
           },
           {
             "_type": "span",
-            "_key": "sv",
-            "marks": ["code"],
-            "text": "LabelPropagation"
-          },
-          { "_type": "span", "_key": "sw", "marks": [], "text": "과 " },
-          {
-            "_type": "span",
-            "_key": "sx",
-            "marks": ["code"],
-            "text": "LabelSpreading"
-          },
-          {
-            "_type": "span",
-            "_key": "sy",
-            "marks": [],
-            "text": "은 이러한 유사도 그래프를 구성하는 모델입니다."
-          },
-          { "_type": "span", "_key": "s10", "marks": ["lz"], "text": "[2]" }
-        ]
+            "_key": "s35",
+            "marks": ["l34"],
+            "text": "Semi-supervised learning"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
       },
       {
         "_type": "block",
-        "_key": "b13",
+        "_key": "b38",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s12",
+            "_key": "s37",
             "marks": [],
-            "text": "가령 상품 사진 분류에서 검수된 ‘운동화’와 ‘샌들’ 사진이 각각 조금 있고, 분류하지 않은 사진이 많다고 하겠습니다. 초기 모델이 조명과 각도가 달라도 운동화로 일관되게 예측하는 사진은 후보가 될 수 있습니다. 반대로 발등이 가려졌거나 두 범주 경계에 있는 사진은 보류해야 합니다. 높은 확률은 정답 증명이 아니라 현재 모델의 자신감일 뿐입니다."
+            "text": "All sources were checked on December 22, 2026. Dechive ran the flower test itself: 4,000 times for each line, with other flowers chosen by chance. It used a very simple method, and it named every flower, also the unsure ones. Other methods can give other numbers."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "knowledge-knowledge-k03-12",
+    "title": "What is self-supervised learning? AI that tests itself",
+    "summary": "Hide a word, guess it, compare. With this simple game, AI can learn from billions of sentences that no person has marked. See how it works with text, pictures and sound, and what it does not learn.",
+    "slug": "knowledge-k03-12",
+    "publishedAt": "2026-11-28T16:14:00.456Z",
+    "updatedAt": "2026-12-22T00:00:00Z",
+    "category": "Data & Machine Learning",
+    "categorySlug": "foundations-data-ml",
+    "layer": "foundations",
+    "tags": [],
+    "keywords": [
+      "what is self-supervised learning",
+      "self-supervised learning explained",
+      "self-supervised vs unsupervised",
+      "masked language model",
+      "BERT",
+      "pretext task",
+      "how AI learns without labels"
+    ],
+    "thumbnail": {
+      "_type": "image",
+      "alt": "An open book and small cards with point patterns lie on a desk, and a net of points and lines hangs on the dark wall",
+      "caption": "The book holds the questions and the answers. · DECHIVE",
+      "asset": {
+        "_id": "10fe80c08c134a05b57c630daf5f1761c459daf0-1672x941",
+        "url": "/media/10fe80c08c134a05b57c630daf5f1761c459daf0-1672x941",
+        "metadata": {
+          "dimensions": {
+            "width": 1672,
+            "height": 941,
+            "aspectRatio": 1.7768331562167907
+          }
+        }
+      }
+    },
+    "bodyText": "In self-supervised learning, an AI makes its own exam from the data. It hides a part, guesses it, and looks at the original to see if it was right.\n\nNo person has to write the answers. This small idea is behind ChatGPT and most of today's AI.\n\nHow does it work?\n\nThink about what the AI needs to guess the hidden word:\n\nIt must know that a verb is missing. That is grammar.\n\nIt must know what cats do with milk. That is a little knowledge of the world.\n\nNobody teaches these things. The AI learns them because they help with the game. After billions of such games, it knows a lot about language.\n\nWhy is this so important?\n\nBecause answers from people are slow and expensive. Text, photos and sound are already there.\n\nOne example shows the difference. An AI for speech first listened to 53,000 hours of sound without any text. Then it needed only ten minutes of sound with text to write down what people say. About 5 of 100 words were wrong in clear recordings.[1]\n\nDoes it work only with words?\n\nNo. You can play the game with almost everything.\n\nWhy hide so much of a photo? If you hide only a little, the AI just copies the colour from next to it. That is too easy, and it learns nothing.\n\nWhat happens after the game?\n\nYou do not need an AI that only fills gaps. The game is the school. After school comes the job:\n\nLearn alone from very much data. This is called pre-training.\n\nLearn the job from few examples with right answers, such as \"this review is good\".\n\nThe second step is now short, because the AI already knows the language.\n\nIs it the same as unsupervised learning?\n\nPeople use the words in different ways. The simple difference:\n\nThere is also semi-supervised learning: a few answers from people and many examples without.\n\nWhat does it not learn?\n\nWhat is true. The game asks: \"What stood in this text?\" It does not ask: \"Is it right?\" If many texts have the same mistake, the AI learns the mistake.\n\nWhat is fair. It also learns the prejudices in the texts.\n\nWhat you want. An AI after step 1 can continue a text, but it is not a polite helper. This comes later, for example with points from people.\n\nWhat nobody wrote down.\n\nAnd \"no answers from people\" does not mean \"no people\". Somebody wrote all these texts and took all these photos. Whether AI companies may use them is a question for courts in many countries.\n\nTry it yourself\n\nTake a page of a book and cover one word in each line with your finger. Guess it. You will see: small words are easy, names are almost impossible.\n\nThis is a good picture of AI too. It is strong where many texts agree, and weak with a name that it saw only once.\n\nSources checked\n\nBaevski and others, wav2vec 2.0 (2020)\n\nDevlin and others, BERT (2018)\n\nHe and others, Masked autoencoders are scalable vision learners (2021)\n\nAll sources were checked on December 22, 2026. Data The game Text Guess the **next** word. This is how GPT models learn Text Guess a **hidden** word in the middle. *BERT* learned this way in 2018[[2]](https://arxiv.org/abs/1810.04805) Photos Hide **75%** of the picture and paint the rest[[3]](https://arxiv.org/abs/2111.06377) Photos Are these two pieces from the same picture? Sound Guess the missing part | Is there a right answer? Who gives it? Supervised Yes A person **Self-supervised** Yes **The data itself** Unsupervised, such as [clustering](https://dechive.dev/knowledge/knowledge-k03-21) No Nobody",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "b3",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s0", "marks": [], "text": "In " },
+          {
+            "_type": "span",
+            "_key": "s1",
+            "marks": ["strong"],
+            "text": "self-supervised learning"
+          },
+          {
+            "_type": "span",
+            "_key": "s2",
+            "marks": [],
+            "text": ", an AI makes its own exam from the data. It hides a part, guesses it, and looks at the original to see if it was right."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b15",
+        "_key": "b5",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4",
+            "marks": [],
+            "text": "No person has to write the answers. This small idea is behind ChatGPT and most of today's AI."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s14",
+            "_key": "s6",
             "marks": [],
-            "text": "의사 라벨은 정답이 아니다"
+            "text": "How does it work?"
           }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b19",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l17",
-            "_type": "link",
-            "href": "https://research.google/pubs/fixmatch-simplifying-semi-supervised-learning-with-consistency-and-confidence/",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s16",
-            "marks": [],
-            "text": "초기 모델이 틀린 예측을 높은 신뢰도로 선택하면 그 오류가 다음 학습에 들어갑니다. 반복 과정에서 같은 오류가 강화될 수 있으므로, ‘많은 의사 라벨’ 자체를 목표로 삼으면 안 됩니다. Google Research의 FixMatch 설명도 의사 라벨을 모델의 신뢰도가 높은 경우에만 유지한다고 밝힙니다."
-          },
-          { "_type": "span", "_key": "s18", "marks": ["l17"], "text": "[3]" }
         ]
       },
       {
         "_type": "bodyImage",
-        "_key": "i1a",
-        "alt": "일부 라벨과 라벨 없는 데이터를 모델에 학습시킨 뒤 높은 신뢰도의 예측만 의사 라벨로 추가하고 낮은 신뢰도는 보류하는 흐름도",
-        "caption": "의사 라벨은 높은 신뢰도의 예측만 제한적으로 보태고, 불확실한 사례는 보류합니다. · DECHIVE",
+        "_key": "i8",
+        "alt": "Diagram: take the sentence The cat drinks milk, hide the word drinks, guess it, and compare with the original",
+        "caption": "Every sentence is a free exam. · DECHIVE",
         "asset": {
-          "_id": "3ec13b7cf4765306e63b515bae15798097eda5cf-1672x941",
-          "url": "/media/3ec13b7cf4765306e63b515bae15798097eda5cf-1672x941",
+          "_id": "b004e7c09db875b3735c94ec3513cfcf810df82b-1672x941",
+          "url": "/media/b004e7c09db875b3735c94ec3513cfcf810df82b-1672x941",
           "metadata": {
             "dimensions": {
               "width": 1672,
@@ -80826,465 +81409,80 @@
       },
       {
         "_type": "block",
-        "_key": "b1c",
+        "_key": "ba",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1b",
+            "_key": "s9",
             "marks": [],
-            "text": "다음 기준을 함께 확인하면 위험을 줄이는 데 도움이 됩니다."
+            "text": "Think about what the AI needs to guess the hidden word:"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1e",
+        "_key": "be",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1d",
+            "_key": "sb",
             "marks": [],
-            "text": "라벨된 검증 세트에서 임계값을 정하고, 테스트 세트는 마지막까지 건드리지 않습니다."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b1g",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1f",
-            "marks": [],
-            "text": "의사 라벨의 클래스별 개수와 신뢰도 분포를 확인해 한 클래스에 쏠리지 않는지 봅니다."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b1i",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1h",
-            "marks": [],
-            "text": "사람이 확인한 라벨만 쓴 기준 모델과 같은 분할에서 비교합니다."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b1k",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1j",
-            "marks": [],
-            "text": "경계 사례와 실제 사용 환경의 실패 사례를 따로 표본 점검합니다."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b1m",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1l",
-            "marks": [],
-            "text": "언제 도움이 되고, 언제 멈춰야 할까?"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1q",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l1o",
-            "_type": "link",
-            "href": "https://scikit-learn.org/stable/modules/semi_supervised.html",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1n",
-            "marks": [],
-            "text": "준지도학습은 라벨이 아주 적고 라벨 없는 데이터가 충분하며, 두 데이터가 같은 모집단에서 온 경우에 더 설득력 있는 후보입니다. 반대로 라벨 없는 데이터가 다른 시기·다른 장비·다른 사용자 집단에서 수집됐다면, 모델은 과제와 관계없는 차이를 배울 수 있습니다. 라벨 전파와 자기학습 모두 데이터 분포에 관한 가정을 필요로 한다는 점을 먼저 확인해야 합니다."
+            "text": "It must know that a "
           },
-          { "_type": "span", "_key": "s1p", "marks": ["l1o"], "text": "[2]" }
-        ]
-      },
-      {
-        "_type": "table",
-        "_key": "t1w",
-        "rows": [
-          {
-            "_type": "tableRow",
-            "_key": "r1r",
-            "cells": ["확인할 질문", "확인 방법", "경고 신호"]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r1s",
-            "cells": [
-              "라벨 없는 데이터가 같은 문제를 담는가?",
-              "수집 시점·출처·입력 형식을 비교",
-              "다른 서비스나 장비의 데이터가 섞임"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r1t",
-            "cells": [
-              "의사 라벨 오류가 늘지 않는가?",
-              "사람 검수 표본과 클래스별 오류 비교",
-              "특정 클래스의 오답이 반복됨"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r1u",
-            "cells": [
-              "실제로 이득이 있는가?",
-              "고정된 검증 세트에서 기준 모델과 비교",
-              "전체 점수만 오르고 중요한 오류는 악화"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r1v",
-            "cells": [
-              "최종 점수는 공정한가?",
-              "분할·임계값을 고정한 뒤 독립 테스트",
-              "테스트 결과를 보고 정책을 다시 바꿈"
-            ]
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b20",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1x",
-            "marks": [],
-            "text": "준지도학습은 라벨을 ‘자동으로 만들어 주는’ 기법이 아닙니다. "
-          },
-          {
-            "_type": "span",
-            "_key": "s1y",
-            "marks": ["strong"],
-            "text": "사람이 확인한 라벨을 기준으로 삼고, 라벨 없는 데이터가 주는 구조적 단서를 제한적으로 활용하며, 독립적인 검증으로 실제 개선을 확인하는 방법"
-          },
-          {
-            "_type": "span",
-            "_key": "s1z",
-            "marks": [],
-            "text": "입니다. 라벨 품질과 데이터의 일치 여부가 흔들리면, 더 많은 데이터가 오히려 더 큰 오류를 퍼뜨릴 수 있습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b22",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          { "_type": "span", "_key": "s21", "marks": [], "text": "확인한 자료" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b27",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l24",
-            "_type": "link",
-            "href": "https://developers.google.com/machine-learning/glossary",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s23",
-            "marks": [],
-            "text": "Google for Developers, “"
-          },
-          {
-            "_type": "span",
-            "_key": "s25",
-            "marks": ["l24"],
-            "text": "Machine Learning Glossary"
-          },
-          {
-            "_type": "span",
-            "_key": "s26",
-            "marks": [],
-            "text": "” — semi-supervised learning, self-training, self-supervised learning 정의."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2c",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l29",
-            "_type": "link",
-            "href": "https://scikit-learn.org/stable/modules/semi_supervised.html",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s28",
-            "marks": [],
-            "text": "scikit-learn, “"
-          },
-          {
-            "_type": "span",
-            "_key": "s2a",
-            "marks": ["l29"],
-            "text": "Semi-supervised learning"
-          },
-          {
-            "_type": "span",
-            "_key": "s2b",
-            "marks": [],
-            "text": "” — 자기학습의 선택 기준, 라벨 전파와 데이터 분포 가정."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2h",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l2e",
-            "_type": "link",
-            "href": "https://research.google/pubs/fixmatch-simplifying-semi-supervised-learning-with-consistency-and-confidence/",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2d",
-            "marks": [],
-            "text": "Google Research, “"
-          },
-          {
-            "_type": "span",
-            "_key": "s2f",
-            "marks": ["l2e"],
-            "text": "FixMatch: Simplifying Semi-Supervised Learning with Consistency and Confidence"
-          },
-          {
-            "_type": "span",
-            "_key": "s2g",
-            "marks": [],
-            "text": "” — 높은 신뢰도 예측만 의사 라벨로 유지하는 방법."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      }
-    ]
-  },
-  {
-    "_id": "knowledge-knowledge-k03-12",
-    "title": "자기지도학습이란 무엇인가",
-    "summary": "자기지도학습은 라벨 없는 데이터 안에서 학습 목표를 만들어 유용한 표현을 익히는 방법입니다. 대리 과제, 지도·비지도 학습과의 차이, 활용 예와 평가 기준을 살펴봅니다.",
-    "slug": "knowledge-k03-12",
-    "publishedAt": "2026-11-28T16:14:00.456Z",
-    "updatedAt": "2026-11-28T16:14:00Z",
-    "category": "Data & Machine Learning",
-    "categorySlug": "foundations-data-ml",
-    "layer": "foundations",
-    "tags": [],
-    "keywords": [
-      "자기지도학습",
-      "self-supervised learning",
-      "표현 학습",
-      "대리 과제",
-      "사전학습",
-      "파인튜닝"
-    ],
-    "thumbnail": {
-      "_type": "image",
-      "alt": "어두운 남색 서재의 책상과 황동 조명 옆에 데이터 연결망과 열린 노트가 놓인 자기지도학습 표지",
-      "caption": "자기지도학습은 데이터 안의 단서로 먼저 표현을 익히는 학습 방식입니다. · DECHIVE",
-      "asset": {
-        "_id": "9129684d7447b22b812102e88cec445dbf808f09-1672x941",
-        "url": "/media/9129684d7447b22b812102e88cec445dbf808f09-1672x941",
-        "metadata": {
-          "dimensions": {
-            "width": 1672,
-            "height": 941,
-            "aspectRatio": 1.7768331562167907
-          }
-        }
-      }
-    },
-    "bodyText": "자기지도학습(self-supervised learning)은 사람이 미리 붙인 정답 라벨이 없는 데이터에서, 학습에 쓸 목표를 데이터 자체로부터 만드는 방법입니다. 예를 들어 문장에서 일부 단어를 가리고 원래 단어를 맞히게 하거나, 이미지의 두 변형이 같은 원본에서 왔는지 구별하게 만들 수 있습니다. Google의 머신러닝 용어집은 이를 라벨 없는 예시로부터 대리 라벨을 만들어 지도 문제로 바꾸는 기법군으로 설명합니다.[1]\n\n핵심은 ‘정답이 전혀 없다’가 아닙니다. 사람이 매긴 ‘고양이’, ‘불량’ 같은 과제 라벨 대신, 데이터의 순서·일부·변형처럼 이미 들어 있는 구조를 정답 신호로 씁니다. 이 과정에서 모델은 이후 작업에 도움이 될 만한 표현(representation), 즉 데이터를 압축해 구별 가능한 특징으로 바꾸는 방식을 익힙니다.\n\n무엇을 스스로 지도할까?\n\n자기지도학습은 먼저 대리 과제(pretext task)를 정합니다. 대리 과제는 최종 제품의 목표와 같을 필요는 없지만, 데이터를 이해하는 데 필요한 단서를 배우게 해야 합니다. 언어에서는 가린 단어를 예측하거나 다음 토큰을 예측하는 일이 대표적입니다. BERT는 입력 토큰 일부를 가리고 이를 예측하는 방식과 문장 쌍 관계를 이용해 양방향 표현을 사전학습했습니다.[2]\n\n이미지에서는 한 장의 사진을 색·자르기 등으로 다르게 만든 두 뷰가 같은 원본임을 가깝게 표현하도록 학습할 수 있습니다. SimCLR 연구는 같은 이미지의 서로 다른 증강 뷰를 양성 쌍으로 두고, 다른 이미지와 구별하는 대조 학습 구성을 제시했습니다.[3] 중요한 점은 변형 뒤에도 과제에 필요한 의미가 보존되어야 한다는 것입니다.\n\n지도학습·비지도학습과의 차이\n\n지도학습은 입력과 사람이 정한 목표값의 대응을 직접 배웁니다. ‘이 메일은 스팸인가’처럼 최종 질문의 정답이 필요합니다. 비지도학습은 주로 라벨 없이 데이터의 구조나 군집을 찾는 넓은 범주입니다. 자기지도학습도 라벨 없는 데이터를 쓰지만, 예측하거나 비교할 명시적 학습 목표를 데이터에서 구성한다는 점이 특징입니다.[1]\n\n용어는 문맥에 따라 겹쳐 쓰이기도 합니다. 따라서 ‘자기지도라서 사람 라벨이 필요 없다’고 단정하기보다, 어느 단계에서 어떤 신호를 사용했는지 확인하는 편이 정확합니다. 사전학습 뒤 실제 업무에 맞추는 단계에서는 소량의 사람 라벨을 사용해 파인튜닝할 수 있습니다.\n\n대리 과제는 어떻게 만들어질까?\n\n문장 \"오늘은 맑은 날씨\"에서 ‘맑은’을 가려 두면 원문 속 단어가 목표가 됩니다. 이 목표는 사람이 별도로 작성한 분류표가 아니라 원문이 제공합니다. 모델은 단순히 빈칸 하나만 외우는 것이 아니라 앞뒤 문맥을 이용해 예측하면서 단어 사이의 관계를 담은 표현을 조정합니다.\n\n그 다음 표현은 분류·검색·유사도 비교처럼 별도의 과제에 활용할 수 있습니다. 다만 대리 과제를 풀었다고 곧바로 모든 실제 업무를 잘하는 것은 아닙니다. 사전학습에서 얻은 표현이 실제 업무의 입력, 사용자 집단, 오류 비용과 얼마나 맞는지는 별도로 측정해야 합니다.\n\n혼동하기 쉬운 세 가지\n\n자기지도학습을 자동 라벨링과 동일하게 보기도 합니다. 자동 라벨링은 기존 모델이나 규칙이 만든 라벨을 사용할 수 있지만, 자기지도학습의 전형적인 대리 목표는 원본의 일부·순서·변형 관계에서 바로 나옵니다. 또한 자기훈련(self-training)은 이미 라벨이 있는 일부 자료로 모델을 만든 뒤, 높은 확신의 예측을 새 라벨처럼 쓰는 별도 절차입니다.[1]\n\n성능은 어떻게 확인할까?\n\n평가는 사전학습 손실만으로 끝내지 않습니다. 대리 과제를 잘 맞혀도 실제 목적의 분류, 검색, 탐지에서 유용하지 않을 수 있기 때문입니다. 다음 기준을 함께 봅니다.\n\n사전학습에 쓰지 않은 독립 평가 자료에서 실제 과제 지표를 측정합니다.\n\n같은 데이터·모델 조건의 지도학습 기준선과 비교합니다.\n\n적은 라벨로 조정할 때와 충분한 라벨로 조정할 때를 나누어 봅니다.\n\n데이터 출처가 겹치지 않도록 분할하고, 유사한 원본이 학습과 평가에 함께 들어가는 누출을 점검합니다.\n\n전체 평균뿐 아니라 실제로 중요한 집단·상황별 오류를 확인합니다.\n\n자기지도학습은 라벨 작업을 마법처럼 없애는 기술이 아니라, 대량의 비라벨 데이터에서 재사용할 표현을 먼저 익히는 전략입니다. 좋은 대리 과제와 독립적인 실제 과제 평가는 함께 필요합니다. 결국 확인해야 할 질문은 하나입니다. 데이터 안의 단서로 배운 표현이, 아직 보지 못한 실제 문제에서도 도움이 되는가?\n\n확인한 자료\n\nGoogle for Developers, “Machine Learning Glossary: self-supervised learning” — 대리 라벨을 사용해 라벨 없는 예시를 학습 문제로 바꾸는 정의와 자기훈련의 구분.\n\nDevlin et al., “BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding” — 가린 언어 모델링을 포함한 BERT 사전학습 방법의 원 논문.\n\nChen et al., “A Simple Framework for Contrastive Learning of Visual Representations” — 같은 이미지의 증강 뷰를 이용한 대조 학습 방법의 원 논문. 구분 학습 신호의 출처 예시 지도학습 사람이 붙인 정답 리뷰의 긍정·부정 라벨 비지도학습 명시적 정답 없이 데이터 구조 탐색 비슷한 고객 묶기 자기지도학습 데이터에서 만든 대리 목표 가린 단어 맞히기",
-    "body": [
-      {
-        "_type": "block",
-        "_key": "b5",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l3",
-            "_type": "link",
-            "href": "https://developers.google.com/machine-learning/glossary#self-supervised-learning",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s0",
-            "marks": [],
-            "text": "자기지도학습(self-supervised learning)은 "
-          },
-          {
-            "_type": "span",
-            "_key": "s1",
-            "marks": ["strong"],
-            "text": "사람이 미리 붙인 정답 라벨이 없는 데이터에서, 학습에 쓸 목표를 데이터 자체로부터 만드는 방법"
-          },
-          {
-            "_type": "span",
-            "_key": "s2",
-            "marks": [],
-            "text": "입니다. 예를 들어 문장에서 일부 단어를 가리고 원래 단어를 맞히게 하거나, 이미지의 두 변형이 같은 원본에서 왔는지 구별하게 만들 수 있습니다. Google의 머신러닝 용어집은 이를 라벨 없는 예시로부터 대리 라벨을 만들어 지도 문제로 바꾸는 기법군으로 설명합니다."
-          },
-          { "_type": "span", "_key": "s4", "marks": ["l3"], "text": "[1]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b9",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s6",
-            "marks": [],
-            "text": "핵심은 ‘정답이 전혀 없다’가 아닙니다. 사람이 매긴 ‘고양이’, ‘불량’ 같은 과제 라벨 대신, 데이터의 순서·일부·변형처럼 이미 들어 있는 구조를 정답 신호로 씁니다. 이 과정에서 모델은 이후 작업에 도움이 될 만한 "
-          },
-          {
-            "_type": "span",
-            "_key": "s7",
-            "marks": ["strong"],
-            "text": "표현(representation)"
-          },
-          {
-            "_type": "span",
-            "_key": "s8",
-            "marks": [],
-            "text": ", 즉 데이터를 압축해 구별 가능한 특징으로 바꾸는 방식을 익힙니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bb",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sa",
-            "marks": [],
-            "text": "무엇을 스스로 지도할까?"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bf",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "ld",
-            "_type": "link",
-            "href": "https://arxiv.org/abs/1810.04805",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
           {
             "_type": "span",
             "_key": "sc",
-            "marks": [],
-            "text": "자기지도학습은 먼저 대리 과제(pretext task)를 정합니다. 대리 과제는 최종 제품의 목표와 같을 필요는 없지만, 데이터를 이해하는 데 필요한 단서를 배우게 해야 합니다. 언어에서는 가린 단어를 예측하거나 다음 토큰을 예측하는 일이 대표적입니다. BERT는 입력 토큰 일부를 가리고 이를 예측하는 방식과 문장 쌍 관계를 이용해 양방향 표현을 사전학습했습니다."
+            "marks": ["strong"],
+            "text": "verb"
           },
-          { "_type": "span", "_key": "se", "marks": ["ld"], "text": "[2]" }
-        ]
+          {
+            "_type": "span",
+            "_key": "sd",
+            "marks": [],
+            "text": " is missing. That is grammar."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bi",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sf",
+            "marks": [],
+            "text": "It must know what cats "
+          },
+          { "_type": "span", "_key": "sg", "marks": ["strong"], "text": "do" },
+          {
+            "_type": "span",
+            "_key": "sh",
+            "marks": [],
+            "text": " with milk. That is a little knowledge of the world."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
         "_key": "bk",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "lh",
-            "_type": "link",
-            "href": "https://proceedings.mlr.press/v119/chen20j.html",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
-          {
-            "_type": "span",
-            "_key": "sg",
-            "marks": [],
-            "text": "이미지에서는 한 장의 사진을 색·자르기 등으로 다르게 만든 두 뷰가 같은 원본임을 가깝게 표현하도록 학습할 수 있습니다. SimCLR 연구는 같은 이미지의 서로 다른 증강 뷰를 양성 쌍으로 두고, 다른 이미지와 구별하는 대조 학습 구성을 제시했습니다."
-          },
-          { "_type": "span", "_key": "si", "marks": ["lh"], "text": "[3]" },
           {
             "_type": "span",
             "_key": "sj",
             "marks": [],
-            "text": " 중요한 점은 변형 뒤에도 과제에 필요한 의미가 보존되어야 한다는 것입니다."
+            "text": "Nobody teaches these things. The AI learns them because they help with the game. After billions of such games, it knows a lot about language."
           }
         ]
       },
@@ -81298,259 +81496,225 @@
             "_type": "span",
             "_key": "sl",
             "marks": [],
-            "text": "지도학습·비지도학습과의 차이"
+            "text": "Why is this so important?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "bs",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "lq",
-            "_type": "link",
-            "href": "https://developers.google.com/machine-learning/glossary#self-supervised-learning",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sn",
-            "marks": [],
-            "text": "지도학습은 입력과 사람이 정한 목표값의 대응을 직접 배웁니다. ‘이 메일은 스팸인가’처럼 최종 질문의 정답이 필요합니다. 비지도학습은 주로 라벨 없이 데이터의 구조나 군집을 찾는 넓은 범주입니다. 자기지도학습도 라벨 없는 데이터를 쓰지만, "
-          },
-          {
-            "_type": "span",
-            "_key": "so",
-            "marks": ["strong"],
-            "text": "예측하거나 비교할 명시적 학습 목표를 데이터에서 구성한다"
-          },
-          {
-            "_type": "span",
-            "_key": "sp",
-            "marks": [],
-            "text": "는 점이 특징입니다."
-          },
-          { "_type": "span", "_key": "sr", "marks": ["lq"], "text": "[1]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bu",
+        "_key": "bo",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "st",
+            "_key": "sn",
             "marks": [],
-            "text": "용어는 문맥에 따라 겹쳐 쓰이기도 합니다. 따라서 ‘자기지도라서 사람 라벨이 필요 없다’고 단정하기보다, 어느 단계에서 어떤 신호를 사용했는지 확인하는 편이 정확합니다. 사전학습 뒤 실제 업무에 맞추는 단계에서는 소량의 사람 라벨을 사용해 파인튜닝할 수 있습니다."
+            "text": "Because answers from people are slow and expensive. Text, photos and sound are already there."
           }
         ]
       },
       {
         "_type": "block",
         "_key": "bw",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sv",
-            "marks": [],
-            "text": "대리 과제는 어떻게 만들어질까?"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "by",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sx",
-            "marks": [],
-            "text": "문장 \"오늘은 맑은 날씨\"에서 ‘맑은’을 가려 두면 원문 속 단어가 목표가 됩니다. 이 목표는 사람이 별도로 작성한 분류표가 아니라 원문이 제공합니다. 모델은 단순히 빈칸 하나만 외우는 것이 아니라 앞뒤 문맥을 이용해 예측하면서 단어 사이의 관계를 담은 표현을 조정합니다."
-          }
-        ]
-      },
-      {
-        "_type": "bodyImage",
-        "_key": "iz",
-        "alt": "라벨 없는 데이터가 가린 단어 맞히기 대리 과제를 거쳐 재사용 가능한 표현 학습으로 이어지는 흐름도",
-        "caption": "사람이 붙인 정답 대신 데이터 안에서 만든 대리 과제로 표현을 학습합니다. · DECHIVE",
-        "asset": {
-          "_id": "f189c314e7d1f69463eaaec92b2eacdb54d49ba8-1672x941",
-          "url": "/media/f189c314e7d1f69463eaaec92b2eacdb54d49ba8-1672x941",
-          "metadata": {
-            "dimensions": {
-              "width": 1672,
-              "height": 941,
-              "aspectRatio": 1.7768331562167907
-            }
-          }
-        }
-      },
-      {
-        "_type": "block",
-        "_key": "b11",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s10",
-            "marks": [],
-            "text": "그 다음 표현은 분류·검색·유사도 비교처럼 별도의 과제에 활용할 수 있습니다. 다만 대리 과제를 풀었다고 곧바로 모든 실제 업무를 잘하는 것은 아닙니다. 사전학습에서 얻은 표현이 실제 업무의 입력, 사용자 집단, 오류 비용과 얼마나 맞는지는 별도로 측정해야 합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b13",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s12",
-            "marks": [],
-            "text": "혼동하기 쉬운 세 가지"
-          }
-        ]
-      },
-      {
-        "_type": "table",
-        "_key": "t18",
-        "rows": [
-          {
-            "_type": "tableRow",
-            "_key": "r14",
-            "cells": ["구분", "학습 신호의 출처", "예시"]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r15",
-            "cells": ["지도학습", "사람이 붙인 정답", "리뷰의 긍정·부정 라벨"]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r16",
-            "cells": [
-              "비지도학습",
-              "명시적 정답 없이 데이터 구조 탐색",
-              "비슷한 고객 묶기"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r17",
-            "cells": [
-              "자기지도학습",
-              "데이터에서 만든 대리 목표",
-              "가린 단어 맞히기"
-            ]
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1c",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l1a",
+            "_key": "lu",
             "_type": "link",
-            "href": "https://developers.google.com/machine-learning/glossary#self-supervised-learning",
+            "href": "https://arxiv.org/abs/2006.11477",
             "openInNewTab": true
           }
         ],
         "children": [
           {
             "_type": "span",
-            "_key": "s19",
+            "_key": "sp",
             "marks": [],
-            "text": "자기지도학습을 자동 라벨링과 동일하게 보기도 합니다. 자동 라벨링은 기존 모델이나 규칙이 만든 라벨을 사용할 수 있지만, 자기지도학습의 전형적인 대리 목표는 원본의 일부·순서·변형 관계에서 바로 나옵니다. 또한 자기훈련(self-training)은 이미 라벨이 있는 일부 자료로 모델을 만든 뒤, 높은 확신의 예측을 새 라벨처럼 쓰는 별도 절차입니다."
+            "text": "One example shows the difference. An AI for speech first listened to "
           },
-          { "_type": "span", "_key": "s1b", "marks": ["l1a"], "text": "[1]" }
+          {
+            "_type": "span",
+            "_key": "sq",
+            "marks": ["strong"],
+            "text": "53,000 hours"
+          },
+          {
+            "_type": "span",
+            "_key": "sr",
+            "marks": [],
+            "text": " of sound without any text. Then it needed only "
+          },
+          {
+            "_type": "span",
+            "_key": "ss",
+            "marks": ["strong"],
+            "text": "ten minutes"
+          },
+          {
+            "_type": "span",
+            "_key": "st",
+            "marks": [],
+            "text": " of sound with text to write down what people say. About 5 of 100 words were wrong in clear recordings."
+          },
+          { "_type": "span", "_key": "sv", "marks": ["lu"], "text": "[1]" }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1e",
+        "_key": "by",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1d",
+            "_key": "sx",
             "marks": [],
-            "text": "성능은 어떻게 확인할까?"
+            "text": "Does it work only with words?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1g",
+        "_key": "b10",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1f",
+            "_key": "sz",
             "marks": [],
-            "text": "평가는 사전학습 손실만으로 끝내지 않습니다. 대리 과제를 잘 맞혀도 실제 목적의 분류, 검색, 탐지에서 유용하지 않을 수 있기 때문입니다. 다음 기준을 함께 봅니다."
+            "text": "No. You can play the game with almost everything."
+          }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t17",
+        "rows": [
+          { "_type": "tableRow", "_key": "r11", "cells": ["Data", "The game"] },
+          {
+            "_type": "tableRow",
+            "_key": "r12",
+            "cells": [
+              "Text",
+              "Guess the **next** word. This is how GPT models learn"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r13",
+            "cells": [
+              "Text",
+              "Guess a **hidden** word in the middle. *BERT* learned this way in 2018[[2]](https://arxiv.org/abs/1810.04805)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r14",
+            "cells": [
+              "Photos",
+              "Hide **75%** of the picture and paint the rest[[3]](https://arxiv.org/abs/2111.06377)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r15",
+            "cells": ["Photos", "Are these two pieces from the same picture?"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r16",
+            "cells": ["Sound", "Guess the missing part"]
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1i",
+        "_key": "b19",
         "style": "normal",
         "markDefs": [],
         "children": [
+          {
+            "_type": "span",
+            "_key": "s18",
+            "marks": [],
+            "text": "Why hide so much of a photo? If you hide only a little, the AI just copies the colour from next to it. That is too easy, and it learns nothing."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1b",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1a",
+            "marks": [],
+            "text": "What happens after the game?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1f",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1c",
+            "marks": [],
+            "text": "You do not need an AI that only fills gaps. The game is the "
+          },
+          {
+            "_type": "span",
+            "_key": "s1d",
+            "marks": ["strong"],
+            "text": "school"
+          },
+          {
+            "_type": "span",
+            "_key": "s1e",
+            "marks": [],
+            "text": ". After school comes the job:"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1l",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1i",
+            "_type": "link",
+            "href": "https://dechive.dev/knowledge/what-is-pre-training-in-ai",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1g",
+            "marks": ["strong"],
+            "text": "Learn alone"
+          },
           {
             "_type": "span",
             "_key": "s1h",
             "marks": [],
-            "text": "사전학습에 쓰지 않은 독립 평가 자료에서 실제 과제 지표를 측정합니다."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b1k",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+            "text": " from very much data. This is called "
+          },
           {
             "_type": "span",
             "_key": "s1j",
-            "marks": [],
-            "text": "같은 데이터·모델 조건의 지도학습 기준선과 비교합니다."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b1m",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1l",
-            "marks": [],
-            "text": "적은 라벨로 조정할 때와 충분한 라벨로 조정할 때를 나누어 봅니다."
-          }
+            "marks": ["l1i"],
+            "text": "pre-training"
+          },
+          { "_type": "span", "_key": "s1k", "marks": [], "text": "." }
         ],
         "listItem": "number",
         "level": 1
@@ -81563,9 +81727,15 @@
         "children": [
           {
             "_type": "span",
+            "_key": "s1m",
+            "marks": ["strong"],
+            "text": "Learn the job"
+          },
+          {
+            "_type": "span",
             "_key": "s1n",
             "marks": [],
-            "text": "데이터 출처가 겹치지 않도록 분할하고, 유사한 원본이 학습과 평가에 함께 들어가는 누출을 점검합니다."
+            "text": " from few examples with right answers, such as \"this review is good\"."
           }
         ],
         "listItem": "number",
@@ -81581,83 +81751,318 @@
             "_type": "span",
             "_key": "s1p",
             "marks": [],
-            "text": "전체 평균뿐 아니라 실제로 중요한 집단·상황별 오류를 확인합니다."
+            "text": "The second step is now short, because the AI already knows the language."
           }
-        ],
-        "listItem": "number",
-        "level": 1
+        ]
       },
       {
         "_type": "block",
-        "_key": "b1t",
-        "style": "normal",
+        "_key": "b1s",
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s1r",
             "marks": [],
-            "text": "자기지도학습은 라벨 작업을 마법처럼 없애는 기술이 아니라, 대량의 비라벨 데이터에서 재사용할 표현을 먼저 익히는 전략입니다. 좋은 대리 과제와 독립적인 실제 과제 평가는 함께 필요합니다. 결국 확인해야 할 질문은 하나입니다. "
-          },
-          {
-            "_type": "span",
-            "_key": "s1s",
-            "marks": ["strong"],
-            "text": "데이터 안의 단서로 배운 표현이, 아직 보지 못한 실제 문제에서도 도움이 되는가?"
+            "text": "Is it the same as unsupervised learning?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1v",
-        "style": "h2",
+        "_key": "b1u",
+        "style": "normal",
         "markDefs": [],
         "children": [
-          { "_type": "span", "_key": "s1u", "marks": [], "text": "확인한 자료" }
+          {
+            "_type": "span",
+            "_key": "s1t",
+            "marks": [],
+            "text": "People use the words in different ways. The simple difference:"
+          }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t1z",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r1v",
+            "cells": ["| Is there a right answer?", "Who gives it?"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1w",
+            "cells": ["Supervised", "Yes", "A person"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1x",
+            "cells": ["**Self-supervised**", "Yes", "**The data itself**"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1y",
+            "cells": [
+              "Unsupervised, such as [clustering](https://dechive.dev/knowledge/knowledge-k03-21)",
+              "No",
+              "Nobody"
+            ]
+          }
         ]
       },
       {
         "_type": "block",
-        "_key": "b20",
+        "_key": "b24",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l1x",
+            "_key": "l21",
             "_type": "link",
-            "href": "https://developers.google.com/machine-learning/glossary#self-supervised-learning",
+            "href": "https://dechive.dev/knowledge/knowledge-k03-13",
             "openInNewTab": true
           }
         ],
         "children": [
           {
             "_type": "span",
-            "_key": "s1w",
+            "_key": "s20",
             "marks": [],
-            "text": "Google for Developers, “"
+            "text": "There is also "
           },
           {
             "_type": "span",
-            "_key": "s1y",
-            "marks": ["l1x"],
-            "text": "Machine Learning Glossary: self-supervised learning"
+            "_key": "s22",
+            "marks": ["l21"],
+            "text": "semi-supervised learning"
           },
           {
             "_type": "span",
-            "_key": "s1z",
+            "_key": "s23",
             "marks": [],
-            "text": "” — 대리 라벨을 사용해 라벨 없는 예시를 학습 문제로 바꾸는 정의와 자기훈련의 구분."
+            "text": ": a few answers from people and many examples without."
           }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b26",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s25",
+            "marks": [],
+            "text": "What does it not learn?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b29",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s27",
+            "marks": ["strong"],
+            "text": "What is true."
+          },
+          {
+            "_type": "span",
+            "_key": "s28",
+            "marks": [],
+            "text": " The game asks: \"What stood in this text?\" It does not ask: \"Is it right?\" If many texts have the same mistake, the AI learns the mistake."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2c",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2a",
+            "marks": ["strong"],
+            "text": "What is fair."
+          },
+          {
+            "_type": "span",
+            "_key": "s2b",
+            "marks": [],
+            "text": " It also learns the prejudices in the texts."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2i",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2f",
+            "_type": "link",
+            "href": "https://dechive.dev/knowledge/knowledge-k03-14",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2d",
+            "marks": ["strong"],
+            "text": "What you want."
+          },
+          {
+            "_type": "span",
+            "_key": "s2e",
+            "marks": [],
+            "text": " An AI after step 1 can continue a text, but it is not a polite helper. This comes later, for example with "
+          },
+          {
+            "_type": "span",
+            "_key": "s2g",
+            "marks": ["l2f"],
+            "text": "points from people"
+          },
+          { "_type": "span", "_key": "s2h", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2k",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2j",
+            "marks": ["strong"],
+            "text": "What nobody wrote down."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2m",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2l",
+            "marks": [],
+            "text": "And \"no answers from people\" does not mean \"no people\". Somebody wrote all these texts and took all these photos. Whether AI companies may use them is a question for courts in many countries."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2o",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2n",
+            "marks": [],
+            "text": "Try it yourself"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2q",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2p",
+            "marks": [],
+            "text": "Take a page of a book and cover one word in each line with your finger. Guess it. You will see: small words are easy, names are almost impossible."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2s",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2r",
+            "marks": [],
+            "text": "This is a good picture of AI too. It is strong where many texts agree, and weak with a name that it saw only once."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2u",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2t",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2z",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2w",
+            "_type": "link",
+            "href": "https://arxiv.org/abs/2006.11477",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2v",
+            "marks": [],
+            "text": "Baevski and others, "
+          },
+          {
+            "_type": "span",
+            "_key": "s2x",
+            "marks": ["l2w"],
+            "text": "wav2vec 2.0"
+          },
+          { "_type": "span", "_key": "s2y", "marks": [], "text": " (2020)" }
         ],
         "listItem": "number",
         "level": 1
       },
       {
         "_type": "block",
-        "_key": "b25",
+        "_key": "b34",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l22",
+            "_key": "l31",
             "_type": "link",
             "href": "https://arxiv.org/abs/1810.04805",
             "openInNewTab": true
@@ -81666,60 +82071,59 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s21",
+            "_key": "s30",
             "marks": [],
-            "text": "Devlin et al., “"
+            "text": "Devlin and others, "
           },
-          {
-            "_type": "span",
-            "_key": "s23",
-            "marks": ["l22"],
-            "text": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding"
-          },
-          {
-            "_type": "span",
-            "_key": "s24",
-            "marks": [],
-            "text": "” — 가린 언어 모델링을 포함한 BERT 사전학습 방법의 원 논문."
-          }
+          { "_type": "span", "_key": "s32", "marks": ["l31"], "text": "BERT" },
+          { "_type": "span", "_key": "s33", "marks": [], "text": " (2018)" }
         ],
         "listItem": "number",
         "level": 1
       },
       {
         "_type": "block",
-        "_key": "b2a",
+        "_key": "b39",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l27",
+            "_key": "l36",
             "_type": "link",
-            "href": "https://proceedings.mlr.press/v119/chen20j.html",
+            "href": "https://arxiv.org/abs/2111.06377",
             "openInNewTab": true
           }
         ],
         "children": [
           {
             "_type": "span",
-            "_key": "s26",
+            "_key": "s35",
             "marks": [],
-            "text": "Chen et al., “"
+            "text": "He and others, "
           },
           {
             "_type": "span",
-            "_key": "s28",
-            "marks": ["l27"],
-            "text": "A Simple Framework for Contrastive Learning of Visual Representations"
+            "_key": "s37",
+            "marks": ["l36"],
+            "text": "Masked autoencoders are scalable vision learners"
           },
-          {
-            "_type": "span",
-            "_key": "s29",
-            "marks": [],
-            "text": "” — 같은 이미지의 증강 뷰를 이용한 대조 학습 방법의 원 논문."
-          }
+          { "_type": "span", "_key": "s38", "marks": [], "text": " (2021)" }
         ],
         "listItem": "number",
         "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3b",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3a",
+            "marks": [],
+            "text": "All sources were checked on December 22, 2026."
+          }
+        ]
       }
     ]
   },
