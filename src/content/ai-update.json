@@ -1,5 +1,2701 @@
 [
   {
+    "_id": "ai-update-claude-opus-sonnet-5-6-api-breaking-changes",
+    "title": "Claude Opus 5.6 and Sonnet 5.6 launch; code for 5.5 can break",
+    "summary": "Anthropic's Claude Opus 5.6 ($4/$20 per million tokens) and Sonnet 5.6 ($2/$10) are out, and code written for the 5.5 models can break. See who is affected and what to fix before you switch.",
+    "slug": "claude-opus-sonnet-5-6-api-breaking-changes",
+    "publishedAt": "2026-12-22T03:00:00.000Z",
+    "updatedAt": "2026-12-22T17:07:01+09:00",
+    "thumbnail": {
+      "_type": "image",
+      "alt": "Claude changelog page titled Claude Opus 5.6 and Claude Sonnet 5.6, marked Generally available and dated Dec 21, 2026, with a green and blue banner naming the two models",
+      "caption": "Source: Anthropic official Claude changelog (screenshot)",
+      "asset": {
+        "_id": "80ee42d5e09ab4e9403ce79688bd1b9620c8b24a-1672x941",
+        "url": "/media/80ee42d5e09ab4e9403ce79688bd1b9620c8b24a-1672x941",
+        "metadata": {
+          "dimensions": {
+            "width": 1672,
+            "height": 941,
+            "aspectRatio": 1.7768331562167907
+          }
+        }
+      }
+    },
+    "bodyText": "Dates and scope\n\nAnnounced: December 21, 2026 (Claude Platform release notes and the Claude changelog)\n\nRecorded by DECHIVE: December 22, 2026, 12:00 KST\n\nAvailability: the Claude API, Amazon Bedrock (bedrock-runtime), Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed and Google managed), and Claude in Microsoft Foundry [1]. Also GitHub Copilot, with a gradual rollout [10].\n\nWhat was announced?\n\nOn December 21, 2026, Anthropic launched Claude Opus 5.6 (claude-opus-5-6) and Claude Sonnet 5.6 (claude-sonnet-5-6) [1].\n\nPrices are in US dollars per 1 million tokens (MTok) [1]. Anthropic's changelog says the new models are priced the same as the 5.5 models [2].\n\nThe same release notes warn that code written for Claude Opus 5.5 or Claude Sonnet 5.5 can break on the 5.6 models [1]. The rest of this article is about those changes.\n\nWhat can break when I move from 5.5?\n\nSources for the rows: [1], [3], [5], [7], [9].\n\nDoes Claude Opus 5.6 keep my data?\n\nClaude Opus 5.6 requires 30-day data retention unless your organization is eligible to use it with zero data retention (ZDR) [1].\n\nAnthropic's Opus 5.6 migration guide explains what this means for each kind of account [4]:\n\nOn the Claude API, a request that does not meet the requirement returns a 400 error [4].\n\nIf your Legacy ZDR does not cover Opus 5.6, the guide says to turn on 30-day retention for one workspace and call the model from there. The setting applies to the whole workspace. So keep work that needs Legacy ZDR in another workspace [4].\n\nThe rule also applies on cloud platforms:\n\nAmazon Bedrock: retention that your account already turned on for another model can also apply to Opus 5.6 [4].\n\nClaude Models on Google Cloud (Google managed): requests return a 403 error until you turn on data sharing. Projects approved to use the model with ZDR are exempt [4].\n\nGitHub Copilot: Claude Opus 5.6 is off by default in organizations that are not eligible for ZDR. An admin must review the data retention notice and turn on the Opus 5.6 policy. GitHub says Anthropic keeps prompts and outputs so its safety classifiers can work, and does not use them to train its models [10].\n\nCan I turn thinking off on Claude Sonnet 5.6?\n\nNo. On Claude Sonnet 5.6, thinking is always on [5]. Anthropic calls this \"a breaking change from Claude Sonnet 5.5\" [5].\n\nA request that sets thinking.type to disabled or between_tools returns a 400 invalid_request_error [6].\n\nThe fix: omit thinking, or set its type to adaptive. Then Claude decides how much to think [6].\n\nTo think less, set output_config.effort to a lower level. Thinking is billed as output tokens [5].\n\nThe default effort also changes. On Sonnet 5.6 it is medium. Sonnet 5.5 used high. If you relied on high, Anthropic says to test several levels and set one explicitly [1]. The Opus 5.6 guide says Opus 5.6 also defaults to medium [4].\n\nClaude Code users: Claude Code v2.1.354 gives an error if CLAUDE_CODE_EXTRA_BODY sets thinking to disabled or between_tools on Sonnet 5.6. Its notes say to drop that setting, or pin Sonnet 5.5 [11].\n\nWhat changed in structured outputs?\n\nOn Claude Opus 5.6 and Claude Sonnet 5.6, \"the API no longer guarantees that a response matches your schema\" [7]. This covers JSON outputs and strict tool use [7].\n\nWhen the output never matches your schema, the response can stop with the new stop reason schema_enforcement_failed [1]. The release notes tie this to \"models later than Claude 5.5\" [1].\n\nPoints to plan for:\n\nStatus code: on the Claude API, schema_enforcement_failed comes with a 200 status. Amazon Bedrock reports a 400 error instead, or an error event when you stream [4]. So a check for errors alone will not catch it.\n\nUse output only at the right stop: use JSON only at end_turn, and run tool calls only at tool_use [4].\n\nRetry with a limit: discard the bad output and retry a limited number of times [4].\n\nUpdate your SDK before you switch [1].\n\nRead the last text block. An earlier block can hold unfinished JSON [4].\n\nLeave room in max_tokens: about twice the output you expect, including thinking [8].\n\nMissing values: Claude might make up a value. Keep the property required and allow null [8].\n\nSchema keywords: most keywords that are not part of JSON Schema, such as OpenAPI's nullable, now return a 400 error [8].\n\nBilling: you are billed for a response that stops with schema_enforcement_failed [8].\n\nWhy does my thinking display look frozen?\n\nOn Claude Opus 5.6 and Claude Sonnet 5.6, each thinking summary \"now arrives all at once\" [9]. It arrives when its thinking block finishes. Response text still streams. Earlier models do not change [9].\n\nIf your app streams thinking summaries to show progress, add another progress indicator [1]. Anthropic's changelog names a streamed token count (beta) [9]. The release notes also announce thinking titles in beta: short status lines that can replace the thinking summary on a streaming request [1].\n\nIs there anything else that can break?\n\nYes. On both models, code can break if it edits a conversation's system prompt, tools, or earlier messages [1]. On Opus 5.6, conversations need to be append-only when you send thinking blocks back. A request that fails this check returns a \"bound to a different conversation\" 400 error by default [4].\n\nThe Sonnet 5.6 guide also lists the request rules that Sonnet 5.6 checks. The rules: use tool_choice of auto or none, omit temperature, top_p and top_k, and do not end with a prefilled assistant turn [6]. For a full list, Anthropic points to the migration checklists for Opus 5.6 and Sonnet 5.6 [1].\n\nWhere can I use the new models?\n\nWhat the official sources don't say\n\nWhether Claude Sonnet 5.6 has the same 30-day data retention rule as Opus 5.6. The release notes state the rule only for Opus 5.6.\n\nWhen Opus 5.6 and Sonnet 5.6 will reach Amazon Bedrock's Mantle endpoint.\n\nWhen the GitHub Copilot rollout will finish. GitHub says only that it \"will be gradual.\"\n\nHow often schema_enforcement_failed happens in practice. We found no rate or number.\n\nWhen Claude Opus 5.5 and Claude Sonnet 5.5 will be retired. We did not check the deprecations page for this article. Before\n\nOn the 5.5 models, structured outputs were enforced so that the response matched your schema. Sonnet 5.5 let you set thinking to between_tools, and its default effort was high. Thinking summaries streamed.\n\nNow\n\nOn Opus 5.6 and Sonnet 5.6, a schema match is not guaranteed and a new stop reason can appear. Sonnet 5.6 always thinks, with medium effort by default. Opus 5.6 needs 30-day data retention unless you are eligible for ZDR. Thinking summaries arrive all at once. The price per token is the same as for 5.5.\n\nWhat it means — DECHIVE's read\n\nThe price is the same, so the cost of this move is mostly engineering time, not tokens. The quiet risk is structured outputs. On the Claude API, schema_enforcement_failed comes with a 200 status, so code that only checks for errors may pass bad or empty JSON along.\n\nData retention may be the slowest part. For teams on Legacy ZDR, the next step may be a legal or admin question, not a code change.\n\nA careful order may be: check data retention, handle the new stop reason, then test effort levels on real requests. Use case A — You parse JSON from Claude in production\n\nWho it's for: developers who use structured outputs or strict tools.\n\nHow to start: add a branch for stop_reason: \"schema_enforcement_failed\" and for Bedrock's 400 error. Retry a limited number of times. Update your SDK.\n\nWatch out: you pay for failed responses. Log how often they happen before you move all traffic.\n\nUse case B — Your company uses zero data retention\n\nWho it's for: security, legal and platform admins.\n\nHow to start: find out if your ZDR is Enterprise Frontier Safeguards ZDR or Legacy ZDR. If it is Legacy, ask whether it covers Opus 5.6.\n\nWatch out: retention turns on for the whole workspace. Keep ZDR work in a different workspace.\n\nUse case C — Your app shows Claude \"thinking\" live\n\nWho it's for: teams with chat or agent apps.\n\nHow to start: test a long request on Sonnet 5.6 and see how long the screen stays still. Add a progress indicator, such as a token count or thinking titles.\n\nWatch out: thinking is always on in Sonnet 5.6, so short requests may also take longer. Try low or medium effort and compare.\n\nSources checked\n\nAnthropic, \"Claude Platform release notes\" — December 21, 2026 entries: model IDs, prices, platforms, 30-day retention for Opus 5.6, Sonnet 5.6 thinking and medium effort, code that can break, schema_enforcement_failed, SDK update, thinking titles beta.\n\nAnthropic, \"Claude Opus 5.6 and Claude Sonnet 5.6\" (Claude changelog) — launch date, same price as 5.5 models.\n\nAnthropic, \"Claude Opus 5.6 requires data retention by default\" — retention by default, also through cloud providers.\n\nAnthropic, \"Claude Opus 5.6 migration guide\" — retention table, 400 and 403 errors, workspace setting, append-only conversations, stop reason handling, Bedrock 400 error, effort default.\n\nAnthropic, \"Thinking is always on in Claude Sonnet 5.6\" — breaking change from Sonnet 5.5, adaptive, thinking billed as output tokens.\n\nAnthropic, \"Claude Sonnet 5.6 migration guide\" — 400 invalid_request_error for disabled and between_tools, request rules.\n\nAnthropic, \"Structured outputs change on Claude Opus 5.6 and Claude Sonnet 5.6\" — no schema guarantee, covers JSON outputs and strict tools.\n\nAnthropic, \"Structured outputs on later models\" — max_tokens room, missing values, schema keywords, billing.\n\nAnthropic, \"Thinking summaries no longer stream on Claude Opus 5.6 and Claude Sonnet 5.6\" — summaries arrive all at once, text still streams, streamed token count (beta).\n\nGitHub, \"Claude Opus 5.6 and Claude Sonnet 5.6 in GitHub Copilot\" — plans, gradual rollout, Opus 5.6 off by default without ZDR eligibility.\n\nAnthropic, \"Claude Code v2.1.354\" — default models, 1M context, CLAUDE_CODE_EXTRA_BODY error, Mantle not yet supported.",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "b1",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s0",
+            "marks": [],
+            "text": "Dates and scope"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2",
+            "marks": [],
+            "text": "Announced: December 21, 2026 (Claude Platform release notes and the Claude changelog)"
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4",
+            "marks": [],
+            "text": "Recorded by DECHIVE: December 22, 2026, 12:00 KST"
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bf",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l9",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/release-notes/overview",
+            "openInNewTab": true
+          },
+          {
+            "_key": "lc",
+            "_type": "link",
+            "href": "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6",
+            "marks": [],
+            "text": "Availability: the Claude API, Amazon Bedrock ("
+          },
+          {
+            "_type": "span",
+            "_key": "s7",
+            "marks": ["code"],
+            "text": "bedrock-runtime"
+          },
+          {
+            "_type": "span",
+            "_key": "s8",
+            "marks": [],
+            "text": "), Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed and Google managed), and Claude in Microsoft Foundry "
+          },
+          { "_type": "span", "_key": "sa", "marks": ["l9"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "sb",
+            "marks": [],
+            "text": ". Also GitHub Copilot, with a gradual rollout "
+          },
+          { "_type": "span", "_key": "sd", "marks": ["lc"], "text": "[10]" },
+          { "_type": "span", "_key": "se", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bh",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sg",
+            "marks": [],
+            "text": "What was announced?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bq",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "ln",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/release-notes/overview",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "si",
+            "marks": [],
+            "text": "On December 21, 2026, Anthropic launched Claude Opus 5.6 ("
+          },
+          {
+            "_type": "span",
+            "_key": "sj",
+            "marks": ["code"],
+            "text": "claude-opus-5-6"
+          },
+          {
+            "_type": "span",
+            "_key": "sk",
+            "marks": [],
+            "text": ") and Claude Sonnet 5.6 ("
+          },
+          {
+            "_type": "span",
+            "_key": "sl",
+            "marks": ["code"],
+            "text": "claude-sonnet-5-6"
+          },
+          { "_type": "span", "_key": "sm", "marks": [], "text": ") " },
+          { "_type": "span", "_key": "so", "marks": ["ln"], "text": "[1]" },
+          { "_type": "span", "_key": "sp", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "tu",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "rr",
+            "cells": [
+              "Model",
+              "Built for (Anthropic's words)",
+              "Input",
+              "Output"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rs",
+            "cells": [
+              "Claude Opus 5.6",
+              "\"long-running agentic coding and knowledge work\"",
+              "$4",
+              "$20"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rt",
+            "cells": [
+              "Claude Sonnet 5.6",
+              "\"well-scoped coding, agent, and enterprise workloads\"",
+              "$2",
+              "$10"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b12",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lw",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/release-notes/overview",
+            "openInNewTab": true
+          },
+          {
+            "_key": "lz",
+            "_type": "link",
+            "href": "https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sv",
+            "marks": [],
+            "text": "Prices are in US dollars per 1 million tokens (MTok) "
+          },
+          { "_type": "span", "_key": "sx", "marks": ["lw"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "sy",
+            "marks": [],
+            "text": ". Anthropic's changelog says the new models are priced the same as the 5.5 models "
+          },
+          { "_type": "span", "_key": "s10", "marks": ["lz"], "text": "[2]" },
+          { "_type": "span", "_key": "s11", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b17",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l14",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/release-notes/overview",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s13",
+            "marks": [],
+            "text": "The same release notes warn that code written for Claude Opus 5.5 or Claude Sonnet 5.5 can break on the 5.6 models "
+          },
+          { "_type": "span", "_key": "s15", "marks": ["l14"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s16",
+            "marks": [],
+            "text": ". The rest of this article is about those changes."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b19",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s18",
+            "marks": [],
+            "text": "What can break when I move from 5.5?"
+          }
+        ]
+      },
+      {
+        "_type": "relatedImage",
+        "_key": "i1a",
+        "alt": "Table with three columns: change, who is affected, what to fix. Row 1: Opus 5.6 needs 30-day data retention; affects teams on zero data retention (ZDR) or cloud platforms; check eligibility or turn retention on. Row 2: Sonnet 5.6 thinking is always on; affects requests that turn thinking off; use adaptive thinking and set effort. Row 3: structured outputs no longer guarantee a schema match; affects apps that use JSON outputs or strict tools; check the stop reason before using output. Row 4: new stop reason schema_enforcement_failed; affects any code that reads stop_reason; handle it, retry a few times, update the SDK. Row 5: thinking summaries no longer stream; affects apps that show thinking live; show progress another way.",
+        "caption": "Five changes in Claude Opus 5.6 and Sonnet 5.6, who they affect, and the first thing to fix. Information: Anthropic · DECHIVE",
+        "asset": {
+          "_id": "cfd07ecec714ba18615e45aad5bbe541c15594a3-1672x941",
+          "url": "/media/cfd07ecec714ba18615e45aad5bbe541c15594a3-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
+        "_type": "table",
+        "_key": "t1h",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r1b",
+            "cells": ["Change", "Model", "Who is affected", "What to fix"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1c",
+            "cells": [
+              "30-day data retention by default",
+              "Opus 5.6",
+              "Organizations on zero data retention (ZDR), and cloud platform users",
+              "Check if you can keep ZDR; if not, turn on retention in a separate workspace"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1d",
+            "cells": [
+              "Thinking is always on",
+              "Sonnet 5.6",
+              "Requests that set thinking to `disabled` or `between_tools`",
+              "Use `adaptive` thinking and set `output_config.effort`"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1e",
+            "cells": [
+              "Structured outputs no longer guarantee a schema match",
+              "Opus 5.6 and Sonnet 5.6",
+              "Apps with JSON outputs or strict tool use",
+              "Use output only at the right stop reason"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1f",
+            "cells": [
+              "New stop reason `schema_enforcement_failed`",
+              "Models later than Claude 5.5",
+              "Code that reads `stop_reason`",
+              "Handle it, retry a limited number of times, update your SDK"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1g",
+            "cells": [
+              "Thinking summaries no longer stream",
+              "Opus 5.6 and Sonnet 5.6",
+              "Apps that show thinking live",
+              "Show progress another way"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1y",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1j",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/release-notes/overview",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l1m",
+            "_type": "link",
+            "href": "https://claude.com/changelog/claude-opus-5-6-data-retention",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l1p",
+            "_type": "link",
+            "href": "https://claude.com/changelog/claude-sonnet-5-6-thinking-always-on",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l1s",
+            "_type": "link",
+            "href": "https://claude.com/changelog/structured-outputs-v2",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l1v",
+            "_type": "link",
+            "href": "https://claude.com/changelog/thinking-summaries-no-longer-stream",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1i",
+            "marks": [],
+            "text": "Sources for the rows: "
+          },
+          { "_type": "span", "_key": "s1k", "marks": ["l1j"], "text": "[1]" },
+          { "_type": "span", "_key": "s1l", "marks": [], "text": ", " },
+          { "_type": "span", "_key": "s1n", "marks": ["l1m"], "text": "[3]" },
+          { "_type": "span", "_key": "s1o", "marks": [], "text": ", " },
+          { "_type": "span", "_key": "s1q", "marks": ["l1p"], "text": "[5]" },
+          { "_type": "span", "_key": "s1r", "marks": [], "text": ", " },
+          { "_type": "span", "_key": "s1t", "marks": ["l1s"], "text": "[7]" },
+          { "_type": "span", "_key": "s1u", "marks": [], "text": ", " },
+          { "_type": "span", "_key": "s1w", "marks": ["l1v"], "text": "[9]" },
+          { "_type": "span", "_key": "s1x", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b20",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1z",
+            "marks": [],
+            "text": "Does Claude Opus 5.6 keep my data?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b25",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l22",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/release-notes/overview",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s21",
+            "marks": [],
+            "text": "Claude Opus 5.6 requires 30-day data retention unless your organization is eligible to use it with zero data retention (ZDR) "
+          },
+          { "_type": "span", "_key": "s23", "marks": ["l22"], "text": "[1]" },
+          { "_type": "span", "_key": "s24", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2a",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l27",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide#data-retention",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s26",
+            "marks": [],
+            "text": "Anthropic's Opus 5.6 migration guide explains what this means for each kind of account "
+          },
+          { "_type": "span", "_key": "s28", "marks": ["l27"], "text": "[4]" },
+          { "_type": "span", "_key": "s29", "marks": [], "text": ":" }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t2f",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r2b",
+            "cells": ["Your arrangement", "What happens on Opus 5.6"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2c",
+            "cells": ["Standard data retention", "\"Nothing changes.\""]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2d",
+            "cells": [
+              "Enterprise Frontier Safeguards ZDR",
+              "You can use Opus 5.6 under this arrangement."
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2e",
+            "cells": [
+              "Legacy ZDR (any other ZDR)",
+              "Check first. Not every organization can use Opus 5.6 under it. Some need approval or must accept terms."
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2k",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2h",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide#data-retention",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2g",
+            "marks": [],
+            "text": "On the Claude API, a request that does not meet the requirement returns a 400 error "
+          },
+          { "_type": "span", "_key": "s2i", "marks": ["l2h"], "text": "[4]" },
+          { "_type": "span", "_key": "s2j", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2p",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2m",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide#data-retention",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2l",
+            "marks": [],
+            "text": "If your Legacy ZDR does not cover Opus 5.6, the guide says to turn on 30-day retention for one workspace and call the model from there. The setting applies to the whole workspace. So keep work that needs Legacy ZDR in another workspace "
+          },
+          { "_type": "span", "_key": "s2n", "marks": ["l2m"], "text": "[4]" },
+          { "_type": "span", "_key": "s2o", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2r",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2q",
+            "marks": [],
+            "text": "The rule also applies on cloud platforms:"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2x",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2u",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide#data-retention",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2s",
+            "marks": ["strong"],
+            "text": "Amazon Bedrock:"
+          },
+          {
+            "_type": "span",
+            "_key": "s2t",
+            "marks": [],
+            "text": " retention that your account already turned on for another model can also apply to Opus 5.6 "
+          },
+          { "_type": "span", "_key": "s2v", "marks": ["l2u"], "text": "[4]" },
+          { "_type": "span", "_key": "s2w", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b33",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l30",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide#data-retention",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2y",
+            "marks": ["strong"],
+            "text": "Claude Models on Google Cloud (Google managed):"
+          },
+          {
+            "_type": "span",
+            "_key": "s2z",
+            "marks": [],
+            "text": " requests return a 403 error until you turn on data sharing. Projects approved to use the model with ZDR are exempt "
+          },
+          { "_type": "span", "_key": "s31", "marks": ["l30"], "text": "[4]" },
+          { "_type": "span", "_key": "s32", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b39",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l36",
+            "_type": "link",
+            "href": "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s34",
+            "marks": ["strong"],
+            "text": "GitHub Copilot:"
+          },
+          {
+            "_type": "span",
+            "_key": "s35",
+            "marks": [],
+            "text": " Claude Opus 5.6 is off by default in organizations that are not eligible for ZDR. An admin must review the data retention notice and turn on the Opus 5.6 policy. GitHub says Anthropic keeps prompts and outputs so its safety classifiers can work, and does not use them to train its models "
+          },
+          { "_type": "span", "_key": "s37", "marks": ["l36"], "text": "[10]" },
+          { "_type": "span", "_key": "s38", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3b",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3a",
+            "marks": [],
+            "text": "Can I turn thinking off on Claude Sonnet 5.6?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3j",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3d",
+            "_type": "link",
+            "href": "https://claude.com/changelog/claude-sonnet-5-6-thinking-always-on",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l3g",
+            "_type": "link",
+            "href": "https://claude.com/changelog/claude-sonnet-5-6-thinking-always-on",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3c",
+            "marks": [],
+            "text": "No. On Claude Sonnet 5.6, thinking is always on "
+          },
+          { "_type": "span", "_key": "s3e", "marks": ["l3d"], "text": "[5]" },
+          {
+            "_type": "span",
+            "_key": "s3f",
+            "marks": [],
+            "text": ". Anthropic calls this \"a breaking change from Claude Sonnet 5.5\" "
+          },
+          { "_type": "span", "_key": "s3h", "marks": ["l3g"], "text": "[5]" },
+          { "_type": "span", "_key": "s3i", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3w",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3t",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3k",
+            "marks": [],
+            "text": "A request that sets "
+          },
+          {
+            "_type": "span",
+            "_key": "s3l",
+            "marks": ["code"],
+            "text": "thinking.type"
+          },
+          { "_type": "span", "_key": "s3m", "marks": [], "text": " to " },
+          {
+            "_type": "span",
+            "_key": "s3n",
+            "marks": ["code"],
+            "text": "disabled"
+          },
+          { "_type": "span", "_key": "s3o", "marks": [], "text": " or " },
+          {
+            "_type": "span",
+            "_key": "s3p",
+            "marks": ["code"],
+            "text": "between_tools"
+          },
+          {
+            "_type": "span",
+            "_key": "s3q",
+            "marks": [],
+            "text": " returns a 400 "
+          },
+          {
+            "_type": "span",
+            "_key": "s3r",
+            "marks": ["code"],
+            "text": "invalid_request_error"
+          },
+          { "_type": "span", "_key": "s3s", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s3u", "marks": ["l3t"], "text": "[6]" },
+          { "_type": "span", "_key": "s3v", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b45",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l42",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3x",
+            "marks": [],
+            "text": "The fix: omit "
+          },
+          {
+            "_type": "span",
+            "_key": "s3y",
+            "marks": ["code"],
+            "text": "thinking"
+          },
+          {
+            "_type": "span",
+            "_key": "s3z",
+            "marks": [],
+            "text": ", or set its type to "
+          },
+          {
+            "_type": "span",
+            "_key": "s40",
+            "marks": ["code"],
+            "text": "adaptive"
+          },
+          {
+            "_type": "span",
+            "_key": "s41",
+            "marks": [],
+            "text": ". Then Claude decides how much to think "
+          },
+          { "_type": "span", "_key": "s43", "marks": ["l42"], "text": "[6]" },
+          { "_type": "span", "_key": "s44", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4c",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l49",
+            "_type": "link",
+            "href": "https://claude.com/changelog/claude-sonnet-5-6-thinking-always-on",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s46",
+            "marks": [],
+            "text": "To think less, set "
+          },
+          {
+            "_type": "span",
+            "_key": "s47",
+            "marks": ["code"],
+            "text": "output_config.effort"
+          },
+          {
+            "_type": "span",
+            "_key": "s48",
+            "marks": [],
+            "text": " to a lower level. Thinking is billed as output tokens "
+          },
+          { "_type": "span", "_key": "s4a", "marks": ["l49"], "text": "[5]" },
+          { "_type": "span", "_key": "s4b", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4s",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4k",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/release-notes/overview",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l4p",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4d",
+            "marks": [],
+            "text": "The default effort also changes. On Sonnet 5.6 it is "
+          },
+          {
+            "_type": "span",
+            "_key": "s4e",
+            "marks": ["code"],
+            "text": "medium"
+          },
+          {
+            "_type": "span",
+            "_key": "s4f",
+            "marks": [],
+            "text": ". Sonnet 5.5 used "
+          },
+          { "_type": "span", "_key": "s4g", "marks": ["code"], "text": "high" },
+          {
+            "_type": "span",
+            "_key": "s4h",
+            "marks": [],
+            "text": ". If you relied on "
+          },
+          { "_type": "span", "_key": "s4i", "marks": ["code"], "text": "high" },
+          {
+            "_type": "span",
+            "_key": "s4j",
+            "marks": [],
+            "text": ", Anthropic says to test several levels and set one explicitly "
+          },
+          { "_type": "span", "_key": "s4l", "marks": ["l4k"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s4m",
+            "marks": [],
+            "text": ". The Opus 5.6 guide says Opus 5.6 also defaults to "
+          },
+          {
+            "_type": "span",
+            "_key": "s4n",
+            "marks": ["code"],
+            "text": "medium"
+          },
+          { "_type": "span", "_key": "s4o", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s4q", "marks": ["l4p"], "text": "[4]" },
+          { "_type": "span", "_key": "s4r", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b53",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l50",
+            "_type": "link",
+            "href": "https://github.com/anthropics/claude-code/releases/tag/v2.1.354",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4t",
+            "marks": [],
+            "text": "Claude Code users: Claude Code v2.1.354 gives an error if "
+          },
+          {
+            "_type": "span",
+            "_key": "s4u",
+            "marks": ["code"],
+            "text": "CLAUDE_CODE_EXTRA_BODY"
+          },
+          {
+            "_type": "span",
+            "_key": "s4v",
+            "marks": [],
+            "text": " sets thinking to "
+          },
+          {
+            "_type": "span",
+            "_key": "s4w",
+            "marks": ["code"],
+            "text": "disabled"
+          },
+          { "_type": "span", "_key": "s4x", "marks": [], "text": " or " },
+          {
+            "_type": "span",
+            "_key": "s4y",
+            "marks": ["code"],
+            "text": "between_tools"
+          },
+          {
+            "_type": "span",
+            "_key": "s4z",
+            "marks": [],
+            "text": " on Sonnet 5.6. Its notes say to drop that setting, or pin Sonnet 5.5 "
+          },
+          { "_type": "span", "_key": "s51", "marks": ["l50"], "text": "[11]" },
+          { "_type": "span", "_key": "s52", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b55",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s54",
+            "marks": [],
+            "text": "What changed in structured outputs?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5d",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l57",
+            "_type": "link",
+            "href": "https://claude.com/changelog/structured-outputs-v2",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l5a",
+            "_type": "link",
+            "href": "https://claude.com/changelog/structured-outputs-v2",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s56",
+            "marks": [],
+            "text": "On Claude Opus 5.6 and Claude Sonnet 5.6, \"the API no longer guarantees that a response matches your schema\" "
+          },
+          { "_type": "span", "_key": "s58", "marks": ["l57"], "text": "[7]" },
+          {
+            "_type": "span",
+            "_key": "s59",
+            "marks": [],
+            "text": ". This covers JSON outputs and strict tool use "
+          },
+          { "_type": "span", "_key": "s5b", "marks": ["l5a"], "text": "[7]" },
+          { "_type": "span", "_key": "s5c", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5n",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5h",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/release-notes/overview",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l5k",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/release-notes/overview",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5e",
+            "marks": [],
+            "text": "When the output never matches your schema, the response can stop with the new stop reason "
+          },
+          {
+            "_type": "span",
+            "_key": "s5f",
+            "marks": ["code"],
+            "text": "schema_enforcement_failed"
+          },
+          { "_type": "span", "_key": "s5g", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s5i", "marks": ["l5h"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s5j",
+            "marks": [],
+            "text": ". The release notes tie this to \"models later than Claude 5.5\" "
+          },
+          { "_type": "span", "_key": "s5l", "marks": ["l5k"], "text": "[1]" },
+          { "_type": "span", "_key": "s5m", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5p",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5o",
+            "marks": [],
+            "text": "Points to plan for:"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5z",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5w",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5q",
+            "marks": ["strong"],
+            "text": "Status code:"
+          },
+          {
+            "_type": "span",
+            "_key": "s5r",
+            "marks": [],
+            "text": " on the Claude API, "
+          },
+          {
+            "_type": "span",
+            "_key": "s5s",
+            "marks": ["code"],
+            "text": "schema_enforcement_failed"
+          },
+          {
+            "_type": "span",
+            "_key": "s5t",
+            "marks": [],
+            "text": " comes with a 200 status. Amazon Bedrock reports a 400 error instead, or an "
+          },
+          {
+            "_type": "span",
+            "_key": "s5u",
+            "marks": ["code"],
+            "text": "error"
+          },
+          {
+            "_type": "span",
+            "_key": "s5v",
+            "marks": [],
+            "text": " event when you stream "
+          },
+          { "_type": "span", "_key": "s5x", "marks": ["l5w"], "text": "[4]" },
+          {
+            "_type": "span",
+            "_key": "s5y",
+            "marks": [],
+            "text": ". So a check for errors alone will not catch it."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b69",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l66",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s60",
+            "marks": ["strong"],
+            "text": "Use output only at the right stop:"
+          },
+          {
+            "_type": "span",
+            "_key": "s61",
+            "marks": [],
+            "text": " use JSON only at "
+          },
+          {
+            "_type": "span",
+            "_key": "s62",
+            "marks": ["code"],
+            "text": "end_turn"
+          },
+          {
+            "_type": "span",
+            "_key": "s63",
+            "marks": [],
+            "text": ", and run tool calls only at "
+          },
+          {
+            "_type": "span",
+            "_key": "s64",
+            "marks": ["code"],
+            "text": "tool_use"
+          },
+          { "_type": "span", "_key": "s65", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s67", "marks": ["l66"], "text": "[4]" },
+          { "_type": "span", "_key": "s68", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b6f",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6c",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6a",
+            "marks": ["strong"],
+            "text": "Retry with a limit:"
+          },
+          {
+            "_type": "span",
+            "_key": "s6b",
+            "marks": [],
+            "text": " discard the bad output and retry a limited number of times "
+          },
+          { "_type": "span", "_key": "s6d", "marks": ["l6c"], "text": "[4]" },
+          { "_type": "span", "_key": "s6e", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b6l",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6i",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/release-notes/overview",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6g",
+            "marks": ["strong"],
+            "text": "Update your SDK"
+          },
+          {
+            "_type": "span",
+            "_key": "s6h",
+            "marks": [],
+            "text": " before you switch "
+          },
+          { "_type": "span", "_key": "s6j", "marks": ["l6i"], "text": "[1]" },
+          { "_type": "span", "_key": "s6k", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b6t",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6q",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6m",
+            "marks": ["strong"],
+            "text": "Read the last "
+          },
+          {
+            "_type": "span",
+            "_key": "s6n",
+            "marks": ["strong", "code"],
+            "text": "text"
+          },
+          {
+            "_type": "span",
+            "_key": "s6o",
+            "marks": ["strong"],
+            "text": " block."
+          },
+          {
+            "_type": "span",
+            "_key": "s6p",
+            "marks": [],
+            "text": " An earlier block can hold unfinished JSON "
+          },
+          { "_type": "span", "_key": "s6r", "marks": ["l6q"], "text": "[4]" },
+          { "_type": "span", "_key": "s6s", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b71",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6y",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6u",
+            "marks": ["strong"],
+            "text": "Leave room in "
+          },
+          {
+            "_type": "span",
+            "_key": "s6v",
+            "marks": ["strong", "code"],
+            "text": "max_tokens"
+          },
+          { "_type": "span", "_key": "s6w", "marks": ["strong"], "text": ":" },
+          {
+            "_type": "span",
+            "_key": "s6x",
+            "marks": [],
+            "text": " about twice the output you expect, including thinking "
+          },
+          { "_type": "span", "_key": "s6z", "marks": ["l6y"], "text": "[8]" },
+          { "_type": "span", "_key": "s70", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b79",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l76",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s72",
+            "marks": ["strong"],
+            "text": "Missing values:"
+          },
+          {
+            "_type": "span",
+            "_key": "s73",
+            "marks": [],
+            "text": " Claude might make up a value. Keep the property required and allow "
+          },
+          { "_type": "span", "_key": "s74", "marks": ["code"], "text": "null" },
+          { "_type": "span", "_key": "s75", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s77", "marks": ["l76"], "text": "[8]" },
+          { "_type": "span", "_key": "s78", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b7h",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l7e",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7a",
+            "marks": ["strong"],
+            "text": "Schema keywords:"
+          },
+          {
+            "_type": "span",
+            "_key": "s7b",
+            "marks": [],
+            "text": " most keywords that are not part of JSON Schema, such as OpenAPI's "
+          },
+          {
+            "_type": "span",
+            "_key": "s7c",
+            "marks": ["code"],
+            "text": "nullable"
+          },
+          {
+            "_type": "span",
+            "_key": "s7d",
+            "marks": [],
+            "text": ", now return a 400 error "
+          },
+          { "_type": "span", "_key": "s7f", "marks": ["l7e"], "text": "[8]" },
+          { "_type": "span", "_key": "s7g", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b7p",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l7m",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7i",
+            "marks": ["strong"],
+            "text": "Billing:"
+          },
+          {
+            "_type": "span",
+            "_key": "s7j",
+            "marks": [],
+            "text": " you are billed for a response that stops with "
+          },
+          {
+            "_type": "span",
+            "_key": "s7k",
+            "marks": ["code"],
+            "text": "schema_enforcement_failed"
+          },
+          { "_type": "span", "_key": "s7l", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s7n", "marks": ["l7m"], "text": "[8]" },
+          { "_type": "span", "_key": "s7o", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b7r",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7q",
+            "marks": [],
+            "text": "Why does my thinking display look frozen?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7z",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l7t",
+            "_type": "link",
+            "href": "https://claude.com/changelog/thinking-summaries-no-longer-stream",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l7w",
+            "_type": "link",
+            "href": "https://claude.com/changelog/thinking-summaries-no-longer-stream",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7s",
+            "marks": [],
+            "text": "On Claude Opus 5.6 and Claude Sonnet 5.6, each thinking summary \"now arrives all at once\" "
+          },
+          { "_type": "span", "_key": "s7u", "marks": ["l7t"], "text": "[9]" },
+          {
+            "_type": "span",
+            "_key": "s7v",
+            "marks": [],
+            "text": ". It arrives when its thinking block finishes. Response text still streams. Earlier models do not change "
+          },
+          { "_type": "span", "_key": "s7x", "marks": ["l7w"], "text": "[9]" },
+          { "_type": "span", "_key": "s7y", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b8a",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l81",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/release-notes/overview",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l84",
+            "_type": "link",
+            "href": "https://claude.com/changelog/thinking-summaries-no-longer-stream",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l87",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/release-notes/overview",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s80",
+            "marks": [],
+            "text": "If your app streams thinking summaries to show progress, add another progress indicator "
+          },
+          { "_type": "span", "_key": "s82", "marks": ["l81"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s83",
+            "marks": [],
+            "text": ". Anthropic's changelog names a streamed token count (beta) "
+          },
+          { "_type": "span", "_key": "s85", "marks": ["l84"], "text": "[9]" },
+          {
+            "_type": "span",
+            "_key": "s86",
+            "marks": [],
+            "text": ". The release notes also announce thinking titles in beta: short status lines that can replace the thinking summary on a streaming request "
+          },
+          { "_type": "span", "_key": "s88", "marks": ["l87"], "text": "[1]" },
+          { "_type": "span", "_key": "s89", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b8c",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8b",
+            "marks": [],
+            "text": "Is there anything else that can break?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b8k",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l8e",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/release-notes/overview",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l8h",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8d",
+            "marks": [],
+            "text": "Yes. On both models, code can break if it edits a conversation's system prompt, tools, or earlier messages "
+          },
+          { "_type": "span", "_key": "s8f", "marks": ["l8e"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s8g",
+            "marks": [],
+            "text": ". On Opus 5.6, conversations need to be append-only when you send thinking blocks back. A request that fails this check returns a \"bound to a different conversation\" 400 error by default "
+          },
+          { "_type": "span", "_key": "s8i", "marks": ["l8h"], "text": "[4]" },
+          { "_type": "span", "_key": "s8j", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b9a",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l8y",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l91",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide#migration-checklist",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l94",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#migration-checklist",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l97",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/release-notes/overview",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8l",
+            "marks": [],
+            "text": "The Sonnet 5.6 guide also lists the request rules that Sonnet 5.6 checks. The rules: use "
+          },
+          {
+            "_type": "span",
+            "_key": "s8m",
+            "marks": ["code"],
+            "text": "tool_choice"
+          },
+          { "_type": "span", "_key": "s8n", "marks": [], "text": " of " },
+          { "_type": "span", "_key": "s8o", "marks": ["code"], "text": "auto" },
+          { "_type": "span", "_key": "s8p", "marks": [], "text": " or " },
+          { "_type": "span", "_key": "s8q", "marks": ["code"], "text": "none" },
+          { "_type": "span", "_key": "s8r", "marks": [], "text": ", omit " },
+          {
+            "_type": "span",
+            "_key": "s8s",
+            "marks": ["code"],
+            "text": "temperature"
+          },
+          { "_type": "span", "_key": "s8t", "marks": [], "text": ", " },
+          {
+            "_type": "span",
+            "_key": "s8u",
+            "marks": ["code"],
+            "text": "top_p"
+          },
+          { "_type": "span", "_key": "s8v", "marks": [], "text": " and " },
+          {
+            "_type": "span",
+            "_key": "s8w",
+            "marks": ["code"],
+            "text": "top_k"
+          },
+          {
+            "_type": "span",
+            "_key": "s8x",
+            "marks": [],
+            "text": ", and do not end with a prefilled assistant turn "
+          },
+          { "_type": "span", "_key": "s8z", "marks": ["l8y"], "text": "[6]" },
+          {
+            "_type": "span",
+            "_key": "s90",
+            "marks": [],
+            "text": ". For a full list, Anthropic points to the migration checklists for "
+          },
+          {
+            "_type": "span",
+            "_key": "s92",
+            "marks": ["l91"],
+            "text": "Opus 5.6"
+          },
+          { "_type": "span", "_key": "s93", "marks": [], "text": " and " },
+          {
+            "_type": "span",
+            "_key": "s95",
+            "marks": ["l94"],
+            "text": "Sonnet 5.6"
+          },
+          { "_type": "span", "_key": "s96", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s98", "marks": ["l97"], "text": "[1]" },
+          { "_type": "span", "_key": "s99", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b9c",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s9b",
+            "marks": [],
+            "text": "Where can I use the new models?"
+          }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t9j",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r9d",
+            "cells": ["Place", "Opus 5.6", "Sonnet 5.6"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r9e",
+            "cells": [
+              "Claude API, Claude Platform on AWS, Google Cloud (both), Microsoft Foundry [[1]](https://platform.claude.com/docs/en/release-notes/overview)",
+              "Yes",
+              "Yes"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r9f",
+            "cells": [
+              "Amazon Bedrock `bedrock-runtime` [[1]](https://platform.claude.com/docs/en/release-notes/overview)",
+              "Yes",
+              "Yes"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r9g",
+            "cells": [
+              "Amazon Bedrock Mantle (`bedrock-mantle`) [[11]](https://github.com/anthropics/claude-code/releases/tag/v2.1.354)",
+              "Not yet, per Claude Code notes",
+              "Not yet, per Claude Code notes"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r9h",
+            "cells": [
+              "GitHub Copilot [[10]](https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/)",
+              "Pro+, Max, Business, Enterprise",
+              "Also Copilot Pro"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r9i",
+            "cells": [
+              "Claude Code v2.1.354 [[11]](https://github.com/anthropics/claude-code/releases/tag/v2.1.354)",
+              "Default Opus on most plans and providers, 1M context",
+              "Default Sonnet on most plans and providers, 1M context"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b9l",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s9k",
+            "marks": [],
+            "text": "What the official sources don't say"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b9n",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s9m",
+            "marks": [],
+            "text": "Whether Claude Sonnet 5.6 has the same 30-day data retention rule as Opus 5.6. The release notes state the rule only for Opus 5.6."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b9p",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s9o",
+            "marks": [],
+            "text": "When Opus 5.6 and Sonnet 5.6 will reach Amazon Bedrock's Mantle endpoint."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b9r",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s9q",
+            "marks": [],
+            "text": "When the GitHub Copilot rollout will finish. GitHub says only that it \"will be gradual.\""
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b9v",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s9s", "marks": [], "text": "How often " },
+          {
+            "_type": "span",
+            "_key": "s9t",
+            "marks": ["code"],
+            "text": "schema_enforcement_failed"
+          },
+          {
+            "_type": "span",
+            "_key": "s9u",
+            "marks": [],
+            "text": " happens in practice. We found no rate or number."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b9x",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s9w",
+            "marks": [],
+            "text": "When Claude Opus 5.5 and Claude Sonnet 5.5 will be retired. We did not check the deprecations page for this article."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      }
+    ],
+    "changes": [
+      {
+        "_type": "block",
+        "_key": "b9z",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s9y", "marks": [], "text": "Before" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "ba5",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sa0",
+            "marks": [],
+            "text": "On the 5.5 models, structured outputs were enforced so that the response matched your schema. Sonnet 5.5 let you set thinking to "
+          },
+          {
+            "_type": "span",
+            "_key": "sa1",
+            "marks": ["code"],
+            "text": "between_tools"
+          },
+          {
+            "_type": "span",
+            "_key": "sa2",
+            "marks": [],
+            "text": ", and its default effort was "
+          },
+          { "_type": "span", "_key": "sa3", "marks": ["code"], "text": "high" },
+          {
+            "_type": "span",
+            "_key": "sa4",
+            "marks": [],
+            "text": ". Thinking summaries streamed."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "ba7",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "sa6", "marks": [], "text": "Now" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bab",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sa8",
+            "marks": [],
+            "text": "On Opus 5.6 and Sonnet 5.6, a schema match is not guaranteed and a new stop reason can appear. Sonnet 5.6 always thinks, with "
+          },
+          {
+            "_type": "span",
+            "_key": "sa9",
+            "marks": ["code"],
+            "text": "medium"
+          },
+          {
+            "_type": "span",
+            "_key": "saa",
+            "marks": [],
+            "text": " effort by default. Opus 5.6 needs 30-day data retention unless you are eligible for ZDR. Thinking summaries arrive all at once. The price per token is the same as for 5.5."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bad",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sac",
+            "marks": [],
+            "text": "What it means — DECHIVE's read"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bah",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sae",
+            "marks": [],
+            "text": "The price is the same, so the cost of this move is mostly engineering time, not tokens. The quiet risk is structured outputs. On the Claude API, "
+          },
+          {
+            "_type": "span",
+            "_key": "saf",
+            "marks": ["code"],
+            "text": "schema_enforcement_failed"
+          },
+          {
+            "_type": "span",
+            "_key": "sag",
+            "marks": [],
+            "text": " comes with a 200 status, so code that only checks for errors may pass bad or empty JSON along."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "baj",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sai",
+            "marks": [],
+            "text": "Data retention may be the slowest part. For teams on Legacy ZDR, the next step may be a legal or admin question, not a code change."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bal",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sak",
+            "marks": [],
+            "text": "A careful order may be: check data retention, handle the new stop reason, then test effort levels on real requests."
+          }
+        ]
+      }
+    ],
+    "possibilities": [
+      {
+        "_type": "block",
+        "_key": "ban",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sam",
+            "marks": [],
+            "text": "Use case A — You parse JSON from Claude in production"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bap",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sao",
+            "marks": [],
+            "text": "Who it's for: developers who use structured outputs or strict tools."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bat",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "saq",
+            "marks": [],
+            "text": "How to start: add a branch for "
+          },
+          {
+            "_type": "span",
+            "_key": "sar",
+            "marks": ["code"],
+            "text": "stop_reason: \"schema_enforcement_failed\""
+          },
+          {
+            "_type": "span",
+            "_key": "sas",
+            "marks": [],
+            "text": " and for Bedrock's 400 error. Retry a limited number of times. Update your SDK."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bav",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sau",
+            "marks": [],
+            "text": "Watch out: you pay for failed responses. Log how often they happen before you move all traffic."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bax",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "saw",
+            "marks": [],
+            "text": "Use case B — Your company uses zero data retention"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "baz",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "say",
+            "marks": [],
+            "text": "Who it's for: security, legal and platform admins."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bb1",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sb0",
+            "marks": [],
+            "text": "How to start: find out if your ZDR is Enterprise Frontier Safeguards ZDR or Legacy ZDR. If it is Legacy, ask whether it covers Opus 5.6."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bb3",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sb2",
+            "marks": [],
+            "text": "Watch out: retention turns on for the whole workspace. Keep ZDR work in a different workspace."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bb5",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sb4",
+            "marks": [],
+            "text": "Use case C — Your app shows Claude \"thinking\" live"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bb7",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sb6",
+            "marks": [],
+            "text": "Who it's for: teams with chat or agent apps."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bb9",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sb8",
+            "marks": [],
+            "text": "How to start: test a long request on Sonnet 5.6 and see how long the screen stays still. Add a progress indicator, such as a token count or thinking titles."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bbf",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sba",
+            "marks": [],
+            "text": "Watch out: thinking is always on in Sonnet 5.6, so short requests may also take longer. Try "
+          },
+          { "_type": "span", "_key": "sbb", "marks": ["code"], "text": "low" },
+          { "_type": "span", "_key": "sbc", "marks": [], "text": " or " },
+          {
+            "_type": "span",
+            "_key": "sbd",
+            "marks": ["code"],
+            "text": "medium"
+          },
+          {
+            "_type": "span",
+            "_key": "sbe",
+            "marks": [],
+            "text": " effort and compare."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bbh",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sbg",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bbq",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lbj",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/release-notes/overview",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sbi",
+            "marks": [],
+            "text": "Anthropic, \""
+          },
+          {
+            "_type": "span",
+            "_key": "sbk",
+            "marks": ["lbj"],
+            "text": "Claude Platform release notes"
+          },
+          {
+            "_type": "span",
+            "_key": "sbl",
+            "marks": [],
+            "text": "\" — December 21, 2026 entries: model IDs, prices, platforms, 30-day retention for Opus 5.6, Sonnet 5.6 thinking and "
+          },
+          {
+            "_type": "span",
+            "_key": "sbm",
+            "marks": ["code"],
+            "text": "medium"
+          },
+          {
+            "_type": "span",
+            "_key": "sbn",
+            "marks": [],
+            "text": " effort, code that can break, "
+          },
+          {
+            "_type": "span",
+            "_key": "sbo",
+            "marks": ["code"],
+            "text": "schema_enforcement_failed"
+          },
+          {
+            "_type": "span",
+            "_key": "sbp",
+            "marks": [],
+            "text": ", SDK update, thinking titles beta."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bbv",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lbs",
+            "_type": "link",
+            "href": "https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sbr",
+            "marks": [],
+            "text": "Anthropic, \""
+          },
+          {
+            "_type": "span",
+            "_key": "sbt",
+            "marks": ["lbs"],
+            "text": "Claude Opus 5.6 and Claude Sonnet 5.6"
+          },
+          {
+            "_type": "span",
+            "_key": "sbu",
+            "marks": [],
+            "text": "\" (Claude changelog) — launch date, same price as 5.5 models."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bc0",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lbx",
+            "_type": "link",
+            "href": "https://claude.com/changelog/claude-opus-5-6-data-retention",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sbw",
+            "marks": [],
+            "text": "Anthropic, \""
+          },
+          {
+            "_type": "span",
+            "_key": "sby",
+            "marks": ["lbx"],
+            "text": "Claude Opus 5.6 requires data retention by default"
+          },
+          {
+            "_type": "span",
+            "_key": "sbz",
+            "marks": [],
+            "text": "\" — retention by default, also through cloud providers."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bc5",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lc2",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sc1",
+            "marks": [],
+            "text": "Anthropic, \""
+          },
+          {
+            "_type": "span",
+            "_key": "sc3",
+            "marks": ["lc2"],
+            "text": "Claude Opus 5.6 migration guide"
+          },
+          {
+            "_type": "span",
+            "_key": "sc4",
+            "marks": [],
+            "text": "\" — retention table, 400 and 403 errors, workspace setting, append-only conversations, stop reason handling, Bedrock 400 error, effort default."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bcc",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lc7",
+            "_type": "link",
+            "href": "https://claude.com/changelog/claude-sonnet-5-6-thinking-always-on",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sc6",
+            "marks": [],
+            "text": "Anthropic, \""
+          },
+          {
+            "_type": "span",
+            "_key": "sc8",
+            "marks": ["lc7"],
+            "text": "Thinking is always on in Claude Sonnet 5.6"
+          },
+          {
+            "_type": "span",
+            "_key": "sc9",
+            "marks": [],
+            "text": "\" — breaking change from Sonnet 5.5, "
+          },
+          {
+            "_type": "span",
+            "_key": "sca",
+            "marks": ["code"],
+            "text": "adaptive"
+          },
+          {
+            "_type": "span",
+            "_key": "scb",
+            "marks": [],
+            "text": ", thinking billed as output tokens."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bcn",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lce",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "scd",
+            "marks": [],
+            "text": "Anthropic, \""
+          },
+          {
+            "_type": "span",
+            "_key": "scf",
+            "marks": ["lce"],
+            "text": "Claude Sonnet 5.6 migration guide"
+          },
+          { "_type": "span", "_key": "scg", "marks": [], "text": "\" — 400 " },
+          {
+            "_type": "span",
+            "_key": "sch",
+            "marks": ["code"],
+            "text": "invalid_request_error"
+          },
+          { "_type": "span", "_key": "sci", "marks": [], "text": " for " },
+          {
+            "_type": "span",
+            "_key": "scj",
+            "marks": ["code"],
+            "text": "disabled"
+          },
+          { "_type": "span", "_key": "sck", "marks": [], "text": " and " },
+          {
+            "_type": "span",
+            "_key": "scl",
+            "marks": ["code"],
+            "text": "between_tools"
+          },
+          {
+            "_type": "span",
+            "_key": "scm",
+            "marks": [],
+            "text": ", request rules."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bcs",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lcp",
+            "_type": "link",
+            "href": "https://claude.com/changelog/structured-outputs-v2",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sco",
+            "marks": [],
+            "text": "Anthropic, \""
+          },
+          {
+            "_type": "span",
+            "_key": "scq",
+            "marks": ["lcp"],
+            "text": "Structured outputs change on Claude Opus 5.6 and Claude Sonnet 5.6"
+          },
+          {
+            "_type": "span",
+            "_key": "scr",
+            "marks": [],
+            "text": "\" — no schema guarantee, covers JSON outputs and strict tools."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bcz",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lcu",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sct",
+            "marks": [],
+            "text": "Anthropic, \""
+          },
+          {
+            "_type": "span",
+            "_key": "scv",
+            "marks": ["lcu"],
+            "text": "Structured outputs on later models"
+          },
+          { "_type": "span", "_key": "scw", "marks": [], "text": "\" — " },
+          {
+            "_type": "span",
+            "_key": "scx",
+            "marks": ["code"],
+            "text": "max_tokens"
+          },
+          {
+            "_type": "span",
+            "_key": "scy",
+            "marks": [],
+            "text": " room, missing values, schema keywords, billing."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bd4",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "ld1",
+            "_type": "link",
+            "href": "https://claude.com/changelog/thinking-summaries-no-longer-stream",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sd0",
+            "marks": [],
+            "text": "Anthropic, \""
+          },
+          {
+            "_type": "span",
+            "_key": "sd2",
+            "marks": ["ld1"],
+            "text": "Thinking summaries no longer stream on Claude Opus 5.6 and Claude Sonnet 5.6"
+          },
+          {
+            "_type": "span",
+            "_key": "sd3",
+            "marks": [],
+            "text": "\" — summaries arrive all at once, text still streams, streamed token count (beta)."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bd9",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "ld6",
+            "_type": "link",
+            "href": "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "sd5", "marks": [], "text": "GitHub, \"" },
+          {
+            "_type": "span",
+            "_key": "sd7",
+            "marks": ["ld6"],
+            "text": "Claude Opus 5.6 and Claude Sonnet 5.6 in GitHub Copilot"
+          },
+          {
+            "_type": "span",
+            "_key": "sd8",
+            "marks": [],
+            "text": "\" — plans, gradual rollout, Opus 5.6 off by default without ZDR eligibility."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bdg",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "ldb",
+            "_type": "link",
+            "href": "https://github.com/anthropics/claude-code/releases/tag/v2.1.354",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sda",
+            "marks": [],
+            "text": "Anthropic, \""
+          },
+          {
+            "_type": "span",
+            "_key": "sdc",
+            "marks": ["ldb"],
+            "text": "Claude Code v2.1.354"
+          },
+          {
+            "_type": "span",
+            "_key": "sdd",
+            "marks": [],
+            "text": "\" — default models, 1M context, "
+          },
+          {
+            "_type": "span",
+            "_key": "sde",
+            "marks": ["code"],
+            "text": "CLAUDE_CODE_EXTRA_BODY"
+          },
+          {
+            "_type": "span",
+            "_key": "sdf",
+            "marks": [],
+            "text": " error, Mantle not yet supported."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      }
+    ],
+    "officialLink": "https://platform.claude.com/docs/en/release-notes/overview",
+    "officialLinkLabel": "Anthropic — Claude Platform release notes"
+  },
+  {
     "_id": "ai-update-anthropic-claude-science-easier-use-share",
     "title": "Claude Science moves into Claude web and desktop, adds sharing",
     "summary": "Anthropic moved Claude Science from a separately installed app into Claude on web and desktop, and Team and Enterprise plans can now share work with colleagues. Work done in the old app is not moved automatically: you move it yourself at claude.ai/move-claude-science.",
