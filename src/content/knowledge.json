@@ -54519,31 +54519,31 @@
   },
   {
     "_id": "knowledge-responsible-vulnerability-disclosure",
-    "title": "책임 있는 취약점 공개란 무엇일까 — AI가 찾은 보안 허점은 어떻게 알릴까",
-    "summary": "책임 있는 취약점 공개는 보안 허점을 발견한 뒤, 영향을 받는 사람이 먼저 고치고 보호할 기회를 갖도록 사실을 검증하고 비공개로 조정한 뒤 필요한 정보를 공개하는 협력 과정입니다. AI가 단서를 찾았을 때도 사람의 검토와 재현 확인이 필요한 이유를 살펴봅니다.",
+    "title": "An AI found a security hole. Who should hear about it first?",
+    "summary": "Responsible disclosure means telling the maker first and the public later. See the five steps, why AI finds must be checked by a person, and why Google and Anthropic will give less time in 2027.",
     "slug": "responsible-vulnerability-disclosure",
     "publishedAt": "2026-12-09T04:16:57.654Z",
-    "updatedAt": "2026-12-09T04:16:57Z",
+    "updatedAt": "2026-12-22T00:00:00Z",
     "category": "Safety & Security",
     "categorySlug": "safety-security",
     "layer": "topics",
     "tags": ["cybersecurity"],
     "keywords": [
-      "책임 있는 취약점 공개",
-      "조정된 취약점 공개",
-      "coordinated disclosure",
-      "보안 취약점",
-      "AI 보안",
-      "보안 보고",
-      "CVE"
+      "responsible disclosure",
+      "coordinated vulnerability disclosure",
+      "AI finds vulnerabilities",
+      "90-day disclosure policy",
+      "Project Zero",
+      "report a security bug",
+      "software updates"
     ],
     "thumbnail": {
       "_type": "image",
-      "alt": "어두운 남색 서재의 오른쪽 책상 위에 봉인한 편지와 열쇠, 황동 스탠드가 놓인 모습",
-      "caption": "취약점 공개는 더 많은 사람이 위험을 피할 수 있도록 필요한 정보를 제때 전달하는 일입니다. · DECHIVE",
+      "alt": "A sealed letter, a key, a folder and a closed notebook lie under a brass lamp in a dark navy study",
+      "caption": "First a private letter, then a public warning. · DECHIVE",
       "asset": {
-        "_id": "08e81797b0c3b800a6ea17ba3bf99120d7930a77-1672x941",
-        "url": "/media/08e81797b0c3b800a6ea17ba3bf99120d7930a77-1672x941",
+        "_id": "04c4fe0e5f11d62349bc21b80c4b29e53f6326a4-1672x941",
+        "url": "/media/04c4fe0e5f11d62349bc21b80c4b29e53f6326a4-1672x941",
         "metadata": {
           "dimensions": {
             "width": 1672,
@@ -54553,285 +54553,132 @@
         }
       }
     },
-    "bodyText": "책임 있는 취약점 공개(responsible vulnerability disclosure)는 보안 허점을 알되, 공격에 악용될 정보가 해결책보다 먼저 널리 퍼지지 않게 하는 협력 과정입니다. 발견자는 제품을 만든 사람이나 유지보수자에게 먼저 알리고, 받는 쪽은 사실과 영향을 확인해 수정 또는 임시 보호책을 준비합니다. 그 뒤 이용자가 자신을 보호하는 데 필요한 정보를 공개합니다. 여러 당사자가 함께 시점과 내용을 맞춘다는 뜻에서 ‘조정된 취약점 공개(coordinated vulnerability disclosure)’라고도 부릅니다.[1]\n\n여기서 ‘책임’은 발견 사실을 숨기라는 뜻도, 공개를 무기한 미루라는 뜻도 아닙니다. 핵심은 수정 가능성, 이용자의 안전, 필요한 투명성 사이의 순서와 소통을 관리하는 것입니다. 공개 전에만 시간이 필요한 것이 아니라, 어떤 버전이 영향을 받는지와 당장 할 수 있는 보호 조치가 무엇인지 확인할 시간도 필요합니다.\n\n취약점, 공개, 조정은 각각 무엇일까?\n\n취약점은 소프트웨어나 하드웨어의 결함 때문에 원래 허용되지 않아야 할 행동이 가능해지는 상태를 가리킵니다. 영향은 개인정보 노출처럼 작을 수도, 시스템 제어처럼 매우 클 수도 있습니다.[1] 반면 취약점 공개는 그 정보를 이전에 모르던 당사자에게 처음 전달하는 행위입니다.[2]\n\n공개에는 서로 다른 순간이 있습니다. 발견자가 공급자에게 보내는 최초 보고, 공급자와 관련 조직이 사실을 확인하는 비공개 조정, 이용자에게 수정·완화 방법을 알리는 공개 권고를 구분하면 혼동이 줄어듭니다. ‘공개’라는 말이 들어가도, 처음부터 상세한 재현 절차를 대중에게 올리는 것이 원칙은 아닙니다.\n\n이 과정은 버그 바운티와도 다릅니다. 버그 바운티는 유효한 발견에 보상을 제공할 수 있는 프로그램이고, 취약점 공개 정책은 무엇을 시험해도 되는지, 어디에 알려야 하는지, 보고를 어떻게 처리할지를 정하는 약속입니다. 보상이 있어야만 책임 있는 공개가 가능한 것은 아닙니다.[2]\n\nAI가 찾은 단서는 왜 다시 확인해야 할까?\n\nAI는 많은 코드와 설정을 빠르게 훑어 의심스러운 경로를 찾거나, 제품별 차이를 비교하는 데 도움을 줄 수 있습니다. 하지만 그 결과가 곧바로 ‘실제 취약점’이라는 뜻은 아닙니다. 특정 버전·구성·권한 조건에서 실제로 영향이 생기는지, 이미 막는 장치가 있는지, 설명한 방식이 재현되는지는 별도로 확인해야 합니다.\n\nOpenAI의 외부 소프트웨어 취약점 공개 정책도 AI·에이전트 기반 보안 분석을 발견 방법 중 하나로 들면서, 발견 뒤 보안 영향 검증과 동료 검토를 요구합니다. 자동화 시스템이 찾은 결과는 보안 엔지니어가 공개 전에 검토해야 한다고 명시합니다.[3]\n\nAI가 찾은 후보를 다룰 때는 다음 세 질문이 특히 중요합니다.\n\n실제로 재현되는가? 추측이나 코드 모양이 아니라, 허가된 통제 환경에서 영향과 조건을 확인합니다.\n\n누가 영향을 받는가? 제품명만이 아니라 버전, 설정, 권한, 의존 관계를 구분합니다.\n\n지금 피해를 줄이는 방법은 무엇인가? 수정이 나오기 전에도 설정 변경, 접근 제한, 탐지처럼 가능한 완화책을 함께 검토합니다.\n\n최근 OpenAI가 소개한 사례는 이 구분을 잘 보여 줍니다. 공동 연구진은 AI를 이용해 Windows의 .NET 관련 문제를 조사했고, 서로 다른 제품의 이진 파일을 분석한 뒤 자신들이 소유한 통제된 연구 환경에서 결과를 독립 검증했다고 설명합니다. 그 결과 제품마다 필요한 권한과 위험이 달랐으며, 관련 조직에 공동 보고하고 패치가 준비되는 동안 임시 보호책도 실험했습니다.[4] 이 사례는 AI가 탐색을 빠르게 할 수 있어도, 실제 노출 범위와 보호 우선순위는 환경별 검증으로 결정된다는 점을 보여 줍니다.\n\n좋은 보고에는 무엇이 들어갈까?\n\n받는 사람이 빠르게 판단하려면 보고는 ‘이상해 보인다’보다 재현 가능하고 우선순위를 정할 수 있는 정보에 가까워야 합니다. 다만 민감한 개인정보, 불필요한 대량 데이터, 공격에 바로 쓸 수 있는 상세 내용은 최소화해야 합니다. 각 조직의 공개 정책과 허용 범위를 먼저 따르는 것이 출발점입니다.\n\n미국 CISA의 지침도 정책에 보고 채널, 취약점의 위치·잠재적 영향·재현에 필요한 기술 정보와 같은 항목을 요청하라고 안내합니다. 또한 선의로 정책을 따른 연구를 허가하고, 접수·초기 평가·해결 결과에 대한 소통 기준을 두도록 제시합니다.[2] 이는 특정 조직의 일정을 보장하는 공식이 아니라, 보고가 사라지거나 방치되지 않도록 만드는 운영 기준입니다.\n\n언제 공개할까: ‘패치가 나왔으니 끝’은 아니다\n\n공개 시점은 단순한 날짜 계산이 아닙니다. 수정이 배포됐더라도 이용자가 업데이트할 수 있는지, 임시 완화책이 있는지, 실제 악용 징후가 있는지, 하나의 구성요소를 여러 제품이 함께 쓰는지에 따라 위험이 달라집니다. 널리 쓰이는 구성요소라면 여러 공급자와 운영자가 함께 준비해야 할 수 있습니다.\n\n그래서 책임 있는 공개는 보통 비공개로 시작하지만, 항상 비공개로만 끝나지는 않습니다. OpenAI의 정책은 기본적으로 초기 공개를 비공개로 하고, 유지보수자의 동의가 있을 때 공개한다고 밝힙니다. 다만 실제 악용의 신뢰할 만한 증거, 연락 불가·무응답, 공익상 보호 필요 같은 경우에는 공개를 검토할 수 있다고 적습니다.[3] 이는 공개 여부와 시점을 위험에 맞춰 판단해야 한다는 뜻이지, 누구나 임의로 상세 정보를 게시해도 된다는 허가는 아닙니다.\n\n공개 권고가 유용하려면 최소한 다음을 독자가 확인할 수 있어야 합니다.\n\n내가 쓰는 제품·버전·구성이 영향 범위에 들어가는지 확인할 수 있는가?\n\n업데이트, 설정 변경, 접근 제한 등 지금 할 조치가 분명한가?\n\n수정 또는 완화가 실제로 적용됐는지 검증할 방법이 있는가?\n\n아직 해결되지 않은 제한과 다음 안내 채널이 솔직하게 적혀 있는가?\n\n흔한 오해와 한계\n\n‘AI가 찾았으니 정확하다’는 오해는 위험합니다. AI의 결과는 후보일 수 있으며, 잘못된 양성·음성 모두 가능하므로 사람이 영향과 재현성을 검토해야 합니다. 반대로 ‘사람이 검토하니 AI는 필요 없다’도 맞지 않습니다. AI는 분석 범위를 넓히고 반복 작업을 줄여, 사람이 판단과 조정에 더 집중하게 할 수 있습니다.\n\n또 하나의 오해는 ‘CVE가 있으면 이미 안전하다’는 생각입니다. CVE는 공개된 취약점을 추적하는 표준 식별자일 수 있지만, 모든 발견에 자동으로 붙는 것은 아니며, 식별자 자체가 업데이트나 완화를 대신하지도 않습니다.[5] 그리고 취약점 공개는 침해 사고 신고와도 다릅니다. 이미 공격이나 정보 유출이 발생했다면 조직의 사고 대응 절차와 긴급 연락 경로가 별도로 필요할 수 있습니다.\n\n책임 있는 취약점 공개의 성공 기준은 발견 건수나 화제성이 아닙니다. 유효한 문제를 정확히 확인하고, 영향을 받는 사람이 먼저 보호할 수 있게 하며, 나중에는 필요한 사실과 조치를 투명하게 남기는 것입니다. AI가 보안 허점을 더 자주 찾아내는 시대일수록, 탐지 능력만큼 이 협력의 품질이 중요합니다.\n\n확인한 자료\n\nCERT/CC, Vulnerability Disclosure Guidance\n\nCISA, Binding Operational Directive 20-01: Develop and Publish a Vulnerability Disclosure Policy\n\nOpenAI, Outbound coordinated disclosure policy\n\nOpenAI, Scaling a coordinated response to critical vulnerabilities\n\nOpenAI, CVE assignment policy 구분 목적 보통 포함하는 내용 최초 보고 문제를 안전하게 알림 영향 요약, 영향받는 범위, 재현에 필요한 최소 정보 비공개 조정 사실 확인과 대응 준비 우선순위, 수정·완화책, 관련 공급망과의 소통 공개 권고 이용자가 자신을 보호하게 도움 영향받는 버전, 업데이트·완화 방법, 확인 가능한 식별 정보 확인 항목 왜 필요한가 문제와 영향의 짧은 요약 무엇을 먼저 볼지 정하는 데 도움 영향받는 제품·버전·조건 재현과 범위 확인의 기준 안전한 재현 정보 허위 경보를 줄이고 수정 검증에 도움 관찰한 결과와 예상 결과 결함의 경계를 분명히 함 이미 시도한 완화 또는 우회 대응책을 검토하는 출발점",
+    "bodyText": "Responsible disclosure means that you tell the maker about a security hole first, in private. The public gets the details later, when people can protect themselves.\n\nExperts also call it coordinated vulnerability disclosure. A vulnerability is a mistake in software or a device that an attacker could use.\n\nWhy not tell everybody at once?\n\nImagine that you find out that one type of door lock opens with a spoon. If you post it online tonight, burglars learn it at the same time as the owners.\n\nIf you tell nobody, that is also bad. A burglar may find it alone, and the owners never get a warning. So the answer is in the middle: tell the maker, give some time, then publish.\n\nWhat are the five steps?\n\nFind. A person or an AI sees something strange.\n\nCheck. Is it real? Which versions have the problem?\n\nTell. The maker gets a private report.\n\nFix. The maker works on an update.\n\nPublish. Everyone learns who is affected and what to do.\n\nCan I trust it when an AI finds a hole?\n\nNot without a check. AI can read a lot of code quickly, but it also reports problems that are not real. Each false report costs the maker time.\n\nOpenAI's rules say that a security engineer must review a find from an automated system before the report goes out.[1] Anthropic says that it aims to send reports that a person has reviewed.[2]\n\nHow much time does the maker get?\n\nFor years, 90 days was a well-known limit. Now the time is getting shorter, because AI helps attackers to find holes faster too.\n\nIf attackers already use the hole, Google and Anthropic both name a much shorter limit: 7 days.\n\nThere is a price. Many free programs are looked after by a few volunteers, and they get more reports with less time. Anthropic itself writes that shorter limits may put more pressure on them.\n\nWhat does this mean for me?\n\nUpdate sooner. When the details are public, attackers can read them too.\n\nTurn on automatic updates for your phone, computer and browser.\n\nRestart when the device asks for it. Some updates work only after that.\n\nDo not forget the router, the camera and the TV.\n\nReplace devices that no longer get updates.\n\nWhat should I do if I find a hole myself?\n\nStop. Do not look at other people's data, and do not test more than you are allowed to.\n\nLook for a page called \"Security\" or \"Report a vulnerability\" on the maker's website.\n\nWrite down the product, the version, what you did and what happened.\n\nSend it in private. Do not post it on social media.\n\nIf nobody answers, ask a national security centre for help. In the US, for example, there is CERT/CC.[5]\n\nRules and laws are different in each country. A good intention does not always protect you, so read the maker's rules first.\n\nIs this the same as a bug bounty?\n\nNo. A bug bounty is a programme that can pay you for a find. Responsible disclosure is the way you report it, with or without money.\n\nSources checked\n\nOpenAI, Outbound coordinated disclosure policy\n\nAnthropic, Coordinated vulnerability disclosure for Claude-discovered vulnerabilities (updated November 20, 2026)\n\nGoogle Project Zero, Vulnerability disclosure policy\n\nAnthropic, Responding to AI-enabled vulnerability discovery (November 16, 2026)\n\nCERT/CC, Vulnerability disclosure guidance\n\nAll sources were checked on December 22, 2026. Who Rule in December 2026 What comes next Google Project Zero[[3]](https://projectzero.google/vulnerability-disclosure-policy.html) 90 days **60 days** from February 2, 2027, and 30 days from January 3, 2028 (planned) Anthropic[[4]](https://www.anthropic.com/news/coordinated-vulnerability-disclosure-timelines) 90 days for reports sent before January 1, 2027 **30 days** for serious holes, 45 days for others OpenAI[[1]](https://openai.com/policies/outbound-coordinated-disclosure-policy/) No fixed number of days –",
     "body": [
       {
         "_type": "block",
-        "_key": "b5",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l3",
-            "_type": "link",
-            "href": "https://www.kb.cert.org/vuls/guidance/",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s0",
-            "marks": [],
-            "text": "책임 있는 취약점 공개(responsible vulnerability disclosure)는 "
-          },
-          {
-            "_type": "span",
-            "_key": "s1",
-            "marks": ["strong"],
-            "text": "보안 허점을 알되, 공격에 악용될 정보가 해결책보다 먼저 널리 퍼지지 않게 하는 협력 과정"
-          },
-          {
-            "_type": "span",
-            "_key": "s2",
-            "marks": [],
-            "text": "입니다. 발견자는 제품을 만든 사람이나 유지보수자에게 먼저 알리고, 받는 쪽은 사실과 영향을 확인해 수정 또는 임시 보호책을 준비합니다. 그 뒤 이용자가 자신을 보호하는 데 필요한 정보를 공개합니다. 여러 당사자가 함께 시점과 내용을 맞춘다는 뜻에서 ‘조정된 취약점 공개(coordinated vulnerability disclosure)’라고도 부릅니다."
-          },
-          { "_type": "span", "_key": "s4", "marks": ["l3"], "text": "[1]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b9",
+        "_key": "b2",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s6",
-            "marks": [],
-            "text": "여기서 ‘책임’은 발견 사실을 숨기라는 뜻도, 공개를 무기한 미루라는 뜻도 아닙니다. 핵심은 "
-          },
-          {
-            "_type": "span",
-            "_key": "s7",
+            "_key": "s0",
             "marks": ["strong"],
-            "text": "수정 가능성, 이용자의 안전, 필요한 투명성 사이의 순서와 소통을 관리하는 것"
+            "text": "Responsible disclosure"
           },
           {
             "_type": "span",
-            "_key": "s8",
+            "_key": "s1",
             "marks": [],
-            "text": "입니다. 공개 전에만 시간이 필요한 것이 아니라, 어떤 버전이 영향을 받는지와 당장 할 수 있는 보호 조치가 무엇인지 확인할 시간도 필요합니다."
+            "text": " means that you tell the maker about a security hole first, in private. The public gets the details later, when people can protect themselves."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "bb",
+        "_key": "b8",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3",
+            "marks": [],
+            "text": "Experts also call it "
+          },
+          {
+            "_type": "span",
+            "_key": "s4",
+            "marks": ["em"],
+            "text": "coordinated vulnerability disclosure"
+          },
+          { "_type": "span", "_key": "s5", "marks": [], "text": ". A " },
+          {
+            "_type": "span",
+            "_key": "s6",
+            "marks": ["strong"],
+            "text": "vulnerability"
+          },
+          {
+            "_type": "span",
+            "_key": "s7",
+            "marks": [],
+            "text": " is a mistake in software or a device that an attacker could use."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "ba",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "sa",
+            "_key": "s9",
             "marks": [],
-            "text": "취약점, 공개, 조정은 각각 무엇일까?"
+            "text": "Why not tell everybody at once?"
           }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bc",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sb",
+            "marks": [],
+            "text": "Imagine that you find out that one type of door lock opens with a spoon. If you post it online tonight, burglars learn it at the same time as the owners."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bg",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sd",
+            "marks": [],
+            "text": "If you tell nobody, that is also bad. A burglar may find it alone, and the owners never get a warning. So the answer is in the middle: "
+          },
+          {
+            "_type": "span",
+            "_key": "se",
+            "marks": ["strong"],
+            "text": "tell the maker, give some time, then publish"
+          },
+          { "_type": "span", "_key": "sf", "marks": [], "text": "." }
         ]
       },
       {
         "_type": "block",
         "_key": "bi",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "ld",
-            "_type": "link",
-            "href": "https://www.kb.cert.org/vuls/guidance/",
-            "openInNewTab": true
-          },
-          {
-            "_key": "lg",
-            "_type": "link",
-            "href": "https://www.cisa.gov/sites/default/files/bod-20-01.pdf",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sc",
-            "marks": [],
-            "text": "취약점은 소프트웨어나 하드웨어의 결함 때문에 원래 허용되지 않아야 할 행동이 가능해지는 상태를 가리킵니다. 영향은 개인정보 노출처럼 작을 수도, 시스템 제어처럼 매우 클 수도 있습니다."
-          },
-          { "_type": "span", "_key": "se", "marks": ["ld"], "text": "[1]" },
-          {
-            "_type": "span",
-            "_key": "sf",
-            "marks": [],
-            "text": " 반면 취약점 공개는 그 정보를 이전에 모르던 당사자에게 처음 전달하는 행위입니다."
-          },
-          { "_type": "span", "_key": "sh", "marks": ["lg"], "text": "[2]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bq",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sj",
-            "marks": [],
-            "text": "공개에는 서로 다른 순간이 있습니다. 발견자가 공급자에게 보내는 "
-          },
-          {
-            "_type": "span",
-            "_key": "sk",
-            "marks": ["strong"],
-            "text": "최초 보고"
-          },
-          {
-            "_type": "span",
-            "_key": "sl",
-            "marks": [],
-            "text": ", 공급자와 관련 조직이 사실을 확인하는 "
-          },
-          {
-            "_type": "span",
-            "_key": "sm",
-            "marks": ["strong"],
-            "text": "비공개 조정"
-          },
-          {
-            "_type": "span",
-            "_key": "sn",
-            "marks": [],
-            "text": ", 이용자에게 수정·완화 방법을 알리는 "
-          },
-          {
-            "_type": "span",
-            "_key": "so",
-            "marks": ["strong"],
-            "text": "공개 권고"
-          },
-          {
-            "_type": "span",
-            "_key": "sp",
-            "marks": [],
-            "text": "를 구분하면 혼동이 줄어듭니다. ‘공개’라는 말이 들어가도, 처음부터 상세한 재현 절차를 대중에게 올리는 것이 원칙은 아닙니다."
-          }
-        ]
-      },
-      {
-        "_type": "table",
-        "_key": "tv",
-        "rows": [
-          {
-            "_type": "tableRow",
-            "_key": "rr",
-            "cells": ["구분", "목적", "보통 포함하는 내용"]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "rs",
-            "cells": [
-              "최초 보고",
-              "문제를 안전하게 알림",
-              "영향 요약, 영향받는 범위, 재현에 필요한 최소 정보"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "rt",
-            "cells": [
-              "비공개 조정",
-              "사실 확인과 대응 준비",
-              "우선순위, 수정·완화책, 관련 공급망과의 소통"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "ru",
-            "cells": [
-              "공개 권고",
-              "이용자가 자신을 보호하게 도움",
-              "영향받는 버전, 업데이트·완화 방법, 확인 가능한 식별 정보"
-            ]
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bz",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "lx",
-            "_type": "link",
-            "href": "https://www.cisa.gov/sites/default/files/bod-20-01.pdf",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sw",
-            "marks": [],
-            "text": "이 과정은 버그 바운티와도 다릅니다. 버그 바운티는 유효한 발견에 보상을 제공할 수 있는 프로그램이고, 취약점 공개 정책은 무엇을 시험해도 되는지, 어디에 알려야 하는지, 보고를 어떻게 처리할지를 정하는 약속입니다. 보상이 있어야만 책임 있는 공개가 가능한 것은 아닙니다."
-          },
-          { "_type": "span", "_key": "sy", "marks": ["lx"], "text": "[2]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b11",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s10",
+            "_key": "sh",
             "marks": [],
-            "text": "AI가 찾은 단서는 왜 다시 확인해야 할까?"
+            "text": "What are the five steps?"
           }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b13",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s12",
-            "marks": [],
-            "text": "AI는 많은 코드와 설정을 빠르게 훑어 의심스러운 경로를 찾거나, 제품별 차이를 비교하는 데 도움을 줄 수 있습니다. 하지만 그 결과가 곧바로 ‘실제 취약점’이라는 뜻은 아닙니다. 특정 버전·구성·권한 조건에서 실제로 영향이 생기는지, 이미 막는 장치가 있는지, 설명한 방식이 재현되는지는 별도로 확인해야 합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b17",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l15",
-            "_type": "link",
-            "href": "https://openai.com/policies/outbound-coordinated-disclosure-policy/",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s14",
-            "marks": [],
-            "text": "OpenAI의 외부 소프트웨어 취약점 공개 정책도 AI·에이전트 기반 보안 분석을 발견 방법 중 하나로 들면서, 발견 뒤 보안 영향 검증과 동료 검토를 요구합니다. 자동화 시스템이 찾은 결과는 보안 엔지니어가 공개 전에 검토해야 한다고 명시합니다."
-          },
-          { "_type": "span", "_key": "s16", "marks": ["l15"], "text": "[3]" }
         ]
       },
       {
         "_type": "bodyImage",
-        "_key": "i18",
-        "alt": "AI가 찾아낸 보안 단서를 사람이 검증하고, 비공개로 조정해 수정과 완화를 거쳐 공개하는 흐름도",
-        "caption": "AI의 발견은 출발점입니다. 공개 전에는 영향과 재현 가능성을 확인하고, 고칠 시간과 보호 방법을 함께 조정합니다. · DECHIVE",
+        "_key": "ij",
+        "alt": "Diagram: find, check, tell the maker, fix and publish; the first four steps stay secret, then it is the user's turn to update",
+        "caption": "The normal order. In an emergency it can be faster. · DECHIVE",
         "asset": {
-          "_id": "346f82ec4c8646a36336812a59cff66815d475e9-1672x941",
-          "url": "/media/346f82ec4c8646a36336812a59cff66815d475e9-1672x941",
+          "_id": "9b9ef90e96b57fdcff56eb16c53abfffc2327291-1672x941",
+          "url": "/media/9b9ef90e96b57fdcff56eb16c53abfffc2327291-1672x941",
           "metadata": {
             "dimensions": {
               "width": 1672,
@@ -54843,158 +54690,333 @@
       },
       {
         "_type": "block",
-        "_key": "b1a",
+        "_key": "bm",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s19",
+            "_key": "sk",
+            "marks": ["strong"],
+            "text": "Find."
+          },
+          {
+            "_type": "span",
+            "_key": "sl",
             "marks": [],
-            "text": "AI가 찾은 후보를 다룰 때는 다음 세 질문이 특히 중요합니다."
+            "text": " A person or an AI sees something strange."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bp",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sn",
+            "marks": ["strong"],
+            "text": "Check."
+          },
+          {
+            "_type": "span",
+            "_key": "so",
+            "marks": [],
+            "text": " Is it real? Which versions have the problem?"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bs",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sq",
+            "marks": ["strong"],
+            "text": "Tell."
+          },
+          {
+            "_type": "span",
+            "_key": "sr",
+            "marks": [],
+            "text": " The maker gets a private report."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bv",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "st",
+            "marks": ["strong"],
+            "text": "Fix."
+          },
+          {
+            "_type": "span",
+            "_key": "su",
+            "marks": [],
+            "text": " The maker works on an update."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "by",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sw",
+            "marks": ["strong"],
+            "text": "Publish."
+          },
+          {
+            "_type": "span",
+            "_key": "sx",
+            "marks": [],
+            "text": " Everyone learns who is affected and what to do."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b10",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sz",
+            "marks": [],
+            "text": "Can I trust it when an AI finds a hole?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1c",
+        "_key": "b12",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1b",
+            "_key": "s11",
             "marks": [],
-            "text": "실제로 재현되는가? 추측이나 코드 모양이 아니라, 허가된 통제 환경에서 영향과 조건을 확인합니다."
+            "text": "Not without a check. AI can read a lot of code quickly, but it also reports problems that are not real. Each false report costs the maker time."
           }
-        ],
-        "listItem": "number",
-        "level": 1
+        ]
       },
       {
         "_type": "block",
-        "_key": "b1e",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1d",
-            "marks": [],
-            "text": "누가 영향을 받는가? 제품명만이 아니라 버전, 설정, 권한, 의존 관계를 구분합니다."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b1g",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1f",
-            "marks": [],
-            "text": "지금 피해를 줄이는 방법은 무엇인가? 수정이 나오기 전에도 설정 변경, 접근 제한, 탐지처럼 가능한 완화책을 함께 검토합니다."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b1l",
+        "_key": "b1b",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l1i",
+            "_key": "l16",
             "_type": "link",
-            "href": "https://openai.com/index/vulnerability-response-with-ai/",
+            "href": "https://openai.com/policies/outbound-coordinated-disclosure-policy/",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l19",
+            "_type": "link",
+            "href": "https://www.anthropic.com/coordinated-vulnerability-disclosure",
             "openInNewTab": true
           }
         ],
         "children": [
           {
             "_type": "span",
-            "_key": "s1h",
+            "_key": "s13",
             "marks": [],
-            "text": "최근 OpenAI가 소개한 사례는 이 구분을 잘 보여 줍니다. 공동 연구진은 AI를 이용해 Windows의 .NET 관련 문제를 조사했고, 서로 다른 제품의 이진 파일을 분석한 뒤 자신들이 소유한 통제된 연구 환경에서 결과를 독립 검증했다고 설명합니다. 그 결과 제품마다 필요한 권한과 위험이 달랐으며, 관련 조직에 공동 보고하고 패치가 준비되는 동안 임시 보호책도 실험했습니다."
+            "text": "OpenAI's rules say that a "
           },
-          { "_type": "span", "_key": "s1j", "marks": ["l1i"], "text": "[4]" },
           {
             "_type": "span",
-            "_key": "s1k",
+            "_key": "s14",
+            "marks": ["strong"],
+            "text": "security engineer must review"
+          },
+          {
+            "_type": "span",
+            "_key": "s15",
             "marks": [],
-            "text": " 이 사례는 AI가 탐색을 빠르게 할 수 있어도, 실제 노출 범위와 보호 우선순위는 환경별 검증으로 결정된다는 점을 보여 줍니다."
-          }
+            "text": " a find from an automated system before the report goes out."
+          },
+          { "_type": "span", "_key": "s17", "marks": ["l16"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s18",
+            "marks": [],
+            "text": " Anthropic says that it aims to send reports that a person has reviewed."
+          },
+          { "_type": "span", "_key": "s1a", "marks": ["l19"], "text": "[2]" }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1n",
+        "_key": "b1d",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1m",
+            "_key": "s1c",
             "marks": [],
-            "text": "좋은 보고에는 무엇이 들어갈까?"
+            "text": "How much time does the maker get?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1p",
+        "_key": "b1h",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1o",
+            "_key": "s1e",
             "marks": [],
-            "text": "받는 사람이 빠르게 판단하려면 보고는 ‘이상해 보인다’보다 재현 가능하고 우선순위를 정할 수 있는 정보에 가까워야 합니다. 다만 민감한 개인정보, 불필요한 대량 데이터, 공격에 바로 쓸 수 있는 상세 내용은 최소화해야 합니다. 각 조직의 공개 정책과 허용 범위를 먼저 따르는 것이 출발점입니다."
+            "text": "For years, "
+          },
+          {
+            "_type": "span",
+            "_key": "s1f",
+            "marks": ["strong"],
+            "text": "90 days"
+          },
+          {
+            "_type": "span",
+            "_key": "s1g",
+            "marks": [],
+            "text": " was a well-known limit. Now the time is getting shorter, because AI helps attackers to find holes faster too."
           }
         ]
       },
       {
         "_type": "table",
-        "_key": "t1w",
+        "_key": "t1m",
         "rows": [
           {
             "_type": "tableRow",
-            "_key": "r1q",
-            "cells": ["확인 항목", "왜 필요한가"]
+            "_key": "r1i",
+            "cells": ["Who", "Rule in December 2026", "What comes next"]
           },
           {
             "_type": "tableRow",
-            "_key": "r1r",
+            "_key": "r1j",
             "cells": [
-              "문제와 영향의 짧은 요약",
-              "무엇을 먼저 볼지 정하는 데 도움"
+              "Google Project Zero[[3]](https://projectzero.google/vulnerability-disclosure-policy.html)",
+              "90 days",
+              "**60 days** from February 2, 2027, and 30 days from January 3, 2028 (planned)"
             ]
           },
           {
             "_type": "tableRow",
-            "_key": "r1s",
-            "cells": ["영향받는 제품·버전·조건", "재현과 범위 확인의 기준"]
+            "_key": "r1k",
+            "cells": [
+              "Anthropic[[4]](https://www.anthropic.com/news/coordinated-vulnerability-disclosure-timelines)",
+              "90 days for reports sent before January 1, 2027",
+              "**30 days** for serious holes, 45 days for others"
+            ]
           },
           {
             "_type": "tableRow",
-            "_key": "r1t",
-            "cells": ["안전한 재현 정보", "허위 경보를 줄이고 수정 검증에 도움"]
+            "_key": "r1l",
+            "cells": [
+              "OpenAI[[1]](https://openai.com/policies/outbound-coordinated-disclosure-policy/)",
+              "No fixed number of days",
+              "–"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1q",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1n",
+            "marks": [],
+            "text": "If attackers already use the hole, Google and Anthropic both name a much shorter limit: "
           },
           {
-            "_type": "tableRow",
-            "_key": "r1u",
-            "cells": ["관찰한 결과와 예상 결과", "결함의 경계를 분명히 함"]
+            "_type": "span",
+            "_key": "s1o",
+            "marks": ["strong"],
+            "text": "7 days"
+          },
+          { "_type": "span", "_key": "s1p", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1s",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1r",
+            "marks": [],
+            "text": "There is a price. Many free programs are looked after by a few volunteers, and they get more reports with less time. Anthropic itself writes that shorter limits may put more pressure on them."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1u",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1t",
+            "marks": [],
+            "text": "What does this mean for me?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1x",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1v",
+            "marks": ["strong"],
+            "text": "Update sooner."
           },
           {
-            "_type": "tableRow",
-            "_key": "r1v",
-            "cells": ["이미 시도한 완화 또는 우회", "대응책을 검토하는 출발점"]
+            "_type": "span",
+            "_key": "s1w",
+            "marks": [],
+            "text": " When the details are public, attackers can read them too."
           }
         ]
       },
@@ -55002,47 +55024,44 @@
         "_type": "block",
         "_key": "b21",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l1y",
-            "_type": "link",
-            "href": "https://www.cisa.gov/sites/default/files/bod-20-01.pdf",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
+          { "_type": "span", "_key": "s1y", "marks": [], "text": "Turn on " },
           {
             "_type": "span",
-            "_key": "s1x",
-            "marks": [],
-            "text": "미국 CISA의 지침도 정책에 보고 채널, 취약점의 위치·잠재적 영향·재현에 필요한 기술 정보와 같은 항목을 요청하라고 안내합니다. 또한 선의로 정책을 따른 연구를 허가하고, 접수·초기 평가·해결 결과에 대한 소통 기준을 두도록 제시합니다."
+            "_key": "s1z",
+            "marks": ["strong"],
+            "text": "automatic updates"
           },
-          { "_type": "span", "_key": "s1z", "marks": ["l1y"], "text": "[2]" },
           {
             "_type": "span",
             "_key": "s20",
             "marks": [],
-            "text": " 이는 특정 조직의 일정을 보장하는 공식이 아니라, 보고가 사라지거나 방치되지 않도록 만드는 운영 기준입니다."
+            "text": " for your phone, computer and browser."
           }
-        ]
+        ],
+        "listItem": "number",
+        "level": 1
       },
       {
         "_type": "block",
         "_key": "b23",
-        "style": "h2",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s22",
             "marks": [],
-            "text": "언제 공개할까: ‘패치가 나왔으니 끝’은 아니다"
+            "text": "Restart when the device asks for it. Some updates work only after that."
           }
-        ]
+        ],
+        "listItem": "number",
+        "level": 1
       },
       {
         "_type": "block",
-        "_key": "b25",
+        "_key": "b27",
         "style": "normal",
         "markDefs": [],
         "children": [
@@ -55050,49 +55069,51 @@
             "_type": "span",
             "_key": "s24",
             "marks": [],
-            "text": "공개 시점은 단순한 날짜 계산이 아닙니다. 수정이 배포됐더라도 이용자가 업데이트할 수 있는지, 임시 완화책이 있는지, 실제 악용 징후가 있는지, 하나의 구성요소를 여러 제품이 함께 쓰는지에 따라 위험이 달라집니다. 널리 쓰이는 구성요소라면 여러 공급자와 운영자가 함께 준비해야 할 수 있습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2a",
-        "style": "normal",
-        "markDefs": [
+            "text": "Do not forget the "
+          },
           {
-            "_key": "l27",
-            "_type": "link",
-            "href": "https://openai.com/policies/outbound-coordinated-disclosure-policy/",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
+            "_type": "span",
+            "_key": "s25",
+            "marks": ["strong"],
+            "text": "router"
+          },
           {
             "_type": "span",
             "_key": "s26",
             "marks": [],
-            "text": "그래서 책임 있는 공개는 보통 비공개로 시작하지만, 항상 비공개로만 끝나지는 않습니다. OpenAI의 정책은 기본적으로 초기 공개를 비공개로 하고, 유지보수자의 동의가 있을 때 공개한다고 밝힙니다. 다만 실제 악용의 신뢰할 만한 증거, 연락 불가·무응답, 공익상 보호 필요 같은 경우에는 공개를 검토할 수 있다고 적습니다."
-          },
-          { "_type": "span", "_key": "s28", "marks": ["l27"], "text": "[3]" },
-          {
-            "_type": "span",
-            "_key": "s29",
-            "marks": [],
-            "text": " 이는 공개 여부와 시점을 위험에 맞춰 판단해야 한다는 뜻이지, 누구나 임의로 상세 정보를 게시해도 된다는 허가는 아닙니다."
+            "text": ", the camera and the TV."
           }
-        ]
+        ],
+        "listItem": "number",
+        "level": 1
       },
       {
         "_type": "block",
-        "_key": "b2c",
+        "_key": "b29",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s2b",
+            "_key": "s28",
             "marks": [],
-            "text": "공개 권고가 유용하려면 최소한 다음을 독자가 확인할 수 있어야 합니다."
+            "text": "Replace devices that no longer get updates."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2b",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2a",
+            "marks": [],
+            "text": "What should I do if I find a hole myself?"
           }
         ]
       },
@@ -55104,9 +55125,15 @@
         "children": [
           {
             "_type": "span",
+            "_key": "s2c",
+            "marks": ["strong"],
+            "text": "Stop."
+          },
+          {
+            "_type": "span",
             "_key": "s2d",
             "marks": [],
-            "text": "내가 쓰는 제품·버전·구성이 영향 범위에 들어가는지 확인할 수 있는가?"
+            "text": " Do not look at other people's data, and do not test more than you are allowed to."
           }
         ],
         "listItem": "number",
@@ -55122,7 +55149,7 @@
             "_type": "span",
             "_key": "s2f",
             "marks": [],
-            "text": "업데이트, 설정 변경, 접근 제한 등 지금 할 조치가 분명한가?"
+            "text": "Look for a page called \"Security\" or \"Report a vulnerability\" on the maker's website."
           }
         ],
         "listItem": "number",
@@ -55138,23 +55165,7 @@
             "_type": "span",
             "_key": "s2h",
             "marks": [],
-            "text": "수정 또는 완화가 실제로 적용됐는지 검증할 방법이 있는가?"
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2k",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2j",
-            "marks": [],
-            "text": "아직 해결되지 않은 제한과 다음 안내 채널이 솔직하게 적혀 있는가?"
+            "text": "Write down the product, the version, what you did and what happened."
           }
         ],
         "listItem": "number",
@@ -55163,101 +55174,33 @@
       {
         "_type": "block",
         "_key": "b2m",
-        "style": "h2",
+        "style": "normal",
         "markDefs": [],
         "children": [
+          { "_type": "span", "_key": "s2j", "marks": [], "text": "Send it " },
+          {
+            "_type": "span",
+            "_key": "s2k",
+            "marks": ["strong"],
+            "text": "in private"
+          },
           {
             "_type": "span",
             "_key": "s2l",
             "marks": [],
-            "text": "흔한 오해와 한계"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2o",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2n",
-            "marks": [],
-            "text": "‘AI가 찾았으니 정확하다’는 오해는 위험합니다. AI의 결과는 후보일 수 있으며, 잘못된 양성·음성 모두 가능하므로 사람이 영향과 재현성을 검토해야 합니다. 반대로 ‘사람이 검토하니 AI는 필요 없다’도 맞지 않습니다. AI는 분석 범위를 넓히고 반복 작업을 줄여, 사람이 판단과 조정에 더 집중하게 할 수 있습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2t",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l2q",
-            "_type": "link",
-            "href": "https://openai.com/policies/openai-cve-assignment-policy/",
-            "openInNewTab": true
+            "text": ". Do not post it on social media."
           }
         ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2p",
-            "marks": [],
-            "text": "또 하나의 오해는 ‘CVE가 있으면 이미 안전하다’는 생각입니다. CVE는 공개된 취약점을 추적하는 표준 식별자일 수 있지만, 모든 발견에 자동으로 붙는 것은 아니며, 식별자 자체가 업데이트나 완화를 대신하지도 않습니다."
-          },
-          { "_type": "span", "_key": "s2r", "marks": ["l2q"], "text": "[5]" },
-          {
-            "_type": "span",
-            "_key": "s2s",
-            "marks": [],
-            "text": " 그리고 취약점 공개는 침해 사고 신고와도 다릅니다. 이미 공격이나 정보 유출이 발생했다면 조직의 사고 대응 절차와 긴급 연락 경로가 별도로 필요할 수 있습니다."
-          }
-        ]
+        "listItem": "number",
+        "level": 1
       },
       {
         "_type": "block",
-        "_key": "b2x",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2u",
-            "marks": [],
-            "text": "책임 있는 취약점 공개의 성공 기준은 발견 건수나 화제성이 아닙니다. "
-          },
-          {
-            "_type": "span",
-            "_key": "s2v",
-            "marks": ["strong"],
-            "text": "유효한 문제를 정확히 확인하고, 영향을 받는 사람이 먼저 보호할 수 있게 하며, 나중에는 필요한 사실과 조치를 투명하게 남기는 것"
-          },
-          {
-            "_type": "span",
-            "_key": "s2w",
-            "marks": [],
-            "text": "입니다. AI가 보안 허점을 더 자주 찾아내는 시대일수록, 탐지 능력만큼 이 협력의 품질이 중요합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2z",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          { "_type": "span", "_key": "s2y", "marks": [], "text": "확인한 자료" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b32",
+        "_key": "b2q",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l30",
+            "_key": "l2o",
             "_type": "link",
             "href": "https://www.kb.cert.org/vuls/guidance/",
             "openInNewTab": true
@@ -55266,55 +55209,97 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s31",
-            "marks": ["l30"],
-            "text": "CERT/CC, Vulnerability Disclosure Guidance"
-          }
+            "_key": "s2n",
+            "marks": [],
+            "text": "If nobody answers, ask a national security centre for help. In the US, for example, there is CERT/CC."
+          },
+          { "_type": "span", "_key": "s2p", "marks": ["l2o"], "text": "[5]" }
         ],
         "listItem": "number",
         "level": 1
       },
       {
         "_type": "block",
-        "_key": "b35",
+        "_key": "b2s",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l33",
-            "_type": "link",
-            "href": "https://www.cisa.gov/sites/default/files/bod-20-01.pdf",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s34",
-            "marks": ["l33"],
-            "text": "CISA, Binding Operational Directive 20-01: Develop and Publish a Vulnerability Disclosure Policy"
+            "_key": "s2r",
+            "marks": [],
+            "text": "Rules and laws are different in each country. A good intention does not always protect you, so read the maker's rules first."
           }
-        ],
-        "listItem": "number",
-        "level": 1
+        ]
       },
       {
         "_type": "block",
-        "_key": "b38",
+        "_key": "b2u",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2t",
+            "marks": [],
+            "text": "Is this the same as a bug bounty?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2y",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s2v", "marks": [], "text": "No. A " },
+          {
+            "_type": "span",
+            "_key": "s2w",
+            "marks": ["strong"],
+            "text": "bug bounty"
+          },
+          {
+            "_type": "span",
+            "_key": "s2x",
+            "marks": [],
+            "text": " is a programme that can pay you for a find. Responsible disclosure is the way you report it, with or without money."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b30",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2z",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b34",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l36",
+            "_key": "l32",
             "_type": "link",
             "href": "https://openai.com/policies/outbound-coordinated-disclosure-policy/",
             "openInNewTab": true
           }
         ],
         "children": [
+          { "_type": "span", "_key": "s31", "marks": [], "text": "OpenAI, " },
           {
             "_type": "span",
-            "_key": "s37",
-            "marks": ["l36"],
-            "text": "OpenAI, Outbound coordinated disclosure policy"
+            "_key": "s33",
+            "marks": ["l32"],
+            "text": "Outbound coordinated disclosure policy"
           }
         ],
         "listItem": "number",
@@ -55322,13 +55307,48 @@
       },
       {
         "_type": "block",
-        "_key": "b3b",
+        "_key": "b39",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l39",
+            "_key": "l36",
             "_type": "link",
-            "href": "https://openai.com/index/vulnerability-response-with-ai/",
+            "href": "https://www.anthropic.com/coordinated-vulnerability-disclosure",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s35",
+            "marks": [],
+            "text": "Anthropic, "
+          },
+          {
+            "_type": "span",
+            "_key": "s37",
+            "marks": ["l36"],
+            "text": "Coordinated vulnerability disclosure for Claude-discovered vulnerabilities"
+          },
+          {
+            "_type": "span",
+            "_key": "s38",
+            "marks": [],
+            "text": " (updated November 20, 2026)"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3d",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3b",
+            "_type": "link",
+            "href": "https://projectzero.google/vulnerability-disclosure-policy.html",
             "openInNewTab": true
           }
         ],
@@ -55336,8 +55356,14 @@
           {
             "_type": "span",
             "_key": "s3a",
-            "marks": ["l39"],
-            "text": "OpenAI, Scaling a coordinated response to critical vulnerabilities"
+            "marks": [],
+            "text": "Google Project Zero, "
+          },
+          {
+            "_type": "span",
+            "_key": "s3c",
+            "marks": ["l3b"],
+            "text": "Vulnerability disclosure policy"
           }
         ],
         "listItem": "number",
@@ -55345,55 +55371,106 @@
       },
       {
         "_type": "block",
-        "_key": "b3e",
+        "_key": "b3i",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l3c",
+            "_key": "l3f",
             "_type": "link",
-            "href": "https://openai.com/policies/openai-cve-assignment-policy/",
+            "href": "https://www.anthropic.com/news/coordinated-vulnerability-disclosure-timelines",
             "openInNewTab": true
           }
         ],
         "children": [
           {
             "_type": "span",
-            "_key": "s3d",
-            "marks": ["l3c"],
-            "text": "OpenAI, CVE assignment policy"
+            "_key": "s3e",
+            "marks": [],
+            "text": "Anthropic, "
+          },
+          {
+            "_type": "span",
+            "_key": "s3g",
+            "marks": ["l3f"],
+            "text": "Responding to AI-enabled vulnerability discovery"
+          },
+          {
+            "_type": "span",
+            "_key": "s3h",
+            "marks": [],
+            "text": " (November 16, 2026)"
           }
         ],
         "listItem": "number",
         "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3m",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3k",
+            "_type": "link",
+            "href": "https://www.kb.cert.org/vuls/guidance/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s3j", "marks": [], "text": "CERT/CC, " },
+          {
+            "_type": "span",
+            "_key": "s3l",
+            "marks": ["l3k"],
+            "text": "Vulnerability disclosure guidance"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3o",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3n",
+            "marks": [],
+            "text": "All sources were checked on December 22, 2026."
+          }
+        ]
       }
     ]
   },
   {
     "_id": "knowledge-on-premise-ai-vs-cloud-ai",
-    "title": "온프레미스 AI란 무엇일까 — 클라우드 AI와는 무엇이 다를까",
-    "summary": "온프레미스 AI는 모델을 조직의 시설 안에서 운영하는 방식입니다. 클라우드 AI와의 차이, 혼동하기 쉬운 개념, 데이터 경계·운영 책임·비용을 확인하는 기준을 살펴봅니다.",
+    "title": "On-premises AI vs cloud AI: where does your data go?",
+    "summary": "Cloud AI works on the provider's computers. On-premises AI works in your own building. Compare data, cost and work in one table, and see why Claude and Gemini can now run in a company's own data centre.",
     "slug": "on-premise-ai-vs-cloud-ai",
     "publishedAt": "2026-12-09T04:16:40.041Z",
-    "updatedAt": "2026-12-09T04:16:40Z",
+    "updatedAt": "2026-12-22T00:00:00Z",
     "category": "Infrastructure",
     "categorySlug": "infrastructure",
     "layer": "topics",
     "tags": ["on-device"],
     "keywords": [
-      "온프레미스 AI",
       "on-premises AI",
-      "클라우드 AI",
-      "AI 추론",
-      "하이브리드 클라우드",
-      "데이터 주권"
+      "on-premise AI vs cloud AI",
+      "private AI",
+      "local AI",
+      "data sovereignty",
+      "AWS AI Factories",
+      "Google Distributed Cloud"
     ],
     "thumbnail": {
       "_type": "image",
-      "alt": "어두운 남색 서재의 오른쪽 책상 위에 황동 조명과 검은 서버 장비가 놓인 모습",
-      "caption": "AI가 무엇을 하느냐만큼, 데이터와 추론이 어디에서 이루어지는지도 설계의 일부입니다. · DECHIVE",
+      "alt": "A small black server and a closed notebook stand on a desk under a brass lamp in a dark navy study",
+      "caption": "The same question, but a different place for the answer. · DECHIVE",
       "asset": {
-        "_id": "6d2286be966b05618171f36b8976deb90ad426ea-1672x941",
-        "url": "/media/6d2286be966b05618171f36b8976deb90ad426ea-1672x941",
+        "_id": "d8371d32aea71973b7cef3b1290d2c0d5f84af05-1672x941",
+        "url": "/media/d8371d32aea71973b7cef3b1290d2c0d5f84af05-1672x941",
         "metadata": {
           "dimensions": {
             "width": 1672,
@@ -55403,104 +55480,90 @@
         }
       }
     },
-    "bodyText": "온프레미스 AI(on-premises AI)는 AI 모델의 추론이나 학습을 조직이 사용하는 현장 시설 안의 컴퓨팅 자원에서 실행하는 배치 방식입니다. 여기서 ‘온프레미스’는 모델의 크기나 공개·비공개 여부가 아니라, 서버와 데이터 처리가 놓인 경계를 가리킵니다. 사내 데이터센터, 공장, 병원, 매장, 연구시설처럼 조직이 통제하는 장소가 그 경계가 될 수 있습니다.\n\n반대로 클라우드 AI는 보통 인터넷을 통해 원격의 공급자 인프라에 있는 AI 서비스를 이용하는 방식입니다. 클라우드 컴퓨팅은 컴퓨팅 자원을 인터넷을 통해 필요할 때 서비스로 제공하는 모델이며, 그 물리 자원은 일반적으로 공급자가 운영합니다.[1] 온프레미스와 클라우드는 어느 쪽이 더 ‘AI답다’는 구분이 아닙니다. 같은 일을 하더라도 요청·데이터·모델이 어디에 있고 누가 운영하는지가 다릅니다.\n\nAI 요청은 어디서 처리될까?\n\n생성형 AI를 쓸 때 사용자는 문서나 질문을 보내고 모델은 이를 계산해 답을 만듭니다. 이 계산을 추론(inference)이라고 합니다. 클라우드 AI에서는 이 요청이 네트워크를 통해 공급자 데이터센터의 모델 서비스로 전달되는 것이 일반적입니다. 온프레미스 AI에서는 모델이 조직 시설 안의 서버나 장비에 배치되어, 요청을 그 내부 경계에서 처리하도록 설계할 수 있습니다.\n\n이 한 장면만으로 모든 것을 판단할 수는 없습니다. 검색용 문서, 대화 기록, 관측 로그, 백업, 업데이트 서버가 별도로 연결될 수 있기 때문입니다. 그래서 “사내에서 AI를 쓴다”보다 어떤 데이터가 어느 구간에서 경계를 넘는가를 묻는 편이 정확합니다.\n\n클라우드 AI와 무엇이 다를까?\n\n차이는 주로 네 가지 질문으로 드러납니다.\n\n클라우드의 장점은 필요한 컴퓨팅 자원을 서비스로 빠르게 확보하고 수요에 맞춰 조절할 수 있다는 데 있습니다.[1] 반면 온프레미스는 지연 시간이 매우 짧아야 하거나, 연결이 끊겨도 동작해야 하거나, 특정 데이터가 정한 시설 밖을 나가면 안 되는 업무에 적합할 수 있습니다. Microsoft도 로컬 추론의 사용 이유로 지연 시간, 오프라인 운영, 데이터 프라이버시를 들고 있습니다.[2]\n\n그러나 표의 구분은 비용·안전성의 승패표가 아닙니다. 온프레미스에서는 장비 구매, 전력과 냉각, 장애 대응, 용량 계획, 모델 배포와 패치를 직접 감당해야 할 수 있습니다. 클라우드에서는 그런 물리 운영 부담을 줄일 수 있지만, 사용량·전송·저장·관리 서비스가 합쳐진 비용과 서비스 조건을 살펴야 합니다. 사용량이 들쭉날쭉하거나 빠른 실험이 필요한 경우에는 클라우드가, 꾸준히 큰 부하를 내부에서 처리해야 하는 경우에는 온프레미스가 각각 합리적일 수 있습니다. 실제 선택은 예상 부하와 운영 역량을 숫자로 비교해야 합니다.\n\n‘사내 설치’와 같은 말은 아니다\n\n온프레미스 AI를 설명할 때 세 가지를 섞기 쉽습니다.\n\n로컬 AI는 범위가 더 작을 수 있다\n\n노트북이나 휴대전화에서 모델을 돌리는 일은 로컬 AI 또는 온디바이스 AI라고 부릅니다. 이것도 넓게 보면 조직 밖으로 요청을 보내지 않는 실행일 수 있지만, 온프레미스는 한 대의 기기보다 조직 시설의 서버·클러스터까지 포함하는 배치 개념입니다. ‘내 PC에서 실행한다’와 ‘사내 플랫폼으로 여러 사용자를 제공한다’는 운영 난이도가 다릅니다.\n\n프라이빗 클라우드는 운영 방식의 이름이다\n\n프라이빗 클라우드는 한 조직을 위한 컴퓨팅 자원 풀을 뜻하며, 자체 데이터센터에 구축하면 온프레미스가 될 수 있습니다. 하지만 온프레미스 장비라고 해서 반드시 클라우드식 자동화나 셀프서비스를 제공하는 것은 아닙니다. Google Cloud도 자체 데이터센터에 호스팅한 프라이빗 클라우드를 온프레미스라고 설명하면서, 공용·프라이빗·하이브리드를 서로 다른 배치 모델로 구분합니다.[1]\n\n하이브리드는 섞어 쓰는 설계다\n\n모델 추론은 현장에서 하고, 대규모 학습이나 장기 보관은 클라우드에서 할 수 있습니다. 또는 민감한 원문은 내부에 두고, 익명화한 통계나 비민감 업무만 외부 서비스에 보낼 수 있습니다. 이것이 하이브리드 설계입니다. 어느 한쪽을 택하면 다른 쪽을 영원히 배제한다는 뜻이 아닙니다.[3]\n\n또한 온프레미스는 ‘인터넷과 완전히 분리됨’을 자동으로 뜻하지 않습니다. 모델 카탈로그 동기화, 원격 모니터링, 인증, 라이선스, 기술 지원을 위해 외부 연결이 있을 수 있습니다. AWS Outposts처럼 고객 시설에 컴퓨팅·저장 자원을 두면서도 AWS가 운영·관리하고 리전과 연결하는 방식도 있습니다.[4] 위치와 관리 주체는 따로 확인해야 합니다.\n\n최근 사례가 보여 주는 것\n\n이 구분은 특정 모델에만 적용되는 말이 아닙니다. 예를 들어 Anthropic은 2026년 12월 변경 이력에서 AWS AI Factories를 통한 Claude를 승인된 지역의 기업이 자체 데이터센터에서 실행할 수 있으며, 입력과 출력이 온프레미스에 남는다고 안내했습니다.[5] AWS는 이 구성이 고객 데이터센터에 전용·완전관리형 AI 인프라를 배치하고, 추론이 그 고객 데이터센터에서 실행된다고 설명합니다.[6]\n\n이 사례의 핵심은 ‘Claude가 달라졌다’가 아닙니다. 모델 API와 관리 경험은 익숙하게 유지하면서도, 추론 데이터 경계를 고객 시설 쪽으로 옮길 수 있다는 배치 선택지입니다. 동시에 AWS가 인프라를 운영할 수 있으므로, 장비가 건물 안에 있다는 사실만으로 모든 운영 책임이 내부에 있다는 뜻도 아닙니다.\n\n온프레미스면 데이터는 항상 안전할까?\n\n아닙니다. 온프레미스는 통제 지점을 늘릴 수 있지만 보안을 자동으로 완성하지 않습니다. 내부 사용자 권한, 비밀키, 네트워크 분리, 저장 데이터 암호화, 운영자 접근, 감사 로그, 취약점 패치가 제대로 설계되지 않으면 데이터는 여전히 노출될 수 있습니다. 반대로 클라우드도 암호화·접근 제어·감사 기능을 제공할 수 있습니다. 장소만으로 안전성을 판정하면 안 됩니다.\n\n특히 생성형 AI에는 모델에 넣는 프롬프트와 답변 외에도 다음 경로가 생길 수 있습니다.\n\n검색 증강(RAG)에 쓰는 문서와 벡터 데이터베이스\n\n사용자 계정, 권한, 대화·감사 로그\n\n모델 파일, 컨테이너 이미지, 업데이트와 취약점 패치\n\n원격 모니터링, 오류 보고, 백업·재해 복구\n\n외부 도구 호출과 그 도구로 전달되는 인수·결과\n\n따라서 “데이터가 밖으로 나가지 않는다”는 문장은 범위를 붙여야 합니다. 예를 들어 ‘프롬프트와 응답은 현장 추론 경계 안에 남는다’와 ‘로그·백업·모델 업데이트까지 모두 같은 경계 안에 있다’는 서로 다른 주장입니다. AWS AI Factories FAQ도 데이터 플레인이 리전 서비스와 통합하도록 명시적으로 선택하지 않는 한 해당 경계에 남는다고 설명합니다. 이런 조건문을 계약·설정·네트워크 구성에서 확인해야 합니다.[7]\n\n도입 전에 확인할 기준\n\n배치 방식을 고를 때는 제품 이름보다 업무 흐름을 먼저 그려 보는 것이 좋습니다.\n\n처리 경계: 프롬프트, 첨부 파일, 검색 문서, 응답, 로그, 백업은 각각 어디에서 처리·저장되는가?\n\n성능 기준: 허용 지연 시간, 동시 사용자 수, 모델 크기, 하루·월별 최대 부하는 얼마인가?\n\n연결 조건: 인터넷이 끊겨도 추론·인증·검색이 계속되어야 하는가? 외부 연결이 필요하다면 어느 목적에만 허용할 것인가?\n\n운영 책임: GPU 장애, 용량 증설, 모델 업데이트, 보안 패치, 접근 권한, 24시간 대응은 누가 맡는가?\n\n검증 방법: 실제 네트워크 흐름과 저장 위치를 설정 문서·방화벽 로그·감사 로그로 확인할 수 있는가?\n\n복구 계획: 장비 고장이나 시설 장애 때 데이터를 어떻게 복구하고, 서비스는 어느 수준까지 계속 제공되는가?\n\n마지막 질문은 특히 중요합니다. 공급자의 설명만으로 ‘온프레미스’를 확정하지 말고, 실제 요청을 시험해 DNS·프록시·방화벽·저장소·로그의 경로를 확인해야 합니다. 민감한 업무라면 보안·법무·인프라 담당자가 같은 데이터 흐름도를 검토하는 과정도 필요합니다.\n\n온프레미스 AI는 클라우드 AI의 반대말이라기보다 AI 처리 위치와 통제 범위를 선택하는 방식입니다. 짧은 지연, 현장 데이터, 연결 제한, 규제 요구가 중요한 상황에서는 강력한 선택지가 될 수 있습니다. 다만 그 대가로 장비와 운영 책임이 따라옵니다. 어떤 모델을 쓸지와 함께, 데이터가 어디를 지나고 누가 어떤 증거로 그 경계를 확인할지를 정할 때 비로소 두 방식의 차이가 실무적인 판단이 됩니다.\n\n확인한 자료\n\nGoogle Cloud, What is Cloud Computing?\n\nMicrosoft Learn, AI workloads on Azure Local\n\nGoogle Cloud, Hybrid deployment archetype\n\nAWS Documentation, What is AWS Outposts?\n\nAnthropic, Claude Changelog\n\nAWS, AI Factories now bring Anthropic and OpenAI models to customers’ own data centers\n\nAWS, AI Factories FAQs 질문 온프레미스 AI 클라우드 AI 추론은 어디서 하나? 조직 시설 안의 서버·클러스터·장비 공급자 원격 인프라의 서비스 용량은 어떻게 준비하나? 필요한 GPU·전력·저장공간을 미리 설계하고 운영 필요량을 늘리거나 줄이는 서비스를 이용할 수 있음 운영은 누가 맡나? 조직 또는 계약한 운영 주체가 하드웨어와 플랫폼을 책임짐 공급자가 기반 인프라와 서비스의 상당 부분을 운영함 데이터 경계는 어떤가? 설계상 내부 처리 경계를 만들 수 있음 요청과 응답이 원격 서비스로 가는 경로를 검토해야 함",
+    "bodyText": "On-premises AI runs on computers in your own building or data centre. Cloud AI runs on the computers of a provider, and you reach it over the internet.\n\nBoth can do the same work. The difference is where your data goes and who looks after the machines.\n\nWhat happens to my question?\n\nThink of a kitchen. Cloud AI is like a restaurant: you order, and somebody else cooks. On-premises AI is like your own kitchen: nobody sees your recipe, but you buy the oven and you clean it.\n\nWhich one is better?\n\nNeither is always better.\n\nThese are general rules. The contract and the settings decide what is true for you.\n\nCan I run Claude, ChatGPT models or Gemini in my own building?\n\nFor large organisations, yes. This is quite new:\n\nClaude and OpenAI models: Since December 2, 2026, AWS offers them in its AI Factories. The AI works in the customer's own data centre.[1]\n\nGemini: Google offers it with Google Distributed Cloud. One version has no connection to the outside at all.[2]\n\nBut look at one detail. With AI Factories, the machines are in your building, and AWS still manages them.[3] \"In our building\" and \"run by us\" are two different things.\n\nIs AI on my laptop also on-premises AI?\n\nPeople usually call that local AI or on-device AI. It works for one person on one device. On-premises AI normally serves many people from a server.\n\nThe idea is the same: the question does not have to leave. For a home user, a free model on a laptop is the easy way to try it.\n\nIs my data always safe on-premises?\n\nNo. The place alone protects nothing. A server in your building can also have a weak password, an old program or too many people with access.\n\nAsk where all of these go, not only the question:\n\nthe documents that the AI searches\n\nthe chat history and the logs\n\nthe backups\n\nerror reports and updates\n\nother tools that the AI uses, such as web search\n\nCan I use both?\n\nYes. That is called hybrid. A hospital, for example, could keep patient files on its own servers and use cloud AI to write a public newsletter.\n\nIt only works with a clear rule: which data may go out, and which may not?\n\nWhat should a company ask before it decides?\n\nWhich data must never leave the building?\n\nHow many people will use it, and at what times?\n\nMust it work when the internet is down?\n\nWho repairs it on a Sunday night?\n\nWhat does it cost over three years, with power and staff?\n\nHow can we check that the data really stays inside?\n\nSources checked\n\nAWS, AI Factories now bring Anthropic and OpenAI models to customers' own data centers (December 2, 2026)\n\nGoogle Cloud, Google Distributed Cloud at Next '26 (April 23, 2026)\n\nAWS, AI Factories FAQs\n\nMicrosoft, AI workloads on Azure Local\n\nAll sources were checked on December 22, 2026. | Cloud AI On-premises AI Start In minutes Weeks or months Cost You pay for what you use You pay for machines, power and people first Data Goes to the provider Can stay inside Without internet Usually does not work Can work, if it is built for it Repairs and updates The provider You, or a company that you pay Good for Trying things, changing demand Secret data, strict rules, factories",
     "body": [
       {
         "_type": "block",
-        "_key": "b3",
+        "_key": "b4",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s0",
-            "marks": [],
-            "text": "온프레미스 AI(on-premises AI)는 "
+            "marks": ["strong"],
+            "text": "On-premises AI"
           },
           {
             "_type": "span",
             "_key": "s1",
-            "marks": ["strong"],
-            "text": "AI 모델의 추론이나 학습을 조직이 사용하는 현장 시설 안의 컴퓨팅 자원에서 실행하는 배치 방식"
+            "marks": [],
+            "text": " runs on computers in your own building or data centre. "
           },
           {
             "_type": "span",
             "_key": "s2",
+            "marks": ["strong"],
+            "text": "Cloud AI"
+          },
+          {
+            "_type": "span",
+            "_key": "s3",
             "marks": [],
-            "text": "입니다. 여기서 ‘온프레미스’는 모델의 크기나 공개·비공개 여부가 아니라, 서버와 데이터 처리가 놓인 경계를 가리킵니다. 사내 데이터센터, 공장, 병원, 매장, 연구시설처럼 조직이 통제하는 장소가 그 경계가 될 수 있습니다."
+            "text": " runs on the computers of a provider, and you reach it over the internet."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b9",
+        "_key": "ba",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l5",
-            "_type": "link",
-            "href": "https://cloud.google.com/learn/what-is-cloud-computing",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s4",
+            "_key": "s5",
             "marks": [],
-            "text": "반대로 클라우드 AI는 보통 인터넷을 통해 원격의 공급자 인프라에 있는 AI 서비스를 이용하는 방식입니다. 클라우드 컴퓨팅은 컴퓨팅 자원을 인터넷을 통해 필요할 때 서비스로 제공하는 모델이며, 그 물리 자원은 일반적으로 공급자가 운영합니다."
+            "text": "Both can do the same work. The difference is "
           },
-          { "_type": "span", "_key": "s6", "marks": ["l5"], "text": "[1]" },
           {
             "_type": "span",
-            "_key": "s7",
-            "marks": [],
-            "text": " 온프레미스와 클라우드는 어느 쪽이 더 ‘AI답다’는 구분이 아닙니다. "
+            "_key": "s6",
+            "marks": ["strong"],
+            "text": "where your data goes"
           },
+          { "_type": "span", "_key": "s7", "marks": [], "text": " and " },
           {
             "_type": "span",
             "_key": "s8",
             "marks": ["strong"],
-            "text": "같은 일을 하더라도 요청·데이터·모델이 어디에 있고 누가 운영하는지가 다릅니다."
-          }
+            "text": "who looks after the machines"
+          },
+          { "_type": "span", "_key": "s9", "marks": [], "text": "." }
         ]
       },
       {
         "_type": "block",
-        "_key": "bb",
+        "_key": "bc",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "sa",
+            "_key": "sb",
             "marks": [],
-            "text": "AI 요청은 어디서 처리될까?"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bd",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sc",
-            "marks": [],
-            "text": "생성형 AI를 쓸 때 사용자는 문서나 질문을 보내고 모델은 이를 계산해 답을 만듭니다. 이 계산을 추론(inference)이라고 합니다. 클라우드 AI에서는 이 요청이 네트워크를 통해 공급자 데이터센터의 모델 서비스로 전달되는 것이 일반적입니다. 온프레미스 AI에서는 모델이 조직 시설 안의 서버나 장비에 배치되어, 요청을 그 내부 경계에서 처리하도록 설계할 수 있습니다."
+            "text": "What happens to my question?"
           }
         ]
       },
       {
         "_type": "bodyImage",
-        "_key": "ie",
-        "alt": "하나의 AI 요청이 클라우드 AI에서는 공급자 데이터센터로, 온프레미스 AI에서는 조직 시설 안의 모델로 향하는 비교 도식",
-        "caption": "같은 AI 요청이라도 추론이 일어나는 장소와 데이터가 지나는 경로는 달라질 수 있습니다. · DECHIVE",
+        "_key": "id",
+        "alt": "Diagram: with cloud AI the question goes over the internet to the provider's computers; with on-premises AI it stays in the building",
+        "caption": "The path of one question. · DECHIVE",
         "asset": {
-          "_id": "cca558197caad7f62fa32aa22265dea718e2259a-1672x941",
-          "url": "/media/cca558197caad7f62fa32aa22265dea718e2259a-1672x941",
+          "_id": "0fd691aac415ed7fa047c2e326e94365fea92618-1672x941",
+          "url": "/media/0fd691aac415ed7fa047c2e326e94365fea92618-1672x941",
           "metadata": {
             "dimensions": {
               "width": 1672,
@@ -55512,233 +55575,238 @@
       },
       {
         "_type": "block",
-        "_key": "bi",
+        "_key": "bf",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "sf",
+            "_key": "se",
             "marks": [],
-            "text": "이 한 장면만으로 모든 것을 판단할 수는 없습니다. 검색용 문서, 대화 기록, 관측 로그, 백업, 업데이트 서버가 별도로 연결될 수 있기 때문입니다. 그래서 “사내에서 AI를 쓴다”보다 "
-          },
-          {
-            "_type": "span",
-            "_key": "sg",
-            "marks": ["strong"],
-            "text": "어떤 데이터가 어느 구간에서 경계를 넘는가"
-          },
-          {
-            "_type": "span",
-            "_key": "sh",
-            "marks": [],
-            "text": "를 묻는 편이 정확합니다."
+            "text": "Think of a kitchen. Cloud AI is like a restaurant: you order, and somebody else cooks. On-premises AI is like your own kitchen: nobody sees your recipe, but you buy the oven and you clean it."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "bk",
+        "_key": "bh",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "sj",
+            "_key": "sg",
             "marks": [],
-            "text": "클라우드 AI와 무엇이 다를까?"
+            "text": "Which one is better?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "bm",
+        "_key": "bj",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "sl",
+            "_key": "si",
             "marks": [],
-            "text": "차이는 주로 네 가지 질문으로 드러납니다."
+            "text": "Neither is always better."
           }
         ]
       },
       {
         "_type": "table",
-        "_key": "ts",
+        "_key": "tr",
         "rows": [
           {
             "_type": "tableRow",
+            "_key": "rk",
+            "cells": ["| Cloud AI", "On-premises AI"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rl",
+            "cells": ["Start", "In minutes", "Weeks or months"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rm",
+            "cells": [
+              "Cost",
+              "You pay for what you use",
+              "You pay for machines, power and people first"
+            ]
+          },
+          {
+            "_type": "tableRow",
             "_key": "rn",
-            "cells": ["질문", "온프레미스 AI", "클라우드 AI"]
+            "cells": ["Data", "Goes to the provider", "Can stay inside"]
           },
           {
             "_type": "tableRow",
             "_key": "ro",
             "cells": [
-              "추론은 어디서 하나?",
-              "조직 시설 안의 서버·클러스터·장비",
-              "공급자 원격 인프라의 서비스"
+              "Without internet",
+              "Usually does not work",
+              "Can work, if it is built for it"
             ]
           },
           {
             "_type": "tableRow",
             "_key": "rp",
             "cells": [
-              "용량은 어떻게 준비하나?",
-              "필요한 GPU·전력·저장공간을 미리 설계하고 운영",
-              "필요량을 늘리거나 줄이는 서비스를 이용할 수 있음"
+              "Repairs and updates",
+              "The provider",
+              "You, or a company that you pay"
             ]
           },
           {
             "_type": "tableRow",
             "_key": "rq",
             "cells": [
-              "운영은 누가 맡나?",
-              "조직 또는 계약한 운영 주체가 하드웨어와 플랫폼을 책임짐",
-              "공급자가 기반 인프라와 서비스의 상당 부분을 운영함"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "rr",
-            "cells": [
-              "데이터 경계는 어떤가?",
-              "설계상 내부 처리 경계를 만들 수 있음",
-              "요청과 응답이 원격 서비스로 가는 경로를 검토해야 함"
+              "Good for",
+              "Trying things, changing demand",
+              "Secret data, strict rules, factories"
             ]
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "bz",
+        "_key": "bt",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "ss",
+            "marks": [],
+            "text": "These are general rules. The contract and the settings decide what is true for you."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bv",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "su",
+            "marks": [],
+            "text": "Can I run Claude, ChatGPT models or Gemini in my own building?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bx",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sw",
+            "marks": [],
+            "text": "For large organisations, yes. This is quite new:"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b14",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "lu",
+            "_key": "l12",
             "_type": "link",
-            "href": "https://cloud.google.com/learn/what-is-cloud-computing",
-            "openInNewTab": true
-          },
-          {
-            "_key": "lx",
-            "_type": "link",
-            "href": "https://learn.microsoft.com/en-us/azure/azure-sovereign-clouds/private/azure-local/ai-workloads-overview",
+            "href": "https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/",
             "openInNewTab": true
           }
         ],
         "children": [
           {
             "_type": "span",
-            "_key": "st",
-            "marks": [],
-            "text": "클라우드의 장점은 필요한 컴퓨팅 자원을 서비스로 빠르게 확보하고 수요에 맞춰 조절할 수 있다는 데 있습니다."
+            "_key": "sy",
+            "marks": ["strong"],
+            "text": "Claude and OpenAI models:"
           },
-          { "_type": "span", "_key": "sv", "marks": ["lu"], "text": "[1]" },
           {
             "_type": "span",
-            "_key": "sw",
+            "_key": "sz",
             "marks": [],
-            "text": " 반면 온프레미스는 지연 시간이 매우 짧아야 하거나, 연결이 끊겨도 동작해야 하거나, 특정 데이터가 정한 시설 밖을 나가면 안 되는 업무에 적합할 수 있습니다. Microsoft도 로컬 추론의 사용 이유로 지연 시간, 오프라인 운영, 데이터 프라이버시를 들고 있습니다."
+            "text": " Since December 2, 2026, AWS offers them in its "
           },
-          { "_type": "span", "_key": "sy", "marks": ["lx"], "text": "[2]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b11",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
           {
             "_type": "span",
             "_key": "s10",
-            "marks": [],
-            "text": "그러나 표의 구분은 비용·안전성의 승패표가 아닙니다. 온프레미스에서는 장비 구매, 전력과 냉각, 장애 대응, 용량 계획, 모델 배포와 패치를 직접 감당해야 할 수 있습니다. 클라우드에서는 그런 물리 운영 부담을 줄일 수 있지만, 사용량·전송·저장·관리 서비스가 합쳐진 비용과 서비스 조건을 살펴야 합니다. 사용량이 들쭉날쭉하거나 빠른 실험이 필요한 경우에는 클라우드가, 꾸준히 큰 부하를 내부에서 처리해야 하는 경우에는 온프레미스가 각각 합리적일 수 있습니다. 실제 선택은 예상 부하와 운영 역량을 숫자로 비교해야 합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b13",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
+            "marks": ["em"],
+            "text": "AI Factories"
+          },
           {
             "_type": "span",
-            "_key": "s12",
+            "_key": "s11",
             "marks": [],
-            "text": "‘사내 설치’와 같은 말은 아니다"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b15",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s14",
-            "marks": [],
-            "text": "온프레미스 AI를 설명할 때 세 가지를 섞기 쉽습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b17",
-        "style": "h3",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s16",
-            "marks": [],
-            "text": "로컬 AI는 범위가 더 작을 수 있다"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b19",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s18",
-            "marks": [],
-            "text": "노트북이나 휴대전화에서 모델을 돌리는 일은 로컬 AI 또는 온디바이스 AI라고 부릅니다. 이것도 넓게 보면 조직 밖으로 요청을 보내지 않는 실행일 수 있지만, 온프레미스는 한 대의 기기보다 조직 시설의 서버·클러스터까지 포함하는 배치 개념입니다. ‘내 PC에서 실행한다’와 ‘사내 플랫폼으로 여러 사용자를 제공한다’는 운영 난이도가 다릅니다."
-          }
-        ]
+            "text": ". The AI works in the customer's own data centre."
+          },
+          { "_type": "span", "_key": "s13", "marks": ["l12"], "text": "[1]" }
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
         "_key": "b1b",
-        "style": "h3",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1a",
-            "marks": [],
-            "text": "프라이빗 클라우드는 운영 방식의 이름이다"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1f",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l1d",
+            "_key": "l19",
             "_type": "link",
-            "href": "https://cloud.google.com/learn/what-is-cloud-computing",
+            "href": "https://cloud.google.com/blog/topics/hybrid-cloud/google-distributed-cloud-at-next26",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s15",
+            "marks": ["strong"],
+            "text": "Gemini:"
+          },
+          {
+            "_type": "span",
+            "_key": "s16",
+            "marks": [],
+            "text": " Google offers it with "
+          },
+          {
+            "_type": "span",
+            "_key": "s17",
+            "marks": ["em"],
+            "text": "Google Distributed Cloud"
+          },
+          {
+            "_type": "span",
+            "_key": "s18",
+            "marks": [],
+            "text": ". One version has no connection to the outside at all."
+          },
+          { "_type": "span", "_key": "s1a", "marks": ["l19"], "text": "[2]" }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1i",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1f",
+            "_type": "link",
+            "href": "https://aws.amazon.com/about-aws/global-infrastructure/ai-factories/faqs/",
             "openInNewTab": true
           }
         ],
@@ -55747,79 +55815,82 @@
             "_type": "span",
             "_key": "s1c",
             "marks": [],
-            "text": "프라이빗 클라우드는 한 조직을 위한 컴퓨팅 자원 풀을 뜻하며, 자체 데이터센터에 구축하면 온프레미스가 될 수 있습니다. 하지만 온프레미스 장비라고 해서 반드시 클라우드식 자동화나 셀프서비스를 제공하는 것은 아닙니다. Google Cloud도 자체 데이터센터에 호스팅한 프라이빗 클라우드를 온프레미스라고 설명하면서, 공용·프라이빗·하이브리드를 서로 다른 배치 모델로 구분합니다."
+            "text": "But look at one detail. With AI Factories, the machines are in your building, and "
           },
-          { "_type": "span", "_key": "s1e", "marks": ["l1d"], "text": "[1]" }
+          {
+            "_type": "span",
+            "_key": "s1d",
+            "marks": ["strong"],
+            "text": "AWS still manages them"
+          },
+          { "_type": "span", "_key": "s1e", "marks": [], "text": "." },
+          { "_type": "span", "_key": "s1g", "marks": ["l1f"], "text": "[3]" },
+          {
+            "_type": "span",
+            "_key": "s1h",
+            "marks": [],
+            "text": " \"In our building\" and \"run by us\" are two different things."
+          }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1h",
-        "style": "h3",
+        "_key": "b1k",
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1g",
+            "_key": "s1j",
             "marks": [],
-            "text": "하이브리드는 섞어 쓰는 설계다"
+            "text": "Is AI on my laptop also on-premises AI?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1l",
+        "_key": "b1q",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l1j",
-            "_type": "link",
-            "href": "https://docs.cloud.google.com/architecture/deployment-archetypes/hybrid",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1i",
+            "_key": "s1l",
             "marks": [],
-            "text": "모델 추론은 현장에서 하고, 대규모 학습이나 장기 보관은 클라우드에서 할 수 있습니다. 또는 민감한 원문은 내부에 두고, 익명화한 통계나 비민감 업무만 외부 서비스에 보낼 수 있습니다. 이것이 하이브리드 설계입니다. 어느 한쪽을 택하면 다른 쪽을 영원히 배제한다는 뜻이 아닙니다."
+            "text": "People usually call that "
           },
-          { "_type": "span", "_key": "s1k", "marks": ["l1j"], "text": "[3]" }
+          {
+            "_type": "span",
+            "_key": "s1m",
+            "marks": ["strong"],
+            "text": "local AI"
+          },
+          { "_type": "span", "_key": "s1n", "marks": [], "text": " or " },
+          {
+            "_type": "span",
+            "_key": "s1o",
+            "marks": ["strong"],
+            "text": "on-device AI"
+          },
+          {
+            "_type": "span",
+            "_key": "s1p",
+            "marks": [],
+            "text": ". It works for one person on one device. On-premises AI normally serves many people from a server."
+          }
         ]
       },
       {
         "_type": "block",
         "_key": "b1s",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l1p",
-            "_type": "link",
-            "href": "https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
-          { "_type": "span", "_key": "s1m", "marks": [], "text": "또한 " },
-          {
-            "_type": "span",
-            "_key": "s1n",
-            "marks": ["strong"],
-            "text": "온프레미스는 ‘인터넷과 완전히 분리됨’을 자동으로 뜻하지 않습니다."
-          },
-          {
-            "_type": "span",
-            "_key": "s1o",
-            "marks": [],
-            "text": " 모델 카탈로그 동기화, 원격 모니터링, 인증, 라이선스, 기술 지원을 위해 외부 연결이 있을 수 있습니다. AWS Outposts처럼 고객 시설에 컴퓨팅·저장 자원을 두면서도 AWS가 운영·관리하고 리전과 연결하는 방식도 있습니다."
-          },
-          { "_type": "span", "_key": "s1q", "marks": ["l1p"], "text": "[4]" },
           {
             "_type": "span",
             "_key": "s1r",
             "marks": [],
-            "text": " 위치와 관리 주체는 따로 확인해야 합니다."
+            "text": "The idea is the same: the question does not have to leave. For a home user, a free model on a laptop is the easy way to try it."
           }
         ]
       },
@@ -55833,112 +55904,106 @@
             "_type": "span",
             "_key": "s1t",
             "marks": [],
-            "text": "최근 사례가 보여 주는 것"
+            "text": "Is my data always safe on-premises?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b21",
+        "_key": "b1x",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l1w",
-            "_type": "link",
-            "href": "https://claude.com/changelog",
-            "openInNewTab": true
-          },
-          {
-            "_key": "l1z",
-            "_type": "link",
-            "href": "https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s1v",
-            "marks": [],
-            "text": "이 구분은 특정 모델에만 적용되는 말이 아닙니다. 예를 들어 Anthropic은 2026년 12월 변경 이력에서 AWS AI Factories를 통한 Claude를 승인된 지역의 기업이 자체 데이터센터에서 실행할 수 있으며, 입력과 출력이 온프레미스에 남는다고 안내했습니다."
+            "marks": ["strong"],
+            "text": "No."
           },
-          { "_type": "span", "_key": "s1x", "marks": ["l1w"], "text": "[5]" },
+          {
+            "_type": "span",
+            "_key": "s1w",
+            "marks": [],
+            "text": " The place alone protects nothing. A server in your building can also have a weak password, an old program or too many people with access."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1z",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
           {
             "_type": "span",
             "_key": "s1y",
             "marks": [],
-            "text": " AWS는 이 구성이 고객 데이터센터에 전용·완전관리형 AI 인프라를 배치하고, 추론이 그 고객 데이터센터에서 실행된다고 설명합니다."
-          },
-          { "_type": "span", "_key": "s20", "marks": ["l1z"], "text": "[6]" }
+            "text": "Ask where all of these go, not only the question:"
+          }
         ]
       },
       {
         "_type": "block",
-        "_key": "b25",
+        "_key": "b23",
         "style": "normal",
         "markDefs": [],
         "children": [
+          { "_type": "span", "_key": "s20", "marks": [], "text": "the " },
+          {
+            "_type": "span",
+            "_key": "s21",
+            "marks": ["strong"],
+            "text": "documents"
+          },
           {
             "_type": "span",
             "_key": "s22",
             "marks": [],
-            "text": "이 사례의 핵심은 ‘Claude가 달라졌다’가 아닙니다. "
-          },
-          {
-            "_type": "span",
-            "_key": "s23",
-            "marks": ["strong"],
-            "text": "모델 API와 관리 경험은 익숙하게 유지하면서도, 추론 데이터 경계를 고객 시설 쪽으로 옮길 수 있다"
-          },
-          {
-            "_type": "span",
-            "_key": "s24",
-            "marks": [],
-            "text": "는 배치 선택지입니다. 동시에 AWS가 인프라를 운영할 수 있으므로, 장비가 건물 안에 있다는 사실만으로 모든 운영 책임이 내부에 있다는 뜻도 아닙니다."
+            "text": " that the AI searches"
           }
-        ]
+        ],
+        "listItem": "number",
+        "level": 1
       },
       {
         "_type": "block",
         "_key": "b27",
-        "style": "h2",
+        "style": "normal",
         "markDefs": [],
         "children": [
+          { "_type": "span", "_key": "s24", "marks": [], "text": "the " },
+          {
+            "_type": "span",
+            "_key": "s25",
+            "marks": ["strong"],
+            "text": "chat history"
+          },
           {
             "_type": "span",
             "_key": "s26",
             "marks": [],
-            "text": "온프레미스면 데이터는 항상 안전할까?"
+            "text": " and the logs"
           }
-        ]
+        ],
+        "listItem": "number",
+        "level": 1
       },
       {
         "_type": "block",
-        "_key": "b29",
+        "_key": "b2a",
         "style": "normal",
         "markDefs": [],
         "children": [
+          { "_type": "span", "_key": "s28", "marks": [], "text": "the " },
           {
             "_type": "span",
-            "_key": "s28",
-            "marks": [],
-            "text": "아닙니다. 온프레미스는 통제 지점을 늘릴 수 있지만 보안을 자동으로 완성하지 않습니다. 내부 사용자 권한, 비밀키, 네트워크 분리, 저장 데이터 암호화, 운영자 접근, 감사 로그, 취약점 패치가 제대로 설계되지 않으면 데이터는 여전히 노출될 수 있습니다. 반대로 클라우드도 암호화·접근 제어·감사 기능을 제공할 수 있습니다. 장소만으로 안전성을 판정하면 안 됩니다."
+            "_key": "s29",
+            "marks": ["strong"],
+            "text": "backups"
           }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2b",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2a",
-            "marks": [],
-            "text": "특히 생성형 AI에는 모델에 넣는 프롬프트와 답변 외에도 다음 경로가 생길 수 있습니다."
-          }
-        ]
+        ],
+        "listItem": "number",
+        "level": 1
       },
       {
         "_type": "block",
@@ -55948,9 +56013,15 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s2c",
+            "_key": "s2b",
             "marks": [],
-            "text": "검색 증강(RAG)에 쓰는 문서와 벡터 데이터베이스"
+            "text": "error reports and "
+          },
+          {
+            "_type": "span",
+            "_key": "s2c",
+            "marks": ["strong"],
+            "text": "updates"
           }
         ],
         "listItem": "number",
@@ -55958,117 +56029,121 @@
       },
       {
         "_type": "block",
-        "_key": "b2f",
+        "_key": "b2g",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s2e",
-            "marks": [],
-            "text": "사용자 계정, 권한, 대화·감사 로그"
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2h",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2g",
-            "marks": [],
-            "text": "모델 파일, 컨테이너 이미지, 업데이트와 취약점 패치"
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2j",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2i",
-            "marks": [],
-            "text": "원격 모니터링, 오류 보고, 백업·재해 복구"
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2l",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2k",
-            "marks": [],
-            "text": "외부 도구 호출과 그 도구로 전달되는 인수·결과"
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2p",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l2n",
-            "_type": "link",
-            "href": "https://aws.amazon.com/about-aws/global-infrastructure/ai-factories/faqs/",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2m",
-            "marks": [],
-            "text": "따라서 “데이터가 밖으로 나가지 않는다”는 문장은 범위를 붙여야 합니다. 예를 들어 ‘프롬프트와 응답은 현장 추론 경계 안에 남는다’와 ‘로그·백업·모델 업데이트까지 모두 같은 경계 안에 있다’는 서로 다른 주장입니다. AWS AI Factories FAQ도 데이터 플레인이 리전 서비스와 통합하도록 명시적으로 선택하지 않는 한 해당 경계에 남는다고 설명합니다. 이런 조건문을 계약·설정·네트워크 구성에서 확인해야 합니다."
+            "marks": ["strong"],
+            "text": "other tools"
           },
-          { "_type": "span", "_key": "s2o", "marks": ["l2n"], "text": "[7]" }
-        ]
+          {
+            "_type": "span",
+            "_key": "s2f",
+            "marks": [],
+            "text": " that the AI uses, such as web search"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
       },
       {
         "_type": "block",
-        "_key": "b2r",
+        "_key": "b2i",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s2q",
+            "_key": "s2h",
             "marks": [],
-            "text": "도입 전에 확인할 기준"
+            "text": "Can I use both?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b2t",
+        "_key": "b2m",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s2s",
+            "_key": "s2j",
             "marks": [],
-            "text": "배치 방식을 고를 때는 제품 이름보다 업무 흐름을 먼저 그려 보는 것이 좋습니다."
+            "text": "Yes. That is called "
+          },
+          {
+            "_type": "span",
+            "_key": "s2k",
+            "marks": ["strong"],
+            "text": "hybrid"
+          },
+          {
+            "_type": "span",
+            "_key": "s2l",
+            "marks": [],
+            "text": ". A hospital, for example, could keep patient files on its own servers and use cloud AI to write a public newsletter."
           }
         ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2o",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2n",
+            "marks": [],
+            "text": "It only works with a clear rule: which data may go out, and which may not?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2q",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2p",
+            "marks": [],
+            "text": "What should a company ask before it decides?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2u",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2r",
+            "marks": [],
+            "text": "Which data must "
+          },
+          {
+            "_type": "span",
+            "_key": "s2s",
+            "marks": ["strong"],
+            "text": "never"
+          },
+          {
+            "_type": "span",
+            "_key": "s2t",
+            "marks": [],
+            "text": " leave the building?"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
       },
       {
         "_type": "block",
@@ -56078,15 +56153,9 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s2u",
-            "marks": ["strong"],
-            "text": "처리 경계"
-          },
-          {
-            "_type": "span",
             "_key": "s2v",
             "marks": [],
-            "text": ": 프롬프트, 첨부 파일, 검색 문서, 응답, 로그, 백업은 각각 어디에서 처리·저장되는가?"
+            "text": "How many people will use it, and at what times?"
           }
         ],
         "listItem": "number",
@@ -56094,21 +56163,15 @@
       },
       {
         "_type": "block",
-        "_key": "b2z",
+        "_key": "b2y",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s2x",
-            "marks": ["strong"],
-            "text": "성능 기준"
-          },
-          {
-            "_type": "span",
-            "_key": "s2y",
             "marks": [],
-            "text": ": 허용 지연 시간, 동시 사용자 수, 모델 크기, 하루·월별 최대 부하는 얼마인가?"
+            "text": "Must it work when the internet is down?"
           }
         ],
         "listItem": "number",
@@ -56116,21 +56179,21 @@
       },
       {
         "_type": "block",
-        "_key": "b32",
+        "_key": "b31",
         "style": "normal",
         "markDefs": [],
         "children": [
+          {
+            "_type": "span",
+            "_key": "s2z",
+            "marks": ["strong"],
+            "text": "Who"
+          },
           {
             "_type": "span",
             "_key": "s30",
-            "marks": ["strong"],
-            "text": "연결 조건"
-          },
-          {
-            "_type": "span",
-            "_key": "s31",
             "marks": [],
-            "text": ": 인터넷이 끊겨도 추론·인증·검색이 계속되어야 하는가? 외부 연결이 필요하다면 어느 목적에만 허용할 것인가?"
+            "text": " repairs it on a Sunday night?"
           }
         ],
         "listItem": "number",
@@ -56138,43 +56201,43 @@
       },
       {
         "_type": "block",
-        "_key": "b35",
+        "_key": "b33",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s33",
-            "marks": ["strong"],
-            "text": "운영 책임"
-          },
+            "_key": "s32",
+            "marks": [],
+            "text": "What does it cost over three years, with power and staff?"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b37",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
           {
             "_type": "span",
             "_key": "s34",
             "marks": [],
-            "text": ": GPU 장애, 용량 증설, 모델 업데이트, 보안 패치, 접근 권한, 24시간 대응은 누가 맡는가?"
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b38",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+            "text": "How can we "
+          },
+          {
+            "_type": "span",
+            "_key": "s35",
+            "marks": ["strong"],
+            "text": "check"
+          },
           {
             "_type": "span",
             "_key": "s36",
-            "marks": ["strong"],
-            "text": "검증 방법"
-          },
-          {
-            "_type": "span",
-            "_key": "s37",
             "marks": [],
-            "text": ": 실제 네트워크 흐름과 저장 위치를 설정 문서·방화벽 로그·감사 로그로 확인할 수 있는가?"
+            "text": " that the data really stays inside?"
           }
         ],
         "listItem": "number",
@@ -56182,93 +56245,78 @@
       },
       {
         "_type": "block",
-        "_key": "b3b",
-        "style": "normal",
+        "_key": "b39",
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s39",
-            "marks": ["strong"],
-            "text": "복구 계획"
-          },
-          {
-            "_type": "span",
-            "_key": "s3a",
+            "_key": "s38",
             "marks": [],
-            "text": ": 장비 고장이나 시설 장애 때 데이터를 어떻게 복구하고, 서비스는 어느 수준까지 계속 제공되는가?"
+            "text": "Sources checked"
           }
-        ],
-        "listItem": "number",
-        "level": 1
+        ]
       },
       {
         "_type": "block",
-        "_key": "b3d",
+        "_key": "b3e",
         "style": "normal",
-        "markDefs": [],
+        "markDefs": [
+          {
+            "_key": "l3b",
+            "_type": "link",
+            "href": "https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/",
+            "openInNewTab": true
+          }
+        ],
         "children": [
+          { "_type": "span", "_key": "s3a", "marks": [], "text": "AWS, " },
           {
             "_type": "span",
             "_key": "s3c",
-            "marks": [],
-            "text": "마지막 질문은 특히 중요합니다. 공급자의 설명만으로 ‘온프레미스’를 확정하지 말고, 실제 요청을 시험해 DNS·프록시·방화벽·저장소·로그의 경로를 확인해야 합니다. 민감한 업무라면 보안·법무·인프라 담당자가 같은 데이터 흐름도를 검토하는 과정도 필요합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3h",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3e",
-            "marks": [],
-            "text": "온프레미스 AI는 클라우드 AI의 반대말이라기보다 "
+            "marks": ["l3b"],
+            "text": "AI Factories now bring Anthropic and OpenAI models to customers' own data centers"
           },
           {
             "_type": "span",
-            "_key": "s3f",
-            "marks": ["strong"],
-            "text": "AI 처리 위치와 통제 범위를 선택하는 방식"
-          },
-          {
-            "_type": "span",
-            "_key": "s3g",
+            "_key": "s3d",
             "marks": [],
-            "text": "입니다. 짧은 지연, 현장 데이터, 연결 제한, 규제 요구가 중요한 상황에서는 강력한 선택지가 될 수 있습니다. 다만 그 대가로 장비와 운영 책임이 따라옵니다. 어떤 모델을 쓸지와 함께, 데이터가 어디를 지나고 누가 어떤 증거로 그 경계를 확인할지를 정할 때 비로소 두 방식의 차이가 실무적인 판단이 됩니다."
+            "text": " (December 2, 2026)"
           }
-        ]
+        ],
+        "listItem": "number",
+        "level": 1
       },
       {
         "_type": "block",
         "_key": "b3j",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          { "_type": "span", "_key": "s3i", "marks": [], "text": "확인한 자료" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3m",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l3k",
+            "_key": "l3g",
             "_type": "link",
-            "href": "https://cloud.google.com/learn/what-is-cloud-computing",
+            "href": "https://cloud.google.com/blog/topics/hybrid-cloud/google-distributed-cloud-at-next26",
             "openInNewTab": true
           }
         ],
         "children": [
           {
             "_type": "span",
-            "_key": "s3l",
-            "marks": ["l3k"],
-            "text": "Google Cloud, What is Cloud Computing?"
+            "_key": "s3f",
+            "marks": [],
+            "text": "Google Cloud, "
+          },
+          {
+            "_type": "span",
+            "_key": "s3h",
+            "marks": ["l3g"],
+            "text": "Google Distributed Cloud at Next '26"
+          },
+          {
+            "_type": "span",
+            "_key": "s3i",
+            "marks": [],
+            "text": " (April 23, 2026)"
           }
         ],
         "listItem": "number",
@@ -56276,11 +56324,35 @@
       },
       {
         "_type": "block",
-        "_key": "b3p",
+        "_key": "b3n",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l3n",
+            "_key": "l3l",
+            "_type": "link",
+            "href": "https://aws.amazon.com/about-aws/global-infrastructure/ai-factories/faqs/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s3k", "marks": [], "text": "AWS, " },
+          {
+            "_type": "span",
+            "_key": "s3m",
+            "marks": ["l3l"],
+            "text": "AI Factories FAQs"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3r",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3p",
             "_type": "link",
             "href": "https://learn.microsoft.com/en-us/azure/azure-sovereign-clouds/private/azure-local/ai-workloads-overview",
             "openInNewTab": true
@@ -56290,8 +56362,14 @@
           {
             "_type": "span",
             "_key": "s3o",
-            "marks": ["l3n"],
-            "text": "Microsoft Learn, AI workloads on Azure Local"
+            "marks": [],
+            "text": "Microsoft, "
+          },
+          {
+            "_type": "span",
+            "_key": "s3q",
+            "marks": ["l3p"],
+            "text": "AI workloads on Azure Local"
           }
         ],
         "listItem": "number",
@@ -56299,118 +56377,17 @@
       },
       {
         "_type": "block",
-        "_key": "b3s",
+        "_key": "b3t",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l3q",
-            "_type": "link",
-            "href": "https://docs.cloud.google.com/architecture/deployment-archetypes/hybrid",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s3r",
-            "marks": ["l3q"],
-            "text": "Google Cloud, Hybrid deployment archetype"
+            "_key": "s3s",
+            "marks": [],
+            "text": "All sources were checked on December 22, 2026."
           }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b3v",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l3t",
-            "_type": "link",
-            "href": "https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3u",
-            "marks": ["l3t"],
-            "text": "AWS Documentation, What is AWS Outposts?"
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b3y",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l3w",
-            "_type": "link",
-            "href": "https://claude.com/changelog",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3x",
-            "marks": ["l3w"],
-            "text": "Anthropic, Claude Changelog"
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b41",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l3z",
-            "_type": "link",
-            "href": "https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s40",
-            "marks": ["l3z"],
-            "text": "AWS, AI Factories now bring Anthropic and OpenAI models to customers’ own data centers"
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b44",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l42",
-            "_type": "link",
-            "href": "https://aws.amazon.com/about-aws/global-infrastructure/ai-factories/faqs/",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s43",
-            "marks": ["l42"],
-            "text": "AWS, AI Factories FAQs"
-          }
-        ],
-        "listItem": "number",
-        "level": 1
+        ]
       }
     ]
   },
