@@ -1,5 +1,1179 @@
 [
   {
+    "_id": "knowledge-what-is-zero-data-retention",
+    "title": "What is zero data retention (ZDR) — Does the AI company keep your prompts, and for how long?",
+    "summary": "Zero data retention (ZDR) means the AI provider does not store your prompts after it answers, except for law or misuse. Check it before you switch models.",
+    "slug": "what-is-zero-data-retention",
+    "publishedAt": "2026-12-22T17:07:01+09:00",
+    "updatedAt": "2026-12-22T17:07:01+09:00",
+    "category": "Checking AI",
+    "categorySlug": "checking-ai",
+    "layer": "topics",
+    "tags": ["privacy"],
+    "keywords": [
+      "what is zero data retention",
+      "ZDR AI",
+      "does AI keep my prompts",
+      "AI data retention 30 days",
+      "Claude zero data retention",
+      "Claude Opus 5.6 data retention",
+      "GitHub Copilot Opus 5.6 policy",
+      "ZDR eligible models"
+    ],
+    "thumbnail": {
+      "_type": "image",
+      "alt": "A blank sheet of paper and a small brass key lie on a dark wooden desk above an empty open drawer, under a brass lamp in a navy study",
+      "caption": "An empty drawer after the answer is sent: that is the promise of zero data retention. · DECHIVE",
+      "asset": {
+        "_id": "2476df740a55a32b38381ed5332a8b2b97d994bf-1672x941",
+        "url": "/media/2476df740a55a32b38381ed5332a8b2b97d994bf-1672x941",
+        "metadata": {
+          "dimensions": {
+            "width": 1672,
+            "height": 941,
+            "aspectRatio": 1.7768331562167907
+          }
+        }
+      }
+    },
+    "bodyText": "Zero data retention (ZDR) is an arrangement in which an AI provider does not store your prompts and the model's replies after it sends the answer, except in narrow cases such as legal duties or misuse. ZDR matters because a prompt can hold customer data, source code or contract text. This guide explains how ZDR differs from default retention, why some models cannot run under ZDR, and what to check before you pick a model.\n\nA real example came on December 21, 2026. Anthropic launched Claude Opus 5.6. Its release notes say the model \"requires 30-day data retention unless your organization is eligible to use it with zero data retention (ZDR).\"[1] Anthropic's changelog told ZDR users to check whether they can keep ZDR before they switch.[2] In GitHub Copilot, Claude Opus 5.6 is off by default for organizations that are not enrolled in ZDR, until an administrator enables the policy.[3]\n\nHow is ZDR different from default data retention?\n\nDefault retention means the provider keeps your data for a set time and then deletes it. ZDR means the provider does not keep it at all after the reply, apart from stated exceptions.\n\nAnthropic is a clear example because its documents are public. For commercial API customers, Anthropic says it automatically deletes inputs and outputs \"within 30 days of receipt or generation.\"[8] Under Anthropic's Legacy ZDR arrangement, Anthropic does not store prompts or responses at rest after the API response is returned, \"except where needed to comply with law or combat misuse.\"[4]\n\nRetention and training are two different questions. A provider can keep your data for 30 days and still promise not to train on it. Always check both.\n\nWhy can't some models use ZDR?\n\nSome new models need the provider to keep a window of usage data so its safety systems can work. Anthropic calls these \"Covered Models.\" As of December 22, 2026, Anthropic lists Claude Fable 5.2, 5.1 and 5, Claude Mythos 5.2, 5.1 and 5, and Claude Opus 5.6 as Covered Models.[4]\n\nAnthropic's support article says Covered Models carry elevated misuse risk. It also says \"some forms of misuse only become detectable across many requests.\"[7] A system that sees one request at a time cannot spot that pattern. So the provider keeps the requests for a while. The same article says prompts and completions \"are retained for at least 30 days\" and then deleted automatically.[7] GitHub's changelog gives the same reason in short: Claude Opus 5.6 needs retention \"to operate Anthropic's safety classifiers.\"[3]\n\nWhat happens if you call such a model without retention? On the Claude API, the request fails with a 400 error. On Claude Models on Google Cloud (Google managed), it returns a 403 error until you turn on data sharing.[6] Claude Opus 5.5, the earlier model, has no such requirement.[6]\n\nCan you still get ZDR on a model that needs retention?\n\nSometimes. For Claude Opus 5.6, Anthropic describes three cases:[5]\n\nEnterprise Frontier Safeguards (EFS) is Anthropic's form of ZDR for eligible organizations that use its most capable models. It launched in beta on November 23, 2026.[1] Under EFS, Anthropic does not retain prompts and responses. Encrypted copies, called Sealed Safety Data, go to a storage bucket in the customer's own cloud account, and the customer's team reviews flagged cases.[9] So \"zero retention\" here means zero retention by Anthropic. The data still exists, in your account.\n\nIf a Legacy ZDR organization is not eligible, Anthropic suggests turning on 30-day retention for one workspace. That setting covers every request to every model in that workspace, not only Covered Models.[4] Keep work that needs ZDR in a different workspace.\n\nWhat do people often get wrong about ZDR?\n\n\"ZDR covers every product from that company.\" It usually does not. Anthropic's Legacy ZDR does not cover the Claude Free, Pro, Max and Ultra plans, the Claude Teams and Enterprise product interfaces (with a separate offer for Claude Code on Claude Enterprise), or the Claude Console.[4]\n\n\"ZDR covers every feature.\" No. Some API features must store data to work. Anthropic lists the code execution tool as not ZDR-eligible, with container data kept up to 30 days.[4]\n\n\"ZDR means nothing is ever kept.\" No. Flagged content and data required by law are exceptions. Anthropic says flagged inputs and outputs may be kept for up to 2 years, even with ZDR.[4]\n\n\"My ZDR carries over to a new model.\" Not always. Claude Opus 5.6 is the example: the same organization may need new approval or a different workspace.[5]\n\n\"A cloud platform has the same rules.\" Not exactly. On Amazon Bedrock and Google's managed Claude service, the cloud provider is the data processor, and the setup steps differ.[4]\n\nThese examples come from Anthropic. Other AI providers use their own terms, scope and exceptions. What \"ZDR\" covers varies by provider.\n\nHow to check before you pick a model\n\nFor individual users: if you use a consumer chat app, ZDR is usually not part of your plan. Read the app's own privacy and retention settings instead.\n\nZero data retention is a promise about what happens to your prompt after the answer — and before you switch to a new model, check that the promise still applies to that model, that feature and that product.\n\nSources checked\n\nAnthropic, \"Claude Developer Platform release notes\" — Claude Opus 5.6 launch on December 21, 2026, the 30-day retention rule, and the EFS beta launch on November 23, 2026.\n\nAnthropic, \"Claude changelog\" — December 21, 2026 entry \"Claude Opus 5.6 requires data retention by default\" and the advice to ZDR users.\n\nGitHub, \"Claude Opus 5.6 and Claude Sonnet 5.6 in GitHub Copilot\" — Opus 5.6 off by default for non-ZDR organizations until an admin enables the policy; the safety-classifier reason.\n\nAnthropic, \"API and data retention\" — Legacy ZDR definition, what it does not cover, Covered Models list, workspace retention, the 2-year rule for flagged content, training commitment.\n\nAnthropic, \"Claude Opus 5.6 migration guide\" — what each arrangement means for Claude Opus 5.6.\n\nAnthropic, \"What's new in Claude Opus 5.6\" — 400 and 403 errors; Claude Opus 5.5 has no such requirement.\n\nAnthropic, \"Covered Models support article\" — why Covered Models need retention; \"at least 30 days\".\n\nAnthropic Privacy Center, \"How long do you store my organization's data?\" — default deletion within 30 days; up to 2 years for flagged content.\n\nAnthropic, \"Enterprise Frontier Safeguards\" — EFS as ZDR, Sealed Safety Data in the customer's own bucket.\n\nAll sources were checked on December 22, 2026. | Default retention (Anthropic API) Zero data retention (Anthropic Legacy ZDR) Are prompts and replies stored after the answer? Yes, for a limited time No, except for law or misuse How long? Deleted within 30 days of receipt or generation[[8]](https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data) Not stored at rest after the response[[4]](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention) Who gets it? Commercial API organizations without a special arrangement Organizations that arrange it with Anthropic; the account team enables it for each organization[[4]](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention) Flagged by safety systems? Inputs and outputs kept up to 2 years[[8]](https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data) Same: up to 2 years, even with ZDR[[4]](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention) Used to train models? Anthropic says retained data is never used for training without your express permission[[4]](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention) The same commitment covers any data that is retained[[4]](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention) Your arrangement What happens with Claude Opus 5.6 Standard data retention Nothing changes. Standard retention already meets the 30-day rule.[[4]](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention) Enterprise Frontier Safeguards (EFS) ZDR You can use the model under this arrangement. Legacy ZDR Check eligibility first. Not every organization can; some need approval or must accept terms. Check Where to look Why it matters 1. Do you have ZDR today, and which kind? Your contract, or ask your account team Different kinds cover different models 2. Does the new model require retention? The model's release notes and migration guide Some models refuse requests without retention 3. Is your organization eligible for ZDR on that model? The provider's eligibility page or account team Eligibility can need approval or new terms 4. Which features in your request are ZDR-eligible? The provider's feature table Tools such as code execution may store data anyway 5. Which product or platform do you use? Product terms (app, API, cloud platform) Consumer apps and cloud platforms have their own rules 6. What is kept anyway? Exceptions section (law, flagged content) \"Zero\" has exceptions 7. Is retained data used for training? The provider's privacy pages Retention and training are separate promises 8. In tools like GitHub Copilot, who turns the model on? Admin policy settings A model may stay off until an admin reviews the retention notice and enables the policy[[3]](https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/)",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "b2",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s0",
+            "marks": ["strong"],
+            "text": "Zero data retention (ZDR) is an arrangement in which an AI provider does not store your prompts and the model's replies after it sends the answer, except in narrow cases such as legal duties or misuse."
+          },
+          {
+            "_type": "span",
+            "_key": "s1",
+            "marks": [],
+            "text": " ZDR matters because a prompt can hold customer data, source code or contract text. This guide explains how ZDR differs from default retention, why some models cannot run under ZDR, and what to check before you pick a model."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bc",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/release-notes/overview",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l7",
+            "_type": "link",
+            "href": "https://claude.com/changelog",
+            "openInNewTab": true
+          },
+          {
+            "_key": "la",
+            "_type": "link",
+            "href": "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3",
+            "marks": [],
+            "text": "A real example came on December 21, 2026. Anthropic launched Claude Opus 5.6. Its release notes say the model \"requires 30-day data retention unless your organization is eligible to use it with zero data retention (ZDR).\""
+          },
+          { "_type": "span", "_key": "s5", "marks": ["l4"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s6",
+            "marks": [],
+            "text": " Anthropic's changelog told ZDR users to check whether they can keep ZDR before they switch."
+          },
+          { "_type": "span", "_key": "s8", "marks": ["l7"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "s9",
+            "marks": [],
+            "text": " In GitHub Copilot, Claude Opus 5.6 is off by default for organizations that are not enrolled in ZDR, until an administrator enables the policy."
+          },
+          { "_type": "span", "_key": "sb", "marks": ["la"], "text": "[3]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "be",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sd",
+            "marks": [],
+            "text": "How is ZDR different from default data retention?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bg",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sf",
+            "marks": [],
+            "text": "Default retention means the provider keeps your data for a set time and then deletes it. ZDR means the provider does not keep it at all after the reply, apart from stated exceptions."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bn",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "li",
+            "_type": "link",
+            "href": "https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data",
+            "openInNewTab": true
+          },
+          {
+            "_key": "ll",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sh",
+            "marks": [],
+            "text": "Anthropic is a clear example because its documents are public. For commercial API customers, Anthropic says it automatically deletes inputs and outputs \"within 30 days of receipt or generation.\""
+          },
+          { "_type": "span", "_key": "sj", "marks": ["li"], "text": "[8]" },
+          {
+            "_type": "span",
+            "_key": "sk",
+            "marks": [],
+            "text": " Under Anthropic's Legacy ZDR arrangement, Anthropic does not store prompts or responses at rest after the API response is returned, \"except where needed to comply with law or combat misuse.\""
+          },
+          { "_type": "span", "_key": "sm", "marks": ["ll"], "text": "[4]" }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "tu",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "ro",
+            "cells": [
+              "| Default retention (Anthropic API)",
+              "Zero data retention (Anthropic Legacy ZDR)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rp",
+            "cells": [
+              "Are prompts and replies stored after the answer?",
+              "Yes, for a limited time",
+              "No, except for law or misuse"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rq",
+            "cells": [
+              "How long?",
+              "Deleted within 30 days of receipt or generation[[8]](https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data)",
+              "Not stored at rest after the response[[4]](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rr",
+            "cells": [
+              "Who gets it?",
+              "Commercial API organizations without a special arrangement",
+              "Organizations that arrange it with Anthropic; the account team enables it for each organization[[4]](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rs",
+            "cells": [
+              "Flagged by safety systems?",
+              "Inputs and outputs kept up to 2 years[[8]](https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data)",
+              "Same: up to 2 years, even with ZDR[[4]](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rt",
+            "cells": [
+              "Used to train models?",
+              "Anthropic says retained data is never used for training without your express permission[[4]](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention)",
+              "The same commitment covers any data that is retained[[4]](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention)"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "bodyImage",
+        "_key": "iv",
+        "alt": "Diagram with three lanes that show what happens to a prompt after the AI answers. Lane 1, default retention: the prompt and reply are kept, then deleted within 30 days. Lane 2, zero data retention: nothing is stored after the reply, except for legal duties or misuse. Lane 3, a model that requires retention, such as Claude Opus 5.6: prompts and replies are kept for 30 days unless the organization is eligible for ZDR on that model. A note at the bottom says content flagged by safety systems can be kept for up to 2 years in every lane.",
+        "caption": "ZDR is a promise about what happens after the answer, and some models do not accept it. · DECHIVE",
+        "asset": {
+          "_id": "a28aed7774ffc5682c802fd2d210d9c9e3d1b75c-1672x941",
+          "url": "/media/a28aed7774ffc5682c802fd2d210d9c9e3d1b75c-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
+        "_type": "block",
+        "_key": "bx",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sw",
+            "marks": [],
+            "text": "Retention and training are two different questions. A provider can keep your data for 30 days and still promise not to train on it. Always check both."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bz",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sy",
+            "marks": [],
+            "text": "Why can't some models use ZDR?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b13",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l11",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s10",
+            "marks": [],
+            "text": "Some new models need the provider to keep a window of usage data so its safety systems can work. Anthropic calls these \"Covered Models.\" As of December 22, 2026, Anthropic lists Claude Fable 5.2, 5.1 and 5, Claude Mythos 5.2, 5.1 and 5, and Claude Opus 5.6 as Covered Models."
+          },
+          { "_type": "span", "_key": "s12", "marks": ["l11"], "text": "[4]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1d",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l15",
+            "_type": "link",
+            "href": "https://support.claude.com/en/articles/15425695",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l18",
+            "_type": "link",
+            "href": "https://support.claude.com/en/articles/15425695",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l1b",
+            "_type": "link",
+            "href": "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s14",
+            "marks": [],
+            "text": "Anthropic's support article says Covered Models carry elevated misuse risk. It also says \"some forms of misuse only become detectable across many requests.\""
+          },
+          { "_type": "span", "_key": "s16", "marks": ["l15"], "text": "[7]" },
+          {
+            "_type": "span",
+            "_key": "s17",
+            "marks": [],
+            "text": " A system that sees one request at a time cannot spot that pattern. So the provider keeps the requests for a while. The same article says prompts and completions \"are retained for at least 30 days\" and then deleted automatically."
+          },
+          { "_type": "span", "_key": "s19", "marks": ["l18"], "text": "[7]" },
+          {
+            "_type": "span",
+            "_key": "s1a",
+            "marks": [],
+            "text": " GitHub's changelog gives the same reason in short: Claude Opus 5.6 needs retention \"to operate Anthropic's safety classifiers.\""
+          },
+          { "_type": "span", "_key": "s1c", "marks": ["l1b"], "text": "[3]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1k",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1f",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l1i",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1e",
+            "marks": [],
+            "text": "What happens if you call such a model without retention? On the Claude API, the request fails with a 400 error. On Claude Models on Google Cloud (Google managed), it returns a 403 error until you turn on data sharing."
+          },
+          { "_type": "span", "_key": "s1g", "marks": ["l1f"], "text": "[6]" },
+          {
+            "_type": "span",
+            "_key": "s1h",
+            "marks": [],
+            "text": " Claude Opus 5.5, the earlier model, has no such requirement."
+          },
+          { "_type": "span", "_key": "s1j", "marks": ["l1i"], "text": "[6]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1m",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1l",
+            "marks": [],
+            "text": "Can you still get ZDR on a model that needs retention?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1q",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1o",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1n",
+            "marks": [],
+            "text": "Sometimes. For Claude Opus 5.6, Anthropic describes three cases:"
+          },
+          { "_type": "span", "_key": "s1p", "marks": ["l1o"], "text": "[5]" }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t1v",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r1r",
+            "cells": ["Your arrangement", "What happens with Claude Opus 5.6"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1s",
+            "cells": [
+              "Standard data retention",
+              "Nothing changes. Standard retention already meets the 30-day rule.[[4]](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1t",
+            "cells": [
+              "Enterprise Frontier Safeguards (EFS) ZDR",
+              "You can use the model under this arrangement."
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1u",
+            "cells": [
+              "Legacy ZDR",
+              "Check eligibility first. Not every organization can; some need approval or must accept terms."
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b25",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1x",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/release-notes/overview",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l20",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/overview",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1w",
+            "marks": [],
+            "text": "Enterprise Frontier Safeguards (EFS) is Anthropic's form of ZDR for eligible organizations that use its most capable models. It launched in beta on November 23, 2026."
+          },
+          { "_type": "span", "_key": "s1y", "marks": ["l1x"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s1z",
+            "marks": [],
+            "text": " Under EFS, Anthropic does not retain prompts and responses. Encrypted copies, called Sealed Safety Data, go to a storage bucket in the customer's own cloud account, and the customer's team reviews flagged cases."
+          },
+          { "_type": "span", "_key": "s21", "marks": ["l20"], "text": "[9]" },
+          {
+            "_type": "span",
+            "_key": "s22",
+            "marks": [],
+            "text": " So \"zero retention\" here means zero retention "
+          },
+          {
+            "_type": "span",
+            "_key": "s23",
+            "marks": ["em"],
+            "text": "by Anthropic"
+          },
+          {
+            "_type": "span",
+            "_key": "s24",
+            "marks": [],
+            "text": ". The data still exists, in your account."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2a",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l27",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s26",
+            "marks": [],
+            "text": "If a Legacy ZDR organization is not eligible, Anthropic suggests turning on 30-day retention for one workspace. That setting covers every request to every model in that workspace, not only Covered Models."
+          },
+          { "_type": "span", "_key": "s28", "marks": ["l27"], "text": "[4]" },
+          {
+            "_type": "span",
+            "_key": "s29",
+            "marks": [],
+            "text": " Keep work that needs ZDR in a different workspace."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2c",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2b",
+            "marks": [],
+            "text": "What do people often get wrong about ZDR?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2h",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2f",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2d",
+            "marks": ["strong"],
+            "text": "\"ZDR covers every product from that company.\""
+          },
+          {
+            "_type": "span",
+            "_key": "s2e",
+            "marks": [],
+            "text": " It usually does not. Anthropic's Legacy ZDR does not cover the Claude Free, Pro, Max and Ultra plans, the Claude Teams and Enterprise product interfaces (with a separate offer for Claude Code on Claude Enterprise), or the Claude Console."
+          },
+          { "_type": "span", "_key": "s2g", "marks": ["l2f"], "text": "[4]" }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2m",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2k",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2i",
+            "marks": ["strong"],
+            "text": "\"ZDR covers every feature.\""
+          },
+          {
+            "_type": "span",
+            "_key": "s2j",
+            "marks": [],
+            "text": " No. Some API features must store data to work. Anthropic lists the code execution tool as not ZDR-eligible, with container data kept up to 30 days."
+          },
+          { "_type": "span", "_key": "s2l", "marks": ["l2k"], "text": "[4]" }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2r",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2p",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2n",
+            "marks": ["strong"],
+            "text": "\"ZDR means nothing is ever kept.\""
+          },
+          {
+            "_type": "span",
+            "_key": "s2o",
+            "marks": [],
+            "text": " No. Flagged content and data required by law are exceptions. Anthropic says flagged inputs and outputs may be kept for up to 2 years, even with ZDR."
+          },
+          { "_type": "span", "_key": "s2q", "marks": ["l2p"], "text": "[4]" }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2w",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2u",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2s",
+            "marks": ["strong"],
+            "text": "\"My ZDR carries over to a new model.\""
+          },
+          {
+            "_type": "span",
+            "_key": "s2t",
+            "marks": [],
+            "text": " Not always. Claude Opus 5.6 is the example: the same organization may need new approval or a different workspace."
+          },
+          { "_type": "span", "_key": "s2v", "marks": ["l2u"], "text": "[5]" }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b31",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2z",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2x",
+            "marks": ["strong"],
+            "text": "\"A cloud platform has the same rules.\""
+          },
+          {
+            "_type": "span",
+            "_key": "s2y",
+            "marks": [],
+            "text": " Not exactly. On Amazon Bedrock and Google's managed Claude service, the cloud provider is the data processor, and the setup steps differ."
+          },
+          { "_type": "span", "_key": "s30", "marks": ["l2z"], "text": "[4]" }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b33",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s32",
+            "marks": [],
+            "text": "These examples come from Anthropic. Other AI providers use their own terms, scope and exceptions. What \"ZDR\" covers varies by provider."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b35",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s34",
+            "marks": [],
+            "text": "How to check before you pick a model"
+          }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t3f",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r36",
+            "cells": ["Check", "Where to look", "Why it matters"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r37",
+            "cells": [
+              "1. Do you have ZDR today, and which kind?",
+              "Your contract, or ask your account team",
+              "Different kinds cover different models"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r38",
+            "cells": [
+              "2. Does the new model require retention?",
+              "The model's release notes and migration guide",
+              "Some models refuse requests without retention"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r39",
+            "cells": [
+              "3. Is your organization eligible for ZDR on that model?",
+              "The provider's eligibility page or account team",
+              "Eligibility can need approval or new terms"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3a",
+            "cells": [
+              "4. Which features in your request are ZDR-eligible?",
+              "The provider's feature table",
+              "Tools such as code execution may store data anyway"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3b",
+            "cells": [
+              "5. Which product or platform do you use?",
+              "Product terms (app, API, cloud platform)",
+              "Consumer apps and cloud platforms have their own rules"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3c",
+            "cells": [
+              "6. What is kept anyway?",
+              "Exceptions section (law, flagged content)",
+              "\"Zero\" has exceptions"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3d",
+            "cells": [
+              "7. Is retained data used for training?",
+              "The provider's privacy pages",
+              "Retention and training are separate promises"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3e",
+            "cells": [
+              "8. In tools like GitHub Copilot, who turns the model on?",
+              "Admin policy settings",
+              "A model may stay off until an admin reviews the retention notice and enables the policy[[3]](https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/)"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3h",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3g",
+            "marks": [],
+            "text": "For individual users: if you use a consumer chat app, ZDR is usually not part of your plan. Read the app's own privacy and retention settings instead."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3j",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3i",
+            "marks": ["strong"],
+            "text": "Zero data retention is a promise about what happens to your prompt after the answer — and before you switch to a new model, check that the promise still applies to that model, that feature and that product."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3l",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3k",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3q",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3n",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/release-notes/overview",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3m",
+            "marks": [],
+            "text": "Anthropic, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s3o",
+            "marks": ["l3n"],
+            "text": "Claude Developer Platform release notes"
+          },
+          {
+            "_type": "span",
+            "_key": "s3p",
+            "marks": [],
+            "text": "\" — Claude Opus 5.6 launch on December 21, 2026, the 30-day retention rule, and the EFS beta launch on November 23, 2026."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3v",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3s",
+            "_type": "link",
+            "href": "https://claude.com/changelog",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3r",
+            "marks": [],
+            "text": "Anthropic, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s3t",
+            "marks": ["l3s"],
+            "text": "Claude changelog"
+          },
+          {
+            "_type": "span",
+            "_key": "s3u",
+            "marks": [],
+            "text": "\" — December 21, 2026 entry \"Claude Opus 5.6 requires data retention by default\" and the advice to ZDR users."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b40",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3x",
+            "_type": "link",
+            "href": "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s3w", "marks": [], "text": "GitHub, \"" },
+          {
+            "_type": "span",
+            "_key": "s3y",
+            "marks": ["l3x"],
+            "text": "Claude Opus 5.6 and Claude Sonnet 5.6 in GitHub Copilot"
+          },
+          {
+            "_type": "span",
+            "_key": "s3z",
+            "marks": [],
+            "text": "\" — Opus 5.6 off by default for non-ZDR organizations until an admin enables the policy; the safety-classifier reason."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b45",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l42",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s41",
+            "marks": [],
+            "text": "Anthropic, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s43",
+            "marks": ["l42"],
+            "text": "API and data retention"
+          },
+          {
+            "_type": "span",
+            "_key": "s44",
+            "marks": [],
+            "text": "\" — Legacy ZDR definition, what it does not cover, Covered Models list, workspace retention, the 2-year rule for flagged content, training commitment."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4a",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l47",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s46",
+            "marks": [],
+            "text": "Anthropic, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s48",
+            "marks": ["l47"],
+            "text": "Claude Opus 5.6 migration guide"
+          },
+          {
+            "_type": "span",
+            "_key": "s49",
+            "marks": [],
+            "text": "\" — what each arrangement means for Claude Opus 5.6."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4f",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4c",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4b",
+            "marks": [],
+            "text": "Anthropic, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s4d",
+            "marks": ["l4c"],
+            "text": "What's new in Claude Opus 5.6"
+          },
+          {
+            "_type": "span",
+            "_key": "s4e",
+            "marks": [],
+            "text": "\" — 400 and 403 errors; Claude Opus 5.5 has no such requirement."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4k",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4h",
+            "_type": "link",
+            "href": "https://support.claude.com/en/articles/15425695",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4g",
+            "marks": [],
+            "text": "Anthropic, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s4i",
+            "marks": ["l4h"],
+            "text": "Covered Models support article"
+          },
+          {
+            "_type": "span",
+            "_key": "s4j",
+            "marks": [],
+            "text": "\" — why Covered Models need retention; \"at least 30 days\"."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4p",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4m",
+            "_type": "link",
+            "href": "https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4l",
+            "marks": [],
+            "text": "Anthropic Privacy Center, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s4n",
+            "marks": ["l4m"],
+            "text": "How long do you store my organization's data?"
+          },
+          {
+            "_type": "span",
+            "_key": "s4o",
+            "marks": [],
+            "text": "\" — default deletion within 30 days; up to 2 years for flagged content."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4u",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4r",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/overview",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4q",
+            "marks": [],
+            "text": "Anthropic, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s4s",
+            "marks": ["l4r"],
+            "text": "Enterprise Frontier Safeguards"
+          },
+          {
+            "_type": "span",
+            "_key": "s4t",
+            "marks": [],
+            "text": "\" — EFS as ZDR, Sealed Safety Data in the customer's own bucket."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4w",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4v",
+            "marks": [],
+            "text": "All sources were checked on December 22, 2026."
+          }
+        ]
+      }
+    ]
+  },
+  {
     "_id": "knowledge-what-is-parallel-processing-in-ai",
     "title": "What is parallel processing in AI — Why does doing several things at once make it faster?",
     "summary": "Parallel processing splits independent work, runs the pieces at the same time and combines the results. This piece covers when it actually speeds up AI work, how it differs from sequential processing, where GPUs come in, and how to find bottlenecks and check the gains.",
