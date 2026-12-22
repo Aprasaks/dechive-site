@@ -85855,30 +85855,31 @@
   },
   {
     "_id": "knowledge-why-data-quality-matters-for-ai",
-    "title": "데이터가 나쁘면 모델도 나빠지는 이유 — AI 성능을 좌우하는 데이터 품질",
-    "summary": "AI 모델은 데이터에서 규칙을 배웁니다. 누락·중복·라벨 오류·대표성 부족·데이터 누출이 왜 성능과 평가를 흔드는지, 무엇을 기준으로 점검할지 살펴봅니다.",
+    "title": "Why does bad data make bad AI? Five problems to look for",
+    "summary": "An AI knows only what is in its data. If a group is missing, it does not say so. It just gives a wrong answer, and it sounds sure. See five common problems, three real cases and a 30-minute check.",
     "slug": "why-data-quality-matters-for-ai",
     "publishedAt": "2026-11-26T15:35:50.994Z",
-    "updatedAt": "2026-11-26T15:35:51Z",
+    "updatedAt": "2026-12-22T00:00:00Z",
     "category": "Data & Machine Learning",
     "categorySlug": "foundations-data-ml",
     "layer": "foundations",
     "tags": [],
     "keywords": [
-      "데이터 품질",
-      "머신러닝",
-      "라벨 오류",
-      "대표성",
-      "데이터 누출",
-      "데이터 검증"
+      "why data quality matters for AI",
+      "data quality machine learning",
+      "bad data bad AI",
+      "training data bias",
+      "garbage in garbage out",
+      "Gender Shades",
+      "how to check data"
     ],
     "thumbnail": {
       "_type": "image",
-      "alt": "어두운 남색 서재의 책상 위에서 황동 스탠드가 오류와 누락 표시가 있는 데이터 카드를 비추는 모습",
-      "caption": "모델은 데이터에 들어 있는 규칙과 오류를 함께 배웁니다. · DECHIVE",
+      "alt": "Three glass plates with small tables, marked with a red cross, a yellow warning sign and a green check, lie on a desk",
+      "caption": "Only one of the three tables is ready. · DECHIVE",
       "asset": {
-        "_id": "a30e621d77241e7c0dee1170d04d5cd86cd1ee19-1672x941",
-        "url": "/media/a30e621d77241e7c0dee1170d04d5cd86cd1ee19-1672x941",
+        "_id": "40e41f1bbccab204ed15d3aa2f81304608fdc86d-1672x941",
+        "url": "/media/40e41f1bbccab204ed15d3aa2f81304608fdc86d-1672x941",
         "metadata": {
           "dimensions": {
             "width": 1672,
@@ -85888,40 +85889,32 @@
         }
       }
     },
-    "bodyText": "AI 모델은 세상을 직접 이해하는 대신, 학습 데이터에서 입력과 정답 사이의 규칙을 찾습니다. 그래서 데이터 품질은 파일이 깨졌는지만 뜻하지 않습니다. 목표에 맞는 사례가 충분히 담겼는지, 값과 라벨을 신뢰할 수 있는지, 실제 사용할 환경을 잘 대표하는지가 함께 중요합니다. Google의 머신러닝 교육 자료도 고품질 데이터셋을 “모델의 목표 달성을 돕는 데이터”로 설명하며, 낮은 품질의 데이터는 그 목표를 방해한다고 정리합니다.[1]\n\n예를 들어 고객 문의를 ‘긴급’과 ‘일반’으로 분류하는 모델을 생각해 보겠습니다. 긴급 문의가 자주 일반으로 잘못 표시되어 있거나, 특정 채널에서 들어온 문의가 거의 빠져 있다면 모델은 그 결함까지 패턴으로 학습합니다. 더 큰 모델이나 더 긴 학습만으로는, 데이터에 없는 상황이나 잘못 붙은 정답을 자동으로 바로잡을 수 없습니다.\n\n데이터 품질은 무엇을 뜻할까?\n\n데이터 품질은 하나의 점수로 끝나지 않습니다. 같은 데이터라도 목적에 따라 필요한 기준이 달라집니다. 사기 탐지에서는 최신성·누출 방지가 특히 중요할 수 있고, 의료 영상에서는 라벨의 임상적 타당성과 촬영 조건의 일관성이 더 중요할 수 있습니다. 따라서 “깨끗하다”보다 과제와 사용 맥락에 적합한가를 먼저 묻는 편이 정확합니다.\n\n누락값, 중복 사례, 잘못된 특성값, 잘못된 라벨, 특정 시점에만 생긴 데이터 오류는 모두 신뢰도를 낮추는 대표 사례입니다.[2] 다만 모든 이상값을 제거해야 한다는 뜻은 아닙니다. 드문 결제나 극단적 날씨처럼 실제로 중요한 사례일 수 있으므로, 오류인지 중요한 희소 사례인지는 도메인 맥락에서 판단해야 합니다.\n\n나쁜 데이터는 어떻게 성능을 바꿀까?\n\n오류 라벨은 모델이 맞혀야 할 정답 자체를 흐립니다. 특징값의 잡음이나 측정 오류는 입력과 정답의 관계를 약하게 만들고, 누락은 모델이 필요한 단서를 보지 못하게 합니다. 대표성이 부족하면 학습 세트에서는 좋은 점수가 나와도, 배포 뒤 처음 만나는 집단·계절·기기에서 성능이 무너질 수 있습니다. 학습 데이터가 현실을 충분히 반영하지 않으면 실제 예측에서 성능이 나빠질 수 있다는 점은 Google의 문제 정의 가이드도 명시합니다.[3]\n\n여기서 흔한 오해가 있습니다. 데이터가 많으면 자동으로 좋은 데이터가 된다는 생각입니다. 같은 오류 라벨을 대량으로 복제하거나 한 지역·한 기기에서만 수집한 사례를 늘리면 표본 수는 커져도 결함의 구조는 남습니다. 반대로 작은 데이터셋이라도 수집 조건과 한계를 분명히 기록하고, 중요한 실패 사례를 의도적으로 보강하면 더 믿을 만한 비교를 할 수 있습니다.\n\n라벨 품질과 대표성은 다르다\n\n라벨 품질은 각 사례의 정답이 얼마나 일관되고 타당한지를 말합니다. 사람마다 ‘모호한 문의’를 다르게 분류한다면, 그 차이는 모델의 한계이기 전에 과제 정의나 라벨 지침의 문제일 수 있습니다. 여러 평가자가 같은 사례를 판단하고 일치도를 살피는 방식은 이런 불확실성을 드러내는 데 도움이 됩니다.[4]\n\n대표성은 정답의 정확성과는 다른 질문입니다. 모든 라벨이 정확해도, 평일 낮에 접수된 문의만으로 학습한 모델은 주말·야간 문의를 잘 처리하지 못할 수 있습니다. 대표성을 확인할 때는 전체 평균만 보지 말고 사용자 집단, 시간, 지역, 기기, 입력 길이처럼 실제 성능을 바꿀 수 있는 축으로 분포를 나눠 봐야 합니다. 이때 차이는 곧바로 편향의 증거가 아니라, 추가 조사와 성능 측정이 필요한 경고 신호입니다.\n\n좋은 점수가 항상 좋은 모델은 아니다\n\n평가 데이터가 학습이나 모델 선택에 영향을 주면 점수는 낙관적으로 보일 수 있습니다. 이를 데이터 누출이라고 합니다. 예를 들어 전체 데이터를 기준으로 결측값 평균을 계산한 뒤 학습·테스트로 나누면, 테스트 세트의 정보가 이미 전처리에 들어간 셈입니다. scikit-learn은 먼저 학습·테스트를 분리하고, fit은 학습 분할에만 적용하라고 권고합니다.[5]\n\n누출은 데이터 품질 문제가 아니라는 주장도 있지만, 실제로는 평가의 신뢰성을 무너뜨리는 핵심 품질 문제입니다. 테스트 세트는 최종 성능을 확인하는 독립 표본이어야 합니다. 테스트 결과를 보고 특성·전처리·임계값을 반복해서 고르면, 그 세트는 더 이상 새로운 데이터가 아닙니다.\n\n무엇을 검증해야 할까?\n\n데이터 검증은 학습 직전에 한 번 하는 청소가 아니라 반복 가능한 과정입니다. 스키마로 범위, 허용 범주, 필수값을 확인하고, 분포 변화와 이상치를 관찰하며, 라벨 표본을 사람 검토로 재확인합니다. 운영 중에도 들어오는 데이터가 학습 당시와 달라지는지 계속 감시해야 합니다. Google은 데이터 스키마가 이상치·예상하지 못한 범주·예상하지 못한 분포를 잡아야 한다고 설명합니다.[6]\n\n모델의 목표와 예측 시점을 먼저 정의합니다. 예측할 때 알 수 없는 정보는 입력에서 제외합니다.\n\n수집 경로·시점·집단별로 누락, 중복, 범위 밖 값, 형식 불일치를 점검합니다.\n\n라벨 지침과 모호한 사례의 처리 기준을 문서화하고, 표본 재검토로 오류와 평가자 차이를 확인합니다.\n\n학습·검증·테스트를 독립적으로 나눈 뒤 전처리와 모델 선택이 테스트 정보를 보지 않게 합니다.\n\n배포 뒤에는 입력 분포와 실제 결과를 모니터링하고, 새 실패 사례를 다음 데이터 개선에 반영합니다.\n\n데이터 품질은 완벽한 데이터만 고르는 일이 아닙니다. 데이터가 무엇을 말할 수 있고 무엇을 말할 수 없는지, 그 한계를 모델·평가·운영 전반에서 드러내고 관리하는 일입니다. 모델의 성능을 높이려면 먼저 데이터의 정답, 범위, 대표성, 독립성을 검증해야 합니다.\n\n확인한 자료\n\nGoogle for Developers, “Data quality and interpretation” — 데이터와 현실의 차이, 오류·편향·수집 조건이 해석과 모델 결과에 미치는 영향.\n\nGoogle for Developers, “Datasets: Data characteristics” — 누락값, 중복, 잘못된 특성값·라벨 등 신뢰할 수 없는 데이터의 원인.\n\nGoogle for Developers, “Understand the problem” — 대표성이 없는 학습 데이터가 실제 예측 성능을 떨어뜨릴 수 있다는 설명.\n\nGoogle for Developers, “Categorical data: Common issues” — 사람 평가자 간 차이와 라벨 품질 확인 방법.\n\nscikit-learn, “Common pitfalls and recommended practices” — 학습·테스트 분리, 전처리에서의 데이터 누출 방지 원칙.\n\nGoogle for Developers, “Production ML systems: Monitoring pipelines” — 데이터 스키마와 분포 검증, 운영 중 데이터 변화 모니터링. 점검 관점 확인할 질문 문제가 생기면 정확성 값과 라벨이 실제 대상과 맞는가? 틀린 기준을 학습함 완전성 중요한 값·사례가 빠지지 않았는가? 일부 상황에서 판단 근거가 약해짐 일관성 단위·형식·라벨 규칙이 같은가? 같은 의미를 다른 값으로 해석함 대표성 실제 사용 환경의 사람·조건·시점이 담겼는가? 새 환경에서 성능이 떨어짐 독립성 평가 정보가 학습 과정에 섞이지 않았는가? 점수가 실제보다 좋아 보임",
+    "bodyText": "An AI learns from examples. It has never seen the world, only the data. So every mistake and every gap in the data becomes a mistake in the AI.\n\nEngineers have an old saying for this: garbage in, garbage out.\n\nWhat does bad data look like?\n\nThere are five common problems.\n\nThe first one is easy to find. The others can stay hidden for years.\n\nWhat happens if a group is missing?\n\nWe made a small test. There are three kinds of iris flowers. We showed the computer only two of them. Then we gave it 50 flowers of the third kind.\n\nIt did not say: \"I do not know this flower.\" It gave a wrong name to all 50. And it was completely sure: every single time, all five neighbours agreed.\n\nRemember this: an AI does not see the gap in its own data.\n\nHas this happened in real life?\n\nFaces. A study from 2018 tested three products that guess the gender of a person from a photo.\n\nFor men with lighter skin, they were almost never wrong. For women with darker skin, up to 34.7% of the answers were wrong. The researchers also looked at two well-known photo collections. About 80% and 86% of the people in them had lighter skin.[1]\n\nX-rays. Another study from 2018 looked at AI that searches for pneumonia in X-ray images. In three of five comparisons, it was worse with images from another hospital. One possible reason: the AI could tell almost perfectly (over 99.9%) which hospital an image came from. It could use this as a secret hint, and not look only at the lungs.[2]\n\nText from AI. What if AI learns from texts that another AI wrote, again and again? In 2024, researchers showed in Nature that rare things disappear, and the models get worse. They call it model collapse.[3]\n\nIs more data the answer?\n\nOnly if it is different data. If all your photos show the day, one million more photos of the day will not help. 500 photos of the night will.\n\nAnd more wrong answers do not make a right one.\n\nHow can I check my data in 30 minutes?\n\nYou need no special program. A table and a cup of coffee are enough.\n\nRead 50 lines by chance. Really read them. This is the most useful step, and most people skip it.\n\nSort each column. Look at the top and at the bottom. Is somebody 199 years old?\n\nCount what is missing. And ask why. An empty field often has a reason.\n\nCount the groups. Who is there? Who is not?\n\nSearch for doubles. The same person twice?\n\nAsk who collected it, when and why. Data for bills is not automatically good for health.\n\nWhat should I do with strange values?\n\nDo not just delete them. First ask what they are:\n\nA mistake, such as an age of 199: correct it or leave it out, and write down that you did.\n\nReal but rare, such as a very rich customer: keep it. Maybe it is the most important line. Read average or median.\n\nDoes this matter if I only use ChatGPT?\n\nYes, in two ways.\n\nWhat you put in. If you give it an old price list, you get an old answer in beautiful words.\n\nWhat is not in it. It knows less about small languages, small towns and new things. And it does not always tell you.\n\nSo ask it: \"Which information is missing for a good answer?\" This is a very good question, also for people.\n\nSources checked\n\nBuolamwini and Gebru, Gender Shades (2018)\n\nZech and others, Variable generalization performance of a deep learning model to detect pneumonia (2018)\n\nShumailov and others, AI models collapse when trained on recursively generated data (2024)\n\nAll sources were checked on December 22, 2026. The two studies from 2018 tested products and models of that time. Newer ones can be better. Dechive ran the flower test itself with kNN and five neighbours. This is not medical advice. Problem Example **Wrong answers** A photo of a wolf has the name \"dog\" **A group is missing** All photos show the day. None shows the night **Old data** Prices from 2019 **The same thing in two forms** \"USA\", \"U.S.\" and \"United States\". Or kilos and pounds **A secret hint** All photos of ill people come from one hospital",
     "body": [
       {
         "_type": "block",
-        "_key": "b5",
+        "_key": "b3",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l3",
-            "_type": "link",
-            "href": "https://developers.google.com/machine-learning/guides/data-traps/quality",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s0",
             "marks": [],
-            "text": "AI 모델은 세상을 직접 이해하는 대신, 학습 데이터에서 입력과 정답 사이의 규칙을 찾습니다. 그래서 데이터 품질은 파일이 깨졌는지만 뜻하지 않습니다. "
+            "text": "An AI learns from examples. It has never seen the world, only the "
           },
           {
             "_type": "span",
             "_key": "s1",
             "marks": ["strong"],
-            "text": "목표에 맞는 사례가 충분히 담겼는지, 값과 라벨을 신뢰할 수 있는지, 실제 사용할 환경을 잘 대표하는지"
+            "text": "data"
           },
           {
             "_type": "span",
             "_key": "s2",
             "marks": [],
-            "text": "가 함께 중요합니다. Google의 머신러닝 교육 자료도 고품질 데이터셋을 “모델의 목표 달성을 돕는 데이터”로 설명하며, 낮은 품질의 데이터는 그 목표를 방해한다고 정리합니다."
-          },
-          { "_type": "span", "_key": "s4", "marks": ["l3"], "text": "[1]" }
+            "text": ". So every mistake and every gap in the data becomes a mistake in the AI."
+          }
         ]
       },
       {
@@ -85932,10 +85925,17 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s6",
+            "_key": "s4",
             "marks": [],
-            "text": "예를 들어 고객 문의를 ‘긴급’과 ‘일반’으로 분류하는 모델을 생각해 보겠습니다. 긴급 문의가 자주 일반으로 잘못 표시되어 있거나, 특정 채널에서 들어온 문의가 거의 빠져 있다면 모델은 그 결함까지 패턴으로 학습합니다. 더 큰 모델이나 더 긴 학습만으로는, 데이터에 없는 상황이나 잘못 붙은 정답을 자동으로 바로잡을 수 없습니다."
-          }
+            "text": "Engineers have an old saying for this: "
+          },
+          {
+            "_type": "span",
+            "_key": "s5",
+            "marks": ["em"],
+            "text": "garbage in, garbage out"
+          },
+          { "_type": "span", "_key": "s6", "marks": [], "text": "." }
         ]
       },
       {
@@ -85948,13 +85948,13 @@
             "_type": "span",
             "_key": "s8",
             "marks": [],
-            "text": "데이터 품질은 무엇을 뜻할까?"
+            "text": "What does bad data look like?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "bd",
+        "_key": "bb",
         "style": "normal",
         "markDefs": [],
         "children": [
@@ -85962,830 +85962,85 @@
             "_type": "span",
             "_key": "sa",
             "marks": [],
-            "text": "데이터 품질은 하나의 점수로 끝나지 않습니다. 같은 데이터라도 목적에 따라 필요한 기준이 달라집니다. 사기 탐지에서는 최신성·누출 방지가 특히 중요할 수 있고, 의료 영상에서는 라벨의 임상적 타당성과 촬영 조건의 일관성이 더 중요할 수 있습니다. 따라서 “깨끗하다”보다 "
-          },
-          {
-            "_type": "span",
-            "_key": "sb",
-            "marks": ["strong"],
-            "text": "과제와 사용 맥락에 적합한가"
-          },
-          {
-            "_type": "span",
-            "_key": "sc",
-            "marks": [],
-            "text": "를 먼저 묻는 편이 정확합니다."
+            "text": "There are five common problems."
           }
         ]
       },
       {
         "_type": "table",
-        "_key": "tk",
+        "_key": "ti",
         "rows": [
           {
             "_type": "tableRow",
+            "_key": "rc",
+            "cells": ["Problem", "Example"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rd",
+            "cells": [
+              "**Wrong answers**",
+              "A photo of a wolf has the name \"dog\""
+            ]
+          },
+          {
+            "_type": "tableRow",
             "_key": "re",
-            "cells": ["점검 관점", "확인할 질문", "문제가 생기면"]
+            "cells": [
+              "**A group is missing**",
+              "All photos show the day. None shows the night"
+            ]
           },
           {
             "_type": "tableRow",
             "_key": "rf",
-            "cells": [
-              "정확성",
-              "값과 라벨이 실제 대상과 맞는가?",
-              "틀린 기준을 학습함"
-            ]
+            "cells": ["**Old data**", "Prices from 2019"]
           },
           {
             "_type": "tableRow",
             "_key": "rg",
             "cells": [
-              "완전성",
-              "중요한 값·사례가 빠지지 않았는가?",
-              "일부 상황에서 판단 근거가 약해짐"
+              "**The same thing in two forms**",
+              "\"USA\", \"U.S.\" and \"United States\". Or kilos and pounds"
             ]
           },
           {
             "_type": "tableRow",
             "_key": "rh",
             "cells": [
-              "일관성",
-              "단위·형식·라벨 규칙이 같은가?",
-              "같은 의미를 다른 값으로 해석함"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "ri",
-            "cells": [
-              "대표성",
-              "실제 사용 환경의 사람·조건·시점이 담겼는가?",
-              "새 환경에서 성능이 떨어짐"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "rj",
-            "cells": [
-              "독립성",
-              "평가 정보가 학습 과정에 섞이지 않았는가?",
-              "점수가 실제보다 좋아 보임"
+              "**A secret hint**",
+              "All photos of ill people come from one hospital"
             ]
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "bp",
+        "_key": "bk",
         "style": "normal",
-        "markDefs": [
+        "markDefs": [],
+        "children": [
           {
-            "_key": "lm",
-            "_type": "link",
-            "href": "https://developers.google.com/machine-learning/crash-course/overfitting/data-characteristics",
-            "openInNewTab": true
+            "_type": "span",
+            "_key": "sj",
+            "marks": [],
+            "text": "The first one is easy to find. The others can stay hidden for years."
           }
-        ],
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bm",
+        "style": "h2",
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "sl",
             "marks": [],
-            "text": "누락값, 중복 사례, 잘못된 특성값, 잘못된 라벨, 특정 시점에만 생긴 데이터 오류는 모두 신뢰도를 낮추는 대표 사례입니다."
-          },
-          { "_type": "span", "_key": "sn", "marks": ["lm"], "text": "[2]" },
-          {
-            "_type": "span",
-            "_key": "so",
-            "marks": [],
-            "text": " 다만 모든 이상값을 제거해야 한다는 뜻은 아닙니다. 드문 결제나 극단적 날씨처럼 실제로 중요한 사례일 수 있으므로, 오류인지 중요한 희소 사례인지는 도메인 맥락에서 판단해야 합니다."
+            "text": "What happens if a group is missing?"
           }
         ]
-      },
-      {
-        "_type": "block",
-        "_key": "br",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sq",
-            "marks": [],
-            "text": "나쁜 데이터는 어떻게 성능을 바꿀까?"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bv",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "lt",
-            "_type": "link",
-            "href": "https://developers.google.com/machine-learning/problem-framing/problem",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "ss",
-            "marks": [],
-            "text": "오류 라벨은 모델이 맞혀야 할 정답 자체를 흐립니다. 특징값의 잡음이나 측정 오류는 입력과 정답의 관계를 약하게 만들고, 누락은 모델이 필요한 단서를 보지 못하게 합니다. 대표성이 부족하면 학습 세트에서는 좋은 점수가 나와도, 배포 뒤 처음 만나는 집단·계절·기기에서 성능이 무너질 수 있습니다. 학습 데이터가 현실을 충분히 반영하지 않으면 실제 예측에서 성능이 나빠질 수 있다는 점은 Google의 문제 정의 가이드도 명시합니다."
-          },
-          { "_type": "span", "_key": "su", "marks": ["lt"], "text": "[3]" }
-        ]
-      },
-      {
-        "_type": "bodyImage",
-        "_key": "iw",
-        "alt": "수집 데이터의 문제에서 학습 데이터, 모델이 학습한 패턴, 새 데이터 예측으로 이어지는 데이터 품질 영향 흐름도",
-        "caption": "입력 데이터의 문제는 학습한 패턴을 거쳐 실제 예측의 품질로 이어집니다. · DECHIVE",
-        "asset": {
-          "_id": "45ff0fa637423239caa29d109b5d255b8b2c71ac-1672x941",
-          "url": "/media/45ff0fa637423239caa29d109b5d255b8b2c71ac-1672x941",
-          "metadata": {
-            "dimensions": {
-              "width": 1672,
-              "height": 941,
-              "aspectRatio": 1.7768331562167907
-            }
-          }
-        }
-      },
-      {
-        "_type": "block",
-        "_key": "by",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sx",
-            "marks": [],
-            "text": "여기서 흔한 오해가 있습니다. 데이터가 많으면 자동으로 좋은 데이터가 된다는 생각입니다. 같은 오류 라벨을 대량으로 복제하거나 한 지역·한 기기에서만 수집한 사례를 늘리면 표본 수는 커져도 결함의 구조는 남습니다. 반대로 작은 데이터셋이라도 수집 조건과 한계를 분명히 기록하고, 중요한 실패 사례를 의도적으로 보강하면 더 믿을 만한 비교를 할 수 있습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b10",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sz",
-            "marks": [],
-            "text": "라벨 품질과 대표성은 다르다"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b14",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l12",
-            "_type": "link",
-            "href": "https://developers.google.com/machine-learning/crash-course/categorical-data/issues",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s11",
-            "marks": [],
-            "text": "라벨 품질은 각 사례의 정답이 얼마나 일관되고 타당한지를 말합니다. 사람마다 ‘모호한 문의’를 다르게 분류한다면, 그 차이는 모델의 한계이기 전에 과제 정의나 라벨 지침의 문제일 수 있습니다. 여러 평가자가 같은 사례를 판단하고 일치도를 살피는 방식은 이런 불확실성을 드러내는 데 도움이 됩니다."
-          },
-          { "_type": "span", "_key": "s13", "marks": ["l12"], "text": "[4]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b16",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s15",
-            "marks": [],
-            "text": "대표성은 정답의 정확성과는 다른 질문입니다. 모든 라벨이 정확해도, 평일 낮에 접수된 문의만으로 학습한 모델은 주말·야간 문의를 잘 처리하지 못할 수 있습니다. 대표성을 확인할 때는 전체 평균만 보지 말고 사용자 집단, 시간, 지역, 기기, 입력 길이처럼 실제 성능을 바꿀 수 있는 축으로 분포를 나눠 봐야 합니다. 이때 차이는 곧바로 편향의 증거가 아니라, 추가 조사와 성능 측정이 필요한 경고 신호입니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b18",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s17",
-            "marks": [],
-            "text": "좋은 점수가 항상 좋은 모델은 아니다"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1e",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l1c",
-            "_type": "link",
-            "href": "https://scikit-learn.org/stable/common_pitfalls.html",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s19",
-            "marks": [],
-            "text": "평가 데이터가 학습이나 모델 선택에 영향을 주면 점수는 낙관적으로 보일 수 있습니다. 이를 데이터 누출이라고 합니다. 예를 들어 전체 데이터를 기준으로 결측값 평균을 계산한 뒤 학습·테스트로 나누면, 테스트 세트의 정보가 이미 전처리에 들어간 셈입니다. scikit-learn은 먼저 학습·테스트를 분리하고, "
-          },
-          { "_type": "span", "_key": "s1a", "marks": ["code"], "text": "fit" },
-          {
-            "_type": "span",
-            "_key": "s1b",
-            "marks": [],
-            "text": "은 학습 분할에만 적용하라고 권고합니다."
-          },
-          { "_type": "span", "_key": "s1d", "marks": ["l1c"], "text": "[5]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1g",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1f",
-            "marks": [],
-            "text": "누출은 데이터 품질 문제가 아니라는 주장도 있지만, 실제로는 평가의 신뢰성을 무너뜨리는 핵심 품질 문제입니다. 테스트 세트는 최종 성능을 확인하는 독립 표본이어야 합니다. 테스트 결과를 보고 특성·전처리·임계값을 반복해서 고르면, 그 세트는 더 이상 새로운 데이터가 아닙니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1i",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1h",
-            "marks": [],
-            "text": "무엇을 검증해야 할까?"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1m",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l1k",
-            "_type": "link",
-            "href": "https://developers.google.com/machine-learning/crash-course/production-ml-systems/monitoring",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1j",
-            "marks": [],
-            "text": "데이터 검증은 학습 직전에 한 번 하는 청소가 아니라 반복 가능한 과정입니다. 스키마로 범위, 허용 범주, 필수값을 확인하고, 분포 변화와 이상치를 관찰하며, 라벨 표본을 사람 검토로 재확인합니다. 운영 중에도 들어오는 데이터가 학습 당시와 달라지는지 계속 감시해야 합니다. Google은 데이터 스키마가 이상치·예상하지 못한 범주·예상하지 못한 분포를 잡아야 한다고 설명합니다."
-          },
-          { "_type": "span", "_key": "s1l", "marks": ["l1k"], "text": "[6]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1o",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1n",
-            "marks": [],
-            "text": "모델의 목표와 예측 시점을 먼저 정의합니다. 예측할 때 알 수 없는 정보는 입력에서 제외합니다."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b1q",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1p",
-            "marks": [],
-            "text": "수집 경로·시점·집단별로 누락, 중복, 범위 밖 값, 형식 불일치를 점검합니다."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b1s",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1r",
-            "marks": [],
-            "text": "라벨 지침과 모호한 사례의 처리 기준을 문서화하고, 표본 재검토로 오류와 평가자 차이를 확인합니다."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b1u",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1t",
-            "marks": [],
-            "text": "학습·검증·테스트를 독립적으로 나눈 뒤 전처리와 모델 선택이 테스트 정보를 보지 않게 합니다."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b1w",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1v",
-            "marks": [],
-            "text": "배포 뒤에는 입력 분포와 실제 결과를 모니터링하고, 새 실패 사례를 다음 데이터 개선에 반영합니다."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b1y",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1x",
-            "marks": [],
-            "text": "데이터 품질은 완벽한 데이터만 고르는 일이 아닙니다. 데이터가 무엇을 말할 수 있고 무엇을 말할 수 없는지, 그 한계를 모델·평가·운영 전반에서 드러내고 관리하는 일입니다. 모델의 성능을 높이려면 먼저 데이터의 정답, 범위, 대표성, 독립성을 검증해야 합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b20",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          { "_type": "span", "_key": "s1z", "marks": [], "text": "확인한 자료" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b25",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l22",
-            "_type": "link",
-            "href": "https://developers.google.com/machine-learning/guides/data-traps/quality",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s21",
-            "marks": [],
-            "text": "Google for Developers, “"
-          },
-          {
-            "_type": "span",
-            "_key": "s23",
-            "marks": ["l22"],
-            "text": "Data quality and interpretation"
-          },
-          {
-            "_type": "span",
-            "_key": "s24",
-            "marks": [],
-            "text": "” — 데이터와 현실의 차이, 오류·편향·수집 조건이 해석과 모델 결과에 미치는 영향."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2a",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l27",
-            "_type": "link",
-            "href": "https://developers.google.com/machine-learning/crash-course/overfitting/data-characteristics",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s26",
-            "marks": [],
-            "text": "Google for Developers, “"
-          },
-          {
-            "_type": "span",
-            "_key": "s28",
-            "marks": ["l27"],
-            "text": "Datasets: Data characteristics"
-          },
-          {
-            "_type": "span",
-            "_key": "s29",
-            "marks": [],
-            "text": "” — 누락값, 중복, 잘못된 특성값·라벨 등 신뢰할 수 없는 데이터의 원인."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2f",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l2c",
-            "_type": "link",
-            "href": "https://developers.google.com/machine-learning/problem-framing/problem",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2b",
-            "marks": [],
-            "text": "Google for Developers, “"
-          },
-          {
-            "_type": "span",
-            "_key": "s2d",
-            "marks": ["l2c"],
-            "text": "Understand the problem"
-          },
-          {
-            "_type": "span",
-            "_key": "s2e",
-            "marks": [],
-            "text": "” — 대표성이 없는 학습 데이터가 실제 예측 성능을 떨어뜨릴 수 있다는 설명."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2k",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l2h",
-            "_type": "link",
-            "href": "https://developers.google.com/machine-learning/crash-course/categorical-data/issues",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2g",
-            "marks": [],
-            "text": "Google for Developers, “"
-          },
-          {
-            "_type": "span",
-            "_key": "s2i",
-            "marks": ["l2h"],
-            "text": "Categorical data: Common issues"
-          },
-          {
-            "_type": "span",
-            "_key": "s2j",
-            "marks": [],
-            "text": "” — 사람 평가자 간 차이와 라벨 품질 확인 방법."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2p",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l2m",
-            "_type": "link",
-            "href": "https://scikit-learn.org/stable/common_pitfalls.html",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2l",
-            "marks": [],
-            "text": "scikit-learn, “"
-          },
-          {
-            "_type": "span",
-            "_key": "s2n",
-            "marks": ["l2m"],
-            "text": "Common pitfalls and recommended practices"
-          },
-          {
-            "_type": "span",
-            "_key": "s2o",
-            "marks": [],
-            "text": "” — 학습·테스트 분리, 전처리에서의 데이터 누출 방지 원칙."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2u",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l2r",
-            "_type": "link",
-            "href": "https://developers.google.com/machine-learning/crash-course/production-ml-systems/monitoring",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2q",
-            "marks": [],
-            "text": "Google for Developers, “"
-          },
-          {
-            "_type": "span",
-            "_key": "s2s",
-            "marks": ["l2r"],
-            "text": "Production ML systems: Monitoring pipelines"
-          },
-          {
-            "_type": "span",
-            "_key": "s2t",
-            "marks": [],
-            "text": "” — 데이터 스키마와 분포 검증, 운영 중 데이터 변화 모니터링."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      }
-    ]
-  },
-  {
-    "_id": "knowledge-what-is-data-augmentation",
-    "title": "데이터 증강이란? 같은 사례를 더 넓게 보게 하는 방법",
-    "summary": "데이터 증강은 학습용 사례에 현실적인 변환을 적용해 학습 데이터의 다양성을 넓히는 방법입니다. 전처리와의 차이, 라벨을 유지할 조건, 평가 자료 분리와 누출 방지, 확인 기준을 이미지 분류 사례로 살펴봅니다.",
-    "slug": "what-is-data-augmentation",
-    "publishedAt": "2026-11-25T16:58:57.096Z",
-    "updatedAt": "2026-11-25T16:58:59Z",
-    "category": "Data & Machine Learning",
-    "categorySlug": "foundations-data-ml",
-    "layer": "foundations",
-    "tags": [],
-    "keywords": [
-      "데이터 증강",
-      "data augmentation",
-      "머신러닝",
-      "전처리",
-      "데이터 누출",
-      "이미지 분류"
-    ],
-    "thumbnail": {
-      "_type": "image",
-      "alt": "어두운 남색 서재 책상 위에서 따뜻한 황동 조명 아래 놓인 서로 다른 여우 사진 네 장",
-      "caption": "같은 사례를 조금씩 다르게 보여 주되, 과제의 의미가 바뀌면 안 됩니다. · DECHIVE",
-      "asset": {
-        "_id": "5fa829645296174ea9f31114dea6ea4b9a92e66f-1672x941",
-        "url": "/media/5fa829645296174ea9f31114dea6ea4b9a92e66f-1672x941",
-        "metadata": {
-          "dimensions": {
-            "width": 1672,
-            "height": 941,
-            "aspectRatio": 1.7768331562167907
-          }
-        }
-      }
-    },
-    "bodyText": "데이터 증강(data augmentation)은 기존 학습 사례에 현실적인 변환을 적용해 학습 데이터의 범위와 다양성을 넓히는 방법입니다. 새로 관측한 세계를 만들어 내는 일과는 다릅니다. 예를 들어 고양이 사진을 조금 회전하거나, 일부를 잘라 내거나, 밝기를 작게 바꾼 뒤에도 그 사진이 여전히 고양이를 가리킨다면, 같은 라벨을 유지한 채 학습 때 다른 모습으로 보여 줄 수 있습니다. TensorFlow도 회전처럼 무작위이지만 현실적인 변환으로 학습 세트의 다양성을 높이는 방식을 데이터 증강으로 설명합니다.[1]\n\n사진이 적은 경우, 모델은 배경의 위치나 촬영 각도처럼 우연한 단서에 기대기 쉽습니다. 증강은 한 장의 사진을 무한히 복제하려는 기법이 아니라, 실제 사용 환경에서 있을 법한 변화에 덜 흔들리도록 학습 사례를 구성하는 방법입니다. 그러므로 변환의 종류와 강도는 “배포 뒤에 이 변화가 실제로 일어날까?”라는 질문에서 시작해야 합니다.\n\n전처리와 무엇이 다를까?\n\n전처리는 데이터를 모델이 다룰 수 있는 형태로 준비하는 넓은 과정입니다. 이미지 크기를 일정하게 맞추고, 픽셀 값을 정해진 범위로 바꾸고, 누락값이나 형식 문제를 다루는 일이 여기에 들어갈 수 있습니다. 이 작업은 학습·검증·테스트·서비스 입력에 일관되게 적용되어야 합니다. 학습 때 쓴 변환을 이후 데이터에 다르게 적용하면 특성 공간이 달라져 성능이 나빠질 수 있다고 scikit-learn은 설명합니다.[2]\n\n반면 증강은 주로 학습 과정에서만 다양성을 추가하는 변환입니다. 예를 들어 모든 사진을 224×224로 맞추는 것은 전처리일 수 있지만, 학습 중에만 임의의 작은 회전이나 좌우 반전을 적용하는 것은 증강입니다. 두 작업은 하나의 파이프라인에 함께 있을 수 있으나 목적이 다릅니다. TensorFlow의 예제도 크기 조정·리스케일은 각 분할에 적용하고, 증강은 학습 세트에만 적용합니다.[1]\n\n라벨은 언제 유지될까?\n\n라벨을 유지할 수 있다는 가정이 증강의 핵심입니다. 동물 사진 분류에서 작은 회전, 적당한 자르기, 밝기 변화는 보통 ‘여우’라는 분류 라벨을 바꾸지 않습니다. 그러나 교통 표지판의 숫자나 문자가 중요한 과제에서 좌우 반전은 뜻을 바꿀 수 있고, 의료 영상에서 과도한 색 변화나 자르기는 진단에 필요한 신호를 지울 수 있습니다. 같은 변환이라도 과제에 따라 허용 여부가 달라집니다.\n\n다음처럼 변환을 하나씩 검토하면 판단이 쉬워집니다.\n\n객체 탐지나 분할처럼 위치 정보가 라벨에 포함되는 과제도 주의가 필요합니다. 이미지만 회전하고 경계 상자나 마스크를 그대로 두면 라벨이 틀어집니다. 이미지와 라벨의 좌표 정보를 같은 규칙으로 함께 바꿔야 합니다. Torchvision 문서가 변환을 이미지뿐 아니라 bounding box 등에도 적용할 수 있게 설명하는 이유도 여기에 있습니다.[3]\n\n학습용과 평가용을 섞지 않는다\n\n성능을 공정하게 보려면 먼저 데이터를 학습·검증·테스트로 나누고, 증강은 학습 분할 안에서만 수행합니다. 검증 자료는 변환 정책이나 모델 설정을 비교하는 데 쓰고, 최종 테스트 자료는 마지막 확인까지 가능한 한 건드리지 않습니다. TensorFlow는 데이터 증강을 학습 세트에만 적용하라고 명시합니다.[1]\n\n여기에는 두 가지 이유가 있습니다. 첫째, 평가 자료의 변형본이 학습에 들어가면 모델이 사실상 같은 원본을 이미 본 셈이 됩니다. 둘째, 테스트 자료를 보며 변환의 강도나 종류를 고르면 그 선택 자체가 테스트 정보에 영향을 받습니다. scikit-learn은 테스트 자료가 모델 선택에 쓰이면 지나치게 낙관적인 점수가 나오며, 분할은 전처리보다 먼저 하라고 권합니다.[2]\n\n예를 들어 여우 사진 100장을 무작위로 나누기 전에 각 사진을 네 가지로 증강했다고 합시다. 원본은 학습 세트에, 밝기만 바꾼 거의 같은 사진은 테스트 세트에 들어갈 수 있습니다. 이때 높은 점수는 낯선 사진에 대한 성능이 아니라, 가까운 친척 이미지를 맞힌 결과일 수 있습니다. 원본 단위로 먼저 분할하고, 학습 원본에서만 변형을 만들어야 합니다.\n\n많이 만들수록 좋지는 않다\n\n증강은 실제 데이터 수집을 완전히 대신하지 못합니다. 변형본은 원본이 가진 배경, 촬영 조건, 편향을 함께 물려받습니다. 드문 사례가 거의 없다면 그 사례를 회전해도 새로운 종류의 사례가 생기지는 않습니다. Google의 머신러닝 용어집도 증강을 충분한 라벨 데이터를 얻기 어려울 때 기존 예제를 변환해 학습 범위를 넓히는 방법으로 설명합니다.[4]\n\n과도한 변환은 오히려 문제를 어렵게 만들 수 있습니다. 너무 강한 흐림, 색 반전, 큰 자르기처럼 실제 사용 환경에 없는 모습은 모델이 배워야 할 신호를 흐립니다. 다음 기준으로 확인합니다.\n\n원본과 변형본을 나란히 보며 사람이 같은 라벨이라고 판단하는지 확인합니다.\n\n변환별 확률·범위·난수 시드를 기록합니다. 같은 조건을 재현하고 오류를 추적하는 데 필요합니다.\n\n증강 없는 기준 모델과 증강 모델을 같은 검증 분할에서 비교합니다.\n\n전체 점수뿐 아니라 클래스별 오류와 실제 사용 환경의 실패 사례를 봅니다.\n\n최종 테스트는 정책을 고정한 뒤 한 번의 독립적인 확인에 사용합니다.\n\n데이터 증강은 “데이터를 늘렸다”는 사실만으로 성공하지 않습니다. 라벨의 의미를 보존하는 변화만 학습 자료에 적용하고, 평가 자료와의 경계를 지키며, 실제로 새로운 사례에서 도움이 되는지 비교하는 과정입니다. 이 세 가지가 갖춰질 때 증강은 적은 데이터에서 모델의 시야를 넓히는 실용적인 도구가 됩니다.\n\n확인한 자료\n\nTensorFlow, “Data augmentation” — 현실적인 무작위 변환의 예와 학습 세트에만 증강을 적용한다는 안내.\n\nscikit-learn, “Common pitfalls and recommended practices” — 분할 전 처리, 테스트 데이터 누출, 학습 분할에서만 fit해야 하는 원칙.\n\nPyTorch Torchvision, “Transforming and augmenting images” — 이미지·bounding box 등을 포함한 변환 지원.\n\nGoogle for Developers, “Machine Learning Glossary: data augmentation” — 기존 예제 변환으로 학습 사례의 범위와 수를 넓히는 정의. 확인 질문 이미지 분류의 예 판단 실제 사용 환경에 있는 변화인가? 휴대전화 촬영이 약간 기울어짐 작은 회전은 후보가 될 수 있음 변환 뒤에도 정답이 같은가? 고양이 사진의 밝기가 조금 바뀜 라벨 유지 가능성을 점검 과제의 핵심 신호를 지우지 않는가? 제품 결함 부위를 크게 잘라 냄 사용하지 않거나 강도를 낮춤 다른 라벨과 혼동시키지 않는가? ‘6’과 ‘9’가 있는 숫자 이미지 회전 라벨 유지 불가 가능성",
-    "body": [
-      {
-        "_type": "block",
-        "_key": "b5",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l3",
-            "_type": "link",
-            "href": "https://www.tensorflow.org/tutorials/images/data_augmentation",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s0",
-            "marks": [],
-            "text": "데이터 증강(data augmentation)은 "
-          },
-          {
-            "_type": "span",
-            "_key": "s1",
-            "marks": ["strong"],
-            "text": "기존 학습 사례에 현실적인 변환을 적용해 학습 데이터의 범위와 다양성을 넓히는 방법"
-          },
-          {
-            "_type": "span",
-            "_key": "s2",
-            "marks": [],
-            "text": "입니다. 새로 관측한 세계를 만들어 내는 일과는 다릅니다. 예를 들어 고양이 사진을 조금 회전하거나, 일부를 잘라 내거나, 밝기를 작게 바꾼 뒤에도 그 사진이 여전히 고양이를 가리킨다면, 같은 라벨을 유지한 채 학습 때 다른 모습으로 보여 줄 수 있습니다. TensorFlow도 회전처럼 무작위이지만 현실적인 변환으로 학습 세트의 다양성을 높이는 방식을 데이터 증강으로 설명합니다."
-          },
-          { "_type": "span", "_key": "s4", "marks": ["l3"], "text": "[1]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b7",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s6",
-            "marks": [],
-            "text": "사진이 적은 경우, 모델은 배경의 위치나 촬영 각도처럼 우연한 단서에 기대기 쉽습니다. 증강은 한 장의 사진을 무한히 복제하려는 기법이 아니라, 실제 사용 환경에서 있을 법한 변화에 덜 흔들리도록 학습 사례를 구성하는 방법입니다. 그러므로 변환의 종류와 강도는 “배포 뒤에 이 변화가 실제로 일어날까?”라는 질문에서 시작해야 합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b9",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s8",
-            "marks": [],
-            "text": "전처리와 무엇이 다를까?"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bd",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "lb",
-            "_type": "link",
-            "href": "https://scikit-learn.org/stable/common_pitfalls.html",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sa",
-            "marks": [],
-            "text": "전처리는 데이터를 모델이 다룰 수 있는 형태로 준비하는 넓은 과정입니다. 이미지 크기를 일정하게 맞추고, 픽셀 값을 정해진 범위로 바꾸고, 누락값이나 형식 문제를 다루는 일이 여기에 들어갈 수 있습니다. 이 작업은 학습·검증·테스트·서비스 입력에 일관되게 적용되어야 합니다. 학습 때 쓴 변환을 이후 데이터에 다르게 적용하면 특성 공간이 달라져 성능이 나빠질 수 있다고 scikit-learn은 설명합니다."
-          },
-          { "_type": "span", "_key": "sc", "marks": ["lb"], "text": "[2]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bj",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "lh",
-            "_type": "link",
-            "href": "https://www.tensorflow.org/tutorials/images/data_augmentation",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "se",
-            "marks": [],
-            "text": "반면 증강은 주로 "
-          },
-          {
-            "_type": "span",
-            "_key": "sf",
-            "marks": ["strong"],
-            "text": "학습 과정에서만"
-          },
-          {
-            "_type": "span",
-            "_key": "sg",
-            "marks": [],
-            "text": " 다양성을 추가하는 변환입니다. 예를 들어 모든 사진을 224×224로 맞추는 것은 전처리일 수 있지만, 학습 중에만 임의의 작은 회전이나 좌우 반전을 적용하는 것은 증강입니다. 두 작업은 하나의 파이프라인에 함께 있을 수 있으나 목적이 다릅니다. TensorFlow의 예제도 크기 조정·리스케일은 각 분할에 적용하고, 증강은 학습 세트에만 적용합니다."
-          },
-          { "_type": "span", "_key": "si", "marks": ["lh"], "text": "[1]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bl",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sk",
-            "marks": [],
-            "text": "라벨은 언제 유지될까?"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bn",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sm",
-            "marks": [],
-            "text": "라벨을 유지할 수 있다는 가정이 증강의 핵심입니다. 동물 사진 분류에서 작은 회전, 적당한 자르기, 밝기 변화는 보통 ‘여우’라는 분류 라벨을 바꾸지 않습니다. 그러나 교통 표지판의 숫자나 문자가 중요한 과제에서 좌우 반전은 뜻을 바꿀 수 있고, 의료 영상에서 과도한 색 변화나 자르기는 진단에 필요한 신호를 지울 수 있습니다. 같은 변환이라도 과제에 따라 허용 여부가 달라집니다."
-          }
-        ]
-      },
-      {
-        "_type": "bodyImage",
-        "_key": "io",
-        "alt": "여우 사진 A·B·C와 눈 덮인 독립 사진 D가 원본 데이터에서 나뉘고, A·B·C만 회전·자르기·밝기 증강 뒤 모델 학습으로 가며 D는 증강 없이 독립 평가에 쓰이는 흐름도",
-        "caption": "원본을 먼저 나눈 뒤 A·B·C에만 증강을 적용하고, 눈 덮인 사진 D는 독립 평가용으로 남겨 둡니다. · DECHIVE",
-        "asset": {
-          "_id": "f470bbffa630d9ae92555781633b3eff874fab1d-1672x941",
-          "url": "/media/f470bbffa630d9ae92555781633b3eff874fab1d-1672x941",
-          "metadata": {
-            "dimensions": {
-              "width": 1672,
-              "height": 941,
-              "aspectRatio": 1.7768331562167907
-            }
-          }
-        }
       },
       {
         "_type": "block",
@@ -86795,104 +86050,119 @@
         "children": [
           {
             "_type": "span",
+            "_key": "sn",
+            "marks": [],
+            "text": "We made a small test. There are three kinds of iris flowers. We showed the computer only "
+          },
+          { "_type": "span", "_key": "so", "marks": ["strong"], "text": "two" },
+          {
+            "_type": "span",
             "_key": "sp",
             "marks": [],
-            "text": "다음처럼 변환을 하나씩 검토하면 판단이 쉬워집니다."
-          }
-        ]
-      },
-      {
-        "_type": "table",
-        "_key": "tw",
-        "rows": [
-          {
-            "_type": "tableRow",
-            "_key": "rr",
-            "cells": ["확인 질문", "이미지 분류의 예", "판단"]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "rs",
-            "cells": [
-              "실제 사용 환경에 있는 변화인가?",
-              "휴대전화 촬영이 약간 기울어짐",
-              "작은 회전은 후보가 될 수 있음"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "rt",
-            "cells": [
-              "변환 뒤에도 정답이 같은가?",
-              "고양이 사진의 밝기가 조금 바뀜",
-              "라벨 유지 가능성을 점검"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "ru",
-            "cells": [
-              "과제의 핵심 신호를 지우지 않는가?",
-              "제품 결함 부위를 크게 잘라 냄",
-              "사용하지 않거나 강도를 낮춤"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "rv",
-            "cells": [
-              "다른 라벨과 혼동시키지 않는가?",
-              "‘6’과 ‘9’가 있는 숫자 이미지 회전",
-              "라벨 유지 불가 가능성"
-            ]
+            "text": " of them. Then we gave it 50 flowers of the third kind."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b10",
+        "_key": "bu",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "ly",
-            "_type": "link",
-            "href": "https://docs.pytorch.org/vision/stable/transforms.html",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "sx",
+            "_key": "sr",
             "marks": [],
-            "text": "객체 탐지나 분할처럼 위치 정보가 라벨에 포함되는 과제도 주의가 필요합니다. 이미지만 회전하고 경계 상자나 마스크를 그대로 두면 라벨이 틀어집니다. 이미지와 라벨의 좌표 정보를 같은 규칙으로 함께 바꿔야 합니다. Torchvision 문서가 변환을 이미지뿐 아니라 bounding box 등에도 적용할 수 있게 설명하는 이유도 여기에 있습니다."
+            "text": "It did not say: \"I do not know this flower.\" It gave a wrong name to "
           },
-          { "_type": "span", "_key": "sz", "marks": ["ly"], "text": "[3]" }
+          {
+            "_type": "span",
+            "_key": "ss",
+            "marks": ["strong"],
+            "text": "all 50"
+          },
+          {
+            "_type": "span",
+            "_key": "st",
+            "marks": [],
+            "text": ". And it was completely sure: every single time, all five neighbours agreed."
+          }
         ]
       },
       {
         "_type": "block",
-        "_key": "b12",
+        "_key": "bw",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sv",
+            "marks": [],
+            "text": "Remember this: an AI does not see the gap in its own data."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "by",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s11",
+            "_key": "sx",
             "marks": [],
-            "text": "학습용과 평가용을 섞지 않는다"
+            "text": "Has this happened in real life?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b16",
+        "_key": "b11",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sz",
+            "marks": ["strong"],
+            "text": "Faces."
+          },
+          {
+            "_type": "span",
+            "_key": "s10",
+            "marks": [],
+            "text": " A study from 2018 tested three products that guess the gender of a person from a photo."
+          }
+        ]
+      },
+      {
+        "_type": "bodyImage",
+        "_key": "i12",
+        "alt": "Diagram: the products were wrong for at most 0.8 percent of men with lighter skin and for up to 34.7 percent of women with darker skin",
+        "caption": "The average looks fine. The groups do not. · DECHIVE",
+        "asset": {
+          "_id": "a5e5401988c6b1cbad6dbb7aed2c2626b78930cb-1672x941",
+          "url": "/media/a5e5401988c6b1cbad6dbb7aed2c2626b78930cb-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
+        "_type": "block",
+        "_key": "b18",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l14",
+            "_key": "l16",
             "_type": "link",
-            "href": "https://www.tensorflow.org/tutorials/images/data_augmentation",
+            "href": "https://proceedings.mlr.press/v81/buolamwini18a.html",
             "openInNewTab": true
           }
         ],
@@ -86901,164 +86171,134 @@
             "_type": "span",
             "_key": "s13",
             "marks": [],
-            "text": "성능을 공정하게 보려면 먼저 데이터를 학습·검증·테스트로 나누고, 증강은 학습 분할 안에서만 수행합니다. 검증 자료는 변환 정책이나 모델 설정을 비교하는 데 쓰고, 최종 테스트 자료는 마지막 확인까지 가능한 한 건드리지 않습니다. TensorFlow는 데이터 증강을 학습 세트에만 적용하라고 명시합니다."
+            "text": "For men with lighter skin, they were almost never wrong. For women with darker skin, up to "
           },
-          { "_type": "span", "_key": "s15", "marks": ["l14"], "text": "[1]" }
+          {
+            "_type": "span",
+            "_key": "s14",
+            "marks": ["strong"],
+            "text": "34.7%"
+          },
+          {
+            "_type": "span",
+            "_key": "s15",
+            "marks": [],
+            "text": " of the answers were wrong. The researchers also looked at two well-known photo collections. About 80% and 86% of the people in them had lighter skin."
+          },
+          { "_type": "span", "_key": "s17", "marks": ["l16"], "text": "[1]" }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1a",
+        "_key": "b1h",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l18",
+            "_key": "l1f",
             "_type": "link",
-            "href": "https://scikit-learn.org/stable/common_pitfalls.html",
+            "href": "https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1002683",
             "openInNewTab": true
           }
         ],
         "children": [
           {
             "_type": "span",
-            "_key": "s17",
-            "marks": [],
-            "text": "여기에는 두 가지 이유가 있습니다. 첫째, 평가 자료의 변형본이 학습에 들어가면 모델이 사실상 같은 원본을 이미 본 셈이 됩니다. 둘째, 테스트 자료를 보며 변환의 강도나 종류를 고르면 그 선택 자체가 테스트 정보에 영향을 받습니다. scikit-learn은 테스트 자료가 모델 선택에 쓰이면 지나치게 낙관적인 점수가 나오며, 분할은 전처리보다 먼저 하라고 권합니다."
+            "_key": "s19",
+            "marks": ["strong"],
+            "text": "X-rays."
           },
-          { "_type": "span", "_key": "s19", "marks": ["l18"], "text": "[2]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1c",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+          {
+            "_type": "span",
+            "_key": "s1a",
+            "marks": [],
+            "text": " Another study from 2018 looked at AI that searches for pneumonia in X-ray images. In three of five comparisons, it was "
+          },
           {
             "_type": "span",
             "_key": "s1b",
+            "marks": ["strong"],
+            "text": "worse"
+          },
+          {
+            "_type": "span",
+            "_key": "s1c",
             "marks": [],
-            "text": "예를 들어 여우 사진 100장을 무작위로 나누기 전에 각 사진을 네 가지로 증강했다고 합시다. 원본은 학습 세트에, 밝기만 바꾼 거의 같은 사진은 테스트 세트에 들어갈 수 있습니다. 이때 높은 점수는 낯선 사진에 대한 성능이 아니라, 가까운 친척 이미지를 맞힌 결과일 수 있습니다. 원본 단위로 먼저 분할하고, 학습 원본에서만 변형을 만들어야 합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1e",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
+            "text": " with images from another hospital. One possible reason: the AI could tell almost perfectly (over 99.9%) "
+          },
           {
             "_type": "span",
             "_key": "s1d",
-            "marks": [],
-            "text": "많이 만들수록 좋지는 않다"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1i",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l1g",
-            "_type": "link",
-            "href": "https://developers.google.com/machine-learning/glossary#data-augmentation",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1f",
-            "marks": [],
-            "text": "증강은 실제 데이터 수집을 완전히 대신하지 못합니다. 변형본은 원본이 가진 배경, 촬영 조건, 편향을 함께 물려받습니다. 드문 사례가 거의 없다면 그 사례를 회전해도 새로운 종류의 사례가 생기지는 않습니다. Google의 머신러닝 용어집도 증강을 충분한 라벨 데이터를 얻기 어려울 때 기존 예제를 변환해 학습 범위를 넓히는 방법으로 설명합니다."
+            "marks": ["strong"],
+            "text": "which hospital"
           },
-          { "_type": "span", "_key": "s1h", "marks": ["l1g"], "text": "[4]" }
+          {
+            "_type": "span",
+            "_key": "s1e",
+            "marks": [],
+            "text": " an image came from. It could use this as a secret hint, and not look only at the lungs."
+          },
+          { "_type": "span", "_key": "s1g", "marks": ["l1f"], "text": "[2]" }
         ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1k",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1j",
-            "marks": [],
-            "text": "과도한 변환은 오히려 문제를 어렵게 만들 수 있습니다. 너무 강한 흐림, 색 반전, 큰 자르기처럼 실제 사용 환경에 없는 모습은 모델이 배워야 할 신호를 흐립니다. 다음 기준으로 확인합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1m",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1l",
-            "marks": [],
-            "text": "원본과 변형본을 나란히 보며 사람이 같은 라벨이라고 판단하는지 확인합니다."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b1o",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1n",
-            "marks": [],
-            "text": "변환별 확률·범위·난수 시드를 기록합니다. 같은 조건을 재현하고 오류를 추적하는 데 필요합니다."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
       },
       {
         "_type": "block",
         "_key": "b1q",
         "style": "normal",
-        "markDefs": [],
+        "markDefs": [
+          {
+            "_key": "l1o",
+            "_type": "link",
+            "href": "https://www.nature.com/articles/s41586-024-07566-y",
+            "openInNewTab": true
+          }
+        ],
         "children": [
           {
             "_type": "span",
-            "_key": "s1p",
+            "_key": "s1i",
+            "marks": ["strong"],
+            "text": "Text from AI."
+          },
+          {
+            "_type": "span",
+            "_key": "s1j",
             "marks": [],
-            "text": "증강 없는 기준 모델과 증강 모델을 같은 검증 분할에서 비교합니다."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
+            "text": " What if AI learns from texts that another AI wrote, again and again? In 2024, researchers showed in "
+          },
+          { "_type": "span", "_key": "s1k", "marks": ["em"], "text": "Nature" },
+          {
+            "_type": "span",
+            "_key": "s1l",
+            "marks": [],
+            "text": " that rare things disappear, and the models get worse. They call it "
+          },
+          {
+            "_type": "span",
+            "_key": "s1m",
+            "marks": ["em"],
+            "text": "model collapse"
+          },
+          { "_type": "span", "_key": "s1n", "marks": [], "text": "." },
+          { "_type": "span", "_key": "s1p", "marks": ["l1o"], "text": "[3]" }
+        ]
       },
       {
         "_type": "block",
         "_key": "b1s",
-        "style": "normal",
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s1r",
             "marks": [],
-            "text": "전체 점수뿐 아니라 클래스별 오류와 실제 사용 환경의 실패 사례를 봅니다."
+            "text": "Is more data the answer?"
           }
-        ],
-        "listItem": "number",
-        "level": 1
+        ]
       },
       {
         "_type": "block",
-        "_key": "b1u",
+        "_key": "b1w",
         "style": "normal",
         "markDefs": [],
         "children": [
@@ -87066,11 +86306,21 @@
             "_type": "span",
             "_key": "s1t",
             "marks": [],
-            "text": "최종 테스트는 정책을 고정한 뒤 한 번의 독립적인 확인에 사용합니다."
+            "text": "Only if it is "
+          },
+          {
+            "_type": "span",
+            "_key": "s1u",
+            "marks": ["strong"],
+            "text": "different"
+          },
+          {
+            "_type": "span",
+            "_key": "s1v",
+            "marks": [],
+            "text": " data. If all your photos show the day, one million more photos of the day will not help. 500 photos of the night will."
           }
-        ],
-        "listItem": "number",
-        "level": 1
+        ]
       },
       {
         "_type": "block",
@@ -87080,21 +86330,9 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s1v",
-            "marks": [],
-            "text": "데이터 증강은 “데이터를 늘렸다”는 사실만으로 성공하지 않습니다. "
-          },
-          {
-            "_type": "span",
-            "_key": "s1w",
-            "marks": ["strong"],
-            "text": "라벨의 의미를 보존하는 변화만 학습 자료에 적용하고, 평가 자료와의 경계를 지키며, 실제로 새로운 사례에서 도움이 되는지 비교하는 과정"
-          },
-          {
-            "_type": "span",
             "_key": "s1x",
             "marks": [],
-            "text": "입니다. 이 세 가지가 갖춰질 때 증강은 적은 데이터에서 모델의 시야를 넓히는 실용적인 도구가 됩니다."
+            "text": "And more wrong answers do not make a right one."
           }
         ]
       },
@@ -87104,39 +86342,45 @@
         "style": "h2",
         "markDefs": [],
         "children": [
-          { "_type": "span", "_key": "s1z", "marks": [], "text": "확인한 자료" }
+          {
+            "_type": "span",
+            "_key": "s1z",
+            "marks": [],
+            "text": "How can I check my data in 30 minutes?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b22",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s21",
+            "marks": [],
+            "text": "You need no special program. A table and a cup of coffee are enough."
+          }
         ]
       },
       {
         "_type": "block",
         "_key": "b25",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l22",
-            "_type": "link",
-            "href": "https://www.tensorflow.org/tutorials/images/data_augmentation",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s21",
-            "marks": [],
-            "text": "TensorFlow, “"
-          },
-          {
-            "_type": "span",
             "_key": "s23",
-            "marks": ["l22"],
-            "text": "Data augmentation"
+            "marks": ["strong"],
+            "text": "Read 50 lines"
           },
           {
             "_type": "span",
             "_key": "s24",
             "marks": [],
-            "text": "” — 현실적인 무작위 변환의 예와 학습 세트에만 증강을 적용한다는 안내."
+            "text": " by chance. Really read them. This is the most useful step, and most people skip it."
           }
         ],
         "listItem": "number",
@@ -87144,41 +86388,21 @@
       },
       {
         "_type": "block",
-        "_key": "b2c",
+        "_key": "b28",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l27",
-            "_type": "link",
-            "href": "https://scikit-learn.org/stable/common_pitfalls.html",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s26",
-            "marks": [],
-            "text": "scikit-learn, “"
+            "marks": ["strong"],
+            "text": "Sort each column."
           },
           {
             "_type": "span",
-            "_key": "s28",
-            "marks": ["l27"],
-            "text": "Common pitfalls and recommended practices"
-          },
-          {
-            "_type": "span",
-            "_key": "s29",
+            "_key": "s27",
             "marks": [],
-            "text": "” — 분할 전 처리, 테스트 데이터 누출, 학습 분할에서만 "
-          },
-          { "_type": "span", "_key": "s2a", "marks": ["code"], "text": "fit" },
-          {
-            "_type": "span",
-            "_key": "s2b",
-            "marks": [],
-            "text": "해야 하는 원칙."
+            "text": " Look at the top and at the bottom. Is somebody 199 years old?"
           }
         ],
         "listItem": "number",
@@ -87186,34 +86410,67 @@
       },
       {
         "_type": "block",
-        "_key": "b2h",
+        "_key": "b2d",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l2e",
-            "_type": "link",
-            "href": "https://docs.pytorch.org/vision/stable/transforms.html",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s2d",
+            "_key": "s29",
+            "marks": ["strong"],
+            "text": "Count what is missing."
+          },
+          { "_type": "span", "_key": "s2a", "marks": [], "text": " And ask " },
+          { "_type": "span", "_key": "s2b", "marks": ["em"], "text": "why" },
+          {
+            "_type": "span",
+            "_key": "s2c",
             "marks": [],
-            "text": "PyTorch Torchvision, “"
+            "text": ". An empty field often has a reason."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2g",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2e",
+            "marks": ["strong"],
+            "text": "Count the groups."
           },
           {
             "_type": "span",
             "_key": "s2f",
-            "marks": ["l2e"],
-            "text": "Transforming and augmenting images"
+            "marks": [],
+            "text": " Who is there? Who is not?"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2j",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2h",
+            "marks": ["strong"],
+            "text": "Search for doubles."
           },
           {
             "_type": "span",
-            "_key": "s2g",
+            "_key": "s2i",
             "marks": [],
-            "text": "” — 이미지·bounding box 등을 포함한 변환 지원."
+            "text": " The same person twice?"
           }
         ],
         "listItem": "number",
@@ -87223,36 +86480,1239 @@
         "_type": "block",
         "_key": "b2m",
         "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2k",
+            "marks": ["strong"],
+            "text": "Ask who collected it, when and why."
+          },
+          {
+            "_type": "span",
+            "_key": "s2l",
+            "marks": [],
+            "text": " Data for bills is not automatically good for health."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2o",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2n",
+            "marks": [],
+            "text": "What should I do with strange values?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2q",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2p",
+            "marks": [],
+            "text": "Do not just delete them. First ask what they are:"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2t",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2r",
+            "marks": ["strong"],
+            "text": "A mistake"
+          },
+          {
+            "_type": "span",
+            "_key": "s2s",
+            "marks": [],
+            "text": ", such as an age of 199: correct it or leave it out, and write down that you did."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2z",
+        "style": "normal",
         "markDefs": [
           {
-            "_key": "l2j",
+            "_key": "l2w",
             "_type": "link",
-            "href": "https://developers.google.com/machine-learning/glossary#data-augmentation",
+            "href": "https://dechive.dev/knowledge/knowledge-k02-08",
             "openInNewTab": true
           }
         ],
         "children": [
           {
             "_type": "span",
-            "_key": "s2i",
-            "marks": [],
-            "text": "Google for Developers, “"
+            "_key": "s2u",
+            "marks": ["strong"],
+            "text": "Real but rare"
           },
           {
             "_type": "span",
-            "_key": "s2k",
-            "marks": ["l2j"],
-            "text": "Machine Learning Glossary: data augmentation"
+            "_key": "s2v",
+            "marks": [],
+            "text": ", such as a very rich customer: keep it. Maybe it is the most important line. Read "
           },
           {
             "_type": "span",
-            "_key": "s2l",
+            "_key": "s2x",
+            "marks": ["l2w"],
+            "text": "average or median"
+          },
+          { "_type": "span", "_key": "s2y", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b31",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s30",
             "marks": [],
-            "text": "” — 기존 예제 변환으로 학습 사례의 범위와 수를 넓히는 정의."
+            "text": "Does this matter if I only use ChatGPT?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b33",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s32",
+            "marks": [],
+            "text": "Yes, in two ways."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b36",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s34",
+            "marks": ["strong"],
+            "text": "What you put in."
+          },
+          {
+            "_type": "span",
+            "_key": "s35",
+            "marks": [],
+            "text": " If you give it an old price list, you get an old answer in beautiful words."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b39",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s37",
+            "marks": ["strong"],
+            "text": "What is not in it."
+          },
+          {
+            "_type": "span",
+            "_key": "s38",
+            "marks": [],
+            "text": " It knows less about small languages, small towns and new things. And it does not always tell you."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3b",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3a",
+            "marks": [],
+            "text": "So ask it: \"Which information is missing for a good answer?\" This is a very good question, also for people."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3d",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3c",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3i",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3f",
+            "_type": "link",
+            "href": "https://proceedings.mlr.press/v81/buolamwini18a.html",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3e",
+            "marks": [],
+            "text": "Buolamwini and Gebru, "
+          },
+          {
+            "_type": "span",
+            "_key": "s3g",
+            "marks": ["l3f"],
+            "text": "Gender Shades"
+          },
+          { "_type": "span", "_key": "s3h", "marks": [], "text": " (2018)" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3n",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3k",
+            "_type": "link",
+            "href": "https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1002683",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3j",
+            "marks": [],
+            "text": "Zech and others, "
+          },
+          {
+            "_type": "span",
+            "_key": "s3l",
+            "marks": ["l3k"],
+            "text": "Variable generalization performance of a deep learning model to detect pneumonia"
+          },
+          { "_type": "span", "_key": "s3m", "marks": [], "text": " (2018)" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3s",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3p",
+            "_type": "link",
+            "href": "https://www.nature.com/articles/s41586-024-07566-y",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3o",
+            "marks": [],
+            "text": "Shumailov and others, "
+          },
+          {
+            "_type": "span",
+            "_key": "s3q",
+            "marks": ["l3p"],
+            "text": "AI models collapse when trained on recursively generated data"
+          },
+          { "_type": "span", "_key": "s3r", "marks": [], "text": " (2024)" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3x",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3u",
+            "_type": "link",
+            "href": "https://dechive.dev/knowledge/knowledge-k03-20",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3t",
+            "marks": [],
+            "text": "All sources were checked on December 22, 2026. The two studies from 2018 tested products and models of that time. Newer ones can be better. Dechive ran the flower test itself with "
+          },
+          { "_type": "span", "_key": "s3v", "marks": ["l3u"], "text": "kNN" },
+          {
+            "_type": "span",
+            "_key": "s3w",
+            "marks": [],
+            "text": " and five neighbours. This is not medical advice."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "knowledge-what-is-data-augmentation",
+    "title": "What is data augmentation? Many lessons from one photo",
+    "summary": "Turn a photo a little, make it darker, cut off a corner. For the AI, it is a new example. This cheap trick works well, until a 6 becomes a 9. Learn what helps, what hurts and how to test it.",
+    "slug": "what-is-data-augmentation",
+    "publishedAt": "2026-11-25T16:58:57.096Z",
+    "updatedAt": "2026-12-22T00:00:00Z",
+    "category": "Data & Machine Learning",
+    "categorySlug": "foundations-data-ml",
+    "layer": "foundations",
+    "tags": [],
+    "keywords": [
+      "what is data augmentation",
+      "data augmentation examples",
+      "image augmentation",
+      "text augmentation",
+      "synthetic data vs augmentation",
+      "more training data",
+      "small data set"
+    ],
+    "thumbnail": {
+      "_type": "image",
+      "alt": "Four photos of a red fox, from the front, from the side, very near and in the forest, lie on a dark wooden desk",
+      "caption": "Always a fox, but never the same picture. · DECHIVE",
+      "asset": {
+        "_id": "a3973fc14de17e930cd541a8c0b3fdde18ddd37b-1672x941",
+        "url": "/media/a3973fc14de17e930cd541a8c0b3fdde18ddd37b-1672x941",
+        "metadata": {
+          "dimensions": {
+            "width": 1672,
+            "height": 941,
+            "aspectRatio": 1.7768331562167907
+          }
+        }
+      }
+    },
+    "bodyText": "Data augmentation makes new learning examples from old ones. You take a photo and change it a little: turn it, cut it, make it darker. The right answer stays the same, but for the AI it is a new lesson.\n\nWhy does it help?\n\nA child sees a cat from the front, from behind, at night and under the table. An AI with 200 photos sees only 200 moments.\n\nSo it may learn silly rules, such as: \"A cat is always in the middle and looks to the left.\" If you show it the same cat on the right side, darker and half hidden, this rule does not work any more. The AI must look for something better: ears, eyes, a tail.\n\nIt is cheap, too. You need no new photos, and nobody has to write new answers.\n\nWhat can I change?\n\nA simple rule: only make changes that can also happen in real life. People take dark photos. Nobody takes green photos of cats.\n\nWhen does it go wrong?\n\nWhen the change also changes the answer.\n\nA 7 that is a little turned is still a 7. But a 6 upside down is a 9. If you tell the AI that this is still a 6, you teach it a mistake.\n\nMore traps of this kind:\n\nMirror a road sign, and \"left\" becomes \"right\".\n\nMirror an X-ray, and the heart is on the wrong side.\n\nCut a photo of a broken cup, and maybe the broken part is gone.\n\nChange one word: \"I do not like it\" becomes \"I like it\".\n\nBefore you start, print 20 changed examples and look at them. Would you still give the same answer?\n\nWhere do people make a mistake with the test?\n\nThis one is very common:\n\nYou have 100 photos of foxes.\n\nYou make five versions of each. Now you have 500.\n\nYou put 100 of them away for the test.\n\nDo you see it? In the test, there are now photos that are almost the same as in the training. The result is wonderful, and it means nothing.\n\nThe right way: first put the test photos away. Then change only the others. And do not change the test photos at all.\n\nCan it replace real photos?\n\nNo. It gives you more views, but nothing really new. If you have only red foxes, you can turn them as often as you like. You will never get a white one.\n\nSo if you must choose, 50 really different new photos are often worth more than 5,000 changed ones.\n\nIs it the same as synthetic data?\n\nNot quite.\n\nIf AI learns only from AI data again and again, it can get worse. Read why bad data makes bad AI.\n\nDo I need it?\n\nTry it in this order:\n\nLearn without any changes. Write down the result.\n\nAdd one change, such as mirroring. Is it better with new photos?\n\nKeep it only if it helps. Then try the next one.\n\nIf you use a big, finished model and show it only a few examples, you may not need it at all. But the idea is still useful for testing: turn the photo a little, or write the question in other words. Does the AI still give the same answer? If not, be careful with it.\n\nSources checked\n\nPyTorch, Transforming and augmenting images\n\nPerez and Wang, The effectiveness of data augmentation in image classification (2017)\n\nShumailov and others, AI models collapse when trained on recursively generated data (2024)\n\nAll sources were checked on December 22, 2026. The numbers of photos are invented examples. Data Good changes Photos Turn a little, mirror, cut, darker or lighter Sound Add street noise, a little faster or slower Text Other words with the same meaning, small typing mistakes Tables Difficult. Better not, if you are not sure | Where does it come from? Main danger **Augmentation** A real example, changed a little The answer no longer fits **Synthetic data** Made by a program or an AI It looks real, but it is not true",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "b2",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s0",
+            "marks": ["strong"],
+            "text": "Data augmentation"
+          },
+          {
+            "_type": "span",
+            "_key": "s1",
+            "marks": [],
+            "text": " makes new learning examples from old ones. You take a photo and change it a little: turn it, cut it, make it darker. The right answer stays the same, but for the AI it is a new lesson."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3",
+            "marks": [],
+            "text": "Why does it help?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5",
+            "marks": [],
+            "text": "A child sees a cat from the front, from behind, at night and under the table. An AI with 200 photos sees only 200 moments."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "ba",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7",
+            "marks": [],
+            "text": "So it may learn silly rules, such as: \"A cat is always in the middle and looks to the left.\" If you show it the same cat on the right side, darker and half hidden, this rule does not work any more. The AI must look for something "
+          },
+          {
+            "_type": "span",
+            "_key": "s8",
+            "marks": ["strong"],
+            "text": "better"
+          },
+          {
+            "_type": "span",
+            "_key": "s9",
+            "marks": [],
+            "text": ": ears, eyes, a tail."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bc",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sb",
+            "marks": [],
+            "text": "It is cheap, too. You need no new photos, and nobody has to write new answers."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "be",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sd",
+            "marks": [],
+            "text": "What can I change?"
+          }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "tk",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "rf",
+            "cells": ["Data", "Good changes"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rg",
+            "cells": ["Photos", "Turn a little, mirror, cut, darker or lighter"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rh",
+            "cells": ["Sound", "Add street noise, a little faster or slower"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "ri",
+            "cells": [
+              "Text",
+              "Other words with the same meaning, small typing mistakes"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rj",
+            "cells": ["Tables", "Difficult. Better not, if you are not sure"]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bo",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sl",
+            "marks": [],
+            "text": "A simple rule: only make changes that can also happen "
+          },
+          {
+            "_type": "span",
+            "_key": "sm",
+            "marks": ["strong"],
+            "text": "in real life"
+          },
+          {
+            "_type": "span",
+            "_key": "sn",
+            "marks": [],
+            "text": ". People take dark photos. Nobody takes green photos of cats."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bq",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sp",
+            "marks": [],
+            "text": "When does it go wrong?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bu",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sr",
+            "marks": [],
+            "text": "When the change also changes the "
+          },
+          {
+            "_type": "span",
+            "_key": "ss",
+            "marks": ["strong"],
+            "text": "answer"
+          },
+          { "_type": "span", "_key": "st", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "bodyImage",
+        "_key": "iv",
+        "alt": "Diagram: a 7 that is a little turned or darker is still a 7, but a 6 that is upside down becomes a 9",
+        "caption": "Only you know what is allowed. The computer does not. · DECHIVE",
+        "asset": {
+          "_id": "d91b3f788ec10016a5ecb4ed9b1590206ee9ae82-1672x941",
+          "url": "/media/d91b3f788ec10016a5ecb4ed9b1590206ee9ae82-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
+        "_type": "block",
+        "_key": "bz",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sw",
+            "marks": [],
+            "text": "A 7 that is a little turned is still a 7. But a 6 upside down is a "
+          },
+          { "_type": "span", "_key": "sx", "marks": ["strong"], "text": "9" },
+          {
+            "_type": "span",
+            "_key": "sy",
+            "marks": [],
+            "text": ". If you tell the AI that this is still a 6, you teach it a mistake."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b11",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s10",
+            "marks": [],
+            "text": "More traps of this kind:"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b14",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s12",
+            "marks": ["strong"],
+            "text": "Mirror a road sign"
+          },
+          {
+            "_type": "span",
+            "_key": "s13",
+            "marks": [],
+            "text": ", and \"left\" becomes \"right\"."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b17",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s15",
+            "marks": ["strong"],
+            "text": "Mirror an X-ray"
+          },
+          {
+            "_type": "span",
+            "_key": "s16",
+            "marks": [],
+            "text": ", and the heart is on the wrong side."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1a",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s18",
+            "marks": ["strong"],
+            "text": "Cut a photo of a broken cup"
+          },
+          {
+            "_type": "span",
+            "_key": "s19",
+            "marks": [],
+            "text": ", and maybe the broken part is gone."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1f",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1b",
+            "marks": ["strong"],
+            "text": "Change one word"
+          },
+          { "_type": "span", "_key": "s1c", "marks": [], "text": ": \"I do " },
+          {
+            "_type": "span",
+            "_key": "s1d",
+            "marks": ["strong"],
+            "text": "not"
+          },
+          {
+            "_type": "span",
+            "_key": "s1e",
+            "marks": [],
+            "text": " like it\" becomes \"I like it\"."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1j",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1g",
+            "marks": [],
+            "text": "Before you start, print 20 changed examples and look at them. Would "
+          },
+          {
+            "_type": "span",
+            "_key": "s1h",
+            "marks": ["strong"],
+            "text": "you"
+          },
+          {
+            "_type": "span",
+            "_key": "s1i",
+            "marks": [],
+            "text": " still give the same answer?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1l",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1k",
+            "marks": [],
+            "text": "Where do people make a mistake with the test?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1n",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1m",
+            "marks": [],
+            "text": "This one is very common:"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1p",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1o",
+            "marks": [],
+            "text": "You have 100 photos of foxes."
           }
         ],
         "listItem": "number",
         "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1r",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1q",
+            "marks": [],
+            "text": "You make five versions of each. Now you have 500."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1t",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1s",
+            "marks": [],
+            "text": "You put 100 of them away for the test."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1x",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1u",
+            "marks": [],
+            "text": "Do you see it? In the test, there are now photos that are "
+          },
+          {
+            "_type": "span",
+            "_key": "s1v",
+            "marks": ["strong"],
+            "text": "almost the same"
+          },
+          {
+            "_type": "span",
+            "_key": "s1w",
+            "marks": [],
+            "text": " as in the training. The result is wonderful, and it means nothing."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b23",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1y",
+            "marks": [],
+            "text": "The right way: "
+          },
+          {
+            "_type": "span",
+            "_key": "s1z",
+            "marks": ["strong"],
+            "text": "first"
+          },
+          {
+            "_type": "span",
+            "_key": "s20",
+            "marks": [],
+            "text": " put the test photos away. "
+          },
+          {
+            "_type": "span",
+            "_key": "s21",
+            "marks": ["strong"],
+            "text": "Then"
+          },
+          {
+            "_type": "span",
+            "_key": "s22",
+            "marks": [],
+            "text": " change only the others. And do not change the test photos at all."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b25",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s24",
+            "marks": [],
+            "text": "Can it replace real photos?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b29",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s26",
+            "marks": [],
+            "text": "No. It gives you more "
+          },
+          {
+            "_type": "span",
+            "_key": "s27",
+            "marks": ["strong"],
+            "text": "views"
+          },
+          {
+            "_type": "span",
+            "_key": "s28",
+            "marks": [],
+            "text": ", but nothing really new. If you have only red foxes, you can turn them as often as you like. You will never get a white one."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2b",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2a",
+            "marks": [],
+            "text": "So if you must choose, 50 really different new photos are often worth more than 5,000 changed ones."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2d",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2c",
+            "marks": [],
+            "text": "Is it the same as synthetic data?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2f",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s2e", "marks": [], "text": "Not quite." }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t2j",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r2g",
+            "cells": ["| Where does it come from?", "Main danger"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2h",
+            "cells": [
+              "**Augmentation**",
+              "A real example, changed a little",
+              "The answer no longer fits"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2i",
+            "cells": [
+              "**Synthetic data**",
+              "Made by a program or an AI",
+              "It looks real, but it is not true"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2o",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2l",
+            "_type": "link",
+            "href": "https://dechive.dev/knowledge/why-data-quality-matters-for-ai",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2k",
+            "marks": [],
+            "text": "If AI learns only from AI data again and again, it can get worse. Read "
+          },
+          {
+            "_type": "span",
+            "_key": "s2m",
+            "marks": ["l2l"],
+            "text": "why bad data makes bad AI"
+          },
+          { "_type": "span", "_key": "s2n", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2q",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2p",
+            "marks": [],
+            "text": "Do I need it?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2s",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2r",
+            "marks": [],
+            "text": "Try it in this order:"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2w",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s2t", "marks": [], "text": "Learn " },
+          {
+            "_type": "span",
+            "_key": "s2u",
+            "marks": ["strong"],
+            "text": "without"
+          },
+          {
+            "_type": "span",
+            "_key": "s2v",
+            "marks": [],
+            "text": " any changes. Write down the result."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b30",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s2x", "marks": [], "text": "Add " },
+          {
+            "_type": "span",
+            "_key": "s2y",
+            "marks": ["strong"],
+            "text": "one"
+          },
+          {
+            "_type": "span",
+            "_key": "s2z",
+            "marks": [],
+            "text": " change, such as mirroring. Is it better with new photos?"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b32",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s31",
+            "marks": [],
+            "text": "Keep it only if it helps. Then try the next one."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b36",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s33",
+            "marks": [],
+            "text": "If you use a big, finished model and show it only a few examples, you may not need it at all. But the idea is still useful for "
+          },
+          {
+            "_type": "span",
+            "_key": "s34",
+            "marks": ["strong"],
+            "text": "testing"
+          },
+          {
+            "_type": "span",
+            "_key": "s35",
+            "marks": [],
+            "text": ": turn the photo a little, or write the question in other words. Does the AI still give the same answer? If not, be careful with it."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b38",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s37",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3c",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3a",
+            "_type": "link",
+            "href": "https://docs.pytorch.org/vision/stable/transforms.html",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s39", "marks": [], "text": "PyTorch, " },
+          {
+            "_type": "span",
+            "_key": "s3b",
+            "marks": ["l3a"],
+            "text": "Transforming and augmenting images"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3h",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3e",
+            "_type": "link",
+            "href": "https://arxiv.org/abs/1712.04621",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3d",
+            "marks": [],
+            "text": "Perez and Wang, "
+          },
+          {
+            "_type": "span",
+            "_key": "s3f",
+            "marks": ["l3e"],
+            "text": "The effectiveness of data augmentation in image classification"
+          },
+          { "_type": "span", "_key": "s3g", "marks": [], "text": " (2017)" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3m",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3j",
+            "_type": "link",
+            "href": "https://www.nature.com/articles/s41586-024-07566-y",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3i",
+            "marks": [],
+            "text": "Shumailov and others, "
+          },
+          {
+            "_type": "span",
+            "_key": "s3k",
+            "marks": ["l3j"],
+            "text": "AI models collapse when trained on recursively generated data"
+          },
+          { "_type": "span", "_key": "s3l", "marks": [], "text": " (2024)" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3o",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3n",
+            "marks": [],
+            "text": "All sources were checked on December 22, 2026. The numbers of photos are invented examples."
+          }
+        ]
       }
     ]
   },
