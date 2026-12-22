@@ -96732,31 +96732,31 @@
   },
   {
     "_id": "knowledge-entropy-vs-cross-entropy",
-    "title": "엔트로피와 크로스 엔트로피 차이 — AI의 예측은 어떻게 평가할까?",
-    "summary": "엔트로피는 한 확률분포의 불확실성을, 크로스 엔트로피는 실제 결과의 분포를 기준으로 예측 분포를 평가한 값을 나타냅니다. 파란 공과 주황 공을 뽑는 하나의 예시로 두 개념의 차이, 로그가 들어가는 이유, AI 분류 학습에서 손실함수로 쓰는 원리를 계산까지 설명합니다.",
+    "title": "Entropy vs cross-entropy: how AI scores its guesses",
+    "summary": "A weather app says 1% rain, and you get wet. How wrong was it? Entropy measures how hard something is to guess. Cross-entropy measures how bad your guesses were. Both explained with rain and cards.",
     "slug": "entropy-vs-cross-entropy",
     "publishedAt": "2026-10-25T14:42:00.446Z",
-    "updatedAt": "2026-10-25T14:42:00Z",
+    "updatedAt": "2026-12-22T00:00:00Z",
     "category": "Math & Statistics",
     "categorySlug": "foundations-math-statistics",
     "layer": "foundations",
     "tags": [],
     "keywords": [
-      "엔트로피",
-      "크로스 엔트로피",
-      "교차 엔트로피",
-      "로그 손실",
-      "손실함수",
-      "확률분포",
-      "AI 학습"
+      "entropy vs cross-entropy",
+      "what is cross-entropy loss",
+      "entropy explained simply",
+      "log loss",
+      "loss function",
+      "information theory for beginners",
+      "how AI is trained"
     ],
     "thumbnail": {
       "_type": "image",
-      "alt": "어두운 서재의 책상 위에 파랑·주황 조각의 황동 회전판과 두 색 구슬, 유리 프리즘을 배치해 엔트로피와 크로스 엔트로피를 표현한 DECHIVE Knowledge 개념 이미지",
-      "caption": "분포의 불확실성과 실제 분포를 기준으로 한 예측 평가를 표현한 DECHIVE 자체 제작 개념 이미지입니다.",
+      "alt": "A brass wheel of fortune with blue and orange fields stands beside a glass pyramid and two glass balls on a desk",
+      "caption": "Before it stops, nobody knows. But you can guess well or badly. · DECHIVE",
       "asset": {
-        "_id": "eafa7d09a9bf65b9addac9098c58f616b975101a-1672x941",
-        "url": "/media/eafa7d09a9bf65b9addac9098c58f616b975101a-1672x941",
+        "_id": "3b800b62b8749070ab12c0842aa0bc791eb89f26-1672x941",
+        "url": "/media/3b800b62b8749070ab12c0842aa0bc791eb89f26-1672x941",
         "metadata": {
           "dimensions": {
             "width": 1672,
@@ -96766,7 +96766,7 @@
         }
       }
     },
-    "bodyText": "엔트로피는 한 확률분포의 불확실성을, 크로스 엔트로피는 실제 결과의 분포를 기준으로 예측 분포를 평가한 값을 나타냅니다. 엔트로피를 계산하려면 분포 하나가 필요하고, 크로스 엔트로피를 계산하려면 기준 분포와 예측 분포가 필요합니다.\n\n예측이 얼마나 확신에 차 있는지와, 그 예측이 실제 결과를 잘 설명하는지는 다른 질문입니다. 파란 공이 나올 확률을 90%로 보는 예측과 10%로 보는 예측은 똑같이 한쪽으로 치우쳐 있습니다. 하지만 실제로 파란 공이 자주 나온다면 두 예측을 같은 점수로 평가할 수는 없습니다.\n\n이 차이를 이해하면 AI 설명에서 자주 만나는 엔트로피, 교차 엔트로피, 로그 손실을 하나의 흐름으로 연결할 수 있습니다.\n\n엔트로피란? 결과를 알기 전의 불확실성\n\n상자에서 공을 하나 뽑는 상황을 생각해봅시다. 공은 파란색과 주황색 두 종류이고, 뽑은 뒤에는 다시 넣고 섞습니다. 이번 글의 확률은 원리를 설명하기 위해 정한 가상 조건입니다.\n\n두 상자의 구성이 다음과 같다면 어느 쪽이 다음 색을 예상하기 어려울까요?\n\nB에서도 주황 공이 나올 수 있습니다. 다만 A보다 파란색 쪽으로 예상이 기울어집니다. 두 가지 결과만 가능한 이 조건에서는 50%·50%일 때 엔트로피가 가장 높고, 한쪽 확률이 100%이면 0입니다.[1]\n\n확률분포를 p라고 하면 이산 엔트로피의 공식은 다음과 같습니다.\n\nH(p) = −Σᵢ pᵢ log₂ pᵢ\n\ni는 가능한 색을 가리킵니다. 각 색에 대해 −log₂(그 색의 확률)을 계산하고, 실제로 그 색이 나올 확률만큼 가중해 더합니다. 공식에서 확률이 0인 항은 0으로 취급합니다.\n\n이 글은 로그의 밑을 2로 통일하므로 단위는 비트(bit)입니다.\n\n상자 A: −0.5 log₂ 0.5 − 0.5 log₂ 0.5 = 1비트\n\n상자 B: −0.9 log₂ 0.9 − 0.1 log₂ 0.1 ≈ 0.469비트\n\n여기서 엔트로피는 그 분포 자체를 설명합니다. 모델이 내놓은 예측 분포의 엔트로피가 낮아도, 그 예측이 현실과 맞는지는 아직 모릅니다. 실제와 반대 방향으로 확신해도 낮게 나올 수 있기 때문입니다.\n\n왜 확률에 로그를 붙일까?\n\n로그는 거듭제곱을 거꾸로 읽는 계산입니다. log₂ 8 = 3은 ‘2를 몇 번 곱하면 8이 되는가?’의 답이 3이라는 뜻입니다.\n\n정보이론에서는 어떤 결과에 확률 q를 부여했을 때, 그 결과가 관측되면 −log₂ q로 정보량을 표현합니다. 예상하기 드물었던 결과일수록 큰 값이 됩니다.[1]\n\n예측을 평가할 때도 이 계산을 사용할 수 있습니다. 파란 공이 실제로 나왔다면, 파란색에 90%를 준 예측은 약 0.152, 10%를 준 예측은 약 3.322의 손실을 받습니다. 관측된 결과에 낮은 확률을 줄수록 더 큰 손실이 생깁니다.\n\n로그에는 곱셈을 덧셈으로 바꾸는 성질도 있습니다. 예를 들어 독립적인 두 결과의 확률이 각각 1/2이면 함께 일어날 확률은 1/4입니다. 정보량은 −log₂(1/4) = 2이며, 각각의 정보량 1 + 1과 같습니다.\n\n이 덕분에 여러 결과에 대한 확률을 다룰 때 개별 항을 더하는 형태로 계산할 수 있습니다.\n\n크로스 엔트로피란? 실제 분포로 예측에 점수 매기기\n\n이제 실제 공 뽑기의 분포를 파란색 90%, 주황색 10%로 고정해봅시다. 이 기준 분포를 p, 예측한 분포를 q라고 부르겠습니다.\n\n크로스 엔트로피는 다음과 같습니다. 한국어로는 교차 엔트로피라고도 합니다.\n\nH(p, q) = −Σᵢ pᵢ log₂ qᵢ\n\n엔트로피 공식과 나란히 보면 차이가 드러납니다.\n\n엔트로피: 실제 분포 p의 확률에 로그를 붙임\n\n크로스 엔트로피: 예측 분포 q의 확률에 로그를 붙임\n\n두 계산 모두: 기준 분포 p의 확률로 각 항을 가중함\n\n즉, 실제로 나타날 결과들을 기준으로 예측의 로그 손실을 평균 낸 값입니다.[2]\n\n실제 분포 p=(0.9, 0.1)을 놓고 세 예측을 비교하겠습니다.\n\n예측 C를 계산해보면 다음과 같습니다.\n\nH(p, q_C) = −0.9 log₂(0.1) − 0.1 log₂(0.9) ≈ 3.005\n\n자주 나오는 파란색에 10%밖에 주지 않아 큰 손실이 자주 발생합니다. 드물게 주황색이 나오면 작은 손실을 받지만, 기준 분포로 평균 내면 전체 점수는 높습니다.\n\n앞에서 본 3.322와 이 표의 3.005는 다른 값입니다. 3.322는 파란색이 한 번 나왔을 때의 손실, 3.005는 실제 분포에서 두 색의 손실을 가중평균한 값입니다.\n\n예측 A의 점수가 0이 아닌 이유도 중요합니다. 실제 공 뽑기 자체에 불확실성이 남아 있기 때문입니다. 분포를 정확히 예측하는 것과 매번 나올 색을 확실히 아는 것은 다릅니다.\n\n같은 기준 분포에 대해 예측이 정확히 일치하면 크로스 엔트로피는 그 분포의 엔트로피와 같아집니다. 따라서 크로스 엔트로피 전체를 단순히 ‘분포 사이의 차이’라고만 이해하면 불확실성 자체에 해당하는 부분을 놓칩니다.[2]\n\nAI에서는 왜 손실함수로 사용할까?\n\n공 뽑기 예시에서는 실제 확률을 알고 있다고 가정했습니다. 실제 AI 학습에서는 보통 입력과 정답이 붙은 데이터를 사용합니다.\n\n예를 들어 사진 한 장의 정답이 고양이라면, 정답 분포를 고양이 1, 다른 범주 0으로 표현할 수 있습니다. 이를 원핫(one-hot) 정답이라고 합니다. 추가 보정을 하지 않는 기본 계산에서, 이때 크로스 엔트로피는 정답 범주에 준 확률의 음의 로그로 줄어듭니다.[4]\n\nL = −log₂ q(정답)\n\n정답이 고양이인 사진에서 고양이에 90%를 준 경우와 60%를 준 경우는 모두 고양이를 1순위로 골랐습니다. 정확도만 보면 둘 다 정답입니다. 하지만 로그의 밑이 2일 때 손실은 각각 약 0.152와 0.737로 다릅니다.\n\n크로스 엔트로피는 맞혔는지뿐 아니라 정답에 얼마의 확률을 주었는지도 반영합니다. 확률을 예측하는 모델을 학습할 때 이런 손실을 줄이는 방향으로 매개변수를 조정할 수 있습니다. Google의 머신러닝 교육 자료도 로지스틱 회귀에서 로그 손실을 사용한다고 설명합니다.[3]\n\n물론 정답에 높은 확률을 주도록 학습한다는 것이 무조건 확신만 키우면 좋다는 뜻은 아닙니다. 틀린 범주에 확신을 몰아주면 실제 정답의 확률이 작아져 손실이 커집니다.\n\n손실 숫자를 읽을 때 확인할 세 가지\n\n첫째, 로그의 밑이 같은지 확인해야 합니다. 이 글은 이해를 돕기 위해 밑이 2인 로그를 썼지만, 실제 구현에서는 자연로그를 많이 사용합니다. 자연로그를 사용하면 단위는 나트(nat)이고 숫자도 달라집니다. 예를 들어 −log₂ 0.9 ≈ 0.152지만 −ln 0.9 ≈ 0.105입니다.[2]\n\n둘째, 같은 자료와 계산 기준에서 비교해야 합니다. 한 건의 손실인지 여러 건의 평균인지, 합계인지도 확인해야 합니다. 정답 분포가 다른 작업 사이에서는 손실 숫자만 나란히 놓고 모델의 우열을 단정하기 어렵습니다.\n\n셋째, 학습 손실과 실제 사용 성능은 구분해야 합니다. 학습에 사용한 자료의 손실이 낮아도 처음 보는 자료에서 잘할지는 별도로 평가해야 합니다. 잘못된 정답이나 치우친 자료를 바탕으로 계산하면 그 점수도 해당 기준에 묶입니다.\n\n엔트로피를 보면 어느 분포의 불확실성인지, 크로스 엔트로피를 보면 어떤 정답과 어떤 예측을 비교했는지를 확인하세요. 이 두 질문을 구분하면 AI가 확신하는 정도와 예측을 잘하는 정도를 혼동하지 않을 수 있습니다.\n\n참고 자료\n\nDive into Deep Learning — Information Theory: 정보량, 로그와 엔트로피.\n\nSciPy — scipy.stats.entropy: 엔트로피·크로스 엔트로피의 공식과 로그 밑에 따른 단위.\n\nGoogle Machine Learning Crash Course — Loss and regularization: 확률 예측 모델의 로그 손실.\n\nPyTorch — CrossEntropyLoss: 범주 정답과 예측 확률에 대한 교차 엔트로피.\n\n공 뽑기와 예측 확률은 설명용 가상 예시입니다. 수치는 소수 셋째 자리까지 반올림했으며 실제 모델의 측정 결과가 아닙니다. 상자 파란 공 확률 주황 공 확률 결과를 알기 전의 상태 A 50% 50% 두 색이 똑같이 가능함 B 90% 10% 파란색에 가능성이 몰려 있음 관측된 결과에 부여한 확률 q −log₂ q 100% 0 90% 약 0.152 50% 1 25% 2 10% 약 3.322 예측 파란색에 준 확률 주황색에 준 확률 크로스 엔트로피 A: 실제 분포와 일치 90% 10% 약 0.469비트 B: 두 색을 반반으로 예측 50% 50% 1비트 C: 실제 분포와 반대로 예측 10% 90% 약 3.005비트",
+    "bodyText": "Entropy says how hard something is to guess, even for somebody who knows all the chances.\n\nCross-entropy says how bad the guesses of somebody were, compared with what really happened.\n\nEntropy is about the world. Cross-entropy is about the guesser. AI learns by making its cross-entropy smaller.\n\nWhat is entropy?\n\nThink of a game. I choose one of 8 cards. You may ask only yes-or-no questions. How many do you need?\n\nThree. \"Is it in the left half?\" Now there are 4 left. Then 2. Then 1.\n\nWith only 2 cards, you need one question. With one card, none at all: you already know it.\n\nThis number of questions is the idea behind entropy. It is measured in bits. More bits mean: harder to guess.\n\nIt is not only about the number of possibilities. Take three cities:\n\nWhat is cross-entropy?\n\nNow a weather app makes guesses. It does not say yes or no. It says: \"Rain: 90%.\" And then it rains, or not.\n\nWe want to give it penalty points. How many?\n\nAn app that said 90% was nearly right: only 0.2 points. An app that said 1% gets 6.6 points. It was not only wrong. It was wrong and very sure.\n\nAnd if it said 0%? Then the penalty is endless. Never say \"never\" when you can be wrong.\n\nCross-entropy is the average of these points over many days.\n\nWhy not simply count the right answers?\n\nBecause it hides a lot. Two apps say that it will rain, and it rains:\n\nApp 1 said 51%.\n\nApp 2 said 95%.\n\nIf you count, both have one point. But the second one was much better. Cross-entropy sees this difference.\n\nIt is also useful for learning. \"Wrong\" only tells the AI that it must change. \"6.6 points\" tells it how much. Read how AI learns from its mistakes.\n\nCan the points go down to zero?\n\nUsually not. Take city B, where it rains on 90% of the days. Here are three apps that say the same thing every day:\n\nEven the best app has 0.47. This is exactly the entropy of the city. The weather itself is a little random, and nobody can do better without more information.\n\nSo: cross-entropy = what nobody can know + what you did wrong. Only the second part can be learned.[1]\n\nAnd what if an app says 99% to look brave? Then it gets 0.68, so more than the honest one. Too much confidence costs points.\n\nWhere does AI use this?\n\nWhen it sorts things. Is it a cat, a dog or a bird? The AI gives a chance for each one. If it is a cat, only one number counts: how much did it give to \"cat\"?\n\nWhen it writes. A language model guesses the next word: \"The cat sits on the ...\" It gives a chance to each possible word. The real text then shows the right one. The penalty is small if the word was expected, and big if it was a surprise. This is how models such as ChatGPT learn in the first step, billions of times.\n\nYou may also see the word perplexity. This is the same measurement in another form: between how many words does the model hesitate, more or less?\n\nDoes a low number mean that AI tells the truth?\n\nNo, and this is important. It only means that the model is good at guessing what stands in its texts. If something wrong is written there often, a wrong answer gives few points.\n\nAnd there are two more traps:\n\nDifferent calculators. Many programs use another kind of logarithm. Then 0.152 becomes 0.105 for the same guess. Compare only numbers from the same test.\n\nHomework or exam? A low number in training is easy. What counts is the number with new examples.\n\nWhat can I learn from this for myself?\n\nTry it for a week. Say each evening: \"Tomorrow, the bus will be late: 70%.\" Write it down.\n\nIf you say 70% ten times, it should happen about seven times. Most people find out that they are far too sure. Now you know how it feels to be trained.\n\nSources checked\n\nDive into Deep Learning, Information theory\n\nGoogle for Developers, Loss and regularization\n\nPyTorch, CrossEntropyLoss\n\nAll sources were checked on December 22, 2026. The cities and apps are invented. Dechive calculated the points itself. For the curious: the penalty is −log₂ of the chance that was given to what really happened. City Chance of rain Entropy A 50% 1 bit: nobody can know B 90% 0.47 bits: \"rain\" is a good guess C 100% 0 bits: just take an umbrella App It says Points on average Honest Rain: 90% **0.47** Undecided Rain: 50% 1.00 The wrong way round Rain: 10% 3.00",
     "body": [
       {
         "_type": "block",
@@ -96778,124 +96778,125 @@
             "_type": "span",
             "_key": "s0",
             "marks": ["strong"],
-            "text": "엔트로피는 한 확률분포의 불확실성을, 크로스 엔트로피는 실제 결과의 분포를 기준으로 예측 분포를 평가한 값을 나타냅니다."
+            "text": "Entropy"
           },
           {
             "_type": "span",
             "_key": "s1",
             "marks": [],
-            "text": " 엔트로피를 계산하려면 분포 하나가 필요하고, 크로스 엔트로피를 계산하려면 기준 분포와 예측 분포가 필요합니다."
+            "text": " says how hard something is to guess, even for somebody who knows all the chances."
           }
-        ]
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
-        "_key": "b4",
+        "_key": "b7",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s3",
+            "marks": ["strong"],
+            "text": "Cross-entropy"
+          },
+          {
+            "_type": "span",
+            "_key": "s4",
             "marks": [],
-            "text": "예측이 얼마나 확신에 차 있는지와, 그 예측이 실제 결과를 잘 설명하는지는 다른 질문입니다. 파란 공이 나올 확률을 90%로 보는 예측과 10%로 보는 예측은 똑같이 한쪽으로 치우쳐 있습니다. 하지만 실제로 파란 공이 자주 나온다면 두 예측을 같은 점수로 평가할 수는 없습니다."
+            "text": " says how bad the guesses of "
+          },
+          {
+            "_type": "span",
+            "_key": "s5",
+            "marks": ["strong"],
+            "text": "somebody"
+          },
+          {
+            "_type": "span",
+            "_key": "s6",
+            "marks": [],
+            "text": " were, compared with what really happened."
           }
-        ]
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
-        "_key": "b6",
+        "_key": "bd",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s5",
+            "_key": "s8",
             "marks": [],
-            "text": "이 차이를 이해하면 AI 설명에서 자주 만나는 엔트로피, 교차 엔트로피, 로그 손실을 하나의 흐름으로 연결할 수 있습니다."
+            "text": "Entropy is about the "
+          },
+          { "_type": "span", "_key": "s9", "marks": ["em"], "text": "world" },
+          {
+            "_type": "span",
+            "_key": "sa",
+            "marks": [],
+            "text": ". Cross-entropy is about the "
+          },
+          { "_type": "span", "_key": "sb", "marks": ["em"], "text": "guesser" },
+          {
+            "_type": "span",
+            "_key": "sc",
+            "marks": [],
+            "text": ". AI learns by making its cross-entropy smaller."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b8",
+        "_key": "bf",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s7",
+            "_key": "se",
             "marks": [],
-            "text": "엔트로피란? 결과를 알기 전의 불확실성"
+            "text": "What is entropy?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "ba",
+        "_key": "bh",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s9",
+            "_key": "sg",
             "marks": [],
-            "text": "상자에서 공을 하나 뽑는 상황을 생각해봅시다. 공은 파란색과 주황색 두 종류이고, 뽑은 뒤에는 다시 넣고 섞습니다. 이번 글의 확률은 원리를 설명하기 위해 정한 가상 조건입니다."
+            "text": "Think of a game. I choose one of 8 cards. You may ask only yes-or-no questions. How many do you need?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "bc",
+        "_key": "bk",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "sb",
-            "marks": [],
-            "text": "두 상자의 구성이 다음과 같다면 어느 쪽이 다음 색을 예상하기 어려울까요?"
-          }
-        ]
-      },
-      {
-        "_type": "table",
-        "_key": "tg",
-        "caption": "두 상자의 확률분포",
-        "rows": [
-          {
-            "_type": "tableRow",
-            "_key": "rd",
-            "cells": [
-              "상자",
-              "파란 공 확률",
-              "주황 공 확률",
-              "결과를 알기 전의 상태"
-            ]
+            "_key": "si",
+            "marks": ["strong"],
+            "text": "Three."
           },
           {
-            "_type": "tableRow",
-            "_key": "re",
-            "cells": ["A", "50%", "50%", "두 색이 똑같이 가능함"]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "rf",
-            "cells": ["B", "90%", "10%", "파란색에 가능성이 몰려 있음"]
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bi",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
             "_type": "span",
-            "_key": "sh",
+            "_key": "sj",
             "marks": [],
-            "text": "B에서도 주황 공이 나올 수 있습니다. 다만 A보다 파란색 쪽으로 예상이 기울어집니다. 두 가지 결과만 가능한 이 조건에서는 50%·50%일 때 엔트로피가 가장 높고, 한쪽 확률이 100%이면 0입니다.[1]"
+            "text": " \"Is it in the left half?\" Now there are 4 left. Then 2. Then 1."
           }
         ]
       },
@@ -96905,94 +96906,100 @@
         "style": "normal",
         "markDefs": [],
         "children": [
-          { "_type": "span", "_key": "sj", "marks": [], "text": "확률분포를 " },
-          { "_type": "span", "_key": "sk", "marks": ["code"], "text": "p" },
           {
             "_type": "span",
             "_key": "sl",
             "marks": [],
-            "text": "라고 하면 이산 엔트로피의 공식은 다음과 같습니다."
+            "text": "With only 2 cards, you need one question. With one card, none at all: you already know it."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "bo",
+        "_key": "bq",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "sn",
-            "marks": ["code"],
-            "text": "H(p) = −Σᵢ pᵢ log₂ pᵢ"
+            "marks": [],
+            "text": "This number of questions is the idea behind entropy. It is measured in "
+          },
+          {
+            "_type": "span",
+            "_key": "so",
+            "marks": ["strong"],
+            "text": "bits"
+          },
+          {
+            "_type": "span",
+            "_key": "sp",
+            "marks": [],
+            "text": ". More bits mean: harder to guess."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "bt",
+        "_key": "bu",
         "style": "normal",
         "markDefs": [],
         "children": [
-          { "_type": "span", "_key": "sp", "marks": ["code"], "text": "i" },
-          {
-            "_type": "span",
-            "_key": "sq",
-            "marks": [],
-            "text": "는 가능한 색을 가리킵니다. 각 색에 대해 "
-          },
           {
             "_type": "span",
             "_key": "sr",
-            "marks": ["code"],
-            "text": "−log₂(그 색의 확률)"
+            "marks": [],
+            "text": "It is not only about the "
           },
+          { "_type": "span", "_key": "ss", "marks": ["em"], "text": "number" },
           {
             "_type": "span",
-            "_key": "ss",
+            "_key": "st",
             "marks": [],
-            "text": "을 계산하고, 실제로 그 색이 나올 확률만큼 가중해 더합니다. 공식에서 확률이 0인 항은 0으로 취급합니다."
+            "text": " of possibilities. Take three cities:"
+          }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "tz",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "rv",
+            "cells": ["City", "Chance of rain", "Entropy"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rw",
+            "cells": ["A", "50%", "1 bit: nobody can know"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rx",
+            "cells": ["B", "90%", "0.47 bits: \"rain\" is a good guess"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "ry",
+            "cells": ["C", "100%", "0 bits: just take an umbrella"]
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "bx",
-        "style": "normal",
+        "_key": "b11",
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "su",
+            "_key": "s10",
             "marks": [],
-            "text": "이 글은 로그의 밑을 2로 통일하므로 단위는 "
-          },
-          {
-            "_type": "span",
-            "_key": "sv",
-            "marks": ["strong"],
-            "text": "비트(bit)"
-          },
-          { "_type": "span", "_key": "sw", "marks": [], "text": "입니다." }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b10",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          { "_type": "span", "_key": "sy", "marks": [], "text": "상자 A: " },
-          {
-            "_type": "span",
-            "_key": "sz",
-            "marks": ["code"],
-            "text": "−0.5 log₂ 0.5 − 0.5 log₂ 0.5 = 1비트"
+            "text": "What is cross-entropy?"
           }
-        ],
-        "listItem": "bullet",
-        "level": 1
+        ]
       },
       {
         "_type": "block",
@@ -97000,25 +97007,43 @@
         "style": "normal",
         "markDefs": [],
         "children": [
-          { "_type": "span", "_key": "s11", "marks": [], "text": "상자 B: " },
           {
             "_type": "span",
             "_key": "s12",
-            "marks": ["code"],
-            "text": "−0.9 log₂ 0.9 − 0.1 log₂ 0.1 ≈ 0.469비트"
+            "marks": [],
+            "text": "Now a weather app makes guesses. It does not say yes or no. It says: \"Rain: 90%.\" And then it rains, or not."
           }
-        ],
-        "listItem": "bullet",
-        "level": 1
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b17",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s14",
+            "marks": [],
+            "text": "We want to give it "
+          },
+          {
+            "_type": "span",
+            "_key": "s15",
+            "marks": ["strong"],
+            "text": "penalty points"
+          },
+          { "_type": "span", "_key": "s16", "marks": [], "text": ". How many?" }
+        ]
       },
       {
         "_type": "bodyImage",
-        "_key": "i14",
-        "alt": "파랑·주황 확률이 50%씩인 분포는 엔트로피 1비트, 90%·10%인 분포는 약 0.469비트임을 비교한 도식",
-        "caption": "같은 두 가지 결과에서는 확률이 고르게 나뉠수록 불확실성이 큽니다. 수치는 설명용 가상 조건이며 로그의 밑은 2입니다. · DECHIVE",
+        "_key": "i18",
+        "alt": "Diagram: it rained; an app that said 90 percent gets 0.2 points, 50 percent gets 1, 10 percent gets 3.3 and 1 percent gets 6.6",
+        "caption": "The fewer points, the better. · DECHIVE",
         "asset": {
-          "_id": "6ca7844765c481d81caf1d21724c06f4e3340ba3-1672x941",
-          "url": "/media/6ca7844765c481d81caf1d21724c06f4e3340ba3-1672x941",
+          "_id": "1bee20754fd15aceb1edbc24c230be2a2c9a6db8-1672x941",
+          "url": "/media/1bee20754fd15aceb1edbc24c230be2a2c9a6db8-1672x941",
           "metadata": {
             "dimensions": {
               "width": 1672,
@@ -97030,73 +97055,40 @@
       },
       {
         "_type": "block",
-        "_key": "b18",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s15",
-            "marks": [],
-            "text": "여기서 엔트로피는 "
-          },
-          {
-            "_type": "span",
-            "_key": "s16",
-            "marks": ["strong"],
-            "text": "그 분포 자체"
-          },
-          {
-            "_type": "span",
-            "_key": "s17",
-            "marks": [],
-            "text": "를 설명합니다. 모델이 내놓은 예측 분포의 엔트로피가 낮아도, 그 예측이 현실과 맞는지는 아직 모릅니다. 실제와 반대 방향으로 확신해도 낮게 나올 수 있기 때문입니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1a",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s19",
-            "marks": [],
-            "text": "왜 확률에 로그를 붙일까?"
-          }
-        ]
-      },
-      {
-        "_type": "block",
         "_key": "b1e",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
+            "_key": "s19",
+            "marks": [],
+            "text": "An app that said 90% was nearly right: only 0.2 points. An app that said 1% gets "
+          },
+          {
+            "_type": "span",
+            "_key": "s1a",
+            "marks": ["strong"],
+            "text": "6.6"
+          },
+          {
+            "_type": "span",
             "_key": "s1b",
             "marks": [],
-            "text": "로그는 거듭제곱을 거꾸로 읽는 계산입니다. "
+            "text": " points. It was not only wrong. It was wrong and "
           },
           {
             "_type": "span",
             "_key": "s1c",
-            "marks": ["code"],
-            "text": "log₂ 8 = 3"
+            "marks": ["strong"],
+            "text": "very sure"
           },
-          {
-            "_type": "span",
-            "_key": "s1d",
-            "marks": [],
-            "text": "은 ‘2를 몇 번 곱하면 8이 되는가?’의 답이 3이라는 뜻입니다."
-          }
+          { "_type": "span", "_key": "s1d", "marks": [], "text": "." }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1k",
+        "_key": "b1i",
         "style": "normal",
         "markDefs": [],
         "children": [
@@ -97104,107 +97096,119 @@
             "_type": "span",
             "_key": "s1f",
             "marks": [],
-            "text": "정보이론에서는 어떤 결과에 확률 "
+            "text": "And if it said 0%? Then the penalty is "
           },
-          { "_type": "span", "_key": "s1g", "marks": ["code"], "text": "q" },
+          {
+            "_type": "span",
+            "_key": "s1g",
+            "marks": ["strong"],
+            "text": "endless"
+          },
           {
             "_type": "span",
             "_key": "s1h",
             "marks": [],
-            "text": "를 부여했을 때, 그 결과가 관측되면 "
-          },
-          {
-            "_type": "span",
-            "_key": "s1i",
-            "marks": ["code"],
-            "text": "−log₂ q"
-          },
+            "text": ". Never say \"never\" when you can be wrong."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1m",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
           {
             "_type": "span",
             "_key": "s1j",
             "marks": [],
-            "text": "로 정보량을 표현합니다. 예상하기 드물었던 결과일수록 큰 값이 됩니다.[1]"
+            "text": "Cross-entropy is the "
+          },
+          {
+            "_type": "span",
+            "_key": "s1k",
+            "marks": ["strong"],
+            "text": "average"
+          },
+          {
+            "_type": "span",
+            "_key": "s1l",
+            "marks": [],
+            "text": " of these points over many days."
           }
         ]
       },
       {
-        "_type": "table",
-        "_key": "t1r",
-        "caption": "관측 결과에 부여한 확률과 정보량",
-        "rows": [
+        "_type": "block",
+        "_key": "b1o",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
           {
-            "_type": "tableRow",
-            "_key": "r1l",
-            "cells": ["관측된 결과에 부여한 확률 q", "−log₂ q"]
-          },
-          { "_type": "tableRow", "_key": "r1m", "cells": ["100%", "0"] },
-          { "_type": "tableRow", "_key": "r1n", "cells": ["90%", "약 0.152"] },
-          { "_type": "tableRow", "_key": "r1o", "cells": ["50%", "1"] },
-          { "_type": "tableRow", "_key": "r1p", "cells": ["25%", "2"] },
-          { "_type": "tableRow", "_key": "r1q", "cells": ["10%", "약 3.322"] }
+            "_type": "span",
+            "_key": "s1n",
+            "marks": [],
+            "text": "Why not simply count the right answers?"
+          }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1v",
+        "_key": "b1q",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1s",
+            "_key": "s1p",
             "marks": [],
-            "text": "예측을 평가할 때도 이 계산을 사용할 수 있습니다. 파란 공이 실제로 나왔다면, 파란색에 90%를 준 예측은 약 0.152, 10%를 준 예측은 약 3.322의 손실을 받습니다. "
-          },
+            "text": "Because it hides a lot. Two apps say that it will rain, and it rains:"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1s",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1r",
+            "marks": [],
+            "text": "App 1 said 51%."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1u",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
           {
             "_type": "span",
             "_key": "s1t",
-            "marks": ["strong"],
-            "text": "관측된 결과에 낮은 확률을 줄수록 더 큰 손실"
-          },
-          {
-            "_type": "span",
-            "_key": "s1u",
             "marks": [],
-            "text": "이 생깁니다."
+            "text": "App 2 said 95%."
           }
-        ]
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
-        "_key": "b21",
+        "_key": "b1w",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1w",
+            "_key": "s1v",
             "marks": [],
-            "text": "로그에는 곱셈을 덧셈으로 바꾸는 성질도 있습니다. 예를 들어 독립적인 두 결과의 확률이 각각 1/2이면 함께 일어날 확률은 1/4입니다. 정보량은 "
-          },
-          {
-            "_type": "span",
-            "_key": "s1x",
-            "marks": ["code"],
-            "text": "−log₂(1/4) = 2"
-          },
-          {
-            "_type": "span",
-            "_key": "s1y",
-            "marks": [],
-            "text": "이며, 각각의 정보량 "
-          },
-          {
-            "_type": "span",
-            "_key": "s1z",
-            "marks": ["code"],
-            "text": "1 + 1"
-          },
-          {
-            "_type": "span",
-            "_key": "s20",
-            "marks": [],
-            "text": "과 같습니다."
+            "text": "If you count, both have one point. But the second one was much better. Cross-entropy sees this difference."
           }
         ]
       },
@@ -97212,14 +97216,35 @@
         "_type": "block",
         "_key": "b23",
         "style": "normal",
-        "markDefs": [],
+        "markDefs": [
+          {
+            "_key": "l20",
+            "_type": "link",
+            "href": "https://dechive.dev/knowledge/derivative-partial-derivative-gradient",
+            "openInNewTab": true
+          }
+        ],
         "children": [
           {
             "_type": "span",
-            "_key": "s22",
+            "_key": "s1x",
             "marks": [],
-            "text": "이 덕분에 여러 결과에 대한 확률을 다룰 때 개별 항을 더하는 형태로 계산할 수 있습니다."
-          }
+            "text": "It is also useful for learning. \"Wrong\" only tells the AI that it must change. \"6.6 points\" tells it "
+          },
+          {
+            "_type": "span",
+            "_key": "s1y",
+            "marks": ["strong"],
+            "text": "how much"
+          },
+          { "_type": "span", "_key": "s1z", "marks": [], "text": ". Read " },
+          {
+            "_type": "span",
+            "_key": "s21",
+            "marks": ["l20"],
+            "text": "how AI learns from its mistakes"
+          },
+          { "_type": "span", "_key": "s22", "marks": [], "text": "." }
         ]
       },
       {
@@ -97232,13 +97257,13 @@
             "_type": "span",
             "_key": "s24",
             "marks": [],
-            "text": "크로스 엔트로피란? 실제 분포로 예측에 점수 매기기"
+            "text": "Can the points go down to zero?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b2b",
+        "_key": "b27",
         "style": "normal",
         "markDefs": [],
         "children": [
@@ -97246,311 +97271,328 @@
             "_type": "span",
             "_key": "s26",
             "marks": [],
-            "text": "이제 실제 공 뽑기의 분포를 파란색 90%, 주황색 10%로 고정해봅시다. 이 기준 분포를 "
-          },
-          { "_type": "span", "_key": "s27", "marks": ["code"], "text": "p" },
-          {
-            "_type": "span",
-            "_key": "s28",
-            "marks": [],
-            "text": ", 예측한 분포를 "
-          },
-          { "_type": "span", "_key": "s29", "marks": ["code"], "text": "q" },
-          {
-            "_type": "span",
-            "_key": "s2a",
-            "marks": [],
-            "text": "라고 부르겠습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2f",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2c",
-            "marks": [],
-            "text": "크로스 엔트로피는 다음과 같습니다. 한국어로는 "
-          },
-          {
-            "_type": "span",
-            "_key": "s2d",
-            "marks": ["strong"],
-            "text": "교차 엔트로피"
-          },
-          {
-            "_type": "span",
-            "_key": "s2e",
-            "marks": [],
-            "text": "라고도 합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2h",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2g",
-            "marks": ["code"],
-            "text": "H(p, q) = −Σᵢ pᵢ log₂ qᵢ"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2j",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2i",
-            "marks": [],
-            "text": "엔트로피 공식과 나란히 보면 차이가 드러납니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2n",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2k",
-            "marks": [],
-            "text": "엔트로피: 실제 분포 "
-          },
-          { "_type": "span", "_key": "s2l", "marks": ["code"], "text": "p" },
-          {
-            "_type": "span",
-            "_key": "s2m",
-            "marks": [],
-            "text": "의 확률에 로그를 붙임"
-          }
-        ],
-        "listItem": "bullet",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2r",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2o",
-            "marks": [],
-            "text": "크로스 엔트로피: 예측 분포 "
-          },
-          { "_type": "span", "_key": "s2p", "marks": ["code"], "text": "q" },
-          {
-            "_type": "span",
-            "_key": "s2q",
-            "marks": [],
-            "text": "의 확률에 로그를 붙임"
-          }
-        ],
-        "listItem": "bullet",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2v",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2s",
-            "marks": [],
-            "text": "두 계산 모두: 기준 분포 "
-          },
-          { "_type": "span", "_key": "s2t", "marks": ["code"], "text": "p" },
-          {
-            "_type": "span",
-            "_key": "s2u",
-            "marks": [],
-            "text": "의 확률로 각 항을 가중함"
-          }
-        ],
-        "listItem": "bullet",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2z",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          { "_type": "span", "_key": "s2w", "marks": [], "text": "즉, " },
-          {
-            "_type": "span",
-            "_key": "s2x",
-            "marks": ["strong"],
-            "text": "실제로 나타날 결과들을 기준으로 예측의 로그 손실을 평균 낸 값"
-          },
-          { "_type": "span", "_key": "s2y", "marks": [], "text": "입니다.[2]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b33",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          { "_type": "span", "_key": "s30", "marks": [], "text": "실제 분포 " },
-          {
-            "_type": "span",
-            "_key": "s31",
-            "marks": ["code"],
-            "text": "p=(0.9, 0.1)"
-          },
-          {
-            "_type": "span",
-            "_key": "s32",
-            "marks": [],
-            "text": "을 놓고 세 예측을 비교하겠습니다."
+            "text": "Usually not. Take city B, where it rains on 90% of the days. Here are three apps that say the same thing every day:"
           }
         ]
       },
       {
         "_type": "table",
-        "_key": "t38",
-        "caption": "실제 분포가 90%·10%일 때 세 예측의 크로스 엔트로피",
+        "_key": "t2c",
         "rows": [
           {
             "_type": "tableRow",
-            "_key": "r34",
-            "cells": [
-              "예측",
-              "파란색에 준 확률",
-              "주황색에 준 확률",
-              "크로스 엔트로피"
-            ]
+            "_key": "r28",
+            "cells": ["App", "It says", "Points on average"]
           },
           {
             "_type": "tableRow",
-            "_key": "r35",
-            "cells": ["A: 실제 분포와 일치", "90%", "10%", "약 0.469비트"]
+            "_key": "r29",
+            "cells": ["Honest", "Rain: 90%", "**0.47**"]
           },
           {
             "_type": "tableRow",
-            "_key": "r36",
-            "cells": ["B: 두 색을 반반으로 예측", "50%", "50%", "1비트"]
+            "_key": "r2a",
+            "cells": ["Undecided", "Rain: 50%", "1.00"]
           },
           {
             "_type": "tableRow",
-            "_key": "r37",
-            "cells": [
-              "C: 실제 분포와 반대로 예측",
-              "10%",
-              "90%",
-              "약 3.005비트"
-            ]
+            "_key": "r2b",
+            "cells": ["The wrong way round", "Rain: 10%", "3.00"]
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b3a",
+        "_key": "b2g",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2d",
+            "marks": [],
+            "text": "Even the best app has 0.47. This is exactly the "
+          },
+          {
+            "_type": "span",
+            "_key": "s2e",
+            "marks": ["strong"],
+            "text": "entropy"
+          },
+          {
+            "_type": "span",
+            "_key": "s2f",
+            "marks": [],
+            "text": " of the city. The weather itself is a little random, and nobody can do better without more information."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2m",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2k",
+            "_type": "link",
+            "href": "https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/information-theory.html",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s2h", "marks": [], "text": "So: " },
+          {
+            "_type": "span",
+            "_key": "s2i",
+            "marks": ["strong"],
+            "text": "cross-entropy = what nobody can know + what you did wrong."
+          },
+          {
+            "_type": "span",
+            "_key": "s2j",
+            "marks": [],
+            "text": " Only the second part can be learned."
+          },
+          { "_type": "span", "_key": "s2l", "marks": ["l2k"], "text": "[1]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2o",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2n",
+            "marks": [],
+            "text": "And what if an app says 99% to look brave? Then it gets 0.68, so more than the honest one. Too much confidence costs points."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2q",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2p",
+            "marks": [],
+            "text": "Where does AI use this?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2t",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2r",
+            "marks": ["strong"],
+            "text": "When it sorts things."
+          },
+          {
+            "_type": "span",
+            "_key": "s2s",
+            "marks": [],
+            "text": " Is it a cat, a dog or a bird? The AI gives a chance for each one. If it is a cat, only one number counts: how much did it give to \"cat\"?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2w",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2u",
+            "marks": ["strong"],
+            "text": "When it writes."
+          },
+          {
+            "_type": "span",
+            "_key": "s2v",
+            "marks": [],
+            "text": " A language model guesses the next word: \"The cat sits on the ...\" It gives a chance to each possible word. The real text then shows the right one. The penalty is small if the word was expected, and big if it was a surprise. This is how models such as ChatGPT learn in the first step, billions of times."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b30",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2x",
+            "marks": [],
+            "text": "You may also see the word "
+          },
+          {
+            "_type": "span",
+            "_key": "s2y",
+            "marks": ["strong"],
+            "text": "perplexity"
+          },
+          {
+            "_type": "span",
+            "_key": "s2z",
+            "marks": [],
+            "text": ". This is the same measurement in another form: between how many words does the model hesitate, more or less?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b32",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s31",
+            "marks": [],
+            "text": "Does a low number mean that AI tells the truth?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b36",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s33",
+            "marks": [],
+            "text": "No, and this is important. It only means that the model is good at guessing "
+          },
+          {
+            "_type": "span",
+            "_key": "s34",
+            "marks": ["strong"],
+            "text": "what stands in its texts"
+          },
+          {
+            "_type": "span",
+            "_key": "s35",
+            "marks": [],
+            "text": ". If something wrong is written there often, a wrong answer gives few points."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b38",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s37",
+            "marks": [],
+            "text": "And there are two more traps:"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3b",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s39",
+            "marks": ["strong"],
+            "text": "Different calculators."
+          },
+          {
+            "_type": "span",
+            "_key": "s3a",
             "marks": [],
-            "text": "예측 C를 계산해보면 다음과 같습니다."
+            "text": " Many programs use another kind of logarithm. Then 0.152 becomes 0.105 for the same guess. Compare only numbers from the same test."
           }
-        ]
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
-        "_key": "b3c",
+        "_key": "b3h",
         "style": "normal",
-        "markDefs": [],
+        "markDefs": [
+          {
+            "_key": "l3e",
+            "_type": "link",
+            "href": "https://dechive.dev/knowledge/what-is-a-dataset",
+            "openInNewTab": true
+          }
+        ],
         "children": [
           {
             "_type": "span",
-            "_key": "s3b",
-            "marks": ["code"],
-            "text": "H(p, q_C) = −0.9 log₂(0.1) − 0.1 log₂(0.9) ≈ 3.005"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3e",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+            "_key": "s3c",
+            "marks": ["strong"],
+            "text": "Homework or exam?"
+          },
           {
             "_type": "span",
             "_key": "s3d",
             "marks": [],
-            "text": "자주 나오는 파란색에 10%밖에 주지 않아 큰 손실이 자주 발생합니다. 드물게 주황색이 나오면 작은 손실을 받지만, 기준 분포로 평균 내면 전체 점수는 높습니다."
+            "text": " A low number in training is easy. What counts is the number with "
+          },
+          {
+            "_type": "span",
+            "_key": "s3f",
+            "marks": ["l3e"],
+            "text": "new examples"
+          },
+          { "_type": "span", "_key": "s3g", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3j",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3i",
+            "marks": [],
+            "text": "What can I learn from this for myself?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b3k",
+        "_key": "b3l",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s3f",
+            "_key": "s3k",
             "marks": [],
-            "text": "앞에서 본 3.322와 이 표의 3.005는 다른 값입니다. "
-          },
-          {
-            "_type": "span",
-            "_key": "s3g",
-            "marks": ["strong"],
-            "text": "3.322는 파란색이 한 번 나왔을 때의 손실"
-          },
-          { "_type": "span", "_key": "s3h", "marks": [], "text": ", " },
-          {
-            "_type": "span",
-            "_key": "s3i",
-            "marks": ["strong"],
-            "text": "3.005는 실제 분포에서 두 색의 손실을 가중평균한 값"
-          },
-          { "_type": "span", "_key": "s3j", "marks": [], "text": "입니다." }
+            "text": "Try it for a week. Say each evening: \"Tomorrow, the bus will be late: 70%.\" Write it down."
+          }
         ]
       },
       {
-        "_type": "bodyImage",
-        "_key": "i3l",
-        "alt": "실제 파랑 확률이 90%일 때 파랑을 90%·50%·10%로 예측한 세 분포의 크로스 엔트로피가 약 0.469·1·3.005비트가 되는 도식",
-        "caption": "같은 기준 분포에서 비교하면 예측이 실제 분포와 일치할 때 크로스 엔트로피가 가장 작습니다. 수치는 설명용 가상 조건입니다. · DECHIVE",
-        "asset": {
-          "_id": "78bb39a77d5e8de15c7cc78639c6c22b0f8bcbbb-1672x941",
-          "url": "/media/78bb39a77d5e8de15c7cc78639c6c22b0f8bcbbb-1672x941",
-          "metadata": {
-            "dimensions": {
-              "width": 1672,
-              "height": 941,
-              "aspectRatio": 1.7768331562167907
-            }
-          }
-        }
-      },
-      {
         "_type": "block",
-        "_key": "b3o",
+        "_key": "b3n",
         "style": "normal",
         "markDefs": [],
         "children": [
@@ -97558,294 +97600,31 @@
             "_type": "span",
             "_key": "s3m",
             "marks": [],
-            "text": "예측 A의 점수가 0이 아닌 이유도 중요합니다. 실제 공 뽑기 자체에 불확실성이 남아 있기 때문입니다. "
-          },
-          {
-            "_type": "span",
-            "_key": "s3n",
-            "marks": ["strong"],
-            "text": "분포를 정확히 예측하는 것과 매번 나올 색을 확실히 아는 것은 다릅니다."
+            "text": "If you say 70% ten times, it should happen about seven times. Most people find out that they are far too sure. Now you know how it feels to be trained."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b3q",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3p",
-            "marks": [],
-            "text": "같은 기준 분포에 대해 예측이 정확히 일치하면 크로스 엔트로피는 그 분포의 엔트로피와 같아집니다. 따라서 크로스 엔트로피 전체를 단순히 ‘분포 사이의 차이’라고만 이해하면 불확실성 자체에 해당하는 부분을 놓칩니다.[2]"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3s",
+        "_key": "b3p",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s3r",
+            "_key": "s3o",
             "marks": [],
-            "text": "AI에서는 왜 손실함수로 사용할까?"
+            "text": "Sources checked"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b3u",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3t",
-            "marks": [],
-            "text": "공 뽑기 예시에서는 실제 확률을 알고 있다고 가정했습니다. 실제 AI 학습에서는 보통 입력과 정답이 붙은 데이터를 사용합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3y",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3v",
-            "marks": [],
-            "text": "예를 들어 사진 한 장의 정답이 고양이라면, 정답 분포를 고양이 1, 다른 범주 0으로 표현할 수 있습니다. 이를 "
-          },
-          {
-            "_type": "span",
-            "_key": "s3w",
-            "marks": ["strong"],
-            "text": "원핫(one-hot) 정답"
-          },
-          {
-            "_type": "span",
-            "_key": "s3x",
-            "marks": [],
-            "text": "이라고 합니다. 추가 보정을 하지 않는 기본 계산에서, 이때 크로스 엔트로피는 정답 범주에 준 확률의 음의 로그로 줄어듭니다.[4]"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b40",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3z",
-            "marks": ["code"],
-            "text": "L = −log₂ q(정답)"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b42",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s41",
-            "marks": [],
-            "text": "정답이 고양이인 사진에서 고양이에 90%를 준 경우와 60%를 준 경우는 모두 고양이를 1순위로 골랐습니다. 정확도만 보면 둘 다 정답입니다. 하지만 로그의 밑이 2일 때 손실은 각각 약 0.152와 0.737로 다릅니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b46",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s43",
-            "marks": [],
-            "text": "크로스 엔트로피는 "
-          },
-          {
-            "_type": "span",
-            "_key": "s44",
-            "marks": ["strong"],
-            "text": "맞혔는지뿐 아니라 정답에 얼마의 확률을 주었는지도"
-          },
-          {
-            "_type": "span",
-            "_key": "s45",
-            "marks": [],
-            "text": " 반영합니다. 확률을 예측하는 모델을 학습할 때 이런 손실을 줄이는 방향으로 매개변수를 조정할 수 있습니다. Google의 머신러닝 교육 자료도 로지스틱 회귀에서 로그 손실을 사용한다고 설명합니다.[3]"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b48",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s47",
-            "marks": [],
-            "text": "물론 정답에 높은 확률을 주도록 학습한다는 것이 무조건 확신만 키우면 좋다는 뜻은 아닙니다. 틀린 범주에 확신을 몰아주면 실제 정답의 확률이 작아져 손실이 커집니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4a",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s49",
-            "marks": [],
-            "text": "손실 숫자를 읽을 때 확인할 세 가지"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4h",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4b",
-            "marks": ["strong"],
-            "text": "첫째, 로그의 밑이 같은지 확인해야 합니다."
-          },
-          {
-            "_type": "span",
-            "_key": "s4c",
-            "marks": [],
-            "text": " 이 글은 이해를 돕기 위해 밑이 2인 로그를 썼지만, 실제 구현에서는 자연로그를 많이 사용합니다. 자연로그를 사용하면 단위는 나트(nat)이고 숫자도 달라집니다. 예를 들어 "
-          },
-          {
-            "_type": "span",
-            "_key": "s4d",
-            "marks": ["code"],
-            "text": "−log₂ 0.9 ≈ 0.152"
-          },
-          { "_type": "span", "_key": "s4e", "marks": [], "text": "지만 " },
-          {
-            "_type": "span",
-            "_key": "s4f",
-            "marks": ["code"],
-            "text": "−ln 0.9 ≈ 0.105"
-          },
-          { "_type": "span", "_key": "s4g", "marks": [], "text": "입니다.[2]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4k",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4i",
-            "marks": ["strong"],
-            "text": "둘째, 같은 자료와 계산 기준에서 비교해야 합니다."
-          },
-          {
-            "_type": "span",
-            "_key": "s4j",
-            "marks": [],
-            "text": " 한 건의 손실인지 여러 건의 평균인지, 합계인지도 확인해야 합니다. 정답 분포가 다른 작업 사이에서는 손실 숫자만 나란히 놓고 모델의 우열을 단정하기 어렵습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4n",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4l",
-            "marks": ["strong"],
-            "text": "셋째, 학습 손실과 실제 사용 성능은 구분해야 합니다."
-          },
-          {
-            "_type": "span",
-            "_key": "s4m",
-            "marks": [],
-            "text": " 학습에 사용한 자료의 손실이 낮아도 처음 보는 자료에서 잘할지는 별도로 평가해야 합니다. 잘못된 정답이나 치우친 자료를 바탕으로 계산하면 그 점수도 해당 기준에 묶입니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4t",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4o",
-            "marks": [],
-            "text": "엔트로피를 보면 "
-          },
-          {
-            "_type": "span",
-            "_key": "s4p",
-            "marks": ["strong"],
-            "text": "어느 분포의 불확실성인지"
-          },
-          {
-            "_type": "span",
-            "_key": "s4q",
-            "marks": [],
-            "text": ", 크로스 엔트로피를 보면 "
-          },
-          {
-            "_type": "span",
-            "_key": "s4r",
-            "marks": ["strong"],
-            "text": "어떤 정답과 어떤 예측을 비교했는지"
-          },
-          {
-            "_type": "span",
-            "_key": "s4s",
-            "marks": [],
-            "text": "를 확인하세요. 이 두 질문을 구분하면 AI가 확신하는 정도와 예측을 잘하는 정도를 혼동하지 않을 수 있습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4v",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          { "_type": "span", "_key": "s4u", "marks": [], "text": "참고 자료" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4z",
+        "_key": "b3t",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l4w",
+            "_key": "l3r",
             "_type": "link",
             "href": "https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/information-theory.html",
             "openInNewTab": true
@@ -97854,15 +97633,15 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s4x",
-            "marks": ["l4w"],
-            "text": "Dive into Deep Learning — Information Theory"
+            "_key": "s3q",
+            "marks": [],
+            "text": "Dive into Deep Learning, "
           },
           {
             "_type": "span",
-            "_key": "s4y",
-            "marks": [],
-            "text": ": 정보량, 로그와 엔트로피."
+            "_key": "s3s",
+            "marks": ["l3r"],
+            "text": "Information theory"
           }
         ],
         "listItem": "number",
@@ -97870,40 +97649,11 @@
       },
       {
         "_type": "block",
-        "_key": "b53",
+        "_key": "b3x",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l50",
-            "_type": "link",
-            "href": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.entropy.html",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s51",
-            "marks": ["l50"],
-            "text": "SciPy — scipy.stats.entropy"
-          },
-          {
-            "_type": "span",
-            "_key": "s52",
-            "marks": [],
-            "text": ": 엔트로피·크로스 엔트로피의 공식과 로그 밑에 따른 단위."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b57",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l54",
+            "_key": "l3v",
             "_type": "link",
             "href": "https://developers.google.com/machine-learning/crash-course/logistic-regression/loss-regularization",
             "openInNewTab": true
@@ -97912,15 +97662,15 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s55",
-            "marks": ["l54"],
-            "text": "Google Machine Learning Crash Course — Loss and regularization"
+            "_key": "s3u",
+            "marks": [],
+            "text": "Google for Developers, "
           },
           {
             "_type": "span",
-            "_key": "s56",
-            "marks": [],
-            "text": ": 확률 예측 모델의 로그 손실."
+            "_key": "s3w",
+            "marks": ["l3v"],
+            "text": "Loss and regularization"
           }
         ],
         "listItem": "number",
@@ -97928,28 +97678,23 @@
       },
       {
         "_type": "block",
-        "_key": "b5b",
+        "_key": "b41",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l58",
+            "_key": "l3z",
             "_type": "link",
             "href": "https://docs.pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html",
             "openInNewTab": true
           }
         ],
         "children": [
+          { "_type": "span", "_key": "s3y", "marks": [], "text": "PyTorch, " },
           {
             "_type": "span",
-            "_key": "s59",
-            "marks": ["l58"],
-            "text": "PyTorch — CrossEntropyLoss"
-          },
-          {
-            "_type": "span",
-            "_key": "s5a",
-            "marks": [],
-            "text": ": 범주 정답과 예측 확률에 대한 교차 엔트로피."
+            "_key": "s40",
+            "marks": ["l3z"],
+            "text": "CrossEntropyLoss"
           }
         ],
         "listItem": "number",
@@ -97957,15 +97702,15 @@
       },
       {
         "_type": "block",
-        "_key": "b5d",
+        "_key": "b43",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s5c",
+            "_key": "s42",
             "marks": [],
-            "text": "공 뽑기와 예측 확률은 설명용 가상 예시입니다. 수치는 소수 셋째 자리까지 반올림했으며 실제 모델의 측정 결과가 아닙니다."
+            "text": "All sources were checked on December 22, 2026. The cities and apps are invented. Dechive calculated the points itself. For the curious: the penalty is −log₂ of the chance that was given to what really happened."
           }
         ]
       }
@@ -97973,32 +97718,31 @@
   },
   {
     "_id": "knowledge-correlation-vs-causation",
-    "title": "함께 늘었다고, 원인이라고 볼 수 있을까? — 상관관계와 인과관계",
-    "summary": "AI 도구를 도입한 뒤 성공률이 60%에서 80%로 올랐습니다. 이 상승을 도구의 효과라고 말해도 될까요? 상관관계와 인과관계, 역인과와 공통 원인, 도입 전후 비교의 함정을 설명하고 원인을 확인하려면 어떤 비교가 필요한지 살펴봅니다.",
+    "title": "Correlation vs causation: does ice cream cause sunburn?",
+    "summary": "Two things rise together. Is one the cause of the other? Often not. Learn the four usual explanations, a mistake that even doctors made, and why your success rate can jump while nothing has improved.",
     "slug": "correlation-vs-causation",
     "publishedAt": "2026-10-24T14:57:49.837Z",
-    "updatedAt": "2026-10-24T14:57:52Z",
+    "updatedAt": "2026-12-22T00:00:00Z",
     "category": "Math & Statistics",
     "categorySlug": "foundations-math-statistics",
     "layer": "foundations",
     "tags": [],
     "keywords": [
-      "상관관계",
-      "인과관계",
-      "상관과 인과",
-      "교란 변수",
-      "역인과",
-      "무작위 배정",
-      "A/B 테스트",
-      "AI 효과 검증"
+      "correlation vs causation",
+      "correlation does not imply causation",
+      "correlation causation examples",
+      "confounding variable",
+      "reverse causation",
+      "randomized trial",
+      "does AI improve productivity"
     ],
     "thumbnail": {
       "_type": "image",
-      "alt": "어두운 서재의 책상 위 유리 덮개 안에 황동 톱니바퀴와 손잡이가 연결된 기계 장치를 배치해 상관관계와 인과관계를 표현한 DECHIVE Knowledge 개념 이미지",
-      "caption": "함께 움직이는 관찰과 원인으로 연결된 구조를 구분하는 주제를 표현한 DECHIVE 자체 제작 개념 이미지입니다.",
+      "alt": "A brass machine with two groups of gear wheels and one big wheel stands under a glass dome on a shining desk",
+      "caption": "Here you can see what moves what. In data, you cannot. · DECHIVE",
       "asset": {
-        "_id": "febec6aad999c5fd558bf89b53f394c36acea510-1672x941",
-        "url": "/media/febec6aad999c5fd558bf89b53f394c36acea510-1672x941",
+        "_id": "c733aa4df1a3e3816e158dc61b2bbefe2138882e-1672x941",
+        "url": "/media/c733aa4df1a3e3816e158dc61b2bbefe2138882e-1672x941",
         "metadata": {
           "dimensions": {
             "width": 1672,
@@ -98008,63 +97752,70 @@
         }
       }
     },
-    "bodyText": "안녕하세요, DECHIVE입니다.\n\nAI에게 긴 질문을 보낸 사람일수록 답변에 만족하는 비율이 높았다고 해봅시다.\n\n그렇다면 질문을 길게 쓰면 답변 품질이 좋아진다고 말해도 될까요?\n\n길이 자체가 도움이 되었을 수도 있습니다. 하지만 AI에 익숙한 사람이 필요한 조건을 잘 적으면서 질문도 길어졌을 수 있습니다. 질문 길이와 함께 들어간 정보의 종류가 중요했을 수도 있습니다.\n\n두 값이 함께 움직였다는 관찰과, 하나를 바꿔 다른 결과를 만들 수 있다는 주장은 다릅니다. 이번 글에서는 상관관계와 인과관계의 차이를 살펴보겠습니다.\n\n한 문장으로 먼저 정리하면\n\n상관관계는 두 값이 함께 변하는 경향을, 인과관계는 한 요인을 바꾸었을 때 그 변화가 결과에 영향을 주는 관계를 뜻합니다.\n\n상관관계는 원인을 찾는 단서가 될 수 있습니다. 다만 그 관찰만으로 원인과 결과를 확정할 수는 없습니다. NIST도 산점도에서 관련성을 발견하는 것과 인과관계를 입증하는 것을 구분합니다.[1]\n\n함께 움직이는 데에는 여러 설명이 가능합니다\n\n어떤 자료에서 X가 클수록 Y도 큰 경향이 나타났다고 해봅시다. 같은 관찰을 설명하는 구조는 하나가 아닐 수 있습니다.\n\n첫째, X가 Y에 영향을 줄 수 있습니다. 추가한 참고 정보가 답변에 필요한 조건을 전달해 결과를 개선했을 가능성입니다.\n\n둘째, Y 쪽 변화가 X에 영향을 줄 수 있습니다. AI가 잘 도와준다고 느낀 사람이 이후에 더 자주, 더 자세히 질문할 수도 있습니다. 관찰된 관계를 해석할 때 원인과 결과의 방향이 반대일 가능성을 역인과라고 부릅니다.\n\n셋째, 다른 요인 Z가 둘 다에 영향을 줄 수 있습니다. 사용자의 숙련도가 높아서 질문에 필요한 조건을 더 잘 적고, 결과를 활용하는 능력도 높았을 수 있습니다.\n\n여기에 우연, 측정 방식, 자료 선택 과정 같은 다른 설명이 더해질 수도 있습니다. 아래 도식은 가능한 구조를 구분한 것으로, 실제 서비스에서 확인한 인과관계를 뜻하지 않습니다.\n\n교란 변수는 비교를 헷갈리게 만듭니다\n\nAI를 사용한 집단의 성과가 사용하지 않은 집단보다 높았다고 해봅시다. 그런데 AI를 사용한 쪽에 숙련자가 더 많았다면 어떨까요?\n\n성과 차이에 도구의 효과와 원래의 숙련도 차이가 함께 들어갈 수 있습니다. 이때 숙련도처럼 도구 사용 여부와 결과를 함께 설명해 인과 효과의 해석을 어렵게 하는 요인을 교란 변수라고 부를 수 있습니다.[2]\n\n그래서 ‘다른 요인도 영향을 줄 수 있다’는 생각만으로 끝내기보다, 두 집단이 처음부터 어떻게 달랐는지 살펴봐야 합니다.\n\n사용자 숙련도, 작업 난이도, 작업 시간, 사용한 모델 버전, 제공된 참고 자료 등이 비교에 영향을 줄 수 있습니다. 어떤 요인을 고려해야 하는지는 해당 상황의 구조에 따라 달라집니다.\n\n단순히 변수를 많이 기록하거나 통계 모델에 많이 넣는다고 자동으로 인과관계가 밝혀지는 것도 아닙니다. 무엇을 왜 비교하거나 조정하는지에 대한 근거가 필요합니다.\n\n도입 후 성공률이 올랐어도, 도입 효과로 단정할 수는 없습니다\n\n다음은 DECHIVE가 설명을 위해 만든 가상 예시입니다. 실제 도구를 측정한 결과가 아닙니다.\n\n어떤 팀이 AI 도구 도입 전후의 작업 성공률을 비교했습니다. 각 기간에 작업 100건을 평가했고, 쉬운 작업의 성공률은 90%, 어려운 작업의 성공률은 40%로 같다고 놓겠습니다.\n\n달라진 것은 작업의 구성입니다.\n\n전체 성공률은 60%에서 80%로, 20%포인트 올랐습니다.\n\n하지만 쉬운 작업은 전후 모두 90%, 어려운 작업은 전후 모두 40%였습니다. 이 예시의 전체 상승은 성공하기 쉬운 작업의 비중이 40%에서 80%로 늘어난 것으로 설명됩니다.\n\n따라서 이 합계만 보고 “AI 도입이 성공률을 20%포인트 높였다”고 말할 수는 없습니다.\n\n현실에서 이런 표가 나왔다고 해서 곧바로 “AI 효과는 0이다”라고 결론 내리는 것도 조심해야 합니다. 더 세부적인 조건이 다르거나 표본 변동이 있을 수 있습니다.\n\n이 예시의 핵심은 합계의 전후 차이만으로 도입 효과를 식별할 수 없다는 것입니다. 어제 살펴본 표본 구성의 문제는 원인을 판단할 때도 이어집니다.\n\n인과관계는 ‘바꾸지 않았더라면’과의 비교를 요구합니다\n\n도입 후 결과만 보는 대신 다음 질문을 생각해볼 수 있습니다.\n\n“같은 시기에 비슷한 작업을 AI 없이 처리했다면 결과가 어땠을까?”\n\n우리가 알고 싶은 효과는 AI를 쓴 결과와, 비교 가능한 조건에서 쓰지 않았을 때의 결과 차이입니다. 그런데 동일한 작업의 동일한 순간을 두 방식으로 동시에 관찰하기는 어렵습니다.\n\n그래서 인과 효과를 알아보려면 비교 대상을 설계해야 합니다. 시간만 지나도 사용자가 익숙해지거나 작업 종류와 운영 방식이 바뀔 수 있으므로, 이전 기간이 언제나 적절한 비교 대상은 아닙니다.\n\n무작위 배정은 비교를 어떻게 도와줄까요?\n\n가능한 방법 중 하나는 적격한 사용자나 작업을 AI 사용 집단과 비교 집단에 무작위로 배정하는 것입니다.\n\n누가 AI를 사용할지 스스로 고르게 하면 숙련도나 의욕 같은 차이가 섞일 수 있습니다. 무작위 배정은 이런 체계적인 차이를 줄이고, 알려진 요인과 알려지지 않은 요인이 집단 사이에 평균적으로 균형을 이루도록 돕습니다.[2]\n\n하지만 한 번 나눴다고 두 집단의 모든 조건이 정확히 같아지는 것은 아닙니다. 우연한 불균형이 남을 수 있고, 배정 이후의 이탈이나 규칙 미준수도 해석에 영향을 줍니다.\n\nAI 도구의 효과를 비교한다면 다음을 미리 정할 수 있습니다.\n\n무엇을 바꿀지: 도구 사용 여부, 특정 기능, 프롬프트 방식 등\n\n무엇과 비교할지: 기존 방식 또는 다른 조건\n\n무엇을 측정할지: 같은 성공 기준, 시간, 수정 횟수 등\n\n무엇을 함께 기록할지: 난이도, 모델 버전, 실패·시간 초과 등\n\n어떤 단위로 배정할지: 사용자, 작업, 팀 등\n\n실험을 했다는 이름만으로 충분하지는 않습니다. 설계와 실행, 결과의 불확실성을 함께 확인해야 합니다.\n\n무작위 추출과 무작위 배정은 다른 역할을 합니다\n\n앞선 글에서 배운 표본 추출과 여기서 말하는 집단 배정을 구분하면 도움이 됩니다.\n\n특정 커뮤니티에서 모집한 사람들을 무작위로 두 집단에 나눌 수는 있습니다. 그 실험이 잘 설계되었더라도 결과를 모든 사용자에게 그대로 적용할 수 있는지는 별도의 질문입니다.\n\n반대로 전체에서 무작위로 조사 대상을 뽑았어도, 그 안에서 AI를 쓸지 말지 스스로 선택했다면 도구 사용 집단 사이의 교란이 남을 수 있습니다.\n\n실험을 못 하면 원인을 전혀 알 수 없을까요?\n\n반드시 그렇지는 않습니다. 관찰 자료에서도 적절한 연구 설계와 가정을 바탕으로 인과 효과를 추정하는 방법들이 있습니다.\n\n다만 함께 변했다는 기록만 읽는 것보다 더 많은 근거가 필요합니다. 원인이 결과보다 앞섰는지, 비교 집단은 타당한지, 다른 설명을 어느 정도 배제했는지, 어떤 가정에 결론이 기대고 있는지 밝혀야 합니다.\n\n이번 글에서는 특정 기법까지 다루지 않습니다. 상관만으로 인과를 단정하지 말라는 말은 원인을 영원히 알 수 없다는 뜻이 아니라, 그 주장에 맞는 비교와 근거를 요구한다는 뜻입니다.\n\n상관계수도 원인 점수는 아닙니다\n\n두 수치의 관계를 요약할 때 피어슨 상관계수 r을 사용할 수 있습니다. 두 변수에 변동이 있어 계수가 정의되는 경우, 값은 −1에서 1 사이이며 직선적인 관련성의 방향과 정도를 나타냅니다.[3]\n\n1에 가까움: 함께 커지는 직선적 경향이 강함\n\n−1에 가까움: 하나가 커질 때 다른 하나가 작아지는 직선적 경향이 강함\n\n0에 가까움: 직선적 관련성이 약함\n\nr=0.9는 원인일 확률이 90%라는 뜻이 아닙니다. 인과 방향을 알려주는 숫자도 아닙니다.\n\n또 r=0이라고 두 변수 사이에 아무 관계도 없다고 말할 수는 없습니다. 곡선 형태의 관계는 직선적 상관계수가 작거나 0이어도 나타날 수 있습니다. 이상값 하나가 상관계수를 크게 바꿀 수도 있으므로 산점도와 자료의 조건을 함께 봐야 합니다.[3]\n\n흔한 오해\n\n“상관관계는 의미가 없다.” 예측과 탐색에 유용한 단서가 될 수 있습니다. 다만 원인을 확정하는 역할과 구분해야 합니다.\n\n“도입 뒤 좋아졌으니 도입 때문에 좋아진 것이다.” 시간에 따라 함께 바뀐 작업 구성과 환경도 확인해야 합니다.\n\n“상관이 아주 강하면 원인이라고 봐도 된다.” 강한 관련성에도 공통 원인, 역인과, 자료 선택 같은 다른 설명이 있을 수 있습니다.\n\n“A/B 테스트라는 이름이면 인과관계가 입증된다.” 실제 배정 방식, 비교 조건, 이탈과 측정 기준을 확인해야 합니다.\n\n“인과관계를 확인하면 모든 사람에게 효과가 있다.” 어떤 대상과 조건에서 확인한 효과인지 구분해야 합니다. 평균 효과와 개인별 결과도 같지 않을 수 있습니다.\n\n그래서 무엇을 기억해야 할까요?\n\n함께 움직이는 패턴을 발견하는 것과, 한 요인을 바꿔 다른 결과를 만들 수 있음을 확인하는 것은 다른 단계입니다.\n\nAI 도입 뒤 성공률이 올라도, 작업 구성이 쉬운 쪽으로 바뀌었다면 합계 상승을 도구의 효과라고 단정할 수 없습니다. 관찰한 차이를 설명할 다른 가능성과 비교 조건을 살펴봐야 합니다.\n\n‘같이 달라졌다’에서 멈추지 말고, ‘그 요인을 바꾸지 않았어도 같은 변화가 생겼을까?’를 물어보세요.\n\nAI의 효과를 검증할 때도 성과 숫자만큼 중요한 것은 비교의 설계입니다. 무엇을 관찰했고 무엇까지 원인으로 말할 수 있는지 나누면, 좋아 보이는 결과를 더 정확하게 읽을 수 있습니다.\n\n확인한 자료\n\nNIST — Scatter Plot: 관련성 탐색과 인과 해석의 구분.\n\nPenn State STAT 100 — Characteristics of Good Sample Surveys and Comparative Studies: 교란 변수와 무작위 비교 실험.\n\nUC Berkeley — Correlation and Association: 피어슨 상관계수의 의미, 비선형 관계와 이상값의 영향.\n\n작업 구성과 성공률은 설명용 가상 예시입니다. 실제 AI 도구의 효과나 측정 결과를 나타내지 않습니다. 질문 살펴보는 관계 질문이 긴 사람일수록 만족도가 높은가? 관찰된 관련성 다른 조건을 적절히 비교했을 때, 질문을 길게 만드는 것이 만족도를 높이는가? 길이 변화의 인과 효과 작업 유형 도입 전 작업 수 도입 전 성공 수 도입 후 작업 수 도입 후 성공 수 쉬운 작업 40건 36건 80건 72건 어려운 작업 60건 24건 20건 8건 전체 100건 60건 100건 80건 구분 무엇을 정하는가? 주로 돕는 판단 무작위 추출 누구를 조사에 포함할 것인가 결과를 어떤 전체에 적용할 수 있는가 무작위 배정 참여자를 어떤 비교 조건에 넣을 것인가 조건의 변화가 결과에 영향을 주었는가",
+    "bodyText": "Correlation means that two things change together.\n\nCausation means that one thing makes the other one happen.\n\nThe first one is easy to see in a table. The second one is not in the table. You have to prove it.\n\nDoes ice cream cause sunburn?\n\nIn months when people eat more ice cream, more people have sunburn. This is true. So should we forbid ice cream?\n\nOf course not. The sun is behind both. Experts call such a hidden third thing a confounding variable.\n\nWith ice cream, everybody laughs. With \"people who drink wine live longer\", we suddenly believe it.\n\nWhat are the four explanations?\n\nIf A and B rise together, there are four possibilities. Go through all of them:\n\nA causes B. This is what we want to believe.\n\nB causes A. The other way round. \"People with an umbrella get wet more often.\"\n\nSomething else causes both. The sun.\n\nLuck. If you compare thousands of things, some will always fit. One website collects such funny pairs.[1]\n\nDo experts also make this mistake?\n\nYes, and it can be serious.\n\nFor a long time, doctors thought that hormones after the menopause protect women from heart disease. Then a large study in the United States, the Women's Health Initiative, tested it properly. The result: the hormones did not prevent heart disease, \"as was once thought\".[2]\n\nHow can such a mistake happen? Women who took hormones may have been different from the start, for example with more money or more visits to the doctor. Then you compare not only the hormones, but two different lives.\n\nCan my number rise while nothing improves?\n\nYes. This one happens in many offices.\n\nA team starts to use an AI tool. Before, 60% of the tasks went well. Now it is 80%. The boss is happy. But look inside:\n\nEasy tasks: still 90%. Difficult tasks: still 40%. Nothing has improved. The team simply had more easy tasks.\n\nSo if a total changes, always look at the parts.\n\nHow can I find the real cause?\n\nThe best question is: \"What would have happened without it?\" You cannot live the same week twice. But you can come near.\n\nLet luck decide. Throw a coin for each person or task: heads uses AI, tails does not. Now the two groups are similar on average: the same number of clever people, lazy people and Mondays. If there is still a clear difference at the end, it probably comes from the AI.\n\nThis is called a randomized experiment. In companies, people say A/B test. In medicine, it is the reason why new drugs are tested in this way.\n\nAnd if I cannot throw a coin? Nobody can order people to smoke for 30 years. Then you need many different clues:\n\nDid the cause come before the effect?\n\nDoes more of it have a stronger effect?\n\nDo we know how it works?\n\nDo others find the same in other countries?\n\nNo single calculation can prove a cause. The American institute NIST says it clearly: such a proof is beyond statistics alone.[3]\n\nWhat does this have to do with AI?\n\nMost AI learns only what goes together. It does not ask why. This is fine if you only want to guess: if many people carry umbrellas, it probably rains.\n\nBut it is dangerous if you want to change something. Taking away the umbrellas does not stop the rain.\n\nSo be careful if you ask a chatbot: \"Here is my table. Why did sales go up?\" It will always find a nice story. Ask instead: \"Give me four different explanations, and tell me how I can test each one.\"\n\nHow do I read the news?\n\nLook for small words. \"Is linked to\", \"is associated with\" and \"people who ... more often\" only mean that two things go together. \"Causes\", \"protects\" and \"makes\" are much stronger. Often the study uses the first kind, and the headline the second.\n\nThen ask: \"Who was compared with whom?\" And then the size: 20% more, or 8 people in 10,000?\n\nSo is correlation useless?\n\nNo! It is a very good reason to look closer. Many great discoveries began with \"these two go together, how strange\". It is only not the end of the work.\n\nAlso useful: how to see if a result is only luck.\n\nSources checked\n\nTyler Vigen, Spurious correlations\n\nU.S. National Heart, Lung, and Blood Institute, Women's Health Initiative\n\nNIST, Scatter plot\n\nPenn State, Sample surveys and comparative studies\n\nAll sources were checked on December 22, 2026. The team and its tasks are invented. This is not medical advice: talk to a doctor about hormones. | Before After Easy tasks 36 of 40 (**90%**) 72 of 80 (**90%**) Difficult tasks 24 of 60 (**40%**) 8 of 20 (**40%**) **All** **60 of 100** **80 of 100**",
     "body": [
       {
         "_type": "block",
-        "_key": "b1",
+        "_key": "b4",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s0",
+            "marks": ["strong"],
+            "text": "Correlation"
+          },
+          {
+            "_type": "span",
+            "_key": "s1",
             "marks": [],
-            "text": "안녕하세요, DECHIVE입니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+            "text": " means that two things change "
+          },
           {
             "_type": "span",
             "_key": "s2",
-            "marks": [],
-            "text": "AI에게 긴 질문을 보낸 사람일수록 답변에 만족하는 비율이 높았다고 해봅시다."
-          }
-        ]
+            "marks": ["strong"],
+            "text": "together"
+          },
+          { "_type": "span", "_key": "s3", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
-        "_key": "b5",
+        "_key": "b9",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s4",
-            "marks": [],
-            "text": "그렇다면 질문을 길게 쓰면 답변 품질이 좋아진다고 말해도 될까요?"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b7",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+            "_key": "s5",
+            "marks": ["strong"],
+            "text": "Causation"
+          },
           {
             "_type": "span",
             "_key": "s6",
             "marks": [],
-            "text": "길이 자체가 도움이 되었을 수도 있습니다. 하지만 AI에 익숙한 사람이 필요한 조건을 잘 적으면서 질문도 길어졌을 수 있습니다. 질문 길이와 함께 들어간 정보의 종류가 중요했을 수도 있습니다."
+            "text": " means that one thing "
+          },
+          {
+            "_type": "span",
+            "_key": "s7",
+            "marks": ["strong"],
+            "text": "makes"
+          },
+          {
+            "_type": "span",
+            "_key": "s8",
+            "marks": [],
+            "text": " the other one happen."
           }
-        ]
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
@@ -98074,21 +97825,9 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s8",
-            "marks": [],
-            "text": "두 값이 함께 움직였다는 관찰과, 하나를 바꿔 다른 결과를 만들 수 있다는 주장은 다릅니다. 이번 글에서는 "
-          },
-          {
-            "_type": "span",
-            "_key": "s9",
-            "marks": ["strong"],
-            "text": "상관관계와 인과관계의 차이"
-          },
-          {
-            "_type": "span",
             "_key": "sa",
             "marks": [],
-            "text": "를 살펴보겠습니다."
+            "text": "The first one is easy to see in a table. The second one is not in the table. You have to prove it."
           }
         ]
       },
@@ -98102,88 +97841,94 @@
             "_type": "span",
             "_key": "sc",
             "marks": [],
-            "text": "한 문장으로 먼저 정리하면"
+            "text": "Does ice cream cause sunburn?"
           }
         ]
       },
       {
         "_type": "block",
         "_key": "bf",
-        "style": "blockquote",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "se",
             "marks": [],
-            "text": "상관관계는 두 값이 함께 변하는 경향을, 인과관계는 한 요인을 바꾸었을 때 그 변화가 결과에 영향을 주는 관계를 뜻합니다."
+            "text": "In months when people eat more ice cream, more people have sunburn. This is true. So should we forbid ice cream?"
           }
         ]
       },
       {
-        "_type": "table",
-        "_key": "tj",
-        "caption": "관찰된 관련성과 인과 효과의 질문",
-        "rows": [
-          {
-            "_type": "tableRow",
-            "_key": "rg",
-            "cells": ["질문", "살펴보는 관계"]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "rh",
-            "cells": ["질문이 긴 사람일수록 만족도가 높은가?", "관찰된 관련성"]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "ri",
-            "cells": [
-              "다른 조건을 적절히 비교했을 때, 질문을 길게 만드는 것이 만족도를 높이는가?",
-              "길이 변화의 인과 효과"
-            ]
+        "_type": "bodyImage",
+        "_key": "ig",
+        "alt": "Diagram: hot sunny days lead to more ice cream and also to more sunburn; there is no cause between the two",
+        "caption": "The answer stands above both. · DECHIVE",
+        "asset": {
+          "_id": "31c114939a762e5ab9d86380616f8dd062196218-1672x941",
+          "url": "/media/31c114939a762e5ab9d86380616f8dd062196218-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
           }
-        ]
+        }
       },
       {
         "_type": "block",
-        "_key": "bl",
+        "_key": "bm",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "sk",
+            "_key": "sh",
             "marks": [],
-            "text": "상관관계는 원인을 찾는 단서가 될 수 있습니다. 다만 그 관찰만으로 원인과 결과를 확정할 수는 없습니다. NIST도 산점도에서 관련성을 발견하는 것과 인과관계를 입증하는 것을 구분합니다.[1]"
+            "text": "Of course not. The "
+          },
+          { "_type": "span", "_key": "si", "marks": ["strong"], "text": "sun" },
+          {
+            "_type": "span",
+            "_key": "sj",
+            "marks": [],
+            "text": " is behind both. Experts call such a hidden third thing a "
+          },
+          {
+            "_type": "span",
+            "_key": "sk",
+            "marks": ["em"],
+            "text": "confounding variable"
+          },
+          { "_type": "span", "_key": "sl", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bo",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sn",
+            "marks": [],
+            "text": "With ice cream, everybody laughs. With \"people who drink wine live longer\", we suddenly believe it."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "bn",
+        "_key": "bq",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "sm",
+            "_key": "sp",
             "marks": [],
-            "text": "함께 움직이는 데에는 여러 설명이 가능합니다"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bp",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "so",
-            "marks": [],
-            "text": "어떤 자료에서 X가 클수록 Y도 큰 경향이 나타났다고 해봅시다. 같은 관찰을 설명하는 구조는 하나가 아닐 수 있습니다."
+            "text": "What are the four explanations?"
           }
         ]
       },
@@ -98195,15 +97940,9 @@
         "children": [
           {
             "_type": "span",
-            "_key": "sq",
-            "marks": ["strong"],
-            "text": "첫째, X가 Y에 영향을 줄 수 있습니다."
-          },
-          {
-            "_type": "span",
             "_key": "sr",
             "marks": [],
-            "text": " 추가한 참고 정보가 답변에 필요한 조건을 전달해 결과를 개선했을 가능성입니다."
+            "text": "If A and B rise together, there are four possibilities. Go through all of them:"
           }
         ]
       },
@@ -98217,15 +97956,17 @@
             "_type": "span",
             "_key": "st",
             "marks": ["strong"],
-            "text": "둘째, Y 쪽 변화가 X에 영향을 줄 수 있습니다."
+            "text": "A causes B."
           },
           {
             "_type": "span",
             "_key": "su",
             "marks": [],
-            "text": " AI가 잘 도와준다고 느낀 사람이 이후에 더 자주, 더 자세히 질문할 수도 있습니다. 관찰된 관계를 해석할 때 원인과 결과의 방향이 반대일 가능성을 역인과라고 부릅니다."
+            "text": " This is what we want to believe."
           }
-        ]
+        ],
+        "listItem": "number",
+        "level": 1
       },
       {
         "_type": "block",
@@ -98237,309 +97978,269 @@
             "_type": "span",
             "_key": "sw",
             "marks": ["strong"],
-            "text": "셋째, 다른 요인 Z가 둘 다에 영향을 줄 수 있습니다."
+            "text": "B causes A."
           },
           {
             "_type": "span",
             "_key": "sx",
             "marks": [],
-            "text": " 사용자의 숙련도가 높아서 질문에 필요한 조건을 더 잘 적고, 결과를 활용하는 능력도 높았을 수 있습니다."
+            "text": " The other way round. \"People with an umbrella get wet more often.\""
           }
-        ]
+        ],
+        "listItem": "number",
+        "level": 1
       },
       {
         "_type": "block",
-        "_key": "b10",
+        "_key": "b11",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "sz",
-            "marks": [],
-            "text": "여기에 우연, 측정 방식, 자료 선택 과정 같은 다른 설명이 더해질 수도 있습니다. 아래 도식은 가능한 구조를 구분한 것으로, 실제 서비스에서 확인한 인과관계를 뜻하지 않습니다."
-          }
-        ]
-      },
-      {
-        "_type": "bodyImage",
-        "_key": "i11",
-        "alt": "X가 Y에 영향을 주는 경우, Y가 X에 영향을 주는 경우, 공통 요인 Z가 둘 다에 영향을 주는 경우를 비교한 세 가지 가설 도식",
-        "caption": "같은 관련성에도 여러 설명이 가능합니다. 화살표는 검토할 가설이며 확인된 인과관계가 아닙니다. · DECHIVE",
-        "asset": {
-          "_id": "19317dcaada576c7e4f3ec181753d274cb53229e-1672x941",
-          "url": "/media/19317dcaada576c7e4f3ec181753d274cb53229e-1672x941",
-          "metadata": {
-            "dimensions": {
-              "width": 1672,
-              "height": 941,
-              "aspectRatio": 1.7768331562167907
-            }
-          }
-        }
+            "marks": ["strong"],
+            "text": "Something else causes both."
+          },
+          { "_type": "span", "_key": "s10", "marks": [], "text": " The sun." }
+        ],
+        "listItem": "number",
+        "level": 1
       },
       {
         "_type": "block",
-        "_key": "b13",
-        "style": "h2",
-        "markDefs": [],
+        "_key": "b16",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l14",
+            "_type": "link",
+            "href": "https://www.tylervigen.com/spurious-correlations",
+            "openInNewTab": true
+          }
+        ],
         "children": [
           {
             "_type": "span",
             "_key": "s12",
-            "marks": [],
-            "text": "교란 변수는 비교를 헷갈리게 만듭니다"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b15",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s14",
-            "marks": [],
-            "text": "AI를 사용한 집단의 성과가 사용하지 않은 집단보다 높았다고 해봅시다. 그런데 AI를 사용한 쪽에 숙련자가 더 많았다면 어떨까요?"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b19",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s16",
-            "marks": [],
-            "text": "성과 차이에 도구의 효과와 원래의 숙련도 차이가 함께 들어갈 수 있습니다. 이때 숙련도처럼 도구 사용 여부와 결과를 함께 설명해 인과 효과의 해석을 어렵게 하는 요인을 "
-          },
-          {
-            "_type": "span",
-            "_key": "s17",
             "marks": ["strong"],
-            "text": "교란 변수"
+            "text": "Luck."
           },
           {
             "_type": "span",
-            "_key": "s18",
+            "_key": "s13",
             "marks": [],
-            "text": "라고 부를 수 있습니다.[2]"
-          }
-        ]
+            "text": " If you compare thousands of things, some will always fit. One website collects such funny pairs."
+          },
+          { "_type": "span", "_key": "s15", "marks": ["l14"], "text": "[1]" }
+        ],
+        "listItem": "number",
+        "level": 1
       },
       {
         "_type": "block",
-        "_key": "b1b",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1a",
-            "marks": [],
-            "text": "그래서 ‘다른 요인도 영향을 줄 수 있다’는 생각만으로 끝내기보다, 두 집단이 처음부터 어떻게 달랐는지 살펴봐야 합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1d",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1c",
-            "marks": [],
-            "text": "사용자 숙련도, 작업 난이도, 작업 시간, 사용한 모델 버전, 제공된 참고 자료 등이 비교에 영향을 줄 수 있습니다. 어떤 요인을 고려해야 하는지는 해당 상황의 구조에 따라 달라집니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1f",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1e",
-            "marks": [],
-            "text": "단순히 변수를 많이 기록하거나 통계 모델에 많이 넣는다고 자동으로 인과관계가 밝혀지는 것도 아닙니다. 무엇을 왜 비교하거나 조정하는지에 대한 근거가 필요합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1h",
+        "_key": "b18",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1g",
+            "_key": "s17",
             "marks": [],
-            "text": "도입 후 성공률이 올랐어도, 도입 효과로 단정할 수는 없습니다"
+            "text": "Do experts also make this mistake?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1l",
+        "_key": "b1a",
         "style": "normal",
         "markDefs": [],
         "children": [
-          { "_type": "span", "_key": "s1i", "marks": [], "text": "다음은 " },
           {
             "_type": "span",
-            "_key": "s1j",
-            "marks": ["strong"],
-            "text": "DECHIVE가 설명을 위해 만든 가상 예시"
+            "_key": "s19",
+            "marks": [],
+            "text": "Yes, and it can be serious."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1i",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1g",
+            "_type": "link",
+            "href": "https://www.nhlbi.nih.gov/science/womens-health-initiative-whi",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1b",
+            "marks": [],
+            "text": "For a long time, doctors thought that hormones after the menopause "
           },
           {
             "_type": "span",
-            "_key": "s1k",
+            "_key": "s1c",
+            "marks": ["strong"],
+            "text": "protect women from heart disease"
+          },
+          {
+            "_type": "span",
+            "_key": "s1d",
             "marks": [],
-            "text": "입니다. 실제 도구를 측정한 결과가 아닙니다."
-          }
+            "text": ". Then a large study in the United States, the Women's Health Initiative, tested it properly. The result: the hormones did "
+          },
+          {
+            "_type": "span",
+            "_key": "s1e",
+            "marks": ["strong"],
+            "text": "not"
+          },
+          {
+            "_type": "span",
+            "_key": "s1f",
+            "marks": [],
+            "text": " prevent heart disease, \"as was once thought\"."
+          },
+          { "_type": "span", "_key": "s1h", "marks": ["l1g"], "text": "[2]" }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1n",
+        "_key": "b1k",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1m",
+            "_key": "s1j",
             "marks": [],
-            "text": "어떤 팀이 AI 도구 도입 전후의 작업 성공률을 비교했습니다. 각 기간에 작업 100건을 평가했고, 쉬운 작업의 성공률은 90%, 어려운 작업의 성공률은 40%로 같다고 놓겠습니다."
+            "text": "How can such a mistake happen? Women who took hormones may have been different from the start, for example with more money or more visits to the doctor. Then you compare not only the hormones, but two different lives."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1p",
+        "_key": "b1m",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1l",
+            "marks": [],
+            "text": "Can my number rise while nothing improves?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1o",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1o",
+            "_key": "s1n",
             "marks": [],
-            "text": "달라진 것은 작업의 구성입니다."
+            "text": "Yes. This one happens in many offices."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1u",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1p",
+            "marks": [],
+            "text": "A team starts to use an AI tool. Before, "
+          },
+          {
+            "_type": "span",
+            "_key": "s1q",
+            "marks": ["strong"],
+            "text": "60%"
+          },
+          {
+            "_type": "span",
+            "_key": "s1r",
+            "marks": [],
+            "text": " of the tasks went well. Now it is "
+          },
+          {
+            "_type": "span",
+            "_key": "s1s",
+            "marks": ["strong"],
+            "text": "80%"
+          },
+          {
+            "_type": "span",
+            "_key": "s1t",
+            "marks": [],
+            "text": ". The boss is happy. But look inside:"
           }
         ]
       },
       {
         "_type": "table",
-        "_key": "t1u",
-        "caption": "작업 구성에 따른 도입 전후 성공 수",
+        "_key": "t1z",
         "rows": [
           {
             "_type": "tableRow",
-            "_key": "r1q",
+            "_key": "r1v",
+            "cells": ["| Before", "After"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1w",
+            "cells": ["Easy tasks", "36 of 40 (**90%**)", "72 of 80 (**90%**)"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1x",
             "cells": [
-              "작업 유형",
-              "도입 전 작업 수",
-              "도입 전 성공 수",
-              "도입 후 작업 수",
-              "도입 후 성공 수"
+              "Difficult tasks",
+              "24 of 60 (**40%**)",
+              "8 of 20 (**40%**)"
             ]
           },
           {
             "_type": "tableRow",
-            "_key": "r1r",
-            "cells": ["쉬운 작업", "40건", "36건", "80건", "72건"]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r1s",
-            "cells": ["어려운 작업", "60건", "24건", "20건", "8건"]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r1t",
-            "cells": ["전체", "100건", "60건", "100건", "80건"]
+            "_key": "r1y",
+            "cells": ["**All**", "**60 of 100**", "**80 of 100**"]
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1y",
+        "_key": "b23",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1v",
+            "_key": "s20",
             "marks": [],
-            "text": "전체 성공률은 "
+            "text": "Easy tasks: still 90%. Difficult tasks: still 40%. Nothing has improved. The team simply had "
           },
-          {
-            "_type": "span",
-            "_key": "s1w",
-            "marks": ["strong"],
-            "text": "60%에서 80%로, 20%포인트"
-          },
-          {
-            "_type": "span",
-            "_key": "s1x",
-            "marks": [],
-            "text": " 올랐습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b20",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1z",
-            "marks": [],
-            "text": "하지만 쉬운 작업은 전후 모두 90%, 어려운 작업은 전후 모두 40%였습니다. 이 예시의 전체 상승은 성공하기 쉬운 작업의 비중이 40%에서 80%로 늘어난 것으로 설명됩니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b22",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
           {
             "_type": "span",
             "_key": "s21",
-            "marks": [],
-            "text": "따라서 이 합계만 보고 “AI 도입이 성공률을 20%포인트 높였다”고 말할 수는 없습니다."
-          }
+            "marks": ["strong"],
+            "text": "more easy tasks"
+          },
+          { "_type": "span", "_key": "s22", "marks": [], "text": "." }
         ]
-      },
-      {
-        "_type": "bodyImage",
-        "_key": "i23",
-        "alt": "쉬운 작업 성공률 90%·어려운 작업 40%는 같지만 쉬운 작업 비중이 40%에서 80%로 늘어 전체 성공률이 60%에서 80%가 되는 가상 예시",
-        "caption": "유형별 성공률이 같아도 작업 구성이 달라지면 전체 성공률은 오를 수 있습니다. 수치는 설명용 가상 예시입니다. · DECHIVE",
-        "asset": {
-          "_id": "d74d5f4394e5bdcad7db2a02030924e3e4205edb-1672x941",
-          "url": "/media/d74d5f4394e5bdcad7db2a02030924e3e4205edb-1672x941",
-          "metadata": {
-            "dimensions": {
-              "width": 1672,
-              "height": 941,
-              "aspectRatio": 1.7768331562167907
-            }
-          }
-        }
       },
       {
         "_type": "block",
@@ -98551,117 +98252,105 @@
             "_type": "span",
             "_key": "s24",
             "marks": [],
-            "text": "현실에서 이런 표가 나왔다고 해서 곧바로 “AI 효과는 0이다”라고 결론 내리는 것도 조심해야 합니다. 더 세부적인 조건이 다르거나 표본 변동이 있을 수 있습니다."
+            "text": "So if a total changes, always look at the parts."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b29",
-        "style": "normal",
+        "_key": "b27",
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s26",
             "marks": [],
-            "text": "이 예시의 핵심은 "
-          },
-          {
-            "_type": "span",
-            "_key": "s27",
-            "marks": ["strong"],
-            "text": "합계의 전후 차이만으로 도입 효과를 식별할 수 없다는 것"
-          },
-          {
-            "_type": "span",
-            "_key": "s28",
-            "marks": [],
-            "text": "입니다. 어제 살펴본 표본 구성의 문제는 원인을 판단할 때도 이어집니다."
+            "text": "How can I find the real cause?"
           }
         ]
       },
       {
         "_type": "block",
         "_key": "b2b",
-        "style": "h2",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
+            "_key": "s28",
+            "marks": [],
+            "text": "The best question is: "
+          },
+          {
+            "_type": "span",
+            "_key": "s29",
+            "marks": ["strong"],
+            "text": "\"What would have happened without it?\""
+          },
+          {
+            "_type": "span",
             "_key": "s2a",
             "marks": [],
-            "text": "인과관계는 ‘바꾸지 않았더라면’과의 비교를 요구합니다"
+            "text": " You cannot live the same week twice. But you can come near."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b2d",
+        "_key": "b2e",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s2c",
+            "marks": ["strong"],
+            "text": "Let luck decide."
+          },
+          {
+            "_type": "span",
+            "_key": "s2d",
             "marks": [],
-            "text": "도입 후 결과만 보는 대신 다음 질문을 생각해볼 수 있습니다."
+            "text": " Throw a coin for each person or task: heads uses AI, tails does not. Now the two groups are similar on average: the same number of clever people, lazy people and Mondays. If there is still a clear difference at the end, it probably comes from the AI."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b2f",
+        "_key": "b2k",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s2e",
-            "marks": ["strong"],
-            "text": "“같은 시기에 비슷한 작업을 AI 없이 처리했다면 결과가 어땠을까?”"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2h",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+            "_key": "s2f",
+            "marks": [],
+            "text": "This is called a "
+          },
           {
             "_type": "span",
             "_key": "s2g",
+            "marks": ["em"],
+            "text": "randomized experiment"
+          },
+          {
+            "_type": "span",
+            "_key": "s2h",
             "marks": [],
-            "text": "우리가 알고 싶은 효과는 AI를 쓴 결과와, 비교 가능한 조건에서 쓰지 않았을 때의 결과 차이입니다. 그런데 동일한 작업의 동일한 순간을 두 방식으로 동시에 관찰하기는 어렵습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2j",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+            "text": ". In companies, people say "
+          },
           {
             "_type": "span",
             "_key": "s2i",
-            "marks": [],
-            "text": "그래서 인과 효과를 알아보려면 비교 대상을 설계해야 합니다. 시간만 지나도 사용자가 익숙해지거나 작업 종류와 운영 방식이 바뀔 수 있으므로, 이전 기간이 언제나 적절한 비교 대상은 아닙니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2l",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
+            "marks": ["em"],
+            "text": "A/B test"
+          },
           {
             "_type": "span",
-            "_key": "s2k",
+            "_key": "s2j",
             "marks": [],
-            "text": "무작위 배정은 비교를 어떻게 도와줄까요?"
+            "text": ". In medicine, it is the reason why new drugs are tested in this way."
           }
         ]
       },
@@ -98673,23 +98362,15 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s2m",
-            "marks": [],
-            "text": "가능한 방법 중 하나는 적격한 사용자나 작업을 AI 사용 집단과 비교 집단에 무작위로 배정하는 것입니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2p",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+            "_key": "s2l",
+            "marks": ["strong"],
+            "text": "And if I cannot throw a coin?"
+          },
           {
             "_type": "span",
-            "_key": "s2o",
+            "_key": "s2m",
             "marks": [],
-            "text": "누가 AI를 사용할지 스스로 고르게 하면 숙련도나 의욕 같은 차이가 섞일 수 있습니다. 무작위 배정은 이런 체계적인 차이를 줄이고, 알려진 요인과 알려지지 않은 요인이 집단 사이에 평균적으로 균형을 이루도록 돕습니다.[2]"
+            "text": " Nobody can order people to smoke for 30 years. Then you need many different clues:"
           }
         ]
       },
@@ -98701,37 +98382,21 @@
         "children": [
           {
             "_type": "span",
+            "_key": "s2o",
+            "marks": [],
+            "text": "Did the cause come "
+          },
+          {
+            "_type": "span",
+            "_key": "s2p",
+            "marks": ["strong"],
+            "text": "before"
+          },
+          {
+            "_type": "span",
             "_key": "s2q",
             "marks": [],
-            "text": "하지만 한 번 나눴다고 두 집단의 모든 조건이 정확히 같아지는 것은 아닙니다. 우연한 불균형이 남을 수 있고, 배정 이후의 이탈이나 규칙 미준수도 해석에 영향을 줍니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2t",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2s",
-            "marks": [],
-            "text": "AI 도구의 효과를 비교한다면 다음을 미리 정할 수 있습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2v",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2u",
-            "marks": [],
-            "text": "무엇을 바꿀지: 도구 사용 여부, 특정 기능, 프롬프트 방식 등"
+            "text": " the effect?"
           }
         ],
         "listItem": "bullet",
@@ -98739,15 +98404,22 @@
       },
       {
         "_type": "block",
-        "_key": "b2x",
+        "_key": "b2v",
         "style": "normal",
         "markDefs": [],
         "children": [
+          { "_type": "span", "_key": "s2s", "marks": [], "text": "Does " },
           {
             "_type": "span",
-            "_key": "s2w",
+            "_key": "s2t",
+            "marks": ["strong"],
+            "text": "more"
+          },
+          {
+            "_type": "span",
+            "_key": "s2u",
             "marks": [],
-            "text": "무엇과 비교할지: 기존 방식 또는 다른 조건"
+            "text": " of it have a stronger effect?"
           }
         ],
         "listItem": "bullet",
@@ -98761,10 +98433,17 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s2y",
+            "_key": "s2w",
             "marks": [],
-            "text": "무엇을 측정할지: 같은 성공 기준, 시간, 수정 횟수 등"
-          }
+            "text": "Do we know "
+          },
+          {
+            "_type": "span",
+            "_key": "s2x",
+            "marks": ["strong"],
+            "text": "how"
+          },
+          { "_type": "span", "_key": "s2y", "marks": [], "text": " it works?" }
         ],
         "listItem": "bullet",
         "level": 1
@@ -98779,23 +98458,7 @@
             "_type": "span",
             "_key": "s30",
             "marks": [],
-            "text": "무엇을 함께 기록할지: 난이도, 모델 버전, 실패·시간 초과 등"
-          }
-        ],
-        "listItem": "bullet",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b33",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s32",
-            "marks": [],
-            "text": "어떤 단위로 배정할지: 사용자, 작업, 팀 등"
+            "text": "Do others find the same in other countries?"
           }
         ],
         "listItem": "bullet",
@@ -98805,14 +98468,22 @@
         "_type": "block",
         "_key": "b35",
         "style": "normal",
-        "markDefs": [],
+        "markDefs": [
+          {
+            "_key": "l33",
+            "_type": "link",
+            "href": "https://www.itl.nist.gov/div898/handbook/eda/section3/scatterp.htm",
+            "openInNewTab": true
+          }
+        ],
         "children": [
           {
             "_type": "span",
-            "_key": "s34",
+            "_key": "s32",
             "marks": [],
-            "text": "실험을 했다는 이름만으로 충분하지는 않습니다. 설계와 실행, 결과의 불확실성을 함께 확인해야 합니다."
-          }
+            "text": "No single calculation can prove a cause. The American institute NIST says it clearly: such a proof is beyond statistics alone."
+          },
+          { "_type": "span", "_key": "s34", "marks": ["l33"], "text": "[3]" }
         ]
       },
       {
@@ -98825,13 +98496,13 @@
             "_type": "span",
             "_key": "s36",
             "marks": [],
-            "text": "무작위 추출과 무작위 배정은 다른 역할을 합니다"
+            "text": "What does this have to do with AI?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b39",
+        "_key": "b3b",
         "style": "normal",
         "markDefs": [],
         "children": [
@@ -98839,37 +98510,19 @@
             "_type": "span",
             "_key": "s38",
             "marks": [],
-            "text": "앞선 글에서 배운 표본 추출과 여기서 말하는 집단 배정을 구분하면 도움이 됩니다."
-          }
-        ]
-      },
-      {
-        "_type": "table",
-        "_key": "t3d",
-        "caption": "무작위 추출과 무작위 배정의 역할",
-        "rows": [
-          {
-            "_type": "tableRow",
-            "_key": "r3a",
-            "cells": ["구분", "무엇을 정하는가?", "주로 돕는 판단"]
+            "text": "Most AI learns only "
           },
           {
-            "_type": "tableRow",
-            "_key": "r3b",
-            "cells": [
-              "무작위 추출",
-              "누구를 조사에 포함할 것인가",
-              "결과를 어떤 전체에 적용할 수 있는가"
-            ]
+            "_type": "span",
+            "_key": "s39",
+            "marks": ["strong"],
+            "text": "what goes together"
           },
           {
-            "_type": "tableRow",
-            "_key": "r3c",
-            "cells": [
-              "무작위 배정",
-              "참여자를 어떤 비교 조건에 넣을 것인가",
-              "조건의 변화가 결과에 영향을 주었는가"
-            ]
+            "_type": "span",
+            "_key": "s3a",
+            "marks": [],
+            "text": ". It does not ask why. This is fine if you only want to guess: if many people carry umbrellas, it probably rains."
           }
         ]
       },
@@ -98881,15 +98534,27 @@
         "children": [
           {
             "_type": "span",
+            "_key": "s3c",
+            "marks": [],
+            "text": "But it is dangerous if you want to "
+          },
+          {
+            "_type": "span",
+            "_key": "s3d",
+            "marks": ["strong"],
+            "text": "change"
+          },
+          {
+            "_type": "span",
             "_key": "s3e",
             "marks": [],
-            "text": "특정 커뮤니티에서 모집한 사람들을 무작위로 두 집단에 나눌 수는 있습니다. 그 실험이 잘 설계되었더라도 결과를 모든 사용자에게 그대로 적용할 수 있는지는 별도의 질문입니다."
+            "text": " something. Taking away the umbrellas does not stop the rain."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b3h",
+        "_key": "b3i",
         "style": "normal",
         "markDefs": [],
         "children": [
@@ -98897,404 +98562,240 @@
             "_type": "span",
             "_key": "s3g",
             "marks": [],
-            "text": "반대로 전체에서 무작위로 조사 대상을 뽑았어도, 그 안에서 AI를 쓸지 말지 스스로 선택했다면 도구 사용 집단 사이의 교란이 남을 수 있습니다."
+            "text": "So be careful if you ask a chatbot: \"Here is my table. Why did sales go up?\" It will always find a nice story. Ask instead: "
+          },
+          {
+            "_type": "span",
+            "_key": "s3h",
+            "marks": ["em"],
+            "text": "\"Give me four different explanations, and tell me how I can test each one.\""
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b3j",
+        "_key": "b3k",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s3i",
+            "_key": "s3j",
             "marks": [],
-            "text": "실험을 못 하면 원인을 전혀 알 수 없을까요?"
+            "text": "How do I read the news?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b3l",
+        "_key": "b3y",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s3k",
+            "_key": "s3l",
             "marks": [],
-            "text": "반드시 그렇지는 않습니다. 관찰 자료에서도 적절한 연구 설계와 가정을 바탕으로 인과 효과를 추정하는 방법들이 있습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3n",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+            "text": "Look for small words. \"Is "
+          },
           {
             "_type": "span",
             "_key": "s3m",
+            "marks": ["strong"],
+            "text": "linked"
+          },
+          {
+            "_type": "span",
+            "_key": "s3n",
             "marks": [],
-            "text": "다만 함께 변했다는 기록만 읽는 것보다 더 많은 근거가 필요합니다. 원인이 결과보다 앞섰는지, 비교 집단은 타당한지, 다른 설명을 어느 정도 배제했는지, 어떤 가정에 결론이 기대고 있는지 밝혀야 합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3r",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+            "text": " to\", \"is "
+          },
           {
             "_type": "span",
             "_key": "s3o",
-            "marks": [],
-            "text": "이번 글에서는 특정 기법까지 다루지 않습니다. "
+            "marks": ["strong"],
+            "text": "associated"
           },
           {
             "_type": "span",
             "_key": "s3p",
-            "marks": ["strong"],
-            "text": "상관만으로 인과를 단정하지 말라는 말은 원인을 영원히 알 수 없다는 뜻이 아니라, 그 주장에 맞는 비교와 근거를 요구한다는 뜻"
+            "marks": [],
+            "text": " with\" and \"people who ... "
           },
-          { "_type": "span", "_key": "s3q", "marks": [], "text": "입니다." }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3t",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
+          {
+            "_type": "span",
+            "_key": "s3q",
+            "marks": ["strong"],
+            "text": "more often"
+          },
+          {
+            "_type": "span",
+            "_key": "s3r",
+            "marks": [],
+            "text": "\" only mean that two things go together. \""
+          },
           {
             "_type": "span",
             "_key": "s3s",
-            "marks": [],
-            "text": "상관계수도 원인 점수는 아닙니다"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3x",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+            "marks": ["strong"],
+            "text": "Causes"
+          },
+          { "_type": "span", "_key": "s3t", "marks": [], "text": "\", \"" },
           {
             "_type": "span",
             "_key": "s3u",
-            "marks": [],
-            "text": "두 수치의 관계를 요약할 때 피어슨 상관계수 "
+            "marks": ["strong"],
+            "text": "protects"
           },
-          { "_type": "span", "_key": "s3v", "marks": ["code"], "text": "r" },
+          { "_type": "span", "_key": "s3v", "marks": [], "text": "\" and \"" },
           {
             "_type": "span",
             "_key": "s3w",
+            "marks": ["strong"],
+            "text": "makes"
+          },
+          {
+            "_type": "span",
+            "_key": "s3x",
             "marks": [],
-            "text": "을 사용할 수 있습니다. 두 변수에 변동이 있어 계수가 정의되는 경우, 값은 −1에서 1 사이이며 직선적인 관련성의 방향과 정도를 나타냅니다.[3]"
+            "text": "\" are much stronger. Often the study uses the first kind, and the headline the second."
           }
         ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3z",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3y",
-            "marks": [],
-            "text": "1에 가까움: 함께 커지는 직선적 경향이 강함"
-          }
-        ],
-        "listItem": "bullet",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b41",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s40",
-            "marks": [],
-            "text": "−1에 가까움: 하나가 커질 때 다른 하나가 작아지는 직선적 경향이 강함"
-          }
-        ],
-        "listItem": "bullet",
-        "level": 1
       },
       {
         "_type": "block",
         "_key": "b43",
         "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s42",
-            "marks": [],
-            "text": "0에 가까움: 직선적 관련성이 약함"
-          }
-        ],
-        "listItem": "bullet",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b46",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s44",
-            "marks": ["code"],
-            "text": "r=0.9"
-          },
-          {
-            "_type": "span",
-            "_key": "s45",
-            "marks": [],
-            "text": "는 원인일 확률이 90%라는 뜻이 아닙니다. 인과 방향을 알려주는 숫자도 아닙니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4a",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          { "_type": "span", "_key": "s47", "marks": [], "text": "또 " },
-          { "_type": "span", "_key": "s48", "marks": ["code"], "text": "r=0" },
-          {
-            "_type": "span",
-            "_key": "s49",
-            "marks": [],
-            "text": "이라고 두 변수 사이에 아무 관계도 없다고 말할 수는 없습니다. 곡선 형태의 관계는 직선적 상관계수가 작거나 0이어도 나타날 수 있습니다. 이상값 하나가 상관계수를 크게 바꿀 수도 있으므로 산점도와 자료의 조건을 함께 봐야 합니다.[3]"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4c",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          { "_type": "span", "_key": "s4b", "marks": [], "text": "흔한 오해" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4f",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4d",
-            "marks": ["strong"],
-            "text": "“상관관계는 의미가 없다.”"
-          },
-          {
-            "_type": "span",
-            "_key": "s4e",
-            "marks": [],
-            "text": " 예측과 탐색에 유용한 단서가 될 수 있습니다. 다만 원인을 확정하는 역할과 구분해야 합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4i",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4g",
-            "marks": ["strong"],
-            "text": "“도입 뒤 좋아졌으니 도입 때문에 좋아진 것이다.”"
-          },
-          {
-            "_type": "span",
-            "_key": "s4h",
-            "marks": [],
-            "text": " 시간에 따라 함께 바뀐 작업 구성과 환경도 확인해야 합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4l",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4j",
-            "marks": ["strong"],
-            "text": "“상관이 아주 강하면 원인이라고 봐도 된다.”"
-          },
-          {
-            "_type": "span",
-            "_key": "s4k",
-            "marks": [],
-            "text": " 강한 관련성에도 공통 원인, 역인과, 자료 선택 같은 다른 설명이 있을 수 있습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4o",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4m",
-            "marks": ["strong"],
-            "text": "“A/B 테스트라는 이름이면 인과관계가 입증된다.”"
-          },
-          {
-            "_type": "span",
-            "_key": "s4n",
-            "marks": [],
-            "text": " 실제 배정 방식, 비교 조건, 이탈과 측정 기준을 확인해야 합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4r",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4p",
-            "marks": ["strong"],
-            "text": "“인과관계를 확인하면 모든 사람에게 효과가 있다.”"
-          },
-          {
-            "_type": "span",
-            "_key": "s4q",
-            "marks": [],
-            "text": " 어떤 대상과 조건에서 확인한 효과인지 구분해야 합니다. 평균 효과와 개인별 결과도 같지 않을 수 있습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4t",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4s",
-            "marks": [],
-            "text": "그래서 무엇을 기억해야 할까요?"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4v",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4u",
-            "marks": [],
-            "text": "함께 움직이는 패턴을 발견하는 것과, 한 요인을 바꿔 다른 결과를 만들 수 있음을 확인하는 것은 다른 단계입니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4x",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4w",
-            "marks": [],
-            "text": "AI 도입 뒤 성공률이 올라도, 작업 구성이 쉬운 쪽으로 바뀌었다면 합계 상승을 도구의 효과라고 단정할 수 없습니다. 관찰한 차이를 설명할 다른 가능성과 비교 조건을 살펴봐야 합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4z",
-        "style": "blockquote",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4y",
-            "marks": ["strong"],
-            "text": "‘같이 달라졌다’에서 멈추지 말고, ‘그 요인을 바꾸지 않았어도 같은 변화가 생겼을까?’를 물어보세요."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b51",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s50",
-            "marks": [],
-            "text": "AI의 효과를 검증할 때도 성과 숫자만큼 중요한 것은 비교의 설계입니다. 무엇을 관찰했고 무엇까지 원인으로 말할 수 있는지 나누면, 좋아 보이는 결과를 더 정확하게 읽을 수 있습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b53",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          { "_type": "span", "_key": "s52", "marks": [], "text": "확인한 자료" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b57",
-        "style": "normal",
         "markDefs": [
           {
-            "_key": "l54",
+            "_key": "l40",
             "_type": "link",
-            "href": "https://www.itl.nist.gov/div898/handbook/eda/section3/scatterp.htm",
+            "href": "https://dechive.dev/knowledge/percent-vs-percentage-point",
             "openInNewTab": true
           }
         ],
         "children": [
           {
             "_type": "span",
-            "_key": "s55",
-            "marks": ["l54"],
-            "text": "NIST — Scatter Plot"
+            "_key": "s3z",
+            "marks": [],
+            "text": "Then ask: \"Who was compared with whom?\" And then the size: "
           },
           {
             "_type": "span",
-            "_key": "s56",
+            "_key": "s41",
+            "marks": ["l40"],
+            "text": "20% more, or 8 people in 10,000"
+          },
+          { "_type": "span", "_key": "s42", "marks": [], "text": "?" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b45",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s44",
             "marks": [],
-            "text": ": 관련성 탐색과 인과 해석의 구분."
+            "text": "So is correlation useless?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b49",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s46",
+            "marks": [],
+            "text": "No! It is a very good "
+          },
+          {
+            "_type": "span",
+            "_key": "s47",
+            "marks": ["strong"],
+            "text": "reason to look closer"
+          },
+          {
+            "_type": "span",
+            "_key": "s48",
+            "marks": [],
+            "text": ". Many great discoveries began with \"these two go together, how strange\". It is only not the end of the work."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4e",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4b",
+            "_type": "link",
+            "href": "https://dechive.dev/knowledge/confidence-interval-p-value-statistical-significance",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4a",
+            "marks": [],
+            "text": "Also useful: "
+          },
+          {
+            "_type": "span",
+            "_key": "s4c",
+            "marks": ["l4b"],
+            "text": "how to see if a result is only luck"
+          },
+          { "_type": "span", "_key": "s4d", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4g",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4f",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4k",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4i",
+            "_type": "link",
+            "href": "https://www.tylervigen.com/spurious-correlations",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4h",
+            "marks": [],
+            "text": "Tyler Vigen, "
+          },
+          {
+            "_type": "span",
+            "_key": "s4j",
+            "marks": ["l4i"],
+            "text": "Spurious correlations"
           }
         ],
         "listItem": "number",
@@ -99302,11 +98803,64 @@
       },
       {
         "_type": "block",
-        "_key": "b5b",
+        "_key": "b4o",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l58",
+            "_key": "l4m",
+            "_type": "link",
+            "href": "https://www.nhlbi.nih.gov/science/womens-health-initiative-whi",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4l",
+            "marks": [],
+            "text": "U.S. National Heart, Lung, and Blood Institute, "
+          },
+          {
+            "_type": "span",
+            "_key": "s4n",
+            "marks": ["l4m"],
+            "text": "Women's Health Initiative"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4s",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4q",
+            "_type": "link",
+            "href": "https://www.itl.nist.gov/div898/handbook/eda/section3/scatterp.htm",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s4p", "marks": [], "text": "NIST, " },
+          {
+            "_type": "span",
+            "_key": "s4r",
+            "marks": ["l4q"],
+            "text": "Scatter plot"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4w",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4u",
             "_type": "link",
             "href": "https://online.stat.psu.edu/stat100/Lesson02",
             "openInNewTab": true
@@ -99315,15 +98869,15 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s59",
-            "marks": ["l58"],
-            "text": "Penn State STAT 100 — Characteristics of Good Sample Surveys and Comparative Studies"
+            "_key": "s4t",
+            "marks": [],
+            "text": "Penn State, "
           },
           {
             "_type": "span",
-            "_key": "s5a",
-            "marks": [],
-            "text": ": 교란 변수와 무작위 비교 실험."
+            "_key": "s4v",
+            "marks": ["l4u"],
+            "text": "Sample surveys and comparative studies"
           }
         ],
         "listItem": "number",
@@ -99331,44 +98885,15 @@
       },
       {
         "_type": "block",
-        "_key": "b5f",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l5c",
-            "_type": "link",
-            "href": "https://www.stat.berkeley.edu/~stark/SticiGui/Text/correlation.htm",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s5d",
-            "marks": ["l5c"],
-            "text": "UC Berkeley — Correlation and Association"
-          },
-          {
-            "_type": "span",
-            "_key": "s5e",
-            "marks": [],
-            "text": ": 피어슨 상관계수의 의미, 비선형 관계와 이상값의 영향."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b5h",
+        "_key": "b4y",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s5g",
+            "_key": "s4x",
             "marks": [],
-            "text": "작업 구성과 성공률은 설명용 가상 예시입니다. 실제 AI 도구의 효과나 측정 결과를 나타내지 않습니다."
+            "text": "All sources were checked on December 22, 2026. The team and its tasks are invented. This is not medical advice: talk to a doctor about hormones."
           }
         ]
       }
