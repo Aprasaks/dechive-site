@@ -90755,29 +90755,31 @@
   },
   {
     "_id": "knowledge-data-collection-and-labeling",
-    "title": "데이터 수집과 라벨링이란? — AI가 배울 정답은 어떻게 정할까?",
-    "summary": "데이터 수집은 문제에 맞는 사례를 모으는 일이고, 라벨링은 그 사례에 기준을 적용해 목표값을 붙이는 일입니다. 스팸 메일을 예로 어떤 자료를 모아야 하는지, 판단이 갈리는 사례는 어떻게 다루는지 설명합니다.",
+    "title": "What is data labeling? Who tells AI the right answer",
+    "summary": "Before AI can learn, somebody must say what is right: this is spam, this is not. Two people often disagree. Learn how to collect examples, write a clear rule and handle the cases nobody is sure about.",
     "slug": "data-collection-and-labeling",
     "publishedAt": "2026-11-08T08:27:48.401Z",
-    "updatedAt": "2026-11-08T08:27:48Z",
+    "updatedAt": "2026-12-22T00:00:00Z",
     "category": "Data & Machine Learning",
     "categorySlug": "foundations-data-ml",
     "layer": "foundations",
     "tags": [],
     "keywords": [
-      "데이터 수집",
-      "데이터 라벨링",
-      "라벨링 뜻",
-      "학습 데이터",
-      "머신러닝"
+      "what is data labeling",
+      "data collection for AI",
+      "data annotation",
+      "labeling guidelines",
+      "training data",
+      "proxy labels",
+      "label errors"
     ],
     "thumbnail": {
       "_type": "image",
-      "alt": "어두운 서재의 나무 상자에 담긴 편지 봉투와 라벨 도장으로 데이터 수집과 라벨링을 표현한 DECHIVE Knowledge 표지",
-      "caption": "학습에 쓸 사례를 모으고 정해진 기준에 따라 분류합니다. · DECHIVE",
+      "alt": "A wooden box full of old letters stands on a desk beside a brass stamp with the word label, under a warm lamp",
+      "caption": "Somebody has to put the stamp on each letter. · DECHIVE",
       "asset": {
-        "_id": "5c9391b2c0205e857b5593711828311008b6252a-1672x941",
-        "url": "/media/5c9391b2c0205e857b5593711828311008b6252a-1672x941",
+        "_id": "1c0e46d0f436fdb17202a852fad4f843d5782198-1672x941",
+        "url": "/media/1c0e46d0f436fdb17202a852fad4f843d5782198-1672x941",
         "metadata": {
           "dimensions": {
             "width": 1672,
@@ -90787,671 +90789,46 @@
         }
       }
     },
-    "bodyText": "데이터 수집은 풀려는 문제에 맞는 사례를 모으는 일이고, 라벨링은 정해진 기준에 따라 각 사례에 분류나 목표값을 기록하는 일입니다. 스팸 분류기를 예로 들면 메일을 모으는 것이 수집이고, 그 메일이 ‘스팸’인지 ‘정상’인지 판정해 남기는 것이 라벨링입니다.\n\n그런데 메일 제목에 ‘광고’가 들어가면 무조건 스팸일까요? 내가 신청한 할인 소식도 광고입니다. 누군가 그 메일을 스팸이라고 적고, 다른 사람은 정상이라고 적는다면 모델은 어느 쪽을 배워야 할까요?\n\n어떤 메일을 모을지는 분류기의 목적이 정합니다\n\n지난 글에서는 모델이 보는 입력을 특성, 맞히도록 정한 목표값을 라벨이라고 했습니다. 이번에는 그 입력과 목표값을 실제로 어떻게 준비하는지 살펴보겠습니다.\n\n새로 도착하는 한국어 메일에서 받는 사람이 원하지 않은 홍보 메일을 찾는 분류기를 만든다고 합시다. 설명을 위한 가상 예시이며, 실제 서비스의 스팸 정책을 뜻하지 않습니다.\n\n신고함의 메일만 모으면 원치 않는 광고 사례는 얻기 쉽습니다. 하지만 독자가 신청한 뉴스레터나 쇼핑몰 영수증처럼, 겉모습은 비슷해도 통과시켜야 할 사례가 부족해집니다. 모델이 ‘링크가 있으면 스팸’이라는 식으로 엉뚱한 단서를 배울 수도 있습니다.\n\n그래서 수집을 시작하기 전에 한 사례의 단위, 필요한 유형, 확인할 기간을 정합니다. 이 예시라면 메일 한 통을 한 사례로 보고, 원치 않는 홍보뿐 아니라 신청한 소식지와 영수증도 포함할 이유가 있습니다. 어떤 경로에서 자료를 얻었는지와 어떤 유형을 확보하지 못했는지도 함께 기록합니다.\n\n라벨링은 기준을 사례에 적용하는 일입니다\n\n이 예시의 판단 기준을 다음처럼 정해보겠습니다. 수신 동의가 없다고 확인된 홍보 메일은 스팸, 신청한 홍보 소식과 거래에 필요한 안내는 정상으로 분류합니다. 판정에 필요한 정보가 없으면 일단 검토 대상으로 남깁니다.\n\n‘검토 필요’는 여기서 세 번째 스팸 분류 결과가 아닙니다. 근거가 부족해 라벨을 아직 확정하지 않았다는 작업 상태입니다. 검토가 끝나면 기준에 따라 라벨을 확정하고, 끝내 판단이 어렵다면 그 사례를 어디에 쓸지 별도로 결정합니다. 애매한 사례를 학습에서 뺐다면, 실제 서비스가 그런 사례를 만났을 때 어떻게 동작하는지도 따로 살펴야 합니다.\n\n라벨이 서로 다르면 기준부터 확인합니다\n\n두 사람이 같은 메일을 다르게 분류했다고 해서 한 사람이 반드시 부주의한 것은 아닙니다. 한 사람은 ‘광고 문구가 있으면 스팸’이라고 이해했고, 다른 사람은 수신 동의를 먼저 확인했을 수 있습니다.\n\n처음에는 소량의 사례를 여러 사람이 독립적으로 분류해 보는 편이 유용합니다. 결과가 갈린 사례를 모으면 지침에서 빠진 조건을 발견할 수 있습니다. 예를 들어 주문 영수증에 할인 배너가 섞여 있다면, 주된 목적이 거래 안내인 경우를 어떻게 처리할지 지침에 넣습니다.\n\n지침을 바꿨다면 이전 기준으로 분류한 자료에도 영향을 주는지 확인해야 합니다. 새 기준을 오늘부터만 적용하면 똑같은 메일이 작성일에 따라 다른 라벨을 가질 수 있습니다. 어떤 기준을 언제 적용했는지 남겨두면 나중에 이 차이를 추적할 수 있습니다.\n\n라벨은 어떻게 얻고, 모델에는 무엇을 보여줄까요?\n\n사람이 직접 사례를 읽고 라벨을 붙이는 방법도 있고, 나중에 관찰된 결과나 기존 업무 기록을 이용하는 방법도 있습니다. 예를 들어 스팸 신고는 검토할 메일을 고르는 단서가 될 수 있습니다. 하지만 신고되지 않은 모든 메일이 정상이라는 뜻은 아닙니다. 신고 버튼을 누르지 않고 그냥 삭제한 사람도 있을 수 있기 때문입니다.\n\n라벨을 확인하는 데 쓰는 정보와 모델이 예측할 때 쓰는 입력은 따로 정해야 합니다. 수신 이후 접수된 신고를 사람이 검토할 때 참고할 수는 있지만, 메일이 도착하는 순간 판단하는 모델이 그 신고 결과를 미리 볼 수는 없습니다. 그 값을 예측 입력에 넣으면 실제 서비스에서는 재현할 수 없는 평가 점수가 나올 수 있습니다.\n\n좋은 자료인지 확인하려면 무엇을 남겨야 할까요?\n\n건수와 함께 다음 네 가지를 기록해 두면 자료를 다시 검토할 수 있습니다.\n\n수집 범위: 어디서 어떤 사례를 모았고, 어떤 유형이 빠졌는가?\n\n판정 기준: ‘스팸’과 ‘정상’을 어떤 조건으로 구별했는가?\n\n예외 처리: 정보 부족이나 판단 불일치를 어떻게 다뤘는가?\n\n변경 이력: 언제 기준을 바꿨고, 어떤 사례를 다시 확인했는가?\n\n모델이 정상 뉴스레터를 자주 차단한다면, 모델만 바꾸기 전에 데이터부터 볼 수 있습니다. 신청한 뉴스레터가 수집에서 빠졌는지, 들어 있더라도 스팸으로 잘못 표시됐는지에 따라 해결해야 할 일이 다릅니다. 빠진 사례는 수집을 보완하고, 서로 다른 판단 기준은 라벨링 지침을 고쳐야 합니다.\n\n확인한 자료\n\nGoogle People + AI Guidebook — Data Collection + Evaluation: 목적에 맞는 데이터 수집, 라벨 지침과 애매한 사례 검토.\n\nscikit-learn — Common pitfalls and recommended practices: 예측 시점에 얻을 수 없는 정보를 모델 입력에 포함하는 데이터 누출. 사례 확인한 정보 기록 상품 할인 뉴스레터 수신자가 직접 구독을 신청함 정상 대량 발송된 상품 광고 수신 동의가 없음을 확인함 스팸 주문 영수증 실제 주문에 따른 거래 안내 정상 출처가 불분명한 홍보 메일 수신 동의 여부를 확인하지 못함 검토 필요",
+    "bodyText": "Data labeling means that somebody writes the right answer next to each example: this mail is spam, this photo shows a dog. Data collection is the step before: you find the examples.\n\nAI then learns from these answers. If the answers are wrong, it learns the wrong thing. It has no way to know better.\n\nWhy is it difficult to say what is right?\n\nIt sounds easy. Is this mail spam or not? But try it with two people.\n\nAnna thinks: \"Every advert is spam.\" Ben thinks: \"If I ordered it, it is fine.\" Both have a point. But the AI gets two answers to the same question.\n\nThe solution is not a better person. It is a better rule: Did the person ask for this mail, or buy something?\n\nWhich examples do I need?\n\nThis depends on what the AI must do later. Imagine that you want to find spam. If you collect only spam, the AI never sees a normal advert that somebody wanted. Then it may learn: \"A link means spam.\"\n\nSo collect also the cases that look similar but are different:\n\nthe newsletter that you ordered\n\nthe receipt from a shop\n\nthe mail from a friend with three links\n\nWrite down two things as well: where the examples come from, and what is missing. In 2018, researchers suggested giving every data set such a sheet, like the one that comes with an electronic part.[1]\n\nHow do I write a good rule?\n\nTake 50 examples. Two people label them, and they do not talk to each other.\n\nLook only at the differences. Here your rule has a hole.\n\nClose the hole with one sentence and one example.\n\nDo it again with 50 new ones. Are there fewer differences?\n\nOnly then label the big rest.\n\nIf you change the rule later, look at the old labels again. If not, the same mail has a different answer before and after Tuesday.\n\nWhat if nobody is sure?\n\nDo not guess. Give these cases a third stack: \"to check\". It is not an answer. It only means: we do not know yet.\n\nBut do not forget them. If you simply leave out all difficult cases, the test becomes easy and the result looks wonderful. In real life, the difficult cases come back.\n\nCan I get labels without people?\n\nSometimes. There are two kinds of labels:[2]\n\nA replacement is useful, but always ask what is between the two. A mail that nobody reported is not automatically a good mail. Maybe the person just deleted it.\n\nDo labels contain many mistakes?\n\nMore than you think, even in famous collections. Researchers checked ten well-known test sets and estimated that on average at least 3.3% of the labels were wrong. For one of them, ImageNet, it was at least 6%.[3]\n\nWhat does this do to the AI? It depends on the method. We tried it with flowers: read supervised learning.\n\nCan AI write the labels?\n\nYes, and it is much faster. But then the first AI passes its mistakes on to the second one. A good way is to share the work:\n\nThe AI labels the easy cases.\n\nPeople check a random part of them.\n\nPeople decide the difficult ones.\n\nAnd do not forget the people who do this work. Some of them look at terrible pictures all day so that others do not have to. Fair pay and breaks are part of good data.\n\nWhere do I meet this in daily life?\n\nYou label more often than you think: each time you click \"this is spam\", give a chatbot a thumbs up, or put a photo in the album \"holiday\". Companies can use such clicks for training. If you do not want this, look in the settings under \"data\" or \"privacy\".\n\nNext, read how to clean data before AI uses it.\n\nSources checked\n\nGebru and others, Datasheets for datasets (first version 2018)\n\nGoogle for Developers, Labels: direct and proxy\n\nNorthcutt and others, Pervasive label errors in test sets (2021)\n\nGoogle PAIR Guidebook, Data collection and evaluation\n\nAll sources were checked on December 22, 2026. Anna, Ben and their mails are invented. | Example Danger **Direct label** You want to know who has a bicycle. You asked them Often not available **Proxy label** (a replacement) You take the people who read a bicycle magazine Similar, but not the same",
     "body": [
-      {
-        "_type": "block",
-        "_key": "b2",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s0",
-            "marks": ["strong"],
-            "text": "데이터 수집은 풀려는 문제에 맞는 사례를 모으는 일이고, 라벨링은 정해진 기준에 따라 각 사례에 분류나 목표값을 기록하는 일입니다."
-          },
-          {
-            "_type": "span",
-            "_key": "s1",
-            "marks": [],
-            "text": " 스팸 분류기를 예로 들면 메일을 모으는 것이 수집이고, 그 메일이 ‘스팸’인지 ‘정상’인지 판정해 남기는 것이 라벨링입니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3",
-            "marks": [],
-            "text": "그런데 메일 제목에 ‘광고’가 들어가면 무조건 스팸일까요? 내가 신청한 할인 소식도 광고입니다. 누군가 그 메일을 스팸이라고 적고, 다른 사람은 정상이라고 적는다면 모델은 어느 쪽을 배워야 할까요?"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b6",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s5",
-            "marks": [],
-            "text": "어떤 메일을 모을지는 분류기의 목적이 정합니다"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bc",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s7",
-            "marks": [],
-            "text": "지난 글에서는 모델이 보는 입력을 "
-          },
-          {
-            "_type": "span",
-            "_key": "s8",
-            "marks": ["strong"],
-            "text": "특성"
-          },
-          {
-            "_type": "span",
-            "_key": "s9",
-            "marks": [],
-            "text": ", 맞히도록 정한 목표값을 "
-          },
-          {
-            "_type": "span",
-            "_key": "sa",
-            "marks": ["strong"],
-            "text": "라벨"
-          },
-          {
-            "_type": "span",
-            "_key": "sb",
-            "marks": [],
-            "text": "이라고 했습니다. 이번에는 그 입력과 목표값을 실제로 어떻게 준비하는지 살펴보겠습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bg",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sd",
-            "marks": [],
-            "text": "새로 도착하는 한국어 메일에서 "
-          },
-          {
-            "_type": "span",
-            "_key": "se",
-            "marks": ["strong"],
-            "text": "받는 사람이 원하지 않은 홍보 메일"
-          },
-          {
-            "_type": "span",
-            "_key": "sf",
-            "marks": [],
-            "text": "을 찾는 분류기를 만든다고 합시다. 설명을 위한 가상 예시이며, 실제 서비스의 스팸 정책을 뜻하지 않습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bi",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sh",
-            "marks": [],
-            "text": "신고함의 메일만 모으면 원치 않는 광고 사례는 얻기 쉽습니다. 하지만 독자가 신청한 뉴스레터나 쇼핑몰 영수증처럼, 겉모습은 비슷해도 통과시켜야 할 사례가 부족해집니다. 모델이 ‘링크가 있으면 스팸’이라는 식으로 엉뚱한 단서를 배울 수도 있습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bk",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sj",
-            "marks": [],
-            "text": "그래서 수집을 시작하기 전에 한 사례의 단위, 필요한 유형, 확인할 기간을 정합니다. 이 예시라면 메일 한 통을 한 사례로 보고, 원치 않는 홍보뿐 아니라 신청한 소식지와 영수증도 포함할 이유가 있습니다. 어떤 경로에서 자료를 얻었는지와 어떤 유형을 확보하지 못했는지도 함께 기록합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bm",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sl",
-            "marks": [],
-            "text": "라벨링은 기준을 사례에 적용하는 일입니다"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bq",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sn",
-            "marks": [],
-            "text": "이 예시의 판단 기준을 다음처럼 정해보겠습니다. "
-          },
-          {
-            "_type": "span",
-            "_key": "so",
-            "marks": ["strong"],
-            "text": "수신 동의가 없다고 확인된 홍보 메일은 스팸"
-          },
-          {
-            "_type": "span",
-            "_key": "sp",
-            "marks": [],
-            "text": ", 신청한 홍보 소식과 거래에 필요한 안내는 정상으로 분류합니다. 판정에 필요한 정보가 없으면 일단 검토 대상으로 남깁니다."
-          }
-        ]
-      },
-      {
-        "_type": "table",
-        "_key": "tw",
-        "caption": "가상 메일의 분류 기준과 재검토 사례",
-        "rows": [
-          {
-            "_type": "tableRow",
-            "_key": "rr",
-            "cells": ["사례", "확인한 정보", "기록"]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "rs",
-            "cells": [
-              "상품 할인 뉴스레터",
-              "수신자가 직접 구독을 신청함",
-              "정상"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "rt",
-            "cells": [
-              "대량 발송된 상품 광고",
-              "수신 동의가 없음을 확인함",
-              "스팸"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "ru",
-            "cells": ["주문 영수증", "실제 주문에 따른 거래 안내", "정상"]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "rv",
-            "cells": [
-              "출처가 불분명한 홍보 메일",
-              "수신 동의 여부를 확인하지 못함",
-              "검토 필요"
-            ]
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b10",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sx",
-            "marks": [],
-            "text": "‘검토 필요’는 여기서 세 번째 스팸 분류 결과가 아닙니다. 근거가 부족해 "
-          },
-          {
-            "_type": "span",
-            "_key": "sy",
-            "marks": ["strong"],
-            "text": "라벨을 아직 확정하지 않았다는 작업 상태"
-          },
-          {
-            "_type": "span",
-            "_key": "sz",
-            "marks": [],
-            "text": "입니다. 검토가 끝나면 기준에 따라 라벨을 확정하고, 끝내 판단이 어렵다면 그 사례를 어디에 쓸지 별도로 결정합니다. 애매한 사례를 학습에서 뺐다면, 실제 서비스가 그런 사례를 만났을 때 어떻게 동작하는지도 따로 살펴야 합니다."
-          }
-        ]
-      },
-      {
-        "_type": "bodyImage",
-        "_key": "i11",
-        "alt": "메일 사례를 모으고 기준에 따라 분류한 뒤 애매한 사례를 재검토하는 흐름",
-        "caption": "사례를 모으는 단계와 판단을 기록하는 단계는 역할이 다릅니다. 기준으로 해결되지 않는 사례는 재검토합니다. · DECHIVE",
-        "asset": {
-          "_id": "452ac9503c9be20c9834264cc6f53f8cd5ce1c64-1672x941",
-          "url": "/media/452ac9503c9be20c9834264cc6f53f8cd5ce1c64-1672x941",
-          "metadata": {
-            "dimensions": {
-              "width": 1672,
-              "height": 941,
-              "aspectRatio": 1.7768331562167907
-            }
-          }
-        }
-      },
-      {
-        "_type": "block",
-        "_key": "b13",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s12",
-            "marks": [],
-            "text": "라벨이 서로 다르면 기준부터 확인합니다"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b15",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s14",
-            "marks": [],
-            "text": "두 사람이 같은 메일을 다르게 분류했다고 해서 한 사람이 반드시 부주의한 것은 아닙니다. 한 사람은 ‘광고 문구가 있으면 스팸’이라고 이해했고, 다른 사람은 수신 동의를 먼저 확인했을 수 있습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b17",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s16",
-            "marks": [],
-            "text": "처음에는 소량의 사례를 여러 사람이 독립적으로 분류해 보는 편이 유용합니다. 결과가 갈린 사례를 모으면 지침에서 빠진 조건을 발견할 수 있습니다. 예를 들어 주문 영수증에 할인 배너가 섞여 있다면, 주된 목적이 거래 안내인 경우를 어떻게 처리할지 지침에 넣습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b19",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s18",
-            "marks": [],
-            "text": "지침을 바꿨다면 이전 기준으로 분류한 자료에도 영향을 주는지 확인해야 합니다. 새 기준을 오늘부터만 적용하면 똑같은 메일이 작성일에 따라 다른 라벨을 가질 수 있습니다. 어떤 기준을 언제 적용했는지 남겨두면 나중에 이 차이를 추적할 수 있습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1b",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1a",
-            "marks": [],
-            "text": "라벨은 어떻게 얻고, 모델에는 무엇을 보여줄까요?"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1d",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1c",
-            "marks": [],
-            "text": "사람이 직접 사례를 읽고 라벨을 붙이는 방법도 있고, 나중에 관찰된 결과나 기존 업무 기록을 이용하는 방법도 있습니다. 예를 들어 스팸 신고는 검토할 메일을 고르는 단서가 될 수 있습니다. 하지만 신고되지 않은 모든 메일이 정상이라는 뜻은 아닙니다. 신고 버튼을 누르지 않고 그냥 삭제한 사람도 있을 수 있기 때문입니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1f",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1e",
-            "marks": [],
-            "text": "라벨을 확인하는 데 쓰는 정보와 모델이 예측할 때 쓰는 입력은 따로 정해야 합니다. 수신 이후 접수된 신고를 사람이 검토할 때 참고할 수는 있지만, 메일이 도착하는 순간 판단하는 모델이 그 신고 결과를 미리 볼 수는 없습니다. 그 값을 예측 입력에 넣으면 실제 서비스에서는 재현할 수 없는 평가 점수가 나올 수 있습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1h",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1g",
-            "marks": [],
-            "text": "좋은 자료인지 확인하려면 무엇을 남겨야 할까요?"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1j",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1i",
-            "marks": [],
-            "text": "건수와 함께 다음 네 가지를 기록해 두면 자료를 다시 검토할 수 있습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1m",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1k",
-            "marks": ["strong"],
-            "text": "수집 범위:"
-          },
-          {
-            "_type": "span",
-            "_key": "s1l",
-            "marks": [],
-            "text": " 어디서 어떤 사례를 모았고, 어떤 유형이 빠졌는가?"
-          }
-        ],
-        "listItem": "bullet",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b1p",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1n",
-            "marks": ["strong"],
-            "text": "판정 기준:"
-          },
-          {
-            "_type": "span",
-            "_key": "s1o",
-            "marks": [],
-            "text": " ‘스팸’과 ‘정상’을 어떤 조건으로 구별했는가?"
-          }
-        ],
-        "listItem": "bullet",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b1s",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1q",
-            "marks": ["strong"],
-            "text": "예외 처리:"
-          },
-          {
-            "_type": "span",
-            "_key": "s1r",
-            "marks": [],
-            "text": " 정보 부족이나 판단 불일치를 어떻게 다뤘는가?"
-          }
-        ],
-        "listItem": "bullet",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b1v",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1t",
-            "marks": ["strong"],
-            "text": "변경 이력:"
-          },
-          {
-            "_type": "span",
-            "_key": "s1u",
-            "marks": [],
-            "text": " 언제 기준을 바꿨고, 어떤 사례를 다시 확인했는가?"
-          }
-        ],
-        "listItem": "bullet",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b1y",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1w",
-            "marks": [],
-            "text": "모델이 정상 뉴스레터를 자주 차단한다면, 모델만 바꾸기 전에 데이터부터 볼 수 있습니다. 신청한 뉴스레터가 수집에서 빠졌는지, 들어 있더라도 스팸으로 잘못 표시됐는지에 따라 해결해야 할 일이 다릅니다. "
-          },
-          {
-            "_type": "span",
-            "_key": "s1x",
-            "marks": ["strong"],
-            "text": "빠진 사례는 수집을 보완하고, 서로 다른 판단 기준은 라벨링 지침을 고쳐야 합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b20",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          { "_type": "span", "_key": "s1z", "marks": [], "text": "확인한 자료" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b24",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l21",
-            "_type": "link",
-            "href": "https://pair.withgoogle.com/chapter/data-collection/",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s22",
-            "marks": ["l21"],
-            "text": "Google People + AI Guidebook — Data Collection + Evaluation"
-          },
-          {
-            "_type": "span",
-            "_key": "s23",
-            "marks": [],
-            "text": ": 목적에 맞는 데이터 수집, 라벨 지침과 애매한 사례 검토."
-          }
-        ],
-        "listItem": "bullet",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b28",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l25",
-            "_type": "link",
-            "href": "https://scikit-learn.org/stable/common_pitfalls.html",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s26",
-            "marks": ["l25"],
-            "text": "scikit-learn — Common pitfalls and recommended practices"
-          },
-          {
-            "_type": "span",
-            "_key": "s27",
-            "marks": [],
-            "text": ": 예측 시점에 얻을 수 없는 정보를 모델 입력에 포함하는 데이터 누출."
-          }
-        ],
-        "listItem": "bullet",
-        "level": 1
-      }
-    ]
-  },
-  {
-    "_id": "knowledge-features-vs-labels",
-    "title": "특성(Feature)과 라벨(Label)의 차이 — AI의 입력과 정답은 어떻게 나눌까?",
-    "summary": "특성은 모델이 예측에 사용하는 입력 정보이고, 라벨은 지도학습에서 예측하도록 정한 목표값입니다. 스팸 메일 분류 예시로 입력과 정답의 역할을 구별하고, 학습 때 라벨을 쓰는 방식과 실제 예측 때 달라지는 점을 설명합니다.",
-    "slug": "features-vs-labels",
-    "publishedAt": "2026-11-02T13:44:10.259Z",
-    "updatedAt": "2026-11-02T13:44:10Z",
-    "category": "Data & Machine Learning",
-    "categorySlug": "foundations-data-ml",
-    "layer": "foundations",
-    "tags": [],
-    "keywords": [
-      "특성 라벨 차이",
-      "Feature Label",
-      "머신러닝 입력",
-      "지도학습",
-      "데이터 누출"
-    ],
-    "thumbnail": {
-      "_type": "image",
-      "alt": "서재의 편지 봉투와 파란 유리 카드, 종이 꼬리표로 모델이 사용하는 입력과 목표값의 구분을 표현한 DECHIVE Knowledge 개념 이미지",
-      "caption": "특성과 라벨의 서로 다른 역할을 표현한 DECHIVE 자체 제작 개념 이미지입니다. 실제 데이터나 모델 실험 결과가 아닙니다.",
-      "asset": {
-        "_id": "bd616c7ee2570b334ada07d6185ceabfdcd1fcc0-1672x941",
-        "url": "/media/bd616c7ee2570b334ada07d6185ceabfdcd1fcc0-1672x941",
-        "metadata": {
-          "dimensions": {
-            "width": 1672,
-            "height": 941,
-            "aspectRatio": 1.7768331562167907
-          }
-        }
-      }
-    },
-    "bodyText": "특성(feature)은 모델이 예측에 사용하는 입력 정보이고, 라벨(label)은 지도학습에서 모델이 예측하도록 정한 목표값입니다. 스팸 메일 분류기를 예로 들면, 메일의 내용이나 링크 수는 특성이 될 수 있고 ‘스팸인지 정상인지’는 라벨이 될 수 있습니다.\n\n지난 글에서는 사례들을 모은 집합을 데이터셋이라고 설명했습니다. 이번에는 그 안을 들여다보겠습니다. 메일 한 통에 관한 정보를 모두 표에 넣었다고 해서 모든 열을 AI에 그대로 입력하는 것은 아닙니다. 먼저 무엇을 보고 무엇을 맞힐 것인지를 정해야 합니다.\n\n같은 메일에서도 입력과 정답은 역할이 다릅니다\n\n새로 도착한 메일을 받는 순간 스팸 여부를 판단하는 모델을 만든다고 합시다. 설명을 단순하게 하기 위해 본문 글자 수와 링크 수를 입력으로 쓰겠습니다.\n\n이 표는 DECHIVE가 만든 가상 예시입니다. 실제 메일 분석이나 모델 실험 결과가 아닙니다. 글자 수와 링크 수만으로 스팸을 충분히 구별할 수 있다는 뜻도 아닙니다.\n\n이 모델에서 본문 글자 수와 링크 수는 특성입니다. 모델은 두 값을 보고 스팸인지 정상인지 예측합니다. 분류 라벨은 그 예측을 비교할 목표값입니다. 사례 ID는 자료를 구분하기 위해 보관하며, 이 예시에서는 모델에 입력하지 않습니다.\n\n예를 들어 M002의 입력은 [900, 3], 라벨은 스팸입니다. 같은 행에 들어 있어도 입력과 정답의 역할은 분리됩니다.\n\n실제 분류기라면 제목과 본문을 모델이 처리할 수 있는 표현으로 바꾸거나 다른 정보를 더 사용할 수 있습니다. 중요한 것은 ‘이름에 특성이라고 써 있는 열’을 찾는 일이 아니라, 예측을 위해 어떤 정보를 제공하는지를 구별하는 일입니다.\n\n특성은 숫자만 뜻하지 않습니다\n\n본문 글자 수처럼 처음부터 숫자인 특성도 있고, 메일 내용처럼 텍스트에서 출발하는 특성도 있습니다. 이미지와 음성도 입력으로 사용할 수 있습니다. 다만 모델이 계산할 때는 해당 모델이 처리할 수 있는 수치 표현으로 변환하는 과정이 필요합니다.\n\n입력 문장을 토큰으로 나누거나, 이미지의 픽셀 값을 사용하거나, 정보를 벡터로 표현하는 방식이 여기에 해당합니다. 모델에 따라 사람이 미리 정한 단서를 쓰기도 하고, 학습 과정에서 유용한 내부 표현을 배우기도 합니다.\n\n따라서 ‘사진 분류 AI를 만들려면 사람이 귀 길이와 꼬리 길이를 전부 적어야 한다’고 이해할 필요는 없습니다. 입력을 어떻게 표현하고 처리하는지는 모델과 작업에 따라 달라집니다.\n\n특성의 수가 많다고 항상 더 좋은 것도 아닙니다. 필요한 단서가 빠질 수 있고, 무관한 정보나 우연한 패턴이 추가될 수도 있습니다. 어떤 입력이 도움이 되는지는 새 자료에서의 성능으로 확인해야 합니다.\n\n학습 때 라벨을 주면 정답을 보고 푸는 것 아닐까요?\n\n지도학습에서는 라벨을 사용해 배우는 것이 맞습니다. 다만 보통 라벨을 예측용 입력에 섞어서 답을 그대로 복사하게 만드는 방식과는 구별합니다.\n\n입력과 라벨을 분리해 생각하면 이해하기 쉽습니다. 모델이 M002의 특성 [900, 3]을 보고 정상이라고 예측했다고 합시다. 학습 절차는 이 예측을 라벨 스팸과 비교합니다. 그 차이를 손실로 계산하고, 모델의 종류에 맞는 학습 방법으로 반영합니다.\n\n신경망처럼 기울기를 사용하는 모델은 손실을 줄이는 방향으로 매개변수를 조정할 수 있습니다. 다른 모델은 다른 방식으로 입력과 목표값의 관계를 학습할 수 있습니다. 모든 머신러닝 모델이 똑같은 업데이트 과정을 쓰는 것은 아닙니다.\n\n여기서 학습이 목표로 하는 것은 세 행을 그대로 외우는 데 그치지 않고, 아직 보지 못한 메일에도 적용할 수 있는 관계를 찾는 것입니다. 앞의 작은 표는 역할을 설명할 뿐, 그 관계가 제대로 학습됐다는 증거가 아닙니다.\n\n실제 예측에서는 라벨을 모릅니다\n\n새 메일이 도착하면 본문이나 링크 수 같은 입력은 얻을 수 있지만, 우리가 맞히려는 스팸 여부는 아직 모릅니다. 모델은 특성만 받아 예측을 내놓습니다.\n\n학습 때 목표값으로 사용한 라벨과 모델이 출력한 예측값은 구별해야 합니다. 흔히 수식이나 코드에서는 입력을 X, 목표값을 y, 모델의 예측을 ŷ처럼 표시합니다.\n\nX: 모델에 제공하는 특성\n\ny: 학습·평가에서 비교하는 목표값\n\nŷ: 모델이 계산한 예측값\n\n평가용 자료에는 비교할 라벨이 있을 수 있습니다. 이때도 예측을 만들 때는 정답을 숨기고, 나온 예측을 나중에 라벨과 비교합니다. 실제 서비스에서는 결과를 확인하는 데 시간이 걸리거나 끝내 명확한 라벨을 얻기 어려운 경우도 있습니다.\n\n모델이 스팸이라고 출력했다고 해서 그 순간 객관적인 정답이 생긴 것은 아닙니다. 신뢰할 수 있는 기준으로 확인해야 예측이 맞았는지 판단할 수 있습니다.\n\n라벨은 반드시 ‘정상·스팸’ 같은 이름일까요?\n\n분류 문제에서는 라벨이 범주인 경우가 많습니다. 하지만 목표값이 숫자인 문제도 있습니다. 주택 가격을 예측한다면 면적이나 위치 등이 입력 후보가 되고, 해당 사례의 거래 가격이 목표값이 될 수 있습니다. 이런 숫자 예측은 회귀 문제의 예입니다.\n\n반대로 정상=0, 스팸=1처럼 라벨을 숫자로 저장해도 원래 문제는 여전히 범주를 고르는 분류입니다. 스팸이 정상보다 ‘한 단위 더 크다’는 뜻은 아닙니다. 저장 형태보다 그 값이 무엇을 의미하는지가 중요합니다.\n\n또 ‘라벨’이라는 말이 붙었다고 무조건 오류 없는 진실인 것도 아닙니다. 사람이 잘못 분류했거나, 서로 다른 기준으로 표시했거나, 측정값에 오차가 있을 수 있습니다. 학습의 목표로 쓸 값이므로 그 의미와 생성 기준을 분명하게 해야 합니다.\n\n예측할 순간에 알 수 없는 정보가 들어가면 어떻게 될까요?\n\n메일을 받는 순간 스팸 여부를 예측하려는데 입력에 사용자가 다음 날 스팸 신고했는지를 추가했다고 합시다. 과거 기록을 보면 이 열은 정답과 아주 밀접해 보일 수 있습니다.\n\n하지만 새 메일이 도착한 시점에는 다음 날 신고 여부를 알 수 없습니다. 나중에 생기는 정보를 학습용 입력에 넣어 평가하면 실제 사용 때 얻을 수 없는 도움을 받은 셈입니다. 이런 문제를 데이터 누출이라고 합니다.\n\n스팸 신고를 라벨을 만드는 근거 중 하나로 활용하는 것과, 그 신고 결과를 미리 아는 것처럼 입력에 사용하는 것은 다릅니다. 핵심 질문은 간단합니다.\n\n모델이 결정을 내려야 하는 바로 그 순간, 이 정보를 실제로 얻을 수 있는가?\n\n또 관리용 ID나 저장 폴더에 정답이 드러나도록 이름이 붙어 있다면, 그 이름을 입력에 섞는 것만으로도 평가가 왜곡될 수 있습니다. 반대로 어떤 ID 정보가 유효한지는 작업에 따라 달라지므로 모든 식별자를 무조건 제거한다는 규칙으로 외울 필요는 없습니다.\n\n먼저 목표를 정해야 입력도 정할 수 있습니다\n\n같은 메일 자료라도 스팸 여부를 예측할지, 답장이 올지를 예측할지에 따라 라벨이 달라집니다. 언제 예측할 것인지에 따라 사용할 수 있는 특성도 달라집니다. ‘메일 데이터가 있다’는 말만으로 입력과 정답이 자동으로 결정되지는 않습니다.\n\n그리고 이 구분은 지도학습을 이해하는 출발점입니다. 라벨 없이 구조를 찾는 비지도학습 등에는 지금 설명한 입력·정답 쌍이 같은 형태로 주어지지 않을 수 있습니다.\n\n데이터 표를 볼 때는 세 가지를 물어보세요. 무엇을 예측할 것인가, 그때 무엇을 알 수 있는가, 무엇을 기준으로 맞고 틀림을 확인할 것인가. 이 질문에 답하면 특성, 라벨, 예측값의 역할이 분명해집니다.\n\n확인한 자료\n\nGoogle — Supervised Learning: 특성과 라벨의 역할, 학습·평가·추론의 관계.\n\nGoogle — Data characteristics: 입력 데이터의 다양한 형태와 품질.\n\nscikit-learn — Common pitfalls and recommended practices: 예측 시점에 사용할 수 없는 정보로 인한 데이터 누출.\n\n※ 메일의 수치·라벨·예측은 설명용 가상 예시이며, 실제 모델 실험 결과가 아닙니다. 사례 ID 본문 글자 수 링크 수 분류 라벨 M001 120 0 정상 M002 900 3 스팸 M003 450 1 정상",
-    "body": [
-      {
-        "_type": "block",
-        "_key": "b2",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s0",
-            "marks": ["strong"],
-            "text": "특성(feature)은 모델이 예측에 사용하는 입력 정보이고, 라벨(label)은 지도학습에서 모델이 예측하도록 정한 목표값입니다."
-          },
-          {
-            "_type": "span",
-            "_key": "s1",
-            "marks": [],
-            "text": " 스팸 메일 분류기를 예로 들면, 메일의 내용이나 링크 수는 특성이 될 수 있고 ‘스팸인지 정상인지’는 라벨이 될 수 있습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b6",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3",
-            "marks": [],
-            "text": "지난 글에서는 사례들을 모은 집합을 데이터셋이라고 설명했습니다. 이번에는 그 안을 들여다보겠습니다. 메일 한 통에 관한 정보를 모두 표에 넣었다고 해서 모든 열을 AI에 그대로 입력하는 것은 아닙니다. 먼저 "
-          },
-          {
-            "_type": "span",
-            "_key": "s4",
-            "marks": ["strong"],
-            "text": "무엇을 보고 무엇을 맞힐 것인지"
-          },
-          {
-            "_type": "span",
-            "_key": "s5",
-            "marks": [],
-            "text": "를 정해야 합니다."
-          }
-        ]
-      },
       {
         "_type": "block",
         "_key": "b8",
-        "style": "h2",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
+            "_key": "s0",
+            "marks": ["strong"],
+            "text": "Data labeling"
+          },
+          {
+            "_type": "span",
+            "_key": "s1",
+            "marks": [],
+            "text": " means that somebody writes the right answer next to each example: this mail is "
+          },
+          { "_type": "span", "_key": "s2", "marks": ["em"], "text": "spam" },
+          {
+            "_type": "span",
+            "_key": "s3",
+            "marks": [],
+            "text": ", this photo shows a "
+          },
+          { "_type": "span", "_key": "s4", "marks": ["em"], "text": "dog" },
+          { "_type": "span", "_key": "s5", "marks": [], "text": ". " },
+          {
+            "_type": "span",
+            "_key": "s6",
+            "marks": ["strong"],
+            "text": "Data collection"
+          },
+          {
+            "_type": "span",
             "_key": "s7",
             "marks": [],
-            "text": "같은 메일에서도 입력과 정답은 역할이 다릅니다"
+            "text": " is the step before: you find the examples."
           }
         ]
       },
@@ -91465,108 +90842,46 @@
             "_type": "span",
             "_key": "s9",
             "marks": [],
-            "text": "새로 도착한 메일을 받는 순간 스팸 여부를 판단하는 모델을 만든다고 합시다. 설명을 단순하게 하기 위해 본문 글자 수와 링크 수를 입력으로 쓰겠습니다."
-          }
-        ]
-      },
-      {
-        "_type": "table",
-        "_key": "tf",
-        "caption": "가상 메일의 특성과 라벨: 사례 ID는 모델 입력에서 제외",
-        "rows": [
-          {
-            "_type": "tableRow",
-            "_key": "rb",
-            "cells": ["사례 ID", "본문 글자 수", "링크 수", "분류 라벨"]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "rc",
-            "cells": ["M001", "120", "0", "정상"]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "rd",
-            "cells": ["M002", "900", "3", "스팸"]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "re",
-            "cells": ["M003", "450", "1", "정상"]
+            "text": "AI then learns from these answers. If the answers are wrong, it learns the wrong thing. It has no way to know better."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "bj",
-        "style": "normal",
+        "_key": "bc",
+        "style": "h2",
         "markDefs": [],
         "children": [
-          { "_type": "span", "_key": "sg", "marks": [], "text": "이 표는 " },
           {
             "_type": "span",
-            "_key": "sh",
-            "marks": ["strong"],
-            "text": "DECHIVE가 만든 가상 예시"
-          },
-          {
-            "_type": "span",
-            "_key": "si",
+            "_key": "sb",
             "marks": [],
-            "text": "입니다. 실제 메일 분석이나 모델 실험 결과가 아닙니다. 글자 수와 링크 수만으로 스팸을 충분히 구별할 수 있다는 뜻도 아닙니다."
+            "text": "Why is it difficult to say what is right?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "bl",
+        "_key": "be",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "sk",
+            "_key": "sd",
             "marks": [],
-            "text": "이 모델에서 본문 글자 수와 링크 수는 특성입니다. 모델은 두 값을 보고 스팸인지 정상인지 예측합니다. 분류 라벨은 그 예측을 비교할 목표값입니다. 사례 ID는 자료를 구분하기 위해 보관하며, 이 예시에서는 모델에 입력하지 않습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "br",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sm",
-            "marks": [],
-            "text": "예를 들어 M002의 입력은 "
-          },
-          {
-            "_type": "span",
-            "_key": "sn",
-            "marks": ["code"],
-            "text": "[900, 3]"
-          },
-          { "_type": "span", "_key": "so", "marks": [], "text": ", 라벨은 " },
-          { "_type": "span", "_key": "sp", "marks": ["code"], "text": "스팸" },
-          {
-            "_type": "span",
-            "_key": "sq",
-            "marks": [],
-            "text": "입니다. 같은 행에 들어 있어도 입력과 정답의 역할은 분리됩니다."
+            "text": "It sounds easy. Is this mail spam or not? But try it with two people."
           }
         ]
       },
       {
         "_type": "bodyImage",
-        "_key": "is",
-        "alt": "가상 메일 M001·M002·M003의 사례 ID를 관리 정보로, 글자 수·링크 수를 특성 X로, 정상·스팸 분류를 라벨 y로 나눈 도식. M002 입력은 [900, 3], 목표값은 스팸",
-        "caption": "특성과 라벨은 같은 사례에 연결되지만 용도가 다릅니다. 사례 ID는 이 예시에서 입력에 사용하지 않는 관리 정보입니다. 가상 자료. · DECHIVE",
+        "_key": "if",
+        "alt": "Diagram: Anna and Ben disagree about a newsletter and a receipt with an advert; with one clear rule, each mail gets one answer",
+        "caption": "Nobody was careless. They only had no common rule. · DECHIVE",
         "asset": {
-          "_id": "866c07c8611a4b1f18d996d0db4bbe039c8c963b-1672x941",
-          "url": "/media/866c07c8611a4b1f18d996d0db4bbe039c8c963b-1672x941",
+          "_id": "feb80af4a5bab38003ddf8dc57431b1efed6be54-1672x941",
+          "url": "/media/feb80af4a5bab38003ddf8dc57431b1efed6be54-1672x941",
           "metadata": {
             "dimensions": {
               "width": 1672,
@@ -91578,6 +90893,87 @@
       },
       {
         "_type": "block",
+        "_key": "bh",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sg",
+            "marks": [],
+            "text": "Anna thinks: \"Every advert is spam.\" Ben thinks: \"If I ordered it, it is fine.\" Both have a point. But the AI gets two answers to the same question."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bm",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "si",
+            "marks": [],
+            "text": "The solution is not a better person. It is a "
+          },
+          {
+            "_type": "span",
+            "_key": "sj",
+            "marks": ["strong"],
+            "text": "better rule"
+          },
+          { "_type": "span", "_key": "sk", "marks": [], "text": ": " },
+          {
+            "_type": "span",
+            "_key": "sl",
+            "marks": ["em"],
+            "text": "Did the person ask for this mail, or buy something?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bo",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sn",
+            "marks": [],
+            "text": "Which examples do I need?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bs",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sp",
+            "marks": [],
+            "text": "This depends on what the AI must do later. Imagine that you want to find spam. If you collect "
+          },
+          {
+            "_type": "span",
+            "_key": "sq",
+            "marks": ["strong"],
+            "text": "only spam"
+          },
+          {
+            "_type": "span",
+            "_key": "sr",
+            "marks": [],
+            "text": ", the AI never sees a normal advert that somebody wanted. Then it may learn: \"A link means spam.\""
+          }
+        ]
+      },
+      {
+        "_type": "block",
         "_key": "bw",
         "style": "normal",
         "markDefs": [],
@@ -91586,35 +90982,32 @@
             "_type": "span",
             "_key": "st",
             "marks": [],
-            "text": "실제 분류기라면 제목과 본문을 모델이 처리할 수 있는 표현으로 바꾸거나 다른 정보를 더 사용할 수 있습니다. 중요한 것은 ‘이름에 특성이라고 써 있는 열’을 찾는 일이 아니라, "
+            "text": "So collect also the cases that "
           },
           {
             "_type": "span",
             "_key": "su",
             "marks": ["strong"],
-            "text": "예측을 위해 어떤 정보를 제공하는지"
+            "text": "look similar but are different"
           },
-          {
-            "_type": "span",
-            "_key": "sv",
-            "marks": [],
-            "text": "를 구별하는 일입니다."
-          }
+          { "_type": "span", "_key": "sv", "marks": [], "text": ":" }
         ]
       },
       {
         "_type": "block",
         "_key": "by",
-        "style": "h2",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "sx",
             "marks": [],
-            "text": "특성은 숫자만 뜻하지 않습니다"
+            "text": "the newsletter that you ordered"
           }
-        ]
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
@@ -91626,9 +91019,11 @@
             "_type": "span",
             "_key": "sz",
             "marks": [],
-            "text": "본문 글자 수처럼 처음부터 숫자인 특성도 있고, 메일 내용처럼 텍스트에서 출발하는 특성도 있습니다. 이미지와 음성도 입력으로 사용할 수 있습니다. 다만 모델이 계산할 때는 해당 모델이 처리할 수 있는 수치 표현으로 변환하는 과정이 필요합니다."
+            "text": "the receipt from a shop"
           }
-        ]
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
@@ -91640,9 +91035,1016 @@
             "_type": "span",
             "_key": "s11",
             "marks": [],
-            "text": "입력 문장을 토큰으로 나누거나, 이미지의 픽셀 값을 사용하거나, 정보를 벡터로 표현하는 방식이 여기에 해당합니다. 모델에 따라 사람이 미리 정한 단서를 쓰기도 하고, 학습 과정에서 유용한 내부 표현을 배우기도 합니다."
+            "text": "the mail from a friend with three links"
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b18",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l16",
+            "_type": "link",
+            "href": "https://arxiv.org/abs/1803.09010",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s13",
+            "marks": [],
+            "text": "Write down two things as well: where the examples come from, and "
+          },
+          {
+            "_type": "span",
+            "_key": "s14",
+            "marks": ["strong"],
+            "text": "what is missing"
+          },
+          {
+            "_type": "span",
+            "_key": "s15",
+            "marks": [],
+            "text": ". In 2018, researchers suggested giving every data set such a sheet, like the one that comes with an electronic part."
+          },
+          { "_type": "span", "_key": "s17", "marks": ["l16"], "text": "[1]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1a",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s19",
+            "marks": [],
+            "text": "How do I write a good rule?"
           }
         ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1d",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1b",
+            "marks": ["strong"],
+            "text": "Take 50 examples."
+          },
+          {
+            "_type": "span",
+            "_key": "s1c",
+            "marks": [],
+            "text": " Two people label them, and they do not talk to each other."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1g",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1e",
+            "marks": ["strong"],
+            "text": "Look only at the differences."
+          },
+          {
+            "_type": "span",
+            "_key": "s1f",
+            "marks": [],
+            "text": " Here your rule has a hole."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1j",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1h",
+            "marks": ["strong"],
+            "text": "Close the hole"
+          },
+          {
+            "_type": "span",
+            "_key": "s1i",
+            "marks": [],
+            "text": " with one sentence and one example."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1m",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1k",
+            "marks": ["strong"],
+            "text": "Do it again"
+          },
+          {
+            "_type": "span",
+            "_key": "s1l",
+            "marks": [],
+            "text": " with 50 new ones. Are there fewer differences?"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1o",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1n",
+            "marks": [],
+            "text": "Only then label the big rest."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1s",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1p",
+            "marks": [],
+            "text": "If you change the rule later, look at the "
+          },
+          {
+            "_type": "span",
+            "_key": "s1q",
+            "marks": ["strong"],
+            "text": "old"
+          },
+          {
+            "_type": "span",
+            "_key": "s1r",
+            "marks": [],
+            "text": " labels again. If not, the same mail has a different answer before and after Tuesday."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1u",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1t",
+            "marks": [],
+            "text": "What if nobody is sure?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1y",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1v",
+            "marks": [],
+            "text": "Do not guess. Give these cases a third stack: "
+          },
+          {
+            "_type": "span",
+            "_key": "s1w",
+            "marks": ["strong"],
+            "text": "\"to check\""
+          },
+          {
+            "_type": "span",
+            "_key": "s1x",
+            "marks": [],
+            "text": ". It is not an answer. It only means: we do not know yet."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b20",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1z",
+            "marks": [],
+            "text": "But do not forget them. If you simply leave out all difficult cases, the test becomes easy and the result looks wonderful. In real life, the difficult cases come back."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b22",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s21",
+            "marks": [],
+            "text": "Can I get labels without people?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b26",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l24",
+            "_type": "link",
+            "href": "https://developers.google.com/machine-learning/crash-course/overfitting/labels",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s23",
+            "marks": [],
+            "text": "Sometimes. There are two kinds of labels:"
+          },
+          { "_type": "span", "_key": "s25", "marks": ["l24"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t2a",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r27",
+            "cells": ["| Example", "Danger"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r28",
+            "cells": [
+              "**Direct label**",
+              "You want to know who has a bicycle. You asked them",
+              "Often not available"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r29",
+            "cells": [
+              "**Proxy label** (a replacement)",
+              "You take the people who read a bicycle magazine",
+              "Similar, but not the same"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2e",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2b",
+            "marks": [],
+            "text": "A replacement is useful, but always ask what is "
+          },
+          {
+            "_type": "span",
+            "_key": "s2c",
+            "marks": ["strong"],
+            "text": "between"
+          },
+          {
+            "_type": "span",
+            "_key": "s2d",
+            "marks": [],
+            "text": " the two. A mail that nobody reported is not automatically a good mail. Maybe the person just deleted it."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2g",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2f",
+            "marks": [],
+            "text": "Do labels contain many mistakes?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2m",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2k",
+            "_type": "link",
+            "href": "https://arxiv.org/abs/2103.14749",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2h",
+            "marks": [],
+            "text": "More than you think, even in famous collections. Researchers checked ten well-known test sets and estimated that on average at least "
+          },
+          {
+            "_type": "span",
+            "_key": "s2i",
+            "marks": ["strong"],
+            "text": "3.3%"
+          },
+          {
+            "_type": "span",
+            "_key": "s2j",
+            "marks": [],
+            "text": " of the labels were wrong. For one of them, ImageNet, it was at least 6%."
+          },
+          { "_type": "span", "_key": "s2l", "marks": ["l2k"], "text": "[3]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2r",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2o",
+            "_type": "link",
+            "href": "https://dechive.dev/knowledge/knowledge-k03-10",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2n",
+            "marks": [],
+            "text": "What does this do to the AI? It depends on the method. We tried it with flowers: read "
+          },
+          {
+            "_type": "span",
+            "_key": "s2p",
+            "marks": ["l2o"],
+            "text": "supervised learning"
+          },
+          { "_type": "span", "_key": "s2q", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2t",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2s",
+            "marks": [],
+            "text": "Can AI write the labels?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2v",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2u",
+            "marks": [],
+            "text": "Yes, and it is much faster. But then the first AI passes its mistakes on to the second one. A good way is to share the work:"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2x",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2w",
+            "marks": [],
+            "text": "The AI labels the easy cases."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b31",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2y",
+            "marks": [],
+            "text": "People check a "
+          },
+          {
+            "_type": "span",
+            "_key": "s2z",
+            "marks": ["strong"],
+            "text": "random"
+          },
+          {
+            "_type": "span",
+            "_key": "s30",
+            "marks": [],
+            "text": " part of them."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b33",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s32",
+            "marks": [],
+            "text": "People decide the difficult ones."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b35",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s34",
+            "marks": [],
+            "text": "And do not forget the people who do this work. Some of them look at terrible pictures all day so that others do not have to. Fair pay and breaks are part of good data."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b37",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s36",
+            "marks": [],
+            "text": "Where do I meet this in daily life?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3b",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s38",
+            "marks": [],
+            "text": "You label more often than you think: each time you click \"this is spam\", give a chatbot a thumbs up, or put a photo in the album \"holiday\". Companies "
+          },
+          {
+            "_type": "span",
+            "_key": "s39",
+            "marks": ["strong"],
+            "text": "can"
+          },
+          {
+            "_type": "span",
+            "_key": "s3a",
+            "marks": [],
+            "text": " use such clicks for training. If you do not want this, look in the settings under \"data\" or \"privacy\"."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3g",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3d",
+            "_type": "link",
+            "href": "https://dechive.dev/knowledge/data-cleaning-and-preprocessing",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3c",
+            "marks": [],
+            "text": "Next, read "
+          },
+          {
+            "_type": "span",
+            "_key": "s3e",
+            "marks": ["l3d"],
+            "text": "how to clean data"
+          },
+          {
+            "_type": "span",
+            "_key": "s3f",
+            "marks": [],
+            "text": " before AI uses it."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3i",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3h",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3n",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3k",
+            "_type": "link",
+            "href": "https://arxiv.org/abs/1803.09010",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3j",
+            "marks": [],
+            "text": "Gebru and others, "
+          },
+          {
+            "_type": "span",
+            "_key": "s3l",
+            "marks": ["l3k"],
+            "text": "Datasheets for datasets"
+          },
+          {
+            "_type": "span",
+            "_key": "s3m",
+            "marks": [],
+            "text": " (first version 2018)"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3r",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3p",
+            "_type": "link",
+            "href": "https://developers.google.com/machine-learning/crash-course/overfitting/labels",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3o",
+            "marks": [],
+            "text": "Google for Developers, "
+          },
+          {
+            "_type": "span",
+            "_key": "s3q",
+            "marks": ["l3p"],
+            "text": "Labels: direct and proxy"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3w",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3t",
+            "_type": "link",
+            "href": "https://arxiv.org/abs/2103.14749",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3s",
+            "marks": [],
+            "text": "Northcutt and others, "
+          },
+          {
+            "_type": "span",
+            "_key": "s3u",
+            "marks": ["l3t"],
+            "text": "Pervasive label errors in test sets"
+          },
+          { "_type": "span", "_key": "s3v", "marks": [], "text": " (2021)" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b40",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3y",
+            "_type": "link",
+            "href": "https://pair.withgoogle.com/chapter/data-collection/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3x",
+            "marks": [],
+            "text": "Google PAIR Guidebook, "
+          },
+          {
+            "_type": "span",
+            "_key": "s3z",
+            "marks": ["l3y"],
+            "text": "Data collection and evaluation"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b42",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s41",
+            "marks": [],
+            "text": "All sources were checked on December 22, 2026. Anna, Ben and their mails are invented."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "knowledge-features-vs-labels",
+    "title": "Feature vs label: what is the difference in AI?",
+    "summary": "A feature is a clue. The label is the answer that AI must learn to find. The same column can be both: it depends on your question. See it with one simple table, and avoid the most common mistake.",
+    "slug": "features-vs-labels",
+    "publishedAt": "2026-11-02T13:44:10.259Z",
+    "updatedAt": "2026-12-22T00:00:00Z",
+    "category": "Data & Machine Learning",
+    "categorySlug": "foundations-data-ml",
+    "layer": "foundations",
+    "tags": [],
+    "keywords": [
+      "feature vs label",
+      "difference between feature and label",
+      "what is a label in machine learning",
+      "what is a feature in machine learning",
+      "X and y machine learning",
+      "data leakage",
+      "supervised learning"
+    ],
+    "thumbnail": {
+      "_type": "image",
+      "alt": "A sealed envelope, two blue glass cards and a blank paper tag lie on a shining red-brown desk in a dark library",
+      "caption": "The cards are the clues. The answer goes on the tag. · DECHIVE",
+      "asset": {
+        "_id": "8f7bc0650b90d04dbd0507bd59fdbaf99169ef64-1672x941",
+        "url": "/media/8f7bc0650b90d04dbd0507bd59fdbaf99169ef64-1672x941",
+        "metadata": {
+          "dimensions": {
+            "width": 1672,
+            "height": 941,
+            "aspectRatio": 1.7768331562167907
+          }
+        }
+      }
+    },
+    "bodyText": "A feature is a clue that the AI can see. A label is the right answer that it should learn to find.\n\nYou want to know if a mail is spam? The number of links is a feature. \"Spam\" or \"not spam\" is the label.\n\nCan I see it in one table?\n\nWords and links are features. The AI looks at them.\n\n\"Is it spam?\" is the label. The AI must learn to find it.\n\nThe number of the mail is neither. It only helps you to find the line again.\n\nIn books and programs, you often see letters: X for the features and y for the label. That is all they mean.\n\nHow do I know which is which?\n\nNot from the table. From your question.\n\n\"What will this flat cost?\" Then the price is the label.\n\n\"How fast will it sell at this price?\" Now the price is a clue, and the number of days is the label.\n\nSo write down your question first. One sentence is enough: \"I want to find out ___ at the moment when ___.\" The first gap is your label. The second one tells you which features you may use.\n\nIf AI sees the label, is this not cheating?\n\nNo, if you do it in the right order. It works like cards for learning words:\n\nThe AI sees the front: 900 words, 3 links.\n\nIt guesses: \"Not spam.\"\n\nNow you turn the card: \"Spam.\"\n\nIt corrects itself a little. Next card.\n\nIn the test, it sees only the front. And in real life, there is no back at all: a new mail arrives, and nobody knows the answer yet.\n\nWhat is the most common mistake?\n\nA label that hides between the features.\n\nImagine a column: \"The user reported this mail the next day.\" It is nearly the same as the answer. In the test, the AI is brilliant. But when a new mail arrives, there is no next day yet, and the AI is lost.\n\nLook at the diagram again. For the first question, \"days to sell\" is in a grey box for the same reason: before the sale, nobody knows it. This mistake is called data leakage.\n\nAsk for each feature: \"Do I know this at the moment of the question?\"\n\nIs a label always a word?\n\nNo.\n\nBe careful: sometimes people write 0 for \"not spam\" and 1 for \"spam\". It is still a group. Spam is not \"one more\" than a good mail. Read classification or regression for more.\n\nDoes a feature have to be a number?\n\nFor the computer, yes, in the end. But you do not have to do it by hand. A photo already consists of numbers, one for each point of colour. Text is cut into small pieces, and each piece gets a number.\n\nLarge AI models then find their own clues. Nobody tells them: \"Look at the ears.\" But with tables, it is still worth choosing good clues yourself. Read feature engineering.\n\nIs the label always true?\n\nNo. A label is only what somebody wrote down. People get tired, or they understand the rule in a different way. Read who tells AI the right answer.\n\nAnd the answer from the AI is not a label either. It is a guess. It becomes a fact only when somebody checks it.\n\nDoes all AI need labels?\n\nNo. Some methods look for groups without any answers. Others hide a word in a sentence and try to find it: then the text itself is the label. This is how large language models begin to learn.\n\nSources checked\n\nGoogle for Developers, Supervised learning\n\nGoogle for Developers, Machine learning glossary\n\nscikit-learn, Common pitfalls: data leakage\n\nAll sources were checked on December 22, 2026. The mails and the flat are invented examples. Mail Words Links Is it spam? 1 120 0 no 2 900 3 **yes** 3 450 1 no Label Kind of task Spam or not spam Choose a group: *classification* Dog, cat or bird Choose a group: *classification* $250,000 Find a number: *regression*",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "b5",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s0", "marks": [], "text": "A " },
+          {
+            "_type": "span",
+            "_key": "s1",
+            "marks": ["strong"],
+            "text": "feature"
+          },
+          {
+            "_type": "span",
+            "_key": "s2",
+            "marks": [],
+            "text": " is a clue that the AI can see. A "
+          },
+          {
+            "_type": "span",
+            "_key": "s3",
+            "marks": ["strong"],
+            "text": "label"
+          },
+          {
+            "_type": "span",
+            "_key": "s4",
+            "marks": [],
+            "text": " is the right answer that it should learn to find."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6",
+            "marks": [],
+            "text": "You want to know if a mail is spam? The number of links is a feature. \"Spam\" or \"not spam\" is the label."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b9",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8",
+            "marks": [],
+            "text": "Can I see it in one table?"
+          }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "te",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "ra",
+            "cells": ["Mail", "Words", "Links", "Is it spam?"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rb",
+            "cells": ["1", "120", "0", "no"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rc",
+            "cells": ["2", "900", "3", "**yes**"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rd",
+            "cells": ["3", "450", "1", "no"]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bj",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sf",
+            "marks": ["strong"],
+            "text": "Words"
+          },
+          { "_type": "span", "_key": "sg", "marks": [], "text": " and " },
+          {
+            "_type": "span",
+            "_key": "sh",
+            "marks": ["strong"],
+            "text": "links"
+          },
+          {
+            "_type": "span",
+            "_key": "si",
+            "marks": [],
+            "text": " are features. The AI looks at them."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bm",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sk",
+            "marks": ["strong"],
+            "text": "\"Is it spam?\""
+          },
+          {
+            "_type": "span",
+            "_key": "sl",
+            "marks": [],
+            "text": " is the label. The AI must learn to find it."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bp",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sn",
+            "marks": ["strong"],
+            "text": "The number of the mail"
+          },
+          {
+            "_type": "span",
+            "_key": "so",
+            "marks": [],
+            "text": " is neither. It only helps you to find the line again."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bv",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sq",
+            "marks": [],
+            "text": "In books and programs, you often see letters: "
+          },
+          { "_type": "span", "_key": "sr", "marks": ["strong"], "text": "X" },
+          {
+            "_type": "span",
+            "_key": "ss",
+            "marks": [],
+            "text": " for the features and "
+          },
+          { "_type": "span", "_key": "st", "marks": ["strong"], "text": "y" },
+          {
+            "_type": "span",
+            "_key": "su",
+            "marks": [],
+            "text": " for the label. That is all they mean."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bx",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sw",
+            "marks": [],
+            "text": "How do I know which is which?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b11",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sy",
+            "marks": [],
+            "text": "Not from the table. From your "
+          },
+          {
+            "_type": "span",
+            "_key": "sz",
+            "marks": ["strong"],
+            "text": "question"
+          },
+          { "_type": "span", "_key": "s10", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "bodyImage",
+        "_key": "i12",
+        "alt": "Diagram: for the question what a flat will cost, price is the label; for the question how fast it will sell, price becomes a clue",
+        "caption": "No column is born as a label. · DECHIVE",
+        "asset": {
+          "_id": "4171c412bcced8f0e3170a1e68ed417fbd563cfa-1672x941",
+          "url": "/media/4171c412bcced8f0e3170a1e68ed417fbd563cfa-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
       },
       {
         "_type": "block",
@@ -91654,7 +92056,7 @@
             "_type": "span",
             "_key": "s13",
             "marks": [],
-            "text": "따라서 ‘사진 분류 AI를 만들려면 사람이 귀 길이와 꼬리 길이를 전부 적어야 한다’고 이해할 필요는 없습니다. 입력을 어떻게 표현하고 처리하는지는 모델과 작업에 따라 달라집니다."
+            "text": "\"What will this flat cost?\" Then the price is the label."
           }
         ]
       },
@@ -91668,21 +92070,7 @@
             "_type": "span",
             "_key": "s15",
             "marks": [],
-            "text": "특성의 수가 많다고 항상 더 좋은 것도 아닙니다. 필요한 단서가 빠질 수 있고, 무관한 정보나 우연한 패턴이 추가될 수도 있습니다. 어떤 입력이 도움이 되는지는 새 자료에서의 성능으로 확인해야 합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b18",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s17",
-            "marks": [],
-            "text": "학습 때 라벨을 주면 정답을 보고 푸는 것 아닐까요?"
+            "text": "\"How fast will it sell at this price?\" Now the price is a clue, and the number of days is the label."
           }
         ]
       },
@@ -91694,23 +92082,79 @@
         "children": [
           {
             "_type": "span",
+            "_key": "s17",
+            "marks": [],
+            "text": "So write down your question "
+          },
+          {
+            "_type": "span",
+            "_key": "s18",
+            "marks": ["strong"],
+            "text": "first"
+          },
+          {
+            "_type": "span",
             "_key": "s19",
             "marks": [],
-            "text": "지도학습에서는 라벨을 사용해 배우는 것이 맞습니다. 다만 보통 "
+            "text": ". One sentence is enough: "
           },
           {
             "_type": "span",
             "_key": "s1a",
-            "marks": ["strong"],
-            "text": "라벨을 예측용 입력에 섞어서 답을 그대로 복사하게 만드는 방식"
+            "marks": ["em"],
+            "text": "\"I want to find out ___ at the moment when ___.\""
           },
           {
             "_type": "span",
             "_key": "s1b",
             "marks": [],
-            "text": "과는 구별합니다."
+            "text": " The first gap is your label. The second one tells you which features you may use."
           }
         ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1e",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1d",
+            "marks": [],
+            "text": "If AI sees the label, is this not cheating?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1g",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1f",
+            "marks": [],
+            "text": "No, if you do it in the right order. It works like cards for learning words:"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1i",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1h",
+            "marks": [],
+            "text": "The AI sees the front: 900 words, 3 links."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
       },
       {
         "_type": "block",
@@ -91720,32 +92164,13 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s1d",
-            "marks": [],
-            "text": "입력과 라벨을 분리해 생각하면 이해하기 쉽습니다. 모델이 M002의 특성 "
-          },
-          {
-            "_type": "span",
-            "_key": "s1e",
-            "marks": ["code"],
-            "text": "[900, 3]"
-          },
-          { "_type": "span", "_key": "s1f", "marks": [], "text": "을 보고 " },
-          { "_type": "span", "_key": "s1g", "marks": ["code"], "text": "정상" },
-          {
-            "_type": "span",
-            "_key": "s1h",
-            "marks": [],
-            "text": "이라고 예측했다고 합시다. 학습 절차는 이 예측을 라벨 "
-          },
-          { "_type": "span", "_key": "s1i", "marks": ["code"], "text": "스팸" },
-          {
-            "_type": "span",
             "_key": "s1j",
             "marks": [],
-            "text": "과 비교합니다. 그 차이를 손실로 계산하고, 모델의 종류에 맞는 학습 방법으로 반영합니다."
+            "text": "It guesses: \"Not spam.\""
           }
-        ]
+        ],
+        "listItem": "number",
+        "level": 1
       },
       {
         "_type": "block",
@@ -91757,9 +92182,11 @@
             "_type": "span",
             "_key": "s1l",
             "marks": [],
-            "text": "신경망처럼 기울기를 사용하는 모델은 손실을 줄이는 방향으로 매개변수를 조정할 수 있습니다. 다른 모델은 다른 방식으로 입력과 목표값의 관계를 학습할 수 있습니다. 모든 머신러닝 모델이 똑같은 업데이트 과정을 쓰는 것은 아닙니다."
+            "text": "Now you turn the card: \"Spam.\""
           }
-        ]
+        ],
+        "listItem": "number",
+        "level": 1
       },
       {
         "_type": "block",
@@ -91771,23 +92198,11 @@
             "_type": "span",
             "_key": "s1n",
             "marks": [],
-            "text": "여기서 학습이 목표로 하는 것은 세 행을 그대로 외우는 데 그치지 않고, 아직 보지 못한 메일에도 적용할 수 있는 관계를 찾는 것입니다. 앞의 작은 표는 역할을 설명할 뿐, 그 관계가 제대로 학습됐다는 증거가 아닙니다."
+            "text": "It corrects itself a little. Next card."
           }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1q",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1p",
-            "marks": [],
-            "text": "실제 예측에서는 라벨을 모릅니다"
-          }
-        ]
+        ],
+        "listItem": "number",
+        "level": 1
       },
       {
         "_type": "block",
@@ -91795,82 +92210,117 @@
         "style": "normal",
         "markDefs": [],
         "children": [
+          { "_type": "span", "_key": "s1p", "marks": [], "text": "In the " },
+          {
+            "_type": "span",
+            "_key": "s1q",
+            "marks": ["strong"],
+            "text": "test"
+          },
           {
             "_type": "span",
             "_key": "s1r",
             "marks": [],
-            "text": "새 메일이 도착하면 본문이나 링크 수 같은 입력은 얻을 수 있지만, 우리가 맞히려는 스팸 여부는 아직 모릅니다. 모델은 특성만 받아 예측을 내놓습니다."
+            "text": ", it sees only the front. And in real life, there is no back at all: a new mail arrives, and nobody knows the answer yet."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b20",
-        "style": "normal",
+        "_key": "b1u",
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s1t",
             "marks": [],
-            "text": "학습 때 목표값으로 사용한 라벨과 모델이 출력한 예측값은 구별해야 합니다. 흔히 수식이나 코드에서는 입력을 "
-          },
-          { "_type": "span", "_key": "s1u", "marks": ["code"], "text": "X" },
-          {
-            "_type": "span",
-            "_key": "s1v",
-            "marks": [],
-            "text": ", 목표값을 "
-          },
-          { "_type": "span", "_key": "s1w", "marks": ["code"], "text": "y" },
-          {
-            "_type": "span",
-            "_key": "s1x",
-            "marks": [],
-            "text": ", 모델의 예측을 "
-          },
-          { "_type": "span", "_key": "s1y", "marks": ["code"], "text": "ŷ" },
-          {
-            "_type": "span",
-            "_key": "s1z",
-            "marks": [],
-            "text": "처럼 표시합니다."
+            "text": "What is the most common mistake?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b23",
+        "_key": "b1w",
         "style": "normal",
         "markDefs": [],
         "children": [
-          { "_type": "span", "_key": "s21", "marks": ["code"], "text": "X" },
           {
             "_type": "span",
-            "_key": "s22",
+            "_key": "s1v",
             "marks": [],
-            "text": ": 모델에 제공하는 특성"
+            "text": "A label that hides between the features."
           }
-        ],
-        "listItem": "bullet",
-        "level": 1
+        ]
       },
       {
         "_type": "block",
-        "_key": "b26",
+        "_key": "b1y",
         "style": "normal",
         "markDefs": [],
         "children": [
-          { "_type": "span", "_key": "s24", "marks": ["code"], "text": "y" },
           {
             "_type": "span",
-            "_key": "s25",
+            "_key": "s1x",
             "marks": [],
-            "text": ": 학습·평가에서 비교하는 목표값"
+            "text": "Imagine a column: \"The user reported this mail the next day.\" It is nearly the same as the answer. In the test, the AI is brilliant. But when a new mail arrives, there is no next day yet, and the AI is lost."
           }
-        ],
-        "listItem": "bullet",
-        "level": 1
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b22",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1z",
+            "marks": [],
+            "text": "Look at the diagram again. For the first question, \"days to sell\" is in a grey box for the same reason: before the sale, nobody knows it. This mistake is called "
+          },
+          {
+            "_type": "span",
+            "_key": "s20",
+            "marks": ["strong"],
+            "text": "data leakage"
+          },
+          { "_type": "span", "_key": "s21", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b25",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s23",
+            "marks": [],
+            "text": "Ask for each feature: "
+          },
+          {
+            "_type": "span",
+            "_key": "s24",
+            "marks": ["strong"],
+            "text": "\"Do I know this at the moment of the question?\""
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b27",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s26",
+            "marks": [],
+            "text": "Is a label always a word?"
+          }
+        ]
       },
       {
         "_type": "block",
@@ -91878,117 +92328,88 @@
         "style": "normal",
         "markDefs": [],
         "children": [
-          { "_type": "span", "_key": "s27", "marks": ["code"], "text": "ŷ" },
-          {
-            "_type": "span",
-            "_key": "s28",
-            "marks": [],
-            "text": ": 모델이 계산한 예측값"
-          }
-        ],
-        "listItem": "bullet",
-        "level": 1
+          { "_type": "span", "_key": "s28", "marks": [], "text": "No." }
+        ]
       },
       {
-        "_type": "block",
-        "_key": "b2b",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+        "_type": "table",
+        "_key": "t2e",
+        "rows": [
           {
-            "_type": "span",
-            "_key": "s2a",
-            "marks": [],
-            "text": "평가용 자료에는 비교할 라벨이 있을 수 있습니다. 이때도 예측을 만들 때는 정답을 숨기고, 나온 예측을 나중에 라벨과 비교합니다. 실제 서비스에서는 결과를 확인하는 데 시간이 걸리거나 끝내 명확한 라벨을 얻기 어려운 경우도 있습니다."
+            "_type": "tableRow",
+            "_key": "r2a",
+            "cells": ["Label", "Kind of task"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2b",
+            "cells": ["Spam or not spam", "Choose a group: *classification*"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2c",
+            "cells": ["Dog, cat or bird", "Choose a group: *classification*"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2d",
+            "cells": ["$250,000", "Find a number: *regression*"]
           }
         ]
       },
       {
-        "_type": "bodyImage",
-        "_key": "i2c",
-        "alt": "학습 때 입력 [900, 3]의 정상 예측을 스팸 라벨과 비교해 손실을 반영하고, 새 메일에서는 특성만으로 예측함을 비교한 도식. 평가 시에도 라벨은 예측 후 비교",
-        "caption": "라벨은 학습·평가의 비교 기준입니다. 새 메일에 대한 모델의 출력은 아직 확인되지 않은 예측입니다. 개념 도식. · DECHIVE",
-        "asset": {
-          "_id": "088515bba544e1cba30b4fcd863ea21b156ced1c-1672x941",
-          "url": "/media/088515bba544e1cba30b4fcd863ea21b156ced1c-1672x941",
-          "metadata": {
-            "dimensions": {
-              "width": 1672,
-              "height": 941,
-              "aspectRatio": 1.7768331562167907
-            }
-          }
-        }
-      },
-      {
         "_type": "block",
-        "_key": "b2g",
+        "_key": "b2j",
         "style": "normal",
-        "markDefs": [],
+        "markDefs": [
+          {
+            "_key": "l2g",
+            "_type": "link",
+            "href": "https://dechive.dev/knowledge/knowledge-k03-15",
+            "openInNewTab": true
+          }
+        ],
         "children": [
-          { "_type": "span", "_key": "s2d", "marks": [], "text": "모델이 " },
-          { "_type": "span", "_key": "s2e", "marks": ["code"], "text": "스팸" },
           {
             "_type": "span",
             "_key": "s2f",
             "marks": [],
-            "text": "이라고 출력했다고 해서 그 순간 객관적인 정답이 생긴 것은 아닙니다. 신뢰할 수 있는 기준으로 확인해야 예측이 맞았는지 판단할 수 있습니다."
-          }
+            "text": "Be careful: sometimes people write 0 for \"not spam\" and 1 for \"spam\". It is still a group. Spam is not \"one more\" than a good mail. Read "
+          },
+          {
+            "_type": "span",
+            "_key": "s2h",
+            "marks": ["l2g"],
+            "text": "classification or regression"
+          },
+          { "_type": "span", "_key": "s2i", "marks": [], "text": " for more." }
         ]
       },
       {
         "_type": "block",
-        "_key": "b2i",
+        "_key": "b2l",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s2h",
+            "_key": "s2k",
             "marks": [],
-            "text": "라벨은 반드시 ‘정상·스팸’ 같은 이름일까요?"
+            "text": "Does a feature have to be a number?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b2k",
+        "_key": "b2n",
         "style": "normal",
         "markDefs": [],
         "children": [
-          {
-            "_type": "span",
-            "_key": "s2j",
-            "marks": [],
-            "text": "분류 문제에서는 라벨이 범주인 경우가 많습니다. 하지만 목표값이 숫자인 문제도 있습니다. 주택 가격을 예측한다면 면적이나 위치 등이 입력 후보가 되고, 해당 사례의 거래 가격이 목표값이 될 수 있습니다. 이런 숫자 예측은 회귀 문제의 예입니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2q",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          { "_type": "span", "_key": "s2l", "marks": [], "text": "반대로 " },
           {
             "_type": "span",
             "_key": "s2m",
-            "marks": ["code"],
-            "text": "정상=0"
-          },
-          { "_type": "span", "_key": "s2n", "marks": [], "text": ", " },
-          {
-            "_type": "span",
-            "_key": "s2o",
-            "marks": ["code"],
-            "text": "스팸=1"
-          },
-          {
-            "_type": "span",
-            "_key": "s2p",
             "marks": [],
-            "text": "처럼 라벨을 숫자로 저장해도 원래 문제는 여전히 범주를 고르는 분류입니다. 스팸이 정상보다 ‘한 단위 더 크다’는 뜻은 아닙니다. 저장 형태보다 그 값이 무엇을 의미하는지가 중요합니다."
+            "text": "For the computer, yes, in the end. But you do not have to do it by hand. A photo already consists of numbers, one for each point of colour. Text is cut into small pieces, and each piece gets a number."
           }
         ]
       },
@@ -91996,14 +92417,28 @@
         "_type": "block",
         "_key": "b2s",
         "style": "normal",
-        "markDefs": [],
+        "markDefs": [
+          {
+            "_key": "l2p",
+            "_type": "link",
+            "href": "https://dechive.dev/knowledge/what-is-feature-engineering",
+            "openInNewTab": true
+          }
+        ],
         "children": [
           {
             "_type": "span",
-            "_key": "s2r",
+            "_key": "s2o",
             "marks": [],
-            "text": "또 ‘라벨’이라는 말이 붙었다고 무조건 오류 없는 진실인 것도 아닙니다. 사람이 잘못 분류했거나, 서로 다른 기준으로 표시했거나, 측정값에 오차가 있을 수 있습니다. 학습의 목표로 쓸 값이므로 그 의미와 생성 기준을 분명하게 해야 합니다."
-          }
+            "text": "Large AI models then find their own clues. Nobody tells them: \"Look at the ears.\" But with tables, it is still worth choosing good clues yourself. Read "
+          },
+          {
+            "_type": "span",
+            "_key": "s2q",
+            "marks": ["l2p"],
+            "text": "feature engineering"
+          },
+          { "_type": "span", "_key": "s2r", "marks": [], "text": "." }
         ]
       },
       {
@@ -92016,176 +92451,125 @@
             "_type": "span",
             "_key": "s2t",
             "marks": [],
-            "text": "예측할 순간에 알 수 없는 정보가 들어가면 어떻게 될까요?"
+            "text": "Is the label always true?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b2y",
+        "_key": "b31",
         "style": "normal",
-        "markDefs": [],
+        "markDefs": [
+          {
+            "_key": "l2y",
+            "_type": "link",
+            "href": "https://dechive.dev/knowledge/data-collection-and-labeling",
+            "openInNewTab": true
+          }
+        ],
         "children": [
           {
             "_type": "span",
             "_key": "s2v",
             "marks": [],
-            "text": "메일을 받는 순간 스팸 여부를 예측하려는데 입력에 "
+            "text": "No. A label is only what "
           },
           {
             "_type": "span",
             "_key": "s2w",
-            "marks": ["code"],
-            "text": "사용자가 다음 날 스팸 신고했는지"
+            "marks": ["strong"],
+            "text": "somebody wrote down"
           },
           {
             "_type": "span",
             "_key": "s2x",
             "marks": [],
-            "text": "를 추가했다고 합시다. 과거 기록을 보면 이 열은 정답과 아주 밀접해 보일 수 있습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b30",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+            "text": ". People get tired, or they understand the rule in a different way. Read "
+          },
           {
             "_type": "span",
             "_key": "s2z",
-            "marks": [],
-            "text": "하지만 새 메일이 도착한 시점에는 다음 날 신고 여부를 알 수 없습니다. 나중에 생기는 정보를 학습용 입력에 넣어 평가하면 실제 사용 때 얻을 수 없는 도움을 받은 셈입니다. 이런 문제를 데이터 누출이라고 합니다."
-          }
+            "marks": ["l2y"],
+            "text": "who tells AI the right answer"
+          },
+          { "_type": "span", "_key": "s30", "marks": [], "text": "." }
         ]
       },
       {
         "_type": "block",
-        "_key": "b32",
+        "_key": "b35",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s31",
+            "_key": "s32",
             "marks": [],
-            "text": "스팸 신고를 라벨을 만드는 근거 중 하나로 활용하는 것과, 그 신고 결과를 미리 아는 것처럼 입력에 사용하는 것은 다릅니다. 핵심 질문은 간단합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b34",
-        "style": "blockquote",
-        "markDefs": [],
-        "children": [
+            "text": "And the answer from the AI is not a label either. It is a "
+          },
           {
             "_type": "span",
             "_key": "s33",
             "marks": ["strong"],
-            "text": "모델이 결정을 내려야 하는 바로 그 순간, 이 정보를 실제로 얻을 수 있는가?"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b36",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+            "text": "guess"
+          },
           {
             "_type": "span",
-            "_key": "s35",
+            "_key": "s34",
             "marks": [],
-            "text": "또 관리용 ID나 저장 폴더에 정답이 드러나도록 이름이 붙어 있다면, 그 이름을 입력에 섞는 것만으로도 평가가 왜곡될 수 있습니다. 반대로 어떤 ID 정보가 유효한지는 작업에 따라 달라지므로 모든 식별자를 무조건 제거한다는 규칙으로 외울 필요는 없습니다."
+            "text": ". It becomes a fact only when somebody checks it."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b38",
+        "_key": "b37",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s37",
+            "_key": "s36",
             "marks": [],
-            "text": "먼저 목표를 정해야 입력도 정할 수 있습니다"
+            "text": "Does all AI need labels?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b3a",
+        "_key": "b39",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s39",
+            "_key": "s38",
             "marks": [],
-            "text": "같은 메일 자료라도 스팸 여부를 예측할지, 답장이 올지를 예측할지에 따라 라벨이 달라집니다. 언제 예측할 것인지에 따라 사용할 수 있는 특성도 달라집니다. ‘메일 데이터가 있다’는 말만으로 입력과 정답이 자동으로 결정되지는 않습니다."
+            "text": "No. Some methods look for groups without any answers. Others hide a word in a sentence and try to find it: then the text itself is the label. This is how large language models begin to learn."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b3c",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3b",
-            "marks": [],
-            "text": "그리고 이 구분은 지도학습을 이해하는 출발점입니다. 라벨 없이 구조를 찾는 비지도학습 등에는 지금 설명한 입력·정답 쌍이 같은 형태로 주어지지 않을 수 있습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3g",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3d",
-            "marks": [],
-            "text": "데이터 표를 볼 때는 세 가지를 물어보세요. "
-          },
-          {
-            "_type": "span",
-            "_key": "s3e",
-            "marks": ["strong"],
-            "text": "무엇을 예측할 것인가, 그때 무엇을 알 수 있는가, 무엇을 기준으로 맞고 틀림을 확인할 것인가."
-          },
-          {
-            "_type": "span",
-            "_key": "s3f",
-            "marks": [],
-            "text": " 이 질문에 답하면 특성, 라벨, 예측값의 역할이 분명해집니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3i",
+        "_key": "b3b",
         "style": "h2",
         "markDefs": [],
         "children": [
-          { "_type": "span", "_key": "s3h", "marks": [], "text": "확인한 자료" }
+          {
+            "_type": "span",
+            "_key": "s3a",
+            "marks": [],
+            "text": "Sources checked"
+          }
         ]
       },
       {
         "_type": "block",
-        "_key": "b3m",
+        "_key": "b3f",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l3j",
+            "_key": "l3d",
             "_type": "link",
             "href": "https://developers.google.com/machine-learning/intro-to-ml/supervised",
             "openInNewTab": true
@@ -92194,56 +92578,56 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s3k",
-            "marks": ["l3j"],
-            "text": "Google — Supervised Learning"
+            "_key": "s3c",
+            "marks": [],
+            "text": "Google for Developers, "
           },
           {
             "_type": "span",
-            "_key": "s3l",
-            "marks": [],
-            "text": ": 특성과 라벨의 역할, 학습·평가·추론의 관계."
+            "_key": "s3e",
+            "marks": ["l3d"],
+            "text": "Supervised learning"
           }
         ],
-        "listItem": "bullet",
+        "listItem": "number",
         "level": 1
       },
       {
         "_type": "block",
-        "_key": "b3q",
+        "_key": "b3j",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l3n",
+            "_key": "l3h",
             "_type": "link",
-            "href": "https://developers.google.com/machine-learning/crash-course/overfitting/data-characteristics",
+            "href": "https://developers.google.com/machine-learning/glossary/fundamentals",
             "openInNewTab": true
           }
         ],
         "children": [
           {
             "_type": "span",
-            "_key": "s3o",
-            "marks": ["l3n"],
-            "text": "Google — Data characteristics"
+            "_key": "s3g",
+            "marks": [],
+            "text": "Google for Developers, "
           },
           {
             "_type": "span",
-            "_key": "s3p",
-            "marks": [],
-            "text": ": 입력 데이터의 다양한 형태와 품질."
+            "_key": "s3i",
+            "marks": ["l3h"],
+            "text": "Machine learning glossary"
           }
         ],
-        "listItem": "bullet",
+        "listItem": "number",
         "level": 1
       },
       {
         "_type": "block",
-        "_key": "b3u",
+        "_key": "b3n",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l3r",
+            "_key": "l3l",
             "_type": "link",
             "href": "https://scikit-learn.org/stable/common_pitfalls.html",
             "openInNewTab": true
@@ -92252,31 +92636,31 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s3s",
-            "marks": ["l3r"],
-            "text": "scikit-learn — Common pitfalls and recommended practices"
+            "_key": "s3k",
+            "marks": [],
+            "text": "scikit-learn, "
           },
           {
             "_type": "span",
-            "_key": "s3t",
-            "marks": [],
-            "text": ": 예측 시점에 사용할 수 없는 정보로 인한 데이터 누출."
+            "_key": "s3m",
+            "marks": ["l3l"],
+            "text": "Common pitfalls: data leakage"
           }
         ],
-        "listItem": "bullet",
+        "listItem": "number",
         "level": 1
       },
       {
         "_type": "block",
-        "_key": "b3w",
+        "_key": "b3p",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s3v",
+            "_key": "s3o",
             "marks": [],
-            "text": "※ 메일의 수치·라벨·예측은 설명용 가상 예시이며, 실제 모델 실험 결과가 아닙니다."
+            "text": "All sources were checked on December 22, 2026. The mails and the flat are invented examples."
           }
         ]
       }
