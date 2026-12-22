@@ -40033,18 +40033,18 @@
   },
   {
     "_id": "eidis-ai-update-qwen-image-2-1-turbo-eight-step-generation",
-    "title": "Qwen, 이미지 생성·편집 모델 Turbo 공개…40단계 처리 과정을 8단계로 줄였다",
-    "summary": "Alibaba의 Qwen 팀이 이미지 생성·편집 모델 Qwen-Image-2.1-Turbo를 공개했다. 기존 모델에서 사용하던 40단계 생성 설정을 8단계로 줄였으며, 모델 가중치와 상용 API를 제공한다. 다만 공개 가중치는 연구용 라이선스가 적용돼 상업적 자체 운영에는 별도 허가가 필요하다.",
+    "title": "Qwen-Image-2.1-Turbo: price, licence and what 8 steps mean",
+    "summary": "Alibaba's Qwen-Image-2.1-Turbo creates and edits pictures in 8 steps instead of 40. The API costs about 1.6 cents a picture. You can download the model, but you need a separate licence for business use.",
     "slug": "qwen-image-2-1-turbo-eight-step-generation",
     "publishedAt": "2026-10-10T03:00:00.000Z",
-    "updatedAt": "2026-10-10T20:40:34Z",
+    "updatedAt": "2026-12-22T00:00:00Z",
     "thumbnail": {
       "_type": "image",
-      "alt": "기존 Qwen-Image-2.1의 40단계 이미지 생성 과정과 Qwen-Image-2.1-Turbo의 8단계 생성 과정을 비교하고, 이미지 생성 및 편집 기능과 공개 모델 가중치·API 제공 방식을 표현한 이미지",
-      "caption": "Qwen-Image-2.1-Turbo는 기존 Qwen-Image-2.1의 이미지 생성·편집 기능을 기반으로, 권장 노이즈 제거 과정을 8단계로 줄인 가속 모델이다. 이미지: DECHIVE 제작",
+      "alt": "Comparison image: Qwen-Image-2.1 makes a lake picture in 40 steps, and Qwen-Image-2.1-Turbo makes it in 8 steps",
+      "caption": "Concept image by DECHIVE. Fewer steps do not always mean the same cut in time. Information: Qwen.",
       "asset": {
-        "_id": "b3677e56f33c98c5bd0bee61b85b4c11cc8a7c48-1672x941",
-        "url": "/media/b3677e56f33c98c5bd0bee61b85b4c11cc8a7c48-1672x941",
+        "_id": "70c95d0122cda82bafa02abde33ca967c650c16e-1672x941",
+        "url": "/media/70c95d0122cda82bafa02abde33ca967c650c16e-1672x941",
         "metadata": {
           "dimensions": {
             "width": 1672,
@@ -40054,7 +40054,7 @@
         }
       }
     },
-    "bodyText": "이미지 생성 모델은 왜 여러 단계를 거쳐 이미지를 만드는가\n\n생성형 AI로 이미지를 만들 때 사용자는 대개 하나의 명령을 입력한다. 예를 들어 ‘나무 책상 위에 놓인 커피잔을 자연광이 들어오는 사진처럼 만들어줘’라고 요청할 수 있다.\n\n사용자에게는 하나의 요청이지만, 이미지 생성 모델 내부에서는 여러 계산 과정이 진행된다. 확산 모델 계열에서는 이미지의 노이즈를 단계적으로 제거하면서 원하는 결과에 가까운 이미지를 만들어간다. 이 과정을 Denoising, 즉 노이즈 제거 과정이라고 부른다.\n\n일반적으로 처리 단계를 많이 사용할수록 계산 부담이 증가한다. 하지만 단계를 무조건 줄인다고 해서 같은 품질을 유지할 수 있는 것은 아니다. 생성 단계를 줄이면서도 이미지의 구성, 질감, 텍스트 표현, 편집 결과를 얼마나 유지할 수 있는지가 중요한 기술적 과제다.\n\n이번 Qwen-Image-2.1-Turbo는 바로 이 문제에 초점을 맞춘 모델이다.\n\n무엇이 발표됐는가\n\n2026년 10월 9일, Qwen 팀이 Qwen-Image-2.1-Turbo의 모델 가중치를 공개했다. 이 모델은 기존 Qwen-Image-2.1을 기반으로 만든 가속 체크포인트다.\n\n기존 모델의 공식 사용 예시는 이미지 생성과 편집에 40단계의 추론 설정을 사용한다. 반면 Turbo 모델은 8단계 노이즈 제거 일정이 체크포인트에 포함돼 있다. 따라서 개발자가 별도로 샘플링 일정을 구성하지 않아도 모델의 권장 설정을 사용할 수 있다.\n\n40단계에서 8단계로 줄었다는 것은 계산 단계가 5분의 1이 됐다는 의미이지, 실제 이미지 생성 시간이 반드시 5배 빨라진다는 의미는 아니다. 실행 속도에는 GPU, 메모리, 이미지 크기, 모델 로딩, 텍스트 인코딩, 캐시 사용 여부 등이 영향을 준다.\n\n이번 발표만으로 모든 환경에서 동일한 속도 향상률을 보장할 수는 없다.\n\n주요 기능 ① — 이미지 생성과 편집을 하나의 모델에서 수행\n\nQwen-Image-2.1-Turbo는 텍스트로 새로운 이미지를 생성하는 기능과 기존 이미지를 수정하는 기능을 함께 제공한다.\n\n사용자는 텍스트만 입력해 이미지를 만들거나, 기존 사진을 입력하고 배경을 변경하거나, 스케치를 실제 사진처럼 변환하는 작업을 요청할 수 있다. 공식 모델 카드에는 스케치 형태의 요트 이미지를 입력한 뒤 사실적인 사진으로 변환하는 예시가 포함돼 있다.\n\n이는 이미지 생성과 이미지 편집을 완전히 별개의 모델로 구성하지 않아도 된다는 의미다. 다만 모든 편집 요청에서 원본 이미지의 구조나 인물의 정체성이 완벽하게 유지된다는 뜻은 아니다. 실제 서비스에 사용하려면 수정 전후의 일관성을 별도로 검증해야 한다.\n\n주요 기능 ② — 70억 파라미터의 이미지 생성 구조\n\nQwen-Image-2.1-Turbo는 기존 Qwen-Image-2.1과 동일한 7B 이미지 생성 아키텍처를 사용한다. 여기서 7B는 이미지 생성 구성요소의 약 70억 파라미터를 의미한다.\n\n실제 파이프라인에는 텍스트 인코더와 이미지 디코더 등 다른 구성요소도 포함되므로, 전체 실행 시스템의 크기를 단순히 70억 파라미터라고 표현해서는 안 된다.\n\n또한 이 모델은 QwenImage21Pipeline을 통해 실행할 수 있다. 개발자는 기존 Qwen-Image-2.1 파이프라인과 유사한 구조로 Turbo 체크포인트를 불러올 수 있다.\n\n주요 기능 ③ — 8단계 샘플링과 캐시 재사용\n\nTurbo 모델은 권장 8단계 샘플링 설정을 모델 체크포인트에 저장한다. 또한 기본 생성 설정으로 CFG=1을 사용하며, Prefix KV caching을 통해 텍스트와 참조 이미지에서 계산한 정보를 다음 단계에 재사용한다.\n\n이 구조는 동일한 조건 정보를 반복해서 계산하는 부담을 줄이기 위한 것이다.\n\n공식 문서에는 중요한 구현상의 주의점도 있다. 단순히 num_inference_steps 값을 변경한다고 해서 체크포인트에 저장된 샘플링 일정이 자동으로 바뀌지는 않는다. 다른 샘플링 일정을 시험하려면 별도의 sigmas 설정을 명시해야 한다. Qwen은 이러한 다른 일정에 대해서는 아직 평가하지 않았다고 설명한다.\n\n주요 기능 ④ — 투명 이미지와 다양한 편집 작업\n\nQwen은 Turbo 모델 카드에서 여러 이미지 생성·편집 예시를 공개했다. 대표적으로 인물 사진, 포스터, UI 레이아웃, 투명 배경 이미지, 단일 이미지 변환, 여러 참조 이미지 조합 등이 포함된다.\n\n기존 Qwen-Image-2.1은 RGBA 투명 이미지 생성과 다중 참조 이미지 편집을 지원했다. Turbo는 이러한 이미지 생성·편집 계열을 기반으로 한 가속 모델이다.\n\n다만 특정 편집 기능이 원본 모델과 동일한 품질로 작동하는지는 별도의 비교 테스트가 필요하다. 기능을 지원한다는 사실과 결과 품질이 동일하다는 사실은 구분해야 한다.\n\n주요 기능 ⑤ — 2K 이미지 생성 설정\n\n공식 모델 카드에는 2K 수준의 이미지 생성 해상도와 여러 화면 비율이 제시돼 있다.\n\n1:1은 2048×2048, 4:3은 2400×1792, 3:4는 1792×2400, 16:9는 2752×1536, 9:16은 1536×2752의 공식 예시 해상도가 제시된다.\n\n이 설정은 모델 카드에서 제시한 권장 해상도 예시다. 모든 해상도에서 동일한 품질이나 실행 시간을 보장한다는 의미는 아니다.\n\n모델 가중치는 실제로 공개됐는가\n\n공개됐다. Qwen 공식 Hugging Face 저장소에서 모델 파일과 사용 방법을 확인할 수 있다.\n\n모델은 Diffusers와 Safetensors 형식으로 제공되며, 개발자가 호환되는 GPU 환경에서 직접 실행할 수 있도록 예제 코드도 공개돼 있다.\n\n다만 공개 가중치를 다운로드할 수 있다는 사실과 상업적으로 자유롭게 사용할 수 있다는 사실은 다르다.\n\n라이선스 — 가장 중요한 제한\n\n이번 모델은 Qwen Research License Agreement를 적용한다. 연구와 평가 목적의 사용을 위한 라이선스이며, 상업적 사용에는 별도 라이선스가 필요하다.\n\n따라서 모델 파일을 내려받아 직접 실행할 수 있다는 이유만으로 유료 이미지 생성 서비스나 상업용 SaaS에 자유롭게 탑재할 수 있다고 판단해서는 안 된다.\n\n오픈 가중치와 상업적 사용이 자유로운 오픈소스는 같은 의미가 아니다. 또한 공개 모델 가중치에 적용되는 라이선스와 Alibaba Cloud가 제공하는 유료 API의 서비스 이용 조건도 구분해야 한다.\n\nAPI도 이용할 수 있는가\n\n이용할 수 있다. Alibaba Cloud Model Studio는 qwen-image-2.1-turbo를 이미지 생성 API 모델로 제공한다.\n\n공식 문서에는 텍스트와 이미지 입력을 지원하고, 결과로 이미지를 출력하는 모델로 명시돼 있다. 다만 Function Calling, 웹 검색, 구조화 출력, 배치 추론 등은 지원하지 않는 것으로 표시돼 있다.\n\n따라서 이 모델은 일반적인 대화형 AI나 에이전트용 언어모델이 아니라 이미지 생성·편집 작업에 특화된 모델로 이해해야 한다.\n\n가격과 지역별 제공 조건\n\n2026년 10월 10일 작성 시점 기준 공식 API 가격은 중국 베이징 US$0.014133, 싱가포르 US$0.016, 미국 버지니아·독일 프랑크푸르트·일본 도쿄·홍콩은 각각 이미지 1장당 US$0.014133이다.\n\n공식 문서에 표시된 기본 API 요금이며 프로모션 할인은 포함되지 않는다. 한국 사용자가 어느 리전에서 서비스를 이용할 수 있는지는 계정과 서비스 설정에 따라 확인해야 한다.\n\n싱가포르는 국제 서비스 범위로, 미국·독일·일본·홍콩은 공식 문서에서 글로벌 서비스 범위로 표기돼 있다. 별도 유료 구독 플랜이 반드시 필요한지는 실제 API 활성화 과정에서 계정 조건을 확인해야 한다.\n\n사용량 제한\n\n공식 문서에서 확인되는 요청 제한은 분당 120회(RPM)다. 확인한 제공 지역에 동일한 수치가 표시돼 있다.\n\n하지만 120RPM은 요청 횟수에 관한 제한이다. 분당 이미지 120장을 항상 안정적으로 생성할 수 있다거나 모든 요청이 동일한 시간 안에 완료된다는 보장은 아니다.\n\n동시 실행, 서버 상태, 생성 해상도에 따라 실제 처리량은 달라질 수 있다.\n\nDECHIVE의 검증 질문\n\nAI가 더 적은 계산으로 결과물을 만들 수 있다면, 우리는 무엇을 기준으로 그 결과를 평가해야 할까?\n\nQwen-Image-2.1-Turbo는 이미지 생성에 필요한 처리 단계를 40단계에서 8단계로 줄였다. 이는 기술적으로 의미 있는 변화다.\n\n하지만 처리 단계가 줄었다는 사실만으로 실제 생성 시간이 같은 비율로 줄어들거나 결과 품질이 그대로 유지된다고 결론 내릴 수는 없다. 모델을 평가하려면 생성 시간뿐 아니라 이미지 품질, 편집 정확도, 하드웨어 사용량, 운영 비용을 함께 확인해야 한다.\n\n또한 모델 가중치가 공개됐다는 사실만으로 상업적 사용이 자유롭다고 판단해서도 안 된다. 모델이 무엇을 할 수 있는지와 실제로 어떤 조건에서 사용할 수 있는지는 별개의 검증 대상이다.\n\n이번 발표가 보여주는 변화는 이미지 생성 모델의 경쟁이 결과물의 품질을 넘어 계산 효율과 실제 운영 가능성으로 확장되고 있다는 점이다. 이것이 오늘 DECHIVE에 남길 핵심이다. 기존 방식 — 이미지 품질과 계산 비용 사이의 선택\n\n이미지 생성 모델은 반복적인 계산을 통해 이미지를 완성한다. 처리 단계를 많이 사용할수록 연산 부담이 커질 수 있고, 단계를 줄이면 생성 결과의 품질이 달라질 수 있다.\n\n기존 Qwen-Image-2.1의 공식 예시에서는 이미지 생성과 편집에 40단계의 추론 설정을 사용했다. 이는 이미지 생성 모델을 실제 서비스에 도입할 때 고려해야 할 비용과 연결된다.\n\n사용자가 한두 장을 생성하는 환경과 수백 장을 반복 생성하는 서비스 환경은 요구 조건이 다르다.\n\n변경된 방식 — 8단계로 생성 과정을 단축\n\nQwen-Image-2.1-Turbo는 동일한 7B 이미지 생성 아키텍처를 기반으로 8단계 샘플링을 지원한다. 기존 40단계 예시와 비교하면 노이즈 제거 단계 수가 80% 감소한 것이다.\n\n또한 Prefix KV caching을 활용해 텍스트와 참조 이미지에 대한 계산 결과를 재사용한다. 이 변화는 반복적인 이미지 생성 작업에서 계산 비용을 줄일 가능성을 제공한다.\n\n다만 실제 성능은 하드웨어와 작업 조건에 따라 검증해야 한다.\n\n실제 영향 — DECHIVE 해석\n\n이번 업데이트에서 중요한 것은 ‘AI가 이미지를 얼마나 잘 만드는가’라는 질문에 ‘그 이미지를 만드는 데 얼마나 많은 계산이 필요한가’라는 질문이 하나 더 추가됐다는 점이다.\n\n이미지 생성 모델이 실제 서비스에 들어가면 품질만으로는 충분하지 않다. 한 장을 만드는 시간, GPU 사용량, 운영 비용, 동시 요청 처리량, 편집 실패율 등이 모두 중요해진다.\n\n특히 AI 이미지 생성 기능을 제품에 통합하려는 개발자에게는 최고 품질의 모델보다 일정한 품질을 예측 가능한 비용으로 반복 제공하는 모델이 더 적합할 수 있다.\n\nQwen-Image-2.1-Turbo는 이러한 선택지를 확대하는 모델이다. 하지만 아직 독립적인 동일 조건 비교 결과가 충분하지 않으므로 이번 발표만으로 기존 모델보다 모든 면에서 우수하다고 결론 내려서는 안 된다. 콘텐츠 제작용 이미지 생성\n\n블로그, 교육 자료, 개인 기록 등에 필요한 이미지를 생성하는 작업을 시험할 수 있다.\n\n특히 하나의 주제로 여러 시안을 만들어 비교하는 경우에는 처리 단계 감소가 작업 효율에 영향을 줄 수 있다.\n\n다만 실제 상업용 콘텐츠 제작에 모델 가중치를 직접 활용하려면 라이선스를 확인해야 한다.\n\n이미지 편집 자동화\n\n기존 이미지의 배경 변경, 스케치 변환, 참조 이미지 기반 편집 등의 작업을 자동화하는 시스템을 시험할 수 있다.\n\n이때 검증 기준은 이미지가 생성됐는지가 아니라 사용자가 요청한 부분만 정확히 수정됐는지여야 한다.\n\n투명 이미지와 디자인 자산 제작\n\n투명 배경 이미지, 아이콘, 포스터, 레이아웃 시안 등을 만드는 작업에도 활용 가능성을 검토할 수 있다.\n\n다만 생성된 이미지의 투명 영역, 글자 정확도, 색상, 크기, 구성 요소를 확인해야 한다. 특히 UI나 인포그래픽에 포함된 글자와 숫자는 사람이 반드시 검토하는 것이 좋다.\n\n이미지 생성 SaaS 개발\n\n개발자는 공개 가중치를 내려받아 자체 GPU에서 모델을 평가하거나 Alibaba Cloud Model Studio API를 호출하는 두 가지 운영 방식을 검토할 수 있다.\n\n자체 운영은 하드웨어와 모델 실행 환경을 직접 관리해야 한다. API 방식은 모델 서버를 직접 구축하지 않아도 되지만 호출 비용과 제공 지역, 사용량 제한에 영향을 받는다.\n\n두 방식은 라이선스와 서비스 이용 조건이 다르다.\n\n개발자가 실제로 시험하는 방법\n\n공개 가중치를 이용하려면 Qwen 공식 Hugging Face 저장소에서 모델 카드와 라이선스를 확인한 뒤 호환되는 CUDA 환경에 PyTorch, Diffusers, Transformers 등을 설치하고 모델을 불러올 수 있다.\n\n공식 문서는 QwenImage21Pipeline과 torch.bfloat16을 사용하는 실행 예제를 제공한다. API 방식으로 시험하려면 Alibaba Cloud Model Studio 모델 문서에서 제공 리전과 요금을 확인하고 qwen-image-2.1-turbo 모델을 선택하면 된다.\n\n실제 비교 실험에서는 동일한 프롬프트와 참조 이미지, 동일한 해상도와 화면 비율, 동일한 GPU 및 실행 환경을 사용하고 여러 번 생성했을 때의 평균 처리 시간, 결과물의 품질과 편집 정확도, 이미지 한 장당 실제 비용을 함께 확인해야 한다.\n\n단순히 한 번 생성한 결과만 비교하면 모델의 일관성과 운영 비용을 판단하기 어렵다.\n\n주의점\n\n8단계는 5배 빠른 생성 속도를 보장하지 않는다. 또한 Turbo가 기존 모델과 모든 작업에서 동일한 품질을 제공한다는 공식적인 보장도 확인되지 않았다.\n\n공개 가중치는 연구용 라이선스가 적용된다. API 요금은 제공 지역에 따라 다르며 실제 계정의 프로모션과 서비스 이용 조건도 확인해야 한다.",
+    "bodyText": "Dates and scope\n\nAnnounced: October 9, 2026\n\nRecorded by DECHIVE: October 10, 2026, 12:00 KST. Checked again on December 22, 2026\n\nAvailability: model files on Hugging Face, and a paid API on Alibaba Cloud. It was still the newest Qwen image model on Hugging Face on December 22\n\nWhat was announced\n\nAlibaba's Qwen team released Qwen-Image-2.1-Turbo, a faster version of its picture model. It can create a new picture from text and edit a picture that you already have.\n\nWhat do 8 steps mean?\n\nThis kind of AI starts with random dots, like the noise on an old television. It then cleans the picture, step by step.\n\nThe earlier model's official example uses 40 steps. Turbo needs 8, and the right settings are already saved inside it.\n\nThat is 80% fewer steps. It does not promise a picture in one fifth of the time, because loading, reading your text and other work also take time.\n\nHow much does it cost?\n\nThese are the official API prices for one picture.\n\nIn Singapore, the first 10 pictures are free. So 1,000 Turbo pictures cost about $16.\n\nCan I use it for my business?\n\nThrough the paid API: follow Alibaba Cloud's service terms.\n\nWith the downloaded files: not without permission. The licence allows research and testing only. You must ask Qwen for a separate commercial licence.\n\n\"You can download it\" and \"you can sell with it\" are not the same thing.\n\nWhat else can it do?\n\nUse up to 10 reference pictures at once through the API\n\nMake pictures with a transparent background\n\nMake posters and screen designs with text in them\n\nAccept up to 120 requests per minute\n\nWhat the official sources don't say\n\nWhether the quality is the same as the 40-step model in every kind of picture.\n\nHow many seconds one picture takes on a normal graphics card. Before\n\nBetter pictures usually needed many steps. That was fine for one picture, but slow and expensive for hundreds.\n\nNow\n\nThe number of steps falls from 40 to 8 with the same basic design. Making many drafts becomes more practical.\n\nWhat it means — DECHIVE's read\n\n\"How good is the picture?\" is no longer the only question. \"How much work did it take?\" matters too.\n\nFor a product, a model that is good enough, cheap and predictable can be a better choice than the best one. Use case A — Many drafts, one final picture\n\nWho it's for: bloggers, teachers and small shops.\n\nHow to start: make ten quick drafts with Turbo. Then make the final picture with a stronger model.\n\nWatch out: check every word and number inside a picture.\n\nUse case B — Changing a background\n\nWho it's for: online sellers with many product photos.\n\nHow to start: test 20 photos through the API with the same instruction.\n\nWatch out: make sure that the product itself did not change. Colour and shape matter to buyers.\n\nUse case C — A fair speed test\n\nWho it's for: developers who compare picture models.\n\nHow to start: use the same text, size and graphics card for both models. Make at least 20 pictures with each, then compare time, quality and cost.\n\nWatch out: changing only num_inference_steps does not replace the saved settings.",
     "body": [
       {
         "_type": "block",
@@ -40066,7 +40066,7 @@
             "_type": "span",
             "_key": "s0",
             "marks": [],
-            "text": "이미지 생성 모델은 왜 여러 단계를 거쳐 이미지를 만드는가"
+            "text": "Dates and scope"
           }
         ]
       },
@@ -40080,9 +40080,11 @@
             "_type": "span",
             "_key": "s2",
             "marks": [],
-            "text": "생성형 AI로 이미지를 만들 때 사용자는 대개 하나의 명령을 입력한다. 예를 들어 ‘나무 책상 위에 놓인 커피잔을 자연광이 들어오는 사진처럼 만들어줘’라고 요청할 수 있다."
+            "text": "Announced: October 9, 2026"
           }
-        ]
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
@@ -40094,9 +40096,11 @@
             "_type": "span",
             "_key": "s4",
             "marks": [],
-            "text": "사용자에게는 하나의 요청이지만, 이미지 생성 모델 내부에서는 여러 계산 과정이 진행된다. 확산 모델 계열에서는 이미지의 노이즈를 단계적으로 제거하면서 원하는 결과에 가까운 이미지를 만들어간다. 이 과정을 Denoising, 즉 노이즈 제거 과정이라고 부른다."
+            "text": "Recorded by DECHIVE: October 10, 2026, 12:00 KST. Checked again on December 22, 2026"
           }
-        ]
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
@@ -40108,175 +40112,140 @@
             "_type": "span",
             "_key": "s6",
             "marks": [],
-            "text": "일반적으로 처리 단계를 많이 사용할수록 계산 부담이 증가한다. 하지만 단계를 무조건 줄인다고 해서 같은 품질을 유지할 수 있는 것은 아니다. 생성 단계를 줄이면서도 이미지의 구성, 질감, 텍스트 표현, 편집 결과를 얼마나 유지할 수 있는지가 중요한 기술적 과제다."
+            "text": "Availability: model files on Hugging Face, and a paid API on Alibaba Cloud. It was still the newest Qwen image model on Hugging Face on December 22"
           }
-        ]
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
         "_key": "b9",
-        "style": "normal",
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s8",
             "marks": [],
-            "text": "이번 Qwen-Image-2.1-Turbo는 바로 이 문제에 초점을 맞춘 모델이다."
+            "text": "What was announced"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "bb",
-        "style": "h2",
-        "markDefs": [],
+        "_key": "be",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lb",
+            "_type": "link",
+            "href": "https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo",
+            "openInNewTab": true
+          }
+        ],
         "children": [
           {
             "_type": "span",
             "_key": "sa",
             "marks": [],
-            "text": "무엇이 발표됐는가"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bd",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+            "text": "Alibaba's Qwen team released "
+          },
           {
             "_type": "span",
             "_key": "sc",
-            "marks": [],
-            "text": "2026년 10월 9일, Qwen 팀이 Qwen-Image-2.1-Turbo의 모델 가중치를 공개했다. 이 모델은 기존 Qwen-Image-2.1을 기반으로 만든 가속 체크포인트다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bf",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+            "marks": ["lb"],
+            "text": "Qwen-Image-2.1-Turbo"
+          },
           {
             "_type": "span",
-            "_key": "se",
+            "_key": "sd",
             "marks": [],
-            "text": "기존 모델의 공식 사용 예시는 이미지 생성과 편집에 40단계의 추론 설정을 사용한다. 반면 Turbo 모델은 8단계 노이즈 제거 일정이 체크포인트에 포함돼 있다. 따라서 개발자가 별도로 샘플링 일정을 구성하지 않아도 모델의 권장 설정을 사용할 수 있다."
+            "text": ", a faster version of its picture model. It can create a new picture from text and edit a picture that you already have."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "bh",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sg",
-            "marks": [],
-            "text": "40단계에서 8단계로 줄었다는 것은 계산 단계가 5분의 1이 됐다는 의미이지, 실제 이미지 생성 시간이 반드시 5배 빨라진다는 의미는 아니다. 실행 속도에는 GPU, 메모리, 이미지 크기, 모델 로딩, 텍스트 인코딩, 캐시 사용 여부 등이 영향을 준다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bj",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "si",
-            "marks": [],
-            "text": "이번 발표만으로 모든 환경에서 동일한 속도 향상률을 보장할 수는 없다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bl",
+        "_key": "bg",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "sk",
+            "_key": "sf",
             "marks": [],
-            "text": "주요 기능 ① — 이미지 생성과 편집을 하나의 모델에서 수행"
+            "text": "What do 8 steps mean?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "bn",
+        "_key": "bi",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "sm",
+            "_key": "sh",
             "marks": [],
-            "text": "Qwen-Image-2.1-Turbo는 텍스트로 새로운 이미지를 생성하는 기능과 기존 이미지를 수정하는 기능을 함께 제공한다."
+            "text": "This kind of AI starts with random dots, like the noise on an old television. It then cleans the picture, step by step."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "bp",
+        "_key": "bm",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "so",
+            "_key": "sj",
             "marks": [],
-            "text": "사용자는 텍스트만 입력해 이미지를 만들거나, 기존 사진을 입력하고 배경을 변경하거나, 스케치를 실제 사진처럼 변환하는 작업을 요청할 수 있다. 공식 모델 카드에는 스케치 형태의 요트 이미지를 입력한 뒤 사실적인 사진으로 변환하는 예시가 포함돼 있다."
+            "text": "The earlier model's official example uses 40 steps. Turbo needs "
+          },
+          { "_type": "span", "_key": "sk", "marks": ["strong"], "text": "8" },
+          {
+            "_type": "span",
+            "_key": "sl",
+            "marks": [],
+            "text": ", and the right settings are already saved inside it."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "br",
+        "_key": "bq",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "sq",
+            "_key": "sn",
             "marks": [],
-            "text": "이는 이미지 생성과 이미지 편집을 완전히 별개의 모델로 구성하지 않아도 된다는 의미다. 다만 모든 편집 요청에서 원본 이미지의 구조나 인물의 정체성이 완벽하게 유지된다는 뜻은 아니다. 실제 서비스에 사용하려면 수정 전후의 일관성을 별도로 검증해야 한다."
+            "text": "That is 80% fewer steps. It does "
+          },
+          { "_type": "span", "_key": "so", "marks": ["strong"], "text": "not" },
+          {
+            "_type": "span",
+            "_key": "sp",
+            "marks": [],
+            "text": " promise a picture in one fifth of the time, because loading, reading your text and other work also take time."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "bt",
+        "_key": "bs",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "ss",
+            "_key": "sr",
             "marks": [],
-            "text": "주요 기능 ② — 70억 파라미터의 이미지 생성 구조"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bv",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "su",
-            "marks": [],
-            "text": "Qwen-Image-2.1-Turbo는 기존 Qwen-Image-2.1과 동일한 7B 이미지 생성 아키텍처를 사용한다. 여기서 7B는 이미지 생성 구성요소의 약 70억 파라미터를 의미한다."
+            "text": "How much does it cost?"
           }
         ]
       },
@@ -40284,41 +40253,53 @@
         "_type": "block",
         "_key": "bx",
         "style": "normal",
-        "markDefs": [],
+        "markDefs": [
+          {
+            "_key": "lu",
+            "_type": "link",
+            "href": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+            "openInNewTab": true
+          }
+        ],
         "children": [
+          {
+            "_type": "span",
+            "_key": "st",
+            "marks": [],
+            "text": "These are the "
+          },
+          {
+            "_type": "span",
+            "_key": "sv",
+            "marks": ["lu"],
+            "text": "official API prices"
+          },
           {
             "_type": "span",
             "_key": "sw",
             "marks": [],
-            "text": "실제 파이프라인에는 텍스트 인코더와 이미지 디코더 등 다른 구성요소도 포함되므로, 전체 실행 시스템의 크기를 단순히 70억 파라미터라고 표현해서는 안 된다."
+            "text": " for one picture."
           }
         ]
       },
       {
-        "_type": "block",
-        "_key": "bz",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+        "_type": "table",
+        "_key": "t11",
+        "rows": [
           {
-            "_type": "span",
-            "_key": "sy",
-            "marks": [],
-            "text": "또한 이 모델은 QwenImage21Pipeline을 통해 실행할 수 있다. 개발자는 기존 Qwen-Image-2.1 파이프라인과 유사한 구조로 Turbo 체크포인트를 불러올 수 있다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b11",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
+            "_type": "tableRow",
+            "_key": "ry",
+            "cells": ["Region", "Turbo", "Pro version"]
+          },
           {
-            "_type": "span",
-            "_key": "s10",
-            "marks": [],
-            "text": "주요 기능 ③ — 8단계 샘플링과 캐시 재사용"
+            "_type": "tableRow",
+            "_key": "rz",
+            "cells": ["Singapore", "$0.016", "$0.04"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r10",
+            "cells": ["Beijing", "about $0.014", "about $0.035"]
           }
         ]
       },
@@ -40332,133 +40313,108 @@
             "_type": "span",
             "_key": "s12",
             "marks": [],
-            "text": "Turbo 모델은 권장 8단계 샘플링 설정을 모델 체크포인트에 저장한다. 또한 기본 생성 설정으로 CFG=1을 사용하며, Prefix KV caching을 통해 텍스트와 참조 이미지에서 계산한 정보를 다음 단계에 재사용한다."
+            "text": "In Singapore, the first 10 pictures are free. So 1,000 Turbo pictures cost about $16."
           }
         ]
       },
       {
         "_type": "block",
         "_key": "b15",
-        "style": "normal",
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s14",
             "marks": [],
-            "text": "이 구조는 동일한 조건 정보를 반복해서 계산하는 부담을 줄이기 위한 것이다."
+            "text": "Can I use it for my business?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b17",
+        "_key": "b18",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s16",
+            "marks": ["strong"],
+            "text": "Through the paid API:"
+          },
+          {
+            "_type": "span",
+            "_key": "s17",
             "marks": [],
-            "text": "공식 문서에는 중요한 구현상의 주의점도 있다. 단순히 num_inference_steps 값을 변경한다고 해서 체크포인트에 저장된 샘플링 일정이 자동으로 바뀌지는 않는다. 다른 샘플링 일정을 시험하려면 별도의 sigmas 설정을 명시해야 한다. Qwen은 이러한 다른 일정에 대해서는 아직 평가하지 않았다고 설명한다."
+            "text": " follow Alibaba Cloud's service terms."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b19",
-        "style": "h2",
-        "markDefs": [],
+        "_key": "b1e",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1b",
+            "_type": "link",
+            "href": "https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo/blob/main/LICENSE",
+            "openInNewTab": true
+          }
+        ],
         "children": [
           {
             "_type": "span",
-            "_key": "s18",
-            "marks": [],
-            "text": "주요 기능 ④ — 투명 이미지와 다양한 편집 작업"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1b",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+            "_key": "s19",
+            "marks": ["strong"],
+            "text": "With the downloaded files:"
+          },
           {
             "_type": "span",
             "_key": "s1a",
             "marks": [],
-            "text": "Qwen은 Turbo 모델 카드에서 여러 이미지 생성·편집 예시를 공개했다. 대표적으로 인물 사진, 포스터, UI 레이아웃, 투명 배경 이미지, 단일 이미지 변환, 여러 참조 이미지 조합 등이 포함된다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1d",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+            "text": " not without permission. The "
+          },
           {
             "_type": "span",
             "_key": "s1c",
+            "marks": ["l1b"],
+            "text": "licence"
+          },
+          {
+            "_type": "span",
+            "_key": "s1d",
             "marks": [],
-            "text": "기존 Qwen-Image-2.1은 RGBA 투명 이미지 생성과 다중 참조 이미지 편집을 지원했다. Turbo는 이러한 이미지 생성·편집 계열을 기반으로 한 가속 모델이다."
+            "text": " allows research and testing only. You must ask Qwen for a separate commercial licence."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1f",
+        "_key": "b1g",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1e",
+            "_key": "s1f",
             "marks": [],
-            "text": "다만 특정 편집 기능이 원본 모델과 동일한 품질로 작동하는지는 별도의 비교 테스트가 필요하다. 기능을 지원한다는 사실과 결과 품질이 동일하다는 사실은 구분해야 한다."
+            "text": "\"You can download it\" and \"you can sell with it\" are not the same thing."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1h",
+        "_key": "b1i",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1g",
+            "_key": "s1h",
             "marks": [],
-            "text": "주요 기능 ⑤ — 2K 이미지 생성 설정"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1j",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1i",
-            "marks": [],
-            "text": "공식 모델 카드에는 2K 수준의 이미지 생성 해상도와 여러 화면 비율이 제시돼 있다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1l",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1k",
-            "marks": [],
-            "text": "1:1은 2048×2048, 4:3은 2400×1792, 3:4는 1792×2400, 16:9는 2752×1536, 9:16은 1536×2752의 공식 예시 해상도가 제시된다."
+            "text": "What else can it do?"
           }
         ]
       },
@@ -40466,29 +40422,47 @@
         "_type": "block",
         "_key": "b1n",
         "style": "normal",
-        "markDefs": [],
+        "markDefs": [
+          {
+            "_key": "l1k",
+            "_type": "link",
+            "href": "https://www.alibabacloud.com/help/en/model-studio/text-to-image",
+            "openInNewTab": true
+          }
+        ],
         "children": [
+          { "_type": "span", "_key": "s1j", "marks": [], "text": "Use up to " },
+          {
+            "_type": "span",
+            "_key": "s1l",
+            "marks": ["l1k"],
+            "text": "10 reference pictures"
+          },
           {
             "_type": "span",
             "_key": "s1m",
             "marks": [],
-            "text": "이 설정은 모델 카드에서 제시한 권장 해상도 예시다. 모든 해상도에서 동일한 품질이나 실행 시간을 보장한다는 의미는 아니다."
+            "text": " at once through the API"
           }
-        ]
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
         "_key": "b1p",
-        "style": "h2",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s1o",
             "marks": [],
-            "text": "모델 가중치는 실제로 공개됐는가"
+            "text": "Make pictures with a transparent background"
           }
-        ]
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
@@ -40500,37 +40474,40 @@
             "_type": "span",
             "_key": "s1q",
             "marks": [],
-            "text": "공개됐다. Qwen 공식 Hugging Face 저장소에서 모델 파일과 사용 방법을 확인할 수 있다."
+            "text": "Make posters and screen designs with text in them"
           }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1t",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1s",
-            "marks": [],
-            "text": "모델은 Diffusers와 Safetensors 형식으로 제공되며, 개발자가 호환되는 GPU 환경에서 직접 실행할 수 있도록 예제 코드도 공개돼 있다."
-          }
-        ]
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
         "_key": "b1v",
         "style": "normal",
-        "markDefs": [],
+        "markDefs": [
+          {
+            "_key": "l1t",
+            "_type": "link",
+            "href": "https://www.alibabacloud.com/help/en/model-studio/rate-limit",
+            "openInNewTab": true
+          }
+        ],
         "children": [
           {
             "_type": "span",
-            "_key": "s1u",
+            "_key": "s1s",
             "marks": [],
-            "text": "다만 공개 가중치를 다운로드할 수 있다는 사실과 상업적으로 자유롭게 사용할 수 있다는 사실은 다르다."
+            "text": "Accept up to "
+          },
+          {
+            "_type": "span",
+            "_key": "s1u",
+            "marks": ["l1t"],
+            "text": "120 requests per minute"
           }
-        ]
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
@@ -40542,7 +40519,7 @@
             "_type": "span",
             "_key": "s1w",
             "marks": [],
-            "text": "라이선스 — 가장 중요한 제한"
+            "text": "What the official sources don't say"
           }
         ]
       },
@@ -40556,9 +40533,11 @@
             "_type": "span",
             "_key": "s1y",
             "marks": [],
-            "text": "이번 모델은 Qwen Research License Agreement를 적용한다. 연구와 평가 목적의 사용을 위한 라이선스이며, 상업적 사용에는 별도 라이선스가 필요하다."
+            "text": "Whether the quality is the same as the 40-step model in every kind of picture."
           }
-        ]
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
@@ -40570,50 +40549,44 @@
             "_type": "span",
             "_key": "s20",
             "marks": [],
-            "text": "따라서 모델 파일을 내려받아 직접 실행할 수 있다는 이유만으로 유료 이미지 생성 서비스나 상업용 SaaS에 자유롭게 탑재할 수 있다고 판단해서는 안 된다."
+            "text": "How many seconds one picture takes on a normal graphics card."
           }
-        ]
-      },
+        ],
+        "listItem": "bullet",
+        "level": 1
+      }
+    ],
+    "changes": [
       {
         "_type": "block",
         "_key": "b23",
-        "style": "normal",
+        "style": "h2",
         "markDefs": [],
         "children": [
-          {
-            "_type": "span",
-            "_key": "s22",
-            "marks": [],
-            "text": "오픈 가중치와 상업적 사용이 자유로운 오픈소스는 같은 의미가 아니다. 또한 공개 모델 가중치에 적용되는 라이선스와 Alibaba Cloud가 제공하는 유료 API의 서비스 이용 조건도 구분해야 한다."
-          }
+          { "_type": "span", "_key": "s22", "marks": [], "text": "Before" }
         ]
       },
       {
         "_type": "block",
         "_key": "b25",
-        "style": "h2",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s24",
             "marks": [],
-            "text": "API도 이용할 수 있는가"
+            "text": "Better pictures usually needed many steps. That was fine for one picture, but slow and expensive for hundreds."
           }
         ]
       },
       {
         "_type": "block",
         "_key": "b27",
-        "style": "normal",
+        "style": "h2",
         "markDefs": [],
         "children": [
-          {
-            "_type": "span",
-            "_key": "s26",
-            "marks": [],
-            "text": "이용할 수 있다. Alibaba Cloud Model Studio는 qwen-image-2.1-turbo를 이미지 생성 API 모델로 제공한다."
-          }
+          { "_type": "span", "_key": "s26", "marks": [], "text": "Now" }
         ]
       },
       {
@@ -40626,35 +40599,35 @@
             "_type": "span",
             "_key": "s28",
             "marks": [],
-            "text": "공식 문서에는 텍스트와 이미지 입력을 지원하고, 결과로 이미지를 출력하는 모델로 명시돼 있다. 다만 Function Calling, 웹 검색, 구조화 출력, 배치 추론 등은 지원하지 않는 것으로 표시돼 있다."
+            "text": "The number of steps falls from 40 to 8 with the same basic design. Making many drafts becomes more practical."
           }
         ]
       },
       {
         "_type": "block",
         "_key": "b2b",
-        "style": "normal",
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s2a",
             "marks": [],
-            "text": "따라서 이 모델은 일반적인 대화형 AI나 에이전트용 언어모델이 아니라 이미지 생성·편집 작업에 특화된 모델로 이해해야 한다."
+            "text": "What it means — DECHIVE's read"
           }
         ]
       },
       {
         "_type": "block",
         "_key": "b2d",
-        "style": "h2",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s2c",
             "marks": [],
-            "text": "가격과 지역별 제공 조건"
+            "text": "\"How good is the picture?\" is no longer the only question. \"How much work did it take?\" matters too."
           }
         ]
       },
@@ -40668,21 +40641,23 @@
             "_type": "span",
             "_key": "s2e",
             "marks": [],
-            "text": "2026년 10월 10일 작성 시점 기준 공식 API 가격은 중국 베이징 US$0.014133, 싱가포르 US$0.016, 미국 버지니아·독일 프랑크푸르트·일본 도쿄·홍콩은 각각 이미지 1장당 US$0.014133이다."
+            "text": "For a product, a model that is good enough, cheap and predictable can be a better choice than the best one."
           }
         ]
-      },
+      }
+    ],
+    "possibilities": [
       {
         "_type": "block",
         "_key": "b2h",
-        "style": "normal",
+        "style": "h3",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s2g",
             "marks": [],
-            "text": "공식 문서에 표시된 기본 API 요금이며 프로모션 할인은 포함되지 않는다. 한국 사용자가 어느 리전에서 서비스를 이용할 수 있는지는 계정과 서비스 설정에 따라 확인해야 한다."
+            "text": "Use case A — Many drafts, one final picture"
           }
         ]
       },
@@ -40696,17 +40671,22 @@
             "_type": "span",
             "_key": "s2i",
             "marks": [],
-            "text": "싱가포르는 국제 서비스 범위로, 미국·독일·일본·홍콩은 공식 문서에서 글로벌 서비스 범위로 표기돼 있다. 별도 유료 구독 플랜이 반드시 필요한지는 실제 API 활성화 과정에서 계정 조건을 확인해야 한다."
+            "text": "Who it's for: bloggers, teachers and small shops."
           }
         ]
       },
       {
         "_type": "block",
         "_key": "b2l",
-        "style": "h2",
+        "style": "normal",
         "markDefs": [],
         "children": [
-          { "_type": "span", "_key": "s2k", "marks": [], "text": "사용량 제한" }
+          {
+            "_type": "span",
+            "_key": "s2k",
+            "marks": [],
+            "text": "How to start: make ten quick drafts with Turbo. Then make the final picture with a stronger model."
+          }
         ]
       },
       {
@@ -40719,21 +40699,21 @@
             "_type": "span",
             "_key": "s2m",
             "marks": [],
-            "text": "공식 문서에서 확인되는 요청 제한은 분당 120회(RPM)다. 확인한 제공 지역에 동일한 수치가 표시돼 있다."
+            "text": "Watch out: check every word and number inside a picture."
           }
         ]
       },
       {
         "_type": "block",
         "_key": "b2p",
-        "style": "normal",
+        "style": "h3",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s2o",
             "marks": [],
-            "text": "하지만 120RPM은 요청 횟수에 관한 제한이다. 분당 이미지 120장을 항상 안정적으로 생성할 수 있다거나 모든 요청이 동일한 시간 안에 완료된다는 보장은 아니다."
+            "text": "Use case B — Changing a background"
           }
         ]
       },
@@ -40747,21 +40727,21 @@
             "_type": "span",
             "_key": "s2q",
             "marks": [],
-            "text": "동시 실행, 서버 상태, 생성 해상도에 따라 실제 처리량은 달라질 수 있다."
+            "text": "Who it's for: online sellers with many product photos."
           }
         ]
       },
       {
         "_type": "block",
         "_key": "b2t",
-        "style": "h2",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s2s",
             "marks": [],
-            "text": "DECHIVE의 검증 질문"
+            "text": "How to start: test 20 photos through the API with the same instruction."
           }
         ]
       },
@@ -40775,21 +40755,21 @@
             "_type": "span",
             "_key": "s2u",
             "marks": [],
-            "text": "AI가 더 적은 계산으로 결과물을 만들 수 있다면, 우리는 무엇을 기준으로 그 결과를 평가해야 할까?"
+            "text": "Watch out: make sure that the product itself did not change. Colour and shape matter to buyers."
           }
         ]
       },
       {
         "_type": "block",
         "_key": "b2x",
-        "style": "normal",
+        "style": "h3",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s2w",
             "marks": [],
-            "text": "Qwen-Image-2.1-Turbo는 이미지 생성에 필요한 처리 단계를 40단계에서 8단계로 줄였다. 이는 기술적으로 의미 있는 변화다."
+            "text": "Use case C — A fair speed test"
           }
         ]
       },
@@ -40803,7 +40783,7 @@
             "_type": "span",
             "_key": "s2y",
             "marks": [],
-            "text": "하지만 처리 단계가 줄었다는 사실만으로 실제 생성 시간이 같은 비율로 줄어들거나 결과 품질이 그대로 유지된다고 결론 내릴 수는 없다. 모델을 평가하려면 생성 시간뿐 아니라 이미지 품질, 편집 정확도, 하드웨어 사용량, 운영 비용을 함께 확인해야 한다."
+            "text": "Who it's for: developers who compare picture models."
           }
         ]
       },
@@ -40817,13 +40797,13 @@
             "_type": "span",
             "_key": "s30",
             "marks": [],
-            "text": "또한 모델 가중치가 공개됐다는 사실만으로 상업적 사용이 자유롭다고 판단해서도 안 된다. 모델이 무엇을 할 수 있는지와 실제로 어떤 조건에서 사용할 수 있는지는 별개의 검증 대상이다."
+            "text": "How to start: use the same text, size and graphics card for both models. Make at least 20 pictures with each, then compare time, quality and cost."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b33",
+        "_key": "b35",
         "style": "normal",
         "markDefs": [],
         "children": [
@@ -40831,502 +40811,25 @@
             "_type": "span",
             "_key": "s32",
             "marks": [],
-            "text": "이번 발표가 보여주는 변화는 이미지 생성 모델의 경쟁이 결과물의 품질을 넘어 계산 효율과 실제 운영 가능성으로 확장되고 있다는 점이다. 이것이 오늘 DECHIVE에 남길 핵심이다."
-          }
-        ]
-      }
-    ],
-    "changes": [
-      {
-        "_type": "block",
-        "_key": "b35",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
+            "text": "Watch out: changing only "
+          },
+          {
+            "_type": "span",
+            "_key": "s33",
+            "marks": ["code"],
+            "text": "num_inference_steps"
+          },
           {
             "_type": "span",
             "_key": "s34",
             "marks": [],
-            "text": "기존 방식 — 이미지 품질과 계산 비용 사이의 선택"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b37",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s36",
-            "marks": [],
-            "text": "이미지 생성 모델은 반복적인 계산을 통해 이미지를 완성한다. 처리 단계를 많이 사용할수록 연산 부담이 커질 수 있고, 단계를 줄이면 생성 결과의 품질이 달라질 수 있다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b39",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s38",
-            "marks": [],
-            "text": "기존 Qwen-Image-2.1의 공식 예시에서는 이미지 생성과 편집에 40단계의 추론 설정을 사용했다. 이는 이미지 생성 모델을 실제 서비스에 도입할 때 고려해야 할 비용과 연결된다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3b",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3a",
-            "marks": [],
-            "text": "사용자가 한두 장을 생성하는 환경과 수백 장을 반복 생성하는 서비스 환경은 요구 조건이 다르다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3d",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3c",
-            "marks": [],
-            "text": "변경된 방식 — 8단계로 생성 과정을 단축"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3f",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3e",
-            "marks": [],
-            "text": "Qwen-Image-2.1-Turbo는 동일한 7B 이미지 생성 아키텍처를 기반으로 8단계 샘플링을 지원한다. 기존 40단계 예시와 비교하면 노이즈 제거 단계 수가 80% 감소한 것이다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3h",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3g",
-            "marks": [],
-            "text": "또한 Prefix KV caching을 활용해 텍스트와 참조 이미지에 대한 계산 결과를 재사용한다. 이 변화는 반복적인 이미지 생성 작업에서 계산 비용을 줄일 가능성을 제공한다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3j",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3i",
-            "marks": [],
-            "text": "다만 실제 성능은 하드웨어와 작업 조건에 따라 검증해야 한다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3l",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3k",
-            "marks": [],
-            "text": "실제 영향 — DECHIVE 해석"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3n",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3m",
-            "marks": [],
-            "text": "이번 업데이트에서 중요한 것은 ‘AI가 이미지를 얼마나 잘 만드는가’라는 질문에 ‘그 이미지를 만드는 데 얼마나 많은 계산이 필요한가’라는 질문이 하나 더 추가됐다는 점이다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3p",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3o",
-            "marks": [],
-            "text": "이미지 생성 모델이 실제 서비스에 들어가면 품질만으로는 충분하지 않다. 한 장을 만드는 시간, GPU 사용량, 운영 비용, 동시 요청 처리량, 편집 실패율 등이 모두 중요해진다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3r",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3q",
-            "marks": [],
-            "text": "특히 AI 이미지 생성 기능을 제품에 통합하려는 개발자에게는 최고 품질의 모델보다 일정한 품질을 예측 가능한 비용으로 반복 제공하는 모델이 더 적합할 수 있다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3t",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3s",
-            "marks": [],
-            "text": "Qwen-Image-2.1-Turbo는 이러한 선택지를 확대하는 모델이다. 하지만 아직 독립적인 동일 조건 비교 결과가 충분하지 않으므로 이번 발표만으로 기존 모델보다 모든 면에서 우수하다고 결론 내려서는 안 된다."
-          }
-        ]
-      }
-    ],
-    "possibilities": [
-      {
-        "_type": "block",
-        "_key": "b3v",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3u",
-            "marks": [],
-            "text": "콘텐츠 제작용 이미지 생성"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3x",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3w",
-            "marks": [],
-            "text": "블로그, 교육 자료, 개인 기록 등에 필요한 이미지를 생성하는 작업을 시험할 수 있다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3z",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3y",
-            "marks": [],
-            "text": "특히 하나의 주제로 여러 시안을 만들어 비교하는 경우에는 처리 단계 감소가 작업 효율에 영향을 줄 수 있다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b41",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s40",
-            "marks": [],
-            "text": "다만 실제 상업용 콘텐츠 제작에 모델 가중치를 직접 활용하려면 라이선스를 확인해야 한다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b43",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s42",
-            "marks": [],
-            "text": "이미지 편집 자동화"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b45",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s44",
-            "marks": [],
-            "text": "기존 이미지의 배경 변경, 스케치 변환, 참조 이미지 기반 편집 등의 작업을 자동화하는 시스템을 시험할 수 있다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b47",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s46",
-            "marks": [],
-            "text": "이때 검증 기준은 이미지가 생성됐는지가 아니라 사용자가 요청한 부분만 정확히 수정됐는지여야 한다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b49",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s48",
-            "marks": [],
-            "text": "투명 이미지와 디자인 자산 제작"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4b",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4a",
-            "marks": [],
-            "text": "투명 배경 이미지, 아이콘, 포스터, 레이아웃 시안 등을 만드는 작업에도 활용 가능성을 검토할 수 있다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4d",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4c",
-            "marks": [],
-            "text": "다만 생성된 이미지의 투명 영역, 글자 정확도, 색상, 크기, 구성 요소를 확인해야 한다. 특히 UI나 인포그래픽에 포함된 글자와 숫자는 사람이 반드시 검토하는 것이 좋다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4f",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4e",
-            "marks": [],
-            "text": "이미지 생성 SaaS 개발"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4h",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4g",
-            "marks": [],
-            "text": "개발자는 공개 가중치를 내려받아 자체 GPU에서 모델을 평가하거나 Alibaba Cloud Model Studio API를 호출하는 두 가지 운영 방식을 검토할 수 있다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4j",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4i",
-            "marks": [],
-            "text": "자체 운영은 하드웨어와 모델 실행 환경을 직접 관리해야 한다. API 방식은 모델 서버를 직접 구축하지 않아도 되지만 호출 비용과 제공 지역, 사용량 제한에 영향을 받는다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4l",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4k",
-            "marks": [],
-            "text": "두 방식은 라이선스와 서비스 이용 조건이 다르다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4n",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4m",
-            "marks": [],
-            "text": "개발자가 실제로 시험하는 방법"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4p",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4o",
-            "marks": [],
-            "text": "공개 가중치를 이용하려면 Qwen 공식 Hugging Face 저장소에서 모델 카드와 라이선스를 확인한 뒤 호환되는 CUDA 환경에 PyTorch, Diffusers, Transformers 등을 설치하고 모델을 불러올 수 있다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4r",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4q",
-            "marks": [],
-            "text": "공식 문서는 QwenImage21Pipeline과 torch.bfloat16을 사용하는 실행 예제를 제공한다. API 방식으로 시험하려면 Alibaba Cloud Model Studio 모델 문서에서 제공 리전과 요금을 확인하고 qwen-image-2.1-turbo 모델을 선택하면 된다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4t",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4s",
-            "marks": [],
-            "text": "실제 비교 실험에서는 동일한 프롬프트와 참조 이미지, 동일한 해상도와 화면 비율, 동일한 GPU 및 실행 환경을 사용하고 여러 번 생성했을 때의 평균 처리 시간, 결과물의 품질과 편집 정확도, 이미지 한 장당 실제 비용을 함께 확인해야 한다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4v",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4u",
-            "marks": [],
-            "text": "단순히 한 번 생성한 결과만 비교하면 모델의 일관성과 운영 비용을 판단하기 어렵다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4x",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          { "_type": "span", "_key": "s4w", "marks": [], "text": "주의점" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4z",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4y",
-            "marks": [],
-            "text": "8단계는 5배 빠른 생성 속도를 보장하지 않는다. 또한 Turbo가 기존 모델과 모든 작업에서 동일한 품질을 제공한다는 공식적인 보장도 확인되지 않았다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b51",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s50",
-            "marks": [],
-            "text": "공개 가중치는 연구용 라이선스가 적용된다. API 요금은 제공 지역에 따라 다르며 실제 계정의 프로모션과 서비스 이용 조건도 확인해야 한다."
+            "text": " does not replace the saved settings."
           }
         ]
       }
     ],
     "officialLink": "https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo",
-    "officialLinkLabel": "Qwen 공식 모델 카드"
+    "officialLinkLabel": "Qwen-Image-2.1-Turbo model page"
   },
   {
     "_id": "aiUpdate-google-cloud-gemini-agent-for-work",
