@@ -73232,31 +73232,31 @@
   },
   {
     "_id": "knowledge-knowledge-k03-21",
-    "title": "k-평균 군집화란 무엇인가: 가까운 점을 묶고 중심을 갱신하는 방법",
-    "summary": "k-평균 군집화는 정답 라벨 없이 데이터를 k개 묶음으로 나누며, 각 점과 중심 사이의 거리 제곱합을 작게 만드는 방법입니다. 배정과 평균 갱신의 반복, k 선택, 적용 조건과 검증 기준을 살펴봅니다.",
+    "title": "What is k-means? How a computer finds groups on its own",
+    "summary": "Nobody tells k-means the right answer. It still found the kinds of 134 out of 150 real flowers. See how it works in three steps, how to choose the number of groups, and when it goes wrong.",
     "slug": "knowledge-k03-21",
     "publishedAt": "2026-12-02T22:19:15.077Z",
-    "updatedAt": "2026-12-02T22:19:15Z",
+    "updatedAt": "2026-12-22T00:00:00Z",
     "category": "Data & Machine Learning",
     "categorySlug": "foundations-data-ml",
     "layer": "foundations",
     "tags": [],
     "keywords": [
-      "k-평균",
-      "k-means",
-      "군집화",
-      "비지도 학습",
-      "중심점",
-      "관성",
-      "실루엣 점수"
+      "what is k-means",
+      "k-means clustering",
+      "clustering explained",
+      "how to choose k",
+      "elbow method",
+      "unsupervised learning",
+      "customer groups"
     ],
     "thumbnail": {
       "_type": "image",
-      "alt": "어두운 남색 서재의 오른쪽 책상 위에서 황동 스탠드가 세 무리의 파란색, 청록색, 금색 구슬을 비추는 모습",
-      "caption": "k-평균은 가까운 관측값을 묶고 각 묶음의 평균을 중심으로 삼습니다. · DECHIVE",
+      "alt": "Blue, green and yellow balls lie in three groups on a dark board beside old books and a pair of compasses",
+      "caption": "Three groups. But who said three? · DECHIVE",
       "asset": {
-        "_id": "8bcb811ffb1d740df5c69309c625681c69d6408b-1672x941",
-        "url": "/media/8bcb811ffb1d740df5c69309c625681c69d6408b-1672x941",
+        "_id": "d50017d8517985d3ca5961d4db2b996edd02ef42-1672x941",
+        "url": "/media/d50017d8517985d3ca5961d4db2b996edd02ef42-1672x941",
         "metadata": {
           "dimensions": {
             "width": 1672,
@@ -73266,100 +73266,90 @@
         }
       }
     },
-    "bodyText": "k-평균 군집화(k-means clustering)는 정답 라벨이 없는 관측값을 미리 정한 k개의 묶음으로 나누는 비지도 학습 방법입니다. 각 묶음은 그 안에 든 점들의 평균인 중심점(centroid)으로 나타냅니다. 목표는 모든 점이 자신이 속한 중심점에서 너무 멀어지지 않게 하는 것입니다. scikit-learn 문서는 이를 각 점과 가장 가까운 중심점 사이 거리의 제곱합, 즉 관성(inertia) 또는 군집 내 제곱합을 최소화하는 문제로 설명합니다.[1]\n\n가령 고객을 ‘방문 횟수’와 ‘평균 구매액’ 두 숫자로 표현했다고 해 보겠습니다. 두 값이 비슷한 고객은 가까이 놓이고, k-평균은 그 점들을 몇 개의 무리로 묶습니다. 여기서 군집 번호 0·1·2는 등급이나 정답이 아닙니다. 알고리즘이 구분을 위해 붙인 이름일 뿐이며, 숫자의 순서에도 뜻은 없습니다.\n\n어떻게 묶음이 만들어질까?\n\n처음에는 k개의 중심점을 정합니다. 이어 각 관측값을 가장 가까운 중심점에 배정하고, 배정된 점들의 평균 위치로 중심점을 옮깁니다. 이 두 단계를 중심점의 변화가 작아질 때까지 반복합니다.[1]\n\n이 과정을 짧게 쓰면 다음과 같습니다.\n\n분석 목적에 맞게 군집 수 k와 거리 기준을 정합니다.\n\nk개의 초기 중심점을 둡니다.\n\n각 점을 가장 가까운 중심점의 군집에 배정합니다.\n\n각 군집에 배정된 점의 평균으로 중심점을 다시 계산합니다.\n\n배정 또는 중심점이 거의 바뀌지 않을 때까지 3~4단계를 반복합니다.\n\n‘평균’이라는 말 때문에 중심점이 반드시 실제 관측값 하나라고 생각하기 쉽습니다. 그렇지 않습니다. 중심점은 그 묶음 점들의 좌표별 평균이므로, 데이터 안에 없는 위치일 수 있습니다.[1] 예를 들어 두 특성의 평균이 (방문 4회, 7만 원)이라면, 정확히 그 조합의 고객이 없어도 그 위치가 중심점이 될 수 있습니다.\n\nk는 무엇을 뜻할까?\n\nk는 알고리즘이 자동으로 발견하는 값이 아니라, 시작 전에 정하는 군집의 개수입니다. k=3이면 최종 결과는 세 군집입니다. 따라서 ‘정답 군집 수’를 입증하는 단일 공식이 있는 것은 아닙니다. 분석 목적, 해석 가능성, 운영 비용을 먼저 고려하고 후보 k들을 비교해야 합니다.\n\n관성은 낮을수록 좋지만, 서로 다른 k의 절대적인 ‘합격선’을 주지는 않습니다. 특히 차원이 높으면 유클리드 거리가 커지는 경향도 있습니다.[1] 실루엣 계수처럼 군집 안의 가까움과 다른 군집과의 분리를 함께 보는 지표를 후보 비교에 쓸 수 있지만, 이 역시 데이터의 목적을 대신 판단하지는 않습니다.[2]\n\n분류와 혼동하지 않는다\n\n군집화와 분류는 입력 형태가 비슷해도 출발점이 다릅니다. 분류는 ‘스팸/정상’처럼 정답 라벨을 학습해 새 사례의 라벨을 예측합니다. 반면 k-평균은 라벨 없이 데이터 내부의 가까운 점들을 묶습니다. 군집을 만든 뒤 사람이 각 군집의 특징을 읽고 ‘고빈도·고지출 고객’처럼 이름을 붙일 수는 있지만, 그 이름은 알고리즘이 발견한 정답이 아니라 분석 해석입니다.\n\n또한 군집화 결과를 곧바로 인과관계로 읽어서는 안 됩니다. 구매액이 높은 고객이 한 군집을 이룬다고 해서 어떤 캠페인이 구매액을 높였다는 뜻은 아닙니다. k-평균은 거리 기반의 구조를 요약할 뿐, 원인이나 미래 결과를 검정하지 않습니다.\n\n언제 잘 맞고, 언제 조심해야 할까?\n\nk-평균은 유클리드 거리로 비교할 수 있고, 각 군집이 대체로 둥글고 비슷한 퍼짐을 가진 상황에서 이해하기 쉽습니다. 반대로 길쭉한 군집, 초승달처럼 굽은 모양, 밀도가 크게 다른 무리에는 잘 맞지 않을 수 있습니다. 공식 문서도 k-평균의 관성이 볼록하고 등방적인 군집을 가정하며, 길쭉하거나 불규칙한 모양에 약하다고 밝힙니다.[1]\n\n특성의 단위도 결과를 바꿉니다. ‘연 소득’은 수만 단위이고 ‘방문 횟수’는 수십 단위라면, 원본 숫자만으로 계산한 거리는 소득 차이에 압도될 수 있습니다. 무엇을 같은 거리로 볼지 정한 뒤, 필요하다면 표준화 같은 전처리를 적용하고 그 기준을 기록해야 합니다. 결측값·이상치도 평균 중심점을 크게 움직일 수 있으므로 확인 대상입니다.\n\n초기 중심점에 따라 다른 결과에 도달할 수도 있습니다. 그래서 한 번만 실행해 가장 좋아 보이는 결과를 고르기보다 여러 초기화 결과와 재현성을 비교합니다. scikit-learn의 KMeans 구현도 여러 초기화 실행 중 가장 낮은 관성을 주는 해를 선택하는 방식을 문서화합니다.[3]\n\n결과를 확인하는 기준\n\n군집화에는 언제나 외부 정답이 있는 것이 아닙니다. 다음 기준을 함께 확인하면 결과를 과장하지 않는 데 도움이 됩니다.\n\n각 군집의 크기와 특성 분포를 확인해 너무 작은 군집이나 비현실적인 묶음이 없는지 봅니다.\n\n후보 k별로 관성, 실루엣 계수, 군집별 사례를 함께 비교합니다.\n\n초기화·표본 추출·전처리 방법을 바꿔도 핵심 군집이 유지되는지 점검합니다.\n\n군집별 사례를 도메인 담당자와 검토해 실제 의사결정에 해석 가능한지 확인합니다.\n\n새 데이터에서도 같은 전처리와 거리 기준으로 일관된 배정이 가능한지 확인합니다.\n\nk-평균은 ‘비슷한 것끼리 묶는다’는 직관을 계산 가능한 절차로 바꾼 방법입니다. 다만 k의 의미, 거리의 의미, 데이터 모양의 가정을 함께 검토해야 군집 번호를 유용한 설명으로 바꿀 수 있습니다.\n\n확인한 자료\n\nscikit-learn, Clustering — K-means\n\nscikit-learn, Silhouette Coefficient\n\nscikit-learn, KMeans API reference 확인할 것 살펴볼 질문 주의점 업무 목적 이 묶음이 실제로 다른 대응을 요구하는가? 군집 수가 많다고 항상 유용하지는 않음 군집 내 응집도 같은 군집의 점이 충분히 가까운가? 관성은 k가 커질수록 보통 작아짐 군집 간 분리 다른 군집과 얼마나 구별되는가? 거리 척도와 스케일에 영향을 받음 안정성 초기화나 표본이 바뀌어도 비슷한가? 한 번 실행한 결과만 믿지 않음",
+    "bodyText": "k-means is a method that sorts things into groups. You say how many groups you want. That number is called k. The computer finds which things belong together.\n\nYou do not give it any right answers. That is why it is called unsupervised learning.\n\nHow does it work?\n\nGuess. Put k centres somewhere between the points.\n\nJoin. Each point goes to the nearest centre.\n\nMove. Each centre goes to the middle of its points. The middle is the average, or mean. This gives the method its name.\n\nRepeat steps 2 and 3 until nothing changes.\n\nDoes it work with real data?\n\nWe tried it with a famous data set: 150 iris flowers with four measurements each. There are three kinds, but we did not tell this to the computer. We only said: k = 3.\n\nThen we compared. 134 of 150 flowers, about 89%, were in the group of their own kind. The other 16 belong to two kinds that look very similar.\n\nThat is good for a method that never saw a name. But it also shows the limit: k-means finds what is near, not what is true.\n\nHow do I choose the number of groups?\n\nThis is the hardest part, because the computer does not tell you.\n\nOne help is the total distance of all points to their centre. A small number means tight groups. For the flowers, we got:\n\nThe number always gets smaller with more groups. So do not take the smallest. Look for the place where it stops falling fast. Here, that is about 2 or 3. In a drawing, it looks like a bent arm, so people call it the elbow method.\n\nAnd ask a simple question: what will I do differently for each group? If you can only write two different emails, you do not need nine groups.\n\nWhat can I use it for?\n\nCustomers who buy in a similar way\n\nPhotos with similar colours\n\nShops with a similar day\n\nSongs with a similar sound\n\nThe groups have only numbers: 0, 1, 2. You look inside and give them a name. The name is your idea, not a fact.\n\nWhen does it go wrong?\n\nThe groups are long or curved. k-means likes round groups. For long or strange shapes, it works badly.[1]\n\nThe columns have different units. Income in dollars is a big number, age is a small one. Then only income counts. Bring them to the same scale first.\n\nThere is one extreme value. It pulls the centre away, like in an average.\n\nThe first guess was bad. The result depends on where you start. So the program should run several times and keep the best result.[1]\n\nThere are no groups. k-means will still give you some. It never says \"I found nothing\".\n\nThe last one is the most dangerous.\n\nHow do I check the result?\n\nRun it again with another start. Do you get almost the same groups?\n\nLook at five real examples from each group. Do they feel similar?\n\nHow big are the groups? One group with two members is a warning.\n\nShow it to a person who knows the topic.\n\nBe careful with groups of people. A group is not a reason. \"Customers in group 2 pay late\" does not tell you that this one person will.\n\nIs k-means the same as kNN?\n\nNo, only the letter is the same.\n\nSources checked\n\nscikit-learn, Clustering: K-means\n\nscikit-learn, KMeans\n\nAll sources were checked on December 22, 2026. Dechive calculated the flower results from the iris data in scikit-learn, with 200 different starts for each k. Groups (k) Total distance (squared) 1 681 2 152 3 79 4 57 5 46 | k-means [kNN](https://dechive.dev/knowledge/knowledge-k03-20) What does it do? **Finds groups** **Gives an answer** for a new thing Does it need right answers first? No Yes What is k? The number of groups The number of neighbours to ask",
     "body": [
       {
         "_type": "block",
-        "_key": "b5",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l3",
-            "_type": "link",
-            "href": "https://scikit-learn.org/stable/modules/clustering.html#k-means",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s0",
-            "marks": [],
-            "text": "k-평균 군집화(k-means clustering)는 "
-          },
-          {
-            "_type": "span",
-            "_key": "s1",
-            "marks": ["strong"],
-            "text": "정답 라벨이 없는 관측값을 미리 정한 k개의 묶음으로 나누는 비지도 학습 방법"
-          },
-          {
-            "_type": "span",
-            "_key": "s2",
-            "marks": [],
-            "text": "입니다. 각 묶음은 그 안에 든 점들의 평균인 중심점(centroid)으로 나타냅니다. 목표는 모든 점이 자신이 속한 중심점에서 너무 멀어지지 않게 하는 것입니다. scikit-learn 문서는 이를 각 점과 가장 가까운 중심점 사이 거리의 제곱합, 즉 관성(inertia) 또는 군집 내 제곱합을 최소화하는 문제로 설명합니다."
-          },
-          { "_type": "span", "_key": "s4", "marks": ["l3"], "text": "[1]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b7",
+        "_key": "b6",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s6",
+            "_key": "s0",
+            "marks": ["strong"],
+            "text": "k-means"
+          },
+          {
+            "_type": "span",
+            "_key": "s1",
             "marks": [],
-            "text": "가령 고객을 ‘방문 횟수’와 ‘평균 구매액’ 두 숫자로 표현했다고 해 보겠습니다. 두 값이 비슷한 고객은 가까이 놓이고, k-평균은 그 점들을 몇 개의 무리로 묶습니다. 여기서 군집 번호 0·1·2는 등급이나 정답이 아닙니다. 알고리즘이 구분을 위해 붙인 이름일 뿐이며, 숫자의 순서에도 뜻은 없습니다."
+            "text": " is a method that sorts things into groups. You say "
+          },
+          {
+            "_type": "span",
+            "_key": "s2",
+            "marks": ["strong"],
+            "text": "how many"
+          },
+          {
+            "_type": "span",
+            "_key": "s3",
+            "marks": [],
+            "text": " groups you want. That number is called "
+          },
+          { "_type": "span", "_key": "s4", "marks": ["strong"], "text": "k" },
+          {
+            "_type": "span",
+            "_key": "s5",
+            "marks": [],
+            "text": ". The computer finds which things belong together."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b9",
+        "_key": "ba",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7",
+            "marks": [],
+            "text": "You do not give it any right answers. That is why it is called "
+          },
+          {
+            "_type": "span",
+            "_key": "s8",
+            "marks": ["em"],
+            "text": "unsupervised"
+          },
+          { "_type": "span", "_key": "s9", "marks": [], "text": " learning." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bc",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s8",
+            "_key": "sb",
             "marks": [],
-            "text": "어떻게 묶음이 만들어질까?"
+            "text": "How does it work?"
           }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bd",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "lb",
-            "_type": "link",
-            "href": "https://scikit-learn.org/stable/modules/clustering.html#k-means",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sa",
-            "marks": [],
-            "text": "처음에는 k개의 중심점을 정합니다. 이어 각 관측값을 가장 가까운 중심점에 배정하고, 배정된 점들의 평균 위치로 중심점을 옮깁니다. 이 두 단계를 중심점의 변화가 작아질 때까지 반복합니다."
-          },
-          { "_type": "span", "_key": "sc", "marks": ["lb"], "text": "[1]" }
         ]
       },
       {
         "_type": "bodyImage",
-        "_key": "ie",
-        "alt": "관측값을 가장 가까운 중심에 배정한 뒤 각 묶음의 평균으로 중심을 갱신하는 k-평균 반복 도식",
-        "caption": "배정과 평균 갱신을 번갈아 수행하며 중심의 이동이 충분히 작아지면 멈춥니다. · DECHIVE",
+        "_key": "id",
+        "alt": "Diagram: first three centres are placed, then each point joins the nearest centre, then the centres move to the middle and it repeats",
+        "caption": "Three simple steps, again and again. · DECHIVE",
         "asset": {
-          "_id": "443df2bf141510858c48c991f6ea4d06bd9b0242-1672x941",
-          "url": "/media/443df2bf141510858c48c991f6ea4d06bd9b0242-1672x941",
+          "_id": "ff12bd90e7ffd7098f70303b5d1f7e97b609a809-1672x941",
+          "url": "/media/ff12bd90e7ffd7098f70303b5d1f7e97b609a809-1672x941",
           "metadata": {
             "dimensions": {
               "width": 1672,
@@ -73377,55 +73367,37 @@
         "children": [
           {
             "_type": "span",
+            "_key": "se",
+            "marks": ["strong"],
+            "text": "Guess."
+          },
+          {
+            "_type": "span",
             "_key": "sf",
             "marks": [],
-            "text": "이 과정을 짧게 쓰면 다음과 같습니다."
+            "text": " Put k centres somewhere between the points."
           }
-        ]
+        ],
+        "listItem": "number",
+        "level": 1
       },
       {
         "_type": "block",
-        "_key": "bi",
+        "_key": "bj",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "sh",
-            "marks": [],
-            "text": "분석 목적에 맞게 군집 수 k와 거리 기준을 정합니다."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "bk",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+            "marks": ["strong"],
+            "text": "Join."
+          },
           {
             "_type": "span",
-            "_key": "sj",
+            "_key": "si",
             "marks": [],
-            "text": "k개의 초기 중심점을 둡니다."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "bm",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sl",
-            "marks": [],
-            "text": "각 점을 가장 가까운 중심점의 군집에 배정합니다."
+            "text": " Each point goes to the nearest centre."
           }
         ],
         "listItem": "number",
@@ -73439,9 +73411,22 @@
         "children": [
           {
             "_type": "span",
+            "_key": "sk",
+            "marks": ["strong"],
+            "text": "Move."
+          },
+          {
+            "_type": "span",
+            "_key": "sl",
+            "marks": [],
+            "text": " Each centre goes to the middle of its points. The middle is the average, or "
+          },
+          { "_type": "span", "_key": "sm", "marks": ["em"], "text": "mean" },
+          {
+            "_type": "span",
             "_key": "sn",
             "marks": [],
-            "text": "각 군집에 배정된 점의 평균으로 중심점을 다시 계산합니다."
+            "text": ". This gives the method its name."
           }
         ],
         "listItem": "number",
@@ -73449,15 +73434,21 @@
       },
       {
         "_type": "block",
-        "_key": "bq",
+        "_key": "br",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "sp",
+            "marks": ["strong"],
+            "text": "Repeat"
+          },
+          {
+            "_type": "span",
+            "_key": "sq",
             "marks": [],
-            "text": "배정 또는 중심점이 거의 바뀌지 않을 때까지 3~4단계를 반복합니다."
+            "text": " steps 2 and 3 until nothing changes."
           }
         ],
         "listItem": "number",
@@ -73465,49 +73456,42 @@
       },
       {
         "_type": "block",
-        "_key": "bv",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "ls",
-            "_type": "link",
-            "href": "https://scikit-learn.org/stable/modules/clustering.html#k-means",
-            "openInNewTab": true
-          }
-        ],
+        "_key": "bt",
+        "style": "h2",
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "sr",
+            "_key": "ss",
             "marks": [],
-            "text": "‘평균’이라는 말 때문에 중심점이 반드시 실제 관측값 하나라고 생각하기 쉽습니다. 그렇지 않습니다. 중심점은 그 묶음 점들의 좌표별 평균이므로, 데이터 안에 없는 위치일 수 있습니다."
-          },
-          { "_type": "span", "_key": "st", "marks": ["ls"], "text": "[1]" },
-          {
-            "_type": "span",
-            "_key": "su",
-            "marks": [],
-            "text": " 예를 들어 두 특성의 평균이 (방문 4회, 7만 원)이라면, 정확히 그 조합의 고객이 없어도 그 위치가 중심점이 될 수 있습니다."
+            "text": "Does it work with real data?"
           }
         ]
       },
       {
         "_type": "block",
         "_key": "bx",
-        "style": "h2",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
+            "_key": "su",
+            "marks": [],
+            "text": "We tried it with a famous data set: 150 iris flowers with four measurements each. There are three kinds, but we did "
+          },
+          { "_type": "span", "_key": "sv", "marks": ["strong"], "text": "not" },
+          {
+            "_type": "span",
             "_key": "sw",
             "marks": [],
-            "text": "k는 무엇을 뜻할까?"
+            "text": " tell this to the computer. We only said: k = 3."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "bz",
+        "_key": "b11",
         "style": "normal",
         "markDefs": [],
         "children": [
@@ -73515,168 +73499,111 @@
             "_type": "span",
             "_key": "sy",
             "marks": [],
-            "text": "k는 알고리즘이 자동으로 발견하는 값이 아니라, 시작 전에 정하는 군집의 개수입니다. k=3이면 최종 결과는 세 군집입니다. 따라서 ‘정답 군집 수’를 입증하는 단일 공식이 있는 것은 아닙니다. 분석 목적, 해석 가능성, 운영 비용을 먼저 고려하고 후보 k들을 비교해야 합니다."
+            "text": "Then we compared. "
+          },
+          {
+            "_type": "span",
+            "_key": "sz",
+            "marks": ["strong"],
+            "text": "134 of 150"
+          },
+          {
+            "_type": "span",
+            "_key": "s10",
+            "marks": [],
+            "text": " flowers, about 89%, were in the group of their own kind. The other 16 belong to two kinds that look very similar."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b17",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s12",
+            "marks": [],
+            "text": "That is good for a method that never saw a name. But it also shows the limit: k-means finds what is "
+          },
+          {
+            "_type": "span",
+            "_key": "s13",
+            "marks": ["strong"],
+            "text": "near"
+          },
+          {
+            "_type": "span",
+            "_key": "s14",
+            "marks": [],
+            "text": ", not what is "
+          },
+          {
+            "_type": "span",
+            "_key": "s15",
+            "marks": ["strong"],
+            "text": "true"
+          },
+          { "_type": "span", "_key": "s16", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b19",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s18",
+            "marks": [],
+            "text": "How do I choose the number of groups?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1b",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1a",
+            "marks": [],
+            "text": "This is the hardest part, because the computer does not tell you."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1d",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1c",
+            "marks": [],
+            "text": "One help is the total distance of all points to their centre. A small number means tight groups. For the flowers, we got:"
           }
         ]
       },
       {
         "_type": "table",
-        "_key": "t15",
+        "_key": "t1k",
         "rows": [
           {
             "_type": "tableRow",
-            "_key": "r10",
-            "cells": ["확인할 것", "살펴볼 질문", "주의점"]
+            "_key": "r1e",
+            "cells": ["Groups (k)", "Total distance (squared)"]
           },
-          {
-            "_type": "tableRow",
-            "_key": "r11",
-            "cells": [
-              "업무 목적",
-              "이 묶음이 실제로 다른 대응을 요구하는가?",
-              "군집 수가 많다고 항상 유용하지는 않음"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r12",
-            "cells": [
-              "군집 내 응집도",
-              "같은 군집의 점이 충분히 가까운가?",
-              "관성은 k가 커질수록 보통 작아짐"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r13",
-            "cells": [
-              "군집 간 분리",
-              "다른 군집과 얼마나 구별되는가?",
-              "거리 척도와 스케일에 영향을 받음"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r14",
-            "cells": [
-              "안정성",
-              "초기화나 표본이 바뀌어도 비슷한가?",
-              "한 번 실행한 결과만 믿지 않음"
-            ]
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1c",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l17",
-            "_type": "link",
-            "href": "https://scikit-learn.org/stable/modules/clustering.html#k-means",
-            "openInNewTab": true
-          },
-          {
-            "_key": "l1a",
-            "_type": "link",
-            "href": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.silhouette_score.html",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s16",
-            "marks": [],
-            "text": "관성은 낮을수록 좋지만, 서로 다른 k의 절대적인 ‘합격선’을 주지는 않습니다. 특히 차원이 높으면 유클리드 거리가 커지는 경향도 있습니다."
-          },
-          { "_type": "span", "_key": "s18", "marks": ["l17"], "text": "[1]" },
-          {
-            "_type": "span",
-            "_key": "s19",
-            "marks": [],
-            "text": " 실루엣 계수처럼 군집 안의 가까움과 다른 군집과의 분리를 함께 보는 지표를 후보 비교에 쓸 수 있지만, 이 역시 데이터의 목적을 대신 판단하지는 않습니다."
-          },
-          { "_type": "span", "_key": "s1b", "marks": ["l1a"], "text": "[2]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1e",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1d",
-            "marks": [],
-            "text": "분류와 혼동하지 않는다"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1g",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1f",
-            "marks": [],
-            "text": "군집화와 분류는 입력 형태가 비슷해도 출발점이 다릅니다. 분류는 ‘스팸/정상’처럼 정답 라벨을 학습해 새 사례의 라벨을 예측합니다. 반면 k-평균은 라벨 없이 데이터 내부의 가까운 점들을 묶습니다. 군집을 만든 뒤 사람이 각 군집의 특징을 읽고 ‘고빈도·고지출 고객’처럼 이름을 붙일 수는 있지만, 그 이름은 알고리즘이 발견한 정답이 아니라 분석 해석입니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1i",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1h",
-            "marks": [],
-            "text": "또한 군집화 결과를 곧바로 인과관계로 읽어서는 안 됩니다. 구매액이 높은 고객이 한 군집을 이룬다고 해서 어떤 캠페인이 구매액을 높였다는 뜻은 아닙니다. k-평균은 거리 기반의 구조를 요약할 뿐, 원인이나 미래 결과를 검정하지 않습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1k",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1j",
-            "marks": [],
-            "text": "언제 잘 맞고, 언제 조심해야 할까?"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1o",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l1m",
-            "_type": "link",
-            "href": "https://scikit-learn.org/stable/modules/clustering.html#k-means",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1l",
-            "marks": [],
-            "text": "k-평균은 유클리드 거리로 비교할 수 있고, 각 군집이 대체로 둥글고 비슷한 퍼짐을 가진 상황에서 이해하기 쉽습니다. 반대로 길쭉한 군집, 초승달처럼 굽은 모양, 밀도가 크게 다른 무리에는 잘 맞지 않을 수 있습니다. 공식 문서도 k-평균의 관성이 볼록하고 등방적인 군집을 가정하며, 길쭉하거나 불규칙한 모양에 약하다고 밝힙니다."
-          },
-          { "_type": "span", "_key": "s1n", "marks": ["l1m"], "text": "[1]" }
+          { "_type": "tableRow", "_key": "r1f", "cells": ["1", "681"] },
+          { "_type": "tableRow", "_key": "r1g", "cells": ["2", "152"] },
+          { "_type": "tableRow", "_key": "r1h", "cells": ["3", "79"] },
+          { "_type": "tableRow", "_key": "r1i", "cells": ["4", "57"] },
+          { "_type": "tableRow", "_key": "r1j", "cells": ["5", "46"] }
         ]
       },
       {
@@ -73687,32 +73614,55 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s1p",
+            "_key": "s1l",
             "marks": [],
-            "text": "특성의 단위도 결과를 바꿉니다. ‘연 소득’은 수만 단위이고 ‘방문 횟수’는 수십 단위라면, 원본 숫자만으로 계산한 거리는 소득 차이에 압도될 수 있습니다. 무엇을 같은 거리로 볼지 정한 뒤, 필요하다면 표준화 같은 전처리를 적용하고 그 기준을 기록해야 합니다. 결측값·이상치도 평균 중심점을 크게 움직일 수 있으므로 확인 대상입니다."
-          }
+            "text": "The number "
+          },
+          {
+            "_type": "span",
+            "_key": "s1m",
+            "marks": ["strong"],
+            "text": "always"
+          },
+          {
+            "_type": "span",
+            "_key": "s1n",
+            "marks": [],
+            "text": " gets smaller with more groups. So do not take the smallest. Look for the place where it stops falling fast. Here, that is about 2 or 3. In a drawing, it looks like a bent arm, so people call it the "
+          },
+          {
+            "_type": "span",
+            "_key": "s1o",
+            "marks": ["strong"],
+            "text": "elbow method"
+          },
+          { "_type": "span", "_key": "s1p", "marks": [], "text": "." }
         ]
       },
       {
         "_type": "block",
         "_key": "b1u",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l1s",
-            "_type": "link",
-            "href": "https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s1r",
             "marks": [],
-            "text": "초기 중심점에 따라 다른 결과에 도달할 수도 있습니다. 그래서 한 번만 실행해 가장 좋아 보이는 결과를 고르기보다 여러 초기화 결과와 재현성을 비교합니다. scikit-learn의 KMeans 구현도 여러 초기화 실행 중 가장 낮은 관성을 주는 해를 선택하는 방식을 문서화합니다."
+            "text": "And ask a simple question: "
           },
-          { "_type": "span", "_key": "s1t", "marks": ["l1s"], "text": "[3]" }
+          {
+            "_type": "span",
+            "_key": "s1s",
+            "marks": ["strong"],
+            "text": "what will I do differently for each group?"
+          },
+          {
+            "_type": "span",
+            "_key": "s1t",
+            "marks": [],
+            "text": " If you can only write two different emails, you do not need nine groups."
+          }
         ]
       },
       {
@@ -73725,7 +73675,7 @@
             "_type": "span",
             "_key": "s1v",
             "marks": [],
-            "text": "결과를 확인하는 기준"
+            "text": "What can I use it for?"
           }
         ]
       },
@@ -73739,9 +73689,11 @@
             "_type": "span",
             "_key": "s1x",
             "marks": [],
-            "text": "군집화에는 언제나 외부 정답이 있는 것이 아닙니다. 다음 기준을 함께 확인하면 결과를 과장하지 않는 데 도움이 됩니다."
+            "text": "Customers who buy in a similar way"
           }
-        ]
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
@@ -73753,10 +73705,10 @@
             "_type": "span",
             "_key": "s1z",
             "marks": [],
-            "text": "각 군집의 크기와 특성 분포를 확인해 너무 작은 군집이나 비현실적인 묶음이 없는지 봅니다."
+            "text": "Photos with similar colours"
           }
         ],
-        "listItem": "number",
+        "listItem": "bullet",
         "level": 1
       },
       {
@@ -73769,10 +73721,10 @@
             "_type": "span",
             "_key": "s21",
             "marks": [],
-            "text": "후보 k별로 관성, 실루엣 계수, 군집별 사례를 함께 비교합니다."
+            "text": "Shops with a similar day"
           }
         ],
-        "listItem": "number",
+        "listItem": "bullet",
         "level": 1
       },
       {
@@ -73785,26 +73737,10 @@
             "_type": "span",
             "_key": "s23",
             "marks": [],
-            "text": "초기화·표본 추출·전처리 방법을 바꿔도 핵심 군집이 유지되는지 점검합니다."
+            "text": "Songs with a similar sound"
           }
         ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b26",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s25",
-            "marks": [],
-            "text": "군집별 사례를 도메인 담당자와 검토해 실제 의사결정에 해석 가능한지 확인합니다."
-          }
-        ],
-        "listItem": "number",
+        "listItem": "bullet",
         "level": 1
       },
       {
@@ -73815,87 +73751,99 @@
         "children": [
           {
             "_type": "span",
+            "_key": "s25",
+            "marks": [],
+            "text": "The groups have only numbers: 0, 1, 2. "
+          },
+          {
+            "_type": "span",
+            "_key": "s26",
+            "marks": ["strong"],
+            "text": "You"
+          },
+          {
+            "_type": "span",
             "_key": "s27",
             "marks": [],
-            "text": "새 데이터에서도 같은 전처리와 거리 기준으로 일관된 배정이 가능한지 확인합니다."
+            "text": " look inside and give them a name. The name is your idea, not a fact."
           }
-        ],
-        "listItem": "number",
-        "level": 1
+        ]
       },
       {
         "_type": "block",
-        "_key": "b2c",
-        "style": "normal",
+        "_key": "b2a",
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s29",
             "marks": [],
-            "text": "k-평균은 ‘비슷한 것끼리 묶는다’는 직관을 계산 가능한 절차로 바꾼 방법입니다. 다만 "
-          },
-          {
-            "_type": "span",
-            "_key": "s2a",
-            "marks": ["strong"],
-            "text": "k의 의미, 거리의 의미, 데이터 모양의 가정"
-          },
-          {
-            "_type": "span",
-            "_key": "s2b",
-            "marks": [],
-            "text": "을 함께 검토해야 군집 번호를 유용한 설명으로 바꿀 수 있습니다."
+            "text": "When does it go wrong?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b2e",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          { "_type": "span", "_key": "s2d", "marks": [], "text": "확인한 자료" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2i",
+        "_key": "b2f",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l2g",
+            "_key": "l2d",
             "_type": "link",
-            "href": "https://scikit-learn.org/stable/modules/clustering.html#k-means",
+            "href": "https://scikit-learn.org/stable/modules/clustering.html",
             "openInNewTab": true
           }
         ],
         "children": [
           {
             "_type": "span",
-            "_key": "s2f",
-            "marks": [],
-            "text": "scikit-learn, "
+            "_key": "s2b",
+            "marks": ["strong"],
+            "text": "The groups are long or curved."
           },
           {
             "_type": "span",
-            "_key": "s2h",
-            "marks": ["l2g"],
-            "text": "Clustering — K-means"
-          }
+            "_key": "s2c",
+            "marks": [],
+            "text": " k-means likes round groups. For long or strange shapes, it works badly."
+          },
+          { "_type": "span", "_key": "s2e", "marks": ["l2d"], "text": "[1]" }
         ],
-        "listItem": "number",
+        "listItem": "bullet",
         "level": 1
       },
       {
         "_type": "block",
-        "_key": "b2m",
+        "_key": "b2i",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2g",
+            "marks": ["strong"],
+            "text": "The columns have different units."
+          },
+          {
+            "_type": "span",
+            "_key": "s2h",
+            "marks": [],
+            "text": " Income in dollars is a big number, age is a small one. Then only income counts. Bring them to the same scale first."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2o",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l2k",
+            "_key": "l2l",
             "_type": "link",
-            "href": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.silhouette_score.html",
+            "href": "https://dechive.dev/knowledge/knowledge-k02-08",
             "openInNewTab": true
           }
         ],
@@ -73903,14 +73851,117 @@
           {
             "_type": "span",
             "_key": "s2j",
-            "marks": [],
-            "text": "scikit-learn, "
+            "marks": ["strong"],
+            "text": "There is one extreme value."
           },
           {
             "_type": "span",
-            "_key": "s2l",
-            "marks": ["l2k"],
-            "text": "Silhouette Coefficient"
+            "_key": "s2k",
+            "marks": [],
+            "text": " It pulls the centre away, like in "
+          },
+          {
+            "_type": "span",
+            "_key": "s2m",
+            "marks": ["l2l"],
+            "text": "an average"
+          },
+          { "_type": "span", "_key": "s2n", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2t",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2r",
+            "_type": "link",
+            "href": "https://scikit-learn.org/stable/modules/clustering.html",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2p",
+            "marks": ["strong"],
+            "text": "The first guess was bad."
+          },
+          {
+            "_type": "span",
+            "_key": "s2q",
+            "marks": [],
+            "text": " The result depends on where you start. So the program should run several times and keep the best result."
+          },
+          { "_type": "span", "_key": "s2s", "marks": ["l2r"], "text": "[1]" }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2w",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2u",
+            "marks": ["strong"],
+            "text": "There are no groups."
+          },
+          {
+            "_type": "span",
+            "_key": "s2v",
+            "marks": [],
+            "text": " k-means will still give you some. It never says \"I found nothing\"."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2y",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2x",
+            "marks": [],
+            "text": "The last one is the most dangerous."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b30",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2z",
+            "marks": [],
+            "text": "How do I check the result?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b32",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s31",
+            "marks": [],
+            "text": "Run it again with another start. Do you get almost the same groups?"
           }
         ],
         "listItem": "number",
@@ -73918,11 +73969,200 @@
       },
       {
         "_type": "block",
-        "_key": "b2q",
+        "_key": "b36",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s33", "marks": [], "text": "Look at " },
+          {
+            "_type": "span",
+            "_key": "s34",
+            "marks": ["strong"],
+            "text": "five real examples"
+          },
+          {
+            "_type": "span",
+            "_key": "s35",
+            "marks": [],
+            "text": " from each group. Do they feel similar?"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b38",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s37",
+            "marks": [],
+            "text": "How big are the groups? One group with two members is a warning."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3a",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s39",
+            "marks": [],
+            "text": "Show it to a person who knows the topic."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3e",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3b",
+            "marks": [],
+            "text": "Be careful with groups of "
+          },
+          {
+            "_type": "span",
+            "_key": "s3c",
+            "marks": ["strong"],
+            "text": "people"
+          },
+          {
+            "_type": "span",
+            "_key": "s3d",
+            "marks": [],
+            "text": ". A group is not a reason. \"Customers in group 2 pay late\" does not tell you that this one person will."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3g",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3f",
+            "marks": [],
+            "text": "Is k-means the same as kNN?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3i",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3h",
+            "marks": [],
+            "text": "No, only the letter is the same."
+          }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t3n",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r3j",
+            "cells": [
+              "| k-means",
+              "[kNN](https://dechive.dev/knowledge/knowledge-k03-20)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3k",
+            "cells": [
+              "What does it do?",
+              "**Finds groups**",
+              "**Gives an answer** for a new thing"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3l",
+            "cells": ["Does it need right answers first?", "No", "Yes"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3m",
+            "cells": [
+              "What is k?",
+              "The number of groups",
+              "The number of neighbours to ask"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3p",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3o",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3t",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l2o",
+            "_key": "l3r",
+            "_type": "link",
+            "href": "https://scikit-learn.org/stable/modules/clustering.html",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3q",
+            "marks": [],
+            "text": "scikit-learn, "
+          },
+          {
+            "_type": "span",
+            "_key": "s3s",
+            "marks": ["l3r"],
+            "text": "Clustering: K-means"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3x",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3v",
             "_type": "link",
             "href": "https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html",
             "openInNewTab": true
@@ -73931,50 +74171,58 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s2n",
+            "_key": "s3u",
             "marks": [],
             "text": "scikit-learn, "
           },
-          {
-            "_type": "span",
-            "_key": "s2p",
-            "marks": ["l2o"],
-            "text": "KMeans API reference"
-          }
+          { "_type": "span", "_key": "s3w", "marks": ["l3v"], "text": "KMeans" }
         ],
         "listItem": "number",
         "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3z",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3y",
+            "marks": [],
+            "text": "All sources were checked on December 22, 2026. Dechive calculated the flower results from the iris data in scikit-learn, with 200 different starts for each k."
+          }
+        ]
       }
     ]
   },
   {
     "_id": "knowledge-knowledge-k03-20",
-    "title": "k-최근접 이웃(kNN)이란 무엇인가: 가까운 학습 사례로 예측하는 방법",
-    "summary": "k-최근접 이웃(kNN)은 새 사례와 가까운 학습 사례 k개를 찾아 분류는 다수결로, 회귀는 값의 평균으로 예측하는 방법입니다. 거리·스케일·k 선택과 검증 기준을 함께 살펴봅니다.",
+    "title": "What is kNN? The AI method that asks its neighbours",
+    "summary": "To guess something new, kNN looks at the most similar examples and lets them vote. It was right for 144 of 150 real flowers. Learn how it works, and why the number k can turn the answer around.",
     "slug": "knowledge-k03-20",
     "publishedAt": "2026-12-02T22:19:00.427Z",
-    "updatedAt": "2026-12-02T22:19:00Z",
+    "updatedAt": "2026-12-22T00:00:00Z",
     "category": "Data & Machine Learning",
     "categorySlug": "foundations-data-ml",
     "layer": "foundations",
     "tags": [],
     "keywords": [
-      "k-최근접 이웃",
-      "kNN",
-      "최근접 이웃",
-      "지도학습",
-      "분류",
-      "회귀",
-      "거리 척도",
-      "특성 스케일링"
+      "what is kNN",
+      "k-nearest neighbors",
+      "k-nearest neighbours explained",
+      "how to choose k in kNN",
+      "simple machine learning",
+      "classification example",
+      "scale features"
     ],
     "thumbnail": {
       "_type": "image",
-      "alt": "어두운 남색 서재의 오른쪽 책상 위에 황동 스탠드와 점들이 놓인 지도",
-      "caption": "가까움의 기준을 정하면, 주변 사례가 새 사례의 답을 제안합니다. · DECHIVE",
+      "alt": "White and blue balls lie on a dark old map, and dotted lines link one blue ball to the balls around it",
+      "caption": "Who is near? That is the whole question. · DECHIVE",
       "asset": {
-        "_id": "8510817afe0033f8e3f50193fcfa0ad6d33d840a-1672x941",
-        "url": "/media/8510817afe0033f8e3f50193fcfa0ad6d33d840a-1672x941",
+        "_id": "5e1f23995beb7df15652c22b84f8234adfa2b2ca-1672x941",
+        "url": "/media/5e1f23995beb7df15652c22b84f8234adfa2b2ca-1672x941",
         "metadata": {
           "dimensions": {
             "width": 1672,
@@ -73984,45 +74232,39 @@
         }
       }
     },
-    "bodyText": "k-최근접 이웃(k-nearest neighbors, kNN)은 새 사례와 가장 가까운 학습 사례 k개를 찾아 그 이웃의 정보를 이용해 예측하는 지도학습 방법입니다. 분류에서는 이웃 라벨의 다수결을 쓰고, 회귀에서는 이웃의 목표값을 평균하거나 거리에 따라 가중 평균합니다.[1] 복잡한 규칙을 미리 식으로 만들기보다, 학습 데이터를 보관해 두었다가 질문이 들어오면 주변을 살피는 방식입니다.\n\n예를 들어 과일의 무게와 색을 입력으로 두고 사과·귤 라벨이 붙은 사례를 모아 두었다고 합시다. 새 과일이 들어오면 kNN은 그 점과 가까운 기존 과일들을 찾습니다. 가까운 세 개 중 사과가 두 개라면 k=3 분류의 예측은 사과가 됩니다. 여기서 ‘가깝다’는 말은 일상어가 아니라, 선택한 특성과 거리 척도로 계산한 값입니다.\n\n새 사례의 답을 고르는 과정\n\n학습 단계에서 거대한 모델 식을 맞추는 대신, kNN은 보통 학습 사례와 라벨을 인덱스에 저장합니다. 예측할 때 새 사례와 각 학습 사례 사이의 거리를 계산하고, 가장 가까운 k개를 고릅니다. 분류라면 라벨을 세고, 회귀라면 목표값을 요약합니다. scikit-learn도 kNN 분류기를 “가까운 이웃의 투표”를 구현하는 도구로 설명합니다.[2]\n\n다음의 네 가지 선택이 결과를 바꿉니다.\n\n입력 특성을 정합니다. 비교할 열이 무엇인지에 따라 이웃 관계가 달라집니다.\n\n거리 척도를 정합니다. 흔히 유클리드 거리를 쓰지만, 문제에 맞는 척도가 필요할 수 있습니다.\n\n이웃 수 k를 정합니다. k가 작으면 매우 국소적인 결정이 되고, 크면 더 넓은 주변의 의견을 반영합니다.\n\n분류는 다수결 또는 거리 가중 투표로, 회귀는 평균 또는 거리 가중 평균으로 값을 만듭니다.\n\nk는 작을수록 좋을까?\n\nk=1이면 가장 가까운 사례 하나가 답을 결정합니다. 경계 근처의 잡음이나 잘못 붙은 라벨 하나에도 결과가 크게 흔들릴 수 있습니다. 반대로 k를 크게 잡으면 예측이 매끈해지지만, 서로 다른 집단의 경계를 뭉개기 쉽습니다. 따라서 ‘가장 좋은 k’는 고정된 숫자가 아닙니다. 후보 k들을 정한 뒤 학습에 쓰지 않은 검증 자료에서 비교해 선택해야 합니다.\n\n거리 가중도 선택지입니다. 균등 투표는 k개 이웃을 같은 비중으로 보지만, 거리 가중은 더 가까운 이웃에 더 큰 영향을 줍니다.[2] 어느 쪽이 항상 낫다는 뜻은 아닙니다. 데이터의 밀도, 라벨 오류, 실제 배포 환경을 고려해 검증 점수와 오류 사례를 함께 봐야 합니다.\n\n거리 계산 전에 스케일을 맞춘다\n\nkNN에서 특성의 단위는 곧 거리 계산에 영향을 줍니다. 예를 들어 ‘나이’가 20~70이고 ‘연소득’이 수천만 원 단위라면, 원래 단위 그대로 계산한 유클리드 거리는 연소득 차이에 거의 지배될 수 있습니다. 이 상태의 “가까운 이웃”은 의도한 유사성과 다를 수 있습니다.\n\n그래서 수치 특성은 보통 학습 분할에서만 평균·표준편차 등을 추정해 표준화하고, 같은 변환을 검증·테스트·새 입력에 적용합니다. StandardScaler는 학습 자료의 평균을 빼고 단위 분산이 되도록 스케일링하며, 특성의 크기가 크게 다르면 일부 특성이 지배할 수 있음을 경고합니다.[3] 범주형 값, 결측값, 희소 데이터는 같은 방식으로 무심코 처리하지 말고 해당 표현과 거리 정의를 먼저 정해야 합니다.\n\n학습이 빠르다는 말의 의미\n\nkNN은 학습 때 복잡한 파라미터를 반복 최적화하지 않는 편이라 준비가 단순해 보일 수 있습니다. 그러나 예측 시에는 새 사례의 이웃을 찾아야 합니다. 가장 단순한 전수 비교는 질의마다 데이터 수와 특성 수에 비례해 계산이 늘어납니다. 데이터가 커질수록 응답 시간이 문제가 될 수 있습니다.[4]\n\nKD 트리나 Ball 트리 같은 인덱스는 거리 계산을 줄이는 데 도움을 줄 수 있지만, 효과는 데이터 차원과 구조에 따라 달라집니다. 특히 차원이 높아지면 ‘가까움’ 자체의 구분이 약해질 수 있고, 트리의 이점도 제한될 수 있습니다. kNN은 데이터가 작거나 중간 규모이고, 설명 가능한 근접 사례가 유용한 기준 모델일 때 특히 좋은 출발점입니다.\n\n제대로 작동하는지 확인하는 기준\n\n평가는 먼저 학습·검증·테스트를 분리하는 데서 시작합니다. 표준화의 평균과 표준편차, k와 거리 가중의 선택은 학습과 검증 자료만으로 정합니다. 마지막 테스트 자료는 정책을 고정한 뒤 한 번 확인하는 데 남겨 둡니다. 같은 사람·같은 상품·시간적으로 가까운 관측치가 분할을 가로지르면 이웃이 사실상 복제본을 찾을 수 있으므로, 문제에 맞는 그룹 또는 시간 기준 분할도 검토해야 합니다.\n\n다음 항목을 함께 기록하면 검증이 더 선명해집니다.\n\n사용한 특성, 결측값 처리, 스케일링 방법과 학습 분할에서 계산한 통계량을 남깁니다.\n\n거리 척도, k 후보, 균등·거리 가중 여부를 검증 결과와 함께 비교합니다.\n\n전체 정확도만 보지 말고 클래스별 재현율·정밀도와 혼동 사례를 확인합니다.\n\n배포 환경의 새 사례에 대해 가장 가까운 이웃과 거리를 점검해, 학습 자료와 너무 멀지 않은지 살핍니다.\n\nkNN의 핵심은 “가까운 사례가 비슷한 답을 낸다”는 가정입니다. 따라서 좋은 결과는 알고리즘 이름보다도 특성의 의미, 거리의 정의, 스케일 처리, k 선택, 그리고 독립적인 검증에 달려 있습니다. 이 다섯 가지를 명확히 하면 kNN은 이해하기 쉽고 유용한 기준 모델이 됩니다.\n\n확인한 자료\n\nscikit-learn, “Nearest Neighbors” — k개 가까운 학습 사례로 분류·회귀를 예측하는 원리와 거리 기반 학습의 설명.\n\nscikit-learn, “KNeighborsClassifier” — 다수결 분류, 균등·거리 가중, Minkowski 거리 파라미터의 공식 API 설명.\n\nscikit-learn, “StandardScaler” — 학습 자료 평균과 표준편차를 이용한 표준화 및 특성 규모의 영향.\n\nscikit-learn, “Nearest Neighbor Algorithms” — 전수 탐색과 트리 기반 이웃 탐색의 계산 특성 및 데이터 차원에 따른 고려. 선택 기대 효과 확인할 위험 작은 k 지역의 세밀한 차이를 반영 잡음과 이상치에 민감 큰 k 예측이 덜 흔들릴 수 있음 서로 다른 집단을 섞을 수 있음 균등 투표 해석이 단순함 먼 이웃도 같은 영향 거리 가중 가까운 사례를 더 반영 거리 척도와 0거리 처리 점검",
+    "bodyText": "kNN means k-nearest neighbours. To answer a question about something new, it looks for the k most similar examples that it already knows. Then these examples vote.\n\nYou do this too. Is the new restaurant expensive? You look at the ones in the same street.\n\nHow does it work?\n\nKeep all examples with their right answer.\n\nA new thing arrives.\n\nMeasure how far it is from each example.\n\nTake the k nearest ones.\n\nVote. The answer with the most votes wins.\n\nIf you want a number, such as the price of a flat, take the average of the neighbours.\n\nThere is almost no learning before. scikit-learn writes that such methods simply \"remember\" all of their training data.[1]\n\nCan the number k change the answer?\n\nYes, completely.\n\nWith 3 neighbours, the new point is blue. With 7, it is red. Nothing else changed.\n\nSmall k: it listens to very few. One wrong example can decide.\n\nLarge k: it listens to people who live far away. Small groups are never heard.\n\nWhich k is best with real data?\n\nWe tested it with 150 real iris flowers of three kinds. Each time, we took out one flower and let the others guess its kind.\n\nFrom 1 to 15, there is almost no difference. With 99, it breaks. The reason is simple: only 49 other flowers are of the same kind. So the wrong kinds have more votes.\n\nYou cannot know the best k before. Try several, and test them with examples that were not used for the vote.\n\nA small tip: with two possible answers, take an odd number, such as 3, 5 or 7. Then there is no draw.\n\nWhich mistake do many people make?\n\nThey mix units. Look at these three people:\n\nWho is more like Anna? You say Carla. But the computer sees: Ben is 100 dollars away, Carla 900. So it chooses Ben. The 45 years are only a small number next to the dollars.\n\nThe answer: bring all columns to the same scale first. Then age counts too.\n\nWhen is kNN a good choice?\n\nThe last point surprises many people. With very many columns, almost everything is far from everything. Then \"near\" has no meaning any more. A method such as PCA can help to have fewer columns.\n\nWhat about private data?\n\nkNN keeps the examples. If they are patients or customers, their data is inside the finished system. Other methods can also leak data, but here it is there from the start. Think about it before you share the program.\n\nIs kNN still used today?\n\nThe idea is everywhere. When an app shows you \"similar pictures\", or when an AI looks for the right page in your documents, it often searches for the nearest neighbours. The things are longer lists of numbers, and the search uses shortcuts. But the question is the same: who is near?\n\nDo not mix it up with k-means. That method finds groups and needs no right answers.\n\nSources checked\n\nscikit-learn, Nearest neighbors\n\nscikit-learn, KNeighborsClassifier\n\nscikit-learn, Importance of feature scaling\n\nAll sources were checked on December 22, 2026. Dechive calculated the flower results from the iris data in scikit-learn. Anna, Ben and Carla are invented. Neighbours (k) Right guesses 1 144 of 150 (96%) 5 145 of 150 (97%) 15 **146 of 150 (97%)** 50 139 of 150 (93%) 99 79 of 150 (53%) | Age Income Anna 25 $50,000 Ben 70 $50,100 Carla 26 $50,900 Good Not so good You have some hundred or thousand examples You have many millions You want to **show why**: \"These five are similar\" The answer must come very quickly You need a simple first try There are hundreds of columns",
     "body": [
       {
         "_type": "block",
         "_key": "b6",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l3",
-            "_type": "link",
-            "href": "https://scikit-learn.org/stable/modules/neighbors.html",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
-          {
-            "_type": "span",
-            "_key": "s0",
-            "marks": [],
-            "text": "k-최근접 이웃(k-nearest neighbors, kNN)은 "
-          },
-          {
-            "_type": "span",
-            "_key": "s1",
-            "marks": ["strong"],
-            "text": "새 사례와 가장 가까운 학습 사례 k개를 찾아 그 이웃의 정보를 이용해 예측하는 지도학습 방법"
-          },
+          { "_type": "span", "_key": "s0", "marks": ["strong"], "text": "kNN" },
+          { "_type": "span", "_key": "s1", "marks": [], "text": " means " },
           {
             "_type": "span",
             "_key": "s2",
-            "marks": [],
-            "text": "입니다. 분류에서는 이웃 라벨의 다수결을 쓰고, 회귀에서는 이웃의 목표값을 평균하거나 거리에 따라 가중 평균합니다."
+            "marks": ["em"],
+            "text": "k-nearest neighbours"
           },
-          { "_type": "span", "_key": "s4", "marks": ["l3"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s3",
+            "marks": [],
+            "text": ". To answer a question about something new, it looks for the "
+          },
+          {
+            "_type": "span",
+            "_key": "s4",
+            "marks": ["strong"],
+            "text": "k most similar examples"
+          },
           {
             "_type": "span",
             "_key": "s5",
             "marks": [],
-            "text": " 복잡한 규칙을 미리 식으로 만들기보다, 학습 데이터를 보관해 두었다가 질문이 들어오면 주변을 살피는 방식입니다."
+            "text": " that it already knows. Then these examples vote."
           }
         ]
       },
@@ -74036,7 +74278,7 @@
             "_type": "span",
             "_key": "s7",
             "marks": [],
-            "text": "예를 들어 과일의 무게와 색을 입력으로 두고 사과·귤 라벨이 붙은 사례를 모아 두었다고 합시다. 새 과일이 들어오면 kNN은 그 점과 가까운 기존 과일들을 찾습니다. 가까운 세 개 중 사과가 두 개라면 k=3 분류의 예측은 사과가 됩니다. 여기서 ‘가깝다’는 말은 일상어가 아니라, 선택한 특성과 거리 척도로 계산한 값입니다."
+            "text": "You do this too. Is the new restaurant expensive? You look at the ones in the same street."
           }
         ]
       },
@@ -74050,40 +74292,196 @@
             "_type": "span",
             "_key": "s9",
             "marks": [],
-            "text": "새 사례의 답을 고르는 과정"
+            "text": "How does it work?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "be",
+        "_key": "bd",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sb",
+            "marks": ["strong"],
+            "text": "Keep"
+          },
+          {
+            "_type": "span",
+            "_key": "sc",
+            "marks": [],
+            "text": " all examples with their right answer."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bh",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "se", "marks": [], "text": "A " },
+          {
+            "_type": "span",
+            "_key": "sf",
+            "marks": ["strong"],
+            "text": "new thing"
+          },
+          { "_type": "span", "_key": "sg", "marks": [], "text": " arrives." }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bk",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "si",
+            "marks": ["strong"],
+            "text": "Measure"
+          },
+          {
+            "_type": "span",
+            "_key": "sj",
+            "marks": [],
+            "text": " how far it is from each example."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bo",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "sl", "marks": [], "text": "Take the " },
+          {
+            "_type": "span",
+            "_key": "sm",
+            "marks": ["strong"],
+            "text": "k nearest"
+          },
+          { "_type": "span", "_key": "sn", "marks": [], "text": " ones." }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "br",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sp",
+            "marks": ["strong"],
+            "text": "Vote."
+          },
+          {
+            "_type": "span",
+            "_key": "sq",
+            "marks": [],
+            "text": " The answer with the most votes wins."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bv",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "ss",
+            "marks": [],
+            "text": "If you want a number, such as the price of a flat, take the "
+          },
+          {
+            "_type": "span",
+            "_key": "st",
+            "marks": ["strong"],
+            "text": "average"
+          },
+          {
+            "_type": "span",
+            "_key": "su",
+            "marks": [],
+            "text": " of the neighbours."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bz",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "lc",
+            "_key": "lx",
             "_type": "link",
-            "href": "https://scikit-learn.org/stable/modules/generated/sklearn.neighbors.KNeighborsClassifier.html",
+            "href": "https://scikit-learn.org/stable/modules/neighbors.html",
             "openInNewTab": true
           }
         ],
         "children": [
           {
             "_type": "span",
-            "_key": "sb",
+            "_key": "sw",
             "marks": [],
-            "text": "학습 단계에서 거대한 모델 식을 맞추는 대신, kNN은 보통 학습 사례와 라벨을 인덱스에 저장합니다. 예측할 때 새 사례와 각 학습 사례 사이의 거리를 계산하고, 가장 가까운 k개를 고릅니다. 분류라면 라벨을 세고, 회귀라면 목표값을 요약합니다. scikit-learn도 kNN 분류기를 “가까운 이웃의 투표”를 구현하는 도구로 설명합니다."
+            "text": "There is almost no learning before. scikit-learn writes that such methods simply \"remember\" all of their training data."
           },
-          { "_type": "span", "_key": "sd", "marks": ["lc"], "text": "[2]" }
+          { "_type": "span", "_key": "sy", "marks": ["lx"], "text": "[1]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b11",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s10",
+            "marks": [],
+            "text": "Can the number k change the answer?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b13",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s12",
+            "marks": [],
+            "text": "Yes, completely."
+          }
         ]
       },
       {
         "_type": "bodyImage",
-        "_key": "if",
-        "alt": "학습 데이터의 파랑과 주황 점, 라벨 없는 새 사례, 가까운 세 이웃 선택, 파랑 예측으로 이어지는 kNN 분류 흐름도",
-        "caption": "kNN 분류는 새 사례와 가까운 학습 사례를 고르고, 그 이웃의 표결로 답을 정합니다. · DECHIVE",
+        "_key": "i14",
+        "alt": "Diagram: the same new point is blue when three neighbours vote and red when seven neighbours vote",
+        "caption": "Who you ask decides what you hear. · DECHIVE",
         "asset": {
-          "_id": "3b86ac7cb02a85e8542a8a22b5b3583e7c41a56d-1672x941",
-          "url": "/media/3b86ac7cb02a85e8542a8a22b5b3583e7c41a56d-1672x941",
+          "_id": "3c17ac472d286cc36a9473637d04a1b8abf75c7d-1672x941",
+          "url": "/media/3c17ac472d286cc36a9473637d04a1b8abf75c7d-1672x941",
           "metadata": {
             "dimensions": {
               "width": 1672,
@@ -74095,324 +74493,137 @@
       },
       {
         "_type": "block",
-        "_key": "bh",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sg",
-            "marks": [],
-            "text": "다음의 네 가지 선택이 결과를 바꿉니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bj",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "si",
-            "marks": [],
-            "text": "입력 특성을 정합니다. 비교할 열이 무엇인지에 따라 이웃 관계가 달라집니다."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "bl",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sk",
-            "marks": [],
-            "text": "거리 척도를 정합니다. 흔히 유클리드 거리를 쓰지만, 문제에 맞는 척도가 필요할 수 있습니다."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "bn",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sm",
-            "marks": [],
-            "text": "이웃 수 k를 정합니다. k가 작으면 매우 국소적인 결정이 되고, 크면 더 넓은 주변의 의견을 반영합니다."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "bp",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "so",
-            "marks": [],
-            "text": "분류는 다수결 또는 거리 가중 투표로, 회귀는 평균 또는 거리 가중 평균으로 값을 만듭니다."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "br",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sq",
-            "marks": [],
-            "text": "k는 작을수록 좋을까?"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bt",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "ss",
-            "marks": [],
-            "text": "k=1이면 가장 가까운 사례 하나가 답을 결정합니다. 경계 근처의 잡음이나 잘못 붙은 라벨 하나에도 결과가 크게 흔들릴 수 있습니다. 반대로 k를 크게 잡으면 예측이 매끈해지지만, 서로 다른 집단의 경계를 뭉개기 쉽습니다. 따라서 ‘가장 좋은 k’는 고정된 숫자가 아닙니다. 후보 k들을 정한 뒤 학습에 쓰지 않은 검증 자료에서 비교해 선택해야 합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "by",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "lv",
-            "_type": "link",
-            "href": "https://scikit-learn.org/stable/modules/generated/sklearn.neighbors.KNeighborsClassifier.html",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "su",
-            "marks": [],
-            "text": "거리 가중도 선택지입니다. 균등 투표는 k개 이웃을 같은 비중으로 보지만, 거리 가중은 더 가까운 이웃에 더 큰 영향을 줍니다."
-          },
-          { "_type": "span", "_key": "sw", "marks": ["lv"], "text": "[2]" },
-          {
-            "_type": "span",
-            "_key": "sx",
-            "marks": [],
-            "text": " 어느 쪽이 항상 낫다는 뜻은 아닙니다. 데이터의 밀도, 라벨 오류, 실제 배포 환경을 고려해 검증 점수와 오류 사례를 함께 봐야 합니다."
-          }
-        ]
-      },
-      {
-        "_type": "table",
-        "_key": "t14",
-        "rows": [
-          {
-            "_type": "tableRow",
-            "_key": "rz",
-            "cells": ["선택", "기대 효과", "확인할 위험"]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r10",
-            "cells": [
-              "작은 k",
-              "지역의 세밀한 차이를 반영",
-              "잡음과 이상치에 민감"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r11",
-            "cells": [
-              "큰 k",
-              "예측이 덜 흔들릴 수 있음",
-              "서로 다른 집단을 섞을 수 있음"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r12",
-            "cells": ["균등 투표", "해석이 단순함", "먼 이웃도 같은 영향"]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r13",
-            "cells": [
-              "거리 가중",
-              "가까운 사례를 더 반영",
-              "거리 척도와 0거리 처리 점검"
-            ]
-          }
-        ]
-      },
-      {
-        "_type": "block",
         "_key": "b16",
-        "style": "h2",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s15",
             "marks": [],
-            "text": "거리 계산 전에 스케일을 맞춘다"
+            "text": "With 3 neighbours, the new point is blue. With 7, it is red. Nothing else changed."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b18",
+        "_key": "b19",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s17",
-            "marks": [],
-            "text": "kNN에서 특성의 단위는 곧 거리 계산에 영향을 줍니다. 예를 들어 ‘나이’가 20~70이고 ‘연소득’이 수천만 원 단위라면, 원래 단위 그대로 계산한 유클리드 거리는 연소득 차이에 거의 지배될 수 있습니다. 이 상태의 “가까운 이웃”은 의도한 유사성과 다를 수 있습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1f",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l1c",
-            "_type": "link",
-            "href": "https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.StandardScaler.html",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s19",
-            "marks": [],
-            "text": "그래서 수치 특성은 보통 학습 분할에서만 평균·표준편차 등을 추정해 표준화하고, 같은 변환을 검증·테스트·새 입력에 적용합니다. "
+            "marks": ["strong"],
+            "text": "Small k:"
           },
           {
             "_type": "span",
+            "_key": "s18",
+            "marks": [],
+            "text": " it listens to very few. One wrong example can decide."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1c",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
             "_key": "s1a",
-            "marks": ["code"],
-            "text": "StandardScaler"
+            "marks": ["strong"],
+            "text": "Large k:"
           },
           {
             "_type": "span",
             "_key": "s1b",
             "marks": [],
-            "text": "는 학습 자료의 평균을 빼고 단위 분산이 되도록 스케일링하며, 특성의 크기가 크게 다르면 일부 특성이 지배할 수 있음을 경고합니다."
-          },
-          { "_type": "span", "_key": "s1d", "marks": ["l1c"], "text": "[3]" },
-          {
-            "_type": "span",
-            "_key": "s1e",
-            "marks": [],
-            "text": " 범주형 값, 결측값, 희소 데이터는 같은 방식으로 무심코 처리하지 말고 해당 표현과 거리 정의를 먼저 정해야 합니다."
+            "text": " it listens to people who live far away. Small groups are never heard."
           }
-        ]
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
-        "_key": "b1h",
+        "_key": "b1e",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1g",
+            "_key": "s1d",
             "marks": [],
-            "text": "학습이 빠르다는 말의 의미"
+            "text": "Which k is best with real data?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1l",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l1j",
-            "_type": "link",
-            "href": "https://scikit-learn.org/stable/modules/neighbors.html#nearest-neighbor-algorithms",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1i",
-            "marks": [],
-            "text": "kNN은 학습 때 복잡한 파라미터를 반복 최적화하지 않는 편이라 준비가 단순해 보일 수 있습니다. 그러나 예측 시에는 새 사례의 이웃을 찾아야 합니다. 가장 단순한 전수 비교는 질의마다 데이터 수와 특성 수에 비례해 계산이 늘어납니다. 데이터가 커질수록 응답 시간이 문제가 될 수 있습니다."
-          },
-          { "_type": "span", "_key": "s1k", "marks": ["l1j"], "text": "[4]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1n",
+        "_key": "b1g",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1m",
+            "_key": "s1f",
             "marks": [],
-            "text": "KD 트리나 Ball 트리 같은 인덱스는 거리 계산을 줄이는 데 도움을 줄 수 있지만, 효과는 데이터 차원과 구조에 따라 달라집니다. 특히 차원이 높아지면 ‘가까움’ 자체의 구분이 약해질 수 있고, 트리의 이점도 제한될 수 있습니다. kNN은 데이터가 작거나 중간 규모이고, 설명 가능한 근접 사례가 유용한 기준 모델일 때 특히 좋은 출발점입니다."
+            "text": "We tested it with 150 real iris flowers of three kinds. Each time, we took out one flower and let the others guess its kind."
+          }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t1n",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r1h",
+            "cells": ["Neighbours (k)", "Right guesses"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1i",
+            "cells": ["1", "144 of 150 (96%)"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1j",
+            "cells": ["5", "145 of 150 (97%)"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1k",
+            "cells": ["15", "**146 of 150 (97%)**"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1l",
+            "cells": ["50", "139 of 150 (93%)"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1m",
+            "cells": ["99", "79 of 150 (53%)"]
           }
         ]
       },
       {
         "_type": "block",
         "_key": "b1p",
-        "style": "h2",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s1o",
             "marks": [],
-            "text": "제대로 작동하는지 확인하는 기준"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1r",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1q",
-            "marks": [],
-            "text": "평가는 먼저 학습·검증·테스트를 분리하는 데서 시작합니다. 표준화의 평균과 표준편차, k와 거리 가중의 선택은 학습과 검증 자료만으로 정합니다. 마지막 테스트 자료는 정책을 고정한 뒤 한 번 확인하는 데 남겨 둡니다. 같은 사람·같은 상품·시간적으로 가까운 관측치가 분할을 가로지르면 이웃이 사실상 복제본을 찾을 수 있으므로, 문제에 맞는 그룹 또는 시간 기준 분할도 검토해야 합니다."
+            "text": "From 1 to 15, there is almost no difference. With 99, it breaks. The reason is simple: only 49 other flowers are of the same kind. So the wrong kinds have more votes."
           }
         ]
       },
@@ -74424,27 +74635,23 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s1s",
+            "_key": "s1q",
             "marks": [],
-            "text": "다음 항목을 함께 기록하면 검증이 더 선명해집니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1v",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+            "text": "You cannot know the best k before. "
+          },
           {
             "_type": "span",
-            "_key": "s1u",
+            "_key": "s1r",
+            "marks": ["strong"],
+            "text": "Try several"
+          },
+          {
+            "_type": "span",
+            "_key": "s1s",
             "marks": [],
-            "text": "사용한 특성, 결측값 처리, 스케일링 방법과 학습 분할에서 계산한 통계량을 남깁니다."
+            "text": ", and test them with examples that were not used for the vote."
           }
-        ],
-        "listItem": "number",
-        "level": 1
+        ]
       },
       {
         "_type": "block",
@@ -74454,88 +74661,345 @@
         "children": [
           {
             "_type": "span",
+            "_key": "s1u",
+            "marks": [],
+            "text": "A small tip: with two possible answers, take an "
+          },
+          {
+            "_type": "span",
+            "_key": "s1v",
+            "marks": ["strong"],
+            "text": "odd"
+          },
+          {
+            "_type": "span",
             "_key": "s1w",
             "marks": [],
-            "text": "거리 척도, k 후보, 균등·거리 가중 여부를 검증 결과와 함께 비교합니다."
+            "text": " number, such as 3, 5 or 7. Then there is no draw."
           }
-        ],
-        "listItem": "number",
-        "level": 1
+        ]
       },
       {
         "_type": "block",
         "_key": "b1z",
-        "style": "normal",
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s1y",
             "marks": [],
-            "text": "전체 정확도만 보지 말고 클래스별 재현율·정밀도와 혼동 사례를 확인합니다."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b21",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s20",
-            "marks": [],
-            "text": "배포 환경의 새 사례에 대해 가장 가까운 이웃과 거리를 점검해, 학습 자료와 너무 멀지 않은지 살핍니다."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b25",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s22",
-            "marks": [],
-            "text": "kNN의 핵심은 “가까운 사례가 비슷한 답을 낸다”는 가정입니다. 따라서 좋은 결과는 알고리즘 이름보다도 "
-          },
-          {
-            "_type": "span",
-            "_key": "s23",
-            "marks": ["strong"],
-            "text": "특성의 의미, 거리의 정의, 스케일 처리, k 선택, 그리고 독립적인 검증"
-          },
-          {
-            "_type": "span",
-            "_key": "s24",
-            "marks": [],
-            "text": "에 달려 있습니다. 이 다섯 가지를 명확히 하면 kNN은 이해하기 쉽고 유용한 기준 모델이 됩니다."
+            "text": "Which mistake do many people make?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b27",
-        "style": "h2",
+        "_key": "b23",
+        "style": "normal",
         "markDefs": [],
         "children": [
-          { "_type": "span", "_key": "s26", "marks": [], "text": "확인한 자료" }
+          { "_type": "span", "_key": "s20", "marks": [], "text": "They mix " },
+          {
+            "_type": "span",
+            "_key": "s21",
+            "marks": ["strong"],
+            "text": "units"
+          },
+          {
+            "_type": "span",
+            "_key": "s22",
+            "marks": [],
+            "text": ". Look at these three people:"
+          }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t28",
+        "rows": [
+          { "_type": "tableRow", "_key": "r24", "cells": ["| Age", "Income"] },
+          {
+            "_type": "tableRow",
+            "_key": "r25",
+            "cells": ["Anna", "25", "$50,000"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r26",
+            "cells": ["Ben", "70", "$50,100"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r27",
+            "cells": ["Carla", "26", "$50,900"]
+          }
         ]
       },
       {
         "_type": "block",
         "_key": "b2c",
         "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s29",
+            "marks": [],
+            "text": "Who is more like Anna? You say Carla. But the computer sees: Ben is 100 dollars away, Carla 900. So it chooses "
+          },
+          {
+            "_type": "span",
+            "_key": "s2a",
+            "marks": ["strong"],
+            "text": "Ben"
+          },
+          {
+            "_type": "span",
+            "_key": "s2b",
+            "marks": [],
+            "text": ". The 45 years are only a small number next to the dollars."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2g",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2d",
+            "marks": [],
+            "text": "The answer: bring all columns to the "
+          },
+          {
+            "_type": "span",
+            "_key": "s2e",
+            "marks": ["strong"],
+            "text": "same scale"
+          },
+          {
+            "_type": "span",
+            "_key": "s2f",
+            "marks": [],
+            "text": " first. Then age counts too."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2i",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2h",
+            "marks": [],
+            "text": "When is kNN a good choice?"
+          }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t2n",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r2j",
+            "cells": ["Good", "Not so good"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2k",
+            "cells": [
+              "You have some hundred or thousand examples",
+              "You have many millions"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2l",
+            "cells": [
+              "You want to **show why**: \"These five are similar\"",
+              "The answer must come very quickly"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2m",
+            "cells": [
+              "You need a simple first try",
+              "There are hundreds of columns"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2s",
+        "style": "normal",
         "markDefs": [
           {
-            "_key": "l29",
+            "_key": "l2p",
+            "_type": "link",
+            "href": "https://dechive.dev/knowledge/knowledge-k03-22",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2o",
+            "marks": [],
+            "text": "The last point surprises many people. With very many columns, almost everything is far from everything. Then \"near\" has no meaning any more. A method such as "
+          },
+          { "_type": "span", "_key": "s2q", "marks": ["l2p"], "text": "PCA" },
+          {
+            "_type": "span",
+            "_key": "s2r",
+            "marks": [],
+            "text": " can help to have fewer columns."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2u",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2t",
+            "marks": [],
+            "text": "What about private data?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2y",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s2v", "marks": [], "text": "kNN " },
+          {
+            "_type": "span",
+            "_key": "s2w",
+            "marks": ["strong"],
+            "text": "keeps"
+          },
+          {
+            "_type": "span",
+            "_key": "s2x",
+            "marks": [],
+            "text": " the examples. If they are patients or customers, their data is inside the finished system. Other methods can also leak data, but here it is there from the start. Think about it before you share the program."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b30",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2z",
+            "marks": [],
+            "text": "Is kNN still used today?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b35",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s31",
+            "marks": [],
+            "text": "The idea is everywhere. When an app shows you \"similar pictures\", or when an AI looks for the right page in your documents, it often searches for the "
+          },
+          {
+            "_type": "span",
+            "_key": "s32",
+            "marks": ["strong"],
+            "text": "nearest neighbours"
+          },
+          {
+            "_type": "span",
+            "_key": "s33",
+            "marks": [],
+            "text": ". The things are longer lists of numbers, and the search uses shortcuts. But the question is the same: "
+          },
+          {
+            "_type": "span",
+            "_key": "s34",
+            "marks": ["strong"],
+            "text": "who is near?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3a",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l37",
+            "_type": "link",
+            "href": "https://dechive.dev/knowledge/knowledge-k03-21",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s36",
+            "marks": [],
+            "text": "Do not mix it up with "
+          },
+          {
+            "_type": "span",
+            "_key": "s38",
+            "marks": ["l37"],
+            "text": "k-means"
+          },
+          {
+            "_type": "span",
+            "_key": "s39",
+            "marks": [],
+            "text": ". That method finds groups and needs no right answers."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3c",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3b",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3g",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3e",
             "_type": "link",
             "href": "https://scikit-learn.org/stable/modules/neighbors.html",
             "openInNewTab": true
@@ -74544,21 +75008,15 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s28",
+            "_key": "s3d",
             "marks": [],
-            "text": "scikit-learn, “"
+            "text": "scikit-learn, "
           },
           {
             "_type": "span",
-            "_key": "s2a",
-            "marks": ["l29"],
-            "text": "Nearest Neighbors"
-          },
-          {
-            "_type": "span",
-            "_key": "s2b",
-            "marks": [],
-            "text": "” — k개 가까운 학습 사례로 분류·회귀를 예측하는 원리와 거리 기반 학습의 설명."
+            "_key": "s3f",
+            "marks": ["l3e"],
+            "text": "Nearest neighbors"
           }
         ],
         "listItem": "number",
@@ -74566,11 +75024,11 @@
       },
       {
         "_type": "block",
-        "_key": "b2h",
+        "_key": "b3k",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l2e",
+            "_key": "l3i",
             "_type": "link",
             "href": "https://scikit-learn.org/stable/modules/generated/sklearn.neighbors.KNeighborsClassifier.html",
             "openInNewTab": true
@@ -74579,21 +75037,15 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s2d",
+            "_key": "s3h",
             "marks": [],
-            "text": "scikit-learn, “"
+            "text": "scikit-learn, "
           },
           {
             "_type": "span",
-            "_key": "s2f",
-            "marks": ["l2e"],
+            "_key": "s3j",
+            "marks": ["l3i"],
             "text": "KNeighborsClassifier"
-          },
-          {
-            "_type": "span",
-            "_key": "s2g",
-            "marks": [],
-            "text": "” — 다수결 분류, 균등·거리 가중, Minkowski 거리 파라미터의 공식 API 설명."
           }
         ],
         "listItem": "number",
@@ -74601,34 +75053,28 @@
       },
       {
         "_type": "block",
-        "_key": "b2m",
+        "_key": "b3o",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l2j",
+            "_key": "l3m",
             "_type": "link",
-            "href": "https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.StandardScaler.html",
+            "href": "https://scikit-learn.org/stable/auto_examples/preprocessing/plot_scaling_importance.html",
             "openInNewTab": true
           }
         ],
         "children": [
           {
             "_type": "span",
-            "_key": "s2i",
+            "_key": "s3l",
             "marks": [],
-            "text": "scikit-learn, “"
+            "text": "scikit-learn, "
           },
           {
             "_type": "span",
-            "_key": "s2k",
-            "marks": ["l2j"],
-            "text": "StandardScaler"
-          },
-          {
-            "_type": "span",
-            "_key": "s2l",
-            "marks": [],
-            "text": "” — 학습 자료 평균과 표준편차를 이용한 표준화 및 특성 규모의 영향."
+            "_key": "s3n",
+            "marks": ["l3m"],
+            "text": "Importance of feature scaling"
           }
         ],
         "listItem": "number",
@@ -74636,38 +75082,17 @@
       },
       {
         "_type": "block",
-        "_key": "b2r",
+        "_key": "b3q",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l2o",
-            "_type": "link",
-            "href": "https://scikit-learn.org/stable/modules/neighbors.html#nearest-neighbor-algorithms",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s2n",
+            "_key": "s3p",
             "marks": [],
-            "text": "scikit-learn, “"
-          },
-          {
-            "_type": "span",
-            "_key": "s2p",
-            "marks": ["l2o"],
-            "text": "Nearest Neighbor Algorithms"
-          },
-          {
-            "_type": "span",
-            "_key": "s2q",
-            "marks": [],
-            "text": "” — 전수 탐색과 트리 기반 이웃 탐색의 계산 특성 및 데이터 차원에 따른 고려."
+            "text": "All sources were checked on December 22, 2026. Dechive calculated the flower results from the iris data in scikit-learn. Anna, Ben and Carla are invented."
           }
-        ],
-        "listItem": "number",
-        "level": 1
+        ]
       }
     ]
   },
