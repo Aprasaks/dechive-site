@@ -94602,30 +94602,31 @@
   },
   {
     "_id": "knowledge-confidence-interval-p-value-statistical-significance",
-    "title": "신뢰구간과 p값 뜻 — AI 성능이 좋아졌다는 결과를 읽는 법",
-    "summary": "AI를 쓰면 작업 시간이 평균 2분 줄었다는 결과를 얼마나 믿을 수 있을까요? 같은 평균 차이라도 신뢰구간의 폭에 따라 판단은 달라집니다. 하나의 가상 실험으로 신뢰구간, p값, 통계적 유의성의 뜻과 실제 도입 판단의 차이를 설명합니다.",
+    "title": "Confidence interval and p-value: better or just lucky?",
+    "summary": "The new AI won 6 of 10 tests. Is it better, or was it luck? A coin does the same more than one time in three. Learn to read confidence intervals and p-values without maths, and which mistakes to avoid.",
     "slug": "confidence-interval-p-value-statistical-significance",
     "publishedAt": "2026-10-29T08:16:28.152Z",
-    "updatedAt": "2026-10-29T08:16:28Z",
+    "updatedAt": "2026-12-22T00:00:00Z",
     "category": "Math & Statistics",
     "categorySlug": "foundations-math-statistics",
     "layer": "foundations",
     "tags": [],
     "keywords": [
-      "신뢰구간 뜻",
-      "p값 뜻",
-      "통계적 유의성",
-      "95% 신뢰구간",
-      "효과 크기",
-      "AI 성능 평가"
+      "confidence interval explained",
+      "what is a p-value",
+      "statistical significance",
+      "95% confidence interval meaning",
+      "sample size",
+      "AI benchmark results",
+      "p-hacking"
     ],
     "thumbnail": {
       "_type": "image",
-      "alt": "어두운 서재의 황동 장치와 파란 구슬, 양옆 유리관으로 신뢰구간과 평균 추정의 불확실성을 표현한 DECHIVE Knowledge 개념 이미지",
-      "caption": "평균과 추정의 불확실성을 표현한 DECHIVE 자체 제작 개념 이미지입니다. 실제 실험 장비나 측정 결과가 아닙니다.",
+      "alt": "A blue ball sits between two glass tubes on a brass instrument, on a shining desk in a dark library",
+      "caption": "The ball is the result. How far could it move? · DECHIVE",
       "asset": {
-        "_id": "90c2d41f9692178d1d6a3d7a7ae3db1e1689fdf1-1672x941",
-        "url": "/media/90c2d41f9692178d1d6a3d7a7ae3db1e1689fdf1-1672x941",
+        "_id": "d1cf431755bc4a69622a76d28b9a2e2799ddf6c5-1672x941",
+        "url": "/media/d1cf431755bc4a69622a76d28b9a2e2799ddf6c5-1672x941",
         "metadata": {
           "dimensions": {
             "width": 1672,
@@ -94635,1177 +94636,86 @@
         }
       }
     },
-    "bodyText": "신뢰구간은 표본으로 추정한 값의 불확실성을 구간으로 나타내고, p값은 ‘차이가 없다’는 가정과 관측 결과가 얼마나 양립하기 어려운지 살펴보는 수치입니다. AI 성능이 좋아졌다는 결과를 읽을 때는 평균 차이와 함께 이 두 정보를 봐야 합니다. 평균이 같아도 결과의 흔들림이 다르면 내릴 수 있는 결론이 달라지기 때문입니다.\n\n“AI를 쓰니 작업 시간이 평균 2분 줄었습니다.”\n\n도입 보고서에 이런 문장이 있다면 반가울 겁니다. 하지만 25명 중 대부분이 비슷하게 빨라진 것인지, 몇 명은 크게 빨라지고 다른 사람은 오히려 느려진 것인지에 따라 다음 판단은 달라집니다. 평균 2분이라는 숫자만으로는 이 차이가 드러나지 않습니다.\n\n평균 2분 단축이라는 결과를 얻었다면\n\n설명을 위해 작은 가상 실험을 만들어 보겠습니다. 아래 수치는 실제 제품이나 사용자를 측정한 결과가 아닌 DECHIVE의 교육용 예시입니다.\n\n참여자 25명이 난도가 비슷한 문서 작업을 AI 사용 조건과 미사용 조건에서 각각 수행합니다. 순서에 따른 영향을 줄이도록 작업 조건과 순서를 배정했다고 가정하겠습니다. 사람마다 다음 값을 계산합니다.\n\n단축 시간 = AI 미사용 시간 − AI 사용 시간\n\n양수면 AI를 썼을 때 빨랐고, 음수면 오히려 느렸다는 뜻입니다. 이 값 25개의 평균이 2분이었다고 해봅시다.\n\n여기서 알고 싶은 것은 단순히 이 25명의 평균만은 아닙니다. 이 실험이 대표하는 사용자와 작업 조건에서 실제 평균 단축 시간이 어느 정도일지가 궁금합니다. 참가자를 다시 뽑으면 평균은 1.7분일 수도, 2.4분일 수도 있습니다. 표본 평균에는 이런 표본 추출의 흔들림이 있습니다.\n\n신뢰구간은 평균 주변에 범위를 붙입니다\n\n평균만 보고하는 것을 점추정이라고 합니다. 신뢰구간은 그 추정 주변에 불확실성의 범위를 붙입니다.\n\n같은 평균 2분을 얻은 두 가상 실험을 비교해 보겠습니다. 두 경우 모두 참여자는 25명입니다. 차이는 사람별 단축 시간이 얼마나 흩어졌느냐입니다.\n\n이 표는 참여자 간 차이가 독립적이고, 개인별 단축 시간의 분포에 t 방법을 적용할 수 있다는 가정 아래 계산한 대응표본 t 신뢰구간입니다. 같은 사람의 두 시간을 먼저 뺀 뒤, 그 차이들의 평균을 분석합니다.\n\nA의 구간은 전부 양수입니다. B의 구간에는 음수와 0, 양수가 함께 들어갑니다. B도 관측된 평균은 2분이지만, 이 자료만으로는 평균 단축 효과의 방향을 충분히 좁히지 못한 것입니다.\n\n그렇다고 B가 ‘효과 없음’을 증명한 것은 아닙니다. 상당한 단축 효과도 구간 안에 들어 있습니다. 효과가 없다는 결론과 효과를 분명히 판단하기 어렵다는 결론은 다릅니다.\n\n표준편차와 표준오차는 역할이 다릅니다\n\n표준편차는 개인별 단축 시간이 얼마나 흩어져 있는지 나타냅니다. 표준오차는 그 자료로 계산한 평균 추정치가 표본마다 얼마나 흔들릴지 나타냅니다.\n\n독립적인 관측값으로 평균을 추정하는 이 예시에서는 다음 관계를 씁니다.\n\n평균의 표준오차 = 표본 표준편차 ÷ √참여자 수\n\n실험 A는 2.5 ÷ √25 = 0.5분입니다. 95% t 신뢰구간은 여기에 자유도 24의 임계값 약 2.064를 곱한 폭을 붙입니다.\n\n2 ± 2.064 × 0.5 ≈ 0.97~3.03분\n\n자료의 변동 수준과 나머지 조건이 비슷하다면 표본 수가 늘수록 표준오차는 줄어듭니다. 다만 표본을 네 배 모아야 표준오차가 대략 절반이 됩니다. 신뢰수준을 95%에서 99%로 높이면, 같은 자료에서는 더 넓은 구간이 필요합니다.\n\n95% 신뢰구간에서 ‘95%’는 무엇의 비율일까요?\n\n이 글에서 다루는 빈도주의 신뢰구간의 95%는 구간을 만드는 절차의 장기적인 포함률입니다. 같은 모집단에서 표본을 뽑고 같은 방법으로 구간을 만드는 일을 반복하면, 방법의 가정이 맞을 때 만들어진 구간 중 약 95%가 고정된 실제 평균을 포함한다는 뜻입니다.\n\n이미 계산한 0.97~3.03분이라는 구간 안에 실제 평균이 있을 확률이 95%라고 직접 해석하는 것은 아닙니다. 표본을 뽑을 때마다 달라지는 것은 구간이고, 추정하려는 모집단 평균은 고정되어 있습니다.\n\n또한 다음 뜻도 아닙니다.\n\n참여자의 95%가 0.97~3.03분을 절약한다.\n\n다음 사용자가 절약할 시간이 95% 확률로 이 범위 안에 있다.\n\n이 AI가 성공할 확률이 95%다.\n\n평균의 신뢰구간은 평균에 관한 구간입니다. 개인별 경험의 범위나 다음 관측값을 다루는 예측구간과는 구별해야 합니다.\n\np값은 ‘효과가 없을 확률’이 아닙니다\n\n이제 질문을 바꿔보겠습니다.\n\n“실제로 평균 단축 시간이 0분이라면, 이번처럼 0에서 떨어진 결과가 얼마나 드물게 나타날까?”\n\n여기서 ‘모집단의 평균 단축 시간이 0분’이라는 가정이 귀무가설입니다. p값은 이 가설과 검정의 다른 가정들이 맞다는 조건에서, 관측된 검정통계량만큼 또는 그보다 더 극단적인 결과를 얻을 확률입니다. 이 예시의 양측 검정에서는 빨라지는 방향과 느려지는 방향을 모두 고려합니다.\n\n대응표본 t 검정으로 계산하면 A의 p값은 약 0.00053, B는 약 0.195입니다. 평균이 똑같아도 표준오차가 다르므로 0에서 떨어진 정도를 평가하는 결과가 달라집니다.\n\nA의 작은 p값은 평균 단축이 0이라는 가정과 자료가 잘 맞지 않는다는 신호입니다. 그러나 ‘효과가 없을 확률이 0.053%’라는 뜻은 아닙니다. 가정을 참으로 놓고 자료의 가능성을 계산하는 것과, 자료를 보고 가정이 참일 확률을 계산하는 것은 서로 다른 질문입니다.\n\n통계적으로 유의하다는 말의 범위\n\n실험 전에 유의수준을 0.05로 정했다면, 이 예시에서 A는 통계적으로 유의하고 B는 유의하지 않다고 말합니다. 같은 양측 t 검정과 대응하는 95% 신뢰구간을 사용하므로, 구간이 0을 포함하는지와 이 판단이 연결됩니다.\n\n다만 0.05는 진실과 거짓을 가르는 자연의 경계가 아닙니다. p값 0.049와 0.051을 완전히 다른 세상처럼 다룰 이유는 없습니다. 유의수준은 효과가 없다는 조건에서 정해진 검정 절차가 잘못 기각하는 빈도를 통제하기 위한 기준이지, 이번 결론이 틀릴 확률을 알려주는 숫자가 아닙니다.\n\n또 ‘A는 유의하고 B는 유의하지 않다’는 사실만으로 A와 B의 효과가 서로 다르다고 결론 내릴 수도 없습니다. 두 효과의 차이를 말하려면 그 차이를 직접 분석해야 합니다.\n\n실제 도입에는 ‘얼마나 큰 효과인가’가 남습니다\n\n통계적으로 유의해도 도입할 가치가 작을 수 있습니다. 아주 많은 자료를 모으면 평균 0.05분, 즉 3초의 차이도 유의하게 나올 수 있습니다. 반대로 값비싼 전문 작업에서 평균 2분의 차이는 p값과 별개로 검토할 가치가 있을 수 있습니다.\n\n팀이 실험 전에 ‘최소 1.5분은 절약해야 도입 비용을 감당할 수 있다’고 정했다고 합시다. A의 95% 신뢰구간은 약 0.97~3.03분입니다. 0을 제외하므로 단축 효과의 근거는 있지만, 1.5분보다 작은 효과도 구간에 포함됩니다. 효과가 있다는 판단과 도입에 필요한 최소 효과를 뒷받침한다는 판단은 다릅니다.\n\n시간 외의 조건도 남습니다. 결과물 품질이 떨어지지 않았는지, 수정과 검수 시간이 포함됐는지, 사용료와 교육 시간이 어느 정도인지에 따라 2분의 가치는 달라집니다.\n\nAI 평가에서는 관측값의 개수부터 조심해야 합니다\n\n앞의 계산은 25명의 차이 값이 독립적이라는 가정을 사용했습니다. 같은 사람이 비슷한 작업을 100번 했다고 해서 서로 독립적인 사용자 100명을 관측한 것처럼 계산해서는 안 됩니다. 같은 문서에서 파생된 질문이나 거의 중복된 평가 항목도 비슷한 문제가 생길 수 있습니다.\n\n또 평가 조건을 수십 가지 바꾼 뒤 가장 작은 p값 하나만 고르거나, 결과를 계속 확인하다 유의해지는 순간 실험을 멈추면 원래의 검정 기준을 그대로 적용하기 어렵습니다. 비교할 지표와 분석 방법, 표본 수나 중단 규칙은 가능한 한 결과를 보기 전에 정해야 합니다.\n\n신뢰구간이 좁아도 편향된 표본이나 잘못된 측정을 해결해 주지는 않습니다. 익숙한 사용자만 모았거나 쉬운 작업만 골랐다면, 그 정밀한 결과를 다른 사용자와 업무에 그대로 옮길 수 없습니다.\n\n보고서에 한 문장만 더 쓴다면\n\n‘평균 2분 단축’에서 멈추지 말고 다음처럼 적어보세요.\n\n가상 실험에서 참여자 25명의 평균 단축 시간은 2.0분이었다. 대응표본 t 방법에 따른 95% 신뢰구간은 약 0.97~3.03분, 양측 p값은 약 0.00053이었다. 다만 사전에 정한 최소 도입 효과 1.5분보다 작은 값도 구간에 포함되므로, 비용과 품질을 함께 검토할 필요가 있다.\n\n이렇게 쓰면 독자는 효과의 크기, 추정의 불확실성, 검정 결과, 남은 의사결정을 나누어 읽을 수 있습니다. AI가 좋아졌다는 주장을 판단할 때 필요한 것도 바로 이 구분입니다.\n\n확인한 자료\n\nPenn State — Confidence Intervals, STAT 415: 신뢰수준의 반복 표본 해석과 평균의 t 신뢰구간.\n\nPenn State — Confidence Intervals, STAT 100: 표본 수·변동성·신뢰수준과 구간의 관계.\n\nAmerican Statistical Association — Statement on Statistical Significance and P-Values: p값의 해석과 효과 크기·의사결정의 구별.\n\n※ 모든 실험 수치는 원리를 설명하기 위한 가상 예시입니다. 표의 구간과 p값은 제시한 요약 통계 및 대응표본 t 방법으로 계산했습니다. 구분 실험 A 실험 B 평균 단축 시간 2분 2분 개인별 단축 시간의 표본 표준편차 2.5분 7.5분 평균의 표준오차 0.5분 1.5분 평균 단축 시간의 95% 신뢰구간 약 0.97~3.03분 약 −1.10~5.10분",
+    "bodyText": "Every test has some luck in it. Two tools help you see how much:\n\nA confidence interval is a range around the result. It says: \"The truth is probably somewhere here.\"\n\nA p-value answers: \"If there were no real difference, how often would luck alone give such a result?\"\n\nIs 6 out of 10 a good result?\n\nImagine that a new AI and an old AI answer the same questions. You choose the better answer each time, and you do not know which AI wrote it. The new one wins 6 of 10.\n\n60%! That sounds good. But now throw a coin ten times. You get six or more heads in about 38% of all tries. So your result can easily be luck.\n\nWhat if it is 60 of 100? Or 600 of 1,000? It is always 60%, but it is not the same.\n\nThe last column is the p-value, only in other words.\n\nWhat does the range tell me?\n\nLook at two things:\n\nIs \"no difference\" inside? Here this is 50%. With 6 of 10, it is in the middle of the line. So we do not know who is better.\n\nHow long is the line? A long line means: we know very little.\n\n\"We do not know\" is not the same as \"there is no difference\". Maybe the new AI is much better. The test was only too small to show it.\n\nWhat does \"95%\" mean?\n\nMany people say: \"The truth is in this range with 95% probability.\" That is easy to remember, but it is not quite right.\n\nIt means: if you did the whole test again and again, and drew a new line each time, about 95 of 100 lines would contain the truth. You do not know if yours is one of the five others.\n\nIt also does not mean that 95% of the users will be happy.\n\nWhat does a p-value not tell me?\n\nThe American Statistical Association wrote six rules about this in 2016, because so many people got it wrong.[1] The most important ones for us:\n\nIt is not the probability that the idea is wrong.\n\nIt does not say how big the effect is.\n\nYou should not decide only because a number is under a limit.\n\nThe usual limit is 0.05, so 5 in 100. Under it, people say \"statistically significant\". But this word only means \"hard to explain with luck\". It does not mean \"important\".\n\nAn example: an AI saves you three seconds a day. With a million users, the result is very significant. You will still not notice it.\n\nIn 2019, more than 800 people signed a call in Nature to stop using such a limit like a yes-or-no switch.[2]\n\nHow can people cheat with this?\n\nOften they do not even know it. They simply try often enough.\n\nImagine 20 tests in which there is nothing to find. With the limit of 5%, the chance is about 64% that at least one of them looks \"significant\", only by luck. If you then show only this one, it looks like a discovery.\n\nIt is the same if you stop the test at the moment when the result looks good.\n\nSo ask: \"How many things did you try?\"\n\nHow do I read a claim about AI?\n\n\"Our new model is 3% better!\" Ask four questions:\n\nHow many tests? 20 or 20,000?\n\nWhere is the range? If there is none, be careful.\n\n3% of what? Percent or percentage points?\n\nIs it enough for me? Is it worth the price and the work?\n\nAnd even a very short line does not help if the test itself was bad. If you ask only your friends, you will know very exactly what your friends think.\n\nCan I test it at home?\n\nYes. Take two chatbots and 30 of your own real questions. Let somebody else mix the answers, so that you do not know which is which. Count.\n\nIf it is 16 to 14, take the cheaper one. If it is 25 to 5, you do not need a formula.\n\nSources checked\n\nAmerican Statistical Association, Statement on p-values (2016)\n\nAmrhein, Greenland and McShane, Scientists rise up against statistical significance (Nature, 2019)\n\nPenn State, Confidence intervals\n\nAll sources were checked on December 22, 2026. The tests are invented examples. Dechive calculated the numbers itself: the ranges with the Wilson method, the coin with the exact chance of \"this many or more\". Result The range (95%) A coin does this or better 6 of 10 31% to 83% 38 times in 100 60 of 100 50% to 69% 3 times in 100 600 of 1,000 57% to 63% Practically never",
     "body": [
       {
         "_type": "block",
-        "_key": "b2",
+        "_key": "b1",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s0",
-            "marks": ["strong"],
-            "text": "신뢰구간은 표본으로 추정한 값의 불확실성을 구간으로 나타내고, p값은 ‘차이가 없다’는 가정과 관측 결과가 얼마나 양립하기 어려운지 살펴보는 수치입니다."
-          },
-          {
-            "_type": "span",
-            "_key": "s1",
             "marks": [],
-            "text": " AI 성능이 좋아졌다는 결과를 읽을 때는 평균 차이와 함께 이 두 정보를 봐야 합니다. 평균이 같아도 결과의 흔들림이 다르면 내릴 수 있는 결론이 달라지기 때문입니다."
+            "text": "Every test has some luck in it. Two tools help you see how much:"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b4",
-        "style": "blockquote",
+        "_key": "b5",
+        "style": "normal",
         "markDefs": [],
         "children": [
+          { "_type": "span", "_key": "s2", "marks": [], "text": "A " },
           {
             "_type": "span",
             "_key": "s3",
-            "marks": [],
-            "text": "“AI를 쓰니 작업 시간이 평균 2분 줄었습니다.”"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b6",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s5",
-            "marks": [],
-            "text": "도입 보고서에 이런 문장이 있다면 반가울 겁니다. 하지만 25명 중 대부분이 비슷하게 빨라진 것인지, 몇 명은 크게 빨라지고 다른 사람은 오히려 느려진 것인지에 따라 다음 판단은 달라집니다. 평균 2분이라는 숫자만으로는 이 차이가 드러나지 않습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b8",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s7",
-            "marks": [],
-            "text": "평균 2분 단축이라는 결과를 얻었다면"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bc",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s9",
-            "marks": [],
-            "text": "설명을 위해 작은 가상 실험을 만들어 보겠습니다. 아래 수치는 실제 제품이나 사용자를 측정한 결과가 아닌 "
-          },
-          {
-            "_type": "span",
-            "_key": "sa",
             "marks": ["strong"],
-            "text": "DECHIVE의 교육용 예시"
-          },
-          { "_type": "span", "_key": "sb", "marks": [], "text": "입니다." }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "be",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sd",
-            "marks": [],
-            "text": "참여자 25명이 난도가 비슷한 문서 작업을 AI 사용 조건과 미사용 조건에서 각각 수행합니다. 순서에 따른 영향을 줄이도록 작업 조건과 순서를 배정했다고 가정하겠습니다. 사람마다 다음 값을 계산합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bg",
-        "style": "blockquote",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sf",
-            "marks": [],
-            "text": "단축 시간 = AI 미사용 시간 − AI 사용 시간"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bi",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sh",
-            "marks": [],
-            "text": "양수면 AI를 썼을 때 빨랐고, 음수면 오히려 느렸다는 뜻입니다. 이 값 25개의 평균이 2분이었다고 해봅시다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bm",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sj",
-            "marks": [],
-            "text": "여기서 알고 싶은 것은 단순히 이 25명의 평균만은 아닙니다. 이 실험이 대표하는 사용자와 작업 조건에서 "
-          },
-          {
-            "_type": "span",
-            "_key": "sk",
-            "marks": ["strong"],
-            "text": "실제 평균 단축 시간이 어느 정도일지"
-          },
-          {
-            "_type": "span",
-            "_key": "sl",
-            "marks": [],
-            "text": "가 궁금합니다. 참가자를 다시 뽑으면 평균은 1.7분일 수도, 2.4분일 수도 있습니다. 표본 평균에는 이런 표본 추출의 흔들림이 있습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bo",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sn",
-            "marks": [],
-            "text": "신뢰구간은 평균 주변에 범위를 붙입니다"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bq",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sp",
-            "marks": [],
-            "text": "평균만 보고하는 것을 점추정이라고 합니다. 신뢰구간은 그 추정 주변에 불확실성의 범위를 붙입니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bs",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sr",
-            "marks": [],
-            "text": "같은 평균 2분을 얻은 두 가상 실험을 비교해 보겠습니다. 두 경우 모두 참여자는 25명입니다. 차이는 사람별 단축 시간이 얼마나 흩어졌느냐입니다."
-          }
-        ]
-      },
-      {
-        "_type": "table",
-        "_key": "ty",
-        "caption": "같은 평균 2분을 얻은 두 가상 실험의 요약 통계와 95% 신뢰구간",
-        "rows": [
-          {
-            "_type": "tableRow",
-            "_key": "rt",
-            "cells": ["구분", "실험 A", "실험 B"]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "ru",
-            "cells": ["평균 단축 시간", "2분", "2분"]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "rv",
-            "cells": ["개인별 단축 시간의 표본 표준편차", "2.5분", "7.5분"]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "rw",
-            "cells": ["평균의 표준오차", "0.5분", "1.5분"]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "rx",
-            "cells": [
-              "평균 단축 시간의 95% 신뢰구간",
-              "약 0.97~3.03분",
-              "약 −1.10~5.10분"
-            ]
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b12",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sz",
-            "marks": [],
-            "text": "이 표는 참여자 간 차이가 독립적이고, 개인별 단축 시간의 분포에 t 방법을 적용할 수 있다는 가정 아래 계산한 "
-          },
-          {
-            "_type": "span",
-            "_key": "s10",
-            "marks": ["strong"],
-            "text": "대응표본 t 신뢰구간"
-          },
-          {
-            "_type": "span",
-            "_key": "s11",
-            "marks": [],
-            "text": "입니다. 같은 사람의 두 시간을 먼저 뺀 뒤, 그 차이들의 평균을 분석합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b14",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s13",
-            "marks": [],
-            "text": "A의 구간은 전부 양수입니다. B의 구간에는 음수와 0, 양수가 함께 들어갑니다. B도 관측된 평균은 2분이지만, 이 자료만으로는 평균 단축 효과의 방향을 충분히 좁히지 못한 것입니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b17",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s15",
-            "marks": [],
-            "text": "그렇다고 B가 ‘효과 없음’을 증명한 것은 아닙니다. 상당한 단축 효과도 구간 안에 들어 있습니다. "
-          },
-          {
-            "_type": "span",
-            "_key": "s16",
-            "marks": ["strong"],
-            "text": "효과가 없다는 결론과 효과를 분명히 판단하기 어렵다는 결론은 다릅니다."
-          }
-        ]
-      },
-      {
-        "_type": "bodyImage",
-        "_key": "i18",
-        "alt": "25명씩인 두 가상 실험의 평균은 모두 2분이며, 표준오차 0.5·1.5분에 따른 95% 대응표본 t 신뢰구간은 각각 0.97~3.03분과 −1.10~5.10분인 비교 그래프",
-        "caption": "평균은 모두 2분이지만 개인별 차이의 변동이 크면 평균의 신뢰구간도 넓어집니다. 가상 예시·대응표본 t 구간. · DECHIVE",
-        "asset": {
-          "_id": "0b7bcbbfe56fad4c38f000080d13f6e324e82934-1672x941",
-          "url": "/media/0b7bcbbfe56fad4c38f000080d13f6e324e82934-1672x941",
-          "metadata": {
-            "dimensions": {
-              "width": 1672,
-              "height": 941,
-              "aspectRatio": 1.7768331562167907
-            }
-          }
-        }
-      },
-      {
-        "_type": "block",
-        "_key": "b1a",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s19",
-            "marks": [],
-            "text": "표준편차와 표준오차는 역할이 다릅니다"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1e",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1b",
-            "marks": [],
-            "text": "표준편차는 개인별 단축 시간이 얼마나 흩어져 있는지 나타냅니다. 표준오차는 그 자료로 계산한 "
-          },
-          {
-            "_type": "span",
-            "_key": "s1c",
-            "marks": ["strong"],
-            "text": "평균 추정치가 표본마다 얼마나 흔들릴지"
-          },
-          {
-            "_type": "span",
-            "_key": "s1d",
-            "marks": [],
-            "text": " 나타냅니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1g",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1f",
-            "marks": [],
-            "text": "독립적인 관측값으로 평균을 추정하는 이 예시에서는 다음 관계를 씁니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1i",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1h",
-            "marks": ["code"],
-            "text": "평균의 표준오차 = 표본 표준편차 ÷ √참여자 수"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1m",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          { "_type": "span", "_key": "s1j", "marks": [], "text": "실험 A는 " },
-          {
-            "_type": "span",
-            "_key": "s1k",
-            "marks": ["code"],
-            "text": "2.5 ÷ √25 = 0.5분"
-          },
-          {
-            "_type": "span",
-            "_key": "s1l",
-            "marks": [],
-            "text": "입니다. 95% t 신뢰구간은 여기에 자유도 24의 임계값 약 2.064를 곱한 폭을 붙입니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1o",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1n",
-            "marks": ["code"],
-            "text": "2 ± 2.064 × 0.5 ≈ 0.97~3.03분"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1q",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1p",
-            "marks": [],
-            "text": "자료의 변동 수준과 나머지 조건이 비슷하다면 표본 수가 늘수록 표준오차는 줄어듭니다. 다만 표본을 네 배 모아야 표준오차가 대략 절반이 됩니다. 신뢰수준을 95%에서 99%로 높이면, 같은 자료에서는 더 넓은 구간이 필요합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1s",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1r",
-            "marks": [],
-            "text": "95% 신뢰구간에서 ‘95%’는 무엇의 비율일까요?"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1w",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1t",
-            "marks": [],
-            "text": "이 글에서 다루는 빈도주의 신뢰구간의 95%는 "
-          },
-          {
-            "_type": "span",
-            "_key": "s1u",
-            "marks": ["strong"],
-            "text": "구간을 만드는 절차의 장기적인 포함률"
-          },
-          {
-            "_type": "span",
-            "_key": "s1v",
-            "marks": [],
-            "text": "입니다. 같은 모집단에서 표본을 뽑고 같은 방법으로 구간을 만드는 일을 반복하면, 방법의 가정이 맞을 때 만들어진 구간 중 약 95%가 고정된 실제 평균을 포함한다는 뜻입니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1y",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1x",
-            "marks": [],
-            "text": "이미 계산한 0.97~3.03분이라는 구간 안에 실제 평균이 있을 확률이 95%라고 직접 해석하는 것은 아닙니다. 표본을 뽑을 때마다 달라지는 것은 구간이고, 추정하려는 모집단 평균은 고정되어 있습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b20",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1z",
-            "marks": [],
-            "text": "또한 다음 뜻도 아닙니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b22",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s21",
-            "marks": [],
-            "text": "참여자의 95%가 0.97~3.03분을 절약한다."
-          }
-        ],
-        "listItem": "bullet",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b24",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s23",
-            "marks": [],
-            "text": "다음 사용자가 절약할 시간이 95% 확률로 이 범위 안에 있다."
-          }
-        ],
-        "listItem": "bullet",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b26",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s25",
-            "marks": [],
-            "text": "이 AI가 성공할 확률이 95%다."
-          }
-        ],
-        "listItem": "bullet",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2a",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s27",
-            "marks": [],
-            "text": "평균의 신뢰구간은 "
-          },
-          {
-            "_type": "span",
-            "_key": "s28",
-            "marks": ["strong"],
-            "text": "평균에 관한 구간"
-          },
-          {
-            "_type": "span",
-            "_key": "s29",
-            "marks": [],
-            "text": "입니다. 개인별 경험의 범위나 다음 관측값을 다루는 예측구간과는 구별해야 합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2c",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2b",
-            "marks": [],
-            "text": "p값은 ‘효과가 없을 확률’이 아닙니다"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2e",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2d",
-            "marks": [],
-            "text": "이제 질문을 바꿔보겠습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2g",
-        "style": "blockquote",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2f",
-            "marks": [],
-            "text": "“실제로 평균 단축 시간이 0분이라면, 이번처럼 0에서 떨어진 결과가 얼마나 드물게 나타날까?”"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2k",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2h",
-            "marks": [],
-            "text": "여기서 ‘모집단의 평균 단축 시간이 0분’이라는 가정이 귀무가설입니다. p값은 이 가설과 검정의 다른 가정들이 맞다는 조건에서, "
-          },
-          {
-            "_type": "span",
-            "_key": "s2i",
-            "marks": ["strong"],
-            "text": "관측된 검정통계량만큼 또는 그보다 더 극단적인 결과를 얻을 확률"
-          },
-          {
-            "_type": "span",
-            "_key": "s2j",
-            "marks": [],
-            "text": "입니다. 이 예시의 양측 검정에서는 빨라지는 방향과 느려지는 방향을 모두 고려합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2m",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2l",
-            "marks": [],
-            "text": "대응표본 t 검정으로 계산하면 A의 p값은 약 0.00053, B는 약 0.195입니다. 평균이 똑같아도 표준오차가 다르므로 0에서 떨어진 정도를 평가하는 결과가 달라집니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2o",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2n",
-            "marks": [],
-            "text": "A의 작은 p값은 평균 단축이 0이라는 가정과 자료가 잘 맞지 않는다는 신호입니다. 그러나 ‘효과가 없을 확률이 0.053%’라는 뜻은 아닙니다. 가정을 참으로 놓고 자료의 가능성을 계산하는 것과, 자료를 보고 가정이 참일 확률을 계산하는 것은 서로 다른 질문입니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2q",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2p",
-            "marks": [],
-            "text": "통계적으로 유의하다는 말의 범위"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2s",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2r",
-            "marks": [],
-            "text": "실험 전에 유의수준을 0.05로 정했다면, 이 예시에서 A는 통계적으로 유의하고 B는 유의하지 않다고 말합니다. 같은 양측 t 검정과 대응하는 95% 신뢰구간을 사용하므로, 구간이 0을 포함하는지와 이 판단이 연결됩니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2u",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2t",
-            "marks": [],
-            "text": "다만 0.05는 진실과 거짓을 가르는 자연의 경계가 아닙니다. p값 0.049와 0.051을 완전히 다른 세상처럼 다룰 이유는 없습니다. 유의수준은 효과가 없다는 조건에서 정해진 검정 절차가 잘못 기각하는 빈도를 통제하기 위한 기준이지, 이번 결론이 틀릴 확률을 알려주는 숫자가 아닙니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2w",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2v",
-            "marks": [],
-            "text": "또 ‘A는 유의하고 B는 유의하지 않다’는 사실만으로 A와 B의 효과가 서로 다르다고 결론 내릴 수도 없습니다. 두 효과의 차이를 말하려면 그 차이를 직접 분석해야 합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2y",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2x",
-            "marks": [],
-            "text": "실제 도입에는 ‘얼마나 큰 효과인가’가 남습니다"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b30",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2z",
-            "marks": [],
-            "text": "통계적으로 유의해도 도입할 가치가 작을 수 있습니다. 아주 많은 자료를 모으면 평균 0.05분, 즉 3초의 차이도 유의하게 나올 수 있습니다. 반대로 값비싼 전문 작업에서 평균 2분의 차이는 p값과 별개로 검토할 가치가 있을 수 있습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b33",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s31",
-            "marks": [],
-            "text": "팀이 실험 전에 ‘최소 1.5분은 절약해야 도입 비용을 감당할 수 있다’고 정했다고 합시다. A의 95% 신뢰구간은 약 0.97~3.03분입니다. 0을 제외하므로 단축 효과의 근거는 있지만, 1.5분보다 작은 효과도 구간에 포함됩니다. "
-          },
-          {
-            "_type": "span",
-            "_key": "s32",
-            "marks": ["strong"],
-            "text": "효과가 있다는 판단과 도입에 필요한 최소 효과를 뒷받침한다는 판단은 다릅니다."
-          }
-        ]
-      },
-      {
-        "_type": "bodyImage",
-        "_key": "i34",
-        "alt": "실험 A의 95% 신뢰구간 0.97~3.03분은 0을 제외하고 양측 p값은 약 0.00053이지만, 최소 도입 효과 1.5분보다 작은 값도 포함함을 비교하는 도식",
-        "caption": "실험 A가 단축 효과의 근거를 보여도, 최소 1.5분이라는 도입 기준까지 충분히 뒷받침하는지는 따로 살펴야 합니다. · DECHIVE",
-        "asset": {
-          "_id": "610d4b77bda0e8052f1fdc9df95c8c4ab1eda95b-1672x941",
-          "url": "/media/610d4b77bda0e8052f1fdc9df95c8c4ab1eda95b-1672x941",
-          "metadata": {
-            "dimensions": {
-              "width": 1672,
-              "height": 941,
-              "aspectRatio": 1.7768331562167907
-            }
-          }
-        }
-      },
-      {
-        "_type": "block",
-        "_key": "b36",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s35",
-            "marks": [],
-            "text": "시간 외의 조건도 남습니다. 결과물 품질이 떨어지지 않았는지, 수정과 검수 시간이 포함됐는지, 사용료와 교육 시간이 어느 정도인지에 따라 2분의 가치는 달라집니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b38",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s37",
-            "marks": [],
-            "text": "AI 평가에서는 관측값의 개수부터 조심해야 합니다"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3a",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s39",
-            "marks": [],
-            "text": "앞의 계산은 25명의 차이 값이 독립적이라는 가정을 사용했습니다. 같은 사람이 비슷한 작업을 100번 했다고 해서 서로 독립적인 사용자 100명을 관측한 것처럼 계산해서는 안 됩니다. 같은 문서에서 파생된 질문이나 거의 중복된 평가 항목도 비슷한 문제가 생길 수 있습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3c",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3b",
-            "marks": [],
-            "text": "또 평가 조건을 수십 가지 바꾼 뒤 가장 작은 p값 하나만 고르거나, 결과를 계속 확인하다 유의해지는 순간 실험을 멈추면 원래의 검정 기준을 그대로 적용하기 어렵습니다. 비교할 지표와 분석 방법, 표본 수나 중단 규칙은 가능한 한 결과를 보기 전에 정해야 합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3e",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3d",
-            "marks": [],
-            "text": "신뢰구간이 좁아도 편향된 표본이나 잘못된 측정을 해결해 주지는 않습니다. 익숙한 사용자만 모았거나 쉬운 작업만 골랐다면, 그 정밀한 결과를 다른 사용자와 업무에 그대로 옮길 수 없습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3g",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3f",
-            "marks": [],
-            "text": "보고서에 한 문장만 더 쓴다면"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3i",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3h",
-            "marks": [],
-            "text": "‘평균 2분 단축’에서 멈추지 말고 다음처럼 적어보세요."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3k",
-        "style": "blockquote",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3j",
-            "marks": [],
-            "text": "가상 실험에서 참여자 25명의 평균 단축 시간은 2.0분이었다. 대응표본 t 방법에 따른 95% 신뢰구간은 약 0.97~3.03분, 양측 p값은 약 0.00053이었다. 다만 사전에 정한 최소 도입 효과 1.5분보다 작은 값도 구간에 포함되므로, 비용과 품질을 함께 검토할 필요가 있다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3m",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3l",
-            "marks": [],
-            "text": "이렇게 쓰면 독자는 효과의 크기, 추정의 불확실성, 검정 결과, 남은 의사결정을 나누어 읽을 수 있습니다. AI가 좋아졌다는 주장을 판단할 때 필요한 것도 바로 이 구분입니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3o",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          { "_type": "span", "_key": "s3n", "marks": [], "text": "확인한 자료" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3s",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l3p",
-            "_type": "link",
-            "href": "https://online.stat.psu.edu/stat415/Lesson06",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3q",
-            "marks": ["l3p"],
-            "text": "Penn State — Confidence Intervals, STAT 415"
-          },
-          {
-            "_type": "span",
-            "_key": "s3r",
-            "marks": [],
-            "text": ": 신뢰수준의 반복 표본 해석과 평균의 t 신뢰구간."
-          }
-        ],
-        "listItem": "bullet",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b3w",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l3t",
-            "_type": "link",
-            "href": "https://online.stat.psu.edu/stat100/Lesson09",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3u",
-            "marks": ["l3t"],
-            "text": "Penn State — Confidence Intervals, STAT 100"
-          },
-          {
-            "_type": "span",
-            "_key": "s3v",
-            "marks": [],
-            "text": ": 표본 수·변동성·신뢰수준과 구간의 관계."
-          }
-        ],
-        "listItem": "bullet",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b40",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l3x",
-            "_type": "link",
-            "href": "https://www.amstat.org/asa/files/pdfs/p-valuestatement.pdf",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3y",
-            "marks": ["l3x"],
-            "text": "American Statistical Association — Statement on Statistical Significance and P-Values"
-          },
-          {
-            "_type": "span",
-            "_key": "s3z",
-            "marks": [],
-            "text": ": p값의 해석과 효과 크기·의사결정의 구별."
-          }
-        ],
-        "listItem": "bullet",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b42",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s41",
-            "marks": [],
-            "text": "※ 모든 실험 수치는 원리를 설명하기 위한 가상 예시입니다. 표의 구간과 p값은 제시한 요약 통계 및 대응표본 t 방법으로 계산했습니다."
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "_id": "knowledge-derivative-partial-derivative-gradient",
-    "title": "미분과 편미분 차이 — AI는 오차를 줄일 방향을 어떻게 찾을까?",
-    "summary": "미분은 한 변수의 작은 변화에 대한 함수값의 변화율을 구하고, 편미분은 여러 변수 중 하나만 바꿨을 때의 변화율을 구합니다. 편미분을 모은 벡터가 그래디언트입니다. 작은 예측 모델 하나로 손실의 기울기를 계산하고, 경사하강법이 매개변수를 바꿔 손실을 줄이는 과정을 살펴봅니다.",
-    "slug": "derivative-partial-derivative-gradient",
-    "publishedAt": "2026-10-26T04:36:41.827Z",
-    "updatedAt": "2026-10-26T04:36:42Z",
-    "category": "Math & Statistics",
-    "categorySlug": "foundations-math-statistics",
-    "layer": "foundations",
-    "tags": [],
-    "keywords": [
-      "미분",
-      "편미분",
-      "기울기",
-      "그래디언트",
-      "경사하강법",
-      "학습률",
-      "AI 학습",
-      "손실함수"
-    ],
-    "thumbnail": {
-      "_type": "image",
-      "alt": "어두운 서재의 책상 위 황동 곡선 레일에 파란 구슬을 놓아 손실의 기울기와 매개변수 갱신을 표현한 DECHIVE Knowledge 개념 이미지",
-      "caption": "곡면 위 구슬과 기울기로 미분·편미분 및 AI 학습을 표현한 DECHIVE 자체 제작 개념 이미지입니다.",
-      "asset": {
-        "_id": "d6081b5646da5db26f3a1d9f235e91d937e348db-1672x941",
-        "url": "/media/d6081b5646da5db26f3a1d9f235e91d937e348db-1672x941",
-        "metadata": {
-          "dimensions": {
-            "width": 1672,
-            "height": 941,
-            "aspectRatio": 1.7768331562167907
-          }
-        }
-      }
-    },
-    "bodyText": "미분은 한 변수를 조금 바꿀 때 함수값이 얼마나 달라지는지 구하는 방법이고, 편미분은 여러 변수 중 하나만 바꿨을 때의 변화율을 구하는 방법입니다. 여러 변수에 대한 편미분을 모은 벡터를 그래디언트라고 합니다.\n\nAI 학습에서는 이 변화율을 이용해 손실이 줄어들 방향으로 모델의 숫자를 조정할 수 있습니다. 정답과 얼마나 다른지 계산하는 데서 한 걸음 더 나아가, 어느 숫자를 어느 쪽으로 움직일지 알아내는 것입니다.\n\n작은 예측 모델 하나를 직접 계산해보면 미분, 편미분, 기울기, 경사하강법이 어떻게 연결되는지 보입니다.\n\n미분과 편미분은 무엇을 다르게 볼까?\n\n편미분은 미분과 전혀 다른 계산이 아닙니다. 여러 입력 중 하나를 골라 나머지를 고정한 상태에서 미분하는 것입니다.[1]\n\n여기서 ‘기울기’라는 말도 구분하면 좋습니다. 변수 하나의 그래프에서는 접선의 기울기를 숫자 하나로 나타냅니다. 변수가 여러 개라면 각 방향의 변화율이 필요하고, 이를 모은 그래디언트는 벡터입니다.\n\n예측이 3인데 정답이 6이라면\n\n다음과 같은 모델을 생각해봅시다.\n\nŷ = wx + b\n\nx는 입력, ŷ는 예측값입니다. w와 b는 학습 과정에서 바꿀 수 있는 매개변수입니다. 여기서는 숫자를 곱하는 w와 더하는 b라고 이해하면 됩니다.\n\n원리를 보기 위한 DECHIVE의 가상 예시로, 입력은 x=2, 정답은 y=6이라고 정하겠습니다. 모델의 현재 값은 w=1, b=1입니다.\n\n예측은 1 × 2 + 1 = 3입니다. 정답 6보다 3만큼 작습니다.\n\n이 차이를 제곱해 손실로 사용하겠습니다.\n\nL(w, b) = (ŷ − y)² = (2w + b − 6)²\n\n현재 손실은 (3−6)² = 9입니다. 손실 9는 얼마나 틀렸는지 보여주지만, 그 숫자 하나만으로는 w와 b를 어떻게 바꿀지 알 수 없습니다. 그 방향을 읽는 데 미분이 쓰입니다.\n\n미분은 현재 위치에서의 변화율을 알려줍니다\n\n먼저 b=1로 고정하고 w만 바꿔보겠습니다. 손실은 변수 하나의 함수가 됩니다.\n\nL(w) = (2w − 5)²\n\n이 함수를 미분하면 다음과 같습니다.\n\ndL/dw = 4(2w − 5)\n\n현재 위치 w=1에서는 4 × (2−5) = −12입니다.\n\n부호가 음수이므로, 이 지점에서는 w를 조금 늘리는 쪽이 손실을 줄이는 방향입니다. w를 0.01만큼 늘릴 때 손실 변화는 대략 −12 × 0.01 = −0.12라고 예상할 수 있습니다.\n\n실제 계산과 비교해보겠습니다.\n\n실제 손실 변화는 8.8804−9 = −0.1196입니다. 미분으로 예상한 −0.12와 가깝습니다.\n\n미분값은 현재 지점 주변의 변화율입니다. w를 크게 바꿔도 손실이 같은 비율로 변한다는 뜻은 아닙니다. 곡선을 따라 이동하면 기울기도 달라집니다.[1]\n\n편미분은 매개변수를 하나씩 나눠 봅니다\n\n이번에는 w와 b를 모두 조정 대상으로 놓겠습니다.\n\nL(w, b) = (2w + b − 6)²\n\nw에 대한 편미분은 b를 고정하고, b에 대한 편미분은 w를 고정해 계산합니다.\n\n∂L/∂w = 4(2w + b − 6) ; ∂L/∂b = 2(2w + b − 6)\n\n현재 w=1, b=1을 넣으면 다음과 같습니다.\n\nw에 대한 손실의 변화율: −12\n\nb에 대한 손실의 변화율: −6\n\n같은 크기로 아주 조금씩 바꾼다면, 현재 지점에서는 w 쪽 변화가 손실에 더 큰 영향을 줍니다. 입력 x=2가 w에 곱해져 있기 때문입니다. 다만 변수의 단위나 척도가 다르면 이런 크기 비교도 그 척도의 영향을 받습니다.\n\n두 편미분을 순서대로 모으면 그래디언트가 됩니다.\n\n∇L = (∂L/∂w, ∂L/∂b) = (−12, −6)\n\n계산할 때 각각 다른 변수를 고정했다고 해서, 실제 갱신에서도 하나씩만 바꿔야 하는 것은 아닙니다. 같은 현재 지점에서 구한 편미분들을 모아 두 매개변수를 함께 갱신할 수 있습니다.\n\n그래디언트의 반대 방향으로 조금 움직이면\n\n미분 가능한 함수에서 그래디언트가 0이 아니라면, 그래디언트는 현재 지점에서 유클리드 거리 기준으로 함수값이 가장 가파르게 증가하는 방향을 나타냅니다. 손실을 줄이려면 그 반대 방향으로 작은 이동을 시도합니다.[1]\n\n이 원리를 사용하는 기본적인 방법이 경사하강법입니다. Google의 머신러닝 교육 자료도 손실을 계산하고, 가중치와 편향을 조정한 뒤 다시 계산하는 반복 과정으로 설명합니다.[2]\n\n얼마나 움직일지 정하는 수가 학습률입니다. 학습률을 0.05로 정하면 이번 갱신은 다음과 같습니다.\n\nw(새 값) = 1 − 0.05 × (−12) = 1.6\n\nb(새 값) = 1 − 0.05 × (−6) = 1.3\n\n새로운 예측은 1.6 × 2 + 1.3 = 4.5이고, 손실은 (4.5−6)² = 2.25입니다.\n\n기울기를 계산해 매개변수를 바꾸었더니, 이 예시에서는 손실이 줄었습니다. 실제 학습에서는 바뀐 위치에서 다시 손실과 그래디언트를 계산하고 갱신을 반복합니다.\n\n기울기를 알면 항상 손실이 줄어들까?\n\n기울기는 가까운 곳의 정보를 줍니다. 움직이는 폭이 너무 크면 손실을 줄이는 방향으로 출발해도 낮은 지점을 지나칠 수 있습니다. 학습률은 방향과 함께 봐야 하는 값입니다.[3]\n\n같은 시작점에서 학습률만 0.5로 크게 잡아보겠습니다.\n\nw = 1−0.5×(−12) = 7\n\nb = 1−0.5×(−6) = 4\n\n예측: 7×2+4 = 18\n\n손실: (18−6)² = 144\n\n손실이 9에서 144로 오히려 커졌습니다. 기울기 계산이 틀린 것이 아니라 이동 폭이 이 예시에 너무 컸던 것입니다.\n\n반대로 학습률이 지나치게 작으면 손실이 줄어드는 속도가 느릴 수 있습니다. 복잡한 학습에서는 경사하강법을 변형한 여러 최적화 방법도 사용합니다. 공통적으로 기울기를 어떻게 계산하고, 그 정보를 어떻게 갱신에 사용할지 구분해서 봐야 합니다.\n\n손실을 줄이는 것과 좋은 AI를 만드는 것은 어디서 갈릴까?\n\n지금 계산한 것은 입력과 정답이 한 쌍인 아주 작은 예시입니다. 이 한 건에서 손실을 줄였다고 다른 입력도 잘 예측하는 모델이 완성된 것은 아닙니다.\n\n실제 모델에서는 여러 입력의 손실을 모아 계산하고, 학습에 쓰지 않은 자료에서도 성능을 확인해야 합니다. 잘못된 정답이나 치우친 자료를 기준으로 삼으면, 그 손실을 열심히 줄여도 원하는 결과와 멀어질 수 있습니다.\n\n또 기울기가 0이라고 언제나 가장 좋은 답을 찾았다는 뜻은 아닙니다. 함수의 모양에 따라 낮은 지점뿐 아니라 높은 지점이나 안장점에서도 0이 될 수 있습니다.\n\nAI 학습 설명을 읽을 때는 세 가지를 연결해보세요. 손실함수는 무엇을 줄일지 정하고, 미분과 편미분은 현재 위치에서의 변화율을 구하며, 최적화 방법은 그 정보를 이용해 매개변수를 갱신합니다.\n\n‘기울기를 구한다’와 ‘학습한다’는 말을 나눠 이해하면, AI가 틀린 정도를 계산한 뒤 그 숫자를 어떤 방식으로 고치는지 더 구체적으로 볼 수 있습니다.\n\n참고 자료\n\nDive into Deep Learning — Calculus: 미분, 편미분과 그래디언트.\n\nGoogle Machine Learning Crash Course — Gradient descent: 손실에 따른 매개변수 갱신.\n\nGoogle Machine Learning Crash Course — Hyperparameters: 학습률과 이동 폭.\n\n모델과 수치는 원리 설명용 가상 예시입니다. 실제 AI 모델의 학습 성능을 나타내지 않습니다. 개념 무엇을 계산하는가? AI 학습에서의 역할 미분 한 변수의 작은 변화에 대한 함수값의 순간 변화율 조정할 숫자 하나에 대한 변화율을 읽음 편미분 다른 변수들을 고정하고 특정 변수만 바꿀 때의 변화율 각 매개변수에 대한 손실의 변화율을 구함 그래디언트 각 변수에 대한 편미분을 모은 벡터 여러 매개변수를 함께 조정할 방향을 계산하는 데 사용 w b 예측값 손실 1 1 3 9 1.01 1 3.02 8.8804 항목 갱신 전 한 번 갱신한 뒤 w 1 1.6 b 1 1.3 예측값 3 4.5 정답 6 6 손실 9 2.25",
-    "body": [
-      {
-        "_type": "block",
-        "_key": "b2",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s0",
-            "marks": ["strong"],
-            "text": "미분은 한 변수를 조금 바꿀 때 함수값이 얼마나 달라지는지 구하는 방법이고, 편미분은 여러 변수 중 하나만 바꿨을 때의 변화율을 구하는 방법입니다."
-          },
-          {
-            "_type": "span",
-            "_key": "s1",
-            "marks": [],
-            "text": " 여러 변수에 대한 편미분을 모은 벡터를 그래디언트라고 합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b6",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3",
-            "marks": [],
-            "text": "AI 학습에서는 이 변화율을 이용해 손실이 줄어들 방향으로 모델의 숫자를 조정할 수 있습니다. 정답과 얼마나 다른지 계산하는 데서 한 걸음 더 나아가, "
+            "text": "confidence interval"
           },
           {
             "_type": "span",
             "_key": "s4",
-            "marks": ["strong"],
-            "text": "어느 숫자를 어느 쪽으로 움직일지"
-          },
-          {
-            "_type": "span",
-            "_key": "s5",
             "marks": [],
-            "text": " 알아내는 것입니다."
+            "text": " is a range around the result. It says: \"The truth is probably somewhere here.\""
           }
-        ]
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
-        "_key": "b8",
+        "_key": "bb",
         "style": "normal",
         "markDefs": [],
         "children": [
+          { "_type": "span", "_key": "s6", "marks": [], "text": "A " },
           {
             "_type": "span",
             "_key": "s7",
+            "marks": ["strong"],
+            "text": "p-value"
+          },
+          {
+            "_type": "span",
+            "_key": "s8",
             "marks": [],
-            "text": "작은 예측 모델 하나를 직접 계산해보면 미분, 편미분, 기울기, 경사하강법이 어떻게 연결되는지 보입니다."
+            "text": " answers: \"If there were "
+          },
+          { "_type": "span", "_key": "s9", "marks": ["strong"], "text": "no" },
+          {
+            "_type": "span",
+            "_key": "sa",
+            "marks": [],
+            "text": " real difference, how often would luck alone give such a result?\""
           }
-        ]
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
-        "_key": "ba",
+        "_key": "bd",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s9",
+            "_key": "sc",
             "marks": [],
-            "text": "미분과 편미분은 무엇을 다르게 볼까?"
-          }
-        ]
-      },
-      {
-        "_type": "table",
-        "_key": "tf",
-        "caption": "미분·편미분·그래디언트의 역할",
-        "rows": [
-          {
-            "_type": "tableRow",
-            "_key": "rb",
-            "cells": ["개념", "무엇을 계산하는가?", "AI 학습에서의 역할"]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "rc",
-            "cells": [
-              "미분",
-              "한 변수의 작은 변화에 대한 함수값의 순간 변화율",
-              "조정할 숫자 하나에 대한 변화율을 읽음"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "rd",
-            "cells": [
-              "편미분",
-              "다른 변수들을 고정하고 특정 변수만 바꿀 때의 변화율",
-              "각 매개변수에 대한 손실의 변화율을 구함"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "re",
-            "cells": [
-              "그래디언트",
-              "각 변수에 대한 편미분을 모은 벡터",
-              "여러 매개변수를 함께 조정할 방향을 계산하는 데 사용"
-            ]
+            "text": "Is 6 out of 10 a good result?"
           }
         ]
       },
@@ -95817,15 +94727,22 @@
         "children": [
           {
             "_type": "span",
-            "_key": "sg",
+            "_key": "se",
             "marks": [],
-            "text": "편미분은 미분과 전혀 다른 계산이 아닙니다. 여러 입력 중 하나를 골라 나머지를 고정한 상태에서 미분하는 것입니다.[1]"
-          }
+            "text": "Imagine that a new AI and an old AI answer the same questions. You choose the better answer each time, and you do not know which AI wrote it. The new one wins "
+          },
+          {
+            "_type": "span",
+            "_key": "sf",
+            "marks": ["strong"],
+            "text": "6 of 10"
+          },
+          { "_type": "span", "_key": "sg", "marks": [], "text": "." }
         ]
       },
       {
         "_type": "block",
-        "_key": "bj",
+        "_key": "bl",
         "style": "normal",
         "markDefs": [],
         "children": [
@@ -95833,21 +94750,14 @@
             "_type": "span",
             "_key": "si",
             "marks": [],
-            "text": "여기서 ‘기울기’라는 말도 구분하면 좋습니다. 변수 하나의 그래프에서는 접선의 기울기를 숫자 하나로 나타냅니다. 변수가 여러 개라면 각 방향의 변화율이 필요하고, 이를 모은 그래디언트는 벡터입니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bl",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
+            "text": "60%! That sounds good. But now throw a coin ten times. You get six or more heads in about "
+          },
+          { "_type": "span", "_key": "sj", "marks": ["strong"], "text": "38%" },
           {
             "_type": "span",
             "_key": "sk",
             "marks": [],
-            "text": "예측이 3인데 정답이 6이라면"
+            "text": " of all tries. So your result can easily be luck."
           }
         ]
       },
@@ -95861,232 +94771,323 @@
             "_type": "span",
             "_key": "sm",
             "marks": [],
-            "text": "다음과 같은 모델을 생각해봅시다."
+            "text": "What if it is 60 of 100? Or 600 of 1,000? It is always 60%, but it is not the same."
+          }
+        ]
+      },
+      {
+        "_type": "bodyImage",
+        "_key": "io",
+        "alt": "Diagram: the range for 6 of 10 goes from 31 to 83 percent, for 60 of 100 from 50 to 69, for 600 of 1,000 from 57 to 63",
+        "caption": "More tests make the line shorter. · DECHIVE",
+        "asset": {
+          "_id": "cc7bebaa48f9c22f00af2065ba38ebb1e35825a2-1672x941",
+          "url": "/media/cc7bebaa48f9c22f00af2065ba38ebb1e35825a2-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
+        "_type": "table",
+        "_key": "tt",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "rp",
+            "cells": ["Result", "The range (95%)", "A coin does this or better"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rq",
+            "cells": ["6 of 10", "31% to 83%", "38 times in 100"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rr",
+            "cells": ["60 of 100", "50% to 69%", "3 times in 100"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rs",
+            "cells": ["600 of 1,000", "57% to 63%", "Practically never"]
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "bp",
+        "_key": "bx",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "so",
-            "marks": ["code"],
-            "text": "ŷ = wx + b"
+            "_key": "su",
+            "marks": [],
+            "text": "The last column is the "
+          },
+          {
+            "_type": "span",
+            "_key": "sv",
+            "marks": ["strong"],
+            "text": "p-value"
+          },
+          {
+            "_type": "span",
+            "_key": "sw",
+            "marks": [],
+            "text": ", only in other words."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b12",
+        "_key": "bz",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sy",
+            "marks": [],
+            "text": "What does the range tell me?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b13",
         "style": "normal",
         "markDefs": [],
         "children": [
-          { "_type": "span", "_key": "sq", "marks": ["code"], "text": "x" },
-          { "_type": "span", "_key": "sr", "marks": [], "text": "는 입력, " },
-          { "_type": "span", "_key": "ss", "marks": ["code"], "text": "ŷ" },
-          {
-            "_type": "span",
-            "_key": "st",
-            "marks": [],
-            "text": "는 예측값입니다. "
-          },
-          { "_type": "span", "_key": "su", "marks": ["code"], "text": "w" },
-          { "_type": "span", "_key": "sv", "marks": [], "text": "와 " },
-          { "_type": "span", "_key": "sw", "marks": ["code"], "text": "b" },
-          {
-            "_type": "span",
-            "_key": "sx",
-            "marks": [],
-            "text": "는 학습 과정에서 바꿀 수 있는 매개변수입니다. 여기서는 숫자를 곱하는 "
-          },
-          { "_type": "span", "_key": "sy", "marks": ["code"], "text": "w" },
-          { "_type": "span", "_key": "sz", "marks": [], "text": "와 더하는 " },
-          { "_type": "span", "_key": "s10", "marks": ["code"], "text": "b" },
+          { "_type": "span", "_key": "s10", "marks": [], "text": "Look at " },
           {
             "_type": "span",
             "_key": "s11",
-            "marks": [],
-            "text": "라고 이해하면 됩니다."
-          }
+            "marks": ["strong"],
+            "text": "two"
+          },
+          { "_type": "span", "_key": "s12", "marks": [], "text": " things:" }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1e",
+        "_key": "b16",
         "style": "normal",
         "markDefs": [],
         "children": [
-          {
-            "_type": "span",
-            "_key": "s13",
-            "marks": [],
-            "text": "원리를 보기 위한 "
-          },
           {
             "_type": "span",
             "_key": "s14",
             "marks": ["strong"],
-            "text": "DECHIVE의 가상 예시"
+            "text": "Is \"no difference\" inside?"
           },
           {
             "_type": "span",
             "_key": "s15",
             "marks": [],
-            "text": "로, 입력은 "
-          },
-          { "_type": "span", "_key": "s16", "marks": ["code"], "text": "x=2" },
-          { "_type": "span", "_key": "s17", "marks": [], "text": ", 정답은 " },
-          { "_type": "span", "_key": "s18", "marks": ["code"], "text": "y=6" },
+            "text": " Here this is 50%. With 6 of 10, it is in the middle of the line. So we do not know who is better."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b19",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
           {
             "_type": "span",
-            "_key": "s19",
-            "marks": [],
-            "text": "이라고 정하겠습니다. 모델의 현재 값은 "
+            "_key": "s17",
+            "marks": ["strong"],
+            "text": "How long is the line?"
           },
-          { "_type": "span", "_key": "s1a", "marks": ["code"], "text": "w=1" },
-          { "_type": "span", "_key": "s1b", "marks": [], "text": ", " },
-          { "_type": "span", "_key": "s1c", "marks": ["code"], "text": "b=1" },
-          { "_type": "span", "_key": "s1d", "marks": [], "text": "입니다." }
+          {
+            "_type": "span",
+            "_key": "s18",
+            "marks": [],
+            "text": " A long line means: we know very little."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1d",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1a",
+            "marks": [],
+            "text": "\"We do not know\" is "
+          },
+          {
+            "_type": "span",
+            "_key": "s1b",
+            "marks": ["strong"],
+            "text": "not"
+          },
+          {
+            "_type": "span",
+            "_key": "s1c",
+            "marks": [],
+            "text": " the same as \"there is no difference\". Maybe the new AI is much better. The test was only too small to show it."
+          }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1i",
+        "_key": "b1f",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1e",
+            "marks": [],
+            "text": "What does \"95%\" mean?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1h",
         "style": "normal",
         "markDefs": [],
         "children": [
-          { "_type": "span", "_key": "s1f", "marks": [], "text": "예측은 " },
           {
             "_type": "span",
             "_key": "s1g",
-            "marks": ["code"],
-            "text": "1 × 2 + 1 = 3"
+            "marks": [],
+            "text": "Many people say: \"The truth is in this range with 95% probability.\" That is easy to remember, but it is not quite right."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1l",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1i",
+            "marks": [],
+            "text": "It means: if you did the whole test again and again, and drew a new line each time, about "
           },
           {
             "_type": "span",
-            "_key": "s1h",
-            "marks": [],
-            "text": "입니다. 정답 6보다 3만큼 작습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1k",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
             "_key": "s1j",
+            "marks": ["strong"],
+            "text": "95 of 100 lines"
+          },
+          {
+            "_type": "span",
+            "_key": "s1k",
             "marks": [],
-            "text": "이 차이를 제곱해 손실로 사용하겠습니다."
+            "text": " would contain the truth. You do not know if yours is one of the five others."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1m",
+        "_key": "b1p",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1l",
-            "marks": ["code"],
-            "text": "L(w, b) = (ŷ − y)² = (2w + b − 6)²"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1u",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+            "_key": "s1m",
+            "marks": [],
+            "text": "It also does "
+          },
           {
             "_type": "span",
             "_key": "s1n",
-            "marks": [],
-            "text": "현재 손실은 "
+            "marks": ["strong"],
+            "text": "not"
           },
           {
             "_type": "span",
             "_key": "s1o",
-            "marks": ["code"],
-            "text": "(3−6)² = 9"
-          },
+            "marks": [],
+            "text": " mean that 95% of the users will be happy."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1r",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
           {
             "_type": "span",
-            "_key": "s1p",
+            "_key": "s1q",
             "marks": [],
-            "text": "입니다. 손실 9는 얼마나 틀렸는지 보여주지만, 그 숫자 하나만으로는 "
-          },
-          { "_type": "span", "_key": "s1q", "marks": ["code"], "text": "w" },
-          { "_type": "span", "_key": "s1r", "marks": [], "text": "와 " },
-          { "_type": "span", "_key": "s1s", "marks": ["code"], "text": "b" },
-          {
-            "_type": "span",
-            "_key": "s1t",
-            "marks": [],
-            "text": "를 어떻게 바꿀지 알 수 없습니다. 그 방향을 읽는 데 미분이 쓰입니다."
+            "text": "What does a p-value not tell me?"
           }
         ]
       },
       {
         "_type": "block",
         "_key": "b1w",
-        "style": "h2",
-        "markDefs": [],
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1t",
+            "_type": "link",
+            "href": "https://www.amstat.org/asa/files/pdfs/p-valuestatement.pdf",
+            "openInNewTab": true
+          }
+        ],
         "children": [
+          {
+            "_type": "span",
+            "_key": "s1s",
+            "marks": [],
+            "text": "The American Statistical Association wrote six rules about this in 2016, because so many people got it wrong."
+          },
+          { "_type": "span", "_key": "s1u", "marks": ["l1t"], "text": "[1]" },
           {
             "_type": "span",
             "_key": "s1v",
             "marks": [],
-            "text": "미분은 현재 위치에서의 변화율을 알려줍니다"
+            "text": " The most important ones for us:"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b22",
+        "_key": "b20",
         "style": "normal",
         "markDefs": [],
         "children": [
-          { "_type": "span", "_key": "s1x", "marks": [], "text": "먼저 " },
-          { "_type": "span", "_key": "s1y", "marks": ["code"], "text": "b=1" },
+          { "_type": "span", "_key": "s1x", "marks": [], "text": "It is " },
+          {
+            "_type": "span",
+            "_key": "s1y",
+            "marks": ["strong"],
+            "text": "not"
+          },
           {
             "_type": "span",
             "_key": "s1z",
             "marks": [],
-            "text": "로 고정하고 "
-          },
-          { "_type": "span", "_key": "s20", "marks": ["code"], "text": "w" },
-          {
-            "_type": "span",
-            "_key": "s21",
-            "marks": [],
-            "text": "만 바꿔보겠습니다. 손실은 변수 하나의 함수가 됩니다."
+            "text": " the probability that the idea is wrong."
           }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b24",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s23",
-            "marks": ["code"],
-            "text": "L(w) = (2w − 5)²"
-          }
-        ]
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
@@ -96094,13 +95095,29 @@
         "style": "normal",
         "markDefs": [],
         "children": [
+          { "_type": "span", "_key": "s21", "marks": [], "text": "It does " },
+          {
+            "_type": "span",
+            "_key": "s22",
+            "marks": ["strong"],
+            "text": "not"
+          },
+          { "_type": "span", "_key": "s23", "marks": [], "text": " say how " },
+          {
+            "_type": "span",
+            "_key": "s24",
+            "marks": ["strong"],
+            "text": "big"
+          },
           {
             "_type": "span",
             "_key": "s25",
             "marks": [],
-            "text": "이 함수를 미분하면 다음과 같습니다."
+            "text": " the effect is."
           }
-        ]
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
@@ -96111,8 +95128,36 @@
           {
             "_type": "span",
             "_key": "s27",
-            "marks": ["code"],
-            "text": "dL/dw = 4(2w − 5)"
+            "marks": [],
+            "text": "You should not decide only because a number is under a limit."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2c",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s29",
+            "marks": [],
+            "text": "The usual limit is 0.05, so 5 in 100. Under it, people say \"statistically "
+          },
+          {
+            "_type": "span",
+            "_key": "s2a",
+            "marks": ["strong"],
+            "text": "significant"
+          },
+          {
+            "_type": "span",
+            "_key": "s2b",
+            "marks": [],
+            "text": "\". But this word only means \"hard to explain with luck\". It does not mean \"important\"."
           }
         ]
       },
@@ -96122,61 +95167,60 @@
         "style": "normal",
         "markDefs": [],
         "children": [
-          { "_type": "span", "_key": "s29", "marks": [], "text": "현재 위치 " },
-          { "_type": "span", "_key": "s2a", "marks": ["code"], "text": "w=1" },
-          { "_type": "span", "_key": "s2b", "marks": [], "text": "에서는 " },
           {
             "_type": "span",
-            "_key": "s2c",
-            "marks": ["code"],
-            "text": "4 × (2−5) = −12"
-          },
-          { "_type": "span", "_key": "s2d", "marks": [], "text": "입니다." }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2m",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2f",
+            "_key": "s2d",
             "marks": [],
-            "text": "부호가 음수이므로, 이 지점에서는 "
-          },
-          { "_type": "span", "_key": "s2g", "marks": ["code"], "text": "w" },
-          {
-            "_type": "span",
-            "_key": "s2h",
-            "marks": [],
-            "text": "를 조금 늘리는 쪽이 손실을 줄이는 방향입니다. "
-          },
-          { "_type": "span", "_key": "s2i", "marks": ["code"], "text": "w" },
-          {
-            "_type": "span",
-            "_key": "s2j",
-            "marks": [],
-            "text": "를 0.01만큼 늘릴 때 손실 변화는 대략 "
-          },
-          {
-            "_type": "span",
-            "_key": "s2k",
-            "marks": ["code"],
-            "text": "−12 × 0.01 = −0.12"
-          },
-          {
-            "_type": "span",
-            "_key": "s2l",
-            "marks": [],
-            "text": "라고 예상할 수 있습니다."
+            "text": "An example: an AI saves you three seconds a day. With a million users, the result is very significant. You will still not notice it."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b2o",
+        "_key": "b2k",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2i",
+            "_type": "link",
+            "href": "https://www.nature.com/articles/d41586-019-00857-9",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2f",
+            "marks": [],
+            "text": "In 2019, more than 800 people signed a call in "
+          },
+          { "_type": "span", "_key": "s2g", "marks": ["em"], "text": "Nature" },
+          {
+            "_type": "span",
+            "_key": "s2h",
+            "marks": [],
+            "text": " to stop using such a limit like a yes-or-no switch."
+          },
+          { "_type": "span", "_key": "s2j", "marks": ["l2i"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2m",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2l",
+            "marks": [],
+            "text": "How can people cheat with this?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2p",
         "style": "normal",
         "markDefs": [],
         "children": [
@@ -96184,51 +95228,81 @@
             "_type": "span",
             "_key": "s2n",
             "marks": [],
-            "text": "실제 계산과 비교해보겠습니다."
-          }
-        ]
-      },
-      {
-        "_type": "table",
-        "_key": "t2s",
-        "caption": "w의 작은 변화와 손실 비교",
-        "rows": [
-          {
-            "_type": "tableRow",
-            "_key": "r2p",
-            "cells": ["w", "b", "예측값", "손실"]
+            "text": "Often they do not even know it. "
           },
-          { "_type": "tableRow", "_key": "r2q", "cells": ["1", "1", "3", "9"] },
           {
-            "_type": "tableRow",
-            "_key": "r2r",
-            "cells": ["1.01", "1", "3.02", "8.8804"]
+            "_type": "span",
+            "_key": "s2o",
+            "marks": ["strong"],
+            "text": "They simply try often enough."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b2w",
+        "_key": "b2t",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s2t",
+            "_key": "s2q",
             "marks": [],
-            "text": "실제 손실 변화는 "
+            "text": "Imagine 20 tests in which there is nothing to find. With the limit of 5%, the chance is about "
           },
+          {
+            "_type": "span",
+            "_key": "s2r",
+            "marks": ["strong"],
+            "text": "64%"
+          },
+          {
+            "_type": "span",
+            "_key": "s2s",
+            "marks": [],
+            "text": " that at least one of them looks \"significant\", only by luck. If you then show only this one, it looks like a discovery."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2v",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
           {
             "_type": "span",
             "_key": "s2u",
-            "marks": ["code"],
-            "text": "8.8804−9 = −0.1196"
-          },
+            "marks": [],
+            "text": "It is the same if you stop the test at the moment when the result looks good."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2x",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
           {
             "_type": "span",
-            "_key": "s2v",
+            "_key": "s2w",
             "marks": [],
-            "text": "입니다. 미분으로 예상한 −0.12와 가깝습니다."
+            "text": "So ask: \"How many things did you try?\""
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2z",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2y",
+            "marks": [],
+            "text": "How do I read a claim about AI?"
           }
         ]
       },
@@ -96240,148 +95314,188 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s2x",
-            "marks": ["strong"],
-            "text": "미분값은 현재 지점 주변의 변화율입니다."
-          },
-          { "_type": "span", "_key": "s2y", "marks": [], "text": " " },
-          { "_type": "span", "_key": "s2z", "marks": ["code"], "text": "w" },
-          {
-            "_type": "span",
             "_key": "s30",
             "marks": [],
-            "text": "를 크게 바꿔도 손실이 같은 비율로 변한다는 뜻은 아닙니다. 곡선을 따라 이동하면 기울기도 달라집니다.[1]"
+            "text": "\"Our new model is 3% better!\" Ask four questions:"
           }
         ]
       },
       {
-        "_type": "bodyImage",
-        "_key": "i32",
-        "alt": "입력 x=2·정답 y=6에서 b=1로 고정한 손실 L(w)=(2w−5)²의 곡선과 w=1의 손실 9, 접선 기울기 −12를 표시한 그래프",
-        "caption": "현재 지점의 접선 기울기는 작은 변화의 영향을 읽게 해줍니다. 이 그림에서는 b를 1로 고정했습니다. · DECHIVE",
-        "asset": {
-          "_id": "93a9344c6656cb3da7b1c1f3286ace72bf088b6d-1672x941",
-          "url": "/media/93a9344c6656cb3da7b1c1f3286ace72bf088b6d-1672x941",
-          "metadata": {
-            "dimensions": {
-              "width": 1672,
-              "height": 941,
-              "aspectRatio": 1.7768331562167907
-            }
+        "_type": "block",
+        "_key": "b34",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s32",
+            "marks": ["strong"],
+            "text": "How many tests?"
+          },
+          {
+            "_type": "span",
+            "_key": "s33",
+            "marks": [],
+            "text": " 20 or 20,000?"
           }
-        }
+        ],
+        "listItem": "number",
+        "level": 1
       },
       {
         "_type": "block",
-        "_key": "b34",
+        "_key": "b37",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s35",
+            "marks": ["strong"],
+            "text": "Where is the range?"
+          },
+          {
+            "_type": "span",
+            "_key": "s36",
+            "marks": [],
+            "text": " If there is none, be careful."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3d",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3a",
+            "_type": "link",
+            "href": "https://dechive.dev/knowledge/percent-vs-percentage-point",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s38",
+            "marks": ["strong"],
+            "text": "3% of what?"
+          },
+          {
+            "_type": "span",
+            "_key": "s39",
+            "marks": [],
+            "text": " Percent or "
+          },
+          {
+            "_type": "span",
+            "_key": "s3b",
+            "marks": ["l3a"],
+            "text": "percentage points"
+          },
+          { "_type": "span", "_key": "s3c", "marks": [], "text": "?" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3g",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3e",
+            "marks": ["strong"],
+            "text": "Is it enough for me?"
+          },
+          {
+            "_type": "span",
+            "_key": "s3f",
+            "marks": [],
+            "text": " Is it worth the price and the work?"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3k",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3h",
+            "marks": [],
+            "text": "And even a very short line does not help if the test itself was bad. If you ask only your friends, you will know very exactly what "
+          },
+          {
+            "_type": "span",
+            "_key": "s3i",
+            "marks": ["strong"],
+            "text": "your friends"
+          },
+          { "_type": "span", "_key": "s3j", "marks": [], "text": " think." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3m",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s33",
+            "_key": "s3l",
             "marks": [],
-            "text": "편미분은 매개변수를 하나씩 나눠 봅니다"
+            "text": "Can I test it at home?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b3a",
+        "_key": "b3o",
         "style": "normal",
         "markDefs": [],
         "children": [
-          { "_type": "span", "_key": "s35", "marks": [], "text": "이번에는 " },
-          { "_type": "span", "_key": "s36", "marks": ["code"], "text": "w" },
-          { "_type": "span", "_key": "s37", "marks": [], "text": "와 " },
-          { "_type": "span", "_key": "s38", "marks": ["code"], "text": "b" },
           {
             "_type": "span",
-            "_key": "s39",
+            "_key": "s3n",
             "marks": [],
-            "text": "를 모두 조정 대상으로 놓겠습니다."
+            "text": "Yes. Take two chatbots and 30 of your own real questions. Let somebody else mix the answers, so that you do not know which is which. Count."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b3c",
+        "_key": "b3q",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s3b",
-            "marks": ["code"],
-            "text": "L(w, b) = (2w + b − 6)²"
+            "_key": "s3p",
+            "marks": [],
+            "text": "If it is 16 to 14, take the cheaper one. If it is 25 to 5, you do not need a formula."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b3l",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          { "_type": "span", "_key": "s3d", "marks": ["code"], "text": "w" },
-          {
-            "_type": "span",
-            "_key": "s3e",
-            "marks": [],
-            "text": "에 대한 편미분은 "
-          },
-          { "_type": "span", "_key": "s3f", "marks": ["code"], "text": "b" },
-          {
-            "_type": "span",
-            "_key": "s3g",
-            "marks": [],
-            "text": "를 고정하고, "
-          },
-          { "_type": "span", "_key": "s3h", "marks": ["code"], "text": "b" },
-          {
-            "_type": "span",
-            "_key": "s3i",
-            "marks": [],
-            "text": "에 대한 편미분은 "
-          },
-          { "_type": "span", "_key": "s3j", "marks": ["code"], "text": "w" },
-          {
-            "_type": "span",
-            "_key": "s3k",
-            "marks": [],
-            "text": "를 고정해 계산합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3n",
-        "style": "normal",
+        "_key": "b3s",
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s3m",
-            "marks": ["code"],
-            "text": "∂L/∂w = 4(2w + b − 6) ; ∂L/∂b = 2(2w + b − 6)"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3t",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          { "_type": "span", "_key": "s3o", "marks": [], "text": "현재 " },
-          { "_type": "span", "_key": "s3p", "marks": ["code"], "text": "w=1" },
-          { "_type": "span", "_key": "s3q", "marks": [], "text": ", " },
-          { "_type": "span", "_key": "s3r", "marks": ["code"], "text": "b=1" },
-          {
-            "_type": "span",
-            "_key": "s3s",
+            "_key": "s3r",
             "marks": [],
-            "text": "을 넣으면 다음과 같습니다."
+            "text": "Sources checked"
           }
         ]
       },
@@ -96389,294 +95503,362 @@
         "_type": "block",
         "_key": "b3x",
         "style": "normal",
-        "markDefs": [],
+        "markDefs": [
+          {
+            "_key": "l3u",
+            "_type": "link",
+            "href": "https://www.amstat.org/asa/files/pdfs/p-valuestatement.pdf",
+            "openInNewTab": true
+          }
+        ],
         "children": [
-          { "_type": "span", "_key": "s3u", "marks": ["code"], "text": "w" },
+          {
+            "_type": "span",
+            "_key": "s3t",
+            "marks": [],
+            "text": "American Statistical Association, "
+          },
           {
             "_type": "span",
             "_key": "s3v",
-            "marks": [],
-            "text": "에 대한 손실의 변화율: "
+            "marks": ["l3u"],
+            "text": "Statement on p-values"
           },
-          { "_type": "span", "_key": "s3w", "marks": ["strong"], "text": "−12" }
+          { "_type": "span", "_key": "s3w", "marks": [], "text": " (2016)" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b44",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3z",
+            "_type": "link",
+            "href": "https://www.nature.com/articles/d41586-019-00857-9",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3y",
+            "marks": [],
+            "text": "Amrhein, Greenland and McShane, "
+          },
+          {
+            "_type": "span",
+            "_key": "s40",
+            "marks": ["l3z"],
+            "text": "Scientists rise up against statistical significance"
+          },
+          { "_type": "span", "_key": "s41", "marks": [], "text": " (" },
+          { "_type": "span", "_key": "s42", "marks": ["em"], "text": "Nature" },
+          { "_type": "span", "_key": "s43", "marks": [], "text": ", 2019)" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b48",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l46",
+            "_type": "link",
+            "href": "https://online.stat.psu.edu/stat415/Lesson06",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s45",
+            "marks": [],
+            "text": "Penn State, "
+          },
+          {
+            "_type": "span",
+            "_key": "s47",
+            "marks": ["l46"],
+            "text": "Confidence intervals"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4a",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s49",
+            "marks": [],
+            "text": "All sources were checked on December 22, 2026. The tests are invented examples. Dechive calculated the numbers itself: the ranges with the Wilson method, the coin with the exact chance of \"this many or more\"."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "knowledge-derivative-partial-derivative-gradient",
+    "title": "What is a gradient? How AI learns from its mistakes",
+    "summary": "AI makes a guess, sees its mistake and moves a little in the right direction. The gradient shows the way. Follow it with one simple example about apples, from derivative to gradient descent.",
+    "slug": "derivative-partial-derivative-gradient",
+    "publishedAt": "2026-10-26T04:36:41.827Z",
+    "updatedAt": "2026-12-22T00:00:00Z",
+    "category": "Math & Statistics",
+    "categorySlug": "foundations-math-statistics",
+    "layer": "foundations",
+    "tags": [],
+    "keywords": [
+      "what is a gradient",
+      "gradient descent explained",
+      "derivative vs partial derivative",
+      "learning rate",
+      "how AI learns",
+      "loss function",
+      "maths for machine learning"
+    ],
+    "thumbnail": {
+      "_type": "image",
+      "alt": "A dark blue glass ball lies near the lowest point of a curved brass rail on a shining desk in a library",
+      "caption": "The ball looks for the lowest point. So does AI. · DECHIVE",
+      "asset": {
+        "_id": "f455d0541835fdf622c7d6dbeed1bb4bd1f557d2-1672x941",
+        "url": "/media/f455d0541835fdf622c7d6dbeed1bb4bd1f557d2-1672x941",
+        "metadata": {
+          "dimensions": {
+            "width": 1672,
+            "height": 941,
+            "aspectRatio": 1.7768331562167907
+          }
+        }
+      }
+    },
+    "bodyText": "AI learns by making its mistakes smaller. The gradient shows it the way: in which direction must I turn each number, and how strongly does it matter?\n\nA derivative says how fast something changes if you turn one number a little.\n\nA partial derivative is the same when there are many numbers: you turn one and leave the others alone.\n\nThe gradient is the list of all these answers together.\n\nDo not worry. We do it with apples.\n\nHow does AI learn the price of apples?\n\nYou buy 2 kilos of apples and pay $6. The AI does not know the price for one kilo. It must find it. (You know it already: $3.)\n\nIt begins with a bad guess: $1. So 2 kilos cost $2. But the real answer is $6. It is $4 too low.\n\nWe need a number for \"how bad\". Usually, you multiply the difference by itself: 4 × 4 = 16. So a big mistake counts much more than a small one. Experts call this number the loss.\n\nWhat does the derivative tell the AI?\n\nImagine that you stand on this curve in thick fog. You cannot see the valley. But you can feel with your feet: where does it go down, and how steep is it?\n\nThis is the derivative. At $1, it is −16. This tells you two things:\n\nThe minus says: if you go to the right, so to a higher price, the mistake gets smaller.\n\nThe 16 says: it is steep here. You are still far away.\n\nYou can check it. If you go from $1.00 to $1.01, the loss falls from 16 to about 15.84. That is 0.16 less for one small cent.\n\nWhat does the AI do now?\n\nIt takes a step down. How long? It multiplies the steepness by a small number, the learning rate. Here we take 0.05:\n\nnew guess = 1 + 0.05 × 16 = $1.80\n\nThen it does the same again:\n\nDo you see that the steps get shorter? The nearer it comes to the bottom, the flatter it is. It slows down by itself.\n\nThis method is called gradient descent. Nobody told the AI that the answer is $3.\n\nWhat if the steps are too big?\n\nThen it jumps over the valley. The same apples, but with a learning rate of 0.3:\n\nIt becomes worse and worse. If the steps are too small, for example with 0.005, it is only at $1.67 after ten steps. So people who build AI spend a lot of time finding a good step.[1]\n\nAnd what is the gradient?\n\nNow the bag costs something, too. The AI has two numbers to find: the price for a kilo, and the price for the bag.\n\nThink of two knobs on a radio:\n\nTurn the first one a little. Leave the second one alone. What happens? That is one partial derivative.\n\nNow the second one. Leave the first one alone. That is the other one.\n\nWrite both answers in a list. That is the gradient.\n\nThen the AI turns both knobs at the same time, each one as strongly as its answer says.\n\nA real AI does not have two knobs. The largest Llama 3 model from 2024 has 405 billion.[2] But the idea is the same: a very long list, and then a very small step.\n\nDoes it always find the best answer?\n\nNo. There are three problems:\n\nThere can be many valleys. In the fog, you do not know if there is a deeper one behind the hill.\n\nFlat is not always the bottom. On top of a hill, it is flat, too.\n\nA small loss is not yet a good AI. If the examples were wrong, it learns the wrong thing perfectly. Read why bad data makes bad AI.\n\nAnd one receipt is not enough. With $6 for 2 kilos and a bag, many answers fit: $3 and a free bag, or $2.90 and 20 cents. The AI needs many different receipts.\n\nDo I need this to use AI?\n\nNo. But now you know what \"training\" means. Nobody writes the knowledge into the machine. It guesses, it is wrong, it moves a little, again and again.\n\nIt also explains why a chatbot does not simply learn from you when you correct it. In a normal chat, nobody turns the knobs. Read more about learning from answers.\n\nSources checked\n\nGoogle for Developers, Hyperparameters: learning rate\n\nMeta, The Llama 3 herd of models (2024)\n\nGoogle for Developers, Gradient descent\n\nDive into Deep Learning, Calculus\n\nAll sources were checked on December 22, 2026. The apples are an invented example, and Dechive calculated all steps itself. For the curious: the loss is (2 × price − 6)², and its derivative is 4 × (2 × price − 6). Step Guess for one kilo Loss Start $1.00 16.0 1 $1.80 5.8 2 $2.28 2.1 3 $2.57 0.7 10 $2.99 almost 0 Step Guess Loss Start $1.00 16 1 $5.80 31 2 −$0.92 61 3 $8.49 120",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "b3",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s0",
+            "marks": [],
+            "text": "AI learns by making its mistakes smaller. The "
+          },
+          {
+            "_type": "span",
+            "_key": "s1",
+            "marks": ["strong"],
+            "text": "gradient"
+          },
+          {
+            "_type": "span",
+            "_key": "s2",
+            "marks": [],
+            "text": " shows it the way: in which direction must I turn each number, and how strongly does it matter?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b9",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s4", "marks": [], "text": "A " },
+          {
+            "_type": "span",
+            "_key": "s5",
+            "marks": ["strong"],
+            "text": "derivative"
+          },
+          {
+            "_type": "span",
+            "_key": "s6",
+            "marks": [],
+            "text": " says how fast something changes if you turn "
+          },
+          { "_type": "span", "_key": "s7", "marks": ["strong"], "text": "one" },
+          {
+            "_type": "span",
+            "_key": "s8",
+            "marks": [],
+            "text": " number a little."
+          }
         ],
         "listItem": "bullet",
         "level": 1
       },
       {
         "_type": "block",
-        "_key": "b41",
+        "_key": "bd",
         "style": "normal",
         "markDefs": [],
         "children": [
-          { "_type": "span", "_key": "s3y", "marks": ["code"], "text": "b" },
+          { "_type": "span", "_key": "sa", "marks": [], "text": "A " },
           {
             "_type": "span",
-            "_key": "s3z",
-            "marks": [],
-            "text": "에 대한 손실의 변화율: "
+            "_key": "sb",
+            "marks": ["strong"],
+            "text": "partial derivative"
           },
-          { "_type": "span", "_key": "s40", "marks": ["strong"], "text": "−6" }
+          {
+            "_type": "span",
+            "_key": "sc",
+            "marks": [],
+            "text": " is the same when there are many numbers: you turn one and leave the others alone."
+          }
         ],
         "listItem": "bullet",
         "level": 1
       },
       {
         "_type": "block",
-        "_key": "b49",
+        "_key": "bh",
         "style": "normal",
         "markDefs": [],
         "children": [
+          { "_type": "span", "_key": "se", "marks": [], "text": "The " },
           {
             "_type": "span",
-            "_key": "s42",
-            "marks": [],
-            "text": "같은 크기로 아주 조금씩 바꾼다면, 현재 지점에서는 "
+            "_key": "sf",
+            "marks": ["strong"],
+            "text": "gradient"
           },
-          { "_type": "span", "_key": "s43", "marks": ["code"], "text": "w" },
           {
             "_type": "span",
-            "_key": "s44",
+            "_key": "sg",
             "marks": [],
-            "text": " 쪽 변화가 손실에 더 큰 영향을 줍니다. 입력 "
-          },
-          { "_type": "span", "_key": "s45", "marks": ["code"], "text": "x=2" },
-          { "_type": "span", "_key": "s46", "marks": [], "text": "가 " },
-          { "_type": "span", "_key": "s47", "marks": ["code"], "text": "w" },
-          {
-            "_type": "span",
-            "_key": "s48",
-            "marks": [],
-            "text": "에 곱해져 있기 때문입니다. 다만 변수의 단위나 척도가 다르면 이런 크기 비교도 그 척도의 영향을 받습니다."
+            "text": " is the list of all these answers together."
           }
-        ]
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
-        "_key": "b4b",
+        "_key": "bj",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s4a",
+            "_key": "si",
             "marks": [],
-            "text": "두 편미분을 순서대로 모으면 그래디언트가 됩니다."
+            "text": "Do not worry. We do it with apples."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b4d",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4c",
-            "marks": ["code"],
-            "text": "∇L = (∂L/∂w, ∂L/∂b) = (−12, −6)"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4f",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4e",
-            "marks": [],
-            "text": "계산할 때 각각 다른 변수를 고정했다고 해서, 실제 갱신에서도 하나씩만 바꿔야 하는 것은 아닙니다. 같은 현재 지점에서 구한 편미분들을 모아 두 매개변수를 함께 갱신할 수 있습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4h",
+        "_key": "bl",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s4g",
+            "_key": "sk",
             "marks": [],
-            "text": "그래디언트의 반대 방향으로 조금 움직이면"
+            "text": "How does AI learn the price of apples?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b4j",
+        "_key": "br",
         "style": "normal",
         "markDefs": [],
         "children": [
+          { "_type": "span", "_key": "sm", "marks": [], "text": "You buy " },
           {
             "_type": "span",
-            "_key": "s4i",
-            "marks": [],
-            "text": "미분 가능한 함수에서 그래디언트가 0이 아니라면, 그래디언트는 현재 지점에서 유클리드 거리 기준으로 함수값이 가장 가파르게 증가하는 방향을 나타냅니다. 손실을 줄이려면 그 반대 방향으로 작은 이동을 시도합니다.[1]"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4n",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4k",
-            "marks": [],
-            "text": "이 원리를 사용하는 기본적인 방법이 "
-          },
-          {
-            "_type": "span",
-            "_key": "s4l",
+            "_key": "sn",
             "marks": ["strong"],
-            "text": "경사하강법"
+            "text": "2 kilos"
           },
           {
             "_type": "span",
-            "_key": "s4m",
+            "_key": "so",
             "marks": [],
-            "text": "입니다. Google의 머신러닝 교육 자료도 손실을 계산하고, 가중치와 편향을 조정한 뒤 다시 계산하는 반복 과정으로 설명합니다.[2]"
+            "text": " of apples and pay "
+          },
+          { "_type": "span", "_key": "sp", "marks": ["strong"], "text": "$6" },
+          {
+            "_type": "span",
+            "_key": "sq",
+            "marks": [],
+            "text": ". The AI does not know the price for one kilo. It must find it. (You know it already: $3.)"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b4r",
+        "_key": "bv",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s4o",
+            "_key": "ss",
             "marks": [],
-            "text": "얼마나 움직일지 정하는 수가 "
+            "text": "It begins with a bad guess: "
+          },
+          { "_type": "span", "_key": "st", "marks": ["strong"], "text": "$1" },
+          {
+            "_type": "span",
+            "_key": "su",
+            "marks": [],
+            "text": ". So 2 kilos cost $2. But the real answer is $6. It is $4 too low."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b11",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sw",
+            "marks": [],
+            "text": "We need a number for \"how bad\". Usually, you multiply the difference by itself: 4 × 4 = "
+          },
+          { "_type": "span", "_key": "sx", "marks": ["strong"], "text": "16" },
+          {
+            "_type": "span",
+            "_key": "sy",
+            "marks": [],
+            "text": ". So a big mistake counts much more than a small one. Experts call this number the "
           },
           {
             "_type": "span",
-            "_key": "s4p",
+            "_key": "sz",
             "marks": ["strong"],
-            "text": "학습률"
+            "text": "loss"
           },
-          {
-            "_type": "span",
-            "_key": "s4q",
-            "marks": [],
-            "text": "입니다. 학습률을 0.05로 정하면 이번 갱신은 다음과 같습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4t",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4s",
-            "marks": ["code"],
-            "text": "w(새 값) = 1 − 0.05 × (−12) = 1.6"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4v",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4u",
-            "marks": ["code"],
-            "text": "b(새 값) = 1 − 0.05 × (−6) = 1.3"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b51",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4w",
-            "marks": [],
-            "text": "새로운 예측은 "
-          },
-          {
-            "_type": "span",
-            "_key": "s4x",
-            "marks": ["code"],
-            "text": "1.6 × 2 + 1.3 = 4.5"
-          },
-          {
-            "_type": "span",
-            "_key": "s4y",
-            "marks": [],
-            "text": "이고, 손실은 "
-          },
-          {
-            "_type": "span",
-            "_key": "s4z",
-            "marks": ["code"],
-            "text": "(4.5−6)² = 2.25"
-          },
-          { "_type": "span", "_key": "s50", "marks": [], "text": "입니다." }
-        ]
-      },
-      {
-        "_type": "table",
-        "_key": "t58",
-        "caption": "학습률 0.05로 두 매개변수를 갱신한 결과",
-        "rows": [
-          {
-            "_type": "tableRow",
-            "_key": "r52",
-            "cells": ["항목", "갱신 전", "한 번 갱신한 뒤"]
-          },
-          { "_type": "tableRow", "_key": "r53", "cells": ["w", "1", "1.6"] },
-          { "_type": "tableRow", "_key": "r54", "cells": ["b", "1", "1.3"] },
-          {
-            "_type": "tableRow",
-            "_key": "r55",
-            "cells": ["예측값", "3", "4.5"]
-          },
-          { "_type": "tableRow", "_key": "r56", "cells": ["정답", "6", "6"] },
-          { "_type": "tableRow", "_key": "r57", "cells": ["손실", "9", "2.25"] }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b5a",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s59",
-            "marks": [],
-            "text": "기울기를 계산해 매개변수를 바꾸었더니, 이 예시에서는 손실이 줄었습니다. 실제 학습에서는 바뀐 위치에서 다시 손실과 그래디언트를 계산하고 갱신을 반복합니다."
-          }
+          { "_type": "span", "_key": "s10", "marks": [], "text": "." }
         ]
       },
       {
         "_type": "bodyImage",
-        "_key": "i5b",
-        "alt": "같은 시작점의 편미분 −12·−6에 학습률 0.05를 적용해 w=1.6·b=1.3으로 함께 갱신하고 손실을 9에서 2.25로 줄이는 도식",
-        "caption": "첫 번째 그림과 달리 이번 갱신에서는 w와 b를 함께 바꿉니다. 입력 2, 정답 6인 한 건의 가상 예시입니다. · DECHIVE",
+        "_key": "i12",
+        "alt": "Diagram: the mistake falls from 16 to 5.8, 2.1 and 0.7 while the guess goes from 1 dollar to 1.80, 2.28 and 2.57",
+        "caption": "The curve is a valley. The lowest point is at $3. · DECHIVE",
         "asset": {
-          "_id": "00bffe1dcf777d504f9ed45bbf26771909e16558-1672x941",
-          "url": "/media/00bffe1dcf777d504f9ed45bbf26771909e16558-1672x941",
+          "_id": "9748d001832afa4d2649a76f33798e56ce2aa1e5-1672x941",
+          "url": "/media/9748d001832afa4d2649a76f33798e56ce2aa1e5-1672x941",
           "metadata": {
             "dimensions": {
               "width": 1672,
@@ -96688,316 +95870,354 @@
       },
       {
         "_type": "block",
-        "_key": "b5d",
+        "_key": "b14",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s5c",
+            "_key": "s13",
             "marks": [],
-            "text": "기울기를 알면 항상 손실이 줄어들까?"
+            "text": "What does the derivative tell the AI?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b5f",
+        "_key": "b17",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s5e",
+            "_key": "s15",
             "marks": [],
-            "text": "기울기는 가까운 곳의 정보를 줍니다. 움직이는 폭이 너무 크면 손실을 줄이는 방향으로 출발해도 낮은 지점을 지나칠 수 있습니다. 학습률은 방향과 함께 봐야 하는 값입니다.[3]"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b5j",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s5g",
-            "marks": [],
-            "text": "같은 시작점에서 학습률만 "
+            "text": "Imagine that you stand on this curve in thick fog. You cannot see the valley. But you can feel with your feet: "
           },
           {
             "_type": "span",
-            "_key": "s5h",
+            "_key": "s16",
             "marks": ["strong"],
-            "text": "0.5"
+            "text": "where does it go down, and how steep is it?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1b",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s18",
+            "marks": [],
+            "text": "This is the derivative. At $1, it is "
           },
           {
             "_type": "span",
-            "_key": "s5i",
-            "marks": [],
-            "text": "로 크게 잡아보겠습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b5l",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s5k",
-            "marks": ["code"],
-            "text": "w = 1−0.5×(−12) = 7"
-          }
-        ],
-        "listItem": "bullet",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b5n",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s5m",
-            "marks": ["code"],
-            "text": "b = 1−0.5×(−6) = 4"
-          }
-        ],
-        "listItem": "bullet",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b5q",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          { "_type": "span", "_key": "s5o", "marks": [], "text": "예측: " },
-          {
-            "_type": "span",
-            "_key": "s5p",
-            "marks": ["code"],
-            "text": "7×2+4 = 18"
-          }
-        ],
-        "listItem": "bullet",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b5t",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          { "_type": "span", "_key": "s5r", "marks": [], "text": "손실: " },
-          {
-            "_type": "span",
-            "_key": "s5s",
-            "marks": ["code"],
-            "text": "(18−6)² = 144"
-          }
-        ],
-        "listItem": "bullet",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b5v",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s5u",
-            "marks": [],
-            "text": "손실이 9에서 144로 오히려 커졌습니다. 기울기 계산이 틀린 것이 아니라 이동 폭이 이 예시에 너무 컸던 것입니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b5x",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s5w",
-            "marks": [],
-            "text": "반대로 학습률이 지나치게 작으면 손실이 줄어드는 속도가 느릴 수 있습니다. 복잡한 학습에서는 경사하강법을 변형한 여러 최적화 방법도 사용합니다. 공통적으로 기울기를 어떻게 계산하고, 그 정보를 어떻게 갱신에 사용할지 구분해서 봐야 합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b5z",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s5y",
-            "marks": [],
-            "text": "손실을 줄이는 것과 좋은 AI를 만드는 것은 어디서 갈릴까?"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b61",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s60",
-            "marks": [],
-            "text": "지금 계산한 것은 입력과 정답이 한 쌍인 아주 작은 예시입니다. 이 한 건에서 손실을 줄였다고 다른 입력도 잘 예측하는 모델이 완성된 것은 아닙니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b63",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s62",
-            "marks": [],
-            "text": "실제 모델에서는 여러 입력의 손실을 모아 계산하고, 학습에 쓰지 않은 자료에서도 성능을 확인해야 합니다. 잘못된 정답이나 치우친 자료를 기준으로 삼으면, 그 손실을 열심히 줄여도 원하는 결과와 멀어질 수 있습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b65",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s64",
-            "marks": [],
-            "text": "또 기울기가 0이라고 언제나 가장 좋은 답을 찾았다는 뜻은 아닙니다. 함수의 모양에 따라 낮은 지점뿐 아니라 높은 지점이나 안장점에서도 0이 될 수 있습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b68",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s66",
-            "marks": [],
-            "text": "AI 학습 설명을 읽을 때는 세 가지를 연결해보세요. "
-          },
-          {
-            "_type": "span",
-            "_key": "s67",
+            "_key": "s19",
             "marks": ["strong"],
-            "text": "손실함수는 무엇을 줄일지 정하고, 미분과 편미분은 현재 위치에서의 변화율을 구하며, 최적화 방법은 그 정보를 이용해 매개변수를 갱신합니다."
+            "text": "−16"
+          },
+          {
+            "_type": "span",
+            "_key": "s1a",
+            "marks": [],
+            "text": ". This tells you two things:"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b6a",
+        "_key": "b1e",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s69",
+            "_key": "s1c",
+            "marks": ["strong"],
+            "text": "The minus"
+          },
+          {
+            "_type": "span",
+            "_key": "s1d",
             "marks": [],
-            "text": "‘기울기를 구한다’와 ‘학습한다’는 말을 나눠 이해하면, AI가 틀린 정도를 계산한 뒤 그 숫자를 어떤 방식으로 고치는지 더 구체적으로 볼 수 있습니다."
+            "text": " says: if you go to the right, so to a higher price, the mistake gets smaller."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1h",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1f",
+            "marks": ["strong"],
+            "text": "The 16"
+          },
+          {
+            "_type": "span",
+            "_key": "s1g",
+            "marks": [],
+            "text": " says: it is steep here. You are still far away."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1j",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1i",
+            "marks": [],
+            "text": "You can check it. If you go from $1.00 to $1.01, the loss falls from 16 to about 15.84. That is 0.16 less for one small cent."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b6c",
+        "_key": "b1l",
         "style": "h2",
         "markDefs": [],
         "children": [
-          { "_type": "span", "_key": "s6b", "marks": [], "text": "참고 자료" }
+          {
+            "_type": "span",
+            "_key": "s1k",
+            "marks": [],
+            "text": "What does the AI do now?"
+          }
         ]
       },
       {
         "_type": "block",
-        "_key": "b6g",
+        "_key": "b1r",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l6d",
-            "_type": "link",
-            "href": "https://d2l.ai/chapter_preliminaries/calculus.html",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s6e",
-            "marks": ["l6d"],
-            "text": "Dive into Deep Learning — Calculus"
+            "_key": "s1m",
+            "marks": [],
+            "text": "It takes a step "
           },
           {
             "_type": "span",
-            "_key": "s6f",
+            "_key": "s1n",
+            "marks": ["strong"],
+            "text": "down"
+          },
+          {
+            "_type": "span",
+            "_key": "s1o",
             "marks": [],
-            "text": ": 미분, 편미분과 그래디언트."
+            "text": ". How long? It multiplies the steepness by a small number, the "
+          },
+          {
+            "_type": "span",
+            "_key": "s1p",
+            "marks": ["strong"],
+            "text": "learning rate"
+          },
+          {
+            "_type": "span",
+            "_key": "s1q",
+            "marks": [],
+            "text": ". Here we take 0.05:"
           }
-        ],
-        "listItem": "number",
-        "level": 1
+        ]
       },
       {
         "_type": "block",
-        "_key": "b6k",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l6h",
-            "_type": "link",
-            "href": "https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent",
-            "openInNewTab": true
-          }
-        ],
+        "_key": "b1u",
+        "style": "blockquote",
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s6i",
-            "marks": ["l6h"],
-            "text": "Google Machine Learning Crash Course — Gradient descent"
+            "_key": "s1s",
+            "marks": [],
+            "text": "new guess = 1 + 0.05 × 16 = "
           },
           {
             "_type": "span",
-            "_key": "s6j",
-            "marks": [],
-            "text": ": 손실에 따른 매개변수 갱신."
+            "_key": "s1t",
+            "marks": ["strong"],
+            "text": "$1.80"
           }
-        ],
-        "listItem": "number",
-        "level": 1
+        ]
       },
       {
         "_type": "block",
-        "_key": "b6o",
+        "_key": "b1w",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1v",
+            "marks": [],
+            "text": "Then it does the same again:"
+          }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t23",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r1x",
+            "cells": ["Step", "Guess for one kilo", "Loss"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1y",
+            "cells": ["Start", "$1.00", "16.0"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1z",
+            "cells": ["1", "$1.80", "5.8"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r20",
+            "cells": ["2", "$2.28", "2.1"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r21",
+            "cells": ["3", "$2.57", "0.7"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r22",
+            "cells": ["10", "$2.99", "almost 0"]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b27",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s24",
+            "marks": [],
+            "text": "Do you see that the steps get "
+          },
+          {
+            "_type": "span",
+            "_key": "s25",
+            "marks": ["strong"],
+            "text": "shorter"
+          },
+          {
+            "_type": "span",
+            "_key": "s26",
+            "marks": [],
+            "text": "? The nearer it comes to the bottom, the flatter it is. It slows down by itself."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2b",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s28",
+            "marks": [],
+            "text": "This method is called "
+          },
+          {
+            "_type": "span",
+            "_key": "s29",
+            "marks": ["strong"],
+            "text": "gradient descent"
+          },
+          {
+            "_type": "span",
+            "_key": "s2a",
+            "marks": [],
+            "text": ". Nobody told the AI that the answer is $3."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2d",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2c",
+            "marks": [],
+            "text": "What if the steps are too big?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2f",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2e",
+            "marks": [],
+            "text": "Then it jumps over the valley. The same apples, but with a learning rate of 0.3:"
+          }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t2l",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r2g",
+            "cells": ["Step", "Guess", "Loss"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2h",
+            "cells": ["Start", "$1.00", "16"]
+          },
+          { "_type": "tableRow", "_key": "r2i", "cells": ["1", "$5.80", "31"] },
+          {
+            "_type": "tableRow",
+            "_key": "r2j",
+            "cells": ["2", "−$0.92", "61"]
+          },
+          { "_type": "tableRow", "_key": "r2k", "cells": ["3", "$8.49", "120"] }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2p",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l6l",
+            "_key": "l2n",
             "_type": "link",
             "href": "https://developers.google.com/machine-learning/crash-course/linear-regression/hyperparameters",
             "openInNewTab": true
@@ -97006,15 +96226,101 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s6m",
-            "marks": ["l6l"],
-            "text": "Google Machine Learning Crash Course — Hyperparameters"
+            "_key": "s2m",
+            "marks": [],
+            "text": "It becomes worse and worse. If the steps are too small, for example with 0.005, it is only at $1.67 after ten steps. So people who build AI spend a lot of time finding a good step."
+          },
+          { "_type": "span", "_key": "s2o", "marks": ["l2n"], "text": "[1]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2r",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2q",
+            "marks": [],
+            "text": "And what is the gradient?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2v",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2s",
+            "marks": [],
+            "text": "Now the bag costs something, too. The AI has "
           },
           {
             "_type": "span",
-            "_key": "s6n",
+            "_key": "s2t",
+            "marks": ["strong"],
+            "text": "two"
+          },
+          {
+            "_type": "span",
+            "_key": "s2u",
             "marks": [],
-            "text": ": 학습률과 이동 폭."
+            "text": " numbers to find: the price for a kilo, and the price for the bag."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2x",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2w",
+            "marks": [],
+            "text": "Think of two knobs on a radio:"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b31",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2y",
+            "marks": [],
+            "text": "Turn the first one a little. Leave the second one alone. What happens? That is one "
+          },
+          {
+            "_type": "span",
+            "_key": "s2z",
+            "marks": ["strong"],
+            "text": "partial derivative"
+          },
+          { "_type": "span", "_key": "s30", "marks": [], "text": "." }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b33",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s32",
+            "marks": [],
+            "text": "Now the second one. Leave the first one alone. That is the other one."
           }
         ],
         "listItem": "number",
@@ -97022,15 +96328,403 @@
       },
       {
         "_type": "block",
-        "_key": "b6q",
+        "_key": "b37",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s6p",
+            "_key": "s34",
             "marks": [],
-            "text": "모델과 수치는 원리 설명용 가상 예시입니다. 실제 AI 모델의 학습 성능을 나타내지 않습니다."
+            "text": "Write both answers in a list. That is the "
+          },
+          {
+            "_type": "span",
+            "_key": "s35",
+            "marks": ["strong"],
+            "text": "gradient"
+          },
+          { "_type": "span", "_key": "s36", "marks": [], "text": "." }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3b",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s38",
+            "marks": [],
+            "text": "Then the AI turns "
+          },
+          {
+            "_type": "span",
+            "_key": "s39",
+            "marks": ["strong"],
+            "text": "both"
+          },
+          {
+            "_type": "span",
+            "_key": "s3a",
+            "marks": [],
+            "text": " knobs at the same time, each one as strongly as its answer says."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3i",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3f",
+            "_type": "link",
+            "href": "https://arxiv.org/abs/2407.21783",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3c",
+            "marks": [],
+            "text": "A real AI does not have two knobs. The largest Llama 3 model from 2024 has "
+          },
+          {
+            "_type": "span",
+            "_key": "s3d",
+            "marks": ["strong"],
+            "text": "405 billion"
+          },
+          { "_type": "span", "_key": "s3e", "marks": [], "text": "." },
+          { "_type": "span", "_key": "s3g", "marks": ["l3f"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "s3h",
+            "marks": [],
+            "text": " But the idea is the same: a very long list, and then a very small step."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3k",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3j",
+            "marks": [],
+            "text": "Does it always find the best answer?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3m",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3l",
+            "marks": [],
+            "text": "No. There are three problems:"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3p",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3n",
+            "marks": ["strong"],
+            "text": "There can be many valleys."
+          },
+          {
+            "_type": "span",
+            "_key": "s3o",
+            "marks": [],
+            "text": " In the fog, you do not know if there is a deeper one behind the hill."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3s",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3q",
+            "marks": ["strong"],
+            "text": "Flat is not always the bottom."
+          },
+          {
+            "_type": "span",
+            "_key": "s3r",
+            "marks": [],
+            "text": " On top of a hill, it is flat, too."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3y",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3v",
+            "_type": "link",
+            "href": "https://dechive.dev/knowledge/why-data-quality-matters-for-ai",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3t",
+            "marks": ["strong"],
+            "text": "A small loss is not yet a good AI."
+          },
+          {
+            "_type": "span",
+            "_key": "s3u",
+            "marks": [],
+            "text": " If the examples were wrong, it learns the wrong thing perfectly. Read "
+          },
+          {
+            "_type": "span",
+            "_key": "s3w",
+            "marks": ["l3v"],
+            "text": "why bad data makes bad AI"
+          },
+          { "_type": "span", "_key": "s3x", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b40",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3z",
+            "marks": [],
+            "text": "And one receipt is not enough. With $6 for 2 kilos and a bag, many answers fit: $3 and a free bag, or $2.90 and 20 cents. The AI needs many different receipts."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b42",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s41",
+            "marks": [],
+            "text": "Do I need this to use AI?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b44",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s43",
+            "marks": [],
+            "text": "No. But now you know what \"training\" means. Nobody writes the knowledge into the machine. It guesses, it is wrong, it moves a little, again and again."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b49",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l46",
+            "_type": "link",
+            "href": "https://dechive.dev/knowledge/knowledge-k03-10",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s45",
+            "marks": [],
+            "text": "It also explains why a chatbot does not simply learn from you when you correct it. In a normal chat, nobody turns the knobs. Read more about "
+          },
+          {
+            "_type": "span",
+            "_key": "s47",
+            "marks": ["l46"],
+            "text": "learning from answers"
+          },
+          { "_type": "span", "_key": "s48", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4b",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4a",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4f",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4d",
+            "_type": "link",
+            "href": "https://developers.google.com/machine-learning/crash-course/linear-regression/hyperparameters",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4c",
+            "marks": [],
+            "text": "Google for Developers, "
+          },
+          {
+            "_type": "span",
+            "_key": "s4e",
+            "marks": ["l4d"],
+            "text": "Hyperparameters: learning rate"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4k",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4h",
+            "_type": "link",
+            "href": "https://arxiv.org/abs/2407.21783",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s4g", "marks": [], "text": "Meta, " },
+          {
+            "_type": "span",
+            "_key": "s4i",
+            "marks": ["l4h"],
+            "text": "The Llama 3 herd of models"
+          },
+          { "_type": "span", "_key": "s4j", "marks": [], "text": " (2024)" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4o",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4m",
+            "_type": "link",
+            "href": "https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4l",
+            "marks": [],
+            "text": "Google for Developers, "
+          },
+          {
+            "_type": "span",
+            "_key": "s4n",
+            "marks": ["l4m"],
+            "text": "Gradient descent"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4s",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4q",
+            "_type": "link",
+            "href": "https://d2l.ai/chapter_preliminaries/calculus.html",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4p",
+            "marks": [],
+            "text": "Dive into Deep Learning, "
+          },
+          {
+            "_type": "span",
+            "_key": "s4r",
+            "marks": ["l4q"],
+            "text": "Calculus"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4u",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4t",
+            "marks": [],
+            "text": "All sources were checked on December 22, 2026. The apples are an invented example, and Dechive calculated all steps itself. For the curious: the loss is (2 × price − 6)², and its derivative is 4 × (2 × price − 6)."
           }
         ]
       }
