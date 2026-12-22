@@ -9357,31 +9357,31 @@
   },
   {
     "_id": "knowledge-what-is-a-diffusion-model",
-    "title": "확산 모델이란 무엇일까 — 잡음을 걷어 내며 만드는 생성 AI",
-    "summary": "확산 모델은 학습 때 이미지에 잡음을 섞는 방법을 배우고, 생성 때는 무작위 잡음에서 시작해 그 잡음을 조금씩 예측·제거하는 생성 AI입니다. 두 과정의 차이, 프롬프트의 역할, 한계와 확인 방법을 살펴봅니다.",
+    "title": "What is a diffusion model — How AI makes images from noise",
+    "summary": "A diffusion model is generative AI that learns by adding noise to images, then creates new ones by starting from random noise and removing it step by step. This piece covers training and generation, what a prompt does, common myths, and how to check the results.",
     "slug": "what-is-a-diffusion-model",
     "publishedAt": "2026-12-15T01:42:55.033Z",
-    "updatedAt": "2026-12-15T01:42:57Z",
+    "updatedAt": "2026-12-22T00:00:00Z",
     "category": "How AI Works",
     "categorySlug": "how-ai-works",
     "layer": "topics",
     "tags": ["generation", "model-types"],
     "keywords": [
-      "확산 모델",
       "diffusion model",
-      "생성 AI",
-      "디노이징",
-      "이미지 생성",
-      "프롬프트",
-      "잠재 확산"
+      "generative AI",
+      "denoising",
+      "image generation",
+      "AI image generator",
+      "prompt",
+      "latent diffusion"
     ],
     "thumbnail": {
       "_type": "image",
-      "alt": "어두운 남색 서재의 오른쪽 책상 위에서 황동 스탠드 조명 아래 입자 구름이 산 풍경이 비친 유리판으로 모여드는 모습",
-      "caption": "잡음처럼 보이는 상태에서 시작해, 조금씩 구조를 찾아가는 생성 과정을 비유합니다. · DECHIVE",
+      "alt": "A cloud of particles gathers into a mountain view on a glass plate under a brass lamp, on a desk on the right of a dark navy study",
+      "caption": "A picture of generation: starting from what looks like noise and finding structure little by little. · DECHIVE",
       "asset": {
-        "_id": "ed742e8a8e1f02e5b9aa7102fc1916f2f3a59216-1672x941",
-        "url": "/media/ed742e8a8e1f02e5b9aa7102fc1916f2f3a59216-1672x941",
+        "_id": "9970ef90ca87ae42cf8605e115619bae8727b4e3-1672x941",
+        "url": "/media/9970ef90ca87ae42cf8605e115619bae8727b4e3-1672x941",
         "metadata": {
           "dimensions": {
             "width": 1672,
@@ -9391,7 +9391,7 @@
         }
       }
     },
-    "bodyText": "확산 모델(diffusion model)은 무작위 잡음에서 출발해, 그 안에 남아 있는 잡음을 여러 단계에 걸쳐 예측하고 줄여 가며 새 데이터를 만드는 생성 모델입니다. 이미지에서는 처음에 텔레비전 수신 불량처럼 보이는 점무늬에서 시작해, 윤곽·질감·색의 관계가 조금씩 정리되며 한 장의 그림이 나타납니다. 이 설명의 핵심은 “완성 그림을 한 번에 그린다”가 아니라, 작은 수정의 연속이라는 점입니다.\n\n이 방식은 이미지에만 묶이지 않습니다. 같은 원리는 음성, 분자 구조, 영상처럼 연속적인 값을 가진 데이터를 생성하는 데도 응용됩니다. 다만 이 글에서는 처음 이해하기 쉬운 이미지 예시로 설명합니다. 확산 확률 모델의 대표적 정식화인 DDPM은 데이터에 점진적으로 가우시안 잡음을 더하는 과정과, 이를 거꾸로 되돌리는 학습 가능한 과정을 제시했습니다.[1]\n\n먼저, ‘확산’은 무엇을 뜻할까?\n\n여기서 확산은 실제 물감이나 향기가 퍼지는 현상을 그대로 흉내 낸다는 뜻은 아닙니다. 깨끗한 이미지에 아주 작은 무작위 변화를 여러 번 더해, 끝에는 원래 물체를 알아보기 어려운 잡음으로 만드는 계산상의 전방 과정을 가리킵니다. 모델은 학습 중에 임의의 단계에서 멈춘 잡음 섞인 이미지를 받고, 거기에 섞인 잡음 또는 더 깨끗한 방향을 맞히도록 훈련합니다.\n\n중요한 점은 모델이 “이 픽셀은 고양이의 귀”처럼 정답 해설을 직접 받는 것이 아니라는 점입니다. 학습용 이미지와, 거기에 인위적으로 섞은 잡음은 이미 알고 있습니다. 따라서 모델이 낸 예측을 실제로 섞은 잡음과 비교해 오차를 줄일 수 있습니다. 이런 연습을 많은 이미지와 많은 잡음 단계에서 반복하면, 낯선 잡음 상태에서도 어느 방향으로 고쳐야 할지 배웁니다.[1]\n\n학습과 생성은 반대 방향이다\n\n학습과 생성은 닮아 보이지만 출발점이 다릅니다. 학습에서는 실제 이미지가 있고 여기에 잡음을 더합니다. 생성에서는 실제 이미지를 주지 않고, 무작위 잡음에서 시작합니다. 모델이 매 단계 “지금 보이는 잡음 중 무엇을 빼야 할까?”를 예측하고, 그 예측을 반영한 뒤 다음 단계로 갑니다.\n\n이 과정을 주방의 얼룩 지우기로 이해하면 오해하기 쉽습니다. 모델 안에 처음부터 숨겨진 완성 이미지가 있고 먼지만 닦아 내는 것이 아닙니다. 매 단계의 상태에는 여러 가능한 이미지로 이어질 수 있는 불확실성이 있으며, 모델의 예측과 난수가 다음 상태를 정합니다. 그래서 같은 프롬프트라도 시드나 설정이 다르면 다른 결과가 나올 수 있습니다.\n\n프롬프트는 무엇을 바꿀까?\n\n텍스트-이미지 확산 모델에서 프롬프트는 결과를 향하게 하는 조건(condition) 입니다. “비 오는 밤의 노란 우산” 같은 문장은 매 단계의 잡음 예측에 함께 제공되어, 모델이 학습 중 익힌 텍스트와 이미지의 관련성 가운데 그 조건에 맞는 방향을 더 크게 반영하게 합니다. 프롬프트가 픽셀 하나하나를 확정하는 설계도라는 뜻은 아닙니다.\n\n그래서 프롬프트가 길다고 언제나 더 정확해지지는 않습니다. 모순되는 지시, 학습 자료에서 드문 조합, 복잡한 공간 관계는 모델이 여러 단서 사이에서 흔들리게 할 수 있습니다. 텍스트 조건을 이미지 생성에 연결하는 시스템이 확산 디코더를 사용할 수 있다는 점은 DALL·E 2 논문에서도 확인할 수 있습니다.[2]\n\n최근의 영상 생성 사례도 같은 구분에 도움이 됩니다. Black Forest Labs는 공식 소개에서 FLUX 3.1 Video가 텍스트 프롬프트 생성, 시작 이미지 애니메이션, 영상 편집과 여러 참조 입력을 지원한다고 설명합니다.[3] 이것은 특정 제품의 성능 평가를 일반화하는 근거는 아니지만, 확산 계열 생성이 텍스트만이 아니라 이미지·영상 같은 조건을 함께 받을 수 있음을 보여 주는 한 사례입니다.\n\n빠르게 만들려면 무엇을 줄일까?\n\n초기 확산 모델은 생성할 때 많은 단계를 거쳐야 했습니다. 따라서 품질을 유지하면서 단계를 줄이는 샘플러와, 큰 픽셀 공간 대신 더 작은 잠재 표현(latent representation)에서 확산하는 방법이 발전했습니다. 잠재 확산 모델은 먼저 이미지를 압축된 표현으로 옮긴 뒤 그 공간에서 확산·역확산을 수행해 계산량을 줄이는 접근입니다.[4]\n\n하지만 “단계가 적다”는 말만으로 모델이 좋다고 판단할 수는 없습니다. 같은 모델도 샘플링 단계 수, 해상도, 조건 강도, 시드에 따라 속도와 결과가 달라집니다. 서비스가 말하는 생성 시간에는 대기·안전 검사·후처리도 포함될 수 있습니다. 비교할 때는 같은 입력 조건과 해상도에서 품질, 실패율, 지연 시간을 함께 봐야 합니다.\n\n자주 생기는 오해와 한계\n\n잡음을 지우면 사실을 복원할까?\n\n아닙니다. 확산 모델의 “잡음 제거”는 흐릿한 CCTV 원본을 정확히 복구하는 보정 도구와는 다릅니다. 새 이미지를 만들 때는 무작위 상태에서 학습 분포와 조건에 그럴듯한 결과를 샘플링합니다. 따라서 사람의 손가락, 작은 글자, 정확한 개수, 드문 물체 관계처럼 검증 가능한 세부사항에서 틀릴 수 있습니다. 결과가 자연스러워 보여도 사실 확인이 필요한 정보의 증거가 되지는 않습니다.\n\n프롬프트를 이해한다는 뜻일까?\n\n모델은 텍스트 조건과 이미지 패턴의 통계적 관계를 이용합니다. 이는 문장을 사람처럼 검증하고 의도나 진실을 보장한다는 뜻이 아닙니다. 조건이 결과에 영향을 주더라도, 모든 단어·순서·관계가 정확히 반영된다는 보장은 없습니다.\n\n학습 이미지를 그대로 꺼내 올까?\n\n확산 모델은 학습 자료의 패턴을 바탕으로 새 표본을 만들지만, 결과가 특정 학습 이미지를 그대로 복제하지 않는다고 자동으로 보장되지는 않습니다. 데이터의 중복, 과적합, 요청 조건은 별도로 점검해야 합니다. 특히 사람의 얼굴, 상표, 저작물, 민감한 장면을 다루는 서비스에서는 데이터 출처·사용 권리·안전 정책까지 모델 품질과 별개로 검토해야 합니다.\n\n결과는 어떻게 확인할까?\n\n생성 결과를 평가할 때는 “그럴듯하다” 하나로 끝내지 않는 편이 좋습니다. 용도에 맞춘 성공 기준을 먼저 정하고, 같은 조건에서 여러 번 생성해 실패 양상을 기록해야 합니다.\n\n요청한 핵심 대상·수량·공간 관계가 맞는지 원본 요구사항과 대조합니다.\n\n글자, 숫자, 로고, 사람의 손처럼 오류가 잦은 부분을 확대해 확인합니다.\n\n시드와 프롬프트, 모델 버전, 샘플링 단계와 설정을 함께 기록해 결과를 재현할 수 있게 합니다.\n\n실제 배포 환경의 입력으로 시험하고, 보기 좋은 예시만 고르지 말고 실패율과 수정 비용도 봅니다.\n\n사실·의료·법률·제품 사양처럼 외부 검증이 필요한 내용은 생성 결과가 아니라 신뢰할 수 있는 원자료로 확인합니다.\n\n확산 모델을 이해하는 가장 짧은 문장은 이렇습니다. 학습 때는 이미지가 잡음으로 변해 가는 규칙에서 ‘되돌릴 방향’을 배우고, 생성 때는 잡음에서 시작해 그 방향을 여러 번 적용한다. 그 반복이 새 결과를 만들지만, 결과의 정확성·권리·안전성까지 자동으로 보장하지는 않습니다.\n\n확인한 자료\n\nHo, Jain, Abbeel, “Denoising Diffusion Probabilistic Models”\n\nOpenAI, “Hierarchical Text-Conditional Image Generation with CLIP Latents”\n\nBlack Forest Labs, “FLUX 3.1 Video”\n\nRombach et al., “High-Resolution Image Synthesis with Latent Diffusion Models” 단계 학습 때 하는 일 생성 때 하는 일 시작 실제 학습 이미지 무작위 잡음 모델 입력 잡음 섞인 이미지와 잡음 단계 현재의 잡음 상태와 조건 모델의 역할 섞인 잡음 또는 깨끗한 방향 예측 예측을 사용해 다음 상태로 이동 끝 예측 오차를 줄이도록 가중치 갱신 여러 단계를 거친 새 결과",
+    "bodyText": "A diffusion model is a generative model that starts from random noise and creates new data by predicting and reducing that noise over many steps. With images, it begins with something like the static on an old television. Outlines, textures and colours settle little by little until a picture appears. The key point is that the picture is not drawn in one go. It is a series of small corrections.\n\nThe method is not limited to images. The same principle is applied to other data made of continuous values, such as sound, video and molecular structures. This piece uses images because they are the easiest place to start. A well-known formulation, called DDPM, set out two processes: one that gradually adds noise to data, and a learned one that reverses it.[1]\n\nWhat does \"diffusion\" mean here?\n\nIt does not mean copying how paint or a scent really spreads. It refers to a forward process in the calculation: tiny random changes are added to a clean image again and again, until only noise is left and the original object can no longer be recognised. During training, the model is given an image with some amount of noise mixed in. It learns to predict the noise, or the direction towards a cleaner image.\n\nThe model is not told \"this pixel is a cat's ear\". The training system already knows the original image and the noise it added on purpose. So it can compare the model's prediction with the real noise and reduce the error. Repeated over many images and many noise levels, this practice teaches the model which way to correct a noisy state it has never seen.\n\nHow are training and generation different?\n\nThey look alike, but they start from opposite ends. In training there is a real image, and noise is added to it. In generation there is no real image, only random noise. At each step the model predicts which part of what it sees is noise. The system applies that prediction and moves to the next step.\n\nIt is misleading to think of this as wiping dirt off a picture. There is no finished image hidden underneath from the start. Each state could still lead to many possible images, and the model's predictions and random numbers decide what comes next. That is why the same prompt can give different results when the seed or settings change.\n\nWhat does a prompt change?\n\nIn a text-to-image diffusion model, a prompt is a condition that steers the result. A phrase such as \"a yellow umbrella on a rainy night\" is supplied at each step of noise prediction. It pushes the model towards the links between text and images that it learned in training and that fit the phrase. It is not a blueprint that fixes every pixel.\n\nSo a longer prompt is not always more accurate. Contradictory instructions, combinations that were rare in the training data and complex spatial relations can pull the model in different directions.\n\nText is not the only possible condition. The latent diffusion paper describes models that accept general conditioning inputs such as text or bounding boxes, which mark where objects should go.[2] OpenAI's DALL·E 2 used a diffusion model as its decoder, the part that turns a compact representation of an image into the image itself.[3]\n\nHow can diffusion models work faster?\n\nEarly diffusion models needed many steps to make one image. Two kinds of improvement followed. One is a better sampler, which keeps the quality with fewer steps. The other is to work in a smaller space. A latent diffusion model first compresses the image into a compact form, called a latent representation, and runs the diffusion process there instead of on every pixel. This reduces the computation needed.[2]\n\n\"Fewer steps\" alone does not make a model good. The speed and result of the same model change with the number of steps, the resolution, the strength of the condition and the seed. The generation time that a service quotes may also include waiting, safety checks and later processing. To compare models, look at quality, failure rate and delay together, with the same input and resolution.\n\nWhat do people often get wrong about diffusion models?\n\nDoes removing noise restore the facts?\n\nNo. This is not a repair tool that recovers the true details of a blurry security camera image. When it makes a new image, the model samples a result that is plausible given its training data and the condition. So it can be wrong in details you could check: fingers, small text, exact numbers of objects or unusual relations between things. A natural-looking result is not evidence of a fact.\n\nDoes the model understand the prompt?\n\nIt uses statistical links between text and image patterns. That does not mean it checks a sentence as a person would, or guarantees what you intended. The condition affects the result, but there is no guarantee that every word, order and relation is followed.\n\nCan it copy its training images?\n\nSometimes. A diffusion model normally creates new samples from patterns in its training data, but that does not rule out copying. In a 2023 study, researchers extracted more than a thousand training examples from leading models, from photographs of individual people to company logos.[4] So a service that handles faces, trademarks, creative works or sensitive scenes should review the source of its data, the rights to use it and its safety policy, separately from image quality.\n\nHow do you check the results?\n\nDo not stop at \"it looks convincing\". Decide first what counts as success for your purpose, then generate several times under the same conditions and note how it fails.\n\nCompare the main subject, the number of objects and their positions with what you asked for.\n\nZoom in on parts that often go wrong, such as text, numbers, logos and hands.\n\nRecord the seed, prompt, model version, number of steps and settings, so that the result can be reproduced.\n\nTest with inputs from the real setting. Do not pick only the good examples; look at the failure rate and the cost of fixing errors.\n\nFor facts, medical or legal content and product specifications, check a reliable original source, not the generated image.\n\nThe shortest way to describe a diffusion model is this: in training it learns the way back from noise, and in generation it starts from noise and follows that way many times. The repetition creates something new, but it does not guarantee that the result is accurate, free of rights problems or safe.\n\nSources checked\n\nHo, Jain and Abbeel, \"Denoising Diffusion Probabilistic Models\" (2020)\n\nRombach et al., \"High-Resolution Image Synthesis with Latent Diffusion Models\" (2021)\n\nRamesh et al., OpenAI, \"Hierarchical Text-Conditional Image Generation with CLIP Latents\" (2022)\n\nCarlini et al., \"Extracting Training Data from Diffusion Models\" (2023) Stage In training In generation Start A real training image Random noise What the model receives A noisy image and its noise level The current noisy state, plus conditions such as a prompt What the model does Predicts the noise, or the cleaner direction Its prediction is used to move to the next state End The model's weights are updated to reduce the error A new result after many steps",
     "body": [
       {
         "_type": "block",
@@ -9403,32 +9403,27 @@
             "_type": "span",
             "_key": "s0",
             "marks": [],
-            "text": "확산 모델(diffusion model)은 "
+            "text": "A diffusion model is "
           },
           {
             "_type": "span",
             "_key": "s1",
             "marks": ["strong"],
-            "text": "무작위 잡음에서 출발해, 그 안에 남아 있는 잡음을 여러 단계에 걸쳐 예측하고 줄여 가며 새 데이터를 만드는 생성 모델"
+            "text": "a generative model that starts from random noise and creates new data by predicting and reducing that noise over many steps"
           },
           {
             "_type": "span",
             "_key": "s2",
             "marks": [],
-            "text": "입니다. 이미지에서는 처음에 텔레비전 수신 불량처럼 보이는 점무늬에서 시작해, 윤곽·질감·색의 관계가 조금씩 정리되며 한 장의 그림이 나타납니다. 이 설명의 핵심은 “완성 그림을 한 번에 그린다”가 아니라, "
+            "text": ". With images, it begins with something like the static on an old television. Outlines, textures and colours settle little by little until a picture appears. The key point is that the picture is not drawn in one go. It is "
           },
           {
             "_type": "span",
             "_key": "s3",
             "marks": ["strong"],
-            "text": "작은 수정의 연속"
+            "text": "a series of small corrections"
           },
-          {
-            "_type": "span",
-            "_key": "s4",
-            "marks": [],
-            "text": "이라는 점입니다."
-          }
+          { "_type": "span", "_key": "s4", "marks": [], "text": "." }
         ]
       },
       {
@@ -9448,7 +9443,7 @@
             "_type": "span",
             "_key": "s6",
             "marks": [],
-            "text": "이 방식은 이미지에만 묶이지 않습니다. 같은 원리는 음성, 분자 구조, 영상처럼 연속적인 값을 가진 데이터를 생성하는 데도 응용됩니다. 다만 이 글에서는 처음 이해하기 쉬운 이미지 예시로 설명합니다. 확산 확률 모델의 대표적 정식화인 DDPM은 데이터에 점진적으로 가우시안 잡음을 더하는 과정과, 이를 거꾸로 되돌리는 학습 가능한 과정을 제시했습니다."
+            "text": "The method is not limited to images. The same principle is applied to other data made of continuous values, such as sound, video and molecular structures. This piece uses images because they are the easiest place to start. A well-known formulation, called DDPM, set out two processes: one that gradually adds noise to data, and a learned one that reverses it."
           },
           { "_type": "span", "_key": "s8", "marks": ["l7"], "text": "[1]" }
         ]
@@ -9463,7 +9458,7 @@
             "_type": "span",
             "_key": "sa",
             "marks": [],
-            "text": "먼저, ‘확산’은 무엇을 뜻할까?"
+            "text": "What does \"diffusion\" mean here?"
           }
         ]
       },
@@ -9477,80 +9472,72 @@
             "_type": "span",
             "_key": "sc",
             "marks": [],
-            "text": "여기서 확산은 실제 물감이나 향기가 퍼지는 현상을 그대로 흉내 낸다는 뜻은 아닙니다. 깨끗한 이미지에 아주 작은 무작위 변화를 여러 번 더해, 끝에는 원래 물체를 알아보기 어려운 잡음으로 만드는 "
+            "text": "It does not mean copying how paint or a scent really spreads. It refers to a "
           },
           {
             "_type": "span",
             "_key": "sd",
             "marks": ["strong"],
-            "text": "계산상의 전방 과정"
+            "text": "forward process in the calculation"
           },
           {
             "_type": "span",
             "_key": "se",
             "marks": [],
-            "text": "을 가리킵니다. 모델은 학습 중에 임의의 단계에서 멈춘 잡음 섞인 이미지를 받고, 거기에 섞인 잡음 또는 더 깨끗한 방향을 맞히도록 훈련합니다."
+            "text": ": tiny random changes are added to a clean image again and again, until only noise is left and the original object can no longer be recognised. During training, the model is given an image with some amount of noise mixed in. It learns to predict the noise, or the direction towards a cleaner image."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bh",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sg",
+            "marks": [],
+            "text": "The model is not told \"this pixel is a cat's ear\". The training system already knows the original image and the noise it added on purpose. So it can compare the model's prediction with the real noise and reduce the error. Repeated over many images and many noise levels, this practice teaches the model which way to correct a noisy state it has never seen."
           }
         ]
       },
       {
         "_type": "block",
         "_key": "bj",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "lh",
-            "_type": "link",
-            "href": "https://arxiv.org/abs/2006.11239",
-            "openInNewTab": true
-          }
-        ],
+        "style": "h2",
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "sg",
+            "_key": "si",
             "marks": [],
-            "text": "중요한 점은 모델이 “이 픽셀은 고양이의 귀”처럼 정답 해설을 직접 받는 것이 아니라는 점입니다. 학습용 이미지와, 거기에 인위적으로 섞은 잡음은 이미 알고 있습니다. 따라서 모델이 낸 예측을 실제로 섞은 잡음과 비교해 오차를 줄일 수 있습니다. 이런 연습을 많은 이미지와 많은 잡음 단계에서 반복하면, 낯선 잡음 상태에서도 어느 방향으로 고쳐야 할지 배웁니다."
-          },
-          { "_type": "span", "_key": "si", "marks": ["lh"], "text": "[1]" }
+            "text": "How are training and generation different?"
+          }
         ]
       },
       {
         "_type": "block",
         "_key": "bl",
-        "style": "h2",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "sk",
             "marks": [],
-            "text": "학습과 생성은 반대 방향이다"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bn",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sm",
-            "marks": [],
-            "text": "학습과 생성은 닮아 보이지만 출발점이 다릅니다. 학습에서는 실제 이미지가 있고 여기에 잡음을 더합니다. 생성에서는 실제 이미지를 주지 않고, 무작위 잡음에서 시작합니다. 모델이 매 단계 “지금 보이는 잡음 중 무엇을 빼야 할까?”를 예측하고, 그 예측을 반영한 뒤 다음 단계로 갑니다."
+            "text": "They look alike, but they start from opposite ends. In training there is a real image, and noise is added to it. In generation there is no real image, only random noise. At each step the model predicts which part of what it sees is noise. The system applies that prediction and moves to the next step."
           }
         ]
       },
       {
         "_type": "bodyImage",
-        "_key": "io",
-        "alt": "실제 이미지에 잡음을 더하는 학습 흐름과 무작위 잡음에서 잡음을 예측해 새 이미지를 만드는 생성 흐름을 나란히 보여 주는 도식",
-        "caption": "학습은 ‘어떤 잡음이 섞였는가’를 맞히는 연습이고, 생성은 그 예측을 여러 번 적용하는 과정입니다. · DECHIVE",
+        "_key": "im",
+        "alt": "Diagram with two rows: training adds noise to a real image so the model learns to predict the noise, and generation starts from random noise and predicts the noise repeatedly to make a new image",
+        "caption": "Training is practice at guessing which noise was mixed in. Generation applies that guess many times. · DECHIVE",
         "asset": {
-          "_id": "e780cd0fb2bb4b8a5ec141e667aa230bf1902dab-1672x941",
-          "url": "/media/e780cd0fb2bb4b8a5ec141e667aa230bf1902dab-1672x941",
+          "_id": "8fe097323c04ce98ffbb65f509853765b4dd9169-1672x941",
+          "url": "/media/8fe097323c04ce98ffbb65f509853765b4dd9169-1672x941",
           "metadata": {
             "dimensions": {
               "width": 1672,
@@ -9562,72 +9549,98 @@
       },
       {
         "_type": "block",
-        "_key": "bq",
+        "_key": "bo",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "sp",
+            "_key": "sn",
             "marks": [],
-            "text": "이 과정을 주방의 얼룩 지우기로 이해하면 오해하기 쉽습니다. 모델 안에 처음부터 숨겨진 완성 이미지가 있고 먼지만 닦아 내는 것이 아닙니다. 매 단계의 상태에는 여러 가능한 이미지로 이어질 수 있는 불확실성이 있으며, 모델의 예측과 난수가 다음 상태를 정합니다. 그래서 같은 프롬프트라도 시드나 설정이 다르면 다른 결과가 나올 수 있습니다."
+            "text": "It is misleading to think of this as wiping dirt off a picture. There is no finished image hidden underneath from the start. Each state could still lead to many possible images, and the model's predictions and random numbers decide what comes next. That is why the same prompt can give different results when the seed or settings change."
           }
         ]
       },
       {
         "_type": "table",
-        "_key": "tw",
+        "_key": "tu",
         "rows": [
           {
             "_type": "tableRow",
+            "_key": "rp",
+            "cells": ["Stage", "In training", "In generation"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rq",
+            "cells": ["Start", "A real training image", "Random noise"]
+          },
+          {
+            "_type": "tableRow",
             "_key": "rr",
-            "cells": ["단계", "학습 때 하는 일", "생성 때 하는 일"]
+            "cells": [
+              "What the model receives",
+              "A noisy image and its noise level",
+              "The current noisy state, plus conditions such as a prompt"
+            ]
           },
           {
             "_type": "tableRow",
             "_key": "rs",
-            "cells": ["시작", "실제 학습 이미지", "무작위 잡음"]
+            "cells": [
+              "What the model does",
+              "Predicts the noise, or the cleaner direction",
+              "Its prediction is used to move to the next state"
+            ]
           },
           {
             "_type": "tableRow",
             "_key": "rt",
             "cells": [
-              "모델 입력",
-              "잡음 섞인 이미지와 잡음 단계",
-              "현재의 잡음 상태와 조건"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "ru",
-            "cells": [
-              "모델의 역할",
-              "섞인 잡음 또는 깨끗한 방향 예측",
-              "예측을 사용해 다음 상태로 이동"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "rv",
-            "cells": [
-              "끝",
-              "예측 오차를 줄이도록 가중치 갱신",
-              "여러 단계를 거친 새 결과"
+              "End",
+              "The model's weights are updated to reduce the error",
+              "A new result after many steps"
             ]
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "by",
+        "_key": "bw",
         "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sv",
+            "marks": [],
+            "text": "What does a prompt change?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b10",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "sx",
             "marks": [],
-            "text": "프롬프트는 무엇을 바꿀까?"
+            "text": "In a text-to-image diffusion model, a prompt is a "
+          },
+          {
+            "_type": "span",
+            "_key": "sy",
+            "marks": ["strong"],
+            "text": "condition"
+          },
+          {
+            "_type": "span",
+            "_key": "sz",
+            "marks": [],
+            "text": " that steers the result. A phrase such as \"a yellow umbrella on a rainy night\" is supplied at each step of noise prediction. It pushes the model towards the links between text and images that it learned in training and that fit the phrase. It is not a blueprint that fixes every pixel."
           }
         ]
       },
@@ -9639,33 +9652,27 @@
         "children": [
           {
             "_type": "span",
-            "_key": "sz",
-            "marks": [],
-            "text": "텍스트-이미지 확산 모델에서 프롬프트는 결과를 향하게 하는 "
-          },
-          {
-            "_type": "span",
-            "_key": "s10",
-            "marks": ["strong"],
-            "text": "조건(condition)"
-          },
-          {
-            "_type": "span",
             "_key": "s11",
             "marks": [],
-            "text": " 입니다. “비 오는 밤의 노란 우산” 같은 문장은 매 단계의 잡음 예측에 함께 제공되어, 모델이 학습 중 익힌 텍스트와 이미지의 관련성 가운데 그 조건에 맞는 방향을 더 크게 반영하게 합니다. 프롬프트가 픽셀 하나하나를 확정하는 설계도라는 뜻은 아닙니다."
+            "text": "So a longer prompt is not always more accurate. Contradictory instructions, combinations that were rare in the training data and complex spatial relations can pull the model in different directions."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b16",
+        "_key": "b19",
         "style": "normal",
         "markDefs": [
           {
             "_key": "l14",
             "_type": "link",
-            "href": "https://cdn.openai.com/papers/dall-e-2.pdf",
+            "href": "https://arxiv.org/abs/2112.10752",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l17",
+            "_type": "link",
+            "href": "https://arxiv.org/abs/2204.06125",
             "openInNewTab": true
           }
         ],
@@ -9674,60 +9681,39 @@
             "_type": "span",
             "_key": "s13",
             "marks": [],
-            "text": "그래서 프롬프트가 길다고 언제나 더 정확해지지는 않습니다. 모순되는 지시, 학습 자료에서 드문 조합, 복잡한 공간 관계는 모델이 여러 단서 사이에서 흔들리게 할 수 있습니다. 텍스트 조건을 이미지 생성에 연결하는 시스템이 확산 디코더를 사용할 수 있다는 점은 DALL·E 2 논문에서도 확인할 수 있습니다."
+            "text": "Text is not the only possible condition. The latent diffusion paper describes models that accept general conditioning inputs such as text or bounding boxes, which mark where objects should go."
           },
-          { "_type": "span", "_key": "s15", "marks": ["l14"], "text": "[2]" }
+          { "_type": "span", "_key": "s15", "marks": ["l14"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "s16",
+            "marks": [],
+            "text": " OpenAI's DALL·E 2 used a diffusion model as its decoder, the part that turns a compact representation of an image into the image itself."
+          },
+          { "_type": "span", "_key": "s18", "marks": ["l17"], "text": "[3]" }
         ]
       },
       {
         "_type": "block",
         "_key": "b1b",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l18",
-            "_type": "link",
-            "href": "https://bfl.ai/blog/flux-3-1-video",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s17",
-            "marks": [],
-            "text": "최근의 영상 생성 사례도 같은 구분에 도움이 됩니다. Black Forest Labs는 공식 소개에서 FLUX 3.1 Video가 텍스트 프롬프트 생성, 시작 이미지 애니메이션, 영상 편집과 여러 참조 입력을 지원한다고 설명합니다."
-          },
-          { "_type": "span", "_key": "s19", "marks": ["l18"], "text": "[3]" },
-          {
-            "_type": "span",
-            "_key": "s1a",
-            "marks": [],
-            "text": " 이것은 특정 제품의 성능 평가를 일반화하는 근거는 아니지만, 확산 계열 생성이 텍스트만이 아니라 이미지·영상 같은 조건을 함께 받을 수 있음을 보여 주는 한 사례입니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1d",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1c",
+            "_key": "s1a",
             "marks": [],
-            "text": "빠르게 만들려면 무엇을 줄일까?"
+            "text": "How can diffusion models work faster?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1h",
+        "_key": "b1f",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l1f",
+            "_key": "l1d",
             "_type": "link",
             "href": "https://arxiv.org/abs/2112.10752",
             "openInNewTab": true
@@ -9736,176 +9722,190 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s1e",
+            "_key": "s1c",
             "marks": [],
-            "text": "초기 확산 모델은 생성할 때 많은 단계를 거쳐야 했습니다. 따라서 품질을 유지하면서 단계를 줄이는 샘플러와, 큰 픽셀 공간 대신 더 작은 잠재 표현(latent representation)에서 확산하는 방법이 발전했습니다. 잠재 확산 모델은 먼저 이미지를 압축된 표현으로 옮긴 뒤 그 공간에서 확산·역확산을 수행해 계산량을 줄이는 접근입니다."
+            "text": "Early diffusion models needed many steps to make one image. Two kinds of improvement followed. One is a better sampler, which keeps the quality with fewer steps. The other is to work in a smaller space. A latent diffusion model first compresses the image into a compact form, called a latent representation, and runs the diffusion process there instead of on every pixel. This reduces the computation needed."
           },
-          { "_type": "span", "_key": "s1g", "marks": ["l1f"], "text": "[4]" }
+          { "_type": "span", "_key": "s1e", "marks": ["l1d"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1h",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1g",
+            "marks": [],
+            "text": "\"Fewer steps\" alone does not make a model good. The speed and result of the same model change with the number of steps, the resolution, the strength of the condition and the seed. The generation time that a service quotes may also include waiting, safety checks and later processing. To compare models, look at quality, failure rate and delay together, with the same input and resolution."
+          }
         ]
       },
       {
         "_type": "block",
         "_key": "b1j",
-        "style": "normal",
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s1i",
             "marks": [],
-            "text": "하지만 “단계가 적다”는 말만으로 모델이 좋다고 판단할 수는 없습니다. 같은 모델도 샘플링 단계 수, 해상도, 조건 강도, 시드에 따라 속도와 결과가 달라집니다. 서비스가 말하는 생성 시간에는 대기·안전 검사·후처리도 포함될 수 있습니다. 비교할 때는 같은 입력 조건과 해상도에서 품질, 실패율, 지연 시간을 함께 봐야 합니다."
+            "text": "What do people often get wrong about diffusion models?"
           }
         ]
       },
       {
         "_type": "block",
         "_key": "b1l",
-        "style": "h2",
+        "style": "h3",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s1k",
             "marks": [],
-            "text": "자주 생기는 오해와 한계"
+            "text": "Does removing noise restore the facts?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1n",
-        "style": "h3",
+        "_key": "b1p",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s1m",
             "marks": [],
-            "text": "잡음을 지우면 사실을 복원할까?"
+            "text": "No. This is not a repair tool that recovers the true details of a blurry security camera image. When it makes a new image, the model "
+          },
+          {
+            "_type": "span",
+            "_key": "s1n",
+            "marks": ["strong"],
+            "text": "samples"
+          },
+          {
+            "_type": "span",
+            "_key": "s1o",
+            "marks": [],
+            "text": " a result that is plausible given its training data and the condition. So it can be wrong in details you could check: fingers, small text, exact numbers of objects or unusual relations between things. A natural-looking result is not evidence of a fact."
           }
         ]
       },
       {
         "_type": "block",
         "_key": "b1r",
-        "style": "normal",
+        "style": "h3",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1o",
-            "marks": [],
-            "text": "아닙니다. 확산 모델의 “잡음 제거”는 흐릿한 CCTV 원본을 정확히 복구하는 보정 도구와는 다릅니다. 새 이미지를 만들 때는 무작위 상태에서 학습 분포와 조건에 그럴듯한 결과를 "
-          },
-          {
-            "_type": "span",
-            "_key": "s1p",
-            "marks": ["strong"],
-            "text": "샘플링"
-          },
-          {
-            "_type": "span",
             "_key": "s1q",
             "marks": [],
-            "text": "합니다. 따라서 사람의 손가락, 작은 글자, 정확한 개수, 드문 물체 관계처럼 검증 가능한 세부사항에서 틀릴 수 있습니다. 결과가 자연스러워 보여도 사실 확인이 필요한 정보의 증거가 되지는 않습니다."
+            "text": "Does the model understand the prompt?"
           }
         ]
       },
       {
         "_type": "block",
         "_key": "b1t",
-        "style": "h3",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s1s",
             "marks": [],
-            "text": "프롬프트를 이해한다는 뜻일까?"
+            "text": "It uses statistical links between text and image patterns. That does not mean it checks a sentence as a person would, or guarantees what you intended. The condition affects the result, but there is no guarantee that every word, order and relation is followed."
           }
         ]
       },
       {
         "_type": "block",
         "_key": "b1v",
-        "style": "normal",
+        "style": "h3",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s1u",
             "marks": [],
-            "text": "모델은 텍스트 조건과 이미지 패턴의 통계적 관계를 이용합니다. 이는 문장을 사람처럼 검증하고 의도나 진실을 보장한다는 뜻이 아닙니다. 조건이 결과에 영향을 주더라도, 모든 단어·순서·관계가 정확히 반영된다는 보장은 없습니다."
+            "text": "Can it copy its training images?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1x",
-        "style": "h3",
-        "markDefs": [],
+        "_key": "b20",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1x",
+            "_type": "link",
+            "href": "https://arxiv.org/abs/2301.13188",
+            "openInNewTab": true
+          }
+        ],
         "children": [
           {
             "_type": "span",
             "_key": "s1w",
             "marks": [],
-            "text": "학습 이미지를 그대로 꺼내 올까?"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1z",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+            "text": "Sometimes. A diffusion model normally creates new samples from patterns in its training data, but that does not rule out copying. In a 2023 study, researchers extracted more than a thousand training examples from leading models, from photographs of individual people to company logos."
+          },
+          { "_type": "span", "_key": "s1y", "marks": ["l1x"], "text": "[4]" },
           {
             "_type": "span",
-            "_key": "s1y",
+            "_key": "s1z",
             "marks": [],
-            "text": "확산 모델은 학습 자료의 패턴을 바탕으로 새 표본을 만들지만, 결과가 특정 학습 이미지를 그대로 복제하지 않는다고 자동으로 보장되지는 않습니다. 데이터의 중복, 과적합, 요청 조건은 별도로 점검해야 합니다. 특히 사람의 얼굴, 상표, 저작물, 민감한 장면을 다루는 서비스에서는 데이터 출처·사용 권리·안전 정책까지 모델 품질과 별개로 검토해야 합니다."
+            "text": " So a service that handles faces, trademarks, creative works or sensitive scenes should review the source of its data, the rights to use it and its safety policy, separately from image quality."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b21",
+        "_key": "b22",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s20",
+            "_key": "s21",
             "marks": [],
-            "text": "결과는 어떻게 확인할까?"
+            "text": "How do you check the results?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b23",
+        "_key": "b24",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s22",
+            "_key": "s23",
             "marks": [],
-            "text": "생성 결과를 평가할 때는 “그럴듯하다” 하나로 끝내지 않는 편이 좋습니다. 용도에 맞춘 성공 기준을 먼저 정하고, 같은 조건에서 여러 번 생성해 실패 양상을 기록해야 합니다."
+            "text": "Do not stop at \"it looks convincing\". Decide first what counts as success for your purpose, then generate several times under the same conditions and note how it fails."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b25",
+        "_key": "b26",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s24",
+            "_key": "s25",
             "marks": [],
-            "text": "요청한 핵심 대상·수량·공간 관계가 맞는지 원본 요구사항과 대조합니다."
+            "text": "Compare the main subject, the number of objects and their positions with what you asked for."
           }
         ],
         "listItem": "number",
@@ -9913,15 +9913,15 @@
       },
       {
         "_type": "block",
-        "_key": "b27",
+        "_key": "b28",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s26",
+            "_key": "s27",
             "marks": [],
-            "text": "글자, 숫자, 로고, 사람의 손처럼 오류가 잦은 부분을 확대해 확인합니다."
+            "text": "Zoom in on parts that often go wrong, such as text, numbers, logos and hands."
           }
         ],
         "listItem": "number",
@@ -9929,15 +9929,15 @@
       },
       {
         "_type": "block",
-        "_key": "b29",
+        "_key": "b2a",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s28",
+            "_key": "s29",
             "marks": [],
-            "text": "시드와 프롬프트, 모델 버전, 샘플링 단계와 설정을 함께 기록해 결과를 재현할 수 있게 합니다."
+            "text": "Record the seed, prompt, model version, number of steps and settings, so that the result can be reproduced."
           }
         ],
         "listItem": "number",
@@ -9945,15 +9945,15 @@
       },
       {
         "_type": "block",
-        "_key": "b2b",
+        "_key": "b2c",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s2a",
+            "_key": "s2b",
             "marks": [],
-            "text": "실제 배포 환경의 입력으로 시험하고, 보기 좋은 예시만 고르지 말고 실패율과 수정 비용도 봅니다."
+            "text": "Test with inputs from the real setting. Do not pick only the good examples; look at the failure rate and the cost of fixing errors."
           }
         ],
         "listItem": "number",
@@ -9961,15 +9961,15 @@
       },
       {
         "_type": "block",
-        "_key": "b2d",
+        "_key": "b2e",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s2c",
+            "_key": "s2d",
             "marks": [],
-            "text": "사실·의료·법률·제품 사양처럼 외부 검증이 필요한 내용은 생성 결과가 아니라 신뢰할 수 있는 원자료로 확인합니다."
+            "text": "For facts, medical or legal content and product specifications, check a reliable original source, not the generated image."
           }
         ],
         "listItem": "number",
@@ -9977,46 +9977,51 @@
       },
       {
         "_type": "block",
-        "_key": "b2h",
+        "_key": "b2i",
         "style": "normal",
         "markDefs": [],
         "children": [
-          {
-            "_type": "span",
-            "_key": "s2e",
-            "marks": [],
-            "text": "확산 모델을 이해하는 가장 짧은 문장은 이렇습니다. "
-          },
           {
             "_type": "span",
             "_key": "s2f",
-            "marks": ["strong"],
-            "text": "학습 때는 이미지가 잡음으로 변해 가는 규칙에서 ‘되돌릴 방향’을 배우고, 생성 때는 잡음에서 시작해 그 방향을 여러 번 적용한다."
+            "marks": [],
+            "text": "The shortest way to describe a diffusion model is this: "
           },
           {
             "_type": "span",
             "_key": "s2g",
+            "marks": ["strong"],
+            "text": "in training it learns the way back from noise, and in generation it starts from noise and follows that way many times."
+          },
+          {
+            "_type": "span",
+            "_key": "s2h",
             "marks": [],
-            "text": " 그 반복이 새 결과를 만들지만, 결과의 정확성·권리·안전성까지 자동으로 보장하지는 않습니다."
+            "text": " The repetition creates something new, but it does not guarantee that the result is accurate, free of rights problems or safe."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b2j",
+        "_key": "b2k",
         "style": "h2",
         "markDefs": [],
         "children": [
-          { "_type": "span", "_key": "s2i", "marks": [], "text": "확인한 자료" }
+          {
+            "_type": "span",
+            "_key": "s2j",
+            "marks": [],
+            "text": "Sources checked"
+          }
         ]
       },
       {
         "_type": "block",
-        "_key": "b2m",
+        "_key": "b2o",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l2k",
+            "_key": "l2l",
             "_type": "link",
             "href": "https://arxiv.org/abs/2006.11239",
             "openInNewTab": true
@@ -10025,33 +10030,11 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s2l",
-            "marks": ["l2k"],
-            "text": "Ho, Jain, Abbeel, “Denoising Diffusion Probabilistic Models”"
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2p",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l2n",
-            "_type": "link",
-            "href": "https://cdn.openai.com/papers/dall-e-2.pdf",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2o",
-            "marks": ["l2n"],
-            "text": "OpenAI, “Hierarchical Text-Conditional Image Generation with CLIP Latents”"
-          }
+            "_key": "s2m",
+            "marks": ["l2l"],
+            "text": "Ho, Jain and Abbeel, \"Denoising Diffusion Probabilistic Models\""
+          },
+          { "_type": "span", "_key": "s2n", "marks": [], "text": " (2020)" }
         ],
         "listItem": "number",
         "level": 1
@@ -10062,30 +10045,7 @@
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l2q",
-            "_type": "link",
-            "href": "https://bfl.ai/blog/flux-3-1-video",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2r",
-            "marks": ["l2q"],
-            "text": "Black Forest Labs, “FLUX 3.1 Video”"
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2v",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l2t",
+            "_key": "l2p",
             "_type": "link",
             "href": "https://arxiv.org/abs/2112.10752",
             "openInNewTab": true
@@ -10094,10 +10054,59 @@
         "children": [
           {
             "_type": "span",
+            "_key": "s2q",
+            "marks": ["l2p"],
+            "text": "Rombach et al., \"High-Resolution Image Synthesis with Latent Diffusion Models\""
+          },
+          { "_type": "span", "_key": "s2r", "marks": [], "text": " (2021)" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2w",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2t",
+            "_type": "link",
+            "href": "https://arxiv.org/abs/2204.06125",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
             "_key": "s2u",
             "marks": ["l2t"],
-            "text": "Rombach et al., “High-Resolution Image Synthesis with Latent Diffusion Models”"
+            "text": "Ramesh et al., OpenAI, \"Hierarchical Text-Conditional Image Generation with CLIP Latents\""
+          },
+          { "_type": "span", "_key": "s2v", "marks": [], "text": " (2022)" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b30",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2x",
+            "_type": "link",
+            "href": "https://arxiv.org/abs/2301.13188",
+            "openInNewTab": true
           }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2y",
+            "marks": ["l2x"],
+            "text": "Carlini et al., \"Extracting Training Data from Diffusion Models\""
+          },
+          { "_type": "span", "_key": "s2z", "marks": [], "text": " (2023)" }
         ],
         "listItem": "number",
         "level": 1
