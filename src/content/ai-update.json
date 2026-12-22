@@ -38270,38 +38270,54 @@
   },
   {
     "_id": "ai-update-nvidia-personal-ai-router-pair-1-0",
-    "title": "NVIDIA, 여러 컴퓨터에 AI 작업을 나누는 PAIR 1.0 정식 출시",
-    "summary": "NVIDIA PAIR 1.0은 여러 컴퓨터에 독립적인 로컬 AI 추론 요청을 분배하는 무료 오픈소스 도구다. Windows·Linux·macOS와 llama.cpp·GGUF 모델을 지원하며, GPU 메모리를 합치거나 하나의 모델을 여러 PC에 분할 실행하지는 않는다.",
+    "title": "NVIDIA PAIR: run local AI across several PCs for free",
+    "summary": "NVIDIA Personal AI Router (PAIR) sends AI requests to the computers you already own. It is free and open source, but it does not combine GPU memory. See what it can do, how to set it up and what is new in 1.2.",
     "slug": "nvidia-personal-ai-router-pair-1-0",
     "publishedAt": "2026-10-14T03:00:00.000Z",
-    "updatedAt": "2026-10-15T15:47:04Z",
+    "updatedAt": "2026-12-22T00:00:00Z",
     "thumbnail": {
       "_type": "image",
-      "alt": "여러 컴퓨터의 로컬 AI 추론 요청을 분배하는 NVIDIA Personal AI Router 1.0과 운영체제·llama.cpp 지원을 설명한 개념 이미지",
-      "caption": "사용자 제공 개념 이미지. 실제 PAIR 프로그램 화면과 다를 수 있습니다. 내용 출처: NVIDIA 공식 자료.",
+      "alt": "Concept image: NVIDIA Personal AI Router 1.0 sends AI requests from one screen to several computers on a desk",
+      "caption": "Concept image. The real PAIR program may look different. Information: NVIDIA's official release notes.",
       "asset": {
-        "_id": "df52e07e9e1acdb11633ce0b2d0202ea4deda5de-1536x1024",
-        "url": "/media/df52e07e9e1acdb11633ce0b2d0202ea4deda5de-1536x1024",
+        "_id": "7826dc1206c9c7a2fc2d323c0252fcc13323549f-1536x1024",
+        "url": "/media/7826dc1206c9c7a2fc2d323c0252fcc13323549f-1536x1024",
         "metadata": {
           "dimensions": { "width": 1536, "height": 1024, "aspectRatio": 1.5 }
         }
       }
     },
-    "bodyText": "여러 컴퓨터를 연결하면 AI도 더 효율적으로 실행할 수 있을까?\n\nNVIDIA가 여러 컴퓨터에 로컬 AI 추론 요청을 분배하는 Personal AI Router(PAIR) 1.0을 정식 출시했다. Windows, Linux, macOS를 지원하며, 이번 버전에는 llama.cpp와 GGUF 모델 지원이 추가됐다.\n\n중요한 점은 PAIR가 여러 컴퓨터의 GPU 메모리를 합치는 기술이 아니라는 것이다. 하나의 AI 작업을 여러 컴퓨터가 공동으로 계산하는 것이 아니라, 서로 독립적인 요청을 각 컴퓨터에 나누어 처리하는 방식이다.\n\nAI를 내 컴퓨터에서 실행한다는 것\n\n우리가 일반적으로 사용하는 AI 서비스는 질문을 외부 서버로 전송하고, 서버에서 처리한 결과를 다시 받아오는 방식이다.\n\n반면 로컬 AI는 모델을 자신의 컴퓨터에 설치하고 직접 실행한다.\n\n예를 들어 집에 있는 데스크톱에 언어모델을 설치하면, 해당 컴퓨터의 GPU와 메모리를 이용해 문서를 요약하거나 코드를 생성할 수 있다.\n\n그런데 여기서 문제가 하나 생긴다.\n\n컴퓨터가 여러 대라면 어떨까?\n\n데스크톱 한 대는 AI 요청을 처리하느라 바쁘지만, 옆에 있는 다른 컴퓨터는 아무 작업도 하지 않고 있을 수 있다.\n\n각 컴퓨터에 모델을 설치해도 AI 애플리케이션이 어느 컴퓨터로 요청을 보내야 하는지 직접 관리해야 한다면 활용하기가 번거롭다.\n\nNVIDIA의 PAIR는 이러한 문제를 해결하기 위한 도구다.\n\nPAIR는 무엇인가?\n\nPAIR는 Personal AI Router의 약자다.\n\n이름 그대로 개인이 보유한 여러 컴퓨터 사이에서 AI 추론 요청을 전달하고 분배하는 역할을 한다.\n\n같은 로컬 네트워크에 연결된 호환 컴퓨터들을 찾아 연결하고, 각 컴퓨터에서 실행할 수 있는 모델과 작업 상태를 참고해 요청을 전달한다.\n\n예를 들어 세 가지 AI 작업이 동시에 실행된다고 가정해 보자.\n\n각 컴퓨터에 준비된 모델에 따라 문서 요약 요청은 첫 번째 컴퓨터에서, 코드 생성 요청은 두 번째 컴퓨터에서, 정보 분석 요청은 세 번째 컴퓨터에서 처리될 수 있다. 실제 요청의 전달 대상은 실행 가능한 모델과 작업 상태 등을 바탕으로 PAIR가 자동으로 선택한다.\n\n사용자는 여러 컴퓨터의 주소를 일일이 선택하는 대신, PAIR가 제공하는 엔진별 로컬 API 엔드포인트로 요청을 보낼 수 있다.\n\n단, 요청을 처리할 컴퓨터에는 해당 요청을 실행할 수 있는 추론 엔진과 모델이 준비돼 있어야 한다. 같은 모델의 요청을 여러 장치에 분배하려면 그 모델을 각 장치에 준비해야 한다.\n\n이번 1.0 버전에서 달라진 점\n\nPAIR가 이번에 처음 등장한 것은 아니다. 기존에는 베타 형태로 제공됐으며, 이번 발표를 통해 1.0 정식 버전으로 전환됐다.\n\n주요 변화는 다음과 같다.\n\n1. llama.cpp 지원\n\n기존 Ollama와 LM Studio에 더해 llama.cpp를 직접 설치하고 관리할 수 있도록 지원 범위가 확대됐다.\n\nllama.cpp는 다양한 하드웨어에서 언어모델을 실행할 수 있도록 개발된 오픈소스 추론 엔진이다.\n\n개발자는 호환되는 GGUF 형식의 모델을 내려받아 로컬 환경에서 실행할 수 있다.\n\n다만 GGUF 형식이라고 해서 모든 모델이 모든 컴퓨터에서 실행되는 것은 아니다. 모델 크기와 사용 가능한 메모리, 하드웨어 지원 여부를 확인해야 한다.\n\n2. 서로 다른 운영체제 연결\n\nPAIR는 Windows, Linux, macOS 환경을 지원한다.\n\n따라서 모든 컴퓨터를 동일한 운영체제로 구성할 필요는 없다.\n\n다만 운영체제가 지원된다는 사실과 각 컴퓨터의 GPU가 특정 모델을 원활하게 실행할 수 있다는 사실은 구분해야 한다.\n\n3. 로컬 AI 애플리케이션 연결\n\nPAIR는 호환 API를 통해 로컬 AI 애플리케이션이 추론 요청을 전달할 수 있도록 한다.\n\n앱이 여러 추론 서버를 개별적으로 관리하는 대신 PAIR를 요청 전달 지점으로 사용할 수 있다.\n\n단, API 형식이 호환된다고 해서 모든 앱에서 추가 설정 없이 작동하는 것은 아니다.\n\n4. 터미널 및 장치 관리 기능\n\n화면이 없는 컴퓨터에서도 관리할 수 있도록 터미널 환경이 개선됐다.\n\n장치 연결 상태와 모델, 추론 작업 등을 확인하는 데 활용할 수 있다.\n\n컴퓨터 두 대를 연결하면 GPU 성능도 두 배가 될까?\n\n여기서 가장 중요한 오해를 바로잡아야 한다.\n\nPAIR는 GPU 메모리를 합치는 프로그램이 아니다.\n\n예를 들어 VRAM이 12GB인 컴퓨터 두 대가 있다고 가정해 보자.\n\n두 컴퓨터를 PAIR로 연결했다고 해서 24GB VRAM이 필요한 하나의 모델을 실행할 수 있게 되는 것은 아니다.\n\nPAIR가 수행하는 것은 요청 단위의 분산 처리다.\n\n여러 PC 연결: 지원\n\n여러 독립 요청 분배: 지원\n\n로컬 모델 실행 관리: 지원\n\nGPU 메모리 합치기: 지원하지 않음\n\n하나의 모델을 여러 PC에 분할 실행: 지원하지 않음\n\n모든 작업의 속도 향상 보장: 보장하지 않음\n\n이 차이는 실제 사용 환경에서 중요하다.\n\nAI 요청이 동시에 여러 개 발생하는 환경에서는 유용할 수 있지만, 하나의 거대한 모델을 실행하려는 목적이라면 다른 기술이 필요하다.\n\n무료로 사용할 수 있을까?\n\nPAIR 프로그램 자체는 무료 오픈소스로 제공되며 Apache License 2.0이 적용된다.\n\n별도의 PAIR 월 구독 요금은 없다.\n\n하지만 로컬 AI를 실행하려면 컴퓨터, GPU, 전력, 저장 공간이 필요하다. 사용하려는 AI 모델의 라이선스도 별도로 확인해야 한다.\n\n따라서 PAIR가 무료라는 것과 로컬 AI 운영 비용이 전혀 들지 않는다는 것은 다른 의미다.\n\n실제로 어떻게 사용할 수 있을까?\n\n가장 이해하기 쉬운 예시는 여러 AI 에이전트를 동시에 운영하는 환경이다.\n\n예를 들어 한 에이전트는 문서를 분석하고, 다른 에이전트는 코드를 작성하며, 또 다른 에이전트는 로컬 지식 저장소에서 정보를 검색한다고 가정해 보자.\n\n이 작업들이 서로 독립적인 추론 요청을 발생시킨다면 PAIR를 이용해 여러 컴퓨터로 분배하는 구조를 만들 수 있다.\n\n실제로 시험하려면 NVIDIA 공식 사이트에서 운영체제에 맞는 PAIR를 설치하고, Ollama·LM Studio·llama.cpp 중 호환되는 추론 엔진과 모델을 준비한다.\n\n이후 같은 신뢰할 수 있는 네트워크에 연결된 다른 컴퓨터에 PAIR를 설치하고, PIN을 통해 장치를 연결한다.\n\n마지막으로 애플리케이션을 실행하는 컴퓨터에서도 PAIR를 실행한 뒤, Endpoints 화면에서 엔진별 로컬 API 주소를 확인하고 애플리케이션에 연결하면 된다.\n\n여기서 중요한 검증은 단순히 컴퓨터가 연결됐는지 확인하는 것이 아니다.\n\n각 요청이 실제로 어느 컴퓨터에서 처리됐는지, 처리 시간은 얼마나 걸렸는지, 오류가 발생했을 때 어떻게 복구되는지까지 확인해야 한다.\n\n보안과 개인정보는 어떻게 될까?\n\n로컬 AI의 장점 중 하나는 외부 클라우드 모델을 호출하지 않고도 작업을 수행하도록 구성할 수 있다는 점이다.\n\n그러나 PAIR를 설치했다고 해서 모든 데이터가 자동으로 안전해지는 것은 아니다.\n\n컴퓨터 사이의 연결은 신뢰할 수 있는 로컬 네트워크에서 구성해야 한다. AI 애플리케이션이 별도의 외부 API를 호출한다면 해당 데이터 흐름도 확인해야 한다.\n\n특히 개인정보나 내부 문서를 처리하는 환경에서는 모델의 실행 위치와 네트워크 접근 권한을 점검해야 한다.\n\nDECHIVE의 관점 — AI 인프라의 확장은 무엇으로 검증할까?\n\n이번 발표는 새로운 AI 모델의 성능을 높인 업데이트가 아니다.\n\n이미 보유한 여러 컴퓨터를 로컬 AI 실행 환경으로 활용할 수 있도록 운영 방식을 개선한 업데이트다.\n\n여러 컴퓨터를 연결하면 사용할 수 있는 자원이 늘어나는 것은 사실이다.\n\n하지만 그것이 반드시 더 빠른 응답이나 더 큰 모델의 실행으로 이어지는 것은 아니다.\n\n컴퓨터가 세 대라고 해서 성능이 세 배가 되는 것도 아니다.\n\n실제 효과는 요청의 수, 각 장치의 처리 성능, 모델의 크기, 네트워크 상태, 작업 분배 방식에 따라 달라진다.\n\n연결할 수 있다는 것과 효율적으로 사용할 수 있다는 것은 다른 문제다.\n\nPAIR의 가치를 판단하려면 연결된 장치의 숫자보다 실제 요청이 어떻게 처리됐는지를 확인해야 한다.\n\n공식 자료\n\nNVIDIA Personal AI Router 공식 페이지\n\nPAIR 1.0.0 공식 릴리스\n\nNVIDIA PAIR 시작 가이드\n\nNVIDIA PAIR 아키텍처 문서\n\n이번 업데이트의 핵심\n\nNVIDIA PAIR 1.0은 AI 모델 자체를 더 똑똑하게 만드는 기술이 아니다.\n\n여러 컴퓨터에 흩어진 로컬 AI 실행 자원을 보다 편리하게 활용하도록 만드는 기술이다.\n\n기존에는 사용자가 직접 여러 컴퓨터의 모델과 API 주소를 관리해야 했다면, PAIR는 그 사이에서 요청을 전달하고 분배하는 역할을 맡는다.\n\nNVIDIA의 공식 릴리스 노트에서도 이번 1.0 버전의 주요 변화로 llama.cpp, GGUF 모델 다운로드, RTX Spark 지원을 명시하고 있다.\n\n하지만 가장 중요한 검증 기준은 여전히 같다.\n\n“컴퓨터를 여러 대 연결했는가?”가 아니라 “실제로 AI 작업을 더 효율적으로 처리했는가?”\n\n이것이 오늘 DECHIVE AI Update에 남길 결론이다. 기존에는 사용자가 여러 컴퓨터의 모델과 API 주소를 개별적으로 관리했다면, PAIR는 엔진별 로컬 API 주소를 통해 호환 장치로 독립적인 추론 요청을 전달한다.\n\n1.0에서는 기존 Ollama·LM Studio에 더해 llama.cpp 설치·관리와 호환 GGUF 모델 다운로드를 지원한다. RTX Spark 지원과 터미널 관리 화면도 개선됐다.\n\nGPU 메모리를 합치거나 하나의 모델을 여러 PC에 분할 실행하는 기능은 아니다. 동시에 발생하는 독립 요청을 분배하는 데 의미가 있으며, 모든 작업의 속도 향상을 보장하지 않는다. 문서 요약·코드 생성·정보 분석처럼 독립적인 추론 요청을 발생시키는 로컬 AI 앱이나 에이전트를 여러 컴퓨터의 자원으로 운영할 수 있다.\n\n신뢰할 수 있는 로컬 네트워크에서 장치를 PIN으로 연결하고, 요청을 처리할 장치에 호환 엔진과 모델을 준비한다. 같은 모델의 요청을 분배하려면 여러 장치에 그 모델을 준비해야 한다.\n\n애플리케이션을 실행하는 컴퓨터의 PAIR Endpoints 화면에서 해당 엔진의 주소를 복사해 연결한다. Jobs 화면에서 실제 실행 장치를 확인하고, 처리 시간과 오류 복구까지 검증한다.",
+    "bodyText": "Dates and scope\n\nAnnounced: October 13, 2026 (version 1.0.0)\n\nRecorded by DECHIVE: October 14, 2026, 12:00 KST. Checked again on December 22, 2026\n\nAvailability: free to download for Windows, Linux and macOS. The newest version is 1.2.0\n\nWhat was announced\n\nPAIR is short for Personal AI Router. It connects the computers on your home or office network, and sends each AI request to one that can answer it.\n\nVersion 1.0 ended the test period. It added:\n\nllama.cpp, a popular free program for running AI models, next to Ollama and LM Studio\n\nmodel downloads in the GGUF format from Hugging Face\n\nRTX Spark support\n\na better text screen for computers without a monitor\n\nDoes PAIR combine the memory of two GPUs?\n\nNo. This is the most common misunderstanding.\n\nEach request goes to one computer that already holds the model. To share requests for one model between two computers, you need a copy on both.\n\nSo PAIR helps when you have many requests at the same time, not one very large model.\n\nHow do I set it up?\n\nInstall PAIR on each computer.\n\nAdd an engine, such as Ollama or llama.cpp, and download a model.\n\nPair the computers with the six-digit PIN.\n\nCopy the local address from PAIR into your AI app.\n\nOpen Jobs to see which computer did the work.\n\nIs it free?\n\nThe program is free and open source, under the Apache 2.0 licence. You still pay for the computers and the electricity. Each AI model also has its own licence.\n\nWhat has changed since then?\n\n1.1.1 (November 30): added vLLM, a fast engine, for Linux with NVIDIA GPUs and for Apple Silicon Macs. It also added downloads from ModelScope.\n\n1.2.0 (December 17): added engine updates inside the app. Pairing now stops after three wrong PINs. It also closed a gap that could accidentally open an engine to the local network.\n\nIf you use an older version, that last repair is a good reason to update.\n\nWhat the official sources don't say\n\nHow much time PAIR saves in a normal home. That depends on your computers, models and network.\n\nThat your data is safe in every case. PAIR keeps its own requests on your network, but an app connected to it may still send data elsewhere. Before\n\nIf you had three computers, you had to install the models, remember three addresses and choose one by hand.\n\nNow\n\nYour app uses one local address for each engine. PAIR finds a computer that has the model and passes the request on.\n\nWhat it means — DECHIVE's read\n\nPAIR does not make an AI model smarter. It makes unused computers useful.\n\nThree connected computers are not three times faster. Count finished requests, not connected machines. Use case A — Several AI agents at once\n\nWho it's for: people who run agents that write, search and check at the same time.\n\nHow to start: put the same model on two computers, then send several requests together.\n\nWatch out: if every agent needs a different large model, you may gain very little.\n\nUse case B — Using an old gaming PC\n\nWho it's for: anyone with a strong computer that is idle most of the day.\n\nHow to start: install PAIR on it, keep it switched on, and work from your laptop.\n\nWatch out: it uses electricity while it waits.\n\nUse case C — Private documents in a small office\n\nWho it's for: teams that do not want to send files to an online service.\n\nHow to start: test with documents that are not secret, and check in Jobs where each request ran.\n\nWatch out: pair only computers and networks that you trust.",
     "body": [
       {
         "_type": "block",
         "_key": "b1",
-        "style": "normal",
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s0",
             "marks": [],
-            "text": "여러 컴퓨터를 연결하면 AI도 더 효율적으로 실행할 수 있을까?"
+            "text": "Dates and scope"
           }
         ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2",
+            "marks": [],
+            "text": "Announced: October 13, 2026 (version 1.0.0)"
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
@@ -38311,23 +38327,13 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s2",
-            "marks": [],
-            "text": "NVIDIA가 여러 컴퓨터에 로컬 AI 추론 요청을 분배하는 Personal AI Router(PAIR) 1.0을 정식 출시했다. Windows, Linux, macOS를 지원하며, 이번 버전에는 "
-          },
-          {
-            "_type": "span",
-            "_key": "s3",
-            "marks": ["code"],
-            "text": "llama.cpp"
-          },
-          {
-            "_type": "span",
             "_key": "s4",
             "marks": [],
-            "text": "와 GGUF 모델 지원이 추가됐다."
+            "text": "Recorded by DECHIVE: October 14, 2026, 12:00 KST. Checked again on December 22, 2026"
           }
-        ]
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
@@ -38339,9 +38345,11 @@
             "_type": "span",
             "_key": "s6",
             "marks": [],
-            "text": "중요한 점은 PAIR가 여러 컴퓨터의 GPU 메모리를 합치는 기술이 아니라는 것이다. 하나의 AI 작업을 여러 컴퓨터가 공동으로 계산하는 것이 아니라, 서로 독립적인 요청을 각 컴퓨터에 나누어 처리하는 방식이다."
+            "text": "Availability: free to download for Windows, Linux and macOS. The newest version is 1.2.0"
           }
-        ]
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
@@ -38353,63 +38361,54 @@
             "_type": "span",
             "_key": "s8",
             "marks": [],
-            "text": "AI를 내 컴퓨터에서 실행한다는 것"
+            "text": "What was announced"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "bb",
+        "_key": "bc",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "sa",
-            "marks": [],
-            "text": "우리가 일반적으로 사용하는 AI 서비스는 질문을 외부 서버로 전송하고, 서버에서 처리한 결과를 다시 받아오는 방식이다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bd",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+            "marks": ["strong"],
+            "text": "PAIR"
+          },
           {
             "_type": "span",
-            "_key": "sc",
+            "_key": "sb",
             "marks": [],
-            "text": "반면 로컬 AI는 모델을 자신의 컴퓨터에 설치하고 직접 실행한다."
+            "text": " is short for Personal AI Router. It connects the computers on your home or office network, and sends each AI request to one that can answer it."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "bf",
+        "_key": "bg",
         "style": "normal",
-        "markDefs": [],
+        "markDefs": [
+          {
+            "_key": "ld",
+            "_type": "link",
+            "href": "https://github.com/NVIDIA/Personal-AI-Router/releases/tag/v1.0.0",
+            "openInNewTab": true
+          }
+        ],
         "children": [
           {
             "_type": "span",
             "_key": "se",
-            "marks": [],
-            "text": "예를 들어 집에 있는 데스크톱에 언어모델을 설치하면, 해당 컴퓨터의 GPU와 메모리를 이용해 문서를 요약하거나 코드를 생성할 수 있다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bh",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+            "marks": ["ld"],
+            "text": "Version 1.0"
+          },
           {
             "_type": "span",
-            "_key": "sg",
+            "_key": "sf",
             "marks": [],
-            "text": "그런데 여기서 문제가 하나 생긴다."
+            "text": " ended the test period. It added:"
           }
         ]
       },
@@ -38421,39 +38420,41 @@
         "children": [
           {
             "_type": "span",
+            "_key": "sh",
+            "marks": ["strong"],
+            "text": "llama.cpp"
+          },
+          {
+            "_type": "span",
             "_key": "si",
             "marks": [],
-            "text": "컴퓨터가 여러 대라면 어떨까?"
+            "text": ", a popular free program for running AI models, next to Ollama and LM Studio"
           }
-        ]
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
-        "_key": "bl",
+        "_key": "bm",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "sk",
-            "marks": [],
-            "text": "데스크톱 한 대는 AI 요청을 처리하느라 바쁘지만, 옆에 있는 다른 컴퓨터는 아무 작업도 하지 않고 있을 수 있다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bn",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+            "marks": ["strong"],
+            "text": "model downloads"
+          },
           {
             "_type": "span",
-            "_key": "sm",
+            "_key": "sl",
             "marks": [],
-            "text": "각 컴퓨터에 모델을 설치해도 AI 애플리케이션이 어느 컴퓨터로 요청을 보내야 하는지 직접 관리해야 한다면 활용하기가 번거롭다."
+            "text": " in the GGUF format from Hugging Face"
           }
-        ]
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
@@ -38463,51 +38464,48 @@
         "children": [
           {
             "_type": "span",
-            "_key": "so",
-            "marks": [],
-            "text": "NVIDIA의 PAIR는 이러한 문제를 해결하기 위한 도구다."
-          }
-        ]
+            "_key": "sn",
+            "marks": ["strong"],
+            "text": "RTX Spark"
+          },
+          { "_type": "span", "_key": "so", "marks": [], "text": " support" }
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
-        "_key": "br",
-        "style": "h2",
+        "_key": "bs",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "sq",
+            "marks": ["strong"],
+            "text": "a better text screen"
+          },
+          {
+            "_type": "span",
+            "_key": "sr",
             "marks": [],
-            "text": "PAIR는 무엇인가?"
+            "text": " for computers without a monitor"
           }
-        ]
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
-        "_key": "bt",
-        "style": "normal",
+        "_key": "bu",
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "ss",
+            "_key": "st",
             "marks": [],
-            "text": "PAIR는 Personal AI Router의 약자다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bv",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "su",
-            "marks": [],
-            "text": "이름 그대로 개인이 보유한 여러 컴퓨터 사이에서 AI 추론 요청을 전달하고 분배하는 역할을 한다."
+            "text": "Does PAIR combine the memory of two GPUs?"
           }
         ]
       },
@@ -38517,221 +38515,199 @@
         "style": "normal",
         "markDefs": [],
         "children": [
+          { "_type": "span", "_key": "sv", "marks": ["strong"], "text": "No." },
           {
             "_type": "span",
             "_key": "sw",
             "marks": [],
-            "text": "같은 로컬 네트워크에 연결된 호환 컴퓨터들을 찾아 연결하고, 각 컴퓨터에서 실행할 수 있는 모델과 작업 상태를 참고해 요청을 전달한다."
+            "text": " This is the most common misunderstanding."
           }
         ]
       },
       {
-        "_type": "block",
-        "_key": "bz",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+        "_type": "table",
+        "_key": "t13",
+        "rows": [
           {
-            "_type": "span",
-            "_key": "sy",
-            "marks": [],
-            "text": "예를 들어 세 가지 AI 작업이 동시에 실행된다고 가정해 보자."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b11",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+            "_type": "tableRow",
+            "_key": "ry",
+            "cells": ["Can PAIR…", "Answer"]
+          },
           {
-            "_type": "span",
-            "_key": "s10",
-            "marks": [],
-            "text": "각 컴퓨터에 준비된 모델에 따라 문서 요약 요청은 첫 번째 컴퓨터에서, 코드 생성 요청은 두 번째 컴퓨터에서, 정보 분석 요청은 세 번째 컴퓨터에서 처리될 수 있다. 실제 요청의 전달 대상은 실행 가능한 모델과 작업 상태 등을 바탕으로 PAIR가 자동으로 선택한다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b13",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+            "_type": "tableRow",
+            "_key": "rz",
+            "cells": ["send different requests to different computers?", "Yes"]
+          },
           {
-            "_type": "span",
-            "_key": "s12",
-            "marks": [],
-            "text": "사용자는 여러 컴퓨터의 주소를 일일이 선택하는 대신, PAIR가 제공하는 엔진별 로컬 API 엔드포인트로 요청을 보낼 수 있다."
+            "_type": "tableRow",
+            "_key": "r10",
+            "cells": ["connect Windows, Linux and Mac computers?", "Yes"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r11",
+            "cells": [
+              "join two 12 GB graphics cards to run a 24 GB model?",
+              "No"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r12",
+            "cells": ["make one answer appear faster?", "Not by itself"]
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b15",
+        "_key": "b18",
         "style": "normal",
-        "markDefs": [],
+        "markDefs": [
+          {
+            "_key": "l15",
+            "_type": "link",
+            "href": "https://docs.nvidia.com/local-ai/nvpair/architecture/",
+            "openInNewTab": true
+          }
+        ],
         "children": [
           {
             "_type": "span",
             "_key": "s14",
             "marks": [],
-            "text": "단, 요청을 처리할 컴퓨터에는 해당 요청을 실행할 수 있는 추론 엔진과 모델이 준비돼 있어야 한다. 같은 모델의 요청을 여러 장치에 분배하려면 그 모델을 각 장치에 준비해야 한다."
+            "text": "Each request goes to "
+          },
+          {
+            "_type": "span",
+            "_key": "s16",
+            "marks": ["l15"],
+            "text": "one computer that already holds the model"
+          },
+          {
+            "_type": "span",
+            "_key": "s17",
+            "marks": [],
+            "text": ". To share requests for one model between two computers, you need a copy on both."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b17",
+        "_key": "b1c",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s19",
+            "marks": [],
+            "text": "So PAIR helps when you have "
+          },
+          {
+            "_type": "span",
+            "_key": "s1a",
+            "marks": ["strong"],
+            "text": "many requests at the same time"
+          },
+          {
+            "_type": "span",
+            "_key": "s1b",
+            "marks": [],
+            "text": ", not one very large model."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1e",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s16",
+            "_key": "s1d",
             "marks": [],
-            "text": "이번 1.0 버전에서 달라진 점"
+            "text": "How do I set it up?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b19",
+        "_key": "b1g",
         "style": "normal",
         "markDefs": [],
         "children": [
-          {
-            "_type": "span",
-            "_key": "s18",
-            "marks": [],
-            "text": "PAIR가 이번에 처음 등장한 것은 아니다. 기존에는 베타 형태로 제공됐으며, 이번 발표를 통해 1.0 정식 버전으로 전환됐다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1b",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1a",
-            "marks": [],
-            "text": "주요 변화는 다음과 같다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1d",
-        "style": "h3",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1c",
-            "marks": [],
-            "text": "1. llama.cpp 지원"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1h",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1e",
-            "marks": [],
-            "text": "기존 Ollama와 LM Studio에 더해 "
-          },
           {
             "_type": "span",
             "_key": "s1f",
-            "marks": ["code"],
-            "text": "llama.cpp"
-          },
-          {
-            "_type": "span",
-            "_key": "s1g",
             "marks": [],
-            "text": "를 직접 설치하고 관리할 수 있도록 지원 범위가 확대됐다."
+            "text": "Install PAIR on each computer."
           }
-        ]
+        ],
+        "listItem": "number",
+        "level": 1
       },
       {
         "_type": "block",
-        "_key": "b1j",
+        "_key": "b1i",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1i",
+            "_key": "s1h",
             "marks": [],
-            "text": "llama.cpp는 다양한 하드웨어에서 언어모델을 실행할 수 있도록 개발된 오픈소스 추론 엔진이다."
+            "text": "Add an engine, such as Ollama or llama.cpp, and download a model."
           }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1l",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1k",
-            "marks": [],
-            "text": "개발자는 호환되는 GGUF 형식의 모델을 내려받아 로컬 환경에서 실행할 수 있다."
-          }
-        ]
+        ],
+        "listItem": "number",
+        "level": 1
       },
       {
         "_type": "block",
         "_key": "b1n",
         "style": "normal",
-        "markDefs": [],
+        "markDefs": [
+          {
+            "_key": "l1k",
+            "_type": "link",
+            "href": "https://docs.nvidia.com/local-ai/nvpair/getting-started/",
+            "openInNewTab": true
+          }
+        ],
         "children": [
           {
             "_type": "span",
-            "_key": "s1m",
+            "_key": "s1j",
             "marks": [],
-            "text": "다만 GGUF 형식이라고 해서 모든 모델이 모든 컴퓨터에서 실행되는 것은 아니다. 모델 크기와 사용 가능한 메모리, 하드웨어 지원 여부를 확인해야 한다."
-          }
-        ]
+            "text": "Pair the computers with the "
+          },
+          {
+            "_type": "span",
+            "_key": "s1l",
+            "marks": ["l1k"],
+            "text": "six-digit PIN"
+          },
+          { "_type": "span", "_key": "s1m", "marks": [], "text": "." }
+        ],
+        "listItem": "number",
+        "level": 1
       },
       {
         "_type": "block",
         "_key": "b1p",
-        "style": "h3",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s1o",
             "marks": [],
-            "text": "2. 서로 다른 운영체제 연결"
+            "text": "Copy the local address from PAIR into your AI app."
           }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1r",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1q",
-            "marks": [],
-            "text": "PAIR는 Windows, Linux, macOS 환경을 지원한다."
-          }
-        ]
+        ],
+        "listItem": "number",
+        "level": 1
       },
       {
         "_type": "block",
@@ -38739,139 +38715,126 @@
         "style": "normal",
         "markDefs": [],
         "children": [
+          { "_type": "span", "_key": "s1q", "marks": [], "text": "Open " },
+          {
+            "_type": "span",
+            "_key": "s1r",
+            "marks": ["strong"],
+            "text": "Jobs"
+          },
           {
             "_type": "span",
             "_key": "s1s",
             "marks": [],
-            "text": "따라서 모든 컴퓨터를 동일한 운영체제로 구성할 필요는 없다."
+            "text": " to see which computer did the work."
           }
-        ]
+        ],
+        "listItem": "number",
+        "level": 1
       },
       {
         "_type": "block",
         "_key": "b1v",
-        "style": "normal",
+        "style": "h2",
         "markDefs": [],
         "children": [
-          {
-            "_type": "span",
-            "_key": "s1u",
-            "marks": [],
-            "text": "다만 운영체제가 지원된다는 사실과 각 컴퓨터의 GPU가 특정 모델을 원활하게 실행할 수 있다는 사실은 구분해야 한다."
-          }
+          { "_type": "span", "_key": "s1u", "marks": [], "text": "Is it free?" }
         ]
       },
       {
         "_type": "block",
         "_key": "b1x",
-        "style": "h3",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s1w",
             "marks": [],
-            "text": "3. 로컬 AI 애플리케이션 연결"
+            "text": "The program is free and open source, under the Apache 2.0 licence. You still pay for the computers and the electricity. Each AI model also has its own licence."
           }
         ]
       },
       {
         "_type": "block",
         "_key": "b1z",
-        "style": "normal",
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s1y",
             "marks": [],
-            "text": "PAIR는 호환 API를 통해 로컬 AI 애플리케이션이 추론 요청을 전달할 수 있도록 한다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b21",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s20",
-            "marks": [],
-            "text": "앱이 여러 추론 서버를 개별적으로 관리하는 대신 PAIR를 요청 전달 지점으로 사용할 수 있다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b23",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s22",
-            "marks": [],
-            "text": "단, API 형식이 호환된다고 해서 모든 앱에서 추가 설정 없이 작동하는 것은 아니다."
+            "text": "What has changed since then?"
           }
         ]
       },
       {
         "_type": "block",
         "_key": "b25",
-        "style": "h3",
-        "markDefs": [],
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l22",
+            "_type": "link",
+            "href": "https://github.com/NVIDIA/Personal-AI-Router/releases/tag/v1.1.1",
+            "openInNewTab": true
+          }
+        ],
         "children": [
+          {
+            "_type": "span",
+            "_key": "s20",
+            "marks": ["strong"],
+            "text": "1.1.1 (November 30):"
+          },
+          { "_type": "span", "_key": "s21", "marks": [], "text": " added " },
+          { "_type": "span", "_key": "s23", "marks": ["l22"], "text": "vLLM" },
           {
             "_type": "span",
             "_key": "s24",
             "marks": [],
-            "text": "4. 터미널 및 장치 관리 기능"
+            "text": ", a fast engine, for Linux with NVIDIA GPUs and for Apple Silicon Macs. It also added downloads from ModelScope."
           }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b27",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s26",
-            "marks": [],
-            "text": "화면이 없는 컴퓨터에서도 관리할 수 있도록 터미널 환경이 개선됐다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b29",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s28",
-            "marks": [],
-            "text": "장치 연결 상태와 모델, 추론 작업 등을 확인하는 데 활용할 수 있다."
-          }
-        ]
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
         "_key": "b2b",
-        "style": "h2",
-        "markDefs": [],
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l28",
+            "_type": "link",
+            "href": "https://github.com/NVIDIA/Personal-AI-Router/releases/tag/v1.2.0",
+            "openInNewTab": true
+          }
+        ],
         "children": [
+          {
+            "_type": "span",
+            "_key": "s26",
+            "marks": ["strong"],
+            "text": "1.2.0 (December 17):"
+          },
+          { "_type": "span", "_key": "s27", "marks": [], "text": " added " },
+          {
+            "_type": "span",
+            "_key": "s29",
+            "marks": ["l28"],
+            "text": "engine updates inside the app"
+          },
           {
             "_type": "span",
             "_key": "s2a",
             "marks": [],
-            "text": "컴퓨터 두 대를 연결하면 GPU 성능도 두 배가 될까?"
+            "text": ". Pairing now stops after three wrong PINs. It also closed a gap that could accidentally open an engine to the local network."
           }
-        ]
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
@@ -38883,21 +38846,21 @@
             "_type": "span",
             "_key": "s2c",
             "marks": [],
-            "text": "여기서 가장 중요한 오해를 바로잡아야 한다."
+            "text": "If you use an older version, that last repair is a good reason to update."
           }
         ]
       },
       {
         "_type": "block",
         "_key": "b2f",
-        "style": "normal",
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s2e",
             "marks": [],
-            "text": "PAIR는 GPU 메모리를 합치는 프로그램이 아니다."
+            "text": "What the official sources don't say"
           }
         ]
       },
@@ -38911,9 +38874,11 @@
             "_type": "span",
             "_key": "s2g",
             "marks": [],
-            "text": "예를 들어 VRAM이 12GB인 컴퓨터 두 대가 있다고 가정해 보자."
+            "text": "How much time PAIR saves in a normal home. That depends on your computers, models and network."
           }
-        ]
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
@@ -38925,22 +38890,21 @@
             "_type": "span",
             "_key": "s2i",
             "marks": [],
-            "text": "두 컴퓨터를 PAIR로 연결했다고 해서 24GB VRAM이 필요한 하나의 모델을 실행할 수 있게 되는 것은 아니다."
+            "text": "That your data is safe in every case. PAIR keeps its own requests on your network, but an app connected to it may still send data elsewhere."
           }
-        ]
-      },
+        ],
+        "listItem": "bullet",
+        "level": 1
+      }
+    ],
+    "changes": [
       {
         "_type": "block",
         "_key": "b2l",
-        "style": "normal",
+        "style": "h2",
         "markDefs": [],
         "children": [
-          {
-            "_type": "span",
-            "_key": "s2k",
-            "marks": [],
-            "text": "PAIR가 수행하는 것은 요청 단위의 분산 처리다."
-          }
+          { "_type": "span", "_key": "s2k", "marks": [], "text": "Before" }
         ]
       },
       {
@@ -38953,27 +38917,18 @@
             "_type": "span",
             "_key": "s2m",
             "marks": [],
-            "text": "여러 PC 연결: 지원"
+            "text": "If you had three computers, you had to install the models, remember three addresses and choose one by hand."
           }
-        ],
-        "listItem": "bullet",
-        "level": 1
+        ]
       },
       {
         "_type": "block",
         "_key": "b2p",
-        "style": "normal",
+        "style": "h2",
         "markDefs": [],
         "children": [
-          {
-            "_type": "span",
-            "_key": "s2o",
-            "marks": [],
-            "text": "여러 독립 요청 분배: 지원"
-          }
-        ],
-        "listItem": "bullet",
-        "level": 1
+          { "_type": "span", "_key": "s2o", "marks": [], "text": "Now" }
+        ]
       },
       {
         "_type": "block",
@@ -38985,27 +38940,23 @@
             "_type": "span",
             "_key": "s2q",
             "marks": [],
-            "text": "로컬 모델 실행 관리: 지원"
+            "text": "Your app uses one local address for each engine. PAIR finds a computer that has the model and passes the request on."
           }
-        ],
-        "listItem": "bullet",
-        "level": 1
+        ]
       },
       {
         "_type": "block",
         "_key": "b2t",
-        "style": "normal",
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s2s",
             "marks": [],
-            "text": "GPU 메모리 합치기: 지원하지 않음"
+            "text": "What it means — DECHIVE's read"
           }
-        ],
-        "listItem": "bullet",
-        "level": 1
+        ]
       },
       {
         "_type": "block",
@@ -39017,11 +38968,9 @@
             "_type": "span",
             "_key": "s2u",
             "marks": [],
-            "text": "하나의 모델을 여러 PC에 분할 실행: 지원하지 않음"
+            "text": "PAIR does not make an AI model smarter. It makes unused computers useful."
           }
-        ],
-        "listItem": "bullet",
-        "level": 1
+        ]
       },
       {
         "_type": "block",
@@ -39033,23 +38982,23 @@
             "_type": "span",
             "_key": "s2w",
             "marks": [],
-            "text": "모든 작업의 속도 향상 보장: 보장하지 않음"
+            "text": "Three connected computers are not three times faster. Count finished requests, not connected machines."
           }
-        ],
-        "listItem": "bullet",
-        "level": 1
-      },
+        ]
+      }
+    ],
+    "possibilities": [
       {
         "_type": "block",
         "_key": "b2z",
-        "style": "normal",
+        "style": "h3",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s2y",
             "marks": [],
-            "text": "이 차이는 실제 사용 환경에서 중요하다."
+            "text": "Use case A — Several AI agents at once"
           }
         ]
       },
@@ -39063,21 +39012,21 @@
             "_type": "span",
             "_key": "s30",
             "marks": [],
-            "text": "AI 요청이 동시에 여러 개 발생하는 환경에서는 유용할 수 있지만, 하나의 거대한 모델을 실행하려는 목적이라면 다른 기술이 필요하다."
+            "text": "Who it's for: people who run agents that write, search and check at the same time."
           }
         ]
       },
       {
         "_type": "block",
         "_key": "b33",
-        "style": "h2",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s32",
             "marks": [],
-            "text": "무료로 사용할 수 있을까?"
+            "text": "How to start: put the same model on two computers, then send several requests together."
           }
         ]
       },
@@ -39091,21 +39040,21 @@
             "_type": "span",
             "_key": "s34",
             "marks": [],
-            "text": "PAIR 프로그램 자체는 무료 오픈소스로 제공되며 Apache License 2.0이 적용된다."
+            "text": "Watch out: if every agent needs a different large model, you may gain very little."
           }
         ]
       },
       {
         "_type": "block",
         "_key": "b37",
-        "style": "normal",
+        "style": "h3",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s36",
             "marks": [],
-            "text": "별도의 PAIR 월 구독 요금은 없다."
+            "text": "Use case B — Using an old gaming PC"
           }
         ]
       },
@@ -39119,7 +39068,7 @@
             "_type": "span",
             "_key": "s38",
             "marks": [],
-            "text": "하지만 로컬 AI를 실행하려면 컴퓨터, GPU, 전력, 저장 공간이 필요하다. 사용하려는 AI 모델의 라이선스도 별도로 확인해야 한다."
+            "text": "Who it's for: anyone with a strong computer that is idle most of the day."
           }
         ]
       },
@@ -39133,35 +39082,35 @@
             "_type": "span",
             "_key": "s3a",
             "marks": [],
-            "text": "따라서 PAIR가 무료라는 것과 로컬 AI 운영 비용이 전혀 들지 않는다는 것은 다른 의미다."
+            "text": "How to start: install PAIR on it, keep it switched on, and work from your laptop."
           }
         ]
       },
       {
         "_type": "block",
         "_key": "b3d",
-        "style": "h2",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s3c",
             "marks": [],
-            "text": "실제로 어떻게 사용할 수 있을까?"
+            "text": "Watch out: it uses electricity while it waits."
           }
         ]
       },
       {
         "_type": "block",
         "_key": "b3f",
-        "style": "normal",
+        "style": "h3",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s3e",
             "marks": [],
-            "text": "가장 이해하기 쉬운 예시는 여러 AI 에이전트를 동시에 운영하는 환경이다."
+            "text": "Use case C — Private documents in a small office"
           }
         ]
       },
@@ -39175,21 +39124,7 @@
             "_type": "span",
             "_key": "s3g",
             "marks": [],
-            "text": "예를 들어 한 에이전트는 문서를 분석하고, 다른 에이전트는 코드를 작성하며, 또 다른 에이전트는 로컬 지식 저장소에서 정보를 검색한다고 가정해 보자."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3j",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3i",
-            "marks": [],
-            "text": "이 작업들이 서로 독립적인 추론 요청을 발생시킨다면 PAIR를 이용해 여러 컴퓨터로 분배하는 구조를 만들 수 있다."
+            "text": "Who it's for: teams that do not want to send files to an online service."
           }
         ]
       },
@@ -39201,9 +39136,21 @@
         "children": [
           {
             "_type": "span",
+            "_key": "s3i",
+            "marks": [],
+            "text": "How to start: test with documents that are not secret, and check in "
+          },
+          {
+            "_type": "span",
+            "_key": "s3j",
+            "marks": ["strong"],
+            "text": "Jobs"
+          },
+          {
+            "_type": "span",
             "_key": "s3k",
             "marks": [],
-            "text": "실제로 시험하려면 NVIDIA 공식 사이트에서 운영체제에 맞는 PAIR를 설치하고, Ollama·LM Studio·llama.cpp 중 호환되는 추론 엔진과 모델을 준비한다."
+            "text": " where each request ran."
           }
         ]
       },
@@ -39217,564 +39164,13 @@
             "_type": "span",
             "_key": "s3m",
             "marks": [],
-            "text": "이후 같은 신뢰할 수 있는 네트워크에 연결된 다른 컴퓨터에 PAIR를 설치하고, PIN을 통해 장치를 연결한다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3p",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3o",
-            "marks": [],
-            "text": "마지막으로 애플리케이션을 실행하는 컴퓨터에서도 PAIR를 실행한 뒤, Endpoints 화면에서 엔진별 로컬 API 주소를 확인하고 애플리케이션에 연결하면 된다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3r",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3q",
-            "marks": [],
-            "text": "여기서 중요한 검증은 단순히 컴퓨터가 연결됐는지 확인하는 것이 아니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3t",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3s",
-            "marks": [],
-            "text": "각 요청이 실제로 어느 컴퓨터에서 처리됐는지, 처리 시간은 얼마나 걸렸는지, 오류가 발생했을 때 어떻게 복구되는지까지 확인해야 한다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3v",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3u",
-            "marks": [],
-            "text": "보안과 개인정보는 어떻게 될까?"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3x",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3w",
-            "marks": [],
-            "text": "로컬 AI의 장점 중 하나는 외부 클라우드 모델을 호출하지 않고도 작업을 수행하도록 구성할 수 있다는 점이다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3z",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3y",
-            "marks": [],
-            "text": "그러나 PAIR를 설치했다고 해서 모든 데이터가 자동으로 안전해지는 것은 아니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b41",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s40",
-            "marks": [],
-            "text": "컴퓨터 사이의 연결은 신뢰할 수 있는 로컬 네트워크에서 구성해야 한다. AI 애플리케이션이 별도의 외부 API를 호출한다면 해당 데이터 흐름도 확인해야 한다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b43",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s42",
-            "marks": [],
-            "text": "특히 개인정보나 내부 문서를 처리하는 환경에서는 모델의 실행 위치와 네트워크 접근 권한을 점검해야 한다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b45",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s44",
-            "marks": [],
-            "text": "DECHIVE의 관점 — AI 인프라의 확장은 무엇으로 검증할까?"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b47",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s46",
-            "marks": [],
-            "text": "이번 발표는 새로운 AI 모델의 성능을 높인 업데이트가 아니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b49",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s48",
-            "marks": [],
-            "text": "이미 보유한 여러 컴퓨터를 로컬 AI 실행 환경으로 활용할 수 있도록 운영 방식을 개선한 업데이트다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4b",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4a",
-            "marks": [],
-            "text": "여러 컴퓨터를 연결하면 사용할 수 있는 자원이 늘어나는 것은 사실이다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4d",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4c",
-            "marks": [],
-            "text": "하지만 그것이 반드시 더 빠른 응답이나 더 큰 모델의 실행으로 이어지는 것은 아니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4f",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4e",
-            "marks": [],
-            "text": "컴퓨터가 세 대라고 해서 성능이 세 배가 되는 것도 아니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4h",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4g",
-            "marks": [],
-            "text": "실제 효과는 요청의 수, 각 장치의 처리 성능, 모델의 크기, 네트워크 상태, 작업 분배 방식에 따라 달라진다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4j",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4i",
-            "marks": [],
-            "text": "연결할 수 있다는 것과 효율적으로 사용할 수 있다는 것은 다른 문제다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4l",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4k",
-            "marks": [],
-            "text": "PAIR의 가치를 판단하려면 연결된 장치의 숫자보다 실제 요청이 어떻게 처리됐는지를 확인해야 한다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4n",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          { "_type": "span", "_key": "s4m", "marks": [], "text": "공식 자료" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4q",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l4o",
-            "_type": "link",
-            "href": "https://www.nvidia.com/en-us/ai-on-rtx/personal-ai-router/",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4p",
-            "marks": ["l4o"],
-            "text": "NVIDIA Personal AI Router 공식 페이지"
-          }
-        ],
-        "listItem": "bullet",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b4t",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l4r",
-            "_type": "link",
-            "href": "https://github.com/NVIDIA/Personal-AI-Router/releases/tag/v1.0.0",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4s",
-            "marks": ["l4r"],
-            "text": "PAIR 1.0.0 공식 릴리스"
-          }
-        ],
-        "listItem": "bullet",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b4w",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l4u",
-            "_type": "link",
-            "href": "https://docs.nvidia.com/local-ai/nvpair/getting-started/",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4v",
-            "marks": ["l4u"],
-            "text": "NVIDIA PAIR 시작 가이드"
-          }
-        ],
-        "listItem": "bullet",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b4z",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l4x",
-            "_type": "link",
-            "href": "https://docs.nvidia.com/local-ai/nvpair/architecture/",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4y",
-            "marks": ["l4x"],
-            "text": "NVIDIA PAIR 아키텍처 문서"
-          }
-        ],
-        "listItem": "bullet",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b51",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s50",
-            "marks": [],
-            "text": "이번 업데이트의 핵심"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b53",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s52",
-            "marks": [],
-            "text": "NVIDIA PAIR 1.0은 AI 모델 자체를 더 똑똑하게 만드는 기술이 아니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b55",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s54",
-            "marks": [],
-            "text": "여러 컴퓨터에 흩어진 로컬 AI 실행 자원을 보다 편리하게 활용하도록 만드는 기술이다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b57",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s56",
-            "marks": [],
-            "text": "기존에는 사용자가 직접 여러 컴퓨터의 모델과 API 주소를 관리해야 했다면, PAIR는 그 사이에서 요청을 전달하고 분배하는 역할을 맡는다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b5b",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s58",
-            "marks": [],
-            "text": "NVIDIA의 공식 릴리스 노트에서도 이번 1.0 버전의 주요 변화로 "
-          },
-          {
-            "_type": "span",
-            "_key": "s59",
-            "marks": ["code"],
-            "text": "llama.cpp"
-          },
-          {
-            "_type": "span",
-            "_key": "s5a",
-            "marks": [],
-            "text": ", GGUF 모델 다운로드, RTX Spark 지원을 명시하고 있다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b5d",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s5c",
-            "marks": [],
-            "text": "하지만 가장 중요한 검증 기준은 여전히 같다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b5f",
-        "style": "blockquote",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s5e",
-            "marks": [],
-            "text": "“컴퓨터를 여러 대 연결했는가?”가 아니라 “실제로 AI 작업을 더 효율적으로 처리했는가?”"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b5h",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s5g",
-            "marks": [],
-            "text": "이것이 오늘 DECHIVE AI Update에 남길 결론이다."
-          }
-        ]
-      }
-    ],
-    "changes": [
-      {
-        "_type": "block",
-        "_key": "b5j",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s5i",
-            "marks": [],
-            "text": "기존에는 사용자가 여러 컴퓨터의 모델과 API 주소를 개별적으로 관리했다면, PAIR는 엔진별 로컬 API 주소를 통해 호환 장치로 독립적인 추론 요청을 전달한다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b5l",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s5k",
-            "marks": [],
-            "text": "1.0에서는 기존 Ollama·LM Studio에 더해 llama.cpp 설치·관리와 호환 GGUF 모델 다운로드를 지원한다. RTX Spark 지원과 터미널 관리 화면도 개선됐다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b5n",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s5m",
-            "marks": [],
-            "text": "GPU 메모리를 합치거나 하나의 모델을 여러 PC에 분할 실행하는 기능은 아니다. 동시에 발생하는 독립 요청을 분배하는 데 의미가 있으며, 모든 작업의 속도 향상을 보장하지 않는다."
-          }
-        ]
-      }
-    ],
-    "possibilities": [
-      {
-        "_type": "block",
-        "_key": "b5p",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s5o",
-            "marks": [],
-            "text": "문서 요약·코드 생성·정보 분석처럼 독립적인 추론 요청을 발생시키는 로컬 AI 앱이나 에이전트를 여러 컴퓨터의 자원으로 운영할 수 있다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b5r",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s5q",
-            "marks": [],
-            "text": "신뢰할 수 있는 로컬 네트워크에서 장치를 PIN으로 연결하고, 요청을 처리할 장치에 호환 엔진과 모델을 준비한다. 같은 모델의 요청을 분배하려면 여러 장치에 그 모델을 준비해야 한다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b5t",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s5s",
-            "marks": [],
-            "text": "애플리케이션을 실행하는 컴퓨터의 PAIR Endpoints 화면에서 해당 엔진의 주소를 복사해 연결한다. Jobs 화면에서 실제 실행 장치를 확인하고, 처리 시간과 오류 복구까지 검증한다."
+            "text": "Watch out: pair only computers and networks that you trust."
           }
         ]
       }
     ],
     "officialLink": "https://github.com/NVIDIA/Personal-AI-Router/releases/tag/v1.0.0",
-    "officialLinkLabel": "NVIDIA PAIR 1.0.0 공식 릴리스"
+    "officialLinkLabel": "NVIDIA PAIR 1.0.0 release notes"
   },
   {
     "_id": "ai-update-meta-muse-wonder-active-memory-focus",
