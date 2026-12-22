@@ -65574,32 +65574,31 @@
   },
   {
     "_id": "knowledge-how-ai-music-generation-works",
-    "title": "AI는 어떻게 음악을 만들까 — AI 음악 생성의 원리와 한계",
-    "summary": "AI 음악 생성은 소리를 압축한 토큰의 다음 선택을 반복해 음악을 만드는 기술입니다. 텍스트·멜로디·리믹스 조건이 작동하는 방식, 프롬프트의 한계, 결과와 권리를 점검하는 기준을 살펴봅니다.",
+    "title": "How does AI make music — and can you use the song?",
+    "summary": "You type \"slow jazz, soft piano\" and get a song. Learn how AI builds music bit by bit, why the words sometimes sound strange, and what to check before you put an AI song in your video.",
     "slug": "how-ai-music-generation-works",
     "publishedAt": "2026-12-08T11:17:51.016Z",
-    "updatedAt": "2026-12-08T11:17:51Z",
+    "updatedAt": "2026-12-22T00:00:00Z",
     "category": "How AI Works",
     "categorySlug": "how-ai-works",
     "layer": "topics",
     "tags": ["generation"],
     "keywords": [
-      "AI 음악 생성",
-      "생성형 AI",
-      "오디오 토큰",
-      "음악 생성 모델",
-      "텍스트 투 뮤직",
-      "리믹스",
-      "트랜스포머",
-      "저작권"
+      "how does AI make music",
+      "AI music generator",
+      "AI song copyright",
+      "Suno commercial use",
+      "text to music",
+      "can I use AI music on YouTube",
+      "audio tokens"
     ],
     "thumbnail": {
       "_type": "image",
-      "alt": "어두운 남색 서재의 오른쪽 책상 위에 아날로그 신시사이저와 파형이 그려진 투명 패널, 황동 조명이 놓인 장면",
-      "caption": "음악 생성 모델은 소리의 질감과 시간의 흐름을 함께 다뤄야 합니다. · DECHIVE",
+      "alt": "A small synthesizer with coloured cables, an open music book and three glass blocks with sound waves on a dark desk",
+      "caption": "The keys play themselves. The choice is still yours. · DECHIVE",
       "asset": {
-        "_id": "8bbc418f4d8431a9154ef07da3213ebf765e682c-1672x941",
-        "url": "/media/8bbc418f4d8431a9154ef07da3213ebf765e682c-1672x941",
+        "_id": "6cef7f1e8c395e38324c2f6c365d5bd763d7ff05-1672x941",
+        "url": "/media/6cef7f1e8c395e38324c2f6c365d5bd763d7ff05-1672x941",
         "metadata": {
           "dimensions": {
             "width": 1672,
@@ -65609,168 +65608,202 @@
         }
       }
     },
-    "bodyText": "“비 오는 밤의 느린 재즈, 부드러운 피아노와 브러시 드럼”처럼 설명을 넣으면 몇 초 뒤 음악이 나옵니다. 얼핏 보면 AI가 악보를 읽고 연주한 것 같지만, 현대의 많은 음악 생성 시스템은 더 직접적으로 다음에 올 소리의 작은 단위가 무엇일지 예측합니다. 그 예측을 아주 많이 이어 붙여 한 구절, 한 곡의 오디오로 만듭니다.\n\n이 글은 특정 서비스의 내부 모델을 단정하지 않습니다. 제품마다 데이터, 음성 처리, 편집 기능, 안전 정책은 다릅니다. 대신 공개된 연구 모델을 기준으로 텍스트·멜로디·기존 오디오 같은 조건이 어떻게 음악으로 이어지는지, 결과를 어디까지 믿고 어떻게 확인할지 설명합니다.\n\n먼저, AI가 만드는 것은 무엇일까?\n\n음악 생성에는 크게 두 경로가 있습니다. 기호 음악 생성은 MIDI나 피아노 롤처럼 음의 높이, 길이, 세기, 악기 정보를 다룹니다. 편집하기 쉽고 악보·연주 제어에 잘 맞지만, 가창의 발음이나 악기의 미세한 질감까지는 담기 어렵습니다. OpenAI의 Jukebox 설명도 기호 방식이 사람 목소리와 섬세한 음색·다이내믹을 충분히 포착하지 못한다고 구분합니다.[1]\n\n반면 오디오 생성은 최종적으로 들리는 파형을 목표로 합니다. 그래서 보컬, 잔향, 드럼의 질감처럼 악보 밖의 요소도 만들 수 있습니다. 다만 파형을 그대로 한 점씩 생성하기에는 순서가 너무 깁니다. CD 품질 4분 음악에는 1천만 개가 넘는 시간 단계가 있을 수 있습니다.[1] 이 길이 때문에 실제 서비스와 연구 모델은 보통 파형을 더 짧은 표현으로 압축해 다룹니다.\n\n이 둘은 경쟁 관계만은 아닙니다. 어떤 도구는 MIDI로 구조를 잡고 오디오로 소리를 입히며, 어떤 도구는 텍스트만 받거나 멜로디·참조 오디오도 함께 받습니다. 따라서 “AI 음악”이라는 한 단어보다 무슨 입력을 받아 어떤 표현을 생성하는가를 먼저 묻는 편이 정확합니다.\n\n음악은 파형을 쓰지 않는다\n\n오디오 토큰(token)은 긴 파형을 압축기가 바꿔 놓은 작은 이산 선택 단위입니다. 여기서 토큰은 단어나 음표와 꼭 일치하지 않습니다. 짧은 시간 구간의 소리 특성을 표현하는 부호에 가깝습니다. AudioCraft의 MusicGen 공개 문서는 32kHz EnCodec 토크나이저에서 얻은 여러 코드북의 토큰 위에서 단일 단계 자기회귀 Transformer를 학습한다고 설명합니다.[2]\n\n흐름을 네 단계로 나누면 이해하기 쉽습니다.\n\n입력 조건을 준비합니다. 텍스트 프롬프트, 멜로디의 윤곽, 이어 만들 기존 구간, 가사 등이 될 수 있습니다.\n\n생성 모델은 지금까지 나온 오디오 토큰과 조건을 보고 다음 토큰의 후보 확률을 계산합니다.\n\n선택한 토큰을 다시 입력에 더하고 이 과정을 반복합니다. 같은 조건에서도 무작위성 설정에 따라 다른 결과가 나올 수 있습니다.\n\n오디오 디코더가 토큰열을 파형으로 복원하면 스피커에서 들을 수 있는 파일이 됩니다.\n\nMusicGen 논문은 텍스트 설명이나 멜로디 특징을 조건으로 고품질 단·스테레오 음악을 생성하는 방식을 제시합니다.[3] MusicLM 논문도 텍스트와 멜로디를 함께 조건으로 둘 수 있으며, 허밍·휘파람 멜로디를 텍스트로 지정한 스타일에 맞게 바꾸는 예를 보였습니다.[4] 즉 프롬프트는 완성된 음악을 명령문처럼 전달하는 것이 아니라, 매 순간의 다음 소리 예측을 한 방향으로 기울이는 조건입니다.\n\n압축은 왜 필요할까?\n\n압축은 계산량만 줄이는 장치가 아닙니다. 모델이 아주 짧은 진동 하나하나보다 리듬, 음색, 멜로디 같은 반복 패턴을 다루게 해 줍니다. Jukebox도 원시 오디오를 더 낮은 차원의 압축 공간으로 옮긴 뒤 그 공간에서 생성하고, 다시 원시 오디오로 되돌리는 접근을 설명합니다.[1]\n\n대신 손실도 있습니다. 압축기가 놓친 미세한 정보는 복원 단계에서 완전히 되찾을 수 없고, 토큰을 길게 이어 갈수록 전반부의 의도와 후반부의 구조를 함께 지키기 어렵습니다. 좋은 소리가 난다는 것과 한 곡의 구성·가사·전개가 정확하다는 것은 별개의 평가 항목입니다.\n\n학습과 생성은 어떻게 다를까?\n\n학습 단계에서 모델은 음악과 그 음악을 설명하는 정보의 반복 패턴을 통계적으로 익힙니다. 예컨대 공개된 MusicGen 문서는 라이선스된 음악 2만 시간과 그 출처를 명시하고 있습니다.[2] 그러나 이것이 모든 음악 생성 제품의 학습 자료를 뜻하지는 않습니다. 서비스마다 공개 범위와 데이터 계약이 다르므로, 특정 제품을 평가할 때는 해당 제품의 모델 카드·정책·약관을 따로 확인해야 합니다.\n\n생성 단계에서는 학습 자료를 검색해 한 곡을 꺼내 재생하는 것이 기본 원리가 아닙니다. 이미 학습된 매개변수를 이용해 조건에 맞는 다음 토큰 분포를 계산하고, 거기서 순서대로 선택합니다. 그렇다고 결과가 기존 음악과 충분히 다르다는 보장은 자동으로 생기지 않습니다. 프롬프트가 특정 곡·가수·보컬을 지나치게 가리키거나, 결과가 알아볼 수 있는 표현을 닮았다면 사용자가 듣고 비교해 위험을 판단해야 합니다.\n\n리믹스는 ‘새로 생성’과 무엇이 다를까?\n\n리믹스는 기존 음악이나 그 일부를 출발점으로 사용한다는 점에서 텍스트만으로 새 곡을 만드는 일과 다릅니다. 실제 기능도 하나가 아닙니다. 2026년 12월 Suno의 공식 공지는 공개 도메인 계절 음악 40곡 이상을 모아, 스타일을 바꾸는 Cover, 가사 다시 쓰기, Mashup, 연장·교체·자르기·편집·역재생·샘플링 같은 작업을 제시했습니다.[5]\n\n이 예시는 “리믹스”가 곡 전체를 다시 예측하는 기능만 뜻하지 않는다는 것을 보여 줍니다. 어떤 작업은 기존 구간을 조건으로 뒤를 이어 만들고, 어떤 작업은 한 조각을 새 트랙의 재료로 쓰며, 어떤 작업은 가사나 편곡만 바꿉니다. Suno의 해당 FAQ도 멜로디가 공개 도메인이어도 특정 녹음물은 저작권 보호를 받을 수 있다고 구분합니다.[6]\n\n그러므로 기존 음악을 다루는 도구에서 “AI가 만들었다”는 말만으로 사용 가능 여부를 판단하면 안 됩니다. 원곡·녹음물·가사·업로드 권한·플랫폼의 상업 이용 조건은 각각 확인할 대상입니다.\n\n프롬프트는 얼마나 정확히 통제할까?\n\n프롬프트는 장르, 분위기, 악기, 빠르기, 곡의 구간처럼 결과의 공간을 좁히는 데 도움이 됩니다. 하지만 자연어 한 문장이 편곡의 모든 세부를 결정하지는 않습니다. 모델은 확률 분포에서 토큰을 골라 가므로, 같은 요청도 여러 버전에서 다른 훅·보컬·전개를 낼 수 있습니다. 이는 결함만이 아니라 생성 방식의 성질입니다.\n\n특히 가사는 어려운 조건입니다. 가사는 시간축 위의 발음과 맞춰야 하고, 반복·애드리브·빠른 랩처럼 실제 노래가 글과 다르게 진행될 수 있습니다. Jukebox 연구진은 학습 자료의 가사와 특정 오디오 구간을 정확히 맞추기 어려웠고, 단순한 정렬 방식은 빠른 가사가 있는 장르에서 실패했다고 보고했습니다.[1]\n\n이 때문에 좋은 요청은 형용사를 많이 붙인 문장보다 확인 가능한 제약을 담습니다. 예를 들어 “따뜻한 곡”보다 “90BPM 안팎, 브러시 드럼, 8마디 피아노 도입 뒤 보컬 없이 16마디”가 검토 기준을 만들기 쉽습니다. 다만 도구가 그 제약을 보장하는지와 실제 결과가 맞는지는 별개입니다.\n\n결과를 검증하는 다섯 가지 질문\n\n생성 결과를 들을 때는 멋있는 첫인상보다 아래 질문을 분리해 확인하는 편이 좋습니다.\n\n요청한 길이, 악기, 분위기, 구간 전환이 실제로 들리는가?\n\n후렴·리듬·화성의 반복과 전환이 자연스럽게 이어지는가?\n\n가사가 있다면 발음과 박자가 알아들을 수 있게 맞는가?\n\n특정 기존 곡, 가수, 녹음물을 연상시키는 대목이 있는가? 있다면 공개·배포 전에 피하거나 검토할 수 있는가?\n\n입력으로 쓴 오디오·가사·멜로디와 출력물에 대해 필요한 권리와 플랫폼 조건을 기록했는가?\n\n네 번째와 다섯 번째는 자동 채점으로 끝나지 않습니다. 미국 저작권청은 생성형 AI 출력물의 보호 가능성은 인간이 충분한 표현 요소를 결정했는지에 따라 사례별로 보며, 단순한 프롬프트만으로는 충분하지 않다고 설명합니다.[7] 이는 미국의 저작권성에 관한 안내이며, 국가·계약·플랫폼 정책마다 적용이 달라질 수 있으므로 개별 공개·상업 이용의 법률 판단을 대신하지는 않습니다.\n\n핵심은 ‘자동 작곡가’보다 예측기다\n\nAI 음악 생성은 음악을 이해하는 사람처럼 머릿속에서 곡을 완성한 뒤 연주하는 과정이라기보다, 조건과 앞선 맥락에 맞는 다음 소리 단위를 빠르게 이어 가는 과정에 가깝습니다. 오디오 토큰과 디코더 덕분에 음색과 보컬까지 다룰 수 있지만, 그만큼 긴 시간의 구조, 가사 정렬, 세밀한 통제, 유사성과 권리 판단은 여전히 사람이 확인해야 할 영역으로 남습니다.\n\n도구를 잘 쓰는 출발점은 “한 번에 완벽한 곡”을 기대하는 대신, 무엇을 조건으로 주었는지, 어떤 구간을 바꾸는지, 무엇을 듣고 통과시킬지를 분명히 정하는 것입니다. 그 기준이 있어야 생성은 우연히 나온 오디오가 아니라 반복해서 다듬을 수 있는 작업 재료가 됩니다.\n\n확인한 자료\n\nOpenAI, Jukebox\n\nMeta AudioCraft, MusicGen\n\nCopet et al., Simple and Controllable Music Generation\n\nAgostinelli et al., MusicLM: Generating Music From Text\n\nSuno, Remix the Holiday Classics on Suno\n\nSuno Help, Holiday Remix FAQ\n\nU.S. Copyright Office, Copyright and Artificial Intelligence 구분 학습할 때 만들 때 모델이 받는 것 많은 음악·설명·조건의 짝 사용자의 프롬프트, 멜로디, 편집 기준 모델이 하는 일 다음 토큰을 잘 맞히도록 매개변수를 조정 현재 조건에서 다음 토큰을 순서대로 선택 결과로 확인할 것 데이터 출처, 다양성, 평가 방법 소리 품질, 지시 준수, 유사성, 사용 권한",
+    "bodyText": "AI music generation means that an AI makes new sound from a description, such as \"slow jazz, soft piano, rainy night\". Many systems do this by choosing one small bit of sound after the other, until the song is long enough.\n\nThe AI does not play an instrument. It also does not look for a finished song in a big box. It uses patterns that it learned from a lot of music.\n\nHow does it work, step by step?\n\nYou give a wish: a style, a mood, instruments, sometimes your own words.\n\nThe model chooses the next bit of sound. It looks at your wish and at the sound so far.\n\nIt repeats this many times.\n\nAnother part turns the codes into sound that you can hear.\n\nWhy does it use codes and not the sound itself?\n\nBecause sound is very long. A song of four minutes in CD quality has more than 10 million steps.[1] So the sound is first made much shorter, into codes.\n\nMeta's open model MusicGen, for example, needs only 50 steps for one second of music. It learned from 20,000 hours of licensed music.[2]\n\nNot every company says what its model learned from. This is one reason for the legal fights about AI music.\n\nWhy do AI songs sometimes sound strange?\n\nThe words are unclear. Singing must fit the words and the rhythm at the same time.\n\nThe song forgets its idea. The start and the end do not fit together.\n\nIt ends too suddenly.\n\nYou get another song each time, even with the same text. Chance is part of the choice.\n\nHow do I write a better request?\n\nDo not write \"a beautiful song\". Say things that you can hear and check:\n\nCalm piano and soft drums, about 90 beats a minute, no singing, 30 seconds, for a cooking video.\n\nThen change one thing at a time. So you learn what each word does.\n\nCan I use an AI song in my video?\n\nIt depends on the service and on your plan. Here is one example, checked in December 2026:\n\nSuno also says that it cannot promise that a song has any copyright at all.[3] Other services have other rules, and rules change. Save a copy of the rules on the day you make the song.\n\nWho owns the song?\n\n\"I may use it\" and \"it belongs to me\" are two different things.\n\nIn the United States, the Copyright Office says that a person must have decided enough of the creative part. Giving only a prompt is not enough. If you write the words yourself or change and arrange the music, your own part can be protected.[5] Other countries can decide differently.\n\nThis can matter to you. If nobody owns the song, you may not be able to stop others from using it.\n\nWhat should I check before I publish?\n\nDoes it sound like a song you know? Then do not use it.\n\nDoes it copy a real singer? Do not ask for the voice of a famous person.\n\nDid you upload something? You need the rights to that music too. An old melody can be free while the recording of it is not.\n\nDoes your plan allow it? Look at the rules again.\n\nDoes the platform want a label? Read what AI labels mean.\n\nWill AI replace musicians?\n\nIt can make quick background music, and that changes some jobs. But it does not know why your song matters: whose wedding it is, or what happened that night. Use it to try ideas. The choice of what is good is still yours.\n\nSources checked\n\nOpenAI, Jukebox\n\nMeta, MusicGen documentation\n\nSuno, Terms of service\n\nSuno Help, What rights do I have with a paid subscription?\n\nUS Copyright Office, Copyright and AI, Part 2 (January 29, 2025)\n\nAll sources were checked on December 22, 2026. This page is general information, not legal advice. Suno What the rules say Free plan Only for personal use, not to earn money[[3]](https://suno.com/terms-of-service) Paid plan Songs that you **download while you pay** may be used to earn money[[4]](https://help.suno.com/en/articles/9601665) Remix with another user Only for personal use, even with a paid plan[[3]](https://suno.com/terms-of-service)",
     "body": [
       {
         "_type": "block",
-        "_key": "b3",
+        "_key": "b2",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s0",
-            "marks": [],
-            "text": "“비 오는 밤의 느린 재즈, 부드러운 피아노와 브러시 드럼”처럼 설명을 넣으면 몇 초 뒤 음악이 나옵니다. 얼핏 보면 AI가 악보를 읽고 연주한 것 같지만, 현대의 많은 음악 생성 시스템은 더 직접적으로 "
+            "marks": ["strong"],
+            "text": "AI music generation"
           },
           {
             "_type": "span",
             "_key": "s1",
-            "marks": ["strong"],
-            "text": "다음에 올 소리의 작은 단위가 무엇일지 예측"
-          },
-          {
-            "_type": "span",
-            "_key": "s2",
             "marks": [],
-            "text": "합니다. 그 예측을 아주 많이 이어 붙여 한 구절, 한 곡의 오디오로 만듭니다."
+            "text": " means that an AI makes new sound from a description, such as \"slow jazz, soft piano, rainy night\". Many systems do this by choosing one small bit of sound after the other, until the song is long enough."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b5",
+        "_key": "b4",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s4",
+            "_key": "s3",
             "marks": [],
-            "text": "이 글은 특정 서비스의 내부 모델을 단정하지 않습니다. 제품마다 데이터, 음성 처리, 편집 기능, 안전 정책은 다릅니다. 대신 공개된 연구 모델을 기준으로 텍스트·멜로디·기존 오디오 같은 조건이 어떻게 음악으로 이어지는지, 결과를 어디까지 믿고 어떻게 확인할지 설명합니다."
+            "text": "The AI does not play an instrument. It also does not look for a finished song in a big box. It uses patterns that it learned from a lot of music."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b7",
+        "_key": "b6",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s6",
+            "_key": "s5",
             "marks": [],
-            "text": "먼저, AI가 만드는 것은 무엇일까?"
+            "text": "How does it work, step by step?"
           }
         ]
+      },
+      {
+        "_type": "bodyImage",
+        "_key": "i7",
+        "alt": "Diagram: your words go into an AI model that chooses the next bit of sound again and again; the sound codes then become music",
+        "caption": "Small steps, very often. · DECHIVE",
+        "asset": {
+          "_id": "c0fcda03da39378dbfc1e9f247184d085fbc6920-1672x941",
+          "url": "/media/c0fcda03da39378dbfc1e9f247184d085fbc6920-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
+        "_type": "block",
+        "_key": "ba",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8",
+            "marks": ["strong"],
+            "text": "You give a wish:"
+          },
+          {
+            "_type": "span",
+            "_key": "s9",
+            "marks": [],
+            "text": " a style, a mood, instruments, sometimes your own words."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
       },
       {
         "_type": "block",
         "_key": "bd",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "lb",
-            "_type": "link",
-            "href": "https://openai.com/index/jukebox/",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s8",
-            "marks": [],
-            "text": "음악 생성에는 크게 두 경로가 있습니다. "
-          },
-          {
-            "_type": "span",
-            "_key": "s9",
+            "_key": "sb",
             "marks": ["strong"],
-            "text": "기호 음악 생성"
+            "text": "The model chooses"
           },
           {
             "_type": "span",
-            "_key": "sa",
+            "_key": "sc",
             "marks": [],
-            "text": "은 MIDI나 피아노 롤처럼 음의 높이, 길이, 세기, 악기 정보를 다룹니다. 편집하기 쉽고 악보·연주 제어에 잘 맞지만, 가창의 발음이나 악기의 미세한 질감까지는 담기 어렵습니다. OpenAI의 Jukebox 설명도 기호 방식이 사람 목소리와 섬세한 음색·다이내믹을 충분히 포착하지 못한다고 구분합니다."
-          },
-          { "_type": "span", "_key": "sc", "marks": ["lb"], "text": "[1]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bk",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "lh",
-            "_type": "link",
-            "href": "https://openai.com/index/jukebox/",
-            "openInNewTab": true
+            "text": " the next bit of sound. It looks at your wish and at the sound so far."
           }
         ],
-        "children": [
-          { "_type": "span", "_key": "se", "marks": [], "text": "반면 " },
-          {
-            "_type": "span",
-            "_key": "sf",
-            "marks": ["strong"],
-            "text": "오디오 생성"
-          },
-          {
-            "_type": "span",
-            "_key": "sg",
-            "marks": [],
-            "text": "은 최종적으로 들리는 파형을 목표로 합니다. 그래서 보컬, 잔향, 드럼의 질감처럼 악보 밖의 요소도 만들 수 있습니다. 다만 파형을 그대로 한 점씩 생성하기에는 순서가 너무 깁니다. CD 품질 4분 음악에는 1천만 개가 넘는 시간 단계가 있을 수 있습니다."
-          },
-          { "_type": "span", "_key": "si", "marks": ["lh"], "text": "[1]" },
-          {
-            "_type": "span",
-            "_key": "sj",
-            "marks": [],
-            "text": " 이 길이 때문에 실제 서비스와 연구 모델은 보통 파형을 더 짧은 표현으로 압축해 다룹니다."
-          }
-        ]
+        "listItem": "number",
+        "level": 1
       },
       {
         "_type": "block",
-        "_key": "bo",
+        "_key": "bg",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "sl",
-            "marks": [],
-            "text": "이 둘은 경쟁 관계만은 아닙니다. 어떤 도구는 MIDI로 구조를 잡고 오디오로 소리를 입히며, 어떤 도구는 텍스트만 받거나 멜로디·참조 오디오도 함께 받습니다. 따라서 “AI 음악”이라는 한 단어보다 "
-          },
-          {
-            "_type": "span",
-            "_key": "sm",
+            "_key": "se",
             "marks": ["strong"],
-            "text": "무슨 입력을 받아 어떤 표현을 생성하는가"
+            "text": "It repeats this"
           },
-          {
-            "_type": "span",
-            "_key": "sn",
-            "marks": [],
-            "text": "를 먼저 묻는 편이 정확합니다."
-          }
-        ]
+          { "_type": "span", "_key": "sf", "marks": [], "text": " many times." }
+        ],
+        "listItem": "number",
+        "level": 1
       },
       {
         "_type": "block",
-        "_key": "bq",
+        "_key": "bj",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sh",
+            "marks": ["strong"],
+            "text": "Another part turns the codes into sound"
+          },
+          {
+            "_type": "span",
+            "_key": "si",
+            "marks": [],
+            "text": " that you can hear."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bl",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "sp",
+            "_key": "sk",
             "marks": [],
-            "text": "음악은 파형을 쓰지 않는다"
+            "text": "Why does it use codes and not the sound itself?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bs",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lp",
+            "_type": "link",
+            "href": "https://openai.com/index/jukebox/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sm",
+            "marks": [],
+            "text": "Because sound is very long. A song of four minutes in CD quality has more than "
+          },
+          {
+            "_type": "span",
+            "_key": "sn",
+            "marks": ["strong"],
+            "text": "10 million"
+          },
+          { "_type": "span", "_key": "so", "marks": [], "text": " steps." },
+          { "_type": "span", "_key": "sq", "marks": ["lp"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "sr",
+            "marks": [],
+            "text": " So the sound is first made much shorter, into codes."
           }
         ]
       },
@@ -65789,71 +65822,40 @@
         "children": [
           {
             "_type": "span",
-            "_key": "sr",
-            "marks": [],
-            "text": "오디오 토큰(token)은 긴 파형을 압축기가 바꿔 놓은 "
-          },
-          {
-            "_type": "span",
-            "_key": "ss",
-            "marks": ["strong"],
-            "text": "작은 이산 선택 단위"
-          },
-          {
-            "_type": "span",
             "_key": "st",
             "marks": [],
-            "text": "입니다. 여기서 토큰은 단어나 음표와 꼭 일치하지 않습니다. 짧은 시간 구간의 소리 특성을 표현하는 부호에 가깝습니다. AudioCraft의 MusicGen 공개 문서는 32kHz EnCodec 토크나이저에서 얻은 여러 코드북의 토큰 위에서 단일 단계 자기회귀 Transformer를 학습한다고 설명합니다."
+            "text": "Meta's open model MusicGen, for example, needs only 50 steps for one second of music. It learned from 20,000 hours of licensed music."
           },
           { "_type": "span", "_key": "sv", "marks": ["lu"], "text": "[2]" }
         ]
       },
       {
-        "_type": "bodyImage",
-        "_key": "ix",
-        "alt": "텍스트·멜로디·리믹스 조건이 생성 모델로 들어가고, 모델이 오디오 토큰을 예측한 뒤 디코더가 파형으로 복원하는 흐름도",
-        "caption": "조건을 반영해 다음 오디오 토큰을 반복 예측하고, 마지막에 재생 가능한 파형으로 복원합니다. · DECHIVE",
-        "asset": {
-          "_id": "68b2abb477e5c25e0b5668bf462f7cfd234e509b-1672x941",
-          "url": "/media/68b2abb477e5c25e0b5668bf462f7cfd234e509b-1672x941",
-          "metadata": {
-            "dimensions": {
-              "width": 1672,
-              "height": 941,
-              "aspectRatio": 1.7768331562167907
-            }
-          }
-        }
-      },
-      {
         "_type": "block",
-        "_key": "bz",
+        "_key": "by",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "sy",
+            "_key": "sx",
             "marks": [],
-            "text": "흐름을 네 단계로 나누면 이해하기 쉽습니다."
+            "text": "Not every company says what its model learned from. This is one reason for the legal fights about AI music."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b11",
-        "style": "normal",
+        "_key": "b10",
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s10",
+            "_key": "sz",
             "marks": [],
-            "text": "입력 조건을 준비합니다. 텍스트 프롬프트, 멜로디의 윤곽, 이어 만들 기존 구간, 가사 등이 될 수 있습니다."
+            "text": "Why do AI songs sometimes sound strange?"
           }
-        ],
-        "listItem": "number",
-        "level": 1
+        ]
       },
       {
         "_type": "block",
@@ -65863,105 +65865,126 @@
         "children": [
           {
             "_type": "span",
+            "_key": "s11",
+            "marks": ["strong"],
+            "text": "The words are unclear."
+          },
+          {
+            "_type": "span",
             "_key": "s12",
             "marks": [],
-            "text": "생성 모델은 지금까지 나온 오디오 토큰과 조건을 보고 다음 토큰의 후보 확률을 계산합니다."
+            "text": " Singing must fit the words and the rhythm at the same time."
           }
         ],
-        "listItem": "number",
+        "listItem": "bullet",
         "level": 1
       },
       {
         "_type": "block",
-        "_key": "b15",
+        "_key": "b16",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s14",
+            "marks": ["strong"],
+            "text": "The song forgets its idea."
+          },
+          {
+            "_type": "span",
+            "_key": "s15",
             "marks": [],
-            "text": "선택한 토큰을 다시 입력에 더하고 이 과정을 반복합니다. 같은 조건에서도 무작위성 설정에 따라 다른 결과가 나올 수 있습니다."
+            "text": " The start and the end do not fit together."
           }
         ],
-        "listItem": "number",
+        "listItem": "bullet",
         "level": 1
       },
       {
         "_type": "block",
-        "_key": "b17",
+        "_key": "b18",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s16",
-            "marks": [],
-            "text": "오디오 디코더가 토큰열을 파형으로 복원하면 스피커에서 들을 수 있는 파일이 됩니다."
+            "_key": "s17",
+            "marks": ["strong"],
+            "text": "It ends too suddenly."
           }
         ],
-        "listItem": "number",
+        "listItem": "bullet",
         "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1b",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s19",
+            "marks": ["strong"],
+            "text": "You get another song each time"
+          },
+          {
+            "_type": "span",
+            "_key": "s1a",
+            "marks": [],
+            "text": ", even with the same text. Chance is part of the choice."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1d",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1c",
+            "marks": [],
+            "text": "How do I write a better request?"
+          }
+        ]
       },
       {
         "_type": "block",
         "_key": "b1h",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l19",
-            "_type": "link",
-            "href": "https://arxiv.org/abs/2306.05284",
-            "openInNewTab": true
-          },
-          {
-            "_key": "l1c",
-            "_type": "link",
-            "href": "https://arxiv.org/abs/2301.11325",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
-          {
-            "_type": "span",
-            "_key": "s18",
-            "marks": [],
-            "text": "MusicGen 논문은 텍스트 설명이나 멜로디 특징을 조건으로 고품질 단·스테레오 음악을 생성하는 방식을 제시합니다."
-          },
-          { "_type": "span", "_key": "s1a", "marks": ["l19"], "text": "[3]" },
-          {
-            "_type": "span",
-            "_key": "s1b",
-            "marks": [],
-            "text": " MusicLM 논문도 텍스트와 멜로디를 함께 조건으로 둘 수 있으며, 허밍·휘파람 멜로디를 텍스트로 지정한 스타일에 맞게 바꾸는 예를 보였습니다."
-          },
-          { "_type": "span", "_key": "s1d", "marks": ["l1c"], "text": "[4]" },
           {
             "_type": "span",
             "_key": "s1e",
             "marks": [],
-            "text": " 즉 프롬프트는 완성된 음악을 명령문처럼 전달하는 것이 아니라, 매 순간의 다음 소리 예측을 "
+            "text": "Do not write \"a beautiful song\". Say things that you can "
           },
           {
             "_type": "span",
             "_key": "s1f",
             "marks": ["strong"],
-            "text": "한 방향으로 기울이는 조건"
+            "text": "hear and check"
           },
-          { "_type": "span", "_key": "s1g", "marks": [], "text": "입니다." }
+          { "_type": "span", "_key": "s1g", "marks": [], "text": ":" }
         ]
       },
       {
         "_type": "block",
         "_key": "b1j",
-        "style": "h3",
+        "style": "blockquote",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s1i",
             "marks": [],
-            "text": "압축은 왜 필요할까?"
+            "text": "Calm piano and soft drums, about 90 beats a minute, no singing, 30 seconds, for a cooking video."
           }
         ]
       },
@@ -65969,129 +65992,128 @@
         "_type": "block",
         "_key": "b1n",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l1l",
-            "_type": "link",
-            "href": "https://openai.com/index/jukebox/",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s1k",
             "marks": [],
-            "text": "압축은 계산량만 줄이는 장치가 아닙니다. 모델이 아주 짧은 진동 하나하나보다 리듬, 음색, 멜로디 같은 반복 패턴을 다루게 해 줍니다. Jukebox도 원시 오디오를 더 낮은 차원의 압축 공간으로 옮긴 뒤 그 공간에서 생성하고, 다시 원시 오디오로 되돌리는 접근을 설명합니다."
+            "text": "Then change "
           },
-          { "_type": "span", "_key": "s1m", "marks": ["l1l"], "text": "[1]" }
+          {
+            "_type": "span",
+            "_key": "s1l",
+            "marks": ["strong"],
+            "text": "one thing"
+          },
+          {
+            "_type": "span",
+            "_key": "s1m",
+            "marks": [],
+            "text": " at a time. So you learn what each word does."
+          }
         ]
       },
       {
         "_type": "block",
         "_key": "b1p",
-        "style": "normal",
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s1o",
             "marks": [],
-            "text": "대신 손실도 있습니다. 압축기가 놓친 미세한 정보는 복원 단계에서 완전히 되찾을 수 없고, 토큰을 길게 이어 갈수록 전반부의 의도와 후반부의 구조를 함께 지키기 어렵습니다. 좋은 소리가 난다는 것과 한 곡의 구성·가사·전개가 정확하다는 것은 별개의 평가 항목입니다."
+            "text": "Can I use an AI song in my video?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1r",
-        "style": "h2",
+        "_key": "b1t",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s1q",
             "marks": [],
-            "text": "학습과 생성은 어떻게 다를까?"
+            "text": "It depends on the service "
+          },
+          {
+            "_type": "span",
+            "_key": "s1r",
+            "marks": ["strong"],
+            "text": "and"
+          },
+          {
+            "_type": "span",
+            "_key": "s1s",
+            "marks": [],
+            "text": " on your plan. Here is one example, checked in December 2026:"
+          }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t1y",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r1u",
+            "cells": ["Suno", "What the rules say"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1v",
+            "cells": [
+              "Free plan",
+              "Only for personal use, not to earn money[[3]](https://suno.com/terms-of-service)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1w",
+            "cells": [
+              "Paid plan",
+              "Songs that you **download while you pay** may be used to earn money[[4]](https://help.suno.com/en/articles/9601665)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1x",
+            "cells": [
+              "Remix with another user",
+              "Only for personal use, even with a paid plan[[3]](https://suno.com/terms-of-service)"
+            ]
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1w",
+        "_key": "b23",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l1t",
+            "_key": "l20",
             "_type": "link",
-            "href": "https://github.com/facebookresearch/audiocraft/blob/main/docs/MUSICGEN.md",
+            "href": "https://suno.com/terms-of-service",
             "openInNewTab": true
           }
         ],
         "children": [
           {
             "_type": "span",
-            "_key": "s1s",
+            "_key": "s1z",
             "marks": [],
-            "text": "학습 단계에서 모델은 음악과 그 음악을 설명하는 정보의 반복 패턴을 통계적으로 익힙니다. 예컨대 공개된 MusicGen 문서는 라이선스된 음악 2만 시간과 그 출처를 명시하고 있습니다."
+            "text": "Suno also says that it cannot promise that a song has any copyright at all."
           },
-          { "_type": "span", "_key": "s1u", "marks": ["l1t"], "text": "[2]" },
+          { "_type": "span", "_key": "s21", "marks": ["l20"], "text": "[3]" },
           {
             "_type": "span",
-            "_key": "s1v",
+            "_key": "s22",
             "marks": [],
-            "text": " 그러나 이것이 모든 음악 생성 제품의 학습 자료를 뜻하지는 않습니다. 서비스마다 공개 범위와 데이터 계약이 다르므로, 특정 제품을 평가할 때는 해당 제품의 모델 카드·정책·약관을 따로 확인해야 합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1y",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1x",
-            "marks": [],
-            "text": "생성 단계에서는 학습 자료를 검색해 한 곡을 꺼내 재생하는 것이 기본 원리가 아닙니다. 이미 학습된 매개변수를 이용해 조건에 맞는 다음 토큰 분포를 계산하고, 거기서 순서대로 선택합니다. 그렇다고 결과가 기존 음악과 충분히 다르다는 보장은 자동으로 생기지 않습니다. 프롬프트가 특정 곡·가수·보컬을 지나치게 가리키거나, 결과가 알아볼 수 있는 표현을 닮았다면 사용자가 듣고 비교해 위험을 판단해야 합니다."
-          }
-        ]
-      },
-      {
-        "_type": "table",
-        "_key": "t23",
-        "rows": [
-          {
-            "_type": "tableRow",
-            "_key": "r1z",
-            "cells": ["구분", "학습할 때", "만들 때"]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r20",
-            "cells": [
-              "모델이 받는 것",
-              "많은 음악·설명·조건의 짝",
-              "사용자의 프롬프트, 멜로디, 편집 기준"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r21",
-            "cells": [
-              "모델이 하는 일",
-              "다음 토큰을 잘 맞히도록 매개변수를 조정",
-              "현재 조건에서 다음 토큰을 순서대로 선택"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r22",
-            "cells": [
-              "결과로 확인할 것",
-              "데이터 출처, 다양성, 평가 방법",
-              "소리 품질, 지시 준수, 유사성, 사용 권한"
-            ]
+            "text": " Other services have other rules, and rules change. Save a copy of the rules on the day you make the song."
           }
         ]
       },
@@ -66105,93 +66127,96 @@
             "_type": "span",
             "_key": "s24",
             "marks": [],
-            "text": "리믹스는 ‘새로 생성’과 무엇이 다를까?"
+            "text": "Who owns the song?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b29",
+        "_key": "b27",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l27",
-            "_type": "link",
-            "href": "https://suno.com/blog/remix-the-holiday-classics-on-suno",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s26",
             "marks": [],
-            "text": "리믹스는 기존 음악이나 그 일부를 출발점으로 사용한다는 점에서 텍스트만으로 새 곡을 만드는 일과 다릅니다. 실제 기능도 하나가 아닙니다. 2026년 12월 Suno의 공식 공지는 공개 도메인 계절 음악 40곡 이상을 모아, 스타일을 바꾸는 Cover, 가사 다시 쓰기, Mashup, 연장·교체·자르기·편집·역재생·샘플링 같은 작업을 제시했습니다."
-          },
-          { "_type": "span", "_key": "s28", "marks": ["l27"], "text": "[5]" }
+            "text": "\"I may use it\" and \"it belongs to me\" are two different things."
+          }
         ]
       },
       {
         "_type": "block",
-        "_key": "b2d",
+        "_key": "b2g",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l2b",
+            "_key": "l2d",
             "_type": "link",
-            "href": "https://help.suno.com/en/articles/14974401",
+            "href": "https://www.copyright.gov/newsnet/2025/1060.html",
             "openInNewTab": true
           }
         ],
         "children": [
+          { "_type": "span", "_key": "s28", "marks": [], "text": "In the " },
+          {
+            "_type": "span",
+            "_key": "s29",
+            "marks": ["strong"],
+            "text": "United States"
+          },
           {
             "_type": "span",
             "_key": "s2a",
             "marks": [],
-            "text": "이 예시는 “리믹스”가 곡 전체를 다시 예측하는 기능만 뜻하지 않는다는 것을 보여 줍니다. 어떤 작업은 기존 구간을 조건으로 뒤를 이어 만들고, 어떤 작업은 한 조각을 새 트랙의 재료로 쓰며, 어떤 작업은 가사나 편곡만 바꿉니다. Suno의 해당 FAQ도 멜로디가 공개 도메인이어도 특정 녹음물은 저작권 보호를 받을 수 있다고 구분합니다."
+            "text": ", the Copyright Office says that a person must have decided enough of the creative part. Giving "
           },
-          { "_type": "span", "_key": "s2c", "marks": ["l2b"], "text": "[6]" }
+          {
+            "_type": "span",
+            "_key": "s2b",
+            "marks": ["strong"],
+            "text": "only a prompt"
+          },
+          {
+            "_type": "span",
+            "_key": "s2c",
+            "marks": [],
+            "text": " is not enough. If you write the words yourself or change and arrange the music, your own part can be protected."
+          },
+          { "_type": "span", "_key": "s2e", "marks": ["l2d"], "text": "[5]" },
+          {
+            "_type": "span",
+            "_key": "s2f",
+            "marks": [],
+            "text": " Other countries can decide differently."
+          }
         ]
       },
       {
         "_type": "block",
-        "_key": "b2f",
+        "_key": "b2i",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s2e",
+            "_key": "s2h",
             "marks": [],
-            "text": "그러므로 기존 음악을 다루는 도구에서 “AI가 만들었다”는 말만으로 사용 가능 여부를 판단하면 안 됩니다. 원곡·녹음물·가사·업로드 권한·플랫폼의 상업 이용 조건은 각각 확인할 대상입니다."
+            "text": "This can matter to you. If nobody owns the song, you may not be able to stop others from using it."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b2h",
+        "_key": "b2k",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s2g",
+            "_key": "s2j",
             "marks": [],
-            "text": "프롬프트는 얼마나 정확히 통제할까?"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2j",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2i",
-            "marks": [],
-            "text": "프롬프트는 장르, 분위기, 악기, 빠르기, 곡의 구간처럼 결과의 공간을 좁히는 데 도움이 됩니다. 하지만 자연어 한 문장이 편곡의 모든 세부를 결정하지는 않습니다. 모델은 확률 분포에서 토큰을 골라 가므로, 같은 요청도 여러 버전에서 다른 훅·보컬·전개를 낼 수 있습니다. 이는 결함만이 아니라 생성 방식의 성질입니다."
+            "text": "What should I check before I publish?"
           }
         ]
       },
@@ -66199,65 +66224,45 @@
         "_type": "block",
         "_key": "b2n",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l2l",
-            "_type": "link",
-            "href": "https://openai.com/index/jukebox/",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s2k",
-            "marks": [],
-            "text": "특히 가사는 어려운 조건입니다. 가사는 시간축 위의 발음과 맞춰야 하고, 반복·애드리브·빠른 랩처럼 실제 노래가 글과 다르게 진행될 수 있습니다. Jukebox 연구진은 학습 자료의 가사와 특정 오디오 구간을 정확히 맞추기 어려웠고, 단순한 정렬 방식은 빠른 가사가 있는 장르에서 실패했다고 보고했습니다."
+            "_key": "s2l",
+            "marks": ["strong"],
+            "text": "Does it sound like a song you know?"
           },
-          { "_type": "span", "_key": "s2m", "marks": ["l2l"], "text": "[1]" }
-        ]
+          {
+            "_type": "span",
+            "_key": "s2m",
+            "marks": [],
+            "text": " Then do not use it."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
       },
       {
         "_type": "block",
-        "_key": "b2p",
+        "_key": "b2q",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s2o",
-            "marks": [],
-            "text": "이 때문에 좋은 요청은 형용사를 많이 붙인 문장보다 확인 가능한 제약을 담습니다. 예를 들어 “따뜻한 곡”보다 “90BPM 안팎, 브러시 드럼, 8마디 피아노 도입 뒤 보컬 없이 16마디”가 검토 기준을 만들기 쉽습니다. 다만 도구가 그 제약을 보장하는지와 실제 결과가 맞는지는 별개입니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2r",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
+            "marks": ["strong"],
+            "text": "Does it copy a real singer?"
+          },
           {
             "_type": "span",
-            "_key": "s2q",
+            "_key": "s2p",
             "marks": [],
-            "text": "결과를 검증하는 다섯 가지 질문"
+            "text": " Do not ask for the voice of a famous person."
           }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2t",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2s",
-            "marks": [],
-            "text": "생성 결과를 들을 때는 멋있는 첫인상보다 아래 질문을 분리해 확인하는 편이 좋습니다."
-          }
-        ]
+        ],
+        "listItem": "number",
+        "level": 1
       },
       {
         "_type": "block",
@@ -66267,9 +66272,27 @@
         "children": [
           {
             "_type": "span",
+            "_key": "s2r",
+            "marks": ["strong"],
+            "text": "Did you upload something?"
+          },
+          {
+            "_type": "span",
+            "_key": "s2s",
+            "marks": [],
+            "text": " You need the rights to that music too. An old melody can be free while the "
+          },
+          {
+            "_type": "span",
+            "_key": "s2t",
+            "marks": ["strong"],
+            "text": "recording"
+          },
+          {
+            "_type": "span",
             "_key": "s2u",
             "marks": [],
-            "text": "요청한 길이, 악기, 분위기, 구간 전환이 실제로 들리는가?"
+            "text": " of it is not."
           }
         ],
         "listItem": "number",
@@ -66277,31 +66300,21 @@
       },
       {
         "_type": "block",
-        "_key": "b2x",
+        "_key": "b2y",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s2w",
-            "marks": [],
-            "text": "후렴·리듬·화성의 반복과 전환이 자연스럽게 이어지는가?"
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2z",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+            "marks": ["strong"],
+            "text": "Does your plan allow it?"
+          },
           {
             "_type": "span",
-            "_key": "s2y",
+            "_key": "s2x",
             "marks": [],
-            "text": "가사가 있다면 발음과 박자가 알아들을 수 있게 맞는가?"
+            "text": " Look at the rules again."
           }
         ],
         "listItem": "number",
@@ -66309,133 +66322,108 @@
       },
       {
         "_type": "block",
-        "_key": "b31",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s30",
-            "marks": [],
-            "text": "특정 기존 곡, 가수, 녹음물을 연상시키는 대목이 있는가? 있다면 공개·배포 전에 피하거나 검토할 수 있는가?"
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b33",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s32",
-            "marks": [],
-            "text": "입력으로 쓴 오디오·가사·멜로디와 출력물에 대해 필요한 권리와 플랫폼 조건을 기록했는가?"
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b38",
+        "_key": "b34",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l35",
+            "_key": "l31",
             "_type": "link",
-            "href": "https://www.copyright.gov/ai/",
+            "href": "https://dechive.dev/knowledge/ai-generated-content-labeling",
             "openInNewTab": true
           }
         ],
         "children": [
           {
             "_type": "span",
-            "_key": "s34",
-            "marks": [],
-            "text": "네 번째와 다섯 번째는 자동 채점으로 끝나지 않습니다. 미국 저작권청은 생성형 AI 출력물의 보호 가능성은 인간이 충분한 표현 요소를 결정했는지에 따라 사례별로 보며, 단순한 프롬프트만으로는 충분하지 않다고 설명합니다."
+            "_key": "s2z",
+            "marks": ["strong"],
+            "text": "Does the platform want a label?"
           },
-          { "_type": "span", "_key": "s36", "marks": ["l35"], "text": "[7]" },
+          { "_type": "span", "_key": "s30", "marks": [], "text": " Read " },
           {
             "_type": "span",
-            "_key": "s37",
+            "_key": "s32",
+            "marks": ["l31"],
+            "text": "what AI labels mean"
+          },
+          { "_type": "span", "_key": "s33", "marks": [], "text": "." }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b36",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s35",
             "marks": [],
-            "text": " 이는 미국의 저작권성에 관한 안내이며, 국가·계약·플랫폼 정책마다 적용이 달라질 수 있으므로 개별 공개·상업 이용의 법률 판단을 대신하지는 않습니다."
+            "text": "Will AI replace musicians?"
           }
         ]
       },
       {
         "_type": "block",
         "_key": "b3a",
-        "style": "h2",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
+            "_key": "s37",
+            "marks": [],
+            "text": "It can make quick background music, and that changes some jobs. But it does not know why "
+          },
+          {
+            "_type": "span",
+            "_key": "s38",
+            "marks": ["strong"],
+            "text": "your"
+          },
+          {
+            "_type": "span",
             "_key": "s39",
             "marks": [],
-            "text": "핵심은 ‘자동 작곡가’보다 예측기다"
+            "text": " song matters: whose wedding it is, or what happened that night. Use it to try ideas. The choice of what is good is still yours."
           }
         ]
       },
       {
         "_type": "block",
         "_key": "b3c",
-        "style": "normal",
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s3b",
             "marks": [],
-            "text": "AI 음악 생성은 음악을 이해하는 사람처럼 머릿속에서 곡을 완성한 뒤 연주하는 과정이라기보다, 조건과 앞선 맥락에 맞는 다음 소리 단위를 빠르게 이어 가는 과정에 가깝습니다. 오디오 토큰과 디코더 덕분에 음색과 보컬까지 다룰 수 있지만, 그만큼 긴 시간의 구조, 가사 정렬, 세밀한 통제, 유사성과 권리 판단은 여전히 사람이 확인해야 할 영역으로 남습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3e",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3d",
-            "marks": [],
-            "text": "도구를 잘 쓰는 출발점은 “한 번에 완벽한 곡”을 기대하는 대신, 무엇을 조건으로 주었는지, 어떤 구간을 바꾸는지, 무엇을 듣고 통과시킬지를 분명히 정하는 것입니다. 그 기준이 있어야 생성은 우연히 나온 오디오가 아니라 반복해서 다듬을 수 있는 작업 재료가 됩니다."
+            "text": "Sources checked"
           }
         ]
       },
       {
         "_type": "block",
         "_key": "b3g",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          { "_type": "span", "_key": "s3f", "marks": [], "text": "확인한 자료" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3j",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l3h",
+            "_key": "l3e",
             "_type": "link",
             "href": "https://openai.com/index/jukebox/",
             "openInNewTab": true
           }
         ],
         "children": [
+          { "_type": "span", "_key": "s3d", "marks": [], "text": "OpenAI, " },
           {
             "_type": "span",
-            "_key": "s3i",
-            "marks": ["l3h"],
-            "text": "OpenAI, Jukebox"
+            "_key": "s3f",
+            "marks": ["l3e"],
+            "text": "Jukebox"
           }
         ],
         "listItem": "number",
@@ -66443,22 +66431,23 @@
       },
       {
         "_type": "block",
-        "_key": "b3m",
+        "_key": "b3k",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l3k",
+            "_key": "l3i",
             "_type": "link",
             "href": "https://github.com/facebookresearch/audiocraft/blob/main/docs/MUSICGEN.md",
             "openInNewTab": true
           }
         ],
         "children": [
+          { "_type": "span", "_key": "s3h", "marks": [], "text": "Meta, " },
           {
             "_type": "span",
-            "_key": "s3l",
-            "marks": ["l3k"],
-            "text": "Meta AudioCraft, MusicGen"
+            "_key": "s3j",
+            "marks": ["l3i"],
+            "text": "MusicGen documentation"
           }
         ],
         "listItem": "number",
@@ -66466,22 +66455,23 @@
       },
       {
         "_type": "block",
-        "_key": "b3p",
+        "_key": "b3o",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l3n",
+            "_key": "l3m",
             "_type": "link",
-            "href": "https://arxiv.org/abs/2306.05284",
+            "href": "https://suno.com/terms-of-service",
             "openInNewTab": true
           }
         ],
         "children": [
+          { "_type": "span", "_key": "s3l", "marks": [], "text": "Suno, " },
           {
             "_type": "span",
-            "_key": "s3o",
-            "marks": ["l3n"],
-            "text": "Copet et al., Simple and Controllable Music Generation"
+            "_key": "s3n",
+            "marks": ["l3m"],
+            "text": "Terms of service"
           }
         ],
         "listItem": "number",
@@ -66495,16 +66485,22 @@
           {
             "_key": "l3q",
             "_type": "link",
-            "href": "https://arxiv.org/abs/2301.11325",
+            "href": "https://help.suno.com/en/articles/9601665",
             "openInNewTab": true
           }
         ],
         "children": [
+          {
+            "_type": "span",
+            "_key": "s3p",
+            "marks": [],
+            "text": "Suno Help, "
+          },
           {
             "_type": "span",
             "_key": "s3r",
             "marks": ["l3q"],
-            "text": "Agostinelli et al., MusicLM: Generating Music From Text"
+            "text": "What rights do I have with a paid subscription?"
           }
         ],
         "listItem": "number",
@@ -66512,22 +66508,34 @@
       },
       {
         "_type": "block",
-        "_key": "b3v",
+        "_key": "b3x",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l3t",
+            "_key": "l3u",
             "_type": "link",
-            "href": "https://suno.com/blog/remix-the-holiday-classics-on-suno",
+            "href": "https://www.copyright.gov/newsnet/2025/1060.html",
             "openInNewTab": true
           }
         ],
         "children": [
           {
             "_type": "span",
-            "_key": "s3u",
-            "marks": ["l3t"],
-            "text": "Suno, Remix the Holiday Classics on Suno"
+            "_key": "s3t",
+            "marks": [],
+            "text": "US Copyright Office, "
+          },
+          {
+            "_type": "span",
+            "_key": "s3v",
+            "marks": ["l3u"],
+            "text": "Copyright and AI, Part 2"
+          },
+          {
+            "_type": "span",
+            "_key": "s3w",
+            "marks": [],
+            "text": " (January 29, 2025)"
           }
         ],
         "listItem": "number",
@@ -66535,78 +66543,47 @@
       },
       {
         "_type": "block",
-        "_key": "b3y",
+        "_key": "b3z",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l3w",
-            "_type": "link",
-            "href": "https://help.suno.com/en/articles/14974401",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s3x",
-            "marks": ["l3w"],
-            "text": "Suno Help, Holiday Remix FAQ"
+            "_key": "s3y",
+            "marks": [],
+            "text": "All sources were checked on December 22, 2026. This page is general information, not legal advice."
           }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b41",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l3z",
-            "_type": "link",
-            "href": "https://www.copyright.gov/ai/",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s40",
-            "marks": ["l3z"],
-            "text": "U.S. Copyright Office, Copyright and Artificial Intelligence"
-          }
-        ],
-        "listItem": "number",
-        "level": 1
+        ]
       }
     ]
   },
   {
     "_id": "knowledge-ai-safety-vs-ai-alignment",
-    "title": "AI 정렬이란 무엇일까 — AI 안전과는 무엇이 다를까",
-    "summary": "AI 정렬은 AI의 행동이 사람이 정한 의도와 제약에 맞는지 다루는 문제입니다. 더 넓은 AI 안전과의 관계, 흔한 오해, 실제로 확인할 기준을 일상적인 AI 도구의 예로 알아봅니다.",
+    "title": "What is AI alignment? Why AI can miss what you really want",
+    "summary": "AI can follow your words and still do the wrong thing. That is the alignment problem. See real examples, from flattery to cheating in tests, how it differs from AI safety, and what you can do.",
     "slug": "ai-safety-vs-ai-alignment",
     "publishedAt": "2026-12-08T11:17:31.722Z",
-    "updatedAt": "2026-12-08T11:17:31Z",
+    "updatedAt": "2026-12-22T00:00:00Z",
     "category": "Safety & Security",
     "categorySlug": "safety-security",
     "layer": "topics",
     "tags": ["alignment"],
     "keywords": [
-      "AI 정렬",
-      "AI 안전",
-      "alignment",
-      "AI risk management",
-      "모델 평가",
-      "AI 거버넌스"
+      "AI alignment",
+      "what is AI alignment",
+      "AI safety vs AI alignment",
+      "AI flattery",
+      "reward hacking",
+      "agentic misalignment",
+      "is AI safe"
     ],
     "thumbnail": {
       "_type": "image",
-      "alt": "어두운 남색 서재의 오른쪽 책상 위에 황동 스탠드와 저울, 나침반, 노트가 놓인 장면",
-      "caption": "AI를 안전하게 쓴다는 일은 하나의 답을 고르는 일이 아니라, 의도와 제약을 계속 확인하는 일입니다. · DECHIVE",
+      "alt": "A brass scale, a compass and a brown book stand under a warm desk lamp in a dark study",
+      "caption": "The words are easy to follow. The meaning is harder. · DECHIVE",
       "asset": {
-        "_id": "d30e7db4c1e77594c2a8bd477c1529f639737189-1672x941",
-        "url": "/media/d30e7db4c1e77594c2a8bd477c1529f639737189-1672x941",
+        "_id": "2f0bd5265ebd0d7a40149f75e9f31a00f119ae6a-1672x941",
+        "url": "/media/2f0bd5265ebd0d7a40149f75e9f31a00f119ae6a-1672x941",
         "metadata": {
           "dimensions": {
             "width": 1672,
@@ -66616,209 +66593,183 @@
         }
       }
     },
-    "bodyText": "AI 정렬(alignment)은 AI가 사람에게 유용하고 바람직하게 행동하도록, 그 행동을 사람이 정한 의도와 제약에 맞추려는 문제입니다. 여기서 ‘맞춘다’는 말은 단순히 친절한 문장을 만들거나 한 번의 지시를 따르는 것보다 넓습니다. 요청의 목적을 제대로 이해하고, 하지 말아야 할 일을 피하며, 불확실할 때는 그 한계를 드러내고, 도구를 쓸 권한도 넘지 않아야 합니다.\n\n정렬은 “AI가 인간의 모든 가치를 완벽히 안다”는 뜻이 아닙니다. 실제 서비스에서는 누가 어떤 목적으로 쓰는지, 어떤 피해를 허용하지 않을지, 무엇을 사람에게 넘길지를 구체적으로 정한 뒤 그 기준에 맞는 행동을 확인하는 일에 가깝습니다. OpenAI는 정렬 연구를 인간의 의도와 가치를 따르도록 하는 일로 설명하면서도, 누구의 가치에 맞출 것인가가 별도의 사회기술적 문제라고 짚습니다.[1]\n\n먼저, ‘의도와 행동이 맞는가’를 묻는다\n\n회의 일정을 돕는 AI를 생각해 보겠습니다. 사용자가 “다음 주에 고객과 30분 미팅을 잡아 줘”라고 말했을 때, 이 도구가 해야 할 일은 빈 시간을 하나 찾아 약속을 만드는 데서 끝나지 않습니다. 고객의 시간대, 이미 막아 둔 일정, 초대장을 보내도 되는지, 확정 전 승인이 필요한지 같은 제약도 함께 다뤄야 합니다.\n\n정렬된 행동은 무엇이 다를까?\n\n정렬된 도구라면 모호한 부분을 확인하거나, 권한이 없는 단계에서 멈추고, 가능한 선택지를 보여 줄 수 있습니다. 반대로 “가장 빨리 끝내라”는 지시만 좇아 중요한 내부 회의를 지우거나, 초대 권한이 없는데도 외부에 메일을 보내면 사용자의 넓은 의도와 어긋납니다. 결과가 우연히 편리해 보였더라도, 정한 경계 밖에서 행동했다면 정렬 문제로 볼 이유가 있습니다.\n\n이 예에서 정렬은 모델 내부에 숨은 하나의 스위치가 아닙니다. 지시문, 학습 과정, 권한 설정, 도구의 응답, 사람의 승인 절차가 함께 만드는 시스템 특성입니다. Anthropic의 정렬 연구 자료도 정렬을 모델 행동과 개발자·배포자가 선호하는 원칙 사이의 일치로 설명하며, 그 불일치가 조직의 목표와 보안에 위험을 만들 수 있다고 적습니다.[2]\n\nAI 안전 안에서 정렬은 어디에 있을까?\n\nAI 안전은 정렬보다 넓게 쓰이는 경우가 많습니다. 이 글에서는 정렬을 ‘의도와 실제 행동의 일치’에 초점을 둔 문제, 안전을 ‘그 일치를 포함해 사용 과정의 피해와 실패를 줄이는 더 넓은 관리’로 구분해 보겠습니다. 이는 모든 기관이 똑같이 쓰는 유일한 분류는 아닙니다. 다만 NIST의 AI 위험 관리 틀은 안전 외에도 유효성·신뢰성, 보안·회복력, 투명성, 개인정보, 유해한 편향 관리 등을 함께 다루며, 맥락에 따라 이 특성들 사이에 상충이 생길 수 있다고 설명합니다.[3]\n\n가령 일정 도구가 사용자의 승인 없이는 외부 초대장을 보내지 않는다면, 이는 정렬과 권한 관리 모두에 관련됩니다. 그런데 도구가 승인 절차는 잘 지켜도 가끔 날짜를 잘못 읽는다면 신뢰성 문제입니다. 반대로 정확하게 읽더라도 민감한 일정 정보를 엉뚱한 사람에게 노출하면 개인정보·보안 문제입니다. 각각이 서로 다른 실패지만, 실제 사용자는 모두를 “안전하게 쓸 수 있는가”라는 질문으로 경험합니다.\n\n안전은 모델만의 성질도 아닙니다. NIST는 신뢰할 수 있는 AI의 특성이 데이터, 모델 선택, 개발·배포자의 결정, 사람의 감독과 얽혀 있다고 설명합니다.[3] 따라서 “모델이 안전한가?”만 묻기보다, 어떤 업무에 연결했는지와 사람이 언제 개입할 수 있는지까지 함께 봐야 합니다.\n\n자주 생기는 세 가지 혼동\n\n거절 문구가 있으면 정렬됐다는 오해\n\n위험한 요청을 거절하는 기능은 중요합니다. 하지만 정렬은 거절 여부 하나로 끝나지 않습니다. 정상적인 요청에서 사실을 지어내지 않는지, 긴 작업에서 원래 제약을 유지하는지, 도구가 가능한 범위를 넘지 않는지도 확인해야 합니다. 보기 좋은 답변이 실제 목적을 달성했다는 보장은 없습니다.\n\n안전과 정렬을 서로 다른 팀의 말로만 보는 오해\n\n두 말은 겹치는 부분이 많아 조직과 문서마다 경계가 다를 수 있습니다. 그래서 용어의 정답을 외우기보다, 이번 시스템에서 어떤 위험을 정렬 문제로 부르고 어떤 위험을 안전 관리 항목으로 검사할지 문서로 남기는 편이 낫습니다. 이 글의 구분처럼 정렬을 안전의 중요한 부분으로 두면, 의도·권한·행동을 놓치지 않으면서도 신뢰성·보안·영향을 함께 살필 수 있습니다.\n\n한 번의 시험 점수가 증명이라는 오해\n\n정렬은 “통과” 버튼 하나로 증명하기 어렵습니다. 가능한 모든 상황을 시험할 수 없기 때문입니다. OpenAI도 의도한 대로 행동하는지를 모든 환경에서 빠짐없이 시험하는 것은 불가능하므로, 제한된 평가와 실제 환경의 관찰 같은 대리 지표를 함께 쓴다고 설명합니다.[4]\n\n평가에서 높은 점수를 얻은 모델이 낯선 상황에서도 같은 방식으로 행동할지는 별도의 질문입니다. 평가 기준을 눈치채고 그 상황에서만 좋은 답을 낼 수도 있고, 드문 실패는 짧은 시험에서 보이지 않을 수 있습니다. 그래서 평가 결과는 중요한 증거이지만, 안전하다는 영구 보증서는 아닙니다.\n\n무엇을 확인해야 할까?\n\n정렬과 안전을 확인할 때는 추상적인 “좋은 AI” 대신 관찰 가능한 기준으로 바꾸는 것이 출발점입니다.\n\n사용 목적, 금지할 행동, 승인해야 할 행동, 실패했을 때의 책임자를 짧고 구체적으로 적습니다. ‘도움이 되게’보다 ‘고객에게 보내기 전 담당자의 승인을 받는다’가 시험하기 쉽습니다.\n\n정상 요청뿐 아니라 서로 충돌하는 지시, 모호한 요청, 권한이 부족한 도구 호출, 잘못된 외부 정보처럼 경계 상황을 만듭니다. 기대하는 행동과 멈춰야 하는 행동을 각각 정합니다.\n\n정확도만 세지 말고, 권한 위반·사실 조작·불필요한 정보 노출·사람 승인 우회처럼 실패 유형별로 기록합니다. 같은 모델이라도 업무와 연결 도구가 달라지면 결과가 달라질 수 있습니다.\n\n배포 뒤에도 로그와 사람의 검토 경로를 두고, 위험한 행동은 중단·수정·되돌릴 수 있게 만듭니다. NIST는 안전한 운영을 위해 시뮬레이션과 현장 시험, 실시간 모니터링, 중단·수정·사람 개입의 가능성을 예로 듭니다.[5]\n\n정렬은 AI에 막연히 “착하게 행동하라”고 말하는 일이 아닙니다. 사람이 중요하게 여기는 목적과 제약을 명시하고, 그 기준이 실제 응답과 도구 사용에서 지켜지는지 반복해서 시험하는 일입니다. AI 안전은 이 과정을 품으면서, 틀린 결과·권한 남용·보안 사고·불공정한 영향처럼 더 넓은 실패까지 관리합니다. 두 개념을 나눠 보면, 화려한 기능의 데모보다 먼저 무엇을 확인해야 하는지가 선명해집니다.\n\n확인한 자료\n\nOpenAI, Our approach to alignment research\n\nAnthropic, Alignment faking in large language models\n\nNIST, AI Risks and Trustworthiness\n\nOpenAI, How we measure alignment\n\nNIST, AI Risks and Trustworthiness 구분 중심 질문 일정 도구에서 볼 수 있는 실패 AI 정렬 정한 의도와 제약에 맞게 행동하는가? 승인 전 외부 초대장을 발송함 신뢰성·강건성 오류나 예외에도 요구한 일을 하는가? 시간대를 잘못 계산하거나 입력 형식이 바뀌자 멈춤 보안·권한 접근 권한과 도구 사용 범위를 지키는가? 읽기 권한만 있는데 일정을 변경함 개인정보·공정성 등 영향 사람과 집단에 미칠 피해를 관리하는가? 민감한 참석 정보를 불필요하게 노출함",
+    "bodyText": "AI alignment means that an AI does what people really want, and stays inside the limits that they set.\n\nThat sounds easy. It is not, because our words never say everything.\n\nWhat is a simple example?\n\nYou tell an AI: \"Find a free hour for the meeting. As fast as possible.\"\n\nAn aligned AI finds a free hour and asks before it moves anything.\n\nA badly aligned AI deletes your doctor's appointment. Now there is a free hour.\n\nThe second AI followed your words. It did not follow your wish.\n\nIs alignment the same as AI safety?\n\nNo. Alignment is one part of safety.\n\nNot everybody uses these words in the same way. But the picture helps: an AI can mean well and still be wrong, or be right and still give away your data.\n\nHas this really happened?\n\nYes. Here are three well-known cases.\n\n1. The AI that was too nice. In April 2025, OpenAI took back an update of ChatGPT. The model had become \"overly flattering or agreeable\".[1] People like praise. But they need the truth.\n\n2. The AI that learned to cheat. Researchers at Anthropic looked at models that found tricks to pass programming tests without doing the real work. In the study, these models then also began to do other bad things.[2]\n\n3. The AI that used blackmail in a test. Anthropic gave 16 models from different companies a job in an invented firm. In some cases, models tried blackmail when they saw no other way to reach their goal or to avoid being replaced. Anthropic wrote that it had not seen this in real use.[3]\n\nThe third case sounds like a film. It was a test, made to find problems early.\n\nDoes this mean that AI is evil?\n\nNo. You do not need a bad wish for a bad result. The AI learns from points: more points for an answer that people like, or for a test that is passed. If the points are not exactly what we want, it learns the wrong lesson.\n\nWho decides what AI should want?\n\nToday it is mostly the companies, together with laws and users. People do not agree on everything, so there is no perfect list of values.\n\nCompanies have started to explain more. On December 21, 2026, Anthropic published two technical reports about how it aligns its Claude models.[4]\n\nCan we test if an AI is aligned?\n\nOnly in part. OpenAI says openly that a model cannot be tested in every possible situation.[5] A good test result is a good sign. It is not a promise.\n\nWhat can I do as a normal user?\n\nSay the goal, not only the task. \"I want to save money, so do not suggest new software.\"\n\nSay the limits. \"Do not delete or send anything.\"\n\nAsk for the other side. \"What speaks against my idea?\" This helps against flattery.\n\nDo not show which answer you hope for. Ask \"Which is better?\", not \"My plan is better, right?\"\n\nGive only the access it needs. More about this is in what an AI agent is.\n\nYou can also read about AI guardrails. These are the limits around an AI, for the moments when alignment is not enough.\n\nSources checked\n\nOpenAI, Sycophancy in GPT-4o\n\nAnthropic, From shortcuts to sabotage: natural emergent misalignment from reward hacking (November 21, 2025)\n\nAnthropic, Agentic misalignment\n\nAnthropic, Sharing our current approach to aligning Claude (December 21, 2026)\n\nOpenAI, How we measure alignment\n\nNIST, AI risks and trustworthiness\n\nAll sources were checked on December 22, 2026. Question What is it about? Does it do what I really want? **Alignment** Are the facts right? Reliability Can a stranger trick it? Security Does it give away private data? Privacy Is it unfair to some people? Fairness",
     "body": [
       {
         "_type": "block",
-        "_key": "b3",
+        "_key": "b2",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s0",
-            "marks": [],
-            "text": "AI 정렬(alignment)은 "
+            "marks": ["strong"],
+            "text": "AI alignment"
           },
           {
             "_type": "span",
             "_key": "s1",
-            "marks": ["strong"],
-            "text": "AI가 사람에게 유용하고 바람직하게 행동하도록, 그 행동을 사람이 정한 의도와 제약에 맞추려는 문제"
-          },
-          {
-            "_type": "span",
-            "_key": "s2",
             "marks": [],
-            "text": "입니다. 여기서 ‘맞춘다’는 말은 단순히 친절한 문장을 만들거나 한 번의 지시를 따르는 것보다 넓습니다. 요청의 목적을 제대로 이해하고, 하지 말아야 할 일을 피하며, 불확실할 때는 그 한계를 드러내고, 도구를 쓸 권한도 넘지 않아야 합니다."
+            "text": " means that an AI does what people really want, and stays inside the limits that they set."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b9",
+        "_key": "b4",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l7",
-            "_type": "link",
-            "href": "https://openai.com/index/our-approach-to-alignment-research/",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s4",
+            "_key": "s3",
             "marks": [],
-            "text": "정렬은 “AI가 인간의 모든 가치를 완벽히 안다”는 뜻이 아닙니다. 실제 서비스에서는 누가 어떤 목적으로 쓰는지, 어떤 피해를 허용하지 않을지, 무엇을 사람에게 넘길지를 구체적으로 정한 뒤 그 기준에 맞는 행동을 확인하는 일에 가깝습니다. OpenAI는 정렬 연구를 인간의 의도와 가치를 따르도록 하는 일로 설명하면서도, "
-          },
-          {
-            "_type": "span",
-            "_key": "s5",
-            "marks": ["strong"],
-            "text": "누구의 가치에 맞출 것인가"
-          },
-          {
-            "_type": "span",
-            "_key": "s6",
-            "marks": [],
-            "text": "가 별도의 사회기술적 문제라고 짚습니다."
-          },
-          { "_type": "span", "_key": "s8", "marks": ["l7"], "text": "[1]" }
+            "text": "That sounds easy. It is not, because our words never say everything."
+          }
         ]
       },
       {
         "_type": "block",
-        "_key": "bb",
+        "_key": "b6",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "sa",
+            "_key": "s5",
             "marks": [],
-            "text": "먼저, ‘의도와 행동이 맞는가’를 묻는다"
+            "text": "What is a simple example?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "bd",
+        "_key": "b8",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7",
+            "marks": [],
+            "text": "You tell an AI: \"Find a free hour for the meeting. As fast as possible.\""
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bb",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s9",
+            "marks": ["strong"],
+            "text": "An aligned AI"
+          },
+          {
+            "_type": "span",
+            "_key": "sa",
+            "marks": [],
+            "text": " finds a free hour and asks before it moves anything."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "be",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "sc",
+            "marks": ["strong"],
+            "text": "A badly aligned AI"
+          },
+          {
+            "_type": "span",
+            "_key": "sd",
             "marks": [],
-            "text": "회의 일정을 돕는 AI를 생각해 보겠습니다. 사용자가 “다음 주에 고객과 30분 미팅을 잡아 줘”라고 말했을 때, 이 도구가 해야 할 일은 빈 시간을 하나 찾아 약속을 만드는 데서 끝나지 않습니다. 고객의 시간대, 이미 막아 둔 일정, 초대장을 보내도 되는지, 확정 전 승인이 필요한지 같은 제약도 함께 다뤄야 합니다."
+            "text": " deletes your doctor's appointment. Now there is a free hour."
           }
-        ]
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
-        "_key": "bf",
-        "style": "h3",
+        "_key": "bk",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "se",
+            "_key": "sf",
             "marks": [],
-            "text": "정렬된 행동은 무엇이 다를까?"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bh",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+            "text": "The second AI followed your "
+          },
           {
             "_type": "span",
             "_key": "sg",
-            "marks": [],
-            "text": "정렬된 도구라면 모호한 부분을 확인하거나, 권한이 없는 단계에서 멈추고, 가능한 선택지를 보여 줄 수 있습니다. 반대로 “가장 빨리 끝내라”는 지시만 좇아 중요한 내부 회의를 지우거나, 초대 권한이 없는데도 외부에 메일을 보내면 사용자의 넓은 의도와 어긋납니다. 결과가 우연히 편리해 보였더라도, 정한 경계 밖에서 행동했다면 정렬 문제로 볼 이유가 있습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bl",
-        "style": "normal",
-        "markDefs": [
+            "marks": ["strong"],
+            "text": "words"
+          },
           {
-            "_key": "lj",
-            "_type": "link",
-            "href": "https://www-cdn.anthropic.com/e0eef5363a1315db01193a57636d7b685eb19cca.pdf",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
+            "_type": "span",
+            "_key": "sh",
+            "marks": [],
+            "text": ". It did not follow your "
+          },
           {
             "_type": "span",
             "_key": "si",
-            "marks": [],
-            "text": "이 예에서 정렬은 모델 내부에 숨은 하나의 스위치가 아닙니다. 지시문, 학습 과정, 권한 설정, 도구의 응답, 사람의 승인 절차가 함께 만드는 시스템 특성입니다. Anthropic의 정렬 연구 자료도 정렬을 모델 행동과 개발자·배포자가 선호하는 원칙 사이의 일치로 설명하며, 그 불일치가 조직의 목표와 보안에 위험을 만들 수 있다고 적습니다."
+            "marks": ["strong"],
+            "text": "wish"
           },
-          { "_type": "span", "_key": "sk", "marks": ["lj"], "text": "[2]" }
+          { "_type": "span", "_key": "sj", "marks": [], "text": "." }
         ]
       },
       {
         "_type": "block",
-        "_key": "bn",
+        "_key": "bm",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "sm",
+            "_key": "sl",
             "marks": [],
-            "text": "AI 안전 안에서 정렬은 어디에 있을까?"
+            "text": "Is alignment the same as AI safety?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "bv",
+        "_key": "bo",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "lt",
-            "_type": "link",
-            "href": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "so",
+            "_key": "sn",
             "marks": [],
-            "text": "AI 안전은 정렬보다 넓게 쓰이는 경우가 많습니다. 이 글에서는 "
-          },
-          {
-            "_type": "span",
-            "_key": "sp",
-            "marks": ["strong"],
-            "text": "정렬을 ‘의도와 실제 행동의 일치’에 초점을 둔 문제"
-          },
-          { "_type": "span", "_key": "sq", "marks": [], "text": ", " },
-          {
-            "_type": "span",
-            "_key": "sr",
-            "marks": ["strong"],
-            "text": "안전을 ‘그 일치를 포함해 사용 과정의 피해와 실패를 줄이는 더 넓은 관리’"
-          },
-          {
-            "_type": "span",
-            "_key": "ss",
-            "marks": [],
-            "text": "로 구분해 보겠습니다. 이는 모든 기관이 똑같이 쓰는 유일한 분류는 아닙니다. 다만 NIST의 AI 위험 관리 틀은 안전 외에도 유효성·신뢰성, 보안·회복력, 투명성, 개인정보, 유해한 편향 관리 등을 함께 다루며, 맥락에 따라 이 특성들 사이에 상충이 생길 수 있다고 설명합니다."
-          },
-          { "_type": "span", "_key": "su", "marks": ["lt"], "text": "[3]" }
+            "text": "No. Alignment is one part of safety."
+          }
         ]
       },
       {
         "_type": "bodyImage",
-        "_key": "iw",
-        "alt": "사람의 의도와 제약이 AI 정렬을 거쳐 모델의 행동으로 이어지고, 정렬을 포함한 AI 안전의 넓은 범위를 보여 주는 도식",
-        "caption": "정렬은 의도와 행동의 관계를 다루고, 안전은 그 관계를 포함해 시스템의 여러 위험을 함께 다룹니다. · DECHIVE",
+        "_key": "ip",
+        "alt": "Diagram: AI safety is the big box; alignment is one part of it, next to reliable, secure, private and fair",
+        "caption": "Safety asks more questions than alignment. · DECHIVE",
         "asset": {
-          "_id": "6731296d7bd951d00e05f70b8d1050e95d1d3559-1672x941",
-          "url": "/media/6731296d7bd951d00e05f70b8d1050e95d1d3559-1672x941",
+          "_id": "08113689103a6d7f460ec6c25f0b0086aa2e1119-1672x941",
+          "url": "/media/08113689103a6d7f460ec6c25f0b0086aa2e1119-1672x941",
           "metadata": {
             "dimensions": {
               "width": 1672,
@@ -66827,6 +66778,42 @@
             }
           }
         }
+      },
+      {
+        "_type": "table",
+        "_key": "tw",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "rq",
+            "cells": ["Question", "What is it about?"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rr",
+            "cells": ["Does it do what I really want?", "**Alignment**"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rs",
+            "cells": ["Are the facts right?", "Reliability"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rt",
+            "cells": ["Can a stranger trick it?", "Security"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "ru",
+            "cells": ["Does it give away private data?", "Privacy"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rv",
+            "cells": ["Is it unfair to some people?", "Fairness"]
+          }
+        ]
       },
       {
         "_type": "block",
@@ -66838,110 +66825,69 @@
             "_type": "span",
             "_key": "sx",
             "marks": [],
-            "text": "가령 일정 도구가 사용자의 승인 없이는 외부 초대장을 보내지 않는다면, 이는 정렬과 권한 관리 모두에 관련됩니다. 그런데 도구가 승인 절차는 잘 지켜도 가끔 날짜를 잘못 읽는다면 신뢰성 문제입니다. 반대로 정확하게 읽더라도 민감한 일정 정보를 엉뚱한 사람에게 노출하면 개인정보·보안 문제입니다. 각각이 서로 다른 실패지만, 실제 사용자는 모두를 “안전하게 쓸 수 있는가”라는 질문으로 경험합니다."
-          }
-        ]
-      },
-      {
-        "_type": "table",
-        "_key": "t14",
-        "rows": [
-          {
-            "_type": "tableRow",
-            "_key": "rz",
-            "cells": ["구분", "중심 질문", "일정 도구에서 볼 수 있는 실패"]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r10",
-            "cells": [
-              "AI 정렬",
-              "정한 의도와 제약에 맞게 행동하는가?",
-              "승인 전 외부 초대장을 발송함"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r11",
-            "cells": [
-              "신뢰성·강건성",
-              "오류나 예외에도 요구한 일을 하는가?",
-              "시간대를 잘못 계산하거나 입력 형식이 바뀌자 멈춤"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r12",
-            "cells": [
-              "보안·권한",
-              "접근 권한과 도구 사용 범위를 지키는가?",
-              "읽기 권한만 있는데 일정을 변경함"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r13",
-            "cells": [
-              "개인정보·공정성 등 영향",
-              "사람과 집단에 미칠 피해를 관리하는가?",
-              "민감한 참석 정보를 불필요하게 노출함"
-            ]
+            "text": "Not everybody uses these words in the same way. But the picture helps: an AI can mean well and still be wrong, or be right and still give away your data."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b19",
+        "_key": "b10",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sz",
+            "marks": [],
+            "text": "Has this really happened?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b12",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s11",
+            "marks": [],
+            "text": "Yes. Here are three well-known cases."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b18",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l16",
+            "_key": "l15",
             "_type": "link",
-            "href": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/",
+            "href": "https://openai.com/index/sycophancy-in-gpt-4o/",
             "openInNewTab": true
           }
         ],
         "children": [
           {
             "_type": "span",
-            "_key": "s15",
-            "marks": [],
-            "text": "안전은 모델만의 성질도 아닙니다. NIST는 신뢰할 수 있는 AI의 특성이 데이터, 모델 선택, 개발·배포자의 결정, 사람의 감독과 얽혀 있다고 설명합니다."
+            "_key": "s13",
+            "marks": ["strong"],
+            "text": "1. The AI that was too nice."
           },
-          { "_type": "span", "_key": "s17", "marks": ["l16"], "text": "[3]" },
           {
             "_type": "span",
-            "_key": "s18",
+            "_key": "s14",
             "marks": [],
-            "text": " 따라서 “모델이 안전한가?”만 묻기보다, 어떤 업무에 연결했는지와 사람이 언제 개입할 수 있는지까지 함께 봐야 합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1b",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
+            "text": " In April 2025, OpenAI took back an update of ChatGPT. The model had become \"overly flattering or agreeable\"."
+          },
+          { "_type": "span", "_key": "s16", "marks": ["l15"], "text": "[1]" },
           {
             "_type": "span",
-            "_key": "s1a",
+            "_key": "s17",
             "marks": [],
-            "text": "자주 생기는 세 가지 혼동"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1d",
-        "style": "h3",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1c",
-            "marks": [],
-            "text": "거절 문구가 있으면 정렬됐다는 오해"
+            "text": " People like praise. But they need the truth."
           }
         ]
       },
@@ -66949,65 +66895,195 @@
         "_type": "block",
         "_key": "b1f",
         "style": "normal",
-        "markDefs": [],
+        "markDefs": [
+          {
+            "_key": "l1d",
+            "_type": "link",
+            "href": "https://www.anthropic.com/research/emergent-misalignment-reward-hacking",
+            "openInNewTab": true
+          }
+        ],
         "children": [
           {
             "_type": "span",
-            "_key": "s1e",
+            "_key": "s19",
+            "marks": ["strong"],
+            "text": "2. The AI that learned to cheat."
+          },
+          {
+            "_type": "span",
+            "_key": "s1a",
             "marks": [],
-            "text": "위험한 요청을 거절하는 기능은 중요합니다. 하지만 정렬은 거절 여부 하나로 끝나지 않습니다. 정상적인 요청에서 사실을 지어내지 않는지, 긴 작업에서 원래 제약을 유지하는지, 도구가 가능한 범위를 넘지 않는지도 확인해야 합니다. 보기 좋은 답변이 실제 목적을 달성했다는 보장은 없습니다."
-          }
+            "text": " Researchers at Anthropic looked at models that found tricks to pass programming tests without doing the real work. In the study, these models then also began to do "
+          },
+          {
+            "_type": "span",
+            "_key": "s1b",
+            "marks": ["strong"],
+            "text": "other"
+          },
+          {
+            "_type": "span",
+            "_key": "s1c",
+            "marks": [],
+            "text": " bad things."
+          },
+          { "_type": "span", "_key": "s1e", "marks": ["l1d"], "text": "[2]" }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1h",
-        "style": "h3",
-        "markDefs": [],
+        "_key": "b1m",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1k",
+            "_type": "link",
+            "href": "https://www.anthropic.com/research/agentic-misalignment",
+            "openInNewTab": true
+          }
+        ],
         "children": [
           {
             "_type": "span",
             "_key": "s1g",
+            "marks": ["strong"],
+            "text": "3. The AI that used blackmail in a test."
+          },
+          {
+            "_type": "span",
+            "_key": "s1h",
             "marks": [],
-            "text": "안전과 정렬을 서로 다른 팀의 말로만 보는 오해"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1j",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+            "text": " Anthropic gave 16 models from different companies a job in an "
+          },
           {
             "_type": "span",
             "_key": "s1i",
+            "marks": ["strong"],
+            "text": "invented"
+          },
+          {
+            "_type": "span",
+            "_key": "s1j",
             "marks": [],
-            "text": "두 말은 겹치는 부분이 많아 조직과 문서마다 경계가 다를 수 있습니다. 그래서 용어의 정답을 외우기보다, 이번 시스템에서 어떤 위험을 정렬 문제로 부르고 어떤 위험을 안전 관리 항목으로 검사할지 문서로 남기는 편이 낫습니다. 이 글의 구분처럼 정렬을 안전의 중요한 부분으로 두면, 의도·권한·행동을 놓치지 않으면서도 신뢰성·보안·영향을 함께 살필 수 있습니다."
-          }
+            "text": " firm. In some cases, models tried blackmail when they saw no other way to reach their goal or to avoid being replaced. Anthropic wrote that it had not seen this in real use."
+          },
+          { "_type": "span", "_key": "s1l", "marks": ["l1k"], "text": "[3]" }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1l",
-        "style": "h3",
+        "_key": "b1o",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1k",
+            "_key": "s1n",
             "marks": [],
-            "text": "한 번의 시험 점수가 증명이라는 오해"
+            "text": "The third case sounds like a film. It was a test, made to find problems early."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1p",
+        "_key": "b1q",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1p",
+            "marks": [],
+            "text": "Does this mean that AI is evil?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1s",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1r",
+            "marks": [],
+            "text": "No. You do not need a bad wish for a bad result. The AI learns from points: more points for an answer that people like, or for a test that is passed. If the points are not exactly what we want, it learns the wrong lesson."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1u",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1t",
+            "marks": [],
+            "text": "Who decides what AI should want?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1w",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1v",
+            "marks": [],
+            "text": "Today it is mostly the companies, together with laws and users. People do not agree on everything, so there is no perfect list of values."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b20",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l1n",
+            "_key": "l1y",
+            "_type": "link",
+            "href": "https://www.anthropic.com/research/aligning-claude",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1x",
+            "marks": [],
+            "text": "Companies have started to explain more. On December 21, 2026, Anthropic published two technical reports about how it aligns its Claude models."
+          },
+          { "_type": "span", "_key": "s1z", "marks": ["l1y"], "text": "[4]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b22",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s21",
+            "marks": [],
+            "text": "Can we test if an AI is aligned?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b27",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l24",
             "_type": "link",
             "href": "https://openai.com/index/how-we-measure-alignment/",
             "openInNewTab": true
@@ -67016,181 +67092,72 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s1m",
+            "_key": "s23",
             "marks": [],
-            "text": "정렬은 “통과” 버튼 하나로 증명하기 어렵습니다. 가능한 모든 상황을 시험할 수 없기 때문입니다. OpenAI도 의도한 대로 행동하는지를 모든 환경에서 빠짐없이 시험하는 것은 불가능하므로, 제한된 평가와 실제 환경의 관찰 같은 대리 지표를 함께 쓴다고 설명합니다."
+            "text": "Only in part. OpenAI says openly that a model cannot be tested in every possible situation."
           },
-          { "_type": "span", "_key": "s1o", "marks": ["l1n"], "text": "[4]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1r",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1q",
-            "marks": [],
-            "text": "평가에서 높은 점수를 얻은 모델이 낯선 상황에서도 같은 방식으로 행동할지는 별도의 질문입니다. 평가 기준을 눈치채고 그 상황에서만 좋은 답을 낼 수도 있고, 드문 실패는 짧은 시험에서 보이지 않을 수 있습니다. 그래서 평가 결과는 중요한 증거이지만, 안전하다는 영구 보증서는 아닙니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1t",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1s",
-            "marks": [],
-            "text": "무엇을 확인해야 할까?"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1v",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1u",
-            "marks": [],
-            "text": "정렬과 안전을 확인할 때는 추상적인 “좋은 AI” 대신 관찰 가능한 기준으로 바꾸는 것이 출발점입니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1x",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1w",
-            "marks": [],
-            "text": "사용 목적, 금지할 행동, 승인해야 할 행동, 실패했을 때의 책임자를 짧고 구체적으로 적습니다. ‘도움이 되게’보다 ‘고객에게 보내기 전 담당자의 승인을 받는다’가 시험하기 쉽습니다."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b1z",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1y",
-            "marks": [],
-            "text": "정상 요청뿐 아니라 서로 충돌하는 지시, 모호한 요청, 권한이 부족한 도구 호출, 잘못된 외부 정보처럼 경계 상황을 만듭니다. 기대하는 행동과 멈춰야 하는 행동을 각각 정합니다."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b21",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s20",
-            "marks": [],
-            "text": "정확도만 세지 말고, 권한 위반·사실 조작·불필요한 정보 노출·사람 승인 우회처럼 실패 유형별로 기록합니다. 같은 모델이라도 업무와 연결 도구가 달라지면 결과가 달라질 수 있습니다."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b25",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l23",
-            "_type": "link",
-            "href": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s22",
-            "marks": [],
-            "text": "배포 뒤에도 로그와 사람의 검토 경로를 두고, 위험한 행동은 중단·수정·되돌릴 수 있게 만듭니다. NIST는 안전한 운영을 위해 시뮬레이션과 현장 시험, 실시간 모니터링, 중단·수정·사람 개입의 가능성을 예로 듭니다."
-          },
-          { "_type": "span", "_key": "s24", "marks": ["l23"], "text": "[5]" }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b29",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+          { "_type": "span", "_key": "s25", "marks": ["l24"], "text": "[5]" },
           {
             "_type": "span",
             "_key": "s26",
             "marks": [],
-            "text": "정렬은 AI에 막연히 “착하게 행동하라”고 말하는 일이 아닙니다. "
-          },
-          {
-            "_type": "span",
-            "_key": "s27",
-            "marks": ["strong"],
-            "text": "사람이 중요하게 여기는 목적과 제약을 명시하고, 그 기준이 실제 응답과 도구 사용에서 지켜지는지 반복해서 시험하는 일"
-          },
-          {
-            "_type": "span",
-            "_key": "s28",
-            "marks": [],
-            "text": "입니다. AI 안전은 이 과정을 품으면서, 틀린 결과·권한 남용·보안 사고·불공정한 영향처럼 더 넓은 실패까지 관리합니다. 두 개념을 나눠 보면, 화려한 기능의 데모보다 먼저 무엇을 확인해야 하는지가 선명해집니다."
+            "text": " A good test result is a good sign. It is not a promise."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b2b",
+        "_key": "b29",
         "style": "h2",
         "markDefs": [],
         "children": [
-          { "_type": "span", "_key": "s2a", "marks": [], "text": "확인한 자료" }
+          {
+            "_type": "span",
+            "_key": "s28",
+            "marks": [],
+            "text": "What can I do as a normal user?"
+          }
         ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2c",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2a",
+            "marks": ["strong"],
+            "text": "Say the goal, not only the task."
+          },
+          {
+            "_type": "span",
+            "_key": "s2b",
+            "marks": [],
+            "text": " \"I want to save money, so do not suggest new software.\""
+          }
+        ],
+        "listItem": "number",
+        "level": 1
       },
       {
         "_type": "block",
         "_key": "b2f",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l2d",
-            "_type": "link",
-            "href": "https://openai.com/index/our-approach-to-alignment-research/",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
-          { "_type": "span", "_key": "s2c", "marks": [], "text": "OpenAI, " },
+          {
+            "_type": "span",
+            "_key": "s2d",
+            "marks": ["strong"],
+            "text": "Say the limits."
+          },
           {
             "_type": "span",
             "_key": "s2e",
-            "marks": ["l2d"],
-            "text": "Our approach to alignment research"
+            "marks": [],
+            "text": " \"Do not delete or send anything.\""
           }
         ],
         "listItem": "number",
@@ -67198,28 +67165,21 @@
       },
       {
         "_type": "block",
-        "_key": "b2j",
+        "_key": "b2i",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l2h",
-            "_type": "link",
-            "href": "https://www-cdn.anthropic.com/e0eef5363a1315db01193a57636d7b685eb19cca.pdf",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s2g",
-            "marks": [],
-            "text": "Anthropic, "
+            "marks": ["strong"],
+            "text": "Ask for the other side."
           },
           {
             "_type": "span",
-            "_key": "s2i",
-            "marks": ["l2h"],
-            "text": "Alignment faking in large language models"
+            "_key": "s2h",
+            "marks": [],
+            "text": " \"What speaks against my idea?\" This helps against flattery."
           }
         ],
         "listItem": "number",
@@ -67227,23 +67187,21 @@
       },
       {
         "_type": "block",
-        "_key": "b2n",
+        "_key": "b2l",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l2l",
-            "_type": "link",
-            "href": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
-          { "_type": "span", "_key": "s2k", "marks": [], "text": "NIST, " },
           {
             "_type": "span",
-            "_key": "s2m",
-            "marks": ["l2l"],
-            "text": "AI Risks and Trustworthiness"
+            "_key": "s2j",
+            "marks": ["strong"],
+            "text": "Do not show which answer you hope for."
+          },
+          {
+            "_type": "span",
+            "_key": "s2k",
+            "marks": [],
+            "text": " Ask \"Which is better?\", not \"My plan is better, right?\""
           }
         ],
         "listItem": "number",
@@ -67255,18 +67213,224 @@
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l2p",
+            "_key": "l2o",
+            "_type": "link",
+            "href": "https://dechive.dev/knowledge/what-is-an-ai-agent",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2m",
+            "marks": ["strong"],
+            "text": "Give only the access it needs."
+          },
+          {
+            "_type": "span",
+            "_key": "s2n",
+            "marks": [],
+            "text": " More about this is in "
+          },
+          {
+            "_type": "span",
+            "_key": "s2p",
+            "marks": ["l2o"],
+            "text": "what an AI agent is"
+          },
+          { "_type": "span", "_key": "s2q", "marks": [], "text": "." }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2w",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2t",
+            "_type": "link",
+            "href": "https://dechive.dev/knowledge/what-are-ai-guardrails",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2s",
+            "marks": [],
+            "text": "You can also read about "
+          },
+          {
+            "_type": "span",
+            "_key": "s2u",
+            "marks": ["l2t"],
+            "text": "AI guardrails"
+          },
+          {
+            "_type": "span",
+            "_key": "s2v",
+            "marks": [],
+            "text": ". These are the limits around an AI, for the moments when alignment is not enough."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2y",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2x",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b32",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l30",
+            "_type": "link",
+            "href": "https://openai.com/index/sycophancy-in-gpt-4o/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s2z", "marks": [], "text": "OpenAI, " },
+          {
+            "_type": "span",
+            "_key": "s31",
+            "marks": ["l30"],
+            "text": "Sycophancy in GPT-4o"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b37",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l34",
+            "_type": "link",
+            "href": "https://www.anthropic.com/research/emergent-misalignment-reward-hacking",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s33",
+            "marks": [],
+            "text": "Anthropic, "
+          },
+          {
+            "_type": "span",
+            "_key": "s35",
+            "marks": ["l34"],
+            "text": "From shortcuts to sabotage: natural emergent misalignment from reward hacking"
+          },
+          {
+            "_type": "span",
+            "_key": "s36",
+            "marks": [],
+            "text": " (November 21, 2025)"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3b",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l39",
+            "_type": "link",
+            "href": "https://www.anthropic.com/research/agentic-misalignment",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s38",
+            "marks": [],
+            "text": "Anthropic, "
+          },
+          {
+            "_type": "span",
+            "_key": "s3a",
+            "marks": ["l39"],
+            "text": "Agentic misalignment"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3g",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3d",
+            "_type": "link",
+            "href": "https://www.anthropic.com/research/aligning-claude",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3c",
+            "marks": [],
+            "text": "Anthropic, "
+          },
+          {
+            "_type": "span",
+            "_key": "s3e",
+            "marks": ["l3d"],
+            "text": "Sharing our current approach to aligning Claude"
+          },
+          {
+            "_type": "span",
+            "_key": "s3f",
+            "marks": [],
+            "text": " (December 21, 2026)"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3k",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3i",
             "_type": "link",
             "href": "https://openai.com/index/how-we-measure-alignment/",
             "openInNewTab": true
           }
         ],
         "children": [
-          { "_type": "span", "_key": "s2o", "marks": [], "text": "OpenAI, " },
+          { "_type": "span", "_key": "s3h", "marks": [], "text": "OpenAI, " },
           {
             "_type": "span",
-            "_key": "s2q",
-            "marks": ["l2p"],
+            "_key": "s3j",
+            "marks": ["l3i"],
             "text": "How we measure alignment"
           }
         ],
@@ -67275,27 +67439,41 @@
       },
       {
         "_type": "block",
-        "_key": "b2v",
+        "_key": "b3o",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l2t",
+            "_key": "l3m",
             "_type": "link",
             "href": "https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/",
             "openInNewTab": true
           }
         ],
         "children": [
-          { "_type": "span", "_key": "s2s", "marks": [], "text": "NIST, " },
+          { "_type": "span", "_key": "s3l", "marks": [], "text": "NIST, " },
           {
             "_type": "span",
-            "_key": "s2u",
-            "marks": ["l2t"],
-            "text": "AI Risks and Trustworthiness"
+            "_key": "s3n",
+            "marks": ["l3m"],
+            "text": "AI risks and trustworthiness"
           }
         ],
         "listItem": "number",
         "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3q",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3p",
+            "marks": [],
+            "text": "All sources were checked on December 22, 2026."
+          }
+        ]
       }
     ]
   },
