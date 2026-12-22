@@ -13522,30 +13522,30 @@
   },
   {
     "_id": "knowledge-what-is-model-collapse",
-    "title": "AI가 AI 글로 학습하면 어떻게 될까? 모델 붕괴란",
-    "summary": "모델 붕괴는 생성 모델의 산출물이 다음 세대 학습 자료를 반복해 대체할 때, 드문 사례와 분포의 다양성이 사라질 수 있는 현상입니다. 무엇이 원인인지, 무엇과 다른지, 실제 위험을 어떻게 확인하는지 설명합니다.",
+    "title": "What is model collapse — when AI learns from AI-made text",
+    "summary": "Model collapse is the loss of rare cases and variety when AI models are trained again and again on what earlier models made. Learn why it happens, why AI-made data is not always harmful, and how to check for it.",
     "slug": "what-is-model-collapse",
     "publishedAt": "2026-12-14T05:27:12.024Z",
-    "updatedAt": "2026-12-14T05:27:12Z",
+    "updatedAt": "2026-12-22T00:00:00Z",
     "category": "How AI Works",
     "categorySlug": "how-ai-works",
     "layer": "topics",
     "tags": ["training"],
     "keywords": [
-      "모델 붕괴",
       "model collapse",
-      "생성형 AI",
-      "합성 데이터",
-      "학습 데이터",
-      "데이터 분포"
+      "generative AI",
+      "synthetic data",
+      "training data",
+      "data distribution",
+      "AI-generated text"
     ],
     "thumbnail": {
       "_type": "image",
-      "alt": "어두운 남색 서재의 오른쪽 책상 위에서 황동 스탠드가 여러 장의 종이와 반복 화살표를 비추는 모습",
-      "caption": "생성된 결과가 다음 학습의 재료가 되는 고리에서는, 무엇이 빠졌는지도 함께 살펴야 합니다. · DECHIVE",
+      "alt": "A brass desk lamp lighting a stack of paper on a dark desk, with arrows leading to sheets that carry fewer and fewer lines",
+      "caption": "When output becomes the material for the next round of training, look at what has gone missing too. · DECHIVE",
       "asset": {
-        "_id": "1aa653d448be4c1d031a2bb8503ea724e0906339-1672x941",
-        "url": "/media/1aa653d448be4c1d031a2bb8503ea724e0906339-1672x941",
+        "_id": "eac06df25eddc98699000d955b09ff172ffcd63a-1672x941",
+        "url": "/media/eac06df25eddc98699000d955b09ff172ffcd63a-1672x941",
         "metadata": {
           "dimensions": {
             "width": 1672,
@@ -13555,7 +13555,7 @@
         }
       }
     },
-    "bodyText": "모델 붕괴(model collapse)는 생성 모델이 만든 결과가 다음 세대 모델의 학습 자료에 반복해서 들어가면서, 원래 데이터 분포의 정보와 다양성을 잃어 가는 현상입니다. 핵심은 ‘AI가 만든 글을 한 번 썼다’가 아닙니다. 이전 모델의 출력이 새 학습 자료를 대체하거나 큰 비중을 차지하고, 그 결과가 다시 다음 세대의 입력이 되는 재귀 고리입니다.[1]\n\n최근 생성물이 공개 웹에 빠르게 늘어난다는 보도는 이 개념을 떠올리게 합니다. 그러나 특정 웹페이지가 AI 글인지 완벽히 가려 내는 일과, 실제 학습 세트에서 모델 붕괴가 일어났는지를 판단하는 일은 다릅니다. 이 글은 후자의 개념을 이해하기 위한 안내입니다.\n\n한 문장으로 보면\n\n사람이 만든 다양한 자료로 첫 모델을 학습한 뒤, 그 모델이 만든 글과 이미지를 다음 모델의 주된 학습 자료로 사용한다고 해 보겠습니다. 생성 모델은 대체로 학습 자료에서 자주 보인 패턴을 더 잘 재현합니다. 그래서 드물고 예외적인 사례가 표본에 덜 남을 수 있습니다. 이 손실이 세대를 거쳐 누적되면, 다음 모델은 현실의 폭보다 더 좁은 분포를 배웁니다.\n\n여기서 ‘분포’는 답의 정답률만 뜻하지 않습니다. 어떤 표현·사건·스타일이 얼마나 자주 나타나고, 서로 얼마나 다른지를 포함한 자료의 전체 모습입니다. 원 논문은 이를 생성 모델이 원래 데이터 분포의 꼬리(tail), 즉 가능성은 낮지만 중요한 사건을 먼저 잃는 과정으로 설명합니다.[1]\n\n왜 드문 사례가 먼저 사라질까?\n\n간단한 비유로, 여러 지역의 억양이 섞인 녹음 모음이 있다고 해 보겠습니다. 녹음을 흉내 내는 시스템은 흔한 억양을 비교적 자주 내놓고 희귀한 억양은 적게 내놓을 수 있습니다. 다음 시스템이 원본 녹음 대신 그 결과물만 많이 듣는다면, 희귀한 억양을 배울 기회도 줄어듭니다. 반복할수록 결과는 매끈해 보일 수 있지만, 표현의 범위는 좁아집니다.\n\n이것은 모델이 일부러 사실을 삭제해서만 생기는 문제가 아닙니다. 유한한 수의 생성 표본에는 원래부터 드문 사례가 빠질 가능성이 있습니다. 여기에 모델의 근사 오차와 생성 과정의 오차가 더해지면, 빠진 정보가 다음 세대에서 복원되지 못하고 누적될 수 있습니다. Nature에 실린 연구는 이런 재귀 학습에서 초기에는 분포의 꼬리가 사라지고, 더 진행하면 원래 분포와 닮지 않은 낮은 분산의 상태로 갈 수 있음을 이론과 실험으로 보였습니다.[1]\n\nAI가 만든 데이터는 모두 위험할까?\n\n그렇지 않습니다. ‘합성 데이터’와 ‘모델 붕괴’는 같은 말이 아닙니다. 합성 데이터는 시뮬레이터나 생성 모델로 만든 데이터 전반을 가리키고, 모델 붕괴는 특히 재귀적으로 생성물에 의존하면서 원래 분포가 훼손되는 동학을 말합니다.\n\n생성물이 일부 포함됐다고 곧바로 붕괴라고 단정할 수는 없습니다. 연구 조건과 데이터 구성에 따라 결과가 달라집니다. 실제 데이터와 생성 데이터를 누적해 함께 보존한 실험에서는, 이전 세대 자료를 새 생성물로 교체하는 조건에서 보인 붕괴가 피할 수 없다는 결론이 나오지 않았습니다.[2] 따라서 중요한 질문은 “AI 데이터가 있나?”보다 “무엇을 얼마나 대체했고, 원래 자료를 계속 보존했나?”입니다.\n\n성능 하락과도 다르다\n\n모델 성능이 떨어지는 원인은 많습니다. 배포 환경이 달라진 분포 이동, 잘못된 라벨, 편향된 표본, 과적합, 평가 누출은 모두 성능 문제를 일으킬 수 있습니다. 모델 붕괴는 그중에서도 생성 모델의 산출물이 후속 학습에 되먹임되어 분포가 세대별로 좁아지는 특정한 메커니즘입니다.\n\n그러므로 다음 징후 하나만으로는 진단할 수 없습니다.\n\n답변이 밋밋해졌다.\n\n특정 벤치마크 점수가 내려갔다.\n\n학습 자료에 AI 생성물이 조금 섞였다.\n\n반대로 같은 초기 자료와 평가 기준을 두고, 생성물 비중 또는 재귀 횟수만 바꾼 비교에서 희귀 사례의 재현·성능·분산이 지속적으로 감소한다면 모델 붕괴 가설을 검토할 근거가 생깁니다. 원 연구도 언어 모델뿐 아니라 가우스 혼합 모델과 변분 오토인코더를 사용해 이러한 재귀 효과를 분석했습니다.[1]\n\n어떻게 확인할까?\n\n현업에서 ‘붕괴했다’고 말하려면 생성 여부 탐지 하나에 기대기보다, 자료 이력과 세대별 평가를 함께 봐야 합니다.\n\n학습 자료의 출처와 생성 시점, 사람 자료·생성물의 비율, 필터링 규칙을 기록합니다.\n\n원래 사람 자료의 보존본과 독립 평가 세트를 분리해 둡니다. 다음 세대의 결과로 평가 세트를 고치지 않습니다.\n\n평균 점수만 보지 말고 희귀 범주·긴 꼬리 사례·지역·언어 변형처럼 빠지기 쉬운 구간을 별도로 측정합니다.\n\n생성물을 추가한 조건과 원본을 교체한 조건을 구분해, 세대별 다양성·오류·분산 변화를 같은 방법으로 비교합니다.\n\n손실이 확인되면 새롭고 검증된 실제 자료를 보강하고, 생성물의 출처·품질·비중을 다시 조정합니다.\n\n이 목록은 만능 처방이 아니라 검증의 출발점입니다. 특히 ‘다양성’은 과제마다 측정법이 다릅니다. 글 생성에서는 드문 사실·표현·언어 변형에 대한 오류를, 이미지 생성에서는 드문 속성 조합이나 모드의 재현을 별도 지표로 설계해야 합니다.\n\n기억할 기준\n\n모델 붕괴는 AI가 AI 글을 읽는 모든 상황의 이름이 아닙니다. 원래 자료의 폭을 잃은 생성물이 다음 학습을 지배하고, 그 손실이 세대마다 되먹임되는 위험을 가리킵니다. 따라서 좋은 대응은 막연히 합성 데이터를 금지하는 데 있지 않습니다. 원본·출처·평가 기준을 보존하고, 드문 사례가 사라지는지를 세대별로 비교하는 데 있습니다.\n\n확인한 자료\n\nNature, “AI models collapse when trained on recursively generated data”\n\narXiv, “Is Model Collapse Inevitable? Breaking the Curse of Recursion by Accumulating Real and Synthetic Data” 구분 무엇을 말하나 주의할 점 합성 데이터 사용 생성한 데이터를 학습·시험·보강에 활용 원본과의 차이, 라벨·품질을 따로 검증해야 함 데이터 증강 기존 사례에 과제 의미를 보존하는 변형 적용 원본 분할과 평가 자료가 섞이지 않아야 함 모델 붕괴 이전 모델의 출력이 다음 세대의 자료를 반복해 대체·오염 드문 사례와 다양성의 손실이 세대별로 누적되는지 봐야 함 데이터 오염 출처·품질·권리·정확성이 불명확한 자료가 섞임 모델 붕괴가 아닌 별도의 문제도 포함함",
+    "bodyText": "Model collapse is the gradual loss of information and variety when the output of generative AI models is used, again and again, to train the next models. Using a piece of AI-made text once is not collapse. The danger is a loop: the output of one model replaces much of the original training data, and the next model's output does the same again.[1]\n\nWhat happens in model collapse?\n\nSuppose a first model learns from varied data made by people. The next model then learns mainly from text and images that the first model made. Generative models tend to reproduce common patterns well, so rare and unusual cases may appear less often in the output. If this loss builds up over generations, later models learn a world that is narrower than the real one.\n\nResearchers describe this in terms of the data's distribution: which expressions, events and styles appear, how often, and how different they are from each other. A study in Nature in 2024 found that the \"tails\" of the distribution, the unlikely cases, disappear first.[1]\n\nWhy do rare cases disappear first?\n\nImagine a collection of recordings with accents from many regions. A system that imitates them produces common accents often and rare ones seldom. If the next system hears mostly those imitations and few of the original recordings, it has less chance to learn the rare accents. The results may sound smooth, but the range gets smaller each time.\n\nNo one has to delete anything on purpose. The study names three sources of error that build up over generations:\n\nLimited samples. Any finite set of generated examples can miss rare cases. This is the main cause.\n\nLimited models. A model may be unable to represent the data fully.\n\nImperfect training. The way a model learns adds errors of its own.\n\nIn late stages, the model can end up with a distribution that hardly resembles the original, often with much less variety.[1]\n\nIs all AI-made data harmful?\n\nNo. Synthetic data, meaning data made by a simulator or a generative model, is a broad term. Model collapse is one specific process that can happen when you depend on it repeatedly.\n\nWhat you do with the original data makes the difference. In a 2024 study, replacing real data with each generation's synthetic data did tend towards collapse. When the synthetic data was added alongside the original real data, collapse was avoided. The result held across several model sizes and types.[2]\n\nThe Nature study points the same way. When 10% of the original data was kept in each round, performance fell only slightly.[1]\n\nSo \"is there AI data in the mix?\" is not the most useful question. Ask how much it replaced, and whether the original data was kept.\n\nIs every drop in quality model collapse?\n\nNo. Performance can fall for many reasons: the real world has changed since training, labels are wrong, samples are biased, or the model has memorised its training data too closely. None of these signs proves collapse alone:\n\nThe answers have become bland.\n\nA benchmark score went down.\n\nSome AI-made text was found in the training data.\n\nBetter evidence comes from a comparison. Start from the same data and the same test, and change only the share of generated data or the number of rounds. If rare cases, performance and variety keep falling, model collapse is a reasonable explanation.\n\nHow do you check for model collapse?\n\nRecord the data's history. Note where it came from, when it was made, how much is AI-made and which filters were used.\n\nProtect the originals. Keep a copy of the human-made data and a separate test set. Never update the test set with model output.\n\nMeasure rare cases separately. Look at rare categories, regions and language varieties, not only the average.\n\nCompare adding with replacing. Track variety and errors over generations in the same way for both.\n\nRepair the mix. If you find losses, add new, verified real data and adjust the share and quality of generated data.\n\nThis is a starting point, not a cure for everything. \"Variety\" is also measured differently for each task. For text, you might test rare facts and language varieties. For images, you might test unusual combinations of features.\n\nWhat should you remember?\n\nModel collapse is not a name for every case of AI reading AI-made text. It is the risk that generated data which has already lost some of the original range comes to dominate training, and that the loss is passed on each time. The answer is not a blanket ban on synthetic data. Keep the originals, know your sources, and check in every generation whether rare cases are still there.\n\nSources checked\n\nShumailov et al., Nature, AI models collapse when trained on recursively generated data (July 2024, author correction March 2025)\n\nGerstgrasser et al., arXiv, Is Model Collapse Inevitable? Breaking the Curse of Recursion by Accumulating Real and Synthetic Data (April 2024)\n\nBoth sources were checked again on December 22, 2026. Term What it means What to watch Using synthetic data Generated data helps with training or testing Check quality and how it differs from real data Data augmentation Existing examples are changed in ways that keep their meaning Keep training and test data separate Model collapse Model output repeatedly replaces the original data Whether rare cases and variety shrink over generations Data contamination Material of unclear source, quality or rights gets mixed in Includes problems that have nothing to do with collapse",
     "body": [
       {
         "_type": "block",
@@ -13574,19 +13574,19 @@
             "_type": "span",
             "_key": "s0",
             "marks": [],
-            "text": "모델 붕괴(model collapse)는 "
+            "text": "Model collapse is "
           },
           {
             "_type": "span",
             "_key": "s1",
             "marks": ["strong"],
-            "text": "생성 모델이 만든 결과가 다음 세대 모델의 학습 자료에 반복해서 들어가면서, 원래 데이터 분포의 정보와 다양성을 잃어 가는 현상"
+            "text": "the gradual loss of information and variety when the output of generative AI models is used, again and again, to train the next models"
           },
           {
             "_type": "span",
             "_key": "s2",
             "marks": [],
-            "text": "입니다. 핵심은 ‘AI가 만든 글을 한 번 썼다’가 아닙니다. 이전 모델의 출력이 새 학습 자료를 대체하거나 큰 비중을 차지하고, 그 결과가 다시 다음 세대의 입력이 되는 재귀 고리입니다."
+            "text": ". Using a piece of AI-made text once is not collapse. The danger is a loop: the output of one model replaces much of the original training data, and the next model's output does the same again."
           },
           { "_type": "span", "_key": "s4", "marks": ["l3"], "text": "[1]" }
         ]
@@ -13594,53 +13594,39 @@
       {
         "_type": "block",
         "_key": "b7",
-        "style": "normal",
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s6",
             "marks": [],
-            "text": "최근 생성물이 공개 웹에 빠르게 늘어난다는 보도는 이 개념을 떠올리게 합니다. 그러나 특정 웹페이지가 AI 글인지 완벽히 가려 내는 일과, 실제 학습 세트에서 모델 붕괴가 일어났는지를 판단하는 일은 다릅니다. 이 글은 후자의 개념을 이해하기 위한 안내입니다."
+            "text": "What happens in model collapse?"
           }
         ]
       },
       {
         "_type": "block",
         "_key": "b9",
-        "style": "h2",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s8",
             "marks": [],
-            "text": "한 문장으로 보면"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bb",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sa",
-            "marks": [],
-            "text": "사람이 만든 다양한 자료로 첫 모델을 학습한 뒤, 그 모델이 만든 글과 이미지를 다음 모델의 주된 학습 자료로 사용한다고 해 보겠습니다. 생성 모델은 대체로 학습 자료에서 자주 보인 패턴을 더 잘 재현합니다. 그래서 드물고 예외적인 사례가 표본에 덜 남을 수 있습니다. 이 손실이 세대를 거쳐 누적되면, 다음 모델은 현실의 폭보다 더 좁은 분포를 배웁니다."
+            "text": "Suppose a first model learns from varied data made by people. The next model then learns mainly from text and images that the first model made. Generative models tend to reproduce common patterns well, so rare and unusual cases may appear less often in the output. If this loss builds up over generations, later models learn a world that is narrower than the real one."
           }
         ]
       },
       {
         "_type": "bodyImage",
-        "_key": "ic",
-        "alt": "사람 자료에서 첫 모델, 생성물, 다음 모델을 거쳐 드문 사례가 먼저 사라지는 재귀 학습 흐름도",
-        "caption": "재귀 학습의 위험은 생성물 자체보다, 원래 자료를 대체하며 반복되는 과정에 있습니다. · DECHIVE",
+        "_key": "ia",
+        "alt": "Diagram: human data has common and rare cases, rare cases fade first after one round, and only common cases are left after many rounds. Replacing the original data leads toward collapse, while keeping it avoided collapse in tests",
+        "caption": "The risk lies in replacing the original data over and over, more than in AI-made data itself. · DECHIVE",
         "asset": {
-          "_id": "cd167ed26305ce45f905102bd692ea3a0cdebdbb-1672x941",
-          "url": "/media/cd167ed26305ce45f905102bd692ea3a0cdebdbb-1672x941",
+          "_id": "59d845d556c2527f3bc52ee82d4beb12a75d5657-1672x941",
+          "url": "/media/59d845d556c2527f3bc52ee82d4beb12a75d5657-1672x941",
           "metadata": {
             "dimensions": {
               "width": 1672,
@@ -13652,11 +13638,11 @@
       },
       {
         "_type": "block",
-        "_key": "bg",
+        "_key": "bi",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "le",
+            "_key": "lg",
             "_type": "link",
             "href": "https://www.nature.com/articles/s41586-024-07566-y",
             "openInNewTab": true
@@ -13665,38 +13651,57 @@
         "children": [
           {
             "_type": "span",
-            "_key": "sd",
+            "_key": "sb",
             "marks": [],
-            "text": "여기서 ‘분포’는 답의 정답률만 뜻하지 않습니다. 어떤 표현·사건·스타일이 얼마나 자주 나타나고, 서로 얼마나 다른지를 포함한 자료의 전체 모습입니다. 원 논문은 이를 생성 모델이 원래 데이터 분포의 꼬리(tail), 즉 가능성은 낮지만 중요한 사건을 먼저 잃는 과정으로 설명합니다."
+            "text": "Researchers describe this in terms of the data's "
           },
-          { "_type": "span", "_key": "sf", "marks": ["le"], "text": "[1]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bi",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
           {
             "_type": "span",
-            "_key": "sh",
+            "_key": "sc",
+            "marks": ["strong"],
+            "text": "distribution"
+          },
+          {
+            "_type": "span",
+            "_key": "sd",
             "marks": [],
-            "text": "왜 드문 사례가 먼저 사라질까?"
-          }
+            "text": ": which expressions, events and styles appear, how often, and how different they are from each other. A study in "
+          },
+          { "_type": "span", "_key": "se", "marks": ["em"], "text": "Nature" },
+          {
+            "_type": "span",
+            "_key": "sf",
+            "marks": [],
+            "text": " in 2024 found that the \"tails\" of the distribution, the unlikely cases, disappear first."
+          },
+          { "_type": "span", "_key": "sh", "marks": ["lg"], "text": "[1]" }
         ]
       },
       {
         "_type": "block",
         "_key": "bk",
-        "style": "normal",
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "sj",
             "marks": [],
-            "text": "간단한 비유로, 여러 지역의 억양이 섞인 녹음 모음이 있다고 해 보겠습니다. 녹음을 흉내 내는 시스템은 흔한 억양을 비교적 자주 내놓고 희귀한 억양은 적게 내놓을 수 있습니다. 다음 시스템이 원본 녹음 대신 그 결과물만 많이 듣는다면, 희귀한 억양을 배울 기회도 줄어듭니다. 반복할수록 결과는 매끈해 보일 수 있지만, 표현의 범위는 좁아집니다."
+            "text": "Why do rare cases disappear first?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bm",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sl",
+            "marks": [],
+            "text": "Imagine a collection of recordings with accents from many regions. A system that imitates them produces common accents often and rare ones seldom. If the next system hears mostly those imitations and few of the original recordings, it has less chance to learn the rare accents. The results may sound smooth, but the range gets smaller each time."
           }
         ]
       },
@@ -13704,37 +13709,37 @@
         "_type": "block",
         "_key": "bo",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "lm",
-            "_type": "link",
-            "href": "https://www.nature.com/articles/s41586-024-07566-y",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "sl",
+            "_key": "sn",
             "marks": [],
-            "text": "이것은 모델이 일부러 사실을 삭제해서만 생기는 문제가 아닙니다. 유한한 수의 생성 표본에는 원래부터 드문 사례가 빠질 가능성이 있습니다. 여기에 모델의 근사 오차와 생성 과정의 오차가 더해지면, 빠진 정보가 다음 세대에서 복원되지 못하고 누적될 수 있습니다. Nature에 실린 연구는 이런 재귀 학습에서 초기에는 분포의 꼬리가 사라지고, 더 진행하면 원래 분포와 닮지 않은 낮은 분산의 상태로 갈 수 있음을 이론과 실험으로 보였습니다."
-          },
-          { "_type": "span", "_key": "sn", "marks": ["lm"], "text": "[1]" }
+            "text": "No one has to delete anything on purpose. The study names three sources of error that build up over generations:"
+          }
         ]
       },
       {
         "_type": "block",
-        "_key": "bq",
-        "style": "h2",
+        "_key": "br",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "sp",
+            "marks": ["strong"],
+            "text": "Limited samples."
+          },
+          {
+            "_type": "span",
+            "_key": "sq",
             "marks": [],
-            "text": "AI가 만든 데이터는 모두 위험할까?"
+            "text": " Any finite set of generated examples can miss rare cases. This is the main cause."
           }
-        ]
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
@@ -13744,73 +13749,153 @@
         "children": [
           {
             "_type": "span",
-            "_key": "sr",
-            "marks": [],
-            "text": "그렇지 않습니다. ‘합성 데이터’와 ‘모델 붕괴’는 같은 말이 아닙니다. 합성 데이터는 시뮬레이터나 생성 모델로 만든 데이터 전반을 가리키고, 모델 붕괴는 특히 "
+            "_key": "ss",
+            "marks": ["strong"],
+            "text": "Limited models."
           },
           {
             "_type": "span",
-            "_key": "ss",
+            "_key": "st",
+            "marks": [],
+            "text": " A model may be unable to represent the data fully."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bx",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sv",
             "marks": ["strong"],
-            "text": "재귀적으로 생성물에 의존하면서 원래 분포가 훼손되는 동학"
+            "text": "Imperfect training."
           },
-          { "_type": "span", "_key": "st", "marks": [], "text": "을 말합니다." }
+          {
+            "_type": "span",
+            "_key": "sw",
+            "marks": [],
+            "text": " The way a model learns adds errors of its own."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b11",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lz",
+            "_type": "link",
+            "href": "https://www.nature.com/articles/s41586-024-07566-y",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sy",
+            "marks": [],
+            "text": "In late stages, the model can end up with a distribution that hardly resembles the original, often with much less variety."
+          },
+          { "_type": "span", "_key": "s10", "marks": ["lz"], "text": "[1]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b13",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s12",
+            "marks": [],
+            "text": "Is all AI-made data harmful?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b17",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s14", "marks": [], "text": "No. " },
+          {
+            "_type": "span",
+            "_key": "s15",
+            "marks": ["strong"],
+            "text": "Synthetic data"
+          },
+          {
+            "_type": "span",
+            "_key": "s16",
+            "marks": [],
+            "text": ", meaning data made by a simulator or a generative model, is a broad term. Model collapse is one specific process that can happen when you depend on it repeatedly."
+          }
         ]
       },
       {
         "_type": "table",
-        "_key": "t10",
+        "_key": "t1d",
         "rows": [
           {
             "_type": "tableRow",
-            "_key": "rv",
-            "cells": ["구분", "무엇을 말하나", "주의할 점"]
+            "_key": "r18",
+            "cells": ["Term", "What it means", "What to watch"]
           },
           {
             "_type": "tableRow",
-            "_key": "rw",
+            "_key": "r19",
             "cells": [
-              "합성 데이터 사용",
-              "생성한 데이터를 학습·시험·보강에 활용",
-              "원본과의 차이, 라벨·품질을 따로 검증해야 함"
+              "Using synthetic data",
+              "Generated data helps with training or testing",
+              "Check quality and how it differs from real data"
             ]
           },
           {
             "_type": "tableRow",
-            "_key": "rx",
+            "_key": "r1a",
             "cells": [
-              "데이터 증강",
-              "기존 사례에 과제 의미를 보존하는 변형 적용",
-              "원본 분할과 평가 자료가 섞이지 않아야 함"
+              "Data augmentation",
+              "Existing examples are changed in ways that keep their meaning",
+              "Keep training and test data separate"
             ]
           },
           {
             "_type": "tableRow",
-            "_key": "ry",
+            "_key": "r1b",
             "cells": [
-              "모델 붕괴",
-              "이전 모델의 출력이 다음 세대의 자료를 반복해 대체·오염",
-              "드문 사례와 다양성의 손실이 세대별로 누적되는지 봐야 함"
+              "Model collapse",
+              "Model output repeatedly replaces the original data",
+              "Whether rare cases and variety shrink over generations"
             ]
           },
           {
             "_type": "tableRow",
-            "_key": "rz",
+            "_key": "r1c",
             "cells": [
-              "데이터 오염",
-              "출처·품질·권리·정확성이 불명확한 자료가 섞임",
-              "모델 붕괴가 아닌 별도의 문제도 포함함"
+              "Data contamination",
+              "Material of unclear source, quality or rights gets mixed in",
+              "Includes problems that have nothing to do with collapse"
             ]
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b19",
+        "_key": "b1j",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l16",
+            "_key": "l1h",
             "_type": "link",
             "href": "https://arxiv.org/abs/2404.01413",
             "openInNewTab": true
@@ -13819,132 +13904,24 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s11",
-            "marks": [],
-            "text": "생성물이 일부 포함됐다고 곧바로 붕괴라고 단정할 수는 없습니다. 연구 조건과 데이터 구성에 따라 결과가 달라집니다. 실제 데이터와 생성 데이터를 "
-          },
-          {
-            "_type": "span",
-            "_key": "s12",
-            "marks": ["strong"],
-            "text": "누적"
-          },
-          {
-            "_type": "span",
-            "_key": "s13",
-            "marks": [],
-            "text": "해 함께 보존한 실험에서는, 이전 세대 자료를 새 생성물로 "
-          },
-          {
-            "_type": "span",
-            "_key": "s14",
-            "marks": ["strong"],
-            "text": "교체"
-          },
-          {
-            "_type": "span",
-            "_key": "s15",
-            "marks": [],
-            "text": "하는 조건에서 보인 붕괴가 피할 수 없다는 결론이 나오지 않았습니다."
-          },
-          { "_type": "span", "_key": "s17", "marks": ["l16"], "text": "[2]" },
-          {
-            "_type": "span",
-            "_key": "s18",
-            "marks": [],
-            "text": " 따라서 중요한 질문은 “AI 데이터가 있나?”보다 “무엇을 얼마나 대체했고, 원래 자료를 계속 보존했나?”입니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1b",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1a",
-            "marks": [],
-            "text": "성능 하락과도 다르다"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1d",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1c",
-            "marks": [],
-            "text": "모델 성능이 떨어지는 원인은 많습니다. 배포 환경이 달라진 분포 이동, 잘못된 라벨, 편향된 표본, 과적합, 평가 누출은 모두 성능 문제를 일으킬 수 있습니다. 모델 붕괴는 그중에서도 생성 모델의 산출물이 후속 학습에 되먹임되어 분포가 세대별로 좁아지는 특정한 메커니즘입니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1f",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
             "_key": "s1e",
             "marks": [],
-            "text": "그러므로 다음 징후 하나만으로는 진단할 수 없습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1h",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+            "text": "What you do with the original data makes the difference. In a 2024 study, replacing real data with each generation's synthetic data did tend towards collapse. When the synthetic data was "
+          },
+          {
+            "_type": "span",
+            "_key": "s1f",
+            "marks": ["strong"],
+            "text": "added alongside the original real data"
+          },
           {
             "_type": "span",
             "_key": "s1g",
             "marks": [],
-            "text": "답변이 밋밋해졌다."
-          }
-        ],
-        "listItem": "bullet",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b1j",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1i",
-            "marks": [],
-            "text": "특정 벤치마크 점수가 내려갔다."
-          }
-        ],
-        "listItem": "bullet",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b1l",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1k",
-            "marks": [],
-            "text": "학습 자료에 AI 생성물이 조금 섞였다."
-          }
-        ],
-        "listItem": "bullet",
-        "level": 1
+            "text": ", collapse was avoided. The result held across several model sizes and types."
+          },
+          { "_type": "span", "_key": "s1i", "marks": ["l1h"], "text": "[2]" }
+        ]
       },
       {
         "_type": "block",
@@ -13959,27 +13936,15 @@
           }
         ],
         "children": [
+          { "_type": "span", "_key": "s1k", "marks": [], "text": "The " },
+          { "_type": "span", "_key": "s1l", "marks": ["em"], "text": "Nature" },
           {
             "_type": "span",
             "_key": "s1m",
             "marks": [],
-            "text": "반대로 같은 초기 자료와 평가 기준을 두고, 생성물 비중 또는 재귀 횟수만 바꾼 비교에서 희귀 사례의 재현·성능·분산이 지속적으로 감소한다면 모델 붕괴 가설을 검토할 근거가 생깁니다. 원 연구도 언어 모델뿐 아니라 가우스 혼합 모델과 변분 오토인코더를 사용해 이러한 재귀 효과를 분석했습니다."
+            "text": " study points the same way. When 10% of the original data was kept in each round, performance fell only slightly."
           },
           { "_type": "span", "_key": "s1o", "marks": ["l1n"], "text": "[1]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1r",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1q",
-            "marks": [],
-            "text": "어떻게 확인할까?"
-          }
         ]
       },
       {
@@ -13990,27 +13955,32 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s1s",
+            "_key": "s1q",
             "marks": [],
-            "text": "현업에서 ‘붕괴했다’고 말하려면 생성 여부 탐지 하나에 기대기보다, 자료 이력과 세대별 평가를 함께 봐야 합니다."
-          }
+            "text": "So \"is there AI data in the mix?\" is not the most useful question. Ask "
+          },
+          {
+            "_type": "span",
+            "_key": "s1r",
+            "marks": ["strong"],
+            "text": "how much it replaced, and whether the original data was kept"
+          },
+          { "_type": "span", "_key": "s1s", "marks": [], "text": "." }
         ]
       },
       {
         "_type": "block",
         "_key": "b1v",
-        "style": "normal",
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s1u",
             "marks": [],
-            "text": "학습 자료의 출처와 생성 시점, 사람 자료·생성물의 비율, 필터링 규칙을 기록합니다."
+            "text": "Is every drop in quality model collapse?"
           }
-        ],
-        "listItem": "number",
-        "level": 1
+        ]
       },
       {
         "_type": "block",
@@ -14022,11 +13992,9 @@
             "_type": "span",
             "_key": "s1w",
             "marks": [],
-            "text": "원래 사람 자료의 보존본과 독립 평가 세트를 분리해 둡니다. 다음 세대의 결과로 평가 세트를 고치지 않습니다."
+            "text": "No. Performance can fall for many reasons: the real world has changed since training, labels are wrong, samples are biased, or the model has memorised its training data too closely. None of these signs proves collapse alone:"
           }
-        ],
-        "listItem": "number",
-        "level": 1
+        ]
       },
       {
         "_type": "block",
@@ -14038,10 +14006,10 @@
             "_type": "span",
             "_key": "s1y",
             "marks": [],
-            "text": "평균 점수만 보지 말고 희귀 범주·긴 꼬리 사례·지역·언어 변형처럼 빠지기 쉬운 구간을 별도로 측정합니다."
+            "text": "The answers have become bland."
           }
         ],
-        "listItem": "number",
+        "listItem": "bullet",
         "level": 1
       },
       {
@@ -14054,10 +14022,10 @@
             "_type": "span",
             "_key": "s20",
             "marks": [],
-            "text": "생성물을 추가한 조건과 원본을 교체한 조건을 구분해, 세대별 다양성·오류·분산 변화를 같은 방법으로 비교합니다."
+            "text": "A benchmark score went down."
           }
         ],
-        "listItem": "number",
+        "listItem": "bullet",
         "level": 1
       },
       {
@@ -14070,10 +14038,10 @@
             "_type": "span",
             "_key": "s22",
             "marks": [],
-            "text": "손실이 확인되면 새롭고 검증된 실제 자료를 보강하고, 생성물의 출처·품질·비중을 다시 조정합니다."
+            "text": "Some AI-made text was found in the training data."
           }
         ],
-        "listItem": "number",
+        "listItem": "bullet",
         "level": 1
       },
       {
@@ -14086,7 +14054,7 @@
             "_type": "span",
             "_key": "s24",
             "marks": [],
-            "text": "이 목록은 만능 처방이 아니라 검증의 출발점입니다. 특히 ‘다양성’은 과제마다 측정법이 다릅니다. 글 생성에서는 드문 사실·표현·언어 변형에 대한 오류를, 이미지 생성에서는 드문 속성 조합이나 모드의 재현을 별도 지표로 설계해야 합니다."
+            "text": "Better evidence comes from a comparison. Start from the same data and the same test, and change only the share of generated data or the number of rounds. If rare cases, performance and variety keep falling, model collapse is a reasonable explanation."
           }
         ]
       },
@@ -14096,93 +14064,277 @@
         "style": "h2",
         "markDefs": [],
         "children": [
-          { "_type": "span", "_key": "s26", "marks": [], "text": "기억할 기준" }
+          {
+            "_type": "span",
+            "_key": "s26",
+            "marks": [],
+            "text": "How do you check for model collapse?"
+          }
         ]
       },
       {
         "_type": "block",
-        "_key": "b2b",
+        "_key": "b2a",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s28",
-            "marks": [],
-            "text": "모델 붕괴는 AI가 AI 글을 읽는 모든 상황의 이름이 아닙니다. "
+            "marks": ["strong"],
+            "text": "Record the data's history."
           },
           {
             "_type": "span",
             "_key": "s29",
+            "marks": [],
+            "text": " Note where it came from, when it was made, how much is AI-made and which filters were used."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2d",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2b",
             "marks": ["strong"],
-            "text": "원래 자료의 폭을 잃은 생성물이 다음 학습을 지배하고, 그 손실이 세대마다 되먹임되는 위험"
+            "text": "Protect the originals."
           },
           {
             "_type": "span",
-            "_key": "s2a",
+            "_key": "s2c",
             "marks": [],
-            "text": "을 가리킵니다. 따라서 좋은 대응은 막연히 합성 데이터를 금지하는 데 있지 않습니다. 원본·출처·평가 기준을 보존하고, 드문 사례가 사라지는지를 세대별로 비교하는 데 있습니다."
+            "text": " Keep a copy of the human-made data and a separate test set. Never update the test set with model output."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2g",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2e",
+            "marks": ["strong"],
+            "text": "Measure rare cases separately."
+          },
+          {
+            "_type": "span",
+            "_key": "s2f",
+            "marks": [],
+            "text": " Look at rare categories, regions and language varieties, not only the average."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2j",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2h",
+            "marks": ["strong"],
+            "text": "Compare adding with replacing."
+          },
+          {
+            "_type": "span",
+            "_key": "s2i",
+            "marks": [],
+            "text": " Track variety and errors over generations in the same way for both."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2m",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2k",
+            "marks": ["strong"],
+            "text": "Repair the mix."
+          },
+          {
+            "_type": "span",
+            "_key": "s2l",
+            "marks": [],
+            "text": " If you find losses, add new, verified real data and adjust the share and quality of generated data."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2o",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2n",
+            "marks": [],
+            "text": "This is a starting point, not a cure for everything. \"Variety\" is also measured differently for each task. For text, you might test rare facts and language varieties. For images, you might test unusual combinations of features."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b2d",
+        "_key": "b2q",
         "style": "h2",
         "markDefs": [],
         "children": [
-          { "_type": "span", "_key": "s2c", "marks": [], "text": "확인한 자료" }
+          {
+            "_type": "span",
+            "_key": "s2p",
+            "marks": [],
+            "text": "What should you remember?"
+          }
         ]
       },
       {
         "_type": "block",
-        "_key": "b2i",
+        "_key": "b2u",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2r",
+            "marks": [],
+            "text": "Model collapse is not a name for every case of AI reading AI-made text. It is the risk that "
+          },
+          {
+            "_type": "span",
+            "_key": "s2s",
+            "marks": ["strong"],
+            "text": "generated data which has already lost some of the original range comes to dominate training, and that the loss is passed on each time"
+          },
+          {
+            "_type": "span",
+            "_key": "s2t",
+            "marks": [],
+            "text": ". The answer is not a blanket ban on synthetic data. Keep the originals, know your sources, and check in every generation whether rare cases are still there."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2w",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2v",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b33",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l2f",
+            "_key": "l30",
             "_type": "link",
             "href": "https://www.nature.com/articles/s41586-024-07566-y",
             "openInNewTab": true
           }
         ],
         "children": [
-          { "_type": "span", "_key": "s2e", "marks": [], "text": "Nature, “" },
           {
             "_type": "span",
-            "_key": "s2g",
-            "marks": ["l2f"],
+            "_key": "s2x",
+            "marks": [],
+            "text": "Shumailov et al., "
+          },
+          { "_type": "span", "_key": "s2y", "marks": ["em"], "text": "Nature" },
+          { "_type": "span", "_key": "s2z", "marks": [], "text": ", " },
+          {
+            "_type": "span",
+            "_key": "s31",
+            "marks": ["l30"],
             "text": "AI models collapse when trained on recursively generated data"
           },
-          { "_type": "span", "_key": "s2h", "marks": [], "text": "”" }
+          {
+            "_type": "span",
+            "_key": "s32",
+            "marks": [],
+            "text": " (July 2024, author correction March 2025)"
+          }
         ],
         "listItem": "number",
         "level": 1
       },
       {
         "_type": "block",
-        "_key": "b2n",
+        "_key": "b38",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l2k",
+            "_key": "l35",
             "_type": "link",
             "href": "https://arxiv.org/abs/2404.01413",
             "openInNewTab": true
           }
         ],
         "children": [
-          { "_type": "span", "_key": "s2j", "marks": [], "text": "arXiv, “" },
           {
             "_type": "span",
-            "_key": "s2l",
-            "marks": ["l2k"],
+            "_key": "s34",
+            "marks": [],
+            "text": "Gerstgrasser et al., arXiv, "
+          },
+          {
+            "_type": "span",
+            "_key": "s36",
+            "marks": ["l35"],
             "text": "Is Model Collapse Inevitable? Breaking the Curse of Recursion by Accumulating Real and Synthetic Data"
           },
-          { "_type": "span", "_key": "s2m", "marks": [], "text": "”" }
+          {
+            "_type": "span",
+            "_key": "s37",
+            "marks": [],
+            "text": " (April 2024)"
+          }
         ],
         "listItem": "number",
         "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3a",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s39",
+            "marks": [],
+            "text": "Both sources were checked again on December 22, 2026."
+          }
+        ]
       }
     ]
   },
