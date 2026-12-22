@@ -24076,31 +24076,31 @@
   },
   {
     "_id": "knowledge-what-is-a-coding-benchmark",
-    "title": "코딩 벤치마크란 무엇일까 — AI의 코딩 실력 점수 읽는 법",
-    "summary": "코딩 벤치마크는 정해진 프로그래밍 과제와 채점 규칙으로 AI의 결과를 비교하는 시험입니다. 점수의 분모, 실행 환경, 반복 횟수, 데이터 오염 가능성을 확인해 숫자를 실무 판단으로 바꾸는 법을 설명합니다.",
+    "title": "What is a coding benchmark — and can you trust the score?",
+    "summary": "A coding benchmark is a fixed set of programming tasks used to compare AI systems. Learn how scores are made, why more tries raise them, how leaked answers spoil them, and what to check before you believe a number.",
     "slug": "what-is-a-coding-benchmark",
     "publishedAt": "2026-12-12T21:10:35.886Z",
-    "updatedAt": "2026-12-12T21:10:36Z",
+    "updatedAt": "2026-12-22T00:00:00Z",
     "category": "Checking AI",
     "categorySlug": "checking-ai",
     "layer": "topics",
     "tags": ["benchmarks"],
     "keywords": [
-      "코딩 벤치마크",
-      "AI 평가",
+      "coding benchmark",
+      "AI evaluation",
       "HumanEval",
       "SWE-bench",
       "pass@k",
-      "데이터 오염",
-      "소프트웨어 테스트"
+      "data contamination",
+      "software testing"
     ],
     "thumbnail": {
       "_type": "image",
-      "alt": "어두운 남색 서재의 오른쪽 책상 위 황동 스탠드와 코드 인쇄물, 돋보기",
-      "caption": "한 개의 점수보다 과제와 채점 규칙을 함께 읽어야 합니다. · DECHIVE",
+      "alt": "Printed pages of code under a magnifying glass, beside a green desk lamp in a dark navy study",
+      "caption": "Read the task and the rules, not only the score. · DECHIVE",
       "asset": {
-        "_id": "89d2599c19bb7f00f7b782c16845d9cb76387574-1672x941",
-        "url": "/media/89d2599c19bb7f00f7b782c16845d9cb76387574-1672x941",
+        "_id": "b5077aeaa32fe1a5d76ba754597976f0a46c0e98-1672x941",
+        "url": "/media/b5077aeaa32fe1a5d76ba754597976f0a46c0e98-1672x941",
         "metadata": {
           "dimensions": {
             "width": 1672,
@@ -24110,7 +24110,7 @@
         }
       }
     },
-    "bodyText": "코딩 벤치마크(coding benchmark)는 미리 정한 프로그래밍 과제와 채점 절차로 AI 시스템의 결과를 비교하는 시험입니다. 자연어 설명을 보고 함수를 작성하게 할 수도 있고, 실제 저장소의 버그 보고서를 고치게 할 수도 있습니다. 핵심은 “코드를 그럴듯하게 썼는가”가 아니라, 정해진 환경에서 테스트를 통과했는가처럼 관찰 가능한 규칙으로 결과를 재는 데 있습니다.\n\n최근 모델 발표에서 “어떤 코딩 벤치마크에서 몇 점”이라는 수치를 자주 만납니다. 이 숫자는 유용하지만, AI의 일반적인 코딩 실력을 한 줄로 확정하는 성적표는 아닙니다. 시험 문제가 무엇인지, 한 문제에 답을 몇 번 낼 수 있는지, 어떤 도구와 실행 환경을 썼는지가 함께 정해져야 비로소 뜻이 생깁니다.[2]\n\n무엇을 재는 시험일까?\n\n벤치마크는 보통 네 가지를 고정합니다. 과제, AI에게 주는 정보, 실행 환경, 채점 규칙입니다. 예를 들어 OpenAI의 HumanEval은 함수 설명과 서명을 주고 Python 함수를 생성하게 한 뒤, 숨은 테스트로 기능적 정확성을 확인하는 평가 도구입니다.[1] 반대로 SWE-bench는 공개 GitHub 저장소의 실제 이슈와 수정 사례를 바탕으로, AI가 만든 패치가 저장소 테스트를 해결하는지 평가합니다.[2]\n\n둘은 모두 ‘코딩’이라는 말을 쓰지만 요구하는 능력이 다릅니다. 전자는 짧은 함수 문제에서 요구사항을 구현하는 능력에 가깝고, 후자는 낯선 코드베이스를 읽고 원인을 좁히며 여러 파일을 고치는 작업에 가깝습니다. 따라서 HumanEval 점수가 높다는 사실만으로 대규모 서비스의 버그 수정도 잘한다고, 혹은 그 반대라고 결론낼 수는 없습니다.\n\n점수는 어떻게 만들어질까?\n\n한 문제마다 AI가 낸 코드를 격리된 환경에서 실행하고, 정답 테스트를 통과하면 성공으로 셉니다. 전체 문제 중 성공한 비율이 가장 기본적인 점수입니다. 저장소 수정 과제라면 보통 AI의 패치를 적용한 뒤 해당 저장소의 테스트를 실행합니다. 그러므로 점수는 모델의 문장 생성만이 아니라, 프롬프트·에이전트 도구·명령 실행·재시도 정책까지 포함한 평가된 시스템의 결과일 수 있습니다.\n\n특히 pass@k를 읽을 때는 k를 빼면 안 됩니다. 이는 한 문제에 독립적인 후보를 k개 낼 기회가 있을 때 적어도 하나가 통과할 확률을 추정하는 지표입니다. pass@1은 첫 답 하나의 성공률에 가깝고, pass@10은 열 번 중 하나만 맞아도 성공으로 봅니다. 같은 시스템이라도 후자가 더 높을 수 있습니다. HumanEval 논문은 여러 샘플을 생성해 이 지표로 함수 합성의 기능적 정확성을 보고합니다.[1]\n\n따라서 ‘85점’이라는 표현을 보면 먼저 분모를 묻는 편이 좋습니다. 100개 문제 중 첫 시도로 85개를 푼 것인지, 각 문제에 여러 후보와 재시도를 허용한 뒤 85개를 푼 것인지가 다릅니다. 비용·시간·사람의 검토량도 실무에서는 함께 달라집니다.\n\n서로 다른 점수를 곧바로 비교하면 안 되는 이유\n\n점수 차이는 같은 시험, 같은 설정일 때 가장 해석하기 쉽습니다. 서로 다른 벤치마크의 백분율은 난이도와 과제 형식이 달라 직접 줄 세울 수 없습니다. 같은 벤치마크라고 해도 버전·문제 분할·시간 제한·허용 도구·샘플 수가 바뀌면 숫자의 뜻이 바뀔 수 있습니다.\n\n현실성에도 차이가 있습니다. 작은 함수 문제는 구현 능력을 빠르게 확인하기 좋지만, 긴 코드베이스에서 요구사항을 해석하고 의존성을 다루는 일을 충분히 대신하지 못합니다. 실제 이슈 기반 평가는 더 가까운 장면을 다루지만, 저장소 상태와 테스트의 품질, 재현 가능한 실행 환경에 영향을 받습니다. SWE-bench가 실제 GitHub 이슈와 그에 대응하는 수정으로 구성된 이유도 이 차이를 측정하려는 선택입니다.[2]\n\n또 하나는 데이터 오염입니다. 공개된 오래된 문제나 해답이 학습 자료에 포함됐을 가능성이 있으면, 점수는 새 문제를 푸는 능력과 기억·재현의 효과를 구별하기 어렵습니다. LiveCodeBench는 이 위험을 줄이기 위해 시간 정보가 있는 새 경쟁 프로그래밍 문제를 지속적으로 모으고, 코드 생성뿐 아니라 실행·수정·테스트 출력 예측도 평가 범위에 넣었습니다.[3] ‘오염이 없다’는 말도 절대 보증이 아니라, 어떤 수집 시점과 분리 규칙으로 위험을 줄였는지 확인해야 할 설계상의 주장입니다.\n\n발표 숫자를 읽는 다섯 가지 질문\n\n정확한 벤치마크 이름과 버전은 무엇인가? 비슷한 이름의 Lite·Verified·새 분할을 섞지 않는지 확인합니다.\n\n과제는 어떤 일인가? 짧은 함수 생성, 알고리즘 문제, 저장소 버그 수정 중 무엇을 재는지 봅니다.\n\n성공은 어떻게 판정했나? 숨은 테스트, 전체 테스트, 사람이 확인한 이슈인지와 실패 처리 방식을 확인합니다.\n\npass@k의 k, 샘플 수, 재시도와 허용 도구는 무엇인가? 한 번의 모델 호출 점수와 에이전트 시스템 점수를 구분합니다.\n\n언제 수집한 문제인가? 공개 해답·학습 자료와의 중복 가능성, 평가 데이터의 비공개 여부, 오염 완화 방법을 확인합니다.\n\n실무 검증으로 이어 붙이기\n\n벤치마크는 후보를 좁히는 신호로 쓰기 좋습니다. 하지만 도입 결정에는 조직의 코드·언어·테스트·보안 규칙으로 만든 작은 평가 세트가 필요합니다. 먼저 실제 업무에서 자주 나오는 작업을 익명화해 유형별로 고르고, 정답 또는 검토 기준과 실행 가능한 테스트를 준비합니다. 그다음 동일한 권한, 모델 설정, 시간·비용 한도에서 비교합니다.\n\n결과는 통과율만 보지 말고 실패를 분류합니다. 요구사항을 잘못 읽었는지, 테스트는 통과하지만 유지보수가 어려운지, 비밀정보·권한을 건드리는지, 사람이 고치는 데 시간이 얼마나 드는지를 함께 기록해야 합니다. 벤치마크의 높은 점수는 “이 조건에서 이 시험을 잘 통과했다”는 강한 근거입니다. 그것을 “우리의 모든 코딩 업무를 안전하게 대신한다”로 번역하지 않는 태도가 점수를 가장 잘 읽는 방법입니다.\n\n확인한 자료\n\nOpenAI, Evaluating Large Language Models Trained on Code\n\nSWE-bench, SWE-bench: Can Language Models Resolve Real-World GitHub Issues?\n\nLiveCodeBench, LiveCodeBench: Holistic and Contamination Free Evaluation of Large Language Models for Code 벤치마크가 고정하는 것 확인할 질문 점수에 미치는 영향 과제 집합 함수 문제인가, 실제 이슈인가? 필요한 능력의 범위가 달라짐 입력 정보 문제 설명만 주는가, 저장소·도구도 주는가? 탐색과 도구 사용의 역할이 달라짐 실행 환경 언어·의존성·시간 제한은 무엇인가? 같은 코드도 실행 결과가 달라질 수 있음 채점 규칙 어떤 테스트를 몇 번 통과해야 하는가? ‘성공’의 정의가 달라짐",
+    "bodyText": "A coding benchmark is a fixed set of programming tasks and scoring rules used to compare how well AI systems write or fix code. The AI's code is run, and automatic tests decide whether it works.\n\nA score is useful, but it answers a narrow question: how well did this system do on this test, under these rules? It does not tell you how good the AI is at every kind of coding.\n\nHow is a coding score made?\n\nThe AI gets a task, such as a function to write or a bug to fix.\n\nIt produces code, sometimes with tools and several attempts.\n\nTests run the code.\n\nThe score is the share of tasks it solved.\n\nSo a score often describes a whole system: the model, its tools, its instructions and the number of retries.\n\nWhat do HumanEval and SWE-bench measure?\n\nThey measure different skills, even though both are called coding benchmarks.\n\nHumanEval was introduced by OpenAI in 2021.[1] SWE-bench gives the model a codebase and an issue, and asks for a patch that solves it.[2] A high score on one does not promise a high score on the other.\n\nWhat does pass@k mean?\n\npass@k is the chance that at least one of k answers is correct. With pass@1, the first answer must work. With pass@100, one good answer in 100 is enough.\n\nThe difference can be huge. In the HumanEval paper, OpenAI's Codex model solved 28.8% of the problems. With 100 samples per problem, it solved 70.2%.[1] If you see a score, ask how many tries it includes.\n\nWhy do some benchmark scores become unreliable?\n\nThere are two common reasons.\n\nThe answers leak. Many tasks come from public code. If a model saw the solutions during training, it may remember rather than reason. This is called contamination.\n\nThe tests are wrong. A test can reject a correct answer because it expects one exact solution.\n\nBoth happened to a famous benchmark. In February 2026, OpenAI stopped reporting scores for SWE-bench Verified. It found that every leading model it tested could reproduce some original fixes or task details. It also found faulty tests in at least 59.4% of the problems it audited, which were ones that models often failed.[3]\n\nOpenAI recommended SWE-bench Pro instead. In July 2026 it audited that test too, estimated that about 30% of its tasks were broken, and withdrew the recommendation.[4]\n\nSome benchmarks try to avoid leaks by adding new problems all the time. LiveCodeBench is one example.[5] That lowers the risk, but does not remove it.\n\nCan you compare two coding scores?\n\nOnly if the test and the settings are the same. Check these five points:\n\nName and version. \"Verified\", \"Lite\" and \"Pro\" are different tests.\n\nType of task. Is it a short function, a puzzle or a real bug?\n\nMeaning of success. Which tests had to pass?\n\nTries and tools. How many attempts, and what could the AI use?\n\nDate. Could the model have seen the answers?\n\nAlso check who ran the test. A company's own result is not the same as an independent one.\n\nHow do you test AI on your own code?\n\nUse a benchmark to make a shortlist. Then test the finalists on your work:\n\nPick 20 or more real tasks that your team has already solved.\n\nRemove private data and secrets.\n\nGive each system the same access, time and budget.\n\nRecord the pass rate, cost, time and how long a person needed to fix the result.\n\nRead the failures. Passing tests can still hide code that is unsafe or hard to maintain.\n\nA high score is good evidence for one sentence: \"It did well on this test.\" The step from there to \"It can do our work\" is yours to check.\n\nSources checked\n\nChen et al., Evaluating Large Language Models Trained on Code (2021)\n\nSWE-bench, Project repository\n\nOpenAI, Why SWE-bench Verified no longer measures frontier coding capabilities (February 23, 2026)\n\nOpenAI, Separating signal from noise in coding evaluations (July 8, 2026)\n\nLiveCodeBench, Project page\n\nAll sources were checked on December 22, 2026. | HumanEval SWE-bench Task Write a short Python function from a description Fix a real issue from a GitHub project What the AI sees One small problem A whole codebase Closest to A programming exercise Everyday maintenance work",
     "body": [
       {
         "_type": "block",
@@ -24122,19 +24122,19 @@
             "_type": "span",
             "_key": "s0",
             "marks": [],
-            "text": "코딩 벤치마크(coding benchmark)는 "
+            "text": "A coding benchmark is "
           },
           {
             "_type": "span",
             "_key": "s1",
             "marks": ["strong"],
-            "text": "미리 정한 프로그래밍 과제와 채점 절차로 AI 시스템의 결과를 비교하는 시험"
+            "text": "a fixed set of programming tasks and scoring rules used to compare how well AI systems write or fix code"
           },
           {
             "_type": "span",
             "_key": "s2",
             "marks": [],
-            "text": "입니다. 자연어 설명을 보고 함수를 작성하게 할 수도 있고, 실제 저장소의 버그 보고서를 고치게 할 수도 있습니다. 핵심은 “코드를 그럴듯하게 썼는가”가 아니라, 정해진 환경에서 테스트를 통과했는가처럼 관찰 가능한 규칙으로 결과를 재는 데 있습니다."
+            "text": ". The AI's code is run, and automatic tests decide whether it works."
           }
         ]
       },
@@ -24142,22 +24142,26 @@
         "_type": "block",
         "_key": "b7",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l5",
-            "_type": "link",
-            "href": "https://github.com/SWE-bench/SWE-bench",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s4",
             "marks": [],
-            "text": "최근 모델 발표에서 “어떤 코딩 벤치마크에서 몇 점”이라는 수치를 자주 만납니다. 이 숫자는 유용하지만, AI의 일반적인 코딩 실력을 한 줄로 확정하는 성적표는 아닙니다. 시험 문제가 무엇인지, 한 문제에 답을 몇 번 낼 수 있는지, 어떤 도구와 실행 환경을 썼는지가 함께 정해져야 비로소 뜻이 생깁니다."
+            "text": "A score is useful, but it answers a narrow question: how well did this system do "
           },
-          { "_type": "span", "_key": "s6", "marks": ["l5"], "text": "[2]" }
+          {
+            "_type": "span",
+            "_key": "s5",
+            "marks": ["strong"],
+            "text": "on this test, under these rules"
+          },
+          {
+            "_type": "span",
+            "_key": "s6",
+            "marks": [],
+            "text": "? It does not tell you how good the AI is at every kind of coding."
+          }
         ]
       },
       {
@@ -24170,158 +24174,18 @@
             "_type": "span",
             "_key": "s8",
             "marks": [],
-            "text": "무엇을 재는 시험일까?"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bg",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "lb",
-            "_type": "link",
-            "href": "https://arxiv.org/abs/2107.03374",
-            "openInNewTab": true
-          },
-          {
-            "_key": "le",
-            "_type": "link",
-            "href": "https://github.com/SWE-bench/SWE-bench",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sa",
-            "marks": [],
-            "text": "벤치마크는 보통 네 가지를 고정합니다. 과제, AI에게 주는 정보, 실행 환경, 채점 규칙입니다. 예를 들어 OpenAI의 HumanEval은 함수 설명과 서명을 주고 Python 함수를 생성하게 한 뒤, 숨은 테스트로 기능적 정확성을 확인하는 평가 도구입니다."
-          },
-          { "_type": "span", "_key": "sc", "marks": ["lb"], "text": "[1]" },
-          {
-            "_type": "span",
-            "_key": "sd",
-            "marks": [],
-            "text": " 반대로 SWE-bench는 공개 GitHub 저장소의 실제 이슈와 수정 사례를 바탕으로, AI가 만든 패치가 저장소 테스트를 해결하는지 평가합니다."
-          },
-          { "_type": "span", "_key": "sf", "marks": ["le"], "text": "[2]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bi",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sh",
-            "marks": [],
-            "text": "둘은 모두 ‘코딩’이라는 말을 쓰지만 요구하는 능력이 다릅니다. 전자는 짧은 함수 문제에서 요구사항을 구현하는 능력에 가깝고, 후자는 낯선 코드베이스를 읽고 원인을 좁히며 여러 파일을 고치는 작업에 가깝습니다. 따라서 HumanEval 점수가 높다는 사실만으로 대규모 서비스의 버그 수정도 잘한다고, 혹은 그 반대라고 결론낼 수는 없습니다."
-          }
-        ]
-      },
-      {
-        "_type": "table",
-        "_key": "to",
-        "rows": [
-          {
-            "_type": "tableRow",
-            "_key": "rj",
-            "cells": [
-              "벤치마크가 고정하는 것",
-              "확인할 질문",
-              "점수에 미치는 영향"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "rk",
-            "cells": [
-              "과제 집합",
-              "함수 문제인가, 실제 이슈인가?",
-              "필요한 능력의 범위가 달라짐"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "rl",
-            "cells": [
-              "입력 정보",
-              "문제 설명만 주는가, 저장소·도구도 주는가?",
-              "탐색과 도구 사용의 역할이 달라짐"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "rm",
-            "cells": [
-              "실행 환경",
-              "언어·의존성·시간 제한은 무엇인가?",
-              "같은 코드도 실행 결과가 달라질 수 있음"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "rn",
-            "cells": [
-              "채점 규칙",
-              "어떤 테스트를 몇 번 통과해야 하는가?",
-              "‘성공’의 정의가 달라짐"
-            ]
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bq",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sp",
-            "marks": [],
-            "text": "점수는 어떻게 만들어질까?"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bu",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sr",
-            "marks": [],
-            "text": "한 문제마다 AI가 낸 코드를 격리된 환경에서 실행하고, 정답 테스트를 통과하면 성공으로 셉니다. 전체 문제 중 성공한 비율이 가장 기본적인 점수입니다. 저장소 수정 과제라면 보통 AI의 패치를 적용한 뒤 해당 저장소의 테스트를 실행합니다. 그러므로 점수는 모델의 문장 생성만이 아니라, 프롬프트·에이전트 도구·명령 실행·재시도 정책까지 포함한 "
-          },
-          {
-            "_type": "span",
-            "_key": "ss",
-            "marks": ["strong"],
-            "text": "평가된 시스템"
-          },
-          {
-            "_type": "span",
-            "_key": "st",
-            "marks": [],
-            "text": "의 결과일 수 있습니다."
+            "text": "How is a coding score made?"
           }
         ]
       },
       {
         "_type": "bodyImage",
-        "_key": "iv",
-        "alt": "코딩 문제와 실행 환경, AI가 낸 후보 코드, 자동 테스트, 통과 비율로 이어지는 코딩 벤치마크의 흐름도",
-        "caption": "점수는 모델만의 성질이 아니라 과제·실행 환경·후보 수·테스트가 함께 만든 결과입니다. · DECHIVE",
+        "_key": "ia",
+        "alt": "Diagram: a task goes to the AI, its answer is run against tests, and the score is the share of tasks solved. Codex solved 28.8% of HumanEval tasks with one try and 70.2% with 100 tries",
+        "caption": "The number of tries can change a score as much as the model does. · DECHIVE",
         "asset": {
-          "_id": "4d15111ba7568a38f4760b5a9c062b399ab446ac-1672x941",
-          "url": "/media/4d15111ba7568a38f4760b5a9c062b399ab446ac-1672x941",
+          "_id": "b521c2d89e0fb040aeeba82bc0ea057321849646-1672x941",
+          "url": "/media/b521c2d89e0fb040aeeba82bc0ea057321849646-1672x941",
           "metadata": {
             "dimensions": {
               "width": 1672,
@@ -24333,89 +24197,237 @@
       },
       {
         "_type": "block",
-        "_key": "b17",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l15",
-            "_type": "link",
-            "href": "https://arxiv.org/abs/2107.03374",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          { "_type": "span", "_key": "sw", "marks": [], "text": "특히 " },
-          {
-            "_type": "span",
-            "_key": "sx",
-            "marks": ["code"],
-            "text": "pass@k"
-          },
-          {
-            "_type": "span",
-            "_key": "sy",
-            "marks": [],
-            "text": "를 읽을 때는 k를 빼면 안 됩니다. 이는 한 문제에 독립적인 후보를 k개 낼 기회가 있을 때 "
-          },
-          {
-            "_type": "span",
-            "_key": "sz",
-            "marks": ["strong"],
-            "text": "적어도 하나가 통과할 확률을 추정하는 지표"
-          },
-          { "_type": "span", "_key": "s10", "marks": [], "text": "입니다. " },
-          {
-            "_type": "span",
-            "_key": "s11",
-            "marks": ["code"],
-            "text": "pass@1"
-          },
-          {
-            "_type": "span",
-            "_key": "s12",
-            "marks": [],
-            "text": "은 첫 답 하나의 성공률에 가깝고, "
-          },
-          {
-            "_type": "span",
-            "_key": "s13",
-            "marks": ["code"],
-            "text": "pass@10"
-          },
-          {
-            "_type": "span",
-            "_key": "s14",
-            "marks": [],
-            "text": "은 열 번 중 하나만 맞아도 성공으로 봅니다. 같은 시스템이라도 후자가 더 높을 수 있습니다. HumanEval 논문은 여러 샘플을 생성해 이 지표로 함수 합성의 기능적 정확성을 보고합니다."
-          },
-          { "_type": "span", "_key": "s16", "marks": ["l15"], "text": "[1]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b19",
+        "_key": "be",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s18",
+            "_key": "sb",
             "marks": [],
-            "text": "따라서 ‘85점’이라는 표현을 보면 먼저 분모를 묻는 편이 좋습니다. 100개 문제 중 첫 시도로 85개를 푼 것인지, 각 문제에 여러 후보와 재시도를 허용한 뒤 85개를 푼 것인지가 다릅니다. 비용·시간·사람의 검토량도 실무에서는 함께 달라집니다."
+            "text": "The AI gets a "
+          },
+          {
+            "_type": "span",
+            "_key": "sc",
+            "marks": ["strong"],
+            "text": "task"
+          },
+          {
+            "_type": "span",
+            "_key": "sd",
+            "marks": [],
+            "text": ", such as a function to write or a bug to fix."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bi",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sf",
+            "marks": [],
+            "text": "It produces "
+          },
+          {
+            "_type": "span",
+            "_key": "sg",
+            "marks": ["strong"],
+            "text": "code"
+          },
+          {
+            "_type": "span",
+            "_key": "sh",
+            "marks": [],
+            "text": ", sometimes with tools and several attempts."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bl",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sj",
+            "marks": ["strong"],
+            "text": "Tests"
+          },
+          {
+            "_type": "span",
+            "_key": "sk",
+            "marks": [],
+            "text": " run the code."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bp",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "sm", "marks": [], "text": "The " },
+          {
+            "_type": "span",
+            "_key": "sn",
+            "marks": ["strong"],
+            "text": "score"
+          },
+          {
+            "_type": "span",
+            "_key": "so",
+            "marks": [],
+            "text": " is the share of tasks it solved."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "br",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sq",
+            "marks": [],
+            "text": "So a score often describes a whole system: the model, its tools, its instructions and the number of retries."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1b",
+        "_key": "bt",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1a",
+            "_key": "ss",
             "marks": [],
-            "text": "서로 다른 점수를 곧바로 비교하면 안 되는 이유"
+            "text": "What do HumanEval and SWE-bench measure?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bv",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "su",
+            "marks": [],
+            "text": "They measure different skills, even though both are called coding benchmarks."
+          }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t10",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "rw",
+            "cells": ["| HumanEval", "SWE-bench"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rx",
+            "cells": [
+              "Task",
+              "Write a short Python function from a description",
+              "Fix a real issue from a GitHub project"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "ry",
+            "cells": [
+              "What the AI sees",
+              "One small problem",
+              "A whole codebase"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rz",
+            "cells": [
+              "Closest to",
+              "A programming exercise",
+              "Everyday maintenance work"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b18",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l12",
+            "_type": "link",
+            "href": "https://arxiv.org/abs/2107.03374",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l15",
+            "_type": "link",
+            "href": "https://github.com/SWE-bench/SWE-bench",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s11",
+            "marks": [],
+            "text": "HumanEval was introduced by OpenAI in 2021."
+          },
+          { "_type": "span", "_key": "s13", "marks": ["l12"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s14",
+            "marks": [],
+            "text": " SWE-bench gives the model a codebase and an issue, and asks for a patch that solves it."
+          },
+          { "_type": "span", "_key": "s16", "marks": ["l15"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "s17",
+            "marks": [],
+            "text": " A high score on one does not promise a high score on the other."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1a",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s19",
+            "marks": [],
+            "text": "What does pass@k mean?"
           }
         ]
       },
@@ -24427,21 +24439,27 @@
         "children": [
           {
             "_type": "span",
+            "_key": "s1b",
+            "marks": ["strong"],
+            "text": "pass@k"
+          },
+          {
+            "_type": "span",
             "_key": "s1c",
             "marks": [],
-            "text": "점수 차이는 같은 시험, 같은 설정일 때 가장 해석하기 쉽습니다. 서로 다른 벤치마크의 백분율은 난이도와 과제 형식이 달라 직접 줄 세울 수 없습니다. 같은 벤치마크라고 해도 버전·문제 분할·시간 제한·허용 도구·샘플 수가 바뀌면 숫자의 뜻이 바뀔 수 있습니다."
+            "text": " is the chance that at least one of k answers is correct. With pass@1, the first answer must work. With pass@100, one good answer in 100 is enough."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1h",
+        "_key": "b1i",
         "style": "normal",
         "markDefs": [
           {
             "_key": "l1f",
             "_type": "link",
-            "href": "https://github.com/SWE-bench/SWE-bench",
+            "href": "https://arxiv.org/abs/2107.03374",
             "openInNewTab": true
           }
         ],
@@ -24450,84 +24468,71 @@
             "_type": "span",
             "_key": "s1e",
             "marks": [],
-            "text": "현실성에도 차이가 있습니다. 작은 함수 문제는 구현 능력을 빠르게 확인하기 좋지만, 긴 코드베이스에서 요구사항을 해석하고 의존성을 다루는 일을 충분히 대신하지 못합니다. 실제 이슈 기반 평가는 더 가까운 장면을 다루지만, 저장소 상태와 테스트의 품질, 재현 가능한 실행 환경에 영향을 받습니다. SWE-bench가 실제 GitHub 이슈와 그에 대응하는 수정으로 구성된 이유도 이 차이를 측정하려는 선택입니다."
+            "text": "The difference can be huge. In the HumanEval paper, OpenAI's Codex model solved 28.8% of the problems. With 100 samples per problem, it solved 70.2%."
           },
-          { "_type": "span", "_key": "s1g", "marks": ["l1f"], "text": "[2]" }
+          { "_type": "span", "_key": "s1g", "marks": ["l1f"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s1h",
+            "marks": [],
+            "text": " If you see a score, ask how many tries it includes."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1k",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1j",
+            "marks": [],
+            "text": "Why do some benchmark scores become unreliable?"
+          }
         ]
       },
       {
         "_type": "block",
         "_key": "b1m",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l1j",
-            "_type": "link",
-            "href": "https://livecodebench.github.io/",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
-          {
-            "_type": "span",
-            "_key": "s1i",
-            "marks": [],
-            "text": "또 하나는 데이터 오염입니다. 공개된 오래된 문제나 해답이 학습 자료에 포함됐을 가능성이 있으면, 점수는 새 문제를 푸는 능력과 기억·재현의 효과를 구별하기 어렵습니다. LiveCodeBench는 이 위험을 줄이기 위해 시간 정보가 있는 새 경쟁 프로그래밍 문제를 지속적으로 모으고, 코드 생성뿐 아니라 실행·수정·테스트 출력 예측도 평가 범위에 넣었습니다."
-          },
-          { "_type": "span", "_key": "s1k", "marks": ["l1j"], "text": "[3]" },
           {
             "_type": "span",
             "_key": "s1l",
             "marks": [],
-            "text": " ‘오염이 없다’는 말도 절대 보증이 아니라, 어떤 수집 시점과 분리 규칙으로 위험을 줄였는지 확인해야 할 설계상의 주장입니다."
+            "text": "There are two common reasons."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1o",
-        "style": "h2",
+        "_key": "b1r",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s1n",
+            "marks": ["strong"],
+            "text": "The answers leak."
+          },
+          {
+            "_type": "span",
+            "_key": "s1o",
             "marks": [],
-            "text": "발표 숫자를 읽는 다섯 가지 질문"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1q",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+            "text": " Many tasks come from public code. If a model saw the solutions during training, it may remember rather than reason. This is called "
+          },
           {
             "_type": "span",
             "_key": "s1p",
-            "marks": [],
-            "text": "정확한 벤치마크 이름과 버전은 무엇인가? 비슷한 이름의 Lite·Verified·새 분할을 섞지 않는지 확인합니다."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b1s",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1r",
-            "marks": [],
-            "text": "과제는 어떤 일인가? 짧은 함수 생성, 알고리즘 문제, 저장소 버그 수정 중 무엇을 재는지 봅니다."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
+            "marks": ["strong"],
+            "text": "contamination"
+          },
+          { "_type": "span", "_key": "s1q", "marks": [], "text": "." }
+        ]
       },
       {
         "_type": "block",
@@ -24537,163 +24542,69 @@
         "children": [
           {
             "_type": "span",
+            "_key": "s1s",
+            "marks": ["strong"],
+            "text": "The tests are wrong."
+          },
+          {
+            "_type": "span",
             "_key": "s1t",
             "marks": [],
-            "text": "성공은 어떻게 판정했나? 숨은 테스트, 전체 테스트, 사람이 확인한 이슈인지와 실패 처리 방식을 확인합니다."
+            "text": " A test can reject a correct answer because it expects one exact solution."
           }
-        ],
-        "listItem": "number",
-        "level": 1
+        ]
       },
       {
         "_type": "block",
-        "_key": "b1x",
+        "_key": "b1y",
         "style": "normal",
-        "markDefs": [],
+        "markDefs": [
+          {
+            "_key": "l1w",
+            "_type": "link",
+            "href": "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/",
+            "openInNewTab": true
+          }
+        ],
         "children": [
           {
             "_type": "span",
             "_key": "s1v",
-            "marks": ["code"],
-            "text": "pass@k"
+            "marks": [],
+            "text": "Both happened to a famous benchmark. In February 2026, OpenAI stopped reporting scores for SWE-bench Verified. It found that every leading model it tested could reproduce some original fixes or task details. It also found faulty tests in at least 59.4% of the problems it audited, which were ones that models often failed."
           },
-          {
-            "_type": "span",
-            "_key": "s1w",
-            "marks": [],
-            "text": "의 k, 샘플 수, 재시도와 허용 도구는 무엇인가? 한 번의 모델 호출 점수와 에이전트 시스템 점수를 구분합니다."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b1z",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1y",
-            "marks": [],
-            "text": "언제 수집한 문제인가? 공개 해답·학습 자료와의 중복 가능성, 평가 데이터의 비공개 여부, 오염 완화 방법을 확인합니다."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b21",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s20",
-            "marks": [],
-            "text": "실무 검증으로 이어 붙이기"
-          }
+          { "_type": "span", "_key": "s1x", "marks": ["l1w"], "text": "[3]" }
         ]
       },
       {
         "_type": "block",
-        "_key": "b23",
+        "_key": "b22",
         "style": "normal",
-        "markDefs": [],
+        "markDefs": [
+          {
+            "_key": "l20",
+            "_type": "link",
+            "href": "https://openai.com/index/separating-signal-from-noise-coding-evaluations/",
+            "openInNewTab": true
+          }
+        ],
         "children": [
           {
             "_type": "span",
-            "_key": "s22",
+            "_key": "s1z",
             "marks": [],
-            "text": "벤치마크는 후보를 좁히는 신호로 쓰기 좋습니다. 하지만 도입 결정에는 조직의 코드·언어·테스트·보안 규칙으로 만든 작은 평가 세트가 필요합니다. 먼저 실제 업무에서 자주 나오는 작업을 익명화해 유형별로 고르고, 정답 또는 검토 기준과 실행 가능한 테스트를 준비합니다. 그다음 동일한 권한, 모델 설정, 시간·비용 한도에서 비교합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b25",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s24",
-            "marks": [],
-            "text": "결과는 통과율만 보지 말고 실패를 분류합니다. 요구사항을 잘못 읽었는지, 테스트는 통과하지만 유지보수가 어려운지, 비밀정보·권한을 건드리는지, 사람이 고치는 데 시간이 얼마나 드는지를 함께 기록해야 합니다. 벤치마크의 높은 점수는 “이 조건에서 이 시험을 잘 통과했다”는 강한 근거입니다. 그것을 “우리의 모든 코딩 업무를 안전하게 대신한다”로 번역하지 않는 태도가 점수를 가장 잘 읽는 방법입니다."
-          }
+            "text": "OpenAI recommended SWE-bench Pro instead. In July 2026 it audited that test too, estimated that about 30% of its tasks were broken, and withdrew the recommendation."
+          },
+          { "_type": "span", "_key": "s21", "marks": ["l20"], "text": "[4]" }
         ]
       },
       {
         "_type": "block",
         "_key": "b27",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          { "_type": "span", "_key": "s26", "marks": [], "text": "확인한 자료" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2b",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l29",
-            "_type": "link",
-            "href": "https://arxiv.org/abs/2107.03374",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          { "_type": "span", "_key": "s28", "marks": [], "text": "OpenAI, " },
-          {
-            "_type": "span",
-            "_key": "s2a",
-            "marks": ["l29"],
-            "text": "Evaluating Large Language Models Trained on Code"
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2f",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l2d",
-            "_type": "link",
-            "href": "https://github.com/SWE-bench/SWE-bench",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2c",
-            "marks": [],
-            "text": "SWE-bench, "
-          },
-          {
-            "_type": "span",
-            "_key": "s2e",
-            "marks": ["l2d"],
-            "text": "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?"
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2j",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l2h",
+            "_key": "l24",
             "_type": "link",
             "href": "https://livecodebench.github.io/",
             "openInNewTab": true
@@ -24702,19 +24613,468 @@
         "children": [
           {
             "_type": "span",
+            "_key": "s23",
+            "marks": [],
+            "text": "Some benchmarks try to avoid leaks by adding new problems all the time. LiveCodeBench is one example."
+          },
+          { "_type": "span", "_key": "s25", "marks": ["l24"], "text": "[5]" },
+          {
+            "_type": "span",
+            "_key": "s26",
+            "marks": [],
+            "text": " That lowers the risk, but does not remove it."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b29",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s28",
+            "marks": [],
+            "text": "Can you compare two coding scores?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2b",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2a",
+            "marks": [],
+            "text": "Only if the test and the settings are the same. Check these five points:"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2e",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2c",
+            "marks": ["strong"],
+            "text": "Name and version."
+          },
+          {
+            "_type": "span",
+            "_key": "s2d",
+            "marks": [],
+            "text": " \"Verified\", \"Lite\" and \"Pro\" are different tests."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2h",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2f",
+            "marks": ["strong"],
+            "text": "Type of task."
+          },
+          {
+            "_type": "span",
             "_key": "s2g",
+            "marks": [],
+            "text": " Is it a short function, a puzzle or a real bug?"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2k",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2i",
+            "marks": ["strong"],
+            "text": "Meaning of success."
+          },
+          {
+            "_type": "span",
+            "_key": "s2j",
+            "marks": [],
+            "text": " Which tests had to pass?"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2n",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2l",
+            "marks": ["strong"],
+            "text": "Tries and tools."
+          },
+          {
+            "_type": "span",
+            "_key": "s2m",
+            "marks": [],
+            "text": " How many attempts, and what could the AI use?"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2q",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2o",
+            "marks": ["strong"],
+            "text": "Date."
+          },
+          {
+            "_type": "span",
+            "_key": "s2p",
+            "marks": [],
+            "text": " Could the model have seen the answers?"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2s",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2r",
+            "marks": [],
+            "text": "Also check who ran the test. A company's own result is not the same as an independent one."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2u",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2t",
+            "marks": [],
+            "text": "How do you test AI on your own code?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2w",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2v",
+            "marks": [],
+            "text": "Use a benchmark to make a shortlist. Then test the finalists on your work:"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2y",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2x",
+            "marks": [],
+            "text": "Pick 20 or more real tasks that your team has already solved."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b30",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2z",
+            "marks": [],
+            "text": "Remove private data and secrets."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b32",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s31",
+            "marks": [],
+            "text": "Give each system the same access, time and budget."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b34",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s33",
+            "marks": [],
+            "text": "Record the pass rate, cost, time and how long a person needed to fix the result."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b36",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s35",
+            "marks": [],
+            "text": "Read the failures. Passing tests can still hide code that is unsafe or hard to maintain."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b38",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s37",
+            "marks": [],
+            "text": "A high score is good evidence for one sentence: \"It did well on this test.\" The step from there to \"It can do our work\" is yours to check."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3a",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s39",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3f",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3c",
+            "_type": "link",
+            "href": "https://arxiv.org/abs/2107.03374",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3b",
+            "marks": [],
+            "text": "Chen et al., "
+          },
+          {
+            "_type": "span",
+            "_key": "s3d",
+            "marks": ["l3c"],
+            "text": "Evaluating Large Language Models Trained on Code"
+          },
+          { "_type": "span", "_key": "s3e", "marks": [], "text": " (2021)" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3j",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3h",
+            "_type": "link",
+            "href": "https://github.com/SWE-bench/SWE-bench",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3g",
+            "marks": [],
+            "text": "SWE-bench, "
+          },
+          {
+            "_type": "span",
+            "_key": "s3i",
+            "marks": ["l3h"],
+            "text": "Project repository"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3o",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3l",
+            "_type": "link",
+            "href": "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s3k", "marks": [], "text": "OpenAI, " },
+          {
+            "_type": "span",
+            "_key": "s3m",
+            "marks": ["l3l"],
+            "text": "Why SWE-bench Verified no longer measures frontier coding capabilities"
+          },
+          {
+            "_type": "span",
+            "_key": "s3n",
+            "marks": [],
+            "text": " (February 23, 2026)"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3t",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3q",
+            "_type": "link",
+            "href": "https://openai.com/index/separating-signal-from-noise-coding-evaluations/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s3p", "marks": [], "text": "OpenAI, " },
+          {
+            "_type": "span",
+            "_key": "s3r",
+            "marks": ["l3q"],
+            "text": "Separating signal from noise in coding evaluations"
+          },
+          {
+            "_type": "span",
+            "_key": "s3s",
+            "marks": [],
+            "text": " (July 8, 2026)"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3x",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3v",
+            "_type": "link",
+            "href": "https://livecodebench.github.io/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3u",
             "marks": [],
             "text": "LiveCodeBench, "
           },
           {
             "_type": "span",
-            "_key": "s2i",
-            "marks": ["l2h"],
-            "text": "LiveCodeBench: Holistic and Contamination Free Evaluation of Large Language Models for Code"
+            "_key": "s3w",
+            "marks": ["l3v"],
+            "text": "Project page"
           }
         ],
         "listItem": "number",
         "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3z",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3y",
+            "marks": [],
+            "text": "All sources were checked on December 22, 2026."
+          }
+        ]
       }
     ]
   },
