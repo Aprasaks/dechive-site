@@ -32099,32 +32099,31 @@
   },
   {
     "_id": "knowledge-what-is-pre-training-in-ai",
-    "title": "AI의 사전학습이란 무엇일까 — 미세조정·사후학습과의 차이",
-    "summary": "사전학습은 방대한 자료에서 패턴을 예측하며 기본 모델을 만드는 과정입니다. 그 뒤 특정 과업에 맞추는 미세조정과 더 넓은 사후학습이 무엇을 바꾸는지, 안전·검증 관점까지 차례로 설명합니다.",
+    "title": "What is pre-training in AI — and how is it not fine-tuning?",
+    "summary": "Pre-training is the first and largest stage of building an AI model: it learns general patterns by predicting missing or next words in huge amounts of data. See how fine-tuning and post-training differ, with a simple table.",
     "slug": "what-is-pre-training-in-ai",
     "publishedAt": "2026-12-11T13:54:38.075Z",
-    "updatedAt": "2026-12-11T13:54:38Z",
+    "updatedAt": "2026-12-22T00:00:00Z",
     "category": "How AI Works",
     "categorySlug": "how-ai-works",
     "layer": "topics",
     "tags": ["training"],
     "keywords": [
-      "사전학습",
       "pre-training",
-      "미세조정",
       "fine-tuning",
-      "사후학습",
       "post-training",
-      "기본 모델",
-      "강화학습"
+      "base model",
+      "pre-training vs fine-tuning",
+      "reinforcement learning",
+      "how AI is trained"
     ],
     "thumbnail": {
       "_type": "image",
-      "alt": "어두운 남색 서재의 오른쪽 책상 위에 놓인 황동 스탠드, 빈 카드 묶음, 돋보기와 나무 퍼즐",
-      "caption": "많은 자료에서 찾은 패턴 위에, 쓰임과 행동에 관한 신호를 차례로 더합니다. · DECHIVE",
+      "alt": "A stack of blank cards, a magnifying glass and a wooden puzzle under a brass lamp in a dark navy study",
+      "caption": "Broad patterns come first. Purpose and behaviour are added later. · DECHIVE",
       "asset": {
-        "_id": "ea25f5bcc6a68e7e5528d4c1cce0153af715be2b-1672x941",
-        "url": "/media/ea25f5bcc6a68e7e5528d4c1cce0153af715be2b-1672x941",
+        "_id": "e99b30a764a11323d60fa4b4bcd4a6e8d09028a2-1672x941",
+        "url": "/media/e99b30a764a11323d60fa4b4bcd4a6e8d09028a2-1672x941",
         "metadata": {
           "dimensions": {
             "width": 1672,
@@ -32134,204 +32133,69 @@
         }
       }
     },
-    "bodyText": "사전학습(pre-training)은 모델이 아주 많은 자료에서 반복되는 관계를 예측하도록 먼저 학습해, 여러 문제에 재사용할 기본 가중치를 만드는 과정입니다. 언어 모델이라면 앞 문맥을 보고 다음 토큰을 맞히는 일이 대표적입니다. 처음에는 엉뚱하게 예측하던 모델도 수많은 예시를 지나며 단어가 함께 쓰이는 방식, 문장 구조, 코드와 설명의 연결처럼 통계적인 패턴을 더 잘 맞히도록 내부 수치(가중치)를 조금씩 조정합니다.[1]\n\n여기서 ‘사전’은 시간이 아니라 나중의 특정 사용 목적보다 앞선 단계라는 뜻입니다. 사전학습만 마친 모델을 보통 기본 모델(base model)이라고 부릅니다. 기본 모델은 넓은 패턴을 다룰 수 있어도, 대화에서 지시를 어떤 방식으로 따라야 하는지나 안전한 응답 기준이 충분히 정해져 있지 않을 수 있습니다. OpenAI도 사전학습 뒤의 기본 모델은 추가 단계가 없으면 기대하는 수준으로 사용자 친화적이지 않을 수 있다고 설명합니다.[2]\n\n무엇을 맞히며 배우는가?\n\n‘자료를 읽는다’는 표현은 모델이 문서를 사람처럼 이해하거나 데이터베이스에 문장을 그대로 보관한다는 뜻이 아닙니다. 훈련 중에는 입력을 작은 단위인 토큰으로 나누고, 정답으로 삼은 다음 토큰 또는 가린 부분의 토큰에 높은 확률을 주도록 가중치를 갱신합니다. 같은 형태의 예측을 방대한 사례에서 반복하면, 문맥에 맞는 이어쓰기와 다양한 표현의 관계를 잡는 데 쓰일 수 있는 출발점이 만들어집니다.[1]\n\n학습 목표는 모델 종류에 따라 다릅니다. 생성형 언어 모델에는 앞부분에서 다음 토큰을 예측하는 방식이 흔하고, BERT처럼 일부 토큰을 가린 뒤 그것을 맞히는 방식도 있습니다. BERT 논문은 레이블이 붙지 않은 텍스트에서 양쪽 문맥을 함께 보도록 사전학습하고, 이후 과업별로 미세조정하는 구성을 제시했습니다.[3]\n\n따라서 사전학습은 “세상의 사실을 모두 저장하는 단계”가 아닙니다. 데이터의 오류, 편향, 오래된 정보와 서로 모순되는 주장도 학습 신호에 섞일 수 있습니다. 가중치가 자료의 관계를 압축해 반영한다고 해서, 각 응답이 특정 문서에서 온 정확한 사실이라는 보장은 없습니다. 답이 그럴듯해도 근거를 별도로 확인해야 하는 이유입니다.\n\n미세조정은 사후학습의 한 방식이다\n\n미세조정(fine-tuning)은 이미 사전학습된 모델의 가중치에서 출발해, 더 작고 목적이 분명한 자료로 계속 학습하는 방법입니다. 예를 들어 고객 문의를 분류하거나, 의학 논문의 형식에 맞게 요약하도록 만들고 싶다면 그 과업의 입력과 바람직한 출력 예시를 사용해 조정할 수 있습니다. 처음부터 무작위 가중치로 시작하지 않으므로 일반적으로 사전학습보다 필요한 데이터·연산·시간이 적습니다.[4]\n\n사후학습(post-training)은 보통 사전학습 뒤에 기본 모델을 실제 쓰임에 맞게 다듬는 더 넓은 묶음입니다. 여기에는 지도식 미세조정뿐 아니라, 두 응답 중 어느 쪽이 더 좋은지 같은 선호 데이터, 채점기나 보상 신호를 이용하는 강화학습, 안전을 위한 추가 훈련 등이 들어갈 수 있습니다. 실제 조합과 명칭은 연구소·모델마다 다르므로, ‘사후학습 = 미세조정’이라고 완전히 같은 말로 쓰면 범위를 좁혀 버립니다. OpenAI는 사후학습이 사람의 피드백과 강화학습 등을 활용해 지시 따르기, 유용성, 안전성을 다듬는다고 설명합니다.[2]\n\n세 단계의 질문은 서로 다릅니다\n\n표의 구분은 학습 단계를 이해하기 위한 지도이지, 모든 모델이 정확히 세 번만 훈련된다는 뜻은 아닙니다. 중간에 도메인 자료를 더 넣는 추가 사전학습, 여러 차례의 미세조정과 평가가 있을 수 있습니다. 핵심은 자료의 범위와 학습 신호, 바꾸려는 성질을 함께 묻는 것입니다.\n\n같은 ‘훈련’이라도 바꾸는 것이 다르다\n\n사전학습과 미세조정은 모두 가중치를 갱신할 수 있으므로 겉으로는 비슷해 보입니다. 그러나 사전학습은 폭넓은 일반 패턴을 얻는 데 초점을 두고, 미세조정은 이미 있는 능력을 특정 작업의 입력·출력 형식에 맞추는 데 초점을 둡니다. BERT의 사례처럼 하나의 사전학습 모델이 질의응답, 문장 관계 판별 같은 여러 과업을 위한 출발점이 될 수 있는 이유도 여기에 있습니다.[3]\n\n사후학습은 “정답 문장을 더 많이 보여 주는 일”만을 뜻하지 않습니다. 예를 들어 다음은 서로 다른 신호입니다.\n\n좋은 답안 예시는 지시를 따르는 형식과 내용의 목표를 알려 줍니다.\n\n두 답 중 선호하는 쪽은 말투, 도움이 되는 정도, 안전성처럼 정답 하나로 고정하기 어려운 기준을 알려 줍니다.\n\n프로그램 채점이나 환경의 성공·실패는 코드 실행, 도구 사용처럼 결과를 확인할 수 있는 행동의 보상 신호가 될 수 있습니다.\n\n이 신호들은 사전학습에서 다음 토큰을 넓게 예측하는 신호와 목적이 다릅니다. 그렇다고 사후학습이 모든 문제를 지우는 만능 마감 단계는 아닙니다. 특정 사례에 과하게 맞추면 낯선 입력에서 성능이 떨어질 수 있고, 제한된 자료의 편향이나 잘못된 기준이 새로 들어갈 수도 있습니다.\n\n왜 사전학습 데이터가 다시 중요해졌을까?\n\n이 글의 출발점이 된 최근 앤트로픽 연구 글은 사전학습 데이터가 이후 행동에도 영향을 줄 수 있음을 보여 주는 한 사례입니다. 해당 연구진은 연구 규모의 모델을 필터링 유무가 다른 자료로 처음부터 사전학습한 뒤, 사후학습 전후의 행동을 비교했습니다. 넓은 필터는 특정 자발적 오정렬 평가의 비율을 낮췄지만, 연구진은 필터링이 완전한 해결책은 아니며 분류기의 누락과 알지 못하는 위험 분포가 한계라고 함께 적었습니다.[5]\n\n이 결과를 “모든 나쁜 답은 사전학습 데이터 하나로 설명된다”거나 “사후학습은 쓸모없다”로 읽으면 안 됩니다. 그 공식 글도 사전학습 데이터가 기여할 수 있다는 증거와, 표준 사후학습이 일부 행동을 일관되게 없애지 못했다는 관찰을 제시할 뿐입니다.[5] 오래 가는 교훈은 더 단순합니다. 모델의 행동을 평가할 때 마지막 안전 훈련만 볼 것이 아니라, 어떤 자료와 목표로 기본 모델을 만들었는지도 함께 살펴야 한다는 것입니다.\n\n무엇으로 확인할까?\n\n‘사전학습했다’ 또는 ‘사후학습했다’는 말만으로 모델 품질을 판단할 수는 없습니다. 모델 카드, 기술 보고서, 평가 문서를 볼 때는 다음 질문을 분리해 보세요.\n\n사전학습 자료의 종류·선별 기준·시점이 어느 정도 공개됐는가?\n\n기본 모델과 사후학습 뒤 모델을 어떤 과업과 위험 범주에서 비교했는가?\n\n미세조정 자료가 실제 사용 환경의 입력, 언어, 실패 사례를 충분히 포함하는가?\n\n선호·보상 신호를 누가 어떤 기준으로 만들었고, 그 기준 밖의 사례도 평가했는가?\n\n최종 점수만이 아니라 오류 유형, 독립 평가, 배포 뒤 모니터링 계획을 함께 제시하는가?\n\n사전학습은 AI가 무엇을 할 수 있는지의 넓은 바탕을 만들고, 미세조정은 그 바탕을 특정 일에 맞추며, 사후학습은 더 유용하고 안전한 행동을 목표로 여러 방법을 묶습니다. 세 단계를 구분하면 “이 모델이 왜 이런 답을 했을까?”라는 질문을 자료, 목표, 피드백, 평가라는 더 검증 가능한 질문으로 바꿀 수 있습니다.\n\n확인한 자료\n\nOpenAI Help Center, How ChatGPT and our foundation models are developed\n\nOpenAI, OpenAI’s technology explained\n\nDevlin et al., BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding\n\nHugging Face Transformers, Fine-tuning\n\nAnthropic Alignment Science, Pretraining Data Can Play a Large Role in Misalignment 단계 주된 질문 주로 쓰는 신호 결과 사전학습 자료에서 무엇이 함께 나타나는가? 대규모 자료의 예측 오차 기본 모델의 넓은 패턴 미세조정 이 과업·도메인에서는 어떻게 답할까? 입력과 목표 출력 예시 특정 쓰임에 맞춘 모델 사후학습 사람에게 유용하고 안전하게 행동하는가? 예시, 선호, 보상, 평가 배포 목적에 맞춘 행동",
+    "bodyText": "Pre-training is the first big stage of building an AI model. The model learns general patterns by making predictions about a huge amount of data. For a chatbot, that usually means guessing the next word, again and again.\n\nAfter each guess, its internal numbers, called weights, are adjusted a little so that the next guess is better. The result is a base model.\n\nWhat does a model learn in pre-training?\n\nIt learns which words, ideas and pieces of code tend to appear together. OpenAI describes this as analysing relationships in the data in order to predict the next most likely word.[1]\n\nText is first cut into small units called tokens. A token can be a word, a part of a word or a punctuation mark.\n\nThere is more than one way to practise:\n\nPredict the next token. Most chatbots learn this way.\n\nFill in the gap. BERT, a well-known model from Google, learned by guessing hidden words from the text on both sides.[2]\n\nPre-training does not fill a database with checked facts. Mistakes, bias and old information in the data can also be learned. That is one reason why a fluent answer can still be wrong.\n\nWhy is a base model not ready to use?\n\nAsk a base model a question, and it may simply continue your text instead of answering. OpenAI says that a base model can solve problems, but may produce inappropriate content and is not as useful as people expect without further training.[3]\n\nWhat is the difference between pre-training, fine-tuning and post-training?\n\nFine-tuning continues the training on a smaller set of data for one task. It needs far less computing power, data and time than pre-training.[4]\n\nPost-training is the wider name for the work done after pre-training. It can include fine-tuning, but also learning from human feedback and from rewards.\n\nSo the two words are not the same: fine-tuning is one method, and post-training is a stage. Companies use the names a little differently.\n\nWhat does post-training learn from?\n\nGood examples show what a helpful answer looks like.\n\nComparisons show which of two answers people prefer.\n\nCheckable results give a reward, for example when code passes its tests.\n\nIt cannot repair everything. If the examples are narrow or biased, the model can learn that too.\n\nDoes pre-training data affect AI safety?\n\nResearch suggests that it does. On December 9, 2026, Anthropic researchers reported that models can learn some bad behaviour from pre-training data, and that standard post-training does not reliably remove it.[5]\n\nIn their research models, removing a small share of risky text made one kind of harmful output rarer. It did not remove it completely, and several other safety tests showed no consistent change. The filters can miss things, and there may be risks that nobody has thought of.\n\nThis does not mean that post-training is useless. It means that the first stage matters too.\n\nWhat should I check when a company says its model is \"trained\"?\n\nWhat data was used, and up to what date?\n\nWas the final model compared with the base model?\n\nDoes the fine-tuning data match real use, including your language?\n\nDid anyone outside the company test it?\n\nSources checked\n\nOpenAI Help Center, How ChatGPT and our foundation models are developed\n\nDevlin et al., BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding\n\nOpenAI, OpenAI's technology explained (PDF)\n\nHugging Face, Fine-tuning\n\nAnthropic Alignment Science, Pretraining data can play a large role in misalignment (December 9, 2026)\n\nAll sources were checked on December 22, 2026. | Pre-training Fine-tuning Post-training Main question What usually goes together? How should I do *this* task? How should I behave with people? Data Huge and general Smaller and specific Examples, ratings, test results Starts from Random weights An existing model A base model Result A base model A model for one use A helpful, safer assistant",
     "body": [
       {
         "_type": "block",
-        "_key": "b5",
+        "_key": "b2",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l3",
-            "_type": "link",
-            "href": "https://help.openai.com/en/articles/7842364-how-chatgpt-and-our-foundation-models-are-developed",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s0",
-            "marks": [],
-            "text": "사전학습(pre-training)은 모델이 "
+            "marks": ["strong"],
+            "text": "Pre-training"
           },
           {
             "_type": "span",
             "_key": "s1",
-            "marks": ["strong"],
-            "text": "아주 많은 자료에서 반복되는 관계를 예측하도록 먼저 학습해, 여러 문제에 재사용할 기본 가중치를 만드는 과정"
-          },
-          {
-            "_type": "span",
-            "_key": "s2",
             "marks": [],
-            "text": "입니다. 언어 모델이라면 앞 문맥을 보고 다음 토큰을 맞히는 일이 대표적입니다. 처음에는 엉뚱하게 예측하던 모델도 수많은 예시를 지나며 단어가 함께 쓰이는 방식, 문장 구조, 코드와 설명의 연결처럼 통계적인 패턴을 더 잘 맞히도록 내부 수치(가중치)를 조금씩 조정합니다."
-          },
-          { "_type": "span", "_key": "s4", "marks": ["l3"], "text": "[1]" }
+            "text": " is the first big stage of building an AI model. The model learns general patterns by making predictions about a huge amount of data. For a chatbot, that usually means guessing the next word, again and again."
+          }
         ]
       },
       {
         "_type": "block",
-        "_key": "bb",
+        "_key": "b8",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l9",
-            "_type": "link",
-            "href": "https://cdn.openai.com/global-affairs/openai-technology-and-data-explainer.pdf",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
+          {
+            "_type": "span",
+            "_key": "s3",
+            "marks": [],
+            "text": "After each guess, its internal numbers, called "
+          },
+          {
+            "_type": "span",
+            "_key": "s4",
+            "marks": ["strong"],
+            "text": "weights"
+          },
+          {
+            "_type": "span",
+            "_key": "s5",
+            "marks": [],
+            "text": ", are adjusted a little so that the next guess is better. The result is a "
+          },
           {
             "_type": "span",
             "_key": "s6",
-            "marks": [],
-            "text": "여기서 ‘사전’은 시간이 아니라 "
-          },
-          {
-            "_type": "span",
-            "_key": "s7",
             "marks": ["strong"],
-            "text": "나중의 특정 사용 목적보다 앞선 단계"
+            "text": "base model"
           },
-          {
-            "_type": "span",
-            "_key": "s8",
-            "marks": [],
-            "text": "라는 뜻입니다. 사전학습만 마친 모델을 보통 기본 모델(base model)이라고 부릅니다. 기본 모델은 넓은 패턴을 다룰 수 있어도, 대화에서 지시를 어떤 방식으로 따라야 하는지나 안전한 응답 기준이 충분히 정해져 있지 않을 수 있습니다. OpenAI도 사전학습 뒤의 기본 모델은 추가 단계가 없으면 기대하는 수준으로 사용자 친화적이지 않을 수 있다고 설명합니다."
-          },
-          { "_type": "span", "_key": "sa", "marks": ["l9"], "text": "[2]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bd",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sc",
-            "marks": [],
-            "text": "무엇을 맞히며 배우는가?"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bh",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "lf",
-            "_type": "link",
-            "href": "https://help.openai.com/en/articles/7842364-how-chatgpt-and-our-foundation-models-are-developed",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "se",
-            "marks": [],
-            "text": "‘자료를 읽는다’는 표현은 모델이 문서를 사람처럼 이해하거나 데이터베이스에 문장을 그대로 보관한다는 뜻이 아닙니다. 훈련 중에는 입력을 작은 단위인 토큰으로 나누고, 정답으로 삼은 다음 토큰 또는 가린 부분의 토큰에 높은 확률을 주도록 가중치를 갱신합니다. 같은 형태의 예측을 방대한 사례에서 반복하면, 문맥에 맞는 이어쓰기와 다양한 표현의 관계를 잡는 데 쓰일 수 있는 출발점이 만들어집니다."
-          },
-          { "_type": "span", "_key": "sg", "marks": ["lf"], "text": "[1]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bl",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "lj",
-            "_type": "link",
-            "href": "https://arxiv.org/abs/1810.04805",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "si",
-            "marks": [],
-            "text": "학습 목표는 모델 종류에 따라 다릅니다. 생성형 언어 모델에는 앞부분에서 다음 토큰을 예측하는 방식이 흔하고, BERT처럼 일부 토큰을 가린 뒤 그것을 맞히는 방식도 있습니다. BERT 논문은 레이블이 붙지 않은 텍스트에서 양쪽 문맥을 함께 보도록 사전학습하고, 이후 과업별로 미세조정하는 구성을 제시했습니다."
-          },
-          { "_type": "span", "_key": "sk", "marks": ["lj"], "text": "[3]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bn",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sm",
-            "marks": [],
-            "text": "따라서 사전학습은 “세상의 사실을 모두 저장하는 단계”가 아닙니다. 데이터의 오류, 편향, 오래된 정보와 서로 모순되는 주장도 학습 신호에 섞일 수 있습니다. 가중치가 자료의 관계를 압축해 반영한다고 해서, 각 응답이 특정 문서에서 온 정확한 사실이라는 보장은 없습니다. 답이 그럴듯해도 근거를 별도로 확인해야 하는 이유입니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bp",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "so",
-            "marks": [],
-            "text": "미세조정은 사후학습의 한 방식이다"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bv",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "lt",
-            "_type": "link",
-            "href": "https://huggingface.co/docs/transformers/main/training",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sq",
-            "marks": [],
-            "text": "미세조정(fine-tuning)은 이미 사전학습된 모델의 가중치에서 출발해, "
-          },
-          {
-            "_type": "span",
-            "_key": "sr",
-            "marks": ["strong"],
-            "text": "더 작고 목적이 분명한 자료로 계속 학습"
-          },
-          {
-            "_type": "span",
-            "_key": "ss",
-            "marks": [],
-            "text": "하는 방법입니다. 예를 들어 고객 문의를 분류하거나, 의학 논문의 형식에 맞게 요약하도록 만들고 싶다면 그 과업의 입력과 바람직한 출력 예시를 사용해 조정할 수 있습니다. 처음부터 무작위 가중치로 시작하지 않으므로 일반적으로 사전학습보다 필요한 데이터·연산·시간이 적습니다."
-          },
-          { "_type": "span", "_key": "su", "marks": ["lt"], "text": "[4]" }
+          { "_type": "span", "_key": "s7", "marks": [], "text": "." }
         ]
       },
       {
         "_type": "bodyImage",
-        "_key": "iw",
-        "alt": "사전학습으로 기본 모델을 만들고, 사후학습 안에서 미세조정과 선호·보상 학습으로 응답 행동을 다듬는 관계도",
-        "caption": "미세조정은 특정 자료로 계속 학습하는 방법이고, 사후학습은 그보다 넓은 단계 이름입니다. · DECHIVE",
+        "_key": "i9",
+        "alt": "Diagram: pre-training predicts the next word on huge general data; this gives a base model that knows many patterns but is not yet good at following requests; post-training then uses examples, ratings and tests, and includes fine-tuning",
+        "caption": "First it learns language. Then it learns to help. · DECHIVE",
         "asset": {
-          "_id": "381eee8fa16398d3163de51800484d573f886ebd-1672x941",
-          "url": "/media/381eee8fa16398d3163de51800484d573f886ebd-1672x941",
+          "_id": "90502e71b2578d941415dc66b1ce40a60726682f-1672x941",
+          "url": "/media/90502e71b2578d941415dc66b1ce40a60726682f-1672x941",
           "metadata": {
             "dimensions": {
               "width": 1672,
@@ -32343,11 +32207,167 @@
       },
       {
         "_type": "block",
-        "_key": "b12",
+        "_key": "bb",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sa",
+            "marks": [],
+            "text": "What does a model learn in pre-training?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bf",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l10",
+            "_key": "ld",
+            "_type": "link",
+            "href": "https://help.openai.com/en/articles/7842364-how-chatgpt-and-our-foundation-models-are-developed",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sc",
+            "marks": [],
+            "text": "It learns which words, ideas and pieces of code tend to appear together. OpenAI describes this as analysing relationships in the data in order to predict the next most likely word."
+          },
+          { "_type": "span", "_key": "se", "marks": ["ld"], "text": "[1]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bj",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sg",
+            "marks": [],
+            "text": "Text is first cut into small units called "
+          },
+          {
+            "_type": "span",
+            "_key": "sh",
+            "marks": ["strong"],
+            "text": "tokens"
+          },
+          {
+            "_type": "span",
+            "_key": "si",
+            "marks": [],
+            "text": ". A token can be a word, a part of a word or a punctuation mark."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bl",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sk",
+            "marks": [],
+            "text": "There is more than one way to practise:"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bo",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sm",
+            "marks": ["strong"],
+            "text": "Predict the next token."
+          },
+          {
+            "_type": "span",
+            "_key": "sn",
+            "marks": [],
+            "text": " Most chatbots learn this way."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bt",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lr",
+            "_type": "link",
+            "href": "https://arxiv.org/abs/1810.04805",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sp",
+            "marks": ["strong"],
+            "text": "Fill in the gap."
+          },
+          {
+            "_type": "span",
+            "_key": "sq",
+            "marks": [],
+            "text": " BERT, a well-known model from Google, learned by guessing hidden words from the text on both sides."
+          },
+          { "_type": "span", "_key": "ss", "marks": ["lr"], "text": "[2]" }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bv",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "su",
+            "marks": [],
+            "text": "Pre-training does not fill a database with checked facts. Mistakes, bias and old information in the data can also be learned. That is one reason why a fluent answer can still be wrong."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bx",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sw",
+            "marks": [],
+            "text": "Why is a base model not ready to use?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b11",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lz",
             "_type": "link",
             "href": "https://cdn.openai.com/global-affairs/openai-technology-and-data-explainer.pdf",
             "openInNewTab": true
@@ -32356,36 +32376,24 @@
         "children": [
           {
             "_type": "span",
-            "_key": "sx",
-            "marks": [],
-            "text": "사후학습(post-training)은 보통 사전학습 뒤에 기본 모델을 실제 쓰임에 맞게 다듬는 "
-          },
-          {
-            "_type": "span",
             "_key": "sy",
-            "marks": ["strong"],
-            "text": "더 넓은 묶음"
-          },
-          {
-            "_type": "span",
-            "_key": "sz",
             "marks": [],
-            "text": "입니다. 여기에는 지도식 미세조정뿐 아니라, 두 응답 중 어느 쪽이 더 좋은지 같은 선호 데이터, 채점기나 보상 신호를 이용하는 강화학습, 안전을 위한 추가 훈련 등이 들어갈 수 있습니다. 실제 조합과 명칭은 연구소·모델마다 다르므로, ‘사후학습 = 미세조정’이라고 완전히 같은 말로 쓰면 범위를 좁혀 버립니다. OpenAI는 사후학습이 사람의 피드백과 강화학습 등을 활용해 지시 따르기, 유용성, 안전성을 다듬는다고 설명합니다."
+            "text": "Ask a base model a question, and it may simply continue your text instead of answering. OpenAI says that a base model can solve problems, but may produce inappropriate content and is not as useful as people expect without further training."
           },
-          { "_type": "span", "_key": "s11", "marks": ["l10"], "text": "[2]" }
+          { "_type": "span", "_key": "s10", "marks": ["lz"], "text": "[3]" }
         ]
       },
       {
         "_type": "block",
-        "_key": "b14",
-        "style": "h3",
+        "_key": "b13",
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s13",
+            "_key": "s12",
             "marks": [],
-            "text": "세 단계의 질문은 서로 다릅니다"
+            "text": "What is the difference between pre-training, fine-tuning and post-training?"
           }
         ]
       },
@@ -32395,114 +32403,96 @@
         "rows": [
           {
             "_type": "tableRow",
+            "_key": "r14",
+            "cells": ["| Pre-training", "Fine-tuning", "Post-training"]
+          },
+          {
+            "_type": "tableRow",
             "_key": "r15",
-            "cells": ["단계", "주된 질문", "주로 쓰는 신호", "결과"]
+            "cells": [
+              "Main question",
+              "What usually goes together?",
+              "How should I do *this* task?",
+              "How should I behave with people?"
+            ]
           },
           {
             "_type": "tableRow",
             "_key": "r16",
             "cells": [
-              "사전학습",
-              "자료에서 무엇이 함께 나타나는가?",
-              "대규모 자료의 예측 오차",
-              "기본 모델의 넓은 패턴"
+              "Data",
+              "Huge and general",
+              "Smaller and specific",
+              "Examples, ratings, test results"
             ]
           },
           {
             "_type": "tableRow",
             "_key": "r17",
             "cells": [
-              "미세조정",
-              "이 과업·도메인에서는 어떻게 답할까?",
-              "입력과 목표 출력 예시",
-              "특정 쓰임에 맞춘 모델"
+              "Starts from",
+              "Random weights",
+              "An existing model",
+              "A base model"
             ]
           },
           {
             "_type": "tableRow",
             "_key": "r18",
             "cells": [
-              "사후학습",
-              "사람에게 유용하고 안전하게 행동하는가?",
-              "예시, 선호, 보상, 평가",
-              "배포 목적에 맞춘 행동"
+              "Result",
+              "A base model",
+              "A model for one use",
+              "A helpful, safer assistant"
             ]
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1d",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1a",
-            "marks": [],
-            "text": "표의 구분은 학습 단계를 이해하기 위한 지도이지, 모든 모델이 정확히 세 번만 훈련된다는 뜻은 아닙니다. 중간에 도메인 자료를 더 넣는 추가 사전학습, 여러 차례의 미세조정과 평가가 있을 수 있습니다. 핵심은 "
-          },
-          {
-            "_type": "span",
-            "_key": "s1b",
-            "marks": ["strong"],
-            "text": "자료의 범위와 학습 신호, 바꾸려는 성질"
-          },
-          {
-            "_type": "span",
-            "_key": "s1c",
-            "marks": [],
-            "text": "을 함께 묻는 것입니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1f",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1e",
-            "marks": [],
-            "text": "같은 ‘훈련’이라도 바꾸는 것이 다르다"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1j",
+        "_key": "b1e",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l1h",
+            "_key": "l1c",
             "_type": "link",
-            "href": "https://arxiv.org/abs/1810.04805",
+            "href": "https://huggingface.co/docs/transformers/main/training",
             "openInNewTab": true
           }
         ],
         "children": [
           {
             "_type": "span",
-            "_key": "s1g",
-            "marks": [],
-            "text": "사전학습과 미세조정은 모두 가중치를 갱신할 수 있으므로 겉으로는 비슷해 보입니다. 그러나 사전학습은 폭넓은 일반 패턴을 얻는 데 초점을 두고, 미세조정은 이미 있는 능력을 특정 작업의 입력·출력 형식에 맞추는 데 초점을 둡니다. BERT의 사례처럼 하나의 사전학습 모델이 질의응답, 문장 관계 판별 같은 여러 과업을 위한 출발점이 될 수 있는 이유도 여기에 있습니다."
+            "_key": "s1a",
+            "marks": ["strong"],
+            "text": "Fine-tuning"
           },
-          { "_type": "span", "_key": "s1i", "marks": ["l1h"], "text": "[3]" }
+          {
+            "_type": "span",
+            "_key": "s1b",
+            "marks": [],
+            "text": " continues the training on a smaller set of data for one task. It needs far less computing power, data and time than pre-training."
+          },
+          { "_type": "span", "_key": "s1d", "marks": ["l1c"], "text": "[4]" }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1l",
+        "_key": "b1h",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1k",
+            "_key": "s1f",
+            "marks": ["strong"],
+            "text": "Post-training"
+          },
+          {
+            "_type": "span",
+            "_key": "s1g",
             "marks": [],
-            "text": "사후학습은 “정답 문장을 더 많이 보여 주는 일”만을 뜻하지 않습니다. 예를 들어 다음은 서로 다른 신호입니다."
+            "text": " is the wider name for the work done after pre-training. It can include fine-tuning, but also learning from human feedback and from rewards."
           }
         ]
       },
@@ -32514,41 +32504,57 @@
         "children": [
           {
             "_type": "span",
+            "_key": "s1i",
+            "marks": [],
+            "text": "So the two words are not the same: fine-tuning is one "
+          },
+          { "_type": "span", "_key": "s1j", "marks": ["em"], "text": "method" },
+          {
+            "_type": "span",
+            "_key": "s1k",
+            "marks": [],
+            "text": ", and post-training is a "
+          },
+          { "_type": "span", "_key": "s1l", "marks": ["em"], "text": "stage" },
+          {
+            "_type": "span",
             "_key": "s1m",
             "marks": [],
-            "text": "좋은 답안 예시는 지시를 따르는 형식과 내용의 목표를 알려 줍니다."
+            "text": ". Companies use the names a little differently."
           }
-        ],
-        "listItem": "number",
-        "level": 1
+        ]
       },
       {
         "_type": "block",
         "_key": "b1p",
-        "style": "normal",
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s1o",
             "marks": [],
-            "text": "두 답 중 선호하는 쪽은 말투, 도움이 되는 정도, 안전성처럼 정답 하나로 고정하기 어려운 기준을 알려 줍니다."
+            "text": "What does post-training learn from?"
           }
-        ],
-        "listItem": "number",
-        "level": 1
+        ]
       },
       {
         "_type": "block",
-        "_key": "b1r",
+        "_key": "b1s",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s1q",
+            "marks": ["strong"],
+            "text": "Good examples"
+          },
+          {
+            "_type": "span",
+            "_key": "s1r",
             "marks": [],
-            "text": "프로그램 채점이나 환경의 성공·실패는 코드 실행, 도구 사용처럼 결과를 확인할 수 있는 행동의 보상 신호가 될 수 있습니다."
+            "text": " show what a helpful answer looks like."
           }
         ],
         "listItem": "number",
@@ -32556,52 +32562,74 @@
       },
       {
         "_type": "block",
-        "_key": "b1t",
+        "_key": "b1v",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1s",
+            "_key": "s1t",
+            "marks": ["strong"],
+            "text": "Comparisons"
+          },
+          {
+            "_type": "span",
+            "_key": "s1u",
             "marks": [],
-            "text": "이 신호들은 사전학습에서 다음 토큰을 넓게 예측하는 신호와 목적이 다릅니다. 그렇다고 사후학습이 모든 문제를 지우는 만능 마감 단계는 아닙니다. 특정 사례에 과하게 맞추면 낯선 입력에서 성능이 떨어질 수 있고, 제한된 자료의 편향이나 잘못된 기준이 새로 들어갈 수도 있습니다."
+            "text": " show which of two answers people prefer."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1y",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1w",
+            "marks": ["strong"],
+            "text": "Checkable results"
+          },
+          {
+            "_type": "span",
+            "_key": "s1x",
+            "marks": [],
+            "text": " give a reward, for example when code passes its tests."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b20",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1z",
+            "marks": [],
+            "text": "It cannot repair everything. If the examples are narrow or biased, the model can learn that too."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1v",
+        "_key": "b22",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1u",
+            "_key": "s21",
             "marks": [],
-            "text": "왜 사전학습 데이터가 다시 중요해졌을까?"
+            "text": "Does pre-training data affect AI safety?"
           }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1z",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l1x",
-            "_type": "link",
-            "href": "https://alignment.anthropic.com/2026/pretraining-misalignment/",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1w",
-            "marks": [],
-            "text": "이 글의 출발점이 된 최근 앤트로픽 연구 글은 사전학습 데이터가 이후 행동에도 영향을 줄 수 있음을 보여 주는 한 사례입니다. 해당 연구진은 연구 규모의 모델을 필터링 유무가 다른 자료로 처음부터 사전학습한 뒤, 사후학습 전후의 행동을 비교했습니다. 넓은 필터는 특정 자발적 오정렬 평가의 비율을 낮췄지만, 연구진은 필터링이 완전한 해결책은 아니며 분류기의 누락과 알지 못하는 위험 분포가 한계라고 함께 적었습니다."
-          },
-          { "_type": "span", "_key": "s1y", "marks": ["l1x"], "text": "[5]" }
         ]
       },
       {
@@ -32610,7 +32638,7 @@
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l21",
+            "_key": "l24",
             "_type": "link",
             "href": "https://alignment.anthropic.com/2026/pretraining-misalignment/",
             "openInNewTab": true
@@ -32619,42 +32647,24 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s20",
-            "marks": [],
-            "text": "이 결과를 “모든 나쁜 답은 사전학습 데이터 하나로 설명된다”거나 “사후학습은 쓸모없다”로 읽으면 안 됩니다. 그 공식 글도 사전학습 데이터가 기여할 수 있다는 증거와, 표준 사후학습이 일부 행동을 일관되게 없애지 못했다는 관찰을 제시할 뿐입니다."
-          },
-          { "_type": "span", "_key": "s22", "marks": ["l21"], "text": "[5]" },
-          {
-            "_type": "span",
             "_key": "s23",
             "marks": [],
-            "text": " 오래 가는 교훈은 더 단순합니다. 모델의 행동을 평가할 때 마지막 안전 훈련만 볼 것이 아니라, "
+            "text": "Research suggests that it does. On December 9, 2026, Anthropic researchers reported that models can learn some bad behaviour from pre-training data, and that standard post-training does not reliably remove it."
           },
-          {
-            "_type": "span",
-            "_key": "s24",
-            "marks": ["strong"],
-            "text": "어떤 자료와 목표로 기본 모델을 만들었는지"
-          },
-          {
-            "_type": "span",
-            "_key": "s25",
-            "marks": [],
-            "text": "도 함께 살펴야 한다는 것입니다."
-          }
+          { "_type": "span", "_key": "s25", "marks": ["l24"], "text": "[5]" }
         ]
       },
       {
         "_type": "block",
         "_key": "b28",
-        "style": "h2",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s27",
             "marks": [],
-            "text": "무엇으로 확인할까?"
+            "text": "In their research models, removing a small share of risky text made one kind of harmful output rarer. It did not remove it completely, and several other safety tests showed no consistent change. The filters can miss things, and there may be risks that nobody has thought of."
           }
         ]
       },
@@ -32668,72 +32678,60 @@
             "_type": "span",
             "_key": "s29",
             "marks": [],
-            "text": "‘사전학습했다’ 또는 ‘사후학습했다’는 말만으로 모델 품질을 판단할 수는 없습니다. 모델 카드, 기술 보고서, 평가 문서를 볼 때는 다음 질문을 분리해 보세요."
+            "text": "This does not mean that post-training is useless. It means that the first stage matters too."
           }
         ]
       },
       {
         "_type": "block",
         "_key": "b2c",
-        "style": "normal",
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s2b",
             "marks": [],
-            "text": "사전학습 자료의 종류·선별 기준·시점이 어느 정도 공개됐는가?"
+            "text": "What should I check when a company says its model is \"trained\"?"
           }
-        ],
-        "listItem": "number",
-        "level": 1
+        ]
       },
       {
         "_type": "block",
-        "_key": "b2e",
+        "_key": "b2f",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s2d",
+            "marks": ["strong"],
+            "text": "What data was used"
+          },
+          {
+            "_type": "span",
+            "_key": "s2e",
             "marks": [],
-            "text": "기본 모델과 사후학습 뒤 모델을 어떤 과업과 위험 범주에서 비교했는가?"
+            "text": ", and up to what date?"
           }
         ],
-        "listItem": "number",
+        "listItem": "bullet",
         "level": 1
       },
       {
         "_type": "block",
-        "_key": "b2g",
+        "_key": "b2h",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s2f",
-            "marks": [],
-            "text": "미세조정 자료가 실제 사용 환경의 입력, 언어, 실패 사례를 충분히 포함하는가?"
+            "_key": "s2g",
+            "marks": ["strong"],
+            "text": "Was the final model compared with the base model?"
           }
         ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2i",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2h",
-            "marks": [],
-            "text": "선호·보상 신호를 누가 어떤 기준으로 만들었고, 그 기준 밖의 사례도 평가했는가?"
-          }
-        ],
-        "listItem": "number",
+        "listItem": "bullet",
         "level": 1
       },
       {
@@ -32744,12 +32742,18 @@
         "children": [
           {
             "_type": "span",
+            "_key": "s2i",
+            "marks": ["strong"],
+            "text": "Does the fine-tuning data match real use"
+          },
+          {
+            "_type": "span",
             "_key": "s2j",
             "marks": [],
-            "text": "최종 점수만이 아니라 오류 유형, 독립 평가, 배포 뒤 모니터링 계획을 함께 제시하는가?"
+            "text": ", including your language?"
           }
         ],
-        "listItem": "number",
+        "listItem": "bullet",
         "level": 1
       },
       {
@@ -32761,10 +32765,12 @@
           {
             "_type": "span",
             "_key": "s2l",
-            "marks": [],
-            "text": "사전학습은 AI가 무엇을 할 수 있는지의 넓은 바탕을 만들고, 미세조정은 그 바탕을 특정 일에 맞추며, 사후학습은 더 유용하고 안전한 행동을 목표로 여러 방법을 묶습니다. 세 단계를 구분하면 “이 모델이 왜 이런 답을 했을까?”라는 질문을 자료, 목표, 피드백, 평가라는 더 검증 가능한 질문으로 바꿀 수 있습니다."
+            "marks": ["strong"],
+            "text": "Did anyone outside the company test it?"
           }
-        ]
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
@@ -32772,16 +32778,21 @@
         "style": "h2",
         "markDefs": [],
         "children": [
-          { "_type": "span", "_key": "s2n", "marks": [], "text": "확인한 자료" }
+          {
+            "_type": "span",
+            "_key": "s2n",
+            "marks": [],
+            "text": "Sources checked"
+          }
         ]
       },
       {
         "_type": "block",
-        "_key": "b2r",
+        "_key": "b2s",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l2p",
+            "_key": "l2q",
             "_type": "link",
             "href": "https://help.openai.com/en/articles/7842364-how-chatgpt-and-our-foundation-models-are-developed",
             "openInNewTab": true
@@ -32790,32 +32801,15 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s2q",
-            "marks": ["l2p"],
-            "text": "OpenAI Help Center, How ChatGPT and our foundation models are developed"
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2u",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l2s",
-            "_type": "link",
-            "href": "https://cdn.openai.com/global-affairs/openai-technology-and-data-explainer.pdf",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
+            "_key": "s2p",
+            "marks": [],
+            "text": "OpenAI Help Center, "
+          },
           {
             "_type": "span",
-            "_key": "s2t",
-            "marks": ["l2s"],
-            "text": "OpenAI, OpenAI’s technology explained"
+            "_key": "s2r",
+            "marks": ["l2q"],
+            "text": "How ChatGPT and our foundation models are developed"
           }
         ],
         "listItem": "number",
@@ -32823,11 +32817,11 @@
       },
       {
         "_type": "block",
-        "_key": "b2x",
+        "_key": "b2w",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l2v",
+            "_key": "l2u",
             "_type": "link",
             "href": "https://arxiv.org/abs/1810.04805",
             "openInNewTab": true
@@ -32836,9 +32830,15 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s2w",
-            "marks": ["l2v"],
-            "text": "Devlin et al., BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding"
+            "_key": "s2t",
+            "marks": [],
+            "text": "Devlin et al., "
+          },
+          {
+            "_type": "span",
+            "_key": "s2v",
+            "marks": ["l2u"],
+            "text": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding"
           }
         ],
         "listItem": "number",
@@ -32846,11 +32846,36 @@
       },
       {
         "_type": "block",
-        "_key": "b30",
+        "_key": "b31",
         "style": "normal",
         "markDefs": [
           {
             "_key": "l2y",
+            "_type": "link",
+            "href": "https://cdn.openai.com/global-affairs/openai-technology-and-data-explainer.pdf",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s2x", "marks": [], "text": "OpenAI, " },
+          {
+            "_type": "span",
+            "_key": "s2z",
+            "marks": ["l2y"],
+            "text": "OpenAI's technology explained"
+          },
+          { "_type": "span", "_key": "s30", "marks": [], "text": " (PDF)" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b35",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l33",
             "_type": "link",
             "href": "https://huggingface.co/docs/transformers/main/training",
             "openInNewTab": true
@@ -32859,9 +32884,15 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s2z",
-            "marks": ["l2y"],
-            "text": "Hugging Face Transformers, Fine-tuning"
+            "_key": "s32",
+            "marks": [],
+            "text": "Hugging Face, "
+          },
+          {
+            "_type": "span",
+            "_key": "s34",
+            "marks": ["l33"],
+            "text": "Fine-tuning"
           }
         ],
         "listItem": "number",
@@ -32869,11 +32900,11 @@
       },
       {
         "_type": "block",
-        "_key": "b33",
+        "_key": "b3a",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l31",
+            "_key": "l37",
             "_type": "link",
             "href": "https://alignment.anthropic.com/2026/pretraining-misalignment/",
             "openInNewTab": true
@@ -32882,13 +32913,39 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s32",
-            "marks": ["l31"],
-            "text": "Anthropic Alignment Science, Pretraining Data Can Play a Large Role in Misalignment"
+            "_key": "s36",
+            "marks": [],
+            "text": "Anthropic Alignment Science, "
+          },
+          {
+            "_type": "span",
+            "_key": "s38",
+            "marks": ["l37"],
+            "text": "Pretraining data can play a large role in misalignment"
+          },
+          {
+            "_type": "span",
+            "_key": "s39",
+            "marks": [],
+            "text": " (December 9, 2026)"
           }
         ],
         "listItem": "number",
         "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3c",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3b",
+            "marks": [],
+            "text": "All sources were checked on December 22, 2026."
+          }
+        ]
       }
     ]
   },
