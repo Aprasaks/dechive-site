@@ -42317,31 +42317,31 @@
   },
   {
     "_id": "knowledge-ai-data-center-electricity-and-water-use",
-    "title": "AI는 전기와 물을 얼마나 쓸까 — 데이터센터 전력·물 사용량 읽는 법",
-    "summary": "AI의 전기와 물 사용량은 하나의 고정된 숫자가 아닙니다. 데이터센터의 IT 장비와 냉각 설비, 현장 물과 전력 생산의 물을 구분해 PUE·WUE·질의당 수치를 읽는 기준을 설명합니다.",
+    "title": "How much electricity and water does a ChatGPT question use?",
+    "summary": "A typical ChatGPT question uses about 0.33 watt-hours, like 15 seconds of TV, and less than 1 mL of water. See where these numbers come from, why long tasks use far more, and how to check any claim about AI and water.",
     "slug": "ai-data-center-electricity-and-water-use",
     "publishedAt": "2026-12-10T05:10:13.680Z",
-    "updatedAt": "2026-12-10T05:10:13Z",
+    "updatedAt": "2026-12-22T00:00:00Z",
     "category": "Infrastructure",
     "categorySlug": "infrastructure",
     "layer": "topics",
     "tags": ["energy", "data-centers"],
     "keywords": [
-      "AI 전력 사용량",
-      "AI 물 사용량",
-      "데이터센터",
+      "AI electricity use",
+      "AI water use",
+      "ChatGPT energy per query",
+      "ChatGPT water per query",
+      "data center water",
       "PUE",
-      "WUE",
-      "추론",
-      "측정 경계"
+      "WUE"
     ],
     "thumbnail": {
       "_type": "image",
-      "alt": "어두운 남색 서재의 오른쪽 책상 위에 황동 조명과 작은 데이터센터 모형, 물방울 유리 소품이 놓인 장면",
-      "caption": "AI의 자원 사용량은 서버만이 아니라 데이터센터와 전력망까지 어떤 범위를 볼지에서 시작합니다. · DECHIVE",
+      "alt": "A glass model of a data centre with a water tank and a glass water drop on a desk in a dark navy study",
+      "caption": "One question is small. Millions of long tasks are not. · DECHIVE",
       "asset": {
-        "_id": "77a98e2e1f4324d6fd1179828164d315a6d0ce44-1672x941",
-        "url": "/media/77a98e2e1f4324d6fd1179828164d315a6d0ce44-1672x941",
+        "_id": "f45b81dce8f585078f0811b636d46eac3b8b43dd-1672x941",
+        "url": "/media/f45b81dce8f585078f0811b636d46eac3b8b43dd-1672x941",
         "metadata": {
           "dimensions": {
             "width": 1672,
@@ -42351,170 +42351,58 @@
         }
       }
     },
-    "bodyText": "AI가 질문 하나에 쓰는 전기와 물을 묻는 일은, 의외로 “몇 mL인가?”만 답해서는 끝나지 않습니다. 모델은 데이터센터의 서버에서 계산하고, 서버가 낸 열은 냉각 설비가 밖으로 옮깁니다. 그 설비에도 전기가 듭니다. 또 전기를 만드는 과정에서도 물이 쓰일 수 있습니다. 따라서 숫자를 보기 전에 무엇을 포함했고, 어느 장소·기간·작업을 셌는지를 확인해야 합니다.\n\n최근 OpenAI는 2026년 7월의 ChatGPT·Codex 추론 요청을 대상으로 데이터센터 기록을 바탕으로 한 추정치를 공개했습니다. 이 글은 그 결과를 모든 AI의 보편적인 정답으로 쓰지 않습니다. 대신 그 보고서가 보여 주는 측정의 틀을 빌려, 앞으로 어떤 AI 자원 사용량 수치를 만나더라도 스스로 읽을 수 있게 하는 안내입니다.[1]\n\n먼저 나눠 볼 두 가지: 전기와 물\n\n데이터센터의 현장 전기는 크게 두 갈래입니다. IT 장비 에너지는 GPU·CPU·메모리·저장장치·네트워크가 계산과 데이터 처리를 위해 쓰는 전기입니다. 시설 전체 에너지에는 이 IT 장비 전기와 함께 냉각기, 팬, 펌프, 무정전전원장치(UPS), 변압·전력 전달 손실처럼 장비를 계속 돌리기 위한 전기가 들어갑니다. 미국 에너지부는 이 둘의 비율로 데이터센터 기반 설비의 효율을 보는 PUE를 정의합니다.[2]\n\n물은 같은 방식으로 한 덩어리로 읽으면 안 됩니다. 데이터센터 현장에서 냉각을 위해 증발해 돌아오지 않는 물은 직접 물 소비입니다. 반면 데이터센터가 쓴 전기를 발전소가 공급하는 과정에서 소비되는 물은 간접 물 소비입니다. 물을 취수한 뒤 다시 돌려보냈는지, 증발하거나 다른 이유로 즉시 수계에 돌아오지 않았는지는 서로 다른 이야기입니다. OpenAI의 기술 보고서도 이 차이를 ‘withdrawal’과 ‘consumption’으로 구분하고, 보고한 물 수치는 소비량으로 한정합니다.[1]\n\nPUE와 WUE는 무엇을 알려 줄까?\n\nPUE(Power Usage Effectiveness)는 시설 전체 에너지 ÷ IT 장비 에너지입니다. 값이 1에 가까울수록 같은 IT 작업을 지원하는 냉각·전력 인프라의 추가 에너지가 적다는 뜻입니다. 하지만 PUE는 데이터센터의 지원 설비 효율 지표일 뿐, 모델이 유용한 답을 냈는지나 칩 자체가 효율적인지까지 판단하지는 않습니다.[2]\n\nWUE(Water Usage Effectiveness)는 현장 물 사용량을 IT 장비 에너지로 나눈 값이며 단위는 L/kWh입니다. 냉각탑처럼 증발을 이용하는 설비는 현장 물 소비가 커질 수 있고, 물을 순환시키거나 공기로 열을 버리는 방식은 현장 물을 덜 쓸 수 있습니다. 다만 후자의 방식이 언제나 전체 물 부담까지 낮춘다는 뜻은 아닙니다. 현장 물을 줄이기 위해 전기를 더 쓰면, 그 전력 생산 쪽의 간접 물 소비가 달라질 수 있기 때문입니다.[3]\n\n‘질의 하나’는 같은 크기가 아니다\n\n텍스트 한 문장에 답하는 요청과, 긴 문서를 읽고 여러 단계를 거쳐 코드·이미지·웹 검색을 결합하는 요청은 계산량이 다릅니다. 서비스가 ‘질의’를 하나의 사용자 상호작용과 그 응답을 위해 수행한 모든 추론 요청으로 정의할 수도 있습니다. 이 정의라면 한 질의 안에 여러 모델 호출이 들어갈 수 있습니다.[1]\n\n또한 질의당 수치는 한 건을 즉시 처리하는 데 새로 드는 한계 비용일 수도 있고, 유휴 장비·예비 용량·네트워크·메모리·냉각까지 요청들에 나눠 배분한 평균 비용일 수도 있습니다. OpenAI 보고서는 후자의 넓은 경계를 택해, 해당 사이트가 한 달 동안 기록한 IT 에너지를 요청들에 배분하고 PUE를 적용했습니다. 그러므로 서로 다른 회사·논문의 숫자를 제목만 보고 비교하면 안 됩니다.[1]\n\n공개된 한 사례는 어떻게 읽을까?\n\nOpenAI의 2026년 7월 표본은 전체 추론 용량의 27% 이상, 세 주요 클라우드 제공업체의 자료를 포함합니다. 그 표본에서 중앙값 질의의 총 전기는 0.33Wh, 평균은 2.9Wh, 90백분위는 2.7Wh였습니다. 평균이 90백분위보다 큰 것은 일부 매우 긴 작업이 평균을 강하게 끌어올릴 수 있기 때문입니다. 즉 평균만으로 ‘보통의 요청’을 말하기 어렵습니다.[1]\n\n이 표의 세 행을 더해 ‘한 건의 정확한 물 발자국’이라고 말하면 안 됩니다. 직접 물과 간접 물은 서로 다른 경로이고, 표의 중앙값도 같은 하나의 요청을 잘라 낸 조각이 아니라 각 지표의 분포에서 따로 뽑은 값입니다. 특히 간접 물은 지역 전력망의 발전원, 시간대, 수력발전 증발을 어떻게 배분하는지에 따라 달라집니다. 이 보고서도 수력발전 물을 포함하는 방식과 제외하는 방식을 함께 제시하고, 실제 값은 그 사이일 수 있다고 설명합니다.[1]\n\n전력과 물 사이에는 절충이 있다\n\n냉각은 열을 옮기는 일입니다. 증발 냉각은 어떤 기후에서는 적은 전기로 열을 버릴 수 있지만, 현장에서 물을 소비합니다. 반대로 물을 재순환하거나 공기 냉각을 쓰면 현장 물 소비를 낮출 수 있으나 전력 사용이 늘 수 있습니다. 어느 쪽이 더 낫다는 답은 물 부족 정도, 기후, 전력망, 냉각 설계, 지역 사회의 우선순위에 따라 달라집니다.[1]\n\n그래서 전기 절감과 물 절감을 별도의 목표로 기록하는 편이 좋습니다. 미국 에너지부도 데이터센터 성능을 볼 때 PUE뿐 아니라 WUE와 탄소 지표를 함께 보라고 권합니다. 하나의 효율 지표가 다른 영향을 대신 설명하지는 못합니다.[2]\n\n숫자를 검증하는 다섯 가지 질문\n\nAI의 전기·물 사용량 수치를 만났다면 다음 순서로 확인해 보세요.\n\n대상이 학습인지, 추론인지, 아니면 데이터센터 전체인지 확인합니다. 학습·추론·칩 제조·건설·사용자 기기는 서로 다른 범위입니다.\n\n전기가 IT 장비 기준인지 시설 전체 기준인지, PUE 적용 여부와 측정 기간을 확인합니다.\n\n물이 취수량인지 소비량인지, 현장 직접 물인지 전력 생산의 간접 물인지 확인합니다.\n\n지역·기후·냉각 방식·전력망을 확인합니다. 같은 장비라도 장소와 계절에 따라 달라질 수 있습니다.\n\n중앙값·평균·상위 백분위 중 무엇인지와 질의의 정의를 읽고, 서로 다른 경계의 수치를 단순 비교하지 않습니다.\n\n이 질문들은 작은 수치를 과소평가하거나 큰 수치를 과장하지 않게 해 줍니다. 예를 들어 OpenAI 사례는 API 트래픽, 데이터센터 건설, 서버 제조, 최종 사용자 기기의 에너지·물·배출을 포함하지 않았고, 훈련도 기본 결과와 분리했습니다. 반대로 이것은 숫자가 무의미하다는 뜻이 아니라, 숫자에 맞는 질문을 붙여야 한다는 뜻입니다.[1]\n\nAI의 자원 사용량을 읽는 가장 좋은 출발점은 “질의 하나가 물 한 병인가?”가 아닙니다. 어떤 작업을, 어느 데이터센터에서, 어떤 경계로, 어느 통계값으로 센 것인가? 이 네 가지가 갖춰져야 전기와 물의 숫자가 비교 가능한 정보가 됩니다.\n\n확인한 자료\n\nOpenAI, Inference Water and Energy Use\n\n미국 에너지부, Best Practices Guide for Energy-Efficient Data Center Design\n\n미국 에너지부, Cooling Water Efficiency Opportunities for Federal Data Centers 이 수치를 보면 먼저 확인할 질문 혼동하기 쉬운 해석 Wh 또는 kWh IT 장비만인가, 시설 전체인가? 서버 전력만으로 데이터센터 전체를 말한다 PUE 연간·현장 기준으로 계산했는가? 낮은 PUE가 곧 AI 전체 효율을 뜻한다 L/kWh 또는 WUE 현장 물인가, 전력 생산의 물도 포함했는가? 물 사용과 물 소비를 같은 뜻으로 쓴다 질의당 수치 질의의 정의와 분포는 무엇인가? 어떤 프롬프트에도 같은 값이 적용된다 OpenAI의 2026년 7월 추론 표본 중앙값 90백분위 평균 읽을 때의 조건 총 전기 0.33Wh 2.7Wh 2.9Wh ChatGPT·Codex 요청, 시설 에너지 포함 현장 직접 물 소비 0.002mL 1.0mL 0.97mL 냉각 방식이 섞인 표본 간접 물 소비 0.91mL 11mL 11mL 미국 사이트만, 전력 생산 포함",
+    "bodyText": "A typical ChatGPT question uses about 0.33 watt-hours of electricity and less than 1 millilitre of water. That is OpenAI's own estimate for July 2026.[1]\n\nIt is about the same electricity as 15 seconds of watching TV. But \"typical\" is an important word here. A long task can use many times more.\n\nWhy do the numbers look so different in different articles?\n\nBecause there are three honest ways to give one number.\n\nThe average is almost nine times the middle value. A small number of people give the AI very long tasks, and they pull the average up.\n\nSo one article can say 0.33 and another 2.9, and both can be right.\n\nWhy does AI need water at all?\n\nThere are two reasons.\n\nTo cool the building. Computers get hot. Some data centres let water evaporate to take the heat away.\n\nTo make the electricity. Many power stations also use water.\n\nFor the typical question, the second part is much bigger. Many articles count only one of the two, so always check which one it is.\n\nIs it the same for other AI services?\n\nGoogle published a similar study in 2025. Its middle value for a Gemini text question was 0.24 Wh and 0.26 mL of water.[2]\n\nDo not use this to choose a winner. The two companies measured different months, different products and different kinds of water use.\n\nIf one question is so small, why do people worry?\n\nBecause of the total. A thousand typical questions use 1,000 × 0.33 = 330 Wh. Millions of people ask every day, and longer tasks for agents and code are growing.\n\nThe place matters too. The same amount of water is a small problem in a wet region and a big one in a dry region.\n\nWhat is missing from these numbers?\n\nOpenAI says that its main figures do not include:\n\ntraining the model\n\nbuilding the data centre and making the chips\n\nyour own phone or computer\n\nother companies that use OpenAI's models through the API\n\nAn outside expert reviewed the method, but did not see the data. So this is a company estimate, not an independent measurement.\n\nHow can I check a claim about AI and water?\n\nAsk five questions:\n\nIs it a middle value or an average?\n\nIs it a short question or a long task?\n\nIs the water used in the building, at the power station, or both?\n\nIs training included?\n\nWho measured it, and in which month?\n\nIf the claim is only \"one question = one bottle of water\", it answers none of them.\n\nWhat can I do to use less?\n\nAsk one clear question instead of five short ones.\n\nUse a small, fast model for a simple task.\n\nDo not start a long agent task for something a normal search can answer.\n\nSources checked\n\nOpenAI, Inference water and energy use (2026)\n\nGoogle, Measuring the environmental impact of delivering AI (2025)\n\nAll sources were checked on December 22, 2026. OpenAI, July 2026 Middle question Large question (top 10% starts here) Average Electricity 0.33 Wh 2.7 Wh 2.9 Wh Water at the data centre 0.002 mL 1.0 mL 0.97 mL Water to make the electricity (US only) 0.91 mL 11 mL 11 mL",
     "body": [
       {
         "_type": "block",
-        "_key": "b3",
+        "_key": "b4",
         "style": "normal",
-        "markDefs": [],
+        "markDefs": [
+          {
+            "_key": "l2",
+            "_type": "link",
+            "href": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+            "openInNewTab": true
+          }
+        ],
         "children": [
           {
             "_type": "span",
             "_key": "s0",
-            "marks": [],
-            "text": "AI가 질문 하나에 쓰는 전기와 물을 묻는 일은, 의외로 “몇 mL인가?”만 답해서는 끝나지 않습니다. 모델은 데이터센터의 서버에서 계산하고, 서버가 낸 열은 냉각 설비가 밖으로 옮깁니다. 그 설비에도 전기가 듭니다. 또 전기를 만드는 과정에서도 물이 쓰일 수 있습니다. 따라서 숫자를 보기 전에 "
+            "marks": ["strong"],
+            "text": "A typical ChatGPT question uses about 0.33 watt-hours of electricity and less than 1 millilitre of water."
           },
           {
             "_type": "span",
             "_key": "s1",
-            "marks": ["strong"],
-            "text": "무엇을 포함했고, 어느 장소·기간·작업을 셌는지"
-          },
-          {
-            "_type": "span",
-            "_key": "s2",
             "marks": [],
-            "text": "를 확인해야 합니다."
-          }
+            "text": " That is OpenAI's own estimate for July 2026."
+          },
+          { "_type": "span", "_key": "s3", "marks": ["l2"], "text": "[1]" }
         ]
       },
       {
         "_type": "block",
-        "_key": "b7",
+        "_key": "b6",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l5",
-            "_type": "link",
-            "href": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4",
-            "marks": [],
-            "text": "최근 OpenAI는 2026년 7월의 ChatGPT·Codex 추론 요청을 대상으로 데이터센터 기록을 바탕으로 한 추정치를 공개했습니다. 이 글은 그 결과를 모든 AI의 보편적인 정답으로 쓰지 않습니다. 대신 그 보고서가 보여 주는 측정의 틀을 빌려, 앞으로 어떤 AI 자원 사용량 수치를 만나더라도 스스로 읽을 수 있게 하는 안내입니다."
-          },
-          { "_type": "span", "_key": "s6", "marks": ["l5"], "text": "[1]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b9",
-        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s8",
+            "_key": "s5",
             "marks": [],
-            "text": "먼저 나눠 볼 두 가지: 전기와 물"
+            "text": "It is about the same electricity as 15 seconds of watching TV. But \"typical\" is an important word here. A long task can use many times more."
           }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bh",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "lf",
-            "_type": "link",
-            "href": "https://www.energy.gov/sites/default/files/2024-07/best-practice-guide-data-center-design.pdf",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sa",
-            "marks": [],
-            "text": "데이터센터의 현장 전기는 크게 두 갈래입니다. "
-          },
-          {
-            "_type": "span",
-            "_key": "sb",
-            "marks": ["strong"],
-            "text": "IT 장비 에너지"
-          },
-          {
-            "_type": "span",
-            "_key": "sc",
-            "marks": [],
-            "text": "는 GPU·CPU·메모리·저장장치·네트워크가 계산과 데이터 처리를 위해 쓰는 전기입니다. "
-          },
-          {
-            "_type": "span",
-            "_key": "sd",
-            "marks": ["strong"],
-            "text": "시설 전체 에너지"
-          },
-          {
-            "_type": "span",
-            "_key": "se",
-            "marks": [],
-            "text": "에는 이 IT 장비 전기와 함께 냉각기, 팬, 펌프, 무정전전원장치(UPS), 변압·전력 전달 손실처럼 장비를 계속 돌리기 위한 전기가 들어갑니다. 미국 에너지부는 이 둘의 비율로 데이터센터 기반 설비의 효율을 보는 PUE를 정의합니다."
-          },
-          { "_type": "span", "_key": "sg", "marks": ["lf"], "text": "[2]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bp",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "ln",
-            "_type": "link",
-            "href": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "si",
-            "marks": [],
-            "text": "물은 같은 방식으로 한 덩어리로 읽으면 안 됩니다. 데이터센터 현장에서 냉각을 위해 증발해 돌아오지 않는 물은 "
-          },
-          {
-            "_type": "span",
-            "_key": "sj",
-            "marks": ["strong"],
-            "text": "직접 물 소비"
-          },
-          {
-            "_type": "span",
-            "_key": "sk",
-            "marks": [],
-            "text": "입니다. 반면 데이터센터가 쓴 전기를 발전소가 공급하는 과정에서 소비되는 물은 "
-          },
-          {
-            "_type": "span",
-            "_key": "sl",
-            "marks": ["strong"],
-            "text": "간접 물 소비"
-          },
-          {
-            "_type": "span",
-            "_key": "sm",
-            "marks": [],
-            "text": "입니다. 물을 취수한 뒤 다시 돌려보냈는지, 증발하거나 다른 이유로 즉시 수계에 돌아오지 않았는지는 서로 다른 이야기입니다. OpenAI의 기술 보고서도 이 차이를 ‘withdrawal’과 ‘consumption’으로 구분하고, 보고한 물 수치는 소비량으로 한정합니다."
-          },
-          { "_type": "span", "_key": "so", "marks": ["ln"], "text": "[1]" }
         ]
       },
       {
         "_type": "bodyImage",
-        "_key": "iq",
-        "alt": "IT 장비 에너지에서 냉각과 전력 설비를 더한 시설 전체 에너지로 이어지고, 전기는 PUE로, 물은 직접과 간접 경로로 나뉘는 흐름도",
-        "caption": "전기와 물의 수치를 읽을 때는 IT 장비, 시설 설비, 현장 물, 전력 생산의 물을 같은 숫자로 섞지 않습니다. · DECHIVE",
+        "_key": "i7",
+        "alt": "Diagram: one typical ChatGPT question uses 0.33 Wh of electricity, 0.002 mL of water on site and 0.91 mL of water for power",
+        "caption": "Middle values from OpenAI's own report for July 2026. · DECHIVE",
         "asset": {
-          "_id": "221ed07e1d27277f2da84bd19e3c51669ae1d343-1672x941",
-          "url": "/media/221ed07e1d27277f2da84bd19e3c51669ae1d343-1672x941",
+          "_id": "358ec97212eb6bb6105ebee8cbe4fadf27d821a0-1672x941",
+          "url": "/media/358ec97212eb6bb6105ebee8cbe4fadf27d821a0-1672x941",
           "metadata": {
             "dimensions": {
               "width": 1672,
@@ -42526,594 +42414,691 @@
       },
       {
         "_type": "block",
-        "_key": "bs",
-        "style": "h3",
+        "_key": "b9",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8",
+            "marks": [],
+            "text": "Why do the numbers look so different in different articles?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bb",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sa",
+            "marks": [],
+            "text": "Because there are three honest ways to give one number."
+          }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "tg",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "rc",
+            "cells": [
+              "OpenAI, July 2026",
+              "Middle question",
+              "Large question (top 10% starts here)",
+              "Average"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rd",
+            "cells": ["Electricity", "0.33 Wh", "2.7 Wh", "2.9 Wh"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "re",
+            "cells": [
+              "Water at the data centre",
+              "0.002 mL",
+              "1.0 mL",
+              "0.97 mL"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rf",
+            "cells": [
+              "Water to make the electricity (US only)",
+              "0.91 mL",
+              "11 mL",
+              "11 mL"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bk",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sh",
+            "marks": [],
+            "text": "The average is almost "
+          },
+          {
+            "_type": "span",
+            "_key": "si",
+            "marks": ["strong"],
+            "text": "nine times"
+          },
+          {
+            "_type": "span",
+            "_key": "sj",
+            "marks": [],
+            "text": " the middle value. A small number of people give the AI very long tasks, and they pull the average up."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bm",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sl",
+            "marks": [],
+            "text": "So one article can say 0.33 and another 2.9, and both can be right."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bo",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sn",
+            "marks": [],
+            "text": "Why does AI need water at all?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bq",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sp",
+            "marks": [],
+            "text": "There are two reasons."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bt",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "sr",
-            "marks": [],
-            "text": "PUE와 WUE는 무엇을 알려 줄까?"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "by",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "lw",
-            "_type": "link",
-            "href": "https://www.energy.gov/sites/default/files/2024-07/best-practice-guide-data-center-design.pdf",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "st",
-            "marks": [],
-            "text": "PUE(Power Usage Effectiveness)는 "
+            "marks": ["strong"],
+            "text": "To cool the building."
           },
           {
             "_type": "span",
+            "_key": "ss",
+            "marks": [],
+            "text": " Computers get hot. Some data centres let water evaporate to take the heat away."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bw",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
             "_key": "su",
-            "marks": ["code"],
-            "text": "시설 전체 에너지 ÷ IT 장비 에너지"
+            "marks": ["strong"],
+            "text": "To make the electricity."
           },
           {
             "_type": "span",
             "_key": "sv",
             "marks": [],
-            "text": "입니다. 값이 1에 가까울수록 같은 IT 작업을 지원하는 냉각·전력 인프라의 추가 에너지가 적다는 뜻입니다. 하지만 PUE는 데이터센터의 지원 설비 효율 지표일 뿐, 모델이 유용한 답을 냈는지나 칩 자체가 효율적인지까지 판단하지는 않습니다."
-          },
-          { "_type": "span", "_key": "sx", "marks": ["lw"], "text": "[2]" }
+            "text": " Many power stations also use water."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "by",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sx",
+            "marks": [],
+            "text": "For the typical question, the second part is much bigger. Many articles count only one of the two, so always check which one it is."
+          }
         ]
       },
       {
         "_type": "block",
-        "_key": "b12",
+        "_key": "b10",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sz",
+            "marks": [],
+            "text": "Is it the same for other AI services?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b18",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l10",
+            "_key": "l16",
             "_type": "link",
-            "href": "https://www.energy.gov/cmei/femp/cooling-water-efficiency-opportunities-federal-data-centers",
+            "href": "https://arxiv.org/abs/2508.15734",
             "openInNewTab": true
           }
         ],
         "children": [
           {
             "_type": "span",
-            "_key": "sz",
+            "_key": "s11",
             "marks": [],
-            "text": "WUE(Water Usage Effectiveness)는 현장 물 사용량을 IT 장비 에너지로 나눈 값이며 단위는 L/kWh입니다. 냉각탑처럼 증발을 이용하는 설비는 현장 물 소비가 커질 수 있고, 물을 순환시키거나 공기로 열을 버리는 방식은 현장 물을 덜 쓸 수 있습니다. 다만 후자의 방식이 언제나 전체 물 부담까지 낮춘다는 뜻은 아닙니다. 현장 물을 줄이기 위해 전기를 더 쓰면, 그 전력 생산 쪽의 간접 물 소비가 달라질 수 있기 때문입니다."
-          },
-          { "_type": "span", "_key": "s11", "marks": ["l10"], "text": "[3]" }
-        ]
-      },
-      {
-        "_type": "table",
-        "_key": "t18",
-        "rows": [
-          {
-            "_type": "tableRow",
-            "_key": "r13",
-            "cells": [
-              "이 수치를 보면",
-              "먼저 확인할 질문",
-              "혼동하기 쉬운 해석"
-            ]
+            "text": "Google published a similar study in 2025. Its middle value for a Gemini text question was "
           },
           {
-            "_type": "tableRow",
-            "_key": "r14",
-            "cells": [
-              "Wh 또는 kWh",
-              "IT 장비만인가, 시설 전체인가?",
-              "서버 전력만으로 데이터센터 전체를 말한다"
-            ]
+            "_type": "span",
+            "_key": "s12",
+            "marks": ["strong"],
+            "text": "0.24 Wh"
           },
+          { "_type": "span", "_key": "s13", "marks": [], "text": " and " },
           {
-            "_type": "tableRow",
-            "_key": "r15",
-            "cells": [
-              "PUE",
-              "연간·현장 기준으로 계산했는가?",
-              "낮은 PUE가 곧 AI 전체 효율을 뜻한다"
-            ]
+            "_type": "span",
+            "_key": "s14",
+            "marks": ["strong"],
+            "text": "0.26 mL"
           },
-          {
-            "_type": "tableRow",
-            "_key": "r16",
-            "cells": [
-              "L/kWh 또는 WUE",
-              "현장 물인가, 전력 생산의 물도 포함했는가?",
-              "물 사용과 물 소비를 같은 뜻으로 쓴다"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r17",
-            "cells": [
-              "질의당 수치",
-              "질의의 정의와 분포는 무엇인가?",
-              "어떤 프롬프트에도 같은 값이 적용된다"
-            ]
-          }
+          { "_type": "span", "_key": "s15", "marks": [], "text": " of water." },
+          { "_type": "span", "_key": "s17", "marks": ["l16"], "text": "[2]" }
         ]
       },
       {
         "_type": "block",
         "_key": "b1a",
-        "style": "h2",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s19",
             "marks": [],
-            "text": "‘질의 하나’는 같은 크기가 아니다"
+            "text": "Do not use this to choose a winner. The two companies measured different months, different products and different kinds of water use."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1e",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l1c",
-            "_type": "link",
-            "href": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
-            "openInNewTab": true
-          }
-        ],
+        "_key": "b1c",
+        "style": "h2",
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s1b",
             "marks": [],
-            "text": "텍스트 한 문장에 답하는 요청과, 긴 문서를 읽고 여러 단계를 거쳐 코드·이미지·웹 검색을 결합하는 요청은 계산량이 다릅니다. 서비스가 ‘질의’를 하나의 사용자 상호작용과 그 응답을 위해 수행한 모든 추론 요청으로 정의할 수도 있습니다. 이 정의라면 한 질의 안에 여러 모델 호출이 들어갈 수 있습니다."
+            "text": "If one question is so small, why do people worry?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1g",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1d",
+            "marks": [],
+            "text": "Because of the total. A thousand typical questions use 1,000 × 0.33 = "
           },
-          { "_type": "span", "_key": "s1d", "marks": ["l1c"], "text": "[1]" }
+          {
+            "_type": "span",
+            "_key": "s1e",
+            "marks": ["strong"],
+            "text": "330 Wh"
+          },
+          {
+            "_type": "span",
+            "_key": "s1f",
+            "marks": [],
+            "text": ". Millions of people ask every day, and longer tasks for agents and code are growing."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1i",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1h",
+            "marks": [],
+            "text": "The place matters too. The same amount of water is a small problem in a wet region and a big one in a dry region."
+          }
         ]
       },
       {
         "_type": "block",
         "_key": "b1k",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l1i",
-            "_type": "link",
-            "href": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
-            "openInNewTab": true
-          }
-        ],
+        "style": "h2",
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1f",
+            "_key": "s1j",
             "marks": [],
-            "text": "또한 질의당 수치는 "
-          },
-          {
-            "_type": "span",
-            "_key": "s1g",
-            "marks": ["strong"],
-            "text": "한 건을 즉시 처리하는 데 새로 드는 한계 비용"
-          },
-          {
-            "_type": "span",
-            "_key": "s1h",
-            "marks": [],
-            "text": "일 수도 있고, 유휴 장비·예비 용량·네트워크·메모리·냉각까지 요청들에 나눠 배분한 평균 비용일 수도 있습니다. OpenAI 보고서는 후자의 넓은 경계를 택해, 해당 사이트가 한 달 동안 기록한 IT 에너지를 요청들에 배분하고 PUE를 적용했습니다. 그러므로 서로 다른 회사·논문의 숫자를 제목만 보고 비교하면 안 됩니다."
-          },
-          { "_type": "span", "_key": "s1j", "marks": ["l1i"], "text": "[1]" }
+            "text": "What is missing from these numbers?"
+          }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1m",
-        "style": "h2",
+        "_key": "b1o",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s1l",
             "marks": [],
-            "text": "공개된 한 사례는 어떻게 읽을까?"
-          }
+            "text": "OpenAI says that its main figures do "
+          },
+          {
+            "_type": "span",
+            "_key": "s1m",
+            "marks": ["strong"],
+            "text": "not"
+          },
+          { "_type": "span", "_key": "s1n", "marks": [], "text": " include:" }
         ]
       },
       {
         "_type": "block",
         "_key": "b1q",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l1o",
-            "_type": "link",
-            "href": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1n",
+            "_key": "s1p",
             "marks": [],
-            "text": "OpenAI의 2026년 7월 표본은 전체 추론 용량의 27% 이상, 세 주요 클라우드 제공업체의 자료를 포함합니다. 그 표본에서 중앙값 질의의 총 전기는 0.33Wh, 평균은 2.9Wh, 90백분위는 2.7Wh였습니다. 평균이 90백분위보다 큰 것은 일부 매우 긴 작업이 평균을 강하게 끌어올릴 수 있기 때문입니다. 즉 평균만으로 ‘보통의 요청’을 말하기 어렵습니다."
-          },
-          { "_type": "span", "_key": "s1p", "marks": ["l1o"], "text": "[1]" }
-        ]
-      },
-      {
-        "_type": "table",
-        "_key": "t1v",
-        "rows": [
-          {
-            "_type": "tableRow",
-            "_key": "r1r",
-            "cells": [
-              "OpenAI의 2026년 7월 추론 표본",
-              "중앙값",
-              "90백분위",
-              "평균",
-              "읽을 때의 조건"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r1s",
-            "cells": [
-              "총 전기",
-              "0.33Wh",
-              "2.7Wh",
-              "2.9Wh",
-              "ChatGPT·Codex 요청, 시설 에너지 포함"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r1t",
-            "cells": [
-              "현장 직접 물 소비",
-              "0.002mL",
-              "1.0mL",
-              "0.97mL",
-              "냉각 방식이 섞인 표본"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r1u",
-            "cells": [
-              "간접 물 소비",
-              "0.91mL",
-              "11mL",
-              "11mL",
-              "미국 사이트만, 전력 생산 포함"
-            ]
+            "text": "training the model"
           }
-        ]
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
-        "_key": "b1z",
+        "_key": "b1s",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l1x",
-            "_type": "link",
-            "href": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1w",
+            "_key": "s1r",
             "marks": [],
-            "text": "이 표의 세 행을 더해 ‘한 건의 정확한 물 발자국’이라고 말하면 안 됩니다. 직접 물과 간접 물은 서로 다른 경로이고, 표의 중앙값도 같은 하나의 요청을 잘라 낸 조각이 아니라 각 지표의 분포에서 따로 뽑은 값입니다. 특히 간접 물은 지역 전력망의 발전원, 시간대, 수력발전 증발을 어떻게 배분하는지에 따라 달라집니다. 이 보고서도 수력발전 물을 포함하는 방식과 제외하는 방식을 함께 제시하고, 실제 값은 그 사이일 수 있다고 설명합니다."
-          },
-          { "_type": "span", "_key": "s1y", "marks": ["l1x"], "text": "[1]" }
+            "text": "building the data centre and making the chips"
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1u",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1t",
+            "marks": [],
+            "text": "your own phone or computer"
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1w",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1v",
+            "marks": [],
+            "text": "other companies that use OpenAI's models through the API"
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1y",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1x",
+            "marks": [],
+            "text": "An outside expert reviewed the method, but did not see the data. So this is a company estimate, not an independent measurement."
+          }
         ]
       },
       {
         "_type": "block",
-        "_key": "b21",
+        "_key": "b20",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s20",
+            "_key": "s1z",
             "marks": [],
-            "text": "전력과 물 사이에는 절충이 있다"
+            "text": "How can I check a claim about AI and water?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b25",
+        "_key": "b22",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s21",
+            "marks": [],
+            "text": "Ask five questions:"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b24",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s23",
+            "marks": [],
+            "text": "Is it a middle value or an average?"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b26",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s25",
+            "marks": [],
+            "text": "Is it a short question or a long task?"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b28",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s27",
+            "marks": [],
+            "text": "Is the water used in the building, at the power station, or both?"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2a",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s29",
+            "marks": [],
+            "text": "Is training included?"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2c",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2b",
+            "marks": [],
+            "text": "Who measured it, and in which month?"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2e",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2d",
+            "marks": [],
+            "text": "If the claim is only \"one question = one bottle of water\", it answers none of them."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2g",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2f",
+            "marks": [],
+            "text": "What can I do to use less?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2i",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2h",
+            "marks": [],
+            "text": "Ask one clear question instead of five short ones."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2k",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2j",
+            "marks": [],
+            "text": "Use a small, fast model for a simple task."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2m",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2l",
+            "marks": [],
+            "text": "Do not start a long agent task for something a normal search can answer."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2o",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2n",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2t",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l23",
+            "_key": "l2q",
             "_type": "link",
             "href": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
             "openInNewTab": true
           }
         ],
         "children": [
+          { "_type": "span", "_key": "s2p", "marks": [], "text": "OpenAI, " },
           {
             "_type": "span",
-            "_key": "s22",
-            "marks": [],
-            "text": "냉각은 열을 옮기는 일입니다. 증발 냉각은 어떤 기후에서는 적은 전기로 열을 버릴 수 있지만, 현장에서 물을 소비합니다. 반대로 물을 재순환하거나 공기 냉각을 쓰면 현장 물 소비를 낮출 수 있으나 전력 사용이 늘 수 있습니다. 어느 쪽이 더 낫다는 답은 물 부족 정도, 기후, 전력망, 냉각 설계, 지역 사회의 우선순위에 따라 달라집니다."
+            "_key": "s2r",
+            "marks": ["l2q"],
+            "text": "Inference water and energy use"
           },
-          { "_type": "span", "_key": "s24", "marks": ["l23"], "text": "[1]" }
-        ]
+          { "_type": "span", "_key": "s2s", "marks": [], "text": " (2026)" }
+        ],
+        "listItem": "number",
+        "level": 1
       },
       {
         "_type": "block",
-        "_key": "b29",
+        "_key": "b2y",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l27",
+            "_key": "l2v",
             "_type": "link",
-            "href": "https://www.energy.gov/sites/default/files/2024-07/best-practice-guide-data-center-design.pdf",
+            "href": "https://arxiv.org/abs/2508.15734",
             "openInNewTab": true
           }
         ],
         "children": [
+          { "_type": "span", "_key": "s2u", "marks": [], "text": "Google, " },
           {
             "_type": "span",
-            "_key": "s26",
-            "marks": [],
-            "text": "그래서 전기 절감과 물 절감을 별도의 목표로 기록하는 편이 좋습니다. 미국 에너지부도 데이터센터 성능을 볼 때 PUE뿐 아니라 WUE와 탄소 지표를 함께 보라고 권합니다. 하나의 효율 지표가 다른 영향을 대신 설명하지는 못합니다."
+            "_key": "s2w",
+            "marks": ["l2v"],
+            "text": "Measuring the environmental impact of delivering AI"
           },
-          { "_type": "span", "_key": "s28", "marks": ["l27"], "text": "[2]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2b",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2a",
-            "marks": [],
-            "text": "숫자를 검증하는 다섯 가지 질문"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2d",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2c",
-            "marks": [],
-            "text": "AI의 전기·물 사용량 수치를 만났다면 다음 순서로 확인해 보세요."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2f",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2e",
-            "marks": [],
-            "text": "대상이 학습인지, 추론인지, 아니면 데이터센터 전체인지 확인합니다. 학습·추론·칩 제조·건설·사용자 기기는 서로 다른 범위입니다."
-          }
+          { "_type": "span", "_key": "s2x", "marks": [], "text": " (2025)" }
         ],
         "listItem": "number",
         "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2h",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2g",
-            "marks": [],
-            "text": "전기가 IT 장비 기준인지 시설 전체 기준인지, PUE 적용 여부와 측정 기간을 확인합니다."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2j",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2i",
-            "marks": [],
-            "text": "물이 취수량인지 소비량인지, 현장 직접 물인지 전력 생산의 간접 물인지 확인합니다."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2l",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2k",
-            "marks": [],
-            "text": "지역·기후·냉각 방식·전력망을 확인합니다. 같은 장비라도 장소와 계절에 따라 달라질 수 있습니다."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2n",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2m",
-            "marks": [],
-            "text": "중앙값·평균·상위 백분위 중 무엇인지와 질의의 정의를 읽고, 서로 다른 경계의 수치를 단순 비교하지 않습니다."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2r",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l2p",
-            "_type": "link",
-            "href": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2o",
-            "marks": [],
-            "text": "이 질문들은 작은 수치를 과소평가하거나 큰 수치를 과장하지 않게 해 줍니다. 예를 들어 OpenAI 사례는 API 트래픽, 데이터센터 건설, 서버 제조, 최종 사용자 기기의 에너지·물·배출을 포함하지 않았고, 훈련도 기본 결과와 분리했습니다. 반대로 이것은 숫자가 무의미하다는 뜻이 아니라, 숫자에 맞는 질문을 붙여야 한다는 뜻입니다."
-          },
-          { "_type": "span", "_key": "s2q", "marks": ["l2p"], "text": "[1]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2v",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2s",
-            "marks": [],
-            "text": "AI의 자원 사용량을 읽는 가장 좋은 출발점은 “질의 하나가 물 한 병인가?”가 아닙니다. "
-          },
-          {
-            "_type": "span",
-            "_key": "s2t",
-            "marks": ["strong"],
-            "text": "어떤 작업을, 어느 데이터센터에서, 어떤 경계로, 어느 통계값으로 센 것인가?"
-          },
-          {
-            "_type": "span",
-            "_key": "s2u",
-            "marks": [],
-            "text": " 이 네 가지가 갖춰져야 전기와 물의 숫자가 비교 가능한 정보가 됩니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2x",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          { "_type": "span", "_key": "s2w", "marks": [], "text": "확인한 자료" }
-        ]
       },
       {
         "_type": "block",
         "_key": "b30",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l2y",
-            "_type": "link",
-            "href": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s2z",
-            "marks": ["l2y"],
-            "text": "OpenAI, Inference Water and Energy Use"
+            "marks": [],
+            "text": "All sources were checked on December 22, 2026."
           }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b33",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l31",
-            "_type": "link",
-            "href": "https://www.energy.gov/sites/default/files/2024-07/best-practice-guide-data-center-design.pdf",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s32",
-            "marks": ["l31"],
-            "text": "미국 에너지부, Best Practices Guide for Energy-Efficient Data Center Design"
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b36",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l34",
-            "_type": "link",
-            "href": "https://www.energy.gov/cmei/femp/cooling-water-efficiency-opportunities-federal-data-centers",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s35",
-            "marks": ["l34"],
-            "text": "미국 에너지부, Cooling Water Efficiency Opportunities for Federal Data Centers"
-          }
-        ],
-        "listItem": "number",
-        "level": 1
+        ]
       }
     ]
   },
