@@ -11040,31 +11040,32 @@
   },
   {
     "_id": "knowledge-how-ai-generates-svg-vector-graphics",
-    "title": "AI는 어떻게 코드로 그림을 그릴까 — SVG 벡터 그래픽과 픽셀 이미지의 차이",
-    "summary": "AI가 그림을 픽셀 값 또는 SVG 명령으로 만드는 방식을 비교합니다. 확대, 편집, 파일 크기, 사진 표현의 차이와 결과물을 검증하는 기준을 살펴봅니다.",
+    "title": "How does AI draw with code — SVG vectors and pixel images compared",
+    "summary": "AI can make a picture as pixel values or as SVG code that draws shapes. This piece compares the two on enlarging, editing, file size and photo detail, and shows how to check an SVG that AI has made before you use it.",
     "slug": "how-ai-generates-svg-vector-graphics",
     "publishedAt": "2026-12-15T01:42:40.785Z",
-    "updatedAt": "2026-12-15T01:42:43Z",
+    "updatedAt": "2026-12-22T00:00:00Z",
     "category": "How AI Works",
     "categorySlug": "how-ai-works",
     "layer": "topics",
     "tags": ["generation"],
     "keywords": [
+      "AI SVG",
       "SVG",
-      "벡터 그래픽",
-      "픽셀 이미지",
-      "래스터 이미지",
-      "생성형 AI",
-      "경로",
-      "렌더링"
+      "vector graphics",
+      "pixel image",
+      "raster image",
+      "generative AI",
+      "SVG path",
+      "rendering"
     ],
     "thumbnail": {
       "_type": "image",
-      "alt": "어두운 남색 서재의 오른쪽 책상 위에 곡선 스케치가 있는 노트와 황동 스탠드가 놓인 장면",
-      "caption": "그림을 만드는 명령은 화면에 보이는 그림과는 다른, 편집 가능한 기록일 수 있습니다. · DECHIVE",
+      "alt": "A notebook with curve sketches, a pair of compasses and a brass lamp on a desk on the right of a dark navy study",
+      "caption": "The commands that make a picture can be an editable record, separate from the picture you see. · DECHIVE",
       "asset": {
-        "_id": "943cf8613df86981c682de3a1d9b772fb4a0f232-1672x941",
-        "url": "/media/943cf8613df86981c682de3a1d9b772fb4a0f232-1672x941",
+        "_id": "2b33e5d56c4b64d55c157b2a371dab36c667aec1-1672x941",
+        "url": "/media/2b33e5d56c4b64d55c157b2a371dab36c667aec1-1672x941",
         "metadata": {
           "dimensions": {
             "width": 1672,
@@ -11074,17 +11075,17 @@
         }
       }
     },
-    "bodyText": "AI가 그림을 만든다고 하면 대개 화면에 완성된 이미지만 떠올립니다. 그러나 컴퓨터가 그림을 보관하고 다시 보여 주는 방법은 하나가 아닙니다. 어떤 결과는 화면의 작은 칸마다 색을 채운 픽셀 이미지이고, 어떤 결과는 “여기에서 저기까지 곡선을 그리고 이 색으로 채워라”라는 벡터 명령입니다. SVG(Scalable Vector Graphics)는 후자의 명령을 텍스트 기반 문서로 적는 대표적인 형식입니다.[1]\n\n이 차이는 단지 파일 확장자의 문제가 아닙니다. 확대했을 때 무엇이 달라지는지, 특정 부분을 고쳐도 되는지, 사진처럼 복잡한 장면을 얼마나 자연스럽게 담는지, AI가 결과를 어떻게 만들고 검사할 수 있는지를 바꿉니다. 최근 Qwen 팀이 공개한 Qwen-SVG는 그림·텍스트·움직임·소리를 코드 표현으로 다루려는 실험입니다. 이 글에서는 그 발표를 뉴스로 다루기보다, 그 예시가 가리키는 기본 개념을 이해합니다.[7]\n\n그림은 화면이 아니라 기록 방식으로도 구분된다\n\n화면에서 두 그림이 똑같이 보일 수 있습니다. 하지만 PNG 같은 래스터(raster) 이미지는 가로세로로 배열된 픽셀의 색상 정보를 저장합니다. PNG 규격도 이미지를 사각형 픽셀 배열로 설명합니다.[3]\n\n반대로 SVG는 2차원 그래픽을 기술하는 언어입니다. 사각형·원·선 같은 기본 도형, 직선과 곡선으로 된 경로, 글자, 색·투명도·변형 같은 속성을 함께 적습니다. 브라우저나 앱은 그 명령을 읽어 현재 화면 크기에 맞게 실제 픽셀을 그려 냅니다. 즉 SVG 파일도 화면에 표시되는 순간에는 픽셀이 되지만, 파일 안의 주된 기록은 픽셀 색 목록이 아니라 도형의 관계입니다.[2]\n\n같은 그림도 기록 방식이 다르다\n\n가령 파란 로고와 주황색 곡선 하나를 만들려면, 픽셀 방식은 출력 캔버스의 각 위치에 어떤 빨강·초록·파랑 값이 들어갈지 정할 수 있습니다. 1,024×1,024 결과라면 백만 개가 넘는 위치의 값이 대상이 됩니다. 생성형 이미지 모델이 흔히 내보내는 것은 이런 격자 형태의 최종 결과입니다. 이때 모델이 내부에서 무엇을 계산했는지와, 최종 파일이 픽셀이라는 사실은 구분해야 합니다.\n\nSVG 방식은 같은 장면을 원·사각형·곡선으로 나누고, 각 요소의 좌표와 스타일을 적을 수 있습니다. 경로는 펜의 현재 위치를 옮기고, 직선이나 베지에 곡선, 호를 따라 윤곽을 만드는 명령으로 표현됩니다.[4]\n\n간단한 아이콘처럼 규칙적인 그림이라면 이 표현이 매우 직접적입니다. 곡선의 끝점이나 제어점, 선 두께, 채우기 색만 고치면 렌더러가 새 크기에서도 다시 그립니다. 반면 잎사귀 수천 장, 피부 질감, 미세한 그림자처럼 경계와 색 변화가 복잡한 사진은 수많은 경로나 그라디언트가 필요할 수 있습니다. 그래서 “벡터가 항상 더 작고 더 좋다”는 말은 맞지 않습니다.\n\n확대하면 왜 다르게 보일까?\n\n픽셀 이미지는 처음 정한 해상도에서 색을 샘플링한 결과입니다. 작은 이미지를 크게 표시할 때는 원래 없던 중간 위치의 색을 추정해야 합니다. 가까이 확대하면 칸이 보이거나 가장자리가 흐려지는 이유입니다. 보간 방식이 보기 좋게 만들 수는 있어도, 원본에 없던 세부를 정확히 되찾는 것은 아닙니다.\n\n벡터 그래픽은 표시할 때 좌표와 수식을 기준으로 다시 래스터화합니다. 원과 곡선처럼 수학적으로 정의된 경계는 큰 화면에서도 매끄럽게 계산할 수 있습니다. 이것이 SVG의 ‘Scalable’이 뜻하는 핵심입니다. 다만 선명함은 원본 요소가 벡터라는 전제에서 나옵니다. SVG 문서 안에는 다른 이미지를 포함하는 image 요소도 들어갈 수 있으므로, 그 안에 저해상도 사진을 넣었다면 사진 부분까지 저절로 선명해지지는 않습니다.[5]\n\nAI가 코드를 만든다는 것은 무엇일까?\n\n코드 생성형 AI는 “고양이가 있는 포스터” 같은 요청을 받고 SVG 문서의 요소와 속성을 차례로 작성할 수 있습니다. 예를 들어 path로 윤곽을 만들고, linearGradient로 색 변화를 넣고, text로 글자를 배치하는 식입니다. Qwen-SVG 공개 저장소도 이미지에서 경로와 그라디언트, 애니메이션에서 변환 명령을 쓴다고 설명합니다.[7]\n\n여기서 중요한 점은 AI가 사람처럼 붓을 들고 그린다는 뜻이 아니라는 것입니다. 모델은 학습에서 익힌 패턴을 바탕으로 문자열과 수치를 예측하고, SVG 렌더러가 그 명령을 해석해 그림을 만듭니다. 따라서 결과를 볼 때는 코드의 그럴듯함만이 아니라 렌더된 그림, 요소의 수, 파일 크기, 브라우저 호환성까지 함께 확인해야 합니다.\n\n텍스트도 두 가지 모습이 될 수 있습니다. SVG의 text 요소에 글자를 넣으면 선택·검색·복사가 가능한 텍스트로 남을 수 있습니다. 반대로 글자의 외곽선을 path로 바꾸면 모양은 더 고정되지만 글자 자체를 편집하거나 읽어 주기 어려워질 수 있습니다.[6]\n\n벡터와 픽셀, 어느 쪽을 고를까?\n\n둘은 경쟁 관계라기보다 알맞은 일을 나눈 도구입니다.\n\nSVG라고 해서 자동으로 편집하기 쉬운 것은 아닙니다. 수천 개의 경로가 의미 없는 순서로 쌓여 있거나, 모든 글자가 윤곽선으로 바뀌어 있으면 사람에게는 사실상 수정하기 어렵습니다. 반대로 픽셀 이미지도 레이어 원본을 따로 보관하면 실무에서는 충분히 편집할 수 있습니다. 형식 이름보다 “무엇을 다시 바꿔야 하는가”를 먼저 묻는 편이 좋습니다.\n\n결과물을 검증하는 네 가지 질문\n\nAI가 만든 SVG는 텍스트 파일이므로 비교적 쉽게 열어 볼 수 있지만, 그만큼 렌더링 결과와 다른 문제도 생길 수 있습니다. 다음 순서로 확인하면 과장된 기대를 줄일 수 있습니다.\n\n같은 SVG를 작은 화면과 큰 화면에서 열어 선·글자·여백이 의도대로 보이는지 확인합니다.\n\n요소를 하나 골라 좌표나 색을 바꾼 뒤, 원하는 부분만 바뀌는지 봅니다.\n\n이미지가 포함돼 있다면 그것이 외부 파일인지, SVG 안에 임베드된 래스터인지 확인합니다.\n\n신뢰할 수 없는 SVG는 바로 실행하거나 웹페이지에 삽입하지 말고, 스크립트·외부 참조·이벤트 속성이 있는지 검토합니다. SVG는 스크립트와 상호작용을 지원할 수 있기 때문입니다.[1]\n\nAI가 코드로 그림을 그린다는 말은, 눈에 보이는 픽셀 대신 그림의 일부를 명령과 관계로 표현할 수 있다는 뜻입니다. SVG는 곡선, 도형, 글자, 색을 다시 계산할 여지를 남기므로 단순한 그래픽과 인터페이스 요소에 특히 유용합니다. 그러나 사진 같은 복잡한 현실을 모두 간결한 경로로 바꾸는 만능 형식은 아닙니다. 원하는 것이 ‘어느 크기에서나 선명한 아이콘’인지, ‘한 번에 자연스럽게 보이는 장면’인지, ‘나중에 고칠 수 있는 구조’인지부터 정하면 AI가 만든 결과도 더 정확히 평가할 수 있습니다.\n\n확인한 자료\n\nW3C, SVG 2 소개\n\nW3C, SVG 2 기본 도형\n\nPNG Specification (Second Edition)\n\nW3C, SVG 2 경로\n\nW3C, SVG 2 이미지 요소\n\nW3C, SVG 2 텍스트\n\nQwenLM, Qwen-SVG 공식 저장소 필요한 결과 더 잘 맞는 경우 확인할 점 앱 아이콘·로고·간단한 도식 SVG 작은 크기에서도 선과 글자가 읽히는지 사진·복잡한 질감·자연스러운 장면 픽셀 이미지 필요한 해상도와 압축 손실 색·문구·도형을 나중에 자주 수정 SVG 요소 이름과 구조가 이해 가능한지 특정 화면 크기에서만 쓰는 완성 컷 픽셀 이미지 확대·자르기 때 품질이 충분한지",
+    "bodyText": "AI draws with code by writing the instructions for a picture instead of the picture itself. In place of a colour for every point on the screen, it writes commands such as \"draw a curve from here to there and fill it with this colour\". A program then reads those commands and draws the result. SVG (Scalable Vector Graphics) is the best-known format for this. It is a text-based language for describing two-dimensional vector graphics.[1]\n\nMost AI pictures are the other kind: pixel images, which record a colour for each small square. The difference is more than a file extension. It affects what happens when you enlarge the picture, whether you can fix one part, how well it holds a complex scene such as a photo, and how you can check what AI has made.\n\nWhat is the difference between a pixel image and an SVG?\n\nTwo pictures can look the same on screen and still be stored differently. A raster image, such as a PNG, stores colour information for pixels arranged in rows and columns. The PNG specification describes a complete image as a rectangular array of pixels.[2]\n\nAn SVG file holds basic shapes such as rectangles, circles and lines, paths made of straight and curved lines, text, and properties such as colour and transparency. A browser or app reads them and draws real pixels to fit the current screen. So an SVG also becomes pixels at the moment you see it. What the file mainly records, though, is the shapes and how they relate, not a list of colours.\n\nTake a blue logo with one orange curve. In the pixel approach, each position on the canvas gets red, green and blue values. For a 1,024 × 1,024 result, that is more than a million positions. This grid is what image generators usually output, whatever they calculate inside.\n\nIn the SVG approach, the same scene is divided into circles, rectangles and curves, each with its own coordinates and style. The most powerful element is the path, which can create lines, curves, arcs and more.[3]\n\nWhy does an SVG stay sharp when you enlarge it?\n\nA pixel image is a sample of colours at a fixed resolution. To show a small image at a large size, the computer has to guess the colours in between. That is why you see squares or blurred edges up close. Clever guessing can make the image look better, but it does not truly recover detail that was never there.\n\nA vector graphic is calculated again from its coordinates each time it is shown. Edges defined by mathematics, such as circles and curves, stay smooth on a large screen. This is what \"scalable\" means.\n\nThere is one condition: the element itself must be a vector. An SVG can also contain ordinary images such as JPEG or PNG files.[4] If there is a low-resolution photo inside, that part does not become sharp.\n\nHow does AI write a picture as code?\n\nGiven a request such as \"a poster with a cat\", a code-writing AI can produce the parts of an SVG one after another. It might use path for outlines, linearGradient for changes of colour and text for words.\n\nQwen-SVG, a research project published by Alibaba's Qwen team in December 2026, takes this idea further. It treats pictures, text, motion and sound as one task: writing code. Its images use paths for shape and gradients for light and colour, and its animations use commands that move, rotate and scale objects.[5]\n\nThis does not mean that AI holds a brush as a person does. The model predicts text and numbers from patterns that it learned in training. A renderer, the program that draws the SVG, then turns them into a picture. So code that looks right is not enough. You also have to look at the drawn result.\n\nWords in the picture can take two forms. Kept in a text element, they remain text that can be edited. Turned into outlines with path, their shape is fixed, but it is harder to edit the words or have them read aloud.\n\nShould you choose SVG or a pixel image?\n\nThey are tools for different jobs more than rivals.\n\nFor a simple icon, SVG is very direct: change the end of a curve, the thickness of a line or a colour, and it is drawn again at any size. A photo is different. Thousands of leaves, skin texture or soft shadows may need a huge number of paths and gradients. So \"vectors are always smaller and better\" is not true.\n\nNor is an SVG automatically easy to edit. If thousands of paths are piled up in no clear order, a person can hardly change it. A pixel image can also be edited well if the original with its layers was kept. Ask first what you will need to change later, not which format has the better name.\n\nHow do you check an SVG made by AI?\n\nOpen the same SVG on a small and a large screen. Check that lines, letters and spacing look as intended.\n\nPick one element and change its position or colour. See whether only that part changes.\n\nIf there is a picture inside, check whether it is a separate file or a pixel image embedded in the SVG.\n\nDo not place an SVG from a source you do not trust straight into a web page. SVG can contain scripts.[6] Look for scripts, links to outside files and event attributes first.\n\nOn the last point, how you use the file matters. Browsers turn off JavaScript and block outside files when an SVG is used as an image, for example in an img element.[7] Pasting the SVG code directly into a page does not give you that protection.\n\nDrawing with code means that AI can express a picture as commands and relationships rather than as finished pixels. Because curves, shapes, words and colours can be calculated again, SVG suits simple graphics and interface parts especially well. It is not a format that turns every complex, real-life scene into a few neat paths. Decide first whether you need an icon that is sharp at any size, a scene that looks natural, or a structure you can fix later. Then you can judge the result properly.\n\nSources checked\n\nMDN Web Docs, SVG: Scalable Vector Graphics\n\nPNG Specification (Second Edition)\n\nMDN Web Docs, SVG paths\n\nMDN Web Docs, the SVG image element\n\nQwen team, Qwen-SVG repository and paper (December 2026)\n\nMDN Web Docs, the SVG script element\n\nMDN Web Docs, SVG as an image What you need Better fit What to check App icons, logos, simple diagrams SVG Whether lines and letters are readable at a small size Photos, complex textures, natural scenes Pixel image The resolution you need, and quality lost to compression Colours, words or shapes that you will often change SVG Whether the names and structure of the parts make sense A finished picture for one screen size Pixel image Whether the quality holds up when enlarged or cropped",
     "body": [
       {
         "_type": "block",
-        "_key": "b7",
+        "_key": "b5",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l5",
+            "_key": "l3",
             "_type": "link",
-            "href": "https://www.w3.org/TR/SVG2/intro.html",
+            "href": "https://developer.mozilla.org/en-US/docs/Web/SVG",
             "openInNewTab": true
           }
         ],
@@ -11093,78 +11094,70 @@
             "_type": "span",
             "_key": "s0",
             "marks": [],
-            "text": "AI가 그림을 만든다고 하면 대개 화면에 완성된 이미지만 떠올립니다. 그러나 컴퓨터가 그림을 보관하고 다시 보여 주는 방법은 하나가 아닙니다. 어떤 결과는 화면의 작은 칸마다 색을 채운 "
+            "text": "AI draws with code by "
           },
           {
             "_type": "span",
             "_key": "s1",
             "marks": ["strong"],
-            "text": "픽셀 이미지"
+            "text": "writing the instructions for a picture instead of the picture itself"
           },
           {
             "_type": "span",
             "_key": "s2",
             "marks": [],
-            "text": "이고, 어떤 결과는 “여기에서 저기까지 곡선을 그리고 이 색으로 채워라”라는 "
+            "text": ". In place of a colour for every point on the screen, it writes commands such as \"draw a curve from here to there and fill it with this colour\". A program then reads those commands and draws the result. SVG (Scalable Vector Graphics) is the best-known format for this. It is a text-based language for describing two-dimensional vector graphics."
           },
+          { "_type": "span", "_key": "s4", "marks": ["l3"], "text": "[1]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b9",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
           {
             "_type": "span",
-            "_key": "s3",
-            "marks": ["strong"],
-            "text": "벡터 명령"
-          },
-          {
-            "_type": "span",
-            "_key": "s4",
+            "_key": "s6",
             "marks": [],
-            "text": "입니다. SVG(Scalable Vector Graphics)는 후자의 명령을 텍스트 기반 문서로 적는 대표적인 형식입니다."
+            "text": "Most AI pictures are the other kind: "
           },
-          { "_type": "span", "_key": "s6", "marks": ["l5"], "text": "[1]" }
+          {
+            "_type": "span",
+            "_key": "s7",
+            "marks": ["strong"],
+            "text": "pixel images"
+          },
+          {
+            "_type": "span",
+            "_key": "s8",
+            "marks": [],
+            "text": ", which record a colour for each small square. The difference is more than a file extension. It affects what happens when you enlarge the picture, whether you can fix one part, how well it holds a complex scene such as a photo, and how you can check what AI has made."
+          }
         ]
       },
       {
         "_type": "block",
         "_key": "bb",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l9",
-            "_type": "link",
-            "href": "https://github.com/QwenLM/Qwen-SVG",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s8",
-            "marks": [],
-            "text": "이 차이는 단지 파일 확장자의 문제가 아닙니다. 확대했을 때 무엇이 달라지는지, 특정 부분을 고쳐도 되는지, 사진처럼 복잡한 장면을 얼마나 자연스럽게 담는지, AI가 결과를 어떻게 만들고 검사할 수 있는지를 바꿉니다. 최근 Qwen 팀이 공개한 Qwen-SVG는 그림·텍스트·움직임·소리를 코드 표현으로 다루려는 실험입니다. 이 글에서는 그 발표를 뉴스로 다루기보다, 그 예시가 가리키는 기본 개념을 이해합니다."
-          },
-          { "_type": "span", "_key": "sa", "marks": ["l9"], "text": "[7]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bd",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "sc",
+            "_key": "sa",
             "marks": [],
-            "text": "그림은 화면이 아니라 기록 방식으로도 구분된다"
+            "text": "What is the difference between a pixel image and an SVG?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "bh",
+        "_key": "bf",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "lf",
+            "_key": "ld",
             "_type": "link",
             "href": "https://www.libpng.org/pub/png/spec/iso/index-object.html",
             "openInNewTab": true
@@ -11173,57 +11166,35 @@
         "children": [
           {
             "_type": "span",
-            "_key": "se",
+            "_key": "sc",
             "marks": [],
-            "text": "화면에서 두 그림이 똑같이 보일 수 있습니다. 하지만 PNG 같은 래스터(raster) 이미지는 가로세로로 배열된 픽셀의 색상 정보를 저장합니다. PNG 규격도 이미지를 사각형 픽셀 배열로 설명합니다."
+            "text": "Two pictures can look the same on screen and still be stored differently. A raster image, such as a PNG, stores colour information for pixels arranged in rows and columns. The PNG specification describes a complete image as a rectangular array of pixels."
           },
-          { "_type": "span", "_key": "sg", "marks": ["lf"], "text": "[3]" }
+          { "_type": "span", "_key": "se", "marks": ["ld"], "text": "[2]" }
         ]
       },
       {
         "_type": "block",
-        "_key": "bl",
+        "_key": "bh",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "lj",
-            "_type": "link",
-            "href": "https://www.w3.org/TR/SVG2/shapes.html",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "si",
-            "marks": [],
-            "text": "반대로 SVG는 2차원 그래픽을 기술하는 언어입니다. 사각형·원·선 같은 기본 도형, 직선과 곡선으로 된 경로, 글자, 색·투명도·변형 같은 속성을 함께 적습니다. 브라우저나 앱은 그 명령을 읽어 현재 화면 크기에 맞게 실제 픽셀을 그려 냅니다. 즉 SVG 파일도 화면에 표시되는 순간에는 픽셀이 되지만, 파일 안의 주된 기록은 픽셀 색 목록이 아니라 도형의 관계입니다."
-          },
-          { "_type": "span", "_key": "sk", "marks": ["lj"], "text": "[2]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bn",
-        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "sm",
+            "_key": "sg",
             "marks": [],
-            "text": "같은 그림도 기록 방식이 다르다"
+            "text": "An SVG file holds basic shapes such as rectangles, circles and lines, paths made of straight and curved lines, text, and properties such as colour and transparency. A browser or app reads them and draws real pixels to fit the current screen. So an SVG also becomes pixels at the moment you see it. What the file mainly records, though, is the shapes and how they relate, not a list of colours."
           }
         ]
       },
       {
         "_type": "bodyImage",
-        "_key": "io",
-        "alt": "픽셀 이미지의 색상 격자와 SVG 벡터의 곡선 경로를 AI의 출력 방식으로 대비한 도식",
-        "caption": "픽셀은 색을 칸마다 기록하고, SVG는 도형과 경로를 그리는 명령을 기록합니다. · DECHIVE",
+        "_key": "ii",
+        "alt": "Diagram: AI output goes one of two ways, to a pixel image that stores colour values on a grid, or to an SVG vector that stores shapes, paths and styles",
+        "caption": "Pixels record a colour for each square. SVG records the commands that draw shapes and paths. · DECHIVE",
         "asset": {
-          "_id": "a2048a8f217bcfdf1a046f1b703be54b127f0259-1672x941",
-          "url": "/media/a2048a8f217bcfdf1a046f1b703be54b127f0259-1672x941",
+          "_id": "8869082622e646f23421aa415111ca84c0eab3eb-1672x941",
+          "url": "/media/8869082622e646f23421aa415111ca84c0eab3eb-1672x941",
           "metadata": {
             "dimensions": {
               "width": 1672,
@@ -11235,15 +11206,65 @@
       },
       {
         "_type": "block",
-        "_key": "bq",
+        "_key": "bk",
         "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sj",
+            "marks": [],
+            "text": "Take a blue logo with one orange curve. In the pixel approach, each position on the canvas gets red, green and blue values. For a 1,024 × 1,024 result, that is more than a million positions. This grid is what image generators usually output, whatever they calculate inside."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bo",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lm",
+            "_type": "link",
+            "href": "https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch/Paths",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sl",
+            "marks": [],
+            "text": "In the SVG approach, the same scene is divided into circles, rectangles and curves, each with its own coordinates and style. The most powerful element is the path, which can create lines, curves, arcs and more."
+          },
+          { "_type": "span", "_key": "sn", "marks": ["lm"], "text": "[3]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bq",
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "sp",
             "marks": [],
-            "text": "가령 파란 로고와 주황색 곡선 하나를 만들려면, 픽셀 방식은 출력 캔버스의 각 위치에 어떤 빨강·초록·파랑 값이 들어갈지 정할 수 있습니다. 1,024×1,024 결과라면 백만 개가 넘는 위치의 값이 대상이 됩니다. 생성형 이미지 모델이 흔히 내보내는 것은 이런 격자 형태의 최종 결과입니다. 이때 모델이 내부에서 무엇을 계산했는지와, 최종 파일이 픽셀이라는 사실은 구분해야 합니다."
+            "text": "Why does an SVG stay sharp when you enlarge it?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bs",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sr",
+            "marks": [],
+            "text": "A pixel image is a sample of colours at a fixed resolution. To show a small image at a large size, the computer has to guess the colours in between. That is why you see squares or blurred edges up close. Clever guessing can make the image look better, but it does not truly recover detail that was never there."
           }
         ]
       },
@@ -11251,121 +11272,100 @@
         "_type": "block",
         "_key": "bu",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "ls",
-            "_type": "link",
-            "href": "https://www.w3.org/TR/SVG2/paths.html",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "sr",
+            "_key": "st",
             "marks": [],
-            "text": "SVG 방식은 같은 장면을 원·사각형·곡선으로 나누고, 각 요소의 좌표와 스타일을 적을 수 있습니다. 경로는 펜의 현재 위치를 옮기고, 직선이나 베지에 곡선, 호를 따라 윤곽을 만드는 명령으로 표현됩니다."
-          },
-          { "_type": "span", "_key": "st", "marks": ["ls"], "text": "[4]" }
+            "text": "A vector graphic is calculated again from its coordinates each time it is shown. Edges defined by mathematics, such as circles and curves, stay smooth on a large screen. This is what \"scalable\" means."
+          }
         ]
       },
       {
         "_type": "block",
-        "_key": "bw",
+        "_key": "bz",
         "style": "normal",
-        "markDefs": [],
+        "markDefs": [
+          {
+            "_key": "lw",
+            "_type": "link",
+            "href": "https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/image",
+            "openInNewTab": true
+          }
+        ],
         "children": [
           {
             "_type": "span",
             "_key": "sv",
             "marks": [],
-            "text": "간단한 아이콘처럼 규칙적인 그림이라면 이 표현이 매우 직접적입니다. 곡선의 끝점이나 제어점, 선 두께, 채우기 색만 고치면 렌더러가 새 크기에서도 다시 그립니다. 반면 잎사귀 수천 장, 피부 질감, 미세한 그림자처럼 경계와 색 변화가 복잡한 사진은 수많은 경로나 그라디언트가 필요할 수 있습니다. 그래서 “벡터가 항상 더 작고 더 좋다”는 말은 맞지 않습니다."
+            "text": "There is one condition: the element itself must be a vector. An SVG can also contain ordinary images such as JPEG or PNG files."
+          },
+          { "_type": "span", "_key": "sx", "marks": ["lw"], "text": "[4]" },
+          {
+            "_type": "span",
+            "_key": "sy",
+            "marks": [],
+            "text": " If there is a low-resolution photo inside, that part does not become sharp."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "by",
+        "_key": "b11",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "sx",
+            "_key": "s10",
             "marks": [],
-            "text": "확대하면 왜 다르게 보일까?"
+            "text": "How does AI write a picture as code?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b10",
+        "_key": "b19",
         "style": "normal",
         "markDefs": [],
         "children": [
-          {
-            "_type": "span",
-            "_key": "sz",
-            "marks": [],
-            "text": "픽셀 이미지는 처음 정한 해상도에서 색을 샘플링한 결과입니다. 작은 이미지를 크게 표시할 때는 원래 없던 중간 위치의 색을 추정해야 합니다. 가까이 확대하면 칸이 보이거나 가장자리가 흐려지는 이유입니다. 보간 방식이 보기 좋게 만들 수는 있어도, 원본에 없던 세부를 정확히 되찾는 것은 아닙니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b16",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l14",
-            "_type": "link",
-            "href": "https://www.w3.org/TR/SVG2/embedded.html",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s11",
-            "marks": [],
-            "text": "벡터 그래픽은 표시할 때 좌표와 수식을 기준으로 다시 래스터화합니다. 원과 곡선처럼 수학적으로 정의된 경계는 큰 화면에서도 매끄럽게 계산할 수 있습니다. 이것이 SVG의 ‘Scalable’이 뜻하는 핵심입니다. 다만 선명함은 원본 요소가 벡터라는 전제에서 나옵니다. SVG 문서 안에는 다른 이미지를 포함하는 "
-          },
           {
             "_type": "span",
             "_key": "s12",
+            "marks": [],
+            "text": "Given a request such as \"a poster with a cat\", a code-writing AI can produce the parts of an SVG one after another. It might use "
+          },
+          { "_type": "span", "_key": "s13", "marks": ["code"], "text": "path" },
+          {
+            "_type": "span",
+            "_key": "s14",
+            "marks": [],
+            "text": " for outlines, "
+          },
+          {
+            "_type": "span",
+            "_key": "s15",
             "marks": ["code"],
-            "text": "image"
+            "text": "linearGradient"
           },
           {
             "_type": "span",
-            "_key": "s13",
+            "_key": "s16",
             "marks": [],
-            "text": " 요소도 들어갈 수 있으므로, 그 안에 저해상도 사진을 넣었다면 사진 부분까지 저절로 선명해지지는 않습니다."
+            "text": " for changes of colour and "
           },
-          { "_type": "span", "_key": "s15", "marks": ["l14"], "text": "[5]" }
+          { "_type": "span", "_key": "s17", "marks": ["code"], "text": "text" },
+          { "_type": "span", "_key": "s18", "marks": [], "text": " for words." }
         ]
       },
       {
         "_type": "block",
-        "_key": "b18",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s17",
-            "marks": [],
-            "text": "AI가 코드를 만든다는 것은 무엇일까?"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1i",
+        "_key": "b1d",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l1g",
+            "_key": "l1b",
             "_type": "link",
             "href": "https://github.com/QwenLM/Qwen-SVG",
             "openInNewTab": true
@@ -11374,217 +11374,215 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s19",
+            "_key": "s1a",
             "marks": [],
-            "text": "코드 생성형 AI는 “고양이가 있는 포스터” 같은 요청을 받고 SVG 문서의 요소와 속성을 차례로 작성할 수 있습니다. 예를 들어 "
+            "text": "Qwen-SVG, a research project published by Alibaba's Qwen team in December 2026, takes this idea further. It treats pictures, text, motion and sound as one task: writing code. Its images use paths for shape and gradients for light and colour, and its animations use commands that move, rotate and scale objects."
           },
-          { "_type": "span", "_key": "s1a", "marks": ["code"], "text": "path" },
-          {
-            "_type": "span",
-            "_key": "s1b",
-            "marks": [],
-            "text": "로 윤곽을 만들고, "
-          },
-          {
-            "_type": "span",
-            "_key": "s1c",
-            "marks": ["code"],
-            "text": "linearGradient"
-          },
-          {
-            "_type": "span",
-            "_key": "s1d",
-            "marks": [],
-            "text": "로 색 변화를 넣고, "
-          },
-          { "_type": "span", "_key": "s1e", "marks": ["code"], "text": "text" },
-          {
-            "_type": "span",
-            "_key": "s1f",
-            "marks": [],
-            "text": "로 글자를 배치하는 식입니다. Qwen-SVG 공개 저장소도 이미지에서 경로와 그라디언트, 애니메이션에서 변환 명령을 쓴다고 설명합니다."
-          },
-          { "_type": "span", "_key": "s1h", "marks": ["l1g"], "text": "[7]" }
+          { "_type": "span", "_key": "s1c", "marks": ["l1b"], "text": "[5]" }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1k",
+        "_key": "b1f",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1j",
+            "_key": "s1e",
             "marks": [],
-            "text": "여기서 중요한 점은 AI가 사람처럼 붓을 들고 그린다는 뜻이 아니라는 것입니다. 모델은 학습에서 익힌 패턴을 바탕으로 문자열과 수치를 예측하고, SVG 렌더러가 그 명령을 해석해 그림을 만듭니다. 따라서 결과를 볼 때는 코드의 그럴듯함만이 아니라 렌더된 그림, 요소의 수, 파일 크기, 브라우저 호환성까지 함께 확인해야 합니다."
+            "text": "This does not mean that AI holds a brush as a person does. The model predicts text and numbers from patterns that it learned in training. A renderer, the program that draws the SVG, then turns them into a picture. So code that looks right is not enough. You also have to look at the drawn result."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1s",
+        "_key": "b1l",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l1q",
-            "_type": "link",
-            "href": "https://www.w3.org/TR/SVG2/text.html",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1l",
+            "_key": "s1g",
             "marks": [],
-            "text": "텍스트도 두 가지 모습이 될 수 있습니다. SVG의 "
+            "text": "Words in the picture can take two forms. Kept in a "
           },
-          { "_type": "span", "_key": "s1m", "marks": ["code"], "text": "text" },
+          { "_type": "span", "_key": "s1h", "marks": ["code"], "text": "text" },
           {
             "_type": "span",
-            "_key": "s1n",
+            "_key": "s1i",
             "marks": [],
-            "text": " 요소에 글자를 넣으면 선택·검색·복사가 가능한 텍스트로 남을 수 있습니다. 반대로 글자의 외곽선을 "
+            "text": " element, they remain text that can be edited. Turned into outlines with "
           },
-          { "_type": "span", "_key": "s1o", "marks": ["code"], "text": "path" },
+          { "_type": "span", "_key": "s1j", "marks": ["code"], "text": "path" },
           {
             "_type": "span",
-            "_key": "s1p",
+            "_key": "s1k",
             "marks": [],
-            "text": "로 바꾸면 모양은 더 고정되지만 글자 자체를 편집하거나 읽어 주기 어려워질 수 있습니다."
-          },
-          { "_type": "span", "_key": "s1r", "marks": ["l1q"], "text": "[6]" }
+            "text": ", their shape is fixed, but it is harder to edit the words or have them read aloud."
+          }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1u",
+        "_key": "b1n",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1t",
+            "_key": "s1m",
             "marks": [],
-            "text": "벡터와 픽셀, 어느 쪽을 고를까?"
+            "text": "Should you choose SVG or a pixel image?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1w",
+        "_key": "b1p",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1v",
+            "_key": "s1o",
             "marks": [],
-            "text": "둘은 경쟁 관계라기보다 알맞은 일을 나눈 도구입니다."
+            "text": "They are tools for different jobs more than rivals."
           }
         ]
       },
       {
         "_type": "table",
-        "_key": "t22",
+        "_key": "t1v",
         "rows": [
           {
             "_type": "tableRow",
-            "_key": "r1x",
-            "cells": ["필요한 결과", "더 잘 맞는 경우", "확인할 점"]
+            "_key": "r1q",
+            "cells": ["What you need", "Better fit", "What to check"]
           },
           {
             "_type": "tableRow",
-            "_key": "r1y",
+            "_key": "r1r",
             "cells": [
-              "앱 아이콘·로고·간단한 도식",
+              "App icons, logos, simple diagrams",
               "SVG",
-              "작은 크기에서도 선과 글자가 읽히는지"
+              "Whether lines and letters are readable at a small size"
             ]
           },
           {
             "_type": "tableRow",
-            "_key": "r1z",
+            "_key": "r1s",
             "cells": [
-              "사진·복잡한 질감·자연스러운 장면",
-              "픽셀 이미지",
-              "필요한 해상도와 압축 손실"
+              "Photos, complex textures, natural scenes",
+              "Pixel image",
+              "The resolution you need, and quality lost to compression"
             ]
           },
           {
             "_type": "tableRow",
-            "_key": "r20",
+            "_key": "r1t",
             "cells": [
-              "색·문구·도형을 나중에 자주 수정",
+              "Colours, words or shapes that you will often change",
               "SVG",
-              "요소 이름과 구조가 이해 가능한지"
+              "Whether the names and structure of the parts make sense"
             ]
           },
           {
             "_type": "tableRow",
-            "_key": "r21",
+            "_key": "r1u",
             "cells": [
-              "특정 화면 크기에서만 쓰는 완성 컷",
-              "픽셀 이미지",
-              "확대·자르기 때 품질이 충분한지"
+              "A finished picture for one screen size",
+              "Pixel image",
+              "Whether the quality holds up when enlarged or cropped"
             ]
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b24",
+        "_key": "b1x",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s23",
+            "_key": "s1w",
             "marks": [],
-            "text": "SVG라고 해서 자동으로 편집하기 쉬운 것은 아닙니다. 수천 개의 경로가 의미 없는 순서로 쌓여 있거나, 모든 글자가 윤곽선으로 바뀌어 있으면 사람에게는 사실상 수정하기 어렵습니다. 반대로 픽셀 이미지도 레이어 원본을 따로 보관하면 실무에서는 충분히 편집할 수 있습니다. 형식 이름보다 “무엇을 다시 바꿔야 하는가”를 먼저 묻는 편이 좋습니다."
+            "text": "For a simple icon, SVG is very direct: change the end of a curve, the thickness of a line or a colour, and it is drawn again at any size. A photo is different. Thousands of leaves, skin texture or soft shadows may need a huge number of paths and gradients. So \"vectors are always smaller and better\" is not true."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b26",
+        "_key": "b1z",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1y",
+            "marks": [],
+            "text": "Nor is an SVG automatically easy to edit. If thousands of paths are piled up in no clear order, a person can hardly change it. A pixel image can also be edited well if the original with its layers was kept. Ask first what you will need to change later, not which format has the better name."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b21",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s25",
+            "_key": "s20",
             "marks": [],
-            "text": "결과물을 검증하는 네 가지 질문"
+            "text": "How do you check an SVG made by AI?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b28",
+        "_key": "b23",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s27",
+            "_key": "s22",
             "marks": [],
-            "text": "AI가 만든 SVG는 텍스트 파일이므로 비교적 쉽게 열어 볼 수 있지만, 그만큼 렌더링 결과와 다른 문제도 생길 수 있습니다. 다음 순서로 확인하면 과장된 기대를 줄일 수 있습니다."
+            "text": "Open the same SVG on a small and a large screen. Check that lines, letters and spacing look as intended."
           }
-        ]
+        ],
+        "listItem": "number",
+        "level": 1
       },
       {
         "_type": "block",
-        "_key": "b2a",
+        "_key": "b25",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s29",
+            "_key": "s24",
             "marks": [],
-            "text": "같은 SVG를 작은 화면과 큰 화면에서 열어 선·글자·여백이 의도대로 보이는지 확인합니다."
+            "text": "Pick one element and change its position or colour. See whether only that part changes."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b27",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s26",
+            "marks": [],
+            "text": "If there is a picture inside, check whether it is a separate file or a pixel image embedded in the SVG."
           }
         ],
         "listItem": "number",
@@ -11594,102 +11592,111 @@
         "_type": "block",
         "_key": "b2c",
         "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2b",
-            "marks": [],
-            "text": "요소를 하나 골라 좌표나 색을 바꾼 뒤, 원하는 부분만 바뀌는지 봅니다."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2e",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2d",
-            "marks": [],
-            "text": "이미지가 포함돼 있다면 그것이 외부 파일인지, SVG 안에 임베드된 래스터인지 확인합니다."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2i",
-        "style": "normal",
         "markDefs": [
           {
-            "_key": "l2g",
+            "_key": "l29",
             "_type": "link",
-            "href": "https://www.w3.org/TR/SVG2/intro.html",
+            "href": "https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/script",
             "openInNewTab": true
           }
         ],
         "children": [
           {
             "_type": "span",
-            "_key": "s2f",
+            "_key": "s28",
             "marks": [],
-            "text": "신뢰할 수 없는 SVG는 바로 실행하거나 웹페이지에 삽입하지 말고, 스크립트·외부 참조·이벤트 속성이 있는지 검토합니다. SVG는 스크립트와 상호작용을 지원할 수 있기 때문입니다."
+            "text": "Do not place an SVG from a source you do not trust straight into a web page. SVG can contain scripts."
           },
-          { "_type": "span", "_key": "s2h", "marks": ["l2g"], "text": "[1]" }
+          { "_type": "span", "_key": "s2a", "marks": ["l29"], "text": "[6]" },
+          {
+            "_type": "span",
+            "_key": "s2b",
+            "marks": [],
+            "text": " Look for scripts, links to outside files and event attributes first."
+          }
         ],
         "listItem": "number",
         "level": 1
       },
       {
         "_type": "block",
-        "_key": "b2m",
+        "_key": "b2j",
         "style": "normal",
-        "markDefs": [],
+        "markDefs": [
+          {
+            "_key": "l2g",
+            "_type": "link",
+            "href": "https://developer.mozilla.org/en-US/docs/Web/SVG/Guides/SVG_as_an_image",
+            "openInNewTab": true
+          }
+        ],
         "children": [
           {
             "_type": "span",
-            "_key": "s2j",
+            "_key": "s2d",
             "marks": [],
-            "text": "AI가 코드로 그림을 그린다는 말은, 눈에 보이는 픽셀 대신 그림의 일부를 "
+            "text": "On the last point, how you use the file matters. Browsers turn off JavaScript and block outside files when an SVG is used as an image, for example in an "
           },
+          { "_type": "span", "_key": "s2e", "marks": ["code"], "text": "img" },
+          { "_type": "span", "_key": "s2f", "marks": [], "text": " element." },
+          { "_type": "span", "_key": "s2h", "marks": ["l2g"], "text": "[7]" },
           {
             "_type": "span",
-            "_key": "s2k",
-            "marks": ["strong"],
-            "text": "명령과 관계로 표현할 수 있다"
-          },
-          {
-            "_type": "span",
-            "_key": "s2l",
+            "_key": "s2i",
             "marks": [],
-            "text": "는 뜻입니다. SVG는 곡선, 도형, 글자, 색을 다시 계산할 여지를 남기므로 단순한 그래픽과 인터페이스 요소에 특히 유용합니다. 그러나 사진 같은 복잡한 현실을 모두 간결한 경로로 바꾸는 만능 형식은 아닙니다. 원하는 것이 ‘어느 크기에서나 선명한 아이콘’인지, ‘한 번에 자연스럽게 보이는 장면’인지, ‘나중에 고칠 수 있는 구조’인지부터 정하면 AI가 만든 결과도 더 정확히 평가할 수 있습니다."
+            "text": " Pasting the SVG code directly into a page does not give you that protection."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b2o",
-        "style": "h2",
+        "_key": "b2n",
+        "style": "normal",
         "markDefs": [],
         "children": [
-          { "_type": "span", "_key": "s2n", "marks": [], "text": "확인한 자료" }
+          {
+            "_type": "span",
+            "_key": "s2k",
+            "marks": [],
+            "text": "Drawing with code means that AI can express a picture as "
+          },
+          {
+            "_type": "span",
+            "_key": "s2l",
+            "marks": ["strong"],
+            "text": "commands and relationships"
+          },
+          {
+            "_type": "span",
+            "_key": "s2m",
+            "marks": [],
+            "text": " rather than as finished pixels. Because curves, shapes, words and colours can be calculated again, SVG suits simple graphics and interface parts especially well. It is not a format that turns every complex, real-life scene into a few neat paths. Decide first whether you need an icon that is sharp at any size, a scene that looks natural, or a structure you can fix later. Then you can judge the result properly."
+          }
         ]
       },
       {
         "_type": "block",
-        "_key": "b2r",
+        "_key": "b2p",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2o",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2t",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l2p",
+            "_key": "l2r",
             "_type": "link",
-            "href": "https://www.w3.org/TR/SVG2/intro.html",
+            "href": "https://developer.mozilla.org/en-US/docs/Web/SVG",
             "openInNewTab": true
           }
         ],
@@ -11697,31 +11704,14 @@
           {
             "_type": "span",
             "_key": "s2q",
-            "marks": ["l2p"],
-            "text": "W3C, SVG 2 소개"
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2u",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l2s",
-            "_type": "link",
-            "href": "https://www.w3.org/TR/SVG2/shapes.html",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
+            "marks": [],
+            "text": "MDN Web Docs, "
+          },
           {
             "_type": "span",
-            "_key": "s2t",
-            "marks": ["l2s"],
-            "text": "W3C, SVG 2 기본 도형"
+            "_key": "s2s",
+            "marks": ["l2r"],
+            "text": "SVG: Scalable Vector Graphics"
           }
         ],
         "listItem": "number",
@@ -11729,11 +11719,11 @@
       },
       {
         "_type": "block",
-        "_key": "b2x",
+        "_key": "b2w",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l2v",
+            "_key": "l2u",
             "_type": "link",
             "href": "https://www.libpng.org/pub/png/spec/iso/index-object.html",
             "openInNewTab": true
@@ -11742,8 +11732,8 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s2w",
-            "marks": ["l2v"],
+            "_key": "s2v",
+            "marks": ["l2u"],
             "text": "PNG Specification (Second Edition)"
           }
         ],
@@ -11758,16 +11748,22 @@
           {
             "_key": "l2y",
             "_type": "link",
-            "href": "https://www.w3.org/TR/SVG2/paths.html",
+            "href": "https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch/Paths",
             "openInNewTab": true
           }
         ],
         "children": [
+          {
+            "_type": "span",
+            "_key": "s2x",
+            "marks": [],
+            "text": "MDN Web Docs, "
+          },
           {
             "_type": "span",
             "_key": "s2z",
             "marks": ["l2y"],
-            "text": "W3C, SVG 2 경로"
+            "text": "SVG paths"
           }
         ],
         "listItem": "number",
@@ -11775,22 +11771,28 @@
       },
       {
         "_type": "block",
-        "_key": "b33",
+        "_key": "b34",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l31",
+            "_key": "l32",
             "_type": "link",
-            "href": "https://www.w3.org/TR/SVG2/embedded.html",
+            "href": "https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/image",
             "openInNewTab": true
           }
         ],
         "children": [
           {
             "_type": "span",
-            "_key": "s32",
-            "marks": ["l31"],
-            "text": "W3C, SVG 2 이미지 요소"
+            "_key": "s31",
+            "marks": [],
+            "text": "MDN Web Docs, "
+          },
+          {
+            "_type": "span",
+            "_key": "s33",
+            "marks": ["l32"],
+            "text": "the SVG image element"
           }
         ],
         "listItem": "number",
@@ -11798,13 +11800,19 @@
       },
       {
         "_type": "block",
-        "_key": "b36",
+        "_key": "b3c",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l34",
+            "_key": "l36",
             "_type": "link",
-            "href": "https://www.w3.org/TR/SVG2/text.html",
+            "href": "https://github.com/QwenLM/Qwen-SVG",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l39",
+            "_type": "link",
+            "href": "https://arxiv.org/abs/2612.15631",
             "openInNewTab": true
           }
         ],
@@ -11812,8 +11820,22 @@
           {
             "_type": "span",
             "_key": "s35",
-            "marks": ["l34"],
-            "text": "W3C, SVG 2 텍스트"
+            "marks": [],
+            "text": "Qwen team, "
+          },
+          {
+            "_type": "span",
+            "_key": "s37",
+            "marks": ["l36"],
+            "text": "Qwen-SVG repository"
+          },
+          { "_type": "span", "_key": "s38", "marks": [], "text": " and " },
+          { "_type": "span", "_key": "s3a", "marks": ["l39"], "text": "paper" },
+          {
+            "_type": "span",
+            "_key": "s3b",
+            "marks": [],
+            "text": " (December 2026)"
           }
         ],
         "listItem": "number",
@@ -11821,22 +11843,57 @@
       },
       {
         "_type": "block",
-        "_key": "b39",
+        "_key": "b3g",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l37",
+            "_key": "l3e",
             "_type": "link",
-            "href": "https://github.com/QwenLM/Qwen-SVG",
+            "href": "https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/script",
             "openInNewTab": true
           }
         ],
         "children": [
           {
             "_type": "span",
-            "_key": "s38",
-            "marks": ["l37"],
-            "text": "QwenLM, Qwen-SVG 공식 저장소"
+            "_key": "s3d",
+            "marks": [],
+            "text": "MDN Web Docs, "
+          },
+          {
+            "_type": "span",
+            "_key": "s3f",
+            "marks": ["l3e"],
+            "text": "the SVG script element"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3k",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3i",
+            "_type": "link",
+            "href": "https://developer.mozilla.org/en-US/docs/Web/SVG/Guides/SVG_as_an_image",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3h",
+            "marks": [],
+            "text": "MDN Web Docs, "
+          },
+          {
+            "_type": "span",
+            "_key": "s3j",
+            "marks": ["l3i"],
+            "text": "SVG as an image"
           }
         ],
         "listItem": "number",
