@@ -75,7 +75,8 @@ export type AiUpdateRelatedImage = KnowledgeImage & {
   _type: "relatedImage";
 };
 
-export type AiUpdateBodyBlock = PortableTextBlock | AiUpdateRelatedImage;
+export type AiUpdateBodyBlock =
+  PortableTextBlock | AiUpdateRelatedImage | KnowledgeTable;
 
 export type AiUpdateSummary = {
   _id: string;

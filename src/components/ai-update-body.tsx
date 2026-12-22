@@ -2,10 +2,12 @@ import { PortableText, type PortableTextComponents } from "@portabletext/react";
 import type { PortableTextBlock } from "@portabletext/types";
 import Image from "next/image";
 
+import { ArticleTable } from "@/components/article-table";
 import { knowledgeImageUrl } from "@/lib/content/image";
 import type {
   AiUpdateBodyBlock,
   AiUpdateRelatedImage,
+  KnowledgeTable,
 } from "@/lib/content/types";
 
 type AiUpdateBodyProps = {
@@ -71,6 +73,7 @@ const components: PortableTextComponents = {
     ),
   },
   types: {
+    table: ({ value }) => <ArticleTable table={value as KnowledgeTable} />,
     relatedImage: ({ value }) => {
       const image = value as AiUpdateRelatedImage;
 
