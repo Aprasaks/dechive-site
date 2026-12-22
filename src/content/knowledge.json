@@ -38270,31 +38270,31 @@
   },
   {
     "_id": "knowledge-ai-model-compression-quantization-pruning-distillation",
-    "title": "AI 모델 경량화란 무엇일까 — 양자화·가지치기·지식 증류의 차이",
-    "summary": "AI 모델 경량화는 저장 공간과 메모리, 추론 부담을 줄여 배포하기 쉽게 만드는 방법입니다. 숫자를 낮추는 양자화, 구조를 덜어내는 가지치기, 작은 모델을 새로 학습하는 지식 증류의 차이와 검증 기준을 살펴봅니다.",
+    "title": "What is model compression — quantization, pruning, distillation?",
+    "summary": "Model compression makes an AI model smaller, so it needs less memory and can run on cheaper devices. See how quantization, pruning and distillation differ, what each one costs and how to test the result.",
     "slug": "ai-model-compression-quantization-pruning-distillation",
     "publishedAt": "2026-12-11T01:22:09.358Z",
-    "updatedAt": "2026-12-11T01:22:09Z",
+    "updatedAt": "2026-12-22T00:00:00Z",
     "category": "How AI Works",
     "categorySlug": "how-ai-works",
     "layer": "topics",
     "tags": ["efficiency"],
     "keywords": [
-      "AI 모델 경량화",
-      "양자화",
-      "가지치기",
-      "지식 증류",
-      "모델 압축",
-      "추론 최적화",
-      "머신러닝"
+      "model compression",
+      "quantization",
+      "pruning",
+      "knowledge distillation",
+      "quantization vs distillation",
+      "INT8",
+      "smaller AI models"
     ],
     "thumbnail": {
       "_type": "image",
-      "alt": "어두운 남색 서재의 오른쪽 책상 위에 층층이 쌓인 검은 블록과 황동 스탠드 조명이 놓인 장면",
-      "caption": "모델을 가볍게 만든다는 것은 하나의 마법이 아니라, 줄일 대상을 고르는 여러 방법의 묶음입니다. · DECHIVE",
+      "alt": "A stack of three dark blocks, each smaller than the one below, with brass measuring tools under a desk lamp",
+      "caption": "Smaller is useful only if the answers stay good. · DECHIVE",
       "asset": {
-        "_id": "7ca03518c1426d2017eb56c98734f2b93a32b9f2-1672x941",
-        "url": "/media/7ca03518c1426d2017eb56c98734f2b93a32b9f2-1672x941",
+        "_id": "1529f6279b41193393a328fe52e946021e835fd2-1672x941",
+        "url": "/media/1529f6279b41193393a328fe52e946021e835fd2-1672x941",
         "metadata": {
           "dimensions": {
             "width": 1672,
@@ -38304,31 +38304,39 @@
         }
       }
     },
-    "bodyText": "AI 모델 경량화(model compression)는 모델이 서비스를 할 때 필요한 저장 공간·메모리·연산 부담을 줄이는 기술들의 묶음입니다. 모델이 더 작은 숫자로 계산하게 하거나, 덜 중요한 부분을 없애거나, 처음부터 더 작은 모델을 다시 학습시키는 방법이 여기에 들어갑니다. 목적은 보통 제한된 메모리의 기기에서 모델을 실행하거나, 같은 장비에서 더 많은 요청을 처리하거나, 응답을 더 빨리 시작하게 만드는 데 있습니다.\n\n다만 “파라미터 수가 줄었다”와 “서비스가 빨라졌다”는 같은 말이 아닙니다. 어떤 방식으로 바꿨는지, 어떤 하드웨어와 실행 엔진을 썼는지, 무엇을 품질로 측정했는지가 함께 있어야 결과를 해석할 수 있습니다. 예를 들어 PyTorch는 낮은 정밀도의 수를 쓰는 양자화가 메모리 사용량과 추론 시간을 줄일 수 있지만, 하드웨어·런타임·모델에 따라 속도 향상이 달라지고 정확도 손실도 생길 수 있다고 설명합니다.[1]\n\n경량화는 무엇을 줄이는 일일까?\n\n모델이 답을 만들 때는 저장된 가중치를 메모리에서 읽고, 입력과 함께 연산합니다. 이때 줄일 수 있는 대상은 크게 세 가지입니다. 숫자를 담는 비트 수, 실제로 남겨 둘 연결이나 모듈, 그리고 모델 자체의 크기입니다. 이 셋을 구분하면 용어가 훨씬 덜 헷갈립니다.\n\n세 방법은 무엇을 바꿀까?\n\n세 방법은 모두 경량화를 겨냥하지만, 양자화는 숫자의 표현, 가지치기는 모델의 구조, 지식 증류는 작은 모델을 배우게 하는 과정을 바꾼다는 점에서 다릅니다.\n\n양자화: 숫자를 더 적은 비트로 담는다\n\n양자화(quantization)는 모델이 저장하고 계산하는 수의 정밀도를 낮추는 방법입니다. 흔한 출발점은 32비트 부동소수점(FP32) 수를 8비트 정수(INT8)처럼 더 적은 비트 수로 표현하는 것입니다. 실제 값의 범위를 더 적은 단계에 대응시키므로 원래 값을 완전히 보존하지는 못합니다. 그 차이가 양자화 오차이며, 모델 품질에 영향을 줄 수 있습니다.[1]\n\n학습을 마친 모델을 변환하는 사후 학습 양자화(PTQ)는 비교적 빠르게 시도할 수 있습니다. 입력값의 범위를 잡기 위한 대표 데이터, 즉 보정(calibration) 데이터가 필요한 방식도 있습니다. 손실이 허용 범위를 넘으면 학습 중에 양자화 오차를 흉내 내며 적응시키는 양자화 인지 학습(QAT)을 쓸 수 있습니다. 어느 쪽이든 “INT8”이라는 이름만으로 품질이나 속도가 정해지지는 않습니다.\n\n가지치기: 영향이 작은 부분을 덜어낸다\n\n가지치기(pruning)는 모델의 일부를 없애는 방법입니다. 개별 가중치를 0으로 만드는 비구조적 가지치기, 채널·헤드·레이어처럼 일정한 덩어리를 없애는 구조적 가지치기처럼 단위가 다를 수 있습니다. 혼합 전문가(MoE) 모델이라면 전문가 모듈 단위도 대상이 됩니다.\n\n중요한 함정은 희소성(sparsity)과 실제 지연 시간이 다르다는 점입니다. 가중치에 0이 많아져도 일반적인 밀집 연산 방식으로 그대로 실행하면 0을 건너뛰지 못할 수 있습니다. TensorFlow Model Optimization 문서도 가지치기 뒤 파일 크기 이득을 보려면 불필요한 가지치기 정보 제거와 표준 압축이 필요하며, 지연 시간 개선은 해당 백엔드의 지원과 블록 희소성 같은 조건에 달려 있다고 안내합니다.[2]\n\n지식 증류: 더 작은 학생이 교사를 따라 배우게 한다\n\n지식 증류(knowledge distillation)는 큰 교사(teacher) 모델의 출력을 작은 학생(student) 모델이 따라 하도록 학습시키는 방법입니다. 정답 라벨만 보고 배울 때와 달리, 교사가 각 선택지에 얼마나 가능성을 두는지 같은 부드러운 출력도 학습 신호로 쓸 수 있습니다. 원 제안 논문은 여러 모델의 예측을 평균내는 앙상블을 배포하기 어려울 때, 그 지식을 하나의 더 쉽게 배포할 모델로 옮길 수 있다고 설명합니다.[3]\n\n그래서 증류는 기존 모델의 수를 줄여 저장하는 변환이라기보다 새 학생 모델을 훈련하는 프로젝트에 가깝습니다. 교사 모델, 학습 데이터, 손실 함수와 학습 시간이 필요하며, 학생의 구조가 너무 작으면 교사의 동작을 충분히 따라가지 못할 수 있습니다. 학생이 더 작다고 해서 특정 업무의 안전성, 편향, 긴 입력 처리, 도구 호출 품질까지 자동으로 보존되는 것도 아닙니다.\n\n함께 쓸 수 있지만, 성과를 섞어 읽지 않는다\n\n세 방법은 서로 배타적이지 않습니다. 작은 학생 모델을 증류로 만든 뒤 양자화할 수 있고, 가지치기한 모델을 다시 미세 조정한 뒤 양자화할 수도 있습니다. 이때 최종 성과를 어느 한 방법의 공으로만 말하면 안 됩니다. 모델 구조, 정밀도, 추론 엔진, GPU 커널, 요청 동시성까지 결과에 영향을 줍니다.\n\n최근 사례도 이 구분을 보여 줍니다. SK텔레콤은 공식 발표에서 A.X K2 NVFP4 양자화 모델에 노타의 전문가 가지치기를 더해 전문가 모듈을 20% 줄였고, 모델 구조에 맞춘 추론 엔진과 GPU 연산 커널 최적화도 함께 적용했다고 밝혔습니다. 같은 발표의 자체 평가는 B200 GPU 4장으로 한국어·영어 문서 요약 요청 64건을 동시에 처리한 조건에서, 기존 A.X K2 NVFP4와 비교한 결과입니다.[4] 이 사례에서 “빠르다”는 평가는 양자화만이 아니라 가지치기와 실행 최적화를 합친 특정 조건의 결과로 읽어야 합니다.\n\n비슷해 보여도 다른 것들\n\n경량화는 모델을 서비스하기 위한 모든 최적화의 동의어는 아닙니다. 다음 구분을 해 두면 발표 자료나 기술 문서를 읽을 때 도움이 됩니다.\n\n특히 서비스의 “응답 속도”는 하나의 숫자가 아닙니다. 첫 토큰이 나올 때까지의 시간, 생성 토큰 사이의 지연, 초당 처리량, 동시 요청에서의 P95·P99 지연 시간은 서로 다른 측면을 봅니다. 하나가 좋아져도 다른 하나가 나빠질 수 있으므로 사용 목적에 맞는 지표를 먼저 정해야 합니다.\n\n경량화가 성공했는지 확인하는 법\n\n파일 크기만 비교하고 끝내면 충분하지 않습니다. MLPerf Inference도 모델·하드웨어·소프트웨어 시스템의 성능을 측정할 때 실제 사용 시나리오, 지연 시간과 정확도 검증을 함께 다룹니다.[5] 제품 환경에서의 검증은 더 구체적이어야 합니다.\n\n기준 모델과 경량화 모델에 같은 업무용 평가 세트와 같은 프롬프트를 사용합니다.\n\n정확도뿐 아니라 실패 사례, 안전 정책 준수, 도구 호출이나 형식 준수처럼 서비스에 중요한 품질을 따로 봅니다.\n\n같은 장비, 런타임, 정밀도 지원, 배치 크기, 입력·출력 길이, 동시 요청 수를 기록합니다.\n\n모델 파일 크기와 실행 중 메모리 사용량, 첫 응답 시간, 토큰 간 지연, 처리량을 함께 측정합니다.\n\n평균값만 보지 말고 요청이 몰릴 때의 P95·P99 지연과 오류율을 확인합니다.\n\n품질 기준을 만족하는 여러 설정 가운데 비용·전력·속도의 균형이 맞는 것을 선택합니다.\n\nAI 모델 경량화는 “작게 만드는 기술 하나”가 아닙니다. 양자화는 숫자의 표현을, 가지치기는 남길 구조를, 지식 증류는 작은 모델이 배울 방식을 바꿉니다. 먼저 서비스에서 줄여야 할 병목과 지켜야 할 품질을 정하고, 실제 실행 환경에서 전후를 같은 조건으로 비교하는 것이 세 방법을 제대로 쓰는 출발점입니다.\n\n확인한 자료\n\nPyTorch ExecuTorch, “Quantization Overview”\n\nTensorFlow Model Optimization, “Pruning comprehensive guide”\n\nGoogle Research, “Distilling the Knowledge in a Neural Network”\n\nSK텔레콤 뉴스룸, “SKT, 노타와 ‘A.X K2’ 경량화… AI 응답 속도·처리 효율 높인다”\n\nMLCommons, “MLPerf Inference Submission Guide” 방법 주로 바꾸는 대상 보통 필요한 일 바로 기대하면 안 되는 것 양자화 가중치·활성값의 숫자 표현 변환 또는 보정·재학습 어떤 장비에서나 같은 속도 향상 가지치기 연결, 채널, 헤드, 전문가 모듈 중요도 판단 뒤 제거·미세 조정 0이 많아지면 자동으로 빨라짐 지식 증류 학생 모델의 학습 목표와 구조 교사의 출력을 활용해 새로 학습 기존 모델 파일을 즉시 작게 바꿈 용어 핵심 질문 경량화와의 관계 추론 엔진 최적화 같은 연산을 더 효율적으로 실행하는가? 양자화·가지치기 모델의 이득을 실제로 내게 할 수 있음 배칭 여러 요청을 묶어 처리하는가? 처리량은 늘 수 있지만, 개별 요청 대기 시간은 달라질 수 있음 캐시 이미 계산한 결과를 다시 쓰는가? 모델 자체를 작게 만들지는 않음 작은 기본 모델 선택 처음부터 작은 구조를 고르는가? 증류의 학생 모델이 될 수 있으나 증류 자체는 아님",
+    "bodyText": "Model compression is a group of methods that make an AI model smaller. A smaller model needs less memory and less storage. It may also answer faster and cost less to run.\n\nThere are three main methods:\n\nQuantization stores the numbers in a shorter form.\n\nPruning removes parts that matter less.\n\nDistillation teaches a new, smaller model.\n\nWhich method should I use?\n\nStart with quantization. It is usually the quickest to try. Use distillation when you need a much smaller model for one clear job.\n\nWhat is quantization?\n\nA model is a very long list of numbers. Many models use 32 bits for each number. Quantization stores them in fewer bits, often 8.\n\nIt is like writing 3.14 in place of 3.14159265. You lose a little, and you save a lot of space.\n\nHow much? A model with 1 billion parameters needs about 4 GB at 32 bits. At 8 bits, it needs about 1 GB.\n\nPyTorch says that this reduces memory and power use and makes the model faster, often with little loss of accuracy.[1] \"Often\" is the important word. Test it on your own task.\n\nWhat is pruning?\n\nPruning finds connections that have little effect and removes them, like cutting small branches from a tree.\n\nThere is a trap here. If the removed parts are only changed to zero, the computer may still calculate all the zeros. The file gets smaller after normal compression, but the model gets faster only if the software and the chip can skip those zeros.[2]\n\nWhat is distillation?\n\nA large model, called the teacher, produces answers. A small model, called the student, learns to give similar ones.\n\nThe student does not learn only the right answer. It can also learn how sure the teacher was about the other choices. A well-known 2015 paper by Geoffrey Hinton and colleagues used this idea to move the knowledge of a group of models into one model that is easier to use.[3]\n\nThe student is a new model. It does not automatically keep the teacher's safety rules or its skill in every language.\n\nCan I use them together?\n\nYes. A common order is to train a small student first and quantize it after that.\n\nBut change one thing at a time when you measure. If you do three things together, you cannot tell which one helped and which one did harm.\n\nDoes a smaller model always answer faster?\n\nNo. Speed also depends on the chip, the software and the number of people who use it at the same time. \"Fast\" can also mean two things:\n\nHow soon does the first word appear?\n\nHow many words come each second?\n\nOne can get better while the other gets worse.\n\nHow do I check a compressed model?\n\nGive the original and the small model the same questions from your real work.\n\nLook at the wrong answers, not only the average score.\n\nTest difficult cases: long texts, numbers, other languages.\n\nMeasure memory and speed on the device that you will really use.\n\nTest it again when many people use it at once.\n\nChoose the smallest model that still passes. Do not choose the smallest one first and hope.\n\nSources checked\n\nPyTorch ExecuTorch, Quantization overview\n\nTensorFlow Model Optimization, Pruning comprehensive guide\n\nHinton, Vinyals and Dean, Distilling the Knowledge in a Neural Network (2015)\n\nAll sources were checked on December 22, 2026. | Quantization Pruning Distillation What changes The numbers The structure The whole model New training? Often not Often some Yes Effort Low Medium High Main risk Small errors in the numbers It may not run faster The student misses some skills",
     "body": [
       {
         "_type": "block",
-        "_key": "b3",
+        "_key": "b2",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s0",
-            "marks": [],
-            "text": "AI 모델 경량화(model compression)는 "
+            "marks": ["strong"],
+            "text": "Model compression"
           },
           {
             "_type": "span",
             "_key": "s1",
-            "marks": ["strong"],
-            "text": "모델이 서비스를 할 때 필요한 저장 공간·메모리·연산 부담을 줄이는 기술들의 묶음"
-          },
+            "marks": [],
+            "text": " is a group of methods that make an AI model smaller. A smaller model needs less memory and less storage. It may also answer faster and cost less to run."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
           {
             "_type": "span",
-            "_key": "s2",
+            "_key": "s3",
             "marks": [],
-            "text": "입니다. 모델이 더 작은 숫자로 계산하게 하거나, 덜 중요한 부분을 없애거나, 처음부터 더 작은 모델을 다시 학습시키는 방법이 여기에 들어갑니다. 목적은 보통 제한된 메모리의 기기에서 모델을 실행하거나, 같은 장비에서 더 많은 요청을 처리하거나, 응답을 더 빨리 시작하게 만드는 데 있습니다."
+            "text": "There are three main methods:"
           }
         ]
       },
@@ -38336,160 +38344,76 @@
         "_type": "block",
         "_key": "b7",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l5",
-            "_type": "link",
-            "href": "https://docs.pytorch.org/executorch/stable/quantization-overview.html",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s4",
-            "marks": [],
-            "text": "다만 “파라미터 수가 줄었다”와 “서비스가 빨라졌다”는 같은 말이 아닙니다. 어떤 방식으로 바꿨는지, 어떤 하드웨어와 실행 엔진을 썼는지, 무엇을 품질로 측정했는지가 함께 있어야 결과를 해석할 수 있습니다. 예를 들어 PyTorch는 낮은 정밀도의 수를 쓰는 양자화가 메모리 사용량과 추론 시간을 줄일 수 있지만, 하드웨어·런타임·모델에 따라 속도 향상이 달라지고 정확도 손실도 생길 수 있다고 설명합니다."
+            "_key": "s5",
+            "marks": ["strong"],
+            "text": "Quantization"
           },
-          { "_type": "span", "_key": "s6", "marks": ["l5"], "text": "[1]" }
-        ]
+          {
+            "_type": "span",
+            "_key": "s6",
+            "marks": [],
+            "text": " stores the numbers in a shorter form."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
-        "_key": "b9",
-        "style": "h2",
+        "_key": "ba",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s8",
+            "marks": ["strong"],
+            "text": "Pruning"
+          },
+          {
+            "_type": "span",
+            "_key": "s9",
             "marks": [],
-            "text": "경량화는 무엇을 줄이는 일일까?"
+            "text": " removes parts that matter less."
           }
-        ]
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
-        "_key": "bb",
+        "_key": "bd",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "sa",
-            "marks": [],
-            "text": "모델이 답을 만들 때는 저장된 가중치를 메모리에서 읽고, 입력과 함께 연산합니다. 이때 줄일 수 있는 대상은 크게 세 가지입니다. 숫자를 담는 비트 수, 실제로 남겨 둘 연결이나 모듈, 그리고 모델 자체의 크기입니다. 이 셋을 구분하면 용어가 훨씬 덜 헷갈립니다."
-          }
-        ]
-      },
-      {
-        "_type": "table",
-        "_key": "tg",
-        "rows": [
-          {
-            "_type": "tableRow",
-            "_key": "rc",
-            "cells": [
-              "방법",
-              "주로 바꾸는 대상",
-              "보통 필요한 일",
-              "바로 기대하면 안 되는 것"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "rd",
-            "cells": [
-              "양자화",
-              "가중치·활성값의 숫자 표현",
-              "변환 또는 보정·재학습",
-              "어떤 장비에서나 같은 속도 향상"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "re",
-            "cells": [
-              "가지치기",
-              "연결, 채널, 헤드, 전문가 모듈",
-              "중요도 판단 뒤 제거·미세 조정",
-              "0이 많아지면 자동으로 빨라짐"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "rf",
-            "cells": [
-              "지식 증류",
-              "학생 모델의 학습 목표와 구조",
-              "교사의 출력을 활용해 새로 학습",
-              "기존 모델 파일을 즉시 작게 바꿈"
-            ]
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bi",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sh",
-            "marks": [],
-            "text": "세 방법은 무엇을 바꿀까?"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bq",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sj",
-            "marks": [],
-            "text": "세 방법은 모두 경량화를 겨냥하지만, "
-          },
-          {
-            "_type": "span",
-            "_key": "sk",
+            "_key": "sb",
             "marks": ["strong"],
-            "text": "양자화는 숫자의 표현"
-          },
-          { "_type": "span", "_key": "sl", "marks": [], "text": ", " },
-          {
-            "_type": "span",
-            "_key": "sm",
-            "marks": ["strong"],
-            "text": "가지치기는 모델의 구조"
-          },
-          { "_type": "span", "_key": "sn", "marks": [], "text": ", " },
-          {
-            "_type": "span",
-            "_key": "so",
-            "marks": ["strong"],
-            "text": "지식 증류는 작은 모델을 배우게 하는 과정"
+            "text": "Distillation"
           },
           {
             "_type": "span",
-            "_key": "sp",
+            "_key": "sc",
             "marks": [],
-            "text": "을 바꾼다는 점에서 다릅니다."
+            "text": " teaches a new, smaller model."
           }
-        ]
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "bodyImage",
-        "_key": "ir",
-        "alt": "같은 경량화 목표 아래 양자화는 숫자 표현을 낮추고, 가지치기는 연결이나 모듈을 덜어내며, 지식 증류는 작은 학생 모델을 다시 학습하는 차이를 보여 주는 도식",
-        "caption": "세 방법의 목표는 비슷하지만, 바꾸는 대상과 필요한 검증은 다릅니다. · DECHIVE",
+        "_key": "ie",
+        "alt": "Diagram: quantization uses shorter numbers, 32 bits to 8 bits; pruning removes parts that matter less; distillation teaches a new smaller model, teacher to student",
+        "caption": "One goal, three different changes. · DECHIVE",
         "asset": {
-          "_id": "7eaeb9242247e560405312e2c609d4be59d137da-1672x941",
-          "url": "/media/7eaeb9242247e560405312e2c609d4be59d137da-1672x941",
+          "_id": "43e6ea6143037ec6e2f2572673bcb90a67ba7d53-1672x941",
+          "url": "/media/43e6ea6143037ec6e2f2572673bcb90a67ba7d53-1672x941",
           "metadata": {
             "dimensions": {
               "width": 1672,
@@ -38501,15 +38425,118 @@
       },
       {
         "_type": "block",
+        "_key": "bg",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sf",
+            "marks": [],
+            "text": "Which method should I use?"
+          }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "tm",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "rh",
+            "cells": ["| Quantization", "Pruning", "Distillation"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "ri",
+            "cells": [
+              "What changes",
+              "The numbers",
+              "The structure",
+              "The whole model"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rj",
+            "cells": ["New training?", "Often not", "Often some", "Yes"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rk",
+            "cells": ["Effort", "Low", "Medium", "High"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rl",
+            "cells": [
+              "Main risk",
+              "Small errors in the numbers",
+              "It may not run faster",
+              "The student misses some skills"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bp",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sn",
+            "marks": ["strong"],
+            "text": "Start with quantization."
+          },
+          {
+            "_type": "span",
+            "_key": "so",
+            "marks": [],
+            "text": " It is usually the quickest to try. Use distillation when you need a much smaller model for one clear job."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "br",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sq",
+            "marks": [],
+            "text": "What is quantization?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
         "_key": "bt",
-        "style": "h3",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "ss",
             "marks": [],
-            "text": "양자화: 숫자를 더 적은 비트로 담는다"
+            "text": "A model is a very long list of numbers. Many models use 32 bits for each number. Quantization stores them in fewer bits, often 8."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bv",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "su",
+            "marks": [],
+            "text": "It is like writing 3.14 in place of 3.14159265. You lose a little, and you save a lot of space."
           }
         ]
       },
@@ -38517,9 +38544,23 @@
         "_type": "block",
         "_key": "bx",
         "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sw",
+            "marks": [],
+            "text": "How much? A model with 1 billion parameters needs about 4 GB at 32 bits. At 8 bits, it needs about 1 GB."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b14",
+        "style": "normal",
         "markDefs": [
           {
-            "_key": "lv",
+            "_key": "l11",
             "_type": "link",
             "href": "https://docs.pytorch.org/executorch/stable/quantization-overview.html",
             "openInNewTab": true
@@ -38528,62 +38569,61 @@
         "children": [
           {
             "_type": "span",
-            "_key": "su",
-            "marks": [],
-            "text": "양자화(quantization)는 모델이 저장하고 계산하는 수의 정밀도를 낮추는 방법입니다. 흔한 출발점은 32비트 부동소수점(FP32) 수를 8비트 정수(INT8)처럼 더 적은 비트 수로 표현하는 것입니다. 실제 값의 범위를 더 적은 단계에 대응시키므로 원래 값을 완전히 보존하지는 못합니다. 그 차이가 양자화 오차이며, 모델 품질에 영향을 줄 수 있습니다."
-          },
-          { "_type": "span", "_key": "sw", "marks": ["lv"], "text": "[1]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bz",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
             "_key": "sy",
             "marks": [],
-            "text": "학습을 마친 모델을 변환하는 사후 학습 양자화(PTQ)는 비교적 빠르게 시도할 수 있습니다. 입력값의 범위를 잡기 위한 대표 데이터, 즉 보정(calibration) 데이터가 필요한 방식도 있습니다. 손실이 허용 범위를 넘으면 학습 중에 양자화 오차를 흉내 내며 적응시키는 양자화 인지 학습(QAT)을 쓸 수 있습니다. 어느 쪽이든 “INT8”이라는 이름만으로 품질이나 속도가 정해지지는 않습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b11",
-        "style": "h3",
-        "markDefs": [],
-        "children": [
+            "text": "PyTorch says that this reduces memory and power use and makes the model faster, "
+          },
+          { "_type": "span", "_key": "sz", "marks": ["em"], "text": "often" },
           {
             "_type": "span",
             "_key": "s10",
             "marks": [],
-            "text": "가지치기: 영향이 작은 부분을 덜어낸다"
+            "text": " with little loss of accuracy."
+          },
+          { "_type": "span", "_key": "s12", "marks": ["l11"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s13",
+            "marks": [],
+            "text": " \"Often\" is the important word. Test it on your own task."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b13",
+        "_key": "b16",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s15",
+            "marks": [],
+            "text": "What is pruning?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b18",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s12",
+            "_key": "s17",
             "marks": [],
-            "text": "가지치기(pruning)는 모델의 일부를 없애는 방법입니다. 개별 가중치를 0으로 만드는 비구조적 가지치기, 채널·헤드·레이어처럼 일정한 덩어리를 없애는 구조적 가지치기처럼 단위가 다를 수 있습니다. 혼합 전문가(MoE) 모델이라면 전문가 모듈 단위도 대상이 됩니다."
+            "text": "Pruning finds connections that have little effect and removes them, like cutting small branches from a tree."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b17",
+        "_key": "b1c",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l15",
+            "_key": "l1a",
             "_type": "link",
             "href": "https://www.tensorflow.org/model_optimization/guide/pruning/comprehensive_guide",
             "openInNewTab": true
@@ -38592,34 +38632,72 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s14",
+            "_key": "s19",
             "marks": [],
-            "text": "중요한 함정은 희소성(sparsity)과 실제 지연 시간이 다르다는 점입니다. 가중치에 0이 많아져도 일반적인 밀집 연산 방식으로 그대로 실행하면 0을 건너뛰지 못할 수 있습니다. TensorFlow Model Optimization 문서도 가지치기 뒤 파일 크기 이득을 보려면 불필요한 가지치기 정보 제거와 표준 압축이 필요하며, 지연 시간 개선은 해당 백엔드의 지원과 블록 희소성 같은 조건에 달려 있다고 안내합니다."
+            "text": "There is a trap here. If the removed parts are only changed to zero, the computer may still calculate all the zeros. The file gets smaller after normal compression, but the model gets faster only if the software and the chip can skip those zeros."
           },
-          { "_type": "span", "_key": "s16", "marks": ["l15"], "text": "[2]" }
+          { "_type": "span", "_key": "s1b", "marks": ["l1a"], "text": "[2]" }
         ]
       },
       {
         "_type": "block",
-        "_key": "b19",
-        "style": "h3",
+        "_key": "b1e",
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s18",
+            "_key": "s1d",
             "marks": [],
-            "text": "지식 증류: 더 작은 학생이 교사를 따라 배우게 한다"
+            "text": "What is distillation?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1d",
+        "_key": "b1k",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1f",
+            "marks": [],
+            "text": "A large model, called the "
+          },
+          {
+            "_type": "span",
+            "_key": "s1g",
+            "marks": ["strong"],
+            "text": "teacher"
+          },
+          {
+            "_type": "span",
+            "_key": "s1h",
+            "marks": [],
+            "text": ", produces answers. A small model, called the "
+          },
+          {
+            "_type": "span",
+            "_key": "s1i",
+            "marks": ["strong"],
+            "text": "student"
+          },
+          {
+            "_type": "span",
+            "_key": "s1j",
+            "marks": [],
+            "text": ", learns to give similar ones."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1o",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l1b",
+            "_key": "l1m",
             "_type": "link",
             "href": "https://research.google/pubs/distilling-the-knowledge-in-a-neural-network/",
             "openInNewTab": true
@@ -38628,92 +38706,24 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s1a",
+            "_key": "s1l",
             "marks": [],
-            "text": "지식 증류(knowledge distillation)는 큰 교사(teacher) 모델의 출력을 작은 학생(student) 모델이 따라 하도록 학습시키는 방법입니다. 정답 라벨만 보고 배울 때와 달리, 교사가 각 선택지에 얼마나 가능성을 두는지 같은 부드러운 출력도 학습 신호로 쓸 수 있습니다. 원 제안 논문은 여러 모델의 예측을 평균내는 앙상블을 배포하기 어려울 때, 그 지식을 하나의 더 쉽게 배포할 모델로 옮길 수 있다고 설명합니다."
+            "text": "The student does not learn only the right answer. It can also learn how sure the teacher was about the other choices. A well-known 2015 paper by Geoffrey Hinton and colleagues used this idea to move the knowledge of a group of models into one model that is easier to use."
           },
-          { "_type": "span", "_key": "s1c", "marks": ["l1b"], "text": "[3]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1h",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1e",
-            "marks": [],
-            "text": "그래서 증류는 기존 모델의 수를 줄여 저장하는 변환이라기보다 "
-          },
-          {
-            "_type": "span",
-            "_key": "s1f",
-            "marks": ["strong"],
-            "text": "새 학생 모델을 훈련하는 프로젝트"
-          },
-          {
-            "_type": "span",
-            "_key": "s1g",
-            "marks": [],
-            "text": "에 가깝습니다. 교사 모델, 학습 데이터, 손실 함수와 학습 시간이 필요하며, 학생의 구조가 너무 작으면 교사의 동작을 충분히 따라가지 못할 수 있습니다. 학생이 더 작다고 해서 특정 업무의 안전성, 편향, 긴 입력 처리, 도구 호출 품질까지 자동으로 보존되는 것도 아닙니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1j",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1i",
-            "marks": [],
-            "text": "함께 쓸 수 있지만, 성과를 섞어 읽지 않는다"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1l",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1k",
-            "marks": [],
-            "text": "세 방법은 서로 배타적이지 않습니다. 작은 학생 모델을 증류로 만든 뒤 양자화할 수 있고, 가지치기한 모델을 다시 미세 조정한 뒤 양자화할 수도 있습니다. 이때 최종 성과를 어느 한 방법의 공으로만 말하면 안 됩니다. 모델 구조, 정밀도, 추론 엔진, GPU 커널, 요청 동시성까지 결과에 영향을 줍니다."
-          }
+          { "_type": "span", "_key": "s1n", "marks": ["l1m"], "text": "[3]" }
         ]
       },
       {
         "_type": "block",
         "_key": "b1q",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l1n",
-            "_type": "link",
-            "href": "https://news.sktelecom.com/233826",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
-          {
-            "_type": "span",
-            "_key": "s1m",
-            "marks": [],
-            "text": "최근 사례도 이 구분을 보여 줍니다. SK텔레콤은 공식 발표에서 A.X K2 NVFP4 양자화 모델에 노타의 전문가 가지치기를 더해 전문가 모듈을 20% 줄였고, 모델 구조에 맞춘 추론 엔진과 GPU 연산 커널 최적화도 함께 적용했다고 밝혔습니다. 같은 발표의 자체 평가는 B200 GPU 4장으로 한국어·영어 문서 요약 요청 64건을 동시에 처리한 조건에서, 기존 A.X K2 NVFP4와 비교한 결과입니다."
-          },
-          { "_type": "span", "_key": "s1o", "marks": ["l1n"], "text": "[4]" },
           {
             "_type": "span",
             "_key": "s1p",
             "marks": [],
-            "text": " 이 사례에서 “빠르다”는 평가는 양자화만이 아니라 가지치기와 실행 최적화를 합친 특정 조건의 결과로 읽어야 합니다."
+            "text": "The student is a new model. It does not automatically keep the teacher's safety rules or its skill in every language."
           }
         ]
       },
@@ -38727,7 +38737,7 @@
             "_type": "span",
             "_key": "s1r",
             "marks": [],
-            "text": "비슷해 보여도 다른 것들"
+            "text": "Can I use them together?"
           }
         ]
       },
@@ -38741,144 +38751,129 @@
             "_type": "span",
             "_key": "s1t",
             "marks": [],
-            "text": "경량화는 모델을 서비스하기 위한 모든 최적화의 동의어는 아닙니다. 다음 구분을 해 두면 발표 자료나 기술 문서를 읽을 때 도움이 됩니다."
-          }
-        ]
-      },
-      {
-        "_type": "table",
-        "_key": "t20",
-        "rows": [
-          {
-            "_type": "tableRow",
-            "_key": "r1v",
-            "cells": ["용어", "핵심 질문", "경량화와의 관계"]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r1w",
-            "cells": [
-              "추론 엔진 최적화",
-              "같은 연산을 더 효율적으로 실행하는가?",
-              "양자화·가지치기 모델의 이득을 실제로 내게 할 수 있음"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r1x",
-            "cells": [
-              "배칭",
-              "여러 요청을 묶어 처리하는가?",
-              "처리량은 늘 수 있지만, 개별 요청 대기 시간은 달라질 수 있음"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r1y",
-            "cells": [
-              "캐시",
-              "이미 계산한 결과를 다시 쓰는가?",
-              "모델 자체를 작게 만들지는 않음"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r1z",
-            "cells": [
-              "작은 기본 모델 선택",
-              "처음부터 작은 구조를 고르는가?",
-              "증류의 학생 모델이 될 수 있으나 증류 자체는 아님"
-            ]
+            "text": "Yes. A common order is to train a small student first and quantize it after that."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b22",
+        "_key": "b1y",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1v",
+            "marks": [],
+            "text": "But change "
+          },
+          {
+            "_type": "span",
+            "_key": "s1w",
+            "marks": ["strong"],
+            "text": "one thing at a time"
+          },
+          {
+            "_type": "span",
+            "_key": "s1x",
+            "marks": [],
+            "text": " when you measure. If you do three things together, you cannot tell which one helped and which one did harm."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b20",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1z",
+            "marks": [],
+            "text": "Does a smaller model always answer faster?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b23",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s21",
+            "marks": ["strong"],
+            "text": "No."
+          },
+          {
+            "_type": "span",
+            "_key": "s22",
             "marks": [],
-            "text": "특히 서비스의 “응답 속도”는 하나의 숫자가 아닙니다. 첫 토큰이 나올 때까지의 시간, 생성 토큰 사이의 지연, 초당 처리량, 동시 요청에서의 P95·P99 지연 시간은 서로 다른 측면을 봅니다. 하나가 좋아져도 다른 하나가 나빠질 수 있으므로 사용 목적에 맞는 지표를 먼저 정해야 합니다."
+            "text": " Speed also depends on the chip, the software and the number of people who use it at the same time. \"Fast\" can also mean two things:"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b24",
-        "style": "h2",
+        "_key": "b25",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s23",
+            "_key": "s24",
             "marks": [],
-            "text": "경량화가 성공했는지 확인하는 법"
+            "text": "How soon does the first word appear?"
           }
-        ]
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b27",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s26",
+            "marks": [],
+            "text": "How many words come each second?"
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
         "_key": "b29",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l26",
-            "_type": "link",
-            "href": "https://docs.mlcommons.org/inference/submission/",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
-          {
-            "_type": "span",
-            "_key": "s25",
-            "marks": [],
-            "text": "파일 크기만 비교하고 끝내면 충분하지 않습니다. MLPerf Inference도 모델·하드웨어·소프트웨어 시스템의 성능을 측정할 때 실제 사용 시나리오, 지연 시간과 정확도 검증을 함께 다룹니다."
-          },
-          { "_type": "span", "_key": "s27", "marks": ["l26"], "text": "[5]" },
           {
             "_type": "span",
             "_key": "s28",
             "marks": [],
-            "text": " 제품 환경에서의 검증은 더 구체적이어야 합니다."
+            "text": "One can get better while the other gets worse."
           }
         ]
       },
       {
         "_type": "block",
         "_key": "b2b",
-        "style": "normal",
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s2a",
             "marks": [],
-            "text": "기준 모델과 경량화 모델에 같은 업무용 평가 세트와 같은 프롬프트를 사용합니다."
+            "text": "How do I check a compressed model?"
           }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2d",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2c",
-            "marks": [],
-            "text": "정확도뿐 아니라 실패 사례, 안전 정책 준수, 도구 호출이나 형식 준수처럼 서비스에 중요한 품질을 따로 봅니다."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
+        ]
       },
       {
         "_type": "block",
@@ -38888,9 +38883,21 @@
         "children": [
           {
             "_type": "span",
+            "_key": "s2c",
+            "marks": [],
+            "text": "Give the original and the small model the "
+          },
+          {
+            "_type": "span",
+            "_key": "s2d",
+            "marks": ["strong"],
+            "text": "same questions"
+          },
+          {
+            "_type": "span",
             "_key": "s2e",
             "marks": [],
-            "text": "같은 장비, 런타임, 정밀도 지원, 배치 크기, 입력·출력 길이, 동시 요청 수를 기록합니다."
+            "text": " from your real work."
           }
         ],
         "listItem": "number",
@@ -38906,7 +38913,7 @@
             "_type": "span",
             "_key": "s2g",
             "marks": [],
-            "text": "모델 파일 크기와 실행 중 메모리 사용량, 첫 응답 시간, 토큰 간 지연, 처리량을 함께 측정합니다."
+            "text": "Look at the wrong answers, not only the average score."
           }
         ],
         "listItem": "number",
@@ -38922,7 +38929,7 @@
             "_type": "span",
             "_key": "s2i",
             "marks": [],
-            "text": "평균값만 보지 말고 요청이 몰릴 때의 P95·P99 지연과 오류율을 확인합니다."
+            "text": "Test difficult cases: long texts, numbers, other languages."
           }
         ],
         "listItem": "number",
@@ -38938,7 +38945,7 @@
             "_type": "span",
             "_key": "s2k",
             "marks": [],
-            "text": "품질 기준을 만족하는 여러 설정 가운데 비용·전력·속도의 균형이 맞는 것을 선택합니다."
+            "text": "Measure memory and speed on the device that you will really use."
           }
         ],
         "listItem": "number",
@@ -38954,41 +38961,39 @@
             "_type": "span",
             "_key": "s2m",
             "marks": [],
-            "text": "AI 모델 경량화는 “작게 만드는 기술 하나”가 아닙니다. 양자화는 숫자의 표현을, 가지치기는 남길 구조를, 지식 증류는 작은 모델이 배울 방식을 바꿉니다. 먼저 서비스에서 줄여야 할 병목과 지켜야 할 품질을 정하고, 실제 실행 환경에서 전후를 같은 조건으로 비교하는 것이 세 방법을 제대로 쓰는 출발점입니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2p",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          { "_type": "span", "_key": "s2o", "marks": [], "text": "확인한 자료" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2s",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l2q",
-            "_type": "link",
-            "href": "https://docs.pytorch.org/executorch/stable/quantization-overview.html",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2r",
-            "marks": ["l2q"],
-            "text": "PyTorch ExecuTorch, “Quantization Overview”"
+            "text": "Test it again when many people use it at once."
           }
         ],
         "listItem": "number",
         "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2p",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2o",
+            "marks": [],
+            "text": "Choose the smallest model that still passes. Do not choose the smallest one first and hope."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2r",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2q",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
       },
       {
         "_type": "block",
@@ -38998,6 +39003,35 @@
           {
             "_key": "l2t",
             "_type": "link",
+            "href": "https://docs.pytorch.org/executorch/stable/quantization-overview.html",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2s",
+            "marks": [],
+            "text": "PyTorch ExecuTorch, "
+          },
+          {
+            "_type": "span",
+            "_key": "s2u",
+            "marks": ["l2t"],
+            "text": "Quantization overview"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2z",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2x",
+            "_type": "link",
             "href": "https://www.tensorflow.org/model_optimization/guide/pruning/comprehensive_guide",
             "openInNewTab": true
           }
@@ -39005,55 +39039,15 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s2u",
-            "marks": ["l2t"],
-            "text": "TensorFlow Model Optimization, “Pruning comprehensive guide”"
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2y",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l2w",
-            "_type": "link",
-            "href": "https://research.google/pubs/distilling-the-knowledge-in-a-neural-network/",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
+            "_key": "s2w",
+            "marks": [],
+            "text": "TensorFlow Model Optimization, "
+          },
           {
             "_type": "span",
-            "_key": "s2x",
-            "marks": ["l2w"],
-            "text": "Google Research, “Distilling the Knowledge in a Neural Network”"
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b31",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l2z",
-            "_type": "link",
-            "href": "https://news.sktelecom.com/233826",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s30",
-            "marks": ["l2z"],
-            "text": "SK텔레콤 뉴스룸, “SKT, 노타와 ‘A.X K2’ 경량화… AI 응답 속도·처리 효율 높인다”"
+            "_key": "s2y",
+            "marks": ["l2x"],
+            "text": "Pruning comprehensive guide"
           }
         ],
         "listItem": "number",
@@ -39065,22 +39059,43 @@
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l32",
+            "_key": "l31",
             "_type": "link",
-            "href": "https://docs.mlcommons.org/inference/submission/",
+            "href": "https://research.google/pubs/distilling-the-knowledge-in-a-neural-network/",
             "openInNewTab": true
           }
         ],
         "children": [
           {
             "_type": "span",
-            "_key": "s33",
-            "marks": ["l32"],
-            "text": "MLCommons, “MLPerf Inference Submission Guide”"
-          }
+            "_key": "s30",
+            "marks": [],
+            "text": "Hinton, Vinyals and Dean, "
+          },
+          {
+            "_type": "span",
+            "_key": "s32",
+            "marks": ["l31"],
+            "text": "Distilling the Knowledge in a Neural Network"
+          },
+          { "_type": "span", "_key": "s33", "marks": [], "text": " (2015)" }
         ],
         "listItem": "number",
         "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b36",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s35",
+            "marks": [],
+            "text": "All sources were checked on December 22, 2026."
+          }
+        ]
       }
     ]
   },
