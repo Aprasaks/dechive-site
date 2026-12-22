@@ -87718,29 +87718,31 @@
   },
   {
     "_id": "knowledge-what-is-feature-engineering",
-    "title": "피처 엔지니어링이란? — AI가 보는 데이터의 단서를 만드는 방법",
-    "summary": "피처 엔지니어링은 원본 데이터를 모델이 문제를 푸는 데 활용할 수 있는 입력 특성으로 선택하거나 변환하는 과정입니다. 스팸 메일 예시로 특성 추출과 조합, 전처리와의 관계, 데이터 누출을 설명합니다.",
+    "title": "What is feature engineering? Giving AI better clues",
+    "summary": "The same data, a better clue, a better answer. With real flowers, one clue was right for 89 of 150 and another for 146. Learn how to make good clues, and which one looks perfect but is a trap.",
     "slug": "what-is-feature-engineering",
     "publishedAt": "2026-11-14T12:25:56.463Z",
-    "updatedAt": "2026-11-14T12:25:56Z",
+    "updatedAt": "2026-12-22T00:00:00Z",
     "category": "Data & Machine Learning",
     "categorySlug": "foundations-data-ml",
     "layer": "foundations",
     "tags": [],
     "keywords": [
-      "피처 엔지니어링",
-      "특성 공학",
-      "feature engineering",
-      "머신러닝 특성",
-      "데이터 누출"
+      "what is feature engineering",
+      "feature engineering examples",
+      "machine learning features",
+      "data leakage",
+      "feature selection",
+      "better input data",
+      "machine learning for beginners"
     ],
     "thumbnail": {
       "_type": "image",
-      "alt": "서재 책상 위 편지와 돋보기로 데이터에서 단서를 추출하는 과정을 표현한 이미지",
-      "caption": "원본 데이터에서 모델이 사용할 단서를 만드는 과정을 표현했습니다. · DECHIVE",
+      "alt": "Old envelopes, blue glass cards and a magnifying glass lie on a wooden desk in a dark library under a brass lamp",
+      "caption": "The clue is there. Somebody must pick it out. · DECHIVE",
       "asset": {
-        "_id": "7dfc232567187972cb843534c44f69c972344cd8-1672x941",
-        "url": "/media/7dfc232567187972cb843534c44f69c972344cd8-1672x941",
+        "_id": "d21edb8223cdfbfbc0559608e3ae77fcbf18ab77-1672x941",
+        "url": "/media/d21edb8223cdfbfbc0559608e3ae77fcbf18ab77-1672x941",
         "metadata": {
           "dimensions": {
             "width": 1672,
@@ -87750,755 +87752,38 @@
         }
       }
     },
-    "bodyText": "피처 엔지니어링(feature engineering·특성 공학)은 원본 데이터에서 모델이 예측에 활용할 입력 특성을 선택하거나 만들어 표현하는 과정입니다. 스팸 메일을 분류할 때 메일의 링크 개수나 본문 길이처럼, 문제를 푸는 데 도움이 될 만한 단서를 입력으로 구성하는 일이 여기에 해당합니다.\n\n같은 메일을 보더라도 사람은 발신자, 제목, 본문과 링크를 함께 살펴봅니다. 모델에 이 정보를 어떤 형태로 보여줄지는 데이터가 저절로 결정해 주지 않습니다. 무엇을 입력으로 만들지에 따라 모델이 찾아낼 수 있는 패턴도 달라집니다.\n\n메일 원문에서 단서를 꺼내면\n\n지난 글의 스팸 메일 분류기를 다시 생각해 보겠습니다. 모델이 새 메일을 받은 즉시 스팸 여부를 예측한다고 합시다. 설명을 위한 가상 사례입니다.\n\n제목: 신청하지 않은 투자 광고\n\n본문: 안내 문장과 외부 링크 3개가 들어 있는 900자짜리 메일\n\n이 메일에서 다음과 같은 입력을 만들 수 있습니다.\n\n메일의 정답 라벨이 ‘스팸’이라면, 위 세 값은 모델에 제공할 수 있는 입력 특성, 스팸 여부는 예측하도록 정한 목표값입니다. 숫자는 원리를 설명하기 위해 만든 예시이며, 링크가 세 개라는 사실만으로 스팸을 판별할 수 있다는 뜻은 아닙니다.\n\n전처리와 피처 엔지니어링은 어떻게 다를까요?\n\n지난 글의 데이터 정제는 누락, 중복, 형식 불일치 같은 문제를 확인하고 처리하는 데 초점을 맞췄습니다. 전처리는 모델이 사용할 수 있도록 데이터를 준비하는 더 넓은 과정입니다.\n\n피처 엔지니어링은 그 과정과 겹치면서 문제에 도움이 될 입력을 어떻게 표현할지에 초점을 둡니다. 예를 들어 수신 시각의 형식을 2026-11-14 09:00처럼 통일하는 일은 전처리로 설명할 수 있습니다. 그 시각에서 ‘시간대’를 뽑아 입력 특성으로 사용하는 것은 피처 엔지니어링의 예입니다.\n\n현장에서는 이 용어들의 경계를 딱 잘라 쓰지 않기도 합니다. 이름보다 중요한 것은 무엇을 바꿨고, 왜 바꿨으며, 예측 시점에 그 값을 얻을 수 있는지입니다.\n\n기존 정보를 변환하거나 조합할 수 있습니다\n\n링크가 많은 긴 메일과 링크가 많은 짧은 메일은 다른 상황일 수 있습니다. 본문 길이가 900자이고 링크가 3개라면, 글자 100자당 링크 수는 약 0.33개입니다.\n\n링크 밀도 = 링크 수 ÷ 본문 글자 수 × 100\n\n이 값은 원본에 없던 새 측정값이지만 기존 정보에서 계산했습니다. 본문 길이가 0이거나 누락됐다면 나눌 수 없으므로 별도 처리 기준이 필요합니다. 또 이 밀도가 스팸 여부에 실제로 도움이 되는지는 평가하기 전에는 알 수 없습니다.\n\n서로 다른 특성을 조합할 수도 있습니다. 예를 들어 시간대를 ‘업무 시간·그 외’로 나누고, 발신자가 ‘처음 보는 발신자·이전에 받은 발신자’인지와 함께 살펴볼 수 있습니다. 다만 업무 시간 밖에 온 첫 메일이 정상인 경우도 많습니다. 이 조합은 검증할 후보이지 스팸을 확정하는 규칙이 아닙니다.\n\n조합을 지나치게 많이 만들면 각 조합에 해당하는 사례가 너무 적어 우연한 패턴에 맞춰질 위험도 있습니다. 특성을 늘리는 것 자체가 목표는 아닙니다.\n\n모든 특성을 사람이 직접 만들어야 할까요?\n\n그렇지는 않습니다. 어떤 모델은 사람이 만든 길이·개수 같은 특성을 주로 사용하지만, 신경망은 입력에서 유용한 내부 표현을 학습할 수 있습니다. 언어 모델에 텍스트를 제공할 때도 텍스트를 모델이 처리할 수 있는 토큰 등의 형태로 바꿉니다.\n\n그렇다고 사람의 선택이 사라지는 것은 아닙니다. 어떤 데이터를 모으고, 예측할 목표를 무엇으로 정하며, 어떤 정보를 입력으로 제공할지는 여전히 시스템 설계의 일부입니다. 모델이 학습하는 표현과 사람이 직접 설계한 특성이 함께 사용되기도 합니다.\n\n정답을 미리 알려주는 특성은 조심해야 합니다\n\n메일이 도착한 순간 스팸을 예측하려는데 ‘다음 날 사용자가 스팸 신고를 했는지’를 입력으로 넣었다고 합시다. 과거 데이터에서는 신고 여부가 정답과 비슷하게 보일 수 있지만, 새 메일이 도착한 순간에는 아직 알 수 없는 정보입니다.\n\n이런 정보가 학습이나 평가에 섞이면 실제 사용 때는 재현할 수 없는 높은 점수가 나올 수 있습니다. 이것이 데이터 누출의 한 사례입니다. 스팸 신고를 이후 라벨 검토에 참고하는 것과, 신고 결과를 미리 아는 것처럼 예측 입력으로 쓰는 것은 다릅니다.\n\n특성을 만들 때는 이렇게 물어야 합니다.\n\n모델이 판단하는 그 순간, 이 정보를 실제로 얻을 수 있을까?\n\n또 전체 데이터의 정답을 살펴 가장 유리한 특성을 먼저 고른 뒤 학습·테스트 자료를 나누는 것도 평가를 왜곡할 수 있습니다. 특성 선택과 통계 학습을 각 학습 구간 안에서 수행하고, 검증 자료는 선택에, 별도로 남겨둔 테스트 자료는 최종 평가에 사용해야 합니다.\n\n특성이 도움이 됐는지는 비교해야 합니다\n\n‘링크 밀도’를 추가했다고 가정해 보겠습니다. 먼저 기존 입력만 쓴 기준 모델과 새 특성을 추가한 모델을 같은 조건에서 비교합니다. 비교할 때는 검증용 자료를 사용하고, 모델과 특성 선택을 마친 뒤 별도의 테스트 자료로 최종 평가합니다.\n\n점수 하나만 보지 말고 어떤 오류가 바뀌었는지도 봐야 합니다. 스팸을 더 많이 잡았지만 정상 영수증을 스팸으로 보내는 일이 크게 늘었다면, 실제 서비스에는 오히려 불편할 수 있습니다. 평가 자료가 실제 들어올 메일을 얼마나 잘 대표하는지도 함께 살펴야 합니다.\n\n새 특성의 계산 방식도 기록해 둡니다. 예를 들어 본문 길이의 단위, 링크를 세는 규칙, 빈 본문 처리 방법이 학습할 때와 서비스에서 다르면 같은 메일도 다른 값으로 바뀔 수 있습니다.\n\n피처 엔지니어링은 데이터를 무작정 늘리는 작업이 아닙니다. 풀려는 문제를 먼저 정하고, 판단 시점에 사용할 수 있는 단서를 골라, 새 사례에서도 도움이 되는지 확인하는 과정입니다.\n\n확인한 자료\n\nGoogle — Machine Learning Glossary: Feature engineering: 특성을 모델 입력으로 표현하는 과정.\n\nGoogle — Feature crosses: 특성 조합과 희소성.\n\nscikit-learn — Common pitfalls: 특성 선택과 데이터 누출 방지.\n\n※ 메일 내용과 수치는 개념 설명용 가상 예시입니다. 실제 모델 실험 결과가 아닙니다. 원본에서 확인할 내용 만든 특성 이 사례의 값 본문 글자 수 900 본문 안의 링크 링크 개수 3 첨부파일 첨부파일 유무 없음",
+    "bodyText": "A feature is a clue that an AI can use. Feature engineering means that you choose these clues, or make better ones from the data that you have.\n\nA detective does the same. A room has a thousand things in it. The good detective knows which three to look at.\n\nHow much does a good clue help?\n\nWe tested it with 150 iris flowers of three kinds. The computer could use only one number for each flower and draw two borders: small, middle, large.\n\nWith the width of the outer leaf, it was right for 89 flowers. With the width of the petal, for 144.\n\nThe best clue was not even in the table. We made it: length × width of the petal, so about its size. It was right for 146.\n\nIt is only a small step from 144 to 146. But we needed no new data and no better AI. Only a small thought: \"A big flower is big in both directions.\"\n\nHow do I make a good clue?\n\nStart with a question: what would an expert look at? Here are common ways:\n\nIn all these cases, the information was already there. You only make it easy to see.\n\nWhich clue is a trap?\n\nA clue that you do not have yet at the moment of the question.\n\nImagine that you want to find spam when a mail arrives. In your old data, there is a column: \"The user clicked on spam the next day.\" The AI loves it. The test is almost perfect.\n\nBut for a new mail, there is no next day yet. So the AI is useless.\n\nThis is called data leakage. It is one of the most common mistakes, and also experts make it. If a result looks too good, look for this first. Ask for each column:\n\n\"Do I really know this at the moment when I need the answer?\"\n\nWhat about clues about people?\n\nBe careful. A postcode can say a lot about income or origin. If you leave out \"origin\" but keep the postcode, the AI can still find it.\n\nSo \"we do not use this column\" does not mean \"it plays no role\". For decisions about jobs, loans or flats, compare the results for different groups. And there are laws for such cases.\n\nAre more clues better?\n\nNo. Each new clue is also a new chance to find something by accident. With 1,000 columns and 100 examples, one column will always fit. Maybe it is the number of letters in the name.\n\nStart with five clues that make sense.\n\nTest.\n\nAdd one. Is it better with new examples?\n\nNo? Take it out again.\n\nDo we still need this today?\n\nIt depends.\n\nPhotos, sound, text: hardly. Large AI models find their own clues. This is one reason for their success.\n\nTables with sales, customers or machines: yes. A good column often helps more than a bigger model.\n\nAnd with a chatbot, you do something similar. \"Write a mail to my customer\" is poor. \"Write to a customer who has waited three weeks and is angry\" has a much better clue. You choose what the AI can see. That is the same work with another name.\n\nBefore you make clues, the data must be in order. Read how to clean data.\n\nSources checked\n\nscikit-learn, Preprocessing data\n\nscikit-learn, Common pitfalls: data leakage\n\nGoogle for Developers, Working with numerical data\n\nAll sources were checked on December 22, 2026. Dechive calculated the flower results from the iris data in scikit-learn. We looked for the best borders with the same 150 flowers, so new flowers could give a slightly worse result. The \"outer leaf\" is called a sepal. You have Better clue Why Date and time Day of the week. Is it a holiday? A restaurant is full on Saturday, not \"on the 14th\" Date of birth Age The AI does not need to do the maths Price and size Price for each square metre Now you can compare flats Address Minutes to the station The name of the street says little Text of a mail Number of links. Is the sender new? Typical for spam \"Red, green, blue\" Three columns with yes or no A computer thinks that 3 is more than 1",
     "body": [
       {
         "_type": "block",
-        "_key": "b2",
+        "_key": "b5",
         "style": "normal",
         "markDefs": [],
         "children": [
-          {
-            "_type": "span",
-            "_key": "s0",
-            "marks": ["strong"],
-            "text": "피처 엔지니어링(feature engineering·특성 공학)은 원본 데이터에서 모델이 예측에 활용할 입력 특성을 선택하거나 만들어 표현하는 과정입니다."
-          },
+          { "_type": "span", "_key": "s0", "marks": [], "text": "A " },
           {
             "_type": "span",
             "_key": "s1",
-            "marks": [],
-            "text": " 스팸 메일을 분류할 때 메일의 링크 개수나 본문 길이처럼, 문제를 푸는 데 도움이 될 만한 단서를 입력으로 구성하는 일이 여기에 해당합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3",
-            "marks": [],
-            "text": "같은 메일을 보더라도 사람은 발신자, 제목, 본문과 링크를 함께 살펴봅니다. 모델에 이 정보를 어떤 형태로 보여줄지는 데이터가 저절로 결정해 주지 않습니다. 무엇을 입력으로 만들지에 따라 모델이 찾아낼 수 있는 패턴도 달라집니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b6",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s5",
-            "marks": [],
-            "text": "메일 원문에서 단서를 꺼내면"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b8",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s7",
-            "marks": [],
-            "text": "지난 글의 스팸 메일 분류기를 다시 생각해 보겠습니다. 모델이 새 메일을 받은 즉시 스팸 여부를 예측한다고 합시다. 설명을 위한 가상 사례입니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "ba",
-        "style": "blockquote",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s9",
-            "marks": [],
-            "text": "제목: 신청하지 않은 투자 광고"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bc",
-        "style": "blockquote",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sb",
-            "marks": [],
-            "text": "본문: 안내 문장과 외부 링크 3개가 들어 있는 900자짜리 메일"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "be",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sd",
-            "marks": [],
-            "text": "이 메일에서 다음과 같은 입력을 만들 수 있습니다."
-          }
-        ]
-      },
-      {
-        "_type": "table",
-        "_key": "tj",
-        "caption": "가상 메일에서 만든 입력 특성",
-        "rows": [
-          {
-            "_type": "tableRow",
-            "_key": "rf",
-            "cells": ["원본에서 확인할 내용", "만든 특성", "이 사례의 값"]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "rg",
-            "cells": ["본문", "글자 수", "900"]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "rh",
-            "cells": ["본문 안의 링크", "링크 개수", "3"]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "ri",
-            "cells": ["첨부파일", "첨부파일 유무", "없음"]
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bp",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sk",
-            "marks": [],
-            "text": "메일의 정답 라벨이 ‘스팸’이라면, 위 세 값은 모델에 제공할 수 있는 "
-          },
-          {
-            "_type": "span",
-            "_key": "sl",
             "marks": ["strong"],
-            "text": "입력 특성"
+            "text": "feature"
           },
-          {
-            "_type": "span",
-            "_key": "sm",
-            "marks": [],
-            "text": ", 스팸 여부는 예측하도록 정한 "
-          },
-          {
-            "_type": "span",
-            "_key": "sn",
-            "marks": ["strong"],
-            "text": "목표값"
-          },
-          {
-            "_type": "span",
-            "_key": "so",
-            "marks": [],
-            "text": "입니다. 숫자는 원리를 설명하기 위해 만든 예시이며, 링크가 세 개라는 사실만으로 스팸을 판별할 수 있다는 뜻은 아닙니다."
-          }
-        ]
-      },
-      {
-        "_type": "bodyImage",
-        "_key": "iq",
-        "alt": "메일 원문에서 단서를 추출해 모델 입력으로 사용하는 과정",
-        "caption": "같은 원본에서도 어떤 특성을 만들고 모델에 제공할지 선택해야 합니다. · DECHIVE",
-        "asset": {
-          "_id": "0bb42a61359a1382b6a3670d323c7831ac4bcdf2-1672x941",
-          "url": "/media/0bb42a61359a1382b6a3670d323c7831ac4bcdf2-1672x941",
-          "metadata": {
-            "dimensions": {
-              "width": 1672,
-              "height": 941,
-              "aspectRatio": 1.7768331562167907
-            }
-          }
-        }
-      },
-      {
-        "_type": "block",
-        "_key": "bs",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sr",
-            "marks": [],
-            "text": "전처리와 피처 엔지니어링은 어떻게 다를까요?"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bu",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "st",
-            "marks": [],
-            "text": "지난 글의 데이터 정제는 누락, 중복, 형식 불일치 같은 문제를 확인하고 처리하는 데 초점을 맞췄습니다. 전처리는 모델이 사용할 수 있도록 데이터를 준비하는 더 넓은 과정입니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b10",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sv",
-            "marks": [],
-            "text": "피처 엔지니어링은 그 과정과 겹치면서 "
-          },
-          {
-            "_type": "span",
-            "_key": "sw",
-            "marks": ["strong"],
-            "text": "문제에 도움이 될 입력을 어떻게 표현할지"
-          },
-          {
-            "_type": "span",
-            "_key": "sx",
-            "marks": [],
-            "text": "에 초점을 둡니다. 예를 들어 수신 시각의 형식을 "
-          },
-          {
-            "_type": "span",
-            "_key": "sy",
-            "marks": ["code"],
-            "text": "2026-11-14 09:00"
-          },
-          {
-            "_type": "span",
-            "_key": "sz",
-            "marks": [],
-            "text": "처럼 통일하는 일은 전처리로 설명할 수 있습니다. 그 시각에서 ‘시간대’를 뽑아 입력 특성으로 사용하는 것은 피처 엔지니어링의 예입니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b12",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s11",
-            "marks": [],
-            "text": "현장에서는 이 용어들의 경계를 딱 잘라 쓰지 않기도 합니다. 이름보다 중요한 것은 무엇을 바꿨고, 왜 바꿨으며, 예측 시점에 그 값을 얻을 수 있는지입니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b14",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s13",
-            "marks": [],
-            "text": "기존 정보를 변환하거나 조합할 수 있습니다"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b18",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s15",
-            "marks": [],
-            "text": "링크가 많은 긴 메일과 링크가 많은 짧은 메일은 다른 상황일 수 있습니다. 본문 길이가 900자이고 링크가 3개라면, 글자 100자당 링크 수는 약 "
-          },
-          {
-            "_type": "span",
-            "_key": "s16",
-            "marks": ["code"],
-            "text": "0.33개"
-          },
-          { "_type": "span", "_key": "s17", "marks": [], "text": "입니다." }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1a",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s19",
-            "marks": ["code"],
-            "text": "링크 밀도 = 링크 수 ÷ 본문 글자 수 × 100"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1c",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1b",
-            "marks": [],
-            "text": "이 값은 원본에 없던 새 측정값이지만 기존 정보에서 계산했습니다. 본문 길이가 0이거나 누락됐다면 나눌 수 없으므로 별도 처리 기준이 필요합니다. 또 이 밀도가 스팸 여부에 실제로 도움이 되는지는 평가하기 전에는 알 수 없습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1e",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1d",
-            "marks": [],
-            "text": "서로 다른 특성을 조합할 수도 있습니다. 예를 들어 시간대를 ‘업무 시간·그 외’로 나누고, 발신자가 ‘처음 보는 발신자·이전에 받은 발신자’인지와 함께 살펴볼 수 있습니다. 다만 업무 시간 밖에 온 첫 메일이 정상인 경우도 많습니다. 이 조합은 검증할 후보이지 스팸을 확정하는 규칙이 아닙니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1g",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1f",
-            "marks": [],
-            "text": "조합을 지나치게 많이 만들면 각 조합에 해당하는 사례가 너무 적어 우연한 패턴에 맞춰질 위험도 있습니다. 특성을 늘리는 것 자체가 목표는 아닙니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1i",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1h",
-            "marks": [],
-            "text": "모든 특성을 사람이 직접 만들어야 할까요?"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1k",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1j",
-            "marks": [],
-            "text": "그렇지는 않습니다. 어떤 모델은 사람이 만든 길이·개수 같은 특성을 주로 사용하지만, 신경망은 입력에서 유용한 내부 표현을 학습할 수 있습니다. 언어 모델에 텍스트를 제공할 때도 텍스트를 모델이 처리할 수 있는 토큰 등의 형태로 바꿉니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1m",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1l",
-            "marks": [],
-            "text": "그렇다고 사람의 선택이 사라지는 것은 아닙니다. 어떤 데이터를 모으고, 예측할 목표를 무엇으로 정하며, 어떤 정보를 입력으로 제공할지는 여전히 시스템 설계의 일부입니다. 모델이 학습하는 표현과 사람이 직접 설계한 특성이 함께 사용되기도 합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1o",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1n",
-            "marks": [],
-            "text": "정답을 미리 알려주는 특성은 조심해야 합니다"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1q",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1p",
-            "marks": [],
-            "text": "메일이 도착한 순간 스팸을 예측하려는데 ‘다음 날 사용자가 스팸 신고를 했는지’를 입력으로 넣었다고 합시다. 과거 데이터에서는 신고 여부가 정답과 비슷하게 보일 수 있지만, 새 메일이 도착한 순간에는 아직 알 수 없는 정보입니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1s",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1r",
-            "marks": [],
-            "text": "이런 정보가 학습이나 평가에 섞이면 실제 사용 때는 재현할 수 없는 높은 점수가 나올 수 있습니다. 이것이 데이터 누출의 한 사례입니다. 스팸 신고를 이후 라벨 검토에 참고하는 것과, 신고 결과를 미리 아는 것처럼 예측 입력으로 쓰는 것은 다릅니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1u",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1t",
-            "marks": [],
-            "text": "특성을 만들 때는 이렇게 물어야 합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1w",
-        "style": "blockquote",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1v",
-            "marks": ["strong"],
-            "text": "모델이 판단하는 그 순간, 이 정보를 실제로 얻을 수 있을까?"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1y",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1x",
-            "marks": [],
-            "text": "또 전체 데이터의 정답을 살펴 가장 유리한 특성을 먼저 고른 뒤 학습·테스트 자료를 나누는 것도 평가를 왜곡할 수 있습니다. 특성 선택과 통계 학습을 각 학습 구간 안에서 수행하고, 검증 자료는 선택에, 별도로 남겨둔 테스트 자료는 최종 평가에 사용해야 합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b20",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1z",
-            "marks": [],
-            "text": "특성이 도움이 됐는지는 비교해야 합니다"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b22",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s21",
-            "marks": [],
-            "text": "‘링크 밀도’를 추가했다고 가정해 보겠습니다. 먼저 기존 입력만 쓴 기준 모델과 새 특성을 추가한 모델을 같은 조건에서 비교합니다. 비교할 때는 검증용 자료를 사용하고, 모델과 특성 선택을 마친 뒤 별도의 테스트 자료로 최종 평가합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b24",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s23",
-            "marks": [],
-            "text": "점수 하나만 보지 말고 어떤 오류가 바뀌었는지도 봐야 합니다. 스팸을 더 많이 잡았지만 정상 영수증을 스팸으로 보내는 일이 크게 늘었다면, 실제 서비스에는 오히려 불편할 수 있습니다. 평가 자료가 실제 들어올 메일을 얼마나 잘 대표하는지도 함께 살펴야 합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b26",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s25",
-            "marks": [],
-            "text": "새 특성의 계산 방식도 기록해 둡니다. 예를 들어 본문 길이의 단위, 링크를 세는 규칙, 빈 본문 처리 방법이 학습할 때와 서비스에서 다르면 같은 메일도 다른 값으로 바뀔 수 있습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2a",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s27",
-            "marks": [],
-            "text": "피처 엔지니어링은 데이터를 무작정 늘리는 작업이 아닙니다. "
-          },
-          {
-            "_type": "span",
-            "_key": "s28",
-            "marks": ["strong"],
-            "text": "풀려는 문제를 먼저 정하고, 판단 시점에 사용할 수 있는 단서를 골라, 새 사례에서도 도움이 되는지 확인하는 과정"
-          },
-          { "_type": "span", "_key": "s29", "marks": [], "text": "입니다." }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2c",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          { "_type": "span", "_key": "s2b", "marks": [], "text": "확인한 자료" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2g",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l2d",
-            "_type": "link",
-            "href": "https://developers.google.com/machine-learning/glossary/fundamentals",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2e",
-            "marks": ["l2d"],
-            "text": "Google — Machine Learning Glossary: Feature engineering"
-          },
-          {
-            "_type": "span",
-            "_key": "s2f",
-            "marks": [],
-            "text": ": 특성을 모델 입력으로 표현하는 과정."
-          }
-        ],
-        "listItem": "bullet",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2k",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l2h",
-            "_type": "link",
-            "href": "https://developers.google.com/machine-learning/crash-course/categorical-data/feature-crosses",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2i",
-            "marks": ["l2h"],
-            "text": "Google — Feature crosses"
-          },
-          {
-            "_type": "span",
-            "_key": "s2j",
-            "marks": [],
-            "text": ": 특성 조합과 희소성."
-          }
-        ],
-        "listItem": "bullet",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2o",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l2l",
-            "_type": "link",
-            "href": "https://scikit-learn.org/stable/common_pitfalls.html",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2m",
-            "marks": ["l2l"],
-            "text": "scikit-learn — Common pitfalls"
-          },
-          {
-            "_type": "span",
-            "_key": "s2n",
-            "marks": [],
-            "text": ": 특성 선택과 데이터 누출 방지."
-          }
-        ],
-        "listItem": "bullet",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2q",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2p",
-            "marks": [],
-            "text": "※ 메일 내용과 수치는 개념 설명용 가상 예시입니다. 실제 모델 실험 결과가 아닙니다."
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "_id": "knowledge-data-cleaning-and-preprocessing",
-    "title": "데이터 전처리와 정제란? — AI가 배우기 전 데이터를 다듬는 이유",
-    "summary": "데이터 정제는 누락·중복·형식 불일치 같은 문제를 확인하고 처리하는 과정입니다. 전처리는 데이터를 분석이나 모델이 사용할 수 있도록 준비하는 더 넓은 과정입니다. 스팸 메일 사례로 결측값과 중복, 데이터 누출을 설명합니다.",
-    "slug": "data-cleaning-and-preprocessing",
-    "publishedAt": "2026-11-09T06:14:33.373Z",
-    "updatedAt": "2026-11-09T06:14:33Z",
-    "category": "Data & Machine Learning",
-    "categorySlug": "foundations-data-ml",
-    "layer": "foundations",
-    "tags": [],
-    "keywords": [
-      "데이터 전처리",
-      "데이터 정제",
-      "결측값",
-      "중복 데이터",
-      "데이터 누출"
-    ],
-    "thumbnail": {
-      "_type": "image",
-      "alt": "어두운 서재 책상에서 돋보기와 서류로 데이터 정제를 표현한 이미지.",
-      "caption": "데이터를 사용하기 전에 누락과 중복, 형식을 살펴봅니다. · DECHIVE",
-      "asset": {
-        "_id": "86a6482297bfb40ec9224ad499193368d500b27e-1672x941",
-        "url": "/media/86a6482297bfb40ec9224ad499193368d500b27e-1672x941",
-        "metadata": {
-          "dimensions": {
-            "width": 1672,
-            "height": 941,
-            "aspectRatio": 1.7768331562167907
-          }
-        }
-      }
-    },
-    "bodyText": "데이터 정제는 자료의 누락·중복·오류 등을 확인하고 목적에 맞게 처리하는 과정입니다. 데이터 전처리는 정제를 포함해 분석이나 모델이 데이터를 사용할 수 있도록 준비하는 더 넓은 과정입니다.\n\n메일 1만 통을 모으고 스팸 여부까지 표시했다고 합시다. 바로 학습을 시작해도 될까요? 본문이 빠진 메일이 있고, 같은 메일이 두 번 저장돼 있으며, 날짜 표기가 뒤섞여 있다면 모델은 우리가 의도하지 않은 정보까지 배우게 될 수 있습니다.\n\n같은 메일 자료라도 확인할 것이 있습니다\n\n지난 글에서 살펴본 스팸 메일 분류기를 이어서 생각해 보겠습니다. 아래는 설명을 위해 만든 가상 자료입니다.\n\nC의 빈칸은 ‘글자가 0개’라는 뜻일까요, 아니면 본문을 가져오지 못했다는 뜻일까요? D는 B와 숫자가 같지만, 같은 메일의 복사본일 수도 있고 별개의 메일일 수도 있습니다. 문제를 발견하는 것과 처리 방법을 결정하는 것은 서로 다른 단계입니다.\n\n빠진 값은 0과 다릅니다\n\n값이 기록되지 않은 상태를 결측값이라고 합니다. 메일 본문을 읽을 수 없어 글자 수를 알 수 없다면 결측이고, 본문이 실제로 비어 있음을 확인했다면 0입니다. 둘을 같은 값으로 처리하면 모델은 서로 다른 상황을 구별할 수 없습니다.\n\n결측값을 다루는 방법은 여러 가지입니다. 원본을 다시 확인해 복구하거나, 해당 사례를 제외하거나, 학습 자료의 평균·중앙값 등으로 채우는 방법이 있습니다. 값이 빠졌다는 사실을 별도 표시로 남길 수도 있습니다.\n\n어떤 방법이 맞는지는 빠진 이유와 양, 모델의 사용 목적에 달려 있습니다. 특정 유형의 메일에서만 본문이 빠졌는데 그런 사례를 전부 지우면, 실제로 접할 유형이 학습 자료에서 사라질 수 있습니다. 평균으로 채운 값 역시 실제로 관측한 값은 아닙니다.\n\n숫자가 같다고 같은 메일은 아닙니다\n\nB와 D는 글자 수와 링크 수가 같습니다. 그렇다고 바로 중복이라고 결론 내리면 안 됩니다. 서로 다른 메일도 같은 길이와 링크 개수를 가질 수 있기 때문입니다.\n\n메일 식별자, 본문, 수신 시각 등 확인 가능한 정보를 바탕으로 같은 사건의 복사본인지 판단해야 합니다. 한편 같은 광고가 날짜나 수신자만 달리해 발송된 것이라면 목적에 따라 별개 사례로 취급할 수도 있습니다.\n\n무엇을 중복으로 볼지는 작업 목적에 따라 정합니다. 특히 매우 비슷한 메일이 학습용과 테스트용에 각각 들어가면, 새로운 유형을 얼마나 잘 분류하는지보다 이미 본 유형을 알아보는 능력이 평가에 반영될 수 있습니다.\n\n형식이 다르면 같은 정보도 다르게 읽힙니다\n\n날짜가 2026-11-09, 2026/11/09처럼 섞여 있거나, 같은 분류가 스팸, spam, SPAM으로 기록돼 있을 수 있습니다. 같은 의미라면 일정한 형식으로 통일해 모델과 사람이 일관되게 해석하도록 도울 수 있습니다.\n\n단위를 맞추는 일도 중요합니다. 처리 시간이 어떤 행에는 초, 다른 행에는 분으로 기록돼 있다면 숫자만 비교해서는 안 됩니다. 원본 단위를 확인하고 같은 단위로 변환해야 합니다.\n\n반대로 실제 의미가 다른 값을 보기 좋다는 이유로 합쳐서는 안 됩니다. 신청한 홍보 메일과 원하지 않은 광고를 무조건 하나의 ‘광고’로 묶으면, 스팸을 구분하는 데 필요한 차이가 사라질 수 있습니다.\n\n전처리는 정제보다 범위가 넓습니다\n\n정제가 자료의 문제를 확인하고 처리하는 데 초점을 맞춘다면, 전처리에는 모델이 자료를 사용할 수 있도록 표현을 바꾸는 작업도 포함됩니다.\n\n예를 들어 텍스트를 토큰이나 수치 표현으로 바꾸거나, 범주형 값을 모델이 처리할 수 있는 형태로 변환할 수 있습니다. 수치의 범위가 크게 다른 입력은 필요에 따라 크기를 조정하기도 합니다. 어떤 변환이 필요한지는 모델과 문제에 따라 달라지므로 모든 데이터에 같은 절차를 적용하지는 않습니다.\n\n테스트 자료로 평균을 먼저 구하면 왜 문제일까요?\n\n결측된 글자 수를 평균으로 채운다고 가정해 보겠습니다. 먼저 학습용과 테스트용을 구분하지 않고 전체 자료의 평균을 계산하면, 테스트 자료의 정보가 학습용 자료를 준비하는 과정에 들어갑니다. 이는 평가를 왜곡할 수 있는 데이터 누출입니다.\n\n일반적으로는 학습용 자료에서만 평균 같은 전처리 기준을 계산하고, 그 기준을 검증용·테스트용과 새로운 입력에 동일하게 적용합니다. 예를 들어 학습용에서 계산한 평균이 500자라면 테스트용의 빈칸도 테스트 자료의 평균을 새로 구하지 않고 500자로 채웁니다.\n\n중복 사례가 양쪽에 섞이지 않도록 데이터의 관계를 살피는 일도 필요합니다. 중복 탐지나 고정된 형식 검사처럼 분할 설계에 필요한 사전 확인은 할 수 있지만, 테스트 자료로부터 평균·범주 목록 등 학습되는 변환 기준을 계산해 학습에 사용해서는 안 됩니다.\n\n정제 결과뿐 아니라 선택한 이유도 남깁니다\n\n데이터를 다듬을 때는 바뀐 값만큼 바뀐 이유가 중요합니다. 다음을 남겨두면 결과가 달라졌을 때 원인을 찾기 쉽습니다.\n\n어떤 자료와 기간을 사용했는지\n\n결측값을 복구·제외·대체한 기준\n\n어떤 사례를 중복으로 판단했는지\n\n변환 규칙과 학습 자료에서 계산한 기준\n\n변경 날짜와 데이터 버전, 처리 전후 건수\n\n정제가 끝났다고 해서 모든 편향이나 오류가 사라지는 것은 아닙니다. 다만 원본을 보존하고, 판단의 근거를 남기면 무엇을 고쳐야 할지 더 분명해집니다. 좋은 전처리는 자료를 무조건 깨끗하게 보이게 만드는 일이 아니라 실제 문제를 풀기에 적합한 형태로 준비하는 일입니다.\n\n확인한 자료\n\nGoogle — Data quality and interpretation: 누락값, 단위와 표기 등 데이터 품질 문제.\n\nGoogle — Numerical data: Scrubbing: 결측·중복·범위 밖 값의 확인.\n\nscikit-learn — Common pitfalls: 학습·평가 자료 분리와 전처리 시 데이터 누출.\n\n※ 메일 기록과 수치는 이해를 돕기 위한 가상 예시입니다. 사례 본문 글자 수 링크 수 분류 확인할 점 A 120 0 정상 정상 기록 B 900 3 스팸 정상 기록 C 비어 있음 1 정상 글자 수 누락 D 900 3 스팸 B와 같은 메일인지 확인",
-    "body": [
-      {
-        "_type": "block",
-        "_key": "b1",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s0",
-            "marks": ["strong"],
-            "text": "데이터 정제는 자료의 누락·중복·오류 등을 확인하고 목적에 맞게 처리하는 과정입니다. 데이터 전처리는 정제를 포함해 분석이나 모델이 데이터를 사용할 수 있도록 준비하는 더 넓은 과정입니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
           {
             "_type": "span",
             "_key": "s2",
             "marks": [],
-            "text": "메일 1만 통을 모으고 스팸 여부까지 표시했다고 합시다. 바로 학습을 시작해도 될까요? 본문이 빠진 메일이 있고, 같은 메일이 두 번 저장돼 있으며, 날짜 표기가 뒤섞여 있다면 모델은 우리가 의도하지 않은 정보까지 배우게 될 수 있습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b5",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
+            "text": " is a clue that an AI can use. "
+          },
+          {
+            "_type": "span",
+            "_key": "s3",
+            "marks": ["strong"],
+            "text": "Feature engineering"
+          },
           {
             "_type": "span",
             "_key": "s4",
             "marks": [],
-            "text": "같은 메일 자료라도 확인할 것이 있습니다"
+            "text": " means that you choose these clues, or make better ones from the data that you have."
           }
         ]
       },
@@ -88512,71 +87797,58 @@
             "_type": "span",
             "_key": "s6",
             "marks": [],
-            "text": "지난 글에서 살펴본 스팸 메일 분류기를 이어서 생각해 보겠습니다. 아래는 설명을 위해 만든 가상 자료입니다."
-          }
-        ]
-      },
-      {
-        "_type": "table",
-        "_key": "td",
-        "caption": "가상 메일 기록의 결측값과 중복 확인 예시",
-        "rows": [
-          {
-            "_type": "tableRow",
-            "_key": "r8",
-            "cells": ["사례", "본문 글자 수", "링크 수", "분류", "확인할 점"]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r9",
-            "cells": ["A", "120", "0", "정상", "정상 기록"]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "ra",
-            "cells": ["B", "900", "3", "스팸", "정상 기록"]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "rb",
-            "cells": ["C", "비어 있음", "1", "정상", "글자 수 누락"]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "rc",
-            "cells": ["D", "900", "3", "스팸", "B와 같은 메일인지 확인"]
+            "text": "A detective does the same. A room has a thousand things in it. The good detective knows which three to look at."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "bh",
+        "_key": "b9",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8",
+            "marks": [],
+            "text": "How much does a good clue help?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bd",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "se",
+            "_key": "sa",
             "marks": [],
-            "text": "C의 빈칸은 ‘글자가 0개’라는 뜻일까요, 아니면 본문을 가져오지 못했다는 뜻일까요? D는 B와 숫자가 같지만, 같은 메일의 복사본일 수도 있고 별개의 메일일 수도 있습니다. "
+            "text": "We tested it with 150 iris flowers of three kinds. The computer could use only "
           },
           {
             "_type": "span",
-            "_key": "sf",
+            "_key": "sb",
             "marks": ["strong"],
-            "text": "문제를 발견하는 것과 처리 방법을 결정하는 것은 서로 다른 단계"
+            "text": "one number"
           },
-          { "_type": "span", "_key": "sg", "marks": [], "text": "입니다." }
+          {
+            "_type": "span",
+            "_key": "sc",
+            "marks": [],
+            "text": " for each flower and draw two borders: small, middle, large."
+          }
         ]
       },
       {
         "_type": "bodyImage",
-        "_key": "ii",
-        "alt": "빠진 값 확인, 중복 여부 확인, 형식 맞추기 세 단계를 보여주는 도식.",
-        "caption": "데이터 정제는 값을 일괄 삭제하는 일이 아니라, 왜 문제가 생겼는지 확인하고 처리 기준을 정하는 과정입니다. · DECHIVE",
+        "_key": "ie",
+        "alt": "Diagram: one clue at a time; the width of the outer leaf gives 89 right names, petal length times width gives 146 of 150",
+        "caption": "Same flowers, same method. Only the clue changed. · DECHIVE",
         "asset": {
-          "_id": "6d40031349e574ff1f092a47176997dc104f4c49-1672x941",
-          "url": "/media/6d40031349e574ff1f092a47176997dc104f4c49-1672x941",
+          "_id": "be6e4bb9854e90d7f26decbcb897c6c7384284ca-1672x941",
+          "url": "/media/be6e4bb9854e90d7f26decbcb897c6c7384284ca-1672x941",
           "metadata": {
             "dimensions": {
               "width": 1672,
@@ -88588,43 +87860,22 @@
       },
       {
         "_type": "block",
-        "_key": "bk",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sj",
-            "marks": [],
-            "text": "빠진 값은 0과 다릅니다"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bm",
+        "_key": "bi",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "sl",
+            "_key": "sf",
             "marks": [],
-            "text": "값이 기록되지 않은 상태를 결측값이라고 합니다. 메일 본문을 읽을 수 없어 글자 수를 알 수 없다면 결측이고, 본문이 실제로 비어 있음을 확인했다면 0입니다. 둘을 같은 값으로 처리하면 모델은 서로 다른 상황을 구별할 수 없습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bo",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+            "text": "With the width of the outer leaf, it was right for "
+          },
+          { "_type": "span", "_key": "sg", "marks": ["strong"], "text": "89" },
           {
             "_type": "span",
-            "_key": "sn",
+            "_key": "sh",
             "marks": [],
-            "text": "결측값을 다루는 방법은 여러 가지입니다. 원본을 다시 확인해 복구하거나, 해당 사례를 제외하거나, 학습 자료의 평균·중앙값 등으로 채우는 방법이 있습니다. 값이 빠졌다는 사실을 별도 표시로 남길 수도 있습니다."
+            "text": " flowers. With the width of the petal, for 144."
           }
         ]
       },
@@ -88636,51 +87887,58 @@
         "children": [
           {
             "_type": "span",
-            "_key": "sp",
+            "_key": "sj",
             "marks": [],
-            "text": "어떤 방법이 맞는지는 빠진 이유와 양, 모델의 사용 목적에 달려 있습니다. 특정 유형의 메일에서만 본문이 빠졌는데 그런 사례를 전부 지우면, 실제로 접할 유형이 학습 자료에서 사라질 수 있습니다. 평균으로 채운 값 역시 실제로 관측한 값은 아닙니다."
-          }
+            "text": "The best clue was not even in the table. We made it: "
+          },
+          {
+            "_type": "span",
+            "_key": "sk",
+            "marks": ["strong"],
+            "text": "length × width"
+          },
+          {
+            "_type": "span",
+            "_key": "sl",
+            "marks": [],
+            "text": " of the petal, so about its "
+          },
+          { "_type": "span", "_key": "sm", "marks": ["em"], "text": "size" },
+          {
+            "_type": "span",
+            "_key": "sn",
+            "marks": [],
+            "text": ". It was right for "
+          },
+          { "_type": "span", "_key": "so", "marks": ["strong"], "text": "146" },
+          { "_type": "span", "_key": "sp", "marks": [], "text": "." }
         ]
       },
       {
         "_type": "block",
         "_key": "bs",
-        "style": "h2",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "sr",
             "marks": [],
-            "text": "숫자가 같다고 같은 메일은 아닙니다"
+            "text": "It is only a small step from 144 to 146. But we needed no new data and no better AI. Only a small thought: \"A big flower is big in both directions.\""
           }
         ]
       },
       {
         "_type": "block",
         "_key": "bu",
-        "style": "normal",
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "st",
             "marks": [],
-            "text": "B와 D는 글자 수와 링크 수가 같습니다. 그렇다고 바로 중복이라고 결론 내리면 안 됩니다. 서로 다른 메일도 같은 길이와 링크 개수를 가질 수 있기 때문입니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bw",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sv",
-            "marks": [],
-            "text": "메일 식별자, 본문, 수신 시각 등 확인 가능한 정보를 바탕으로 같은 사건의 복사본인지 판단해야 합니다. 한편 같은 광고가 날짜나 수신자만 달리해 발송된 것이라면 목적에 따라 별개 사례로 취급할 수도 있습니다."
+            "text": "How do I make a good clue?"
           }
         ]
       },
@@ -88692,76 +87950,121 @@
         "children": [
           {
             "_type": "span",
+            "_key": "sv",
+            "marks": [],
+            "text": "Start with a question: "
+          },
+          {
+            "_type": "span",
+            "_key": "sw",
+            "marks": ["strong"],
+            "text": "what would an expert look at?"
+          },
+          {
+            "_type": "span",
             "_key": "sx",
             "marks": [],
-            "text": "무엇을 중복으로 볼지는 작업 목적에 따라 정합니다. 특히 매우 비슷한 메일이 학습용과 테스트용에 각각 들어가면, 새로운 유형을 얼마나 잘 분류하는지보다 이미 본 유형을 알아보는 능력이 평가에 반영될 수 있습니다."
+            "text": " Here are common ways:"
+          }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t16",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "rz",
+            "cells": ["You have", "Better clue", "Why"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r10",
+            "cells": [
+              "Date and time",
+              "Day of the week. Is it a holiday?",
+              "A restaurant is full on Saturday, not \"on the 14th\""
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r11",
+            "cells": [
+              "Date of birth",
+              "Age",
+              "The AI does not need to do the maths"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r12",
+            "cells": [
+              "Price and size",
+              "Price for each square metre",
+              "Now you can compare flats"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r13",
+            "cells": [
+              "Address",
+              "Minutes to the station",
+              "The name of the street says little"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r14",
+            "cells": [
+              "Text of a mail",
+              "Number of links. Is the sender new?",
+              "Typical for spam"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r15",
+            "cells": [
+              "\"Red, green, blue\"",
+              "Three columns with yes or no",
+              "A computer thinks that 3 is more than 1"
+            ]
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b10",
-        "style": "h2",
+        "_key": "b1a",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "sz",
+            "_key": "s17",
             "marks": [],
-            "text": "형식이 다르면 같은 정보도 다르게 읽힙니다"
-          }
+            "text": "In all these cases, the information was already there. You only make it "
+          },
+          {
+            "_type": "span",
+            "_key": "s18",
+            "marks": ["strong"],
+            "text": "easy to see"
+          },
+          { "_type": "span", "_key": "s19", "marks": [], "text": "." }
         ]
       },
       {
         "_type": "block",
         "_key": "b1c",
-        "style": "normal",
+        "style": "h2",
         "markDefs": [],
         "children": [
-          { "_type": "span", "_key": "s11", "marks": [], "text": "날짜가 " },
-          {
-            "_type": "span",
-            "_key": "s12",
-            "marks": ["code"],
-            "text": "2026-11-09"
-          },
-          { "_type": "span", "_key": "s13", "marks": [], "text": ", " },
-          {
-            "_type": "span",
-            "_key": "s14",
-            "marks": ["code"],
-            "text": "2026/11/09"
-          },
-          {
-            "_type": "span",
-            "_key": "s15",
-            "marks": [],
-            "text": "처럼 섞여 있거나, 같은 분류가 "
-          },
-          { "_type": "span", "_key": "s16", "marks": ["code"], "text": "스팸" },
-          { "_type": "span", "_key": "s17", "marks": [], "text": ", " },
-          { "_type": "span", "_key": "s18", "marks": ["code"], "text": "spam" },
-          { "_type": "span", "_key": "s19", "marks": [], "text": ", " },
-          { "_type": "span", "_key": "s1a", "marks": ["code"], "text": "SPAM" },
           {
             "_type": "span",
             "_key": "s1b",
             "marks": [],
-            "text": "으로 기록돼 있을 수 있습니다. 같은 의미라면 일정한 형식으로 통일해 모델과 사람이 일관되게 해석하도록 도울 수 있습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1e",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1d",
-            "marks": [],
-            "text": "단위를 맞추는 일도 중요합니다. 처리 시간이 어떤 행에는 초, 다른 행에는 분으로 기록돼 있다면 숫자만 비교해서는 안 됩니다. 원본 단위를 확인하고 같은 단위로 변환해야 합니다."
+            "text": "Which clue is a trap?"
           }
         ]
       },
@@ -88773,37 +88076,21 @@
         "children": [
           {
             "_type": "span",
+            "_key": "s1d",
+            "marks": [],
+            "text": "A clue that you do "
+          },
+          {
+            "_type": "span",
+            "_key": "s1e",
+            "marks": ["strong"],
+            "text": "not have yet"
+          },
+          {
+            "_type": "span",
             "_key": "s1f",
             "marks": [],
-            "text": "반대로 실제 의미가 다른 값을 보기 좋다는 이유로 합쳐서는 안 됩니다. 신청한 홍보 메일과 원하지 않은 광고를 무조건 하나의 ‘광고’로 묶으면, 스팸을 구분하는 데 필요한 차이가 사라질 수 있습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1i",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1h",
-            "marks": [],
-            "text": "전처리는 정제보다 범위가 넓습니다"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1k",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1j",
-            "marks": [],
-            "text": "정제가 자료의 문제를 확인하고 처리하는 데 초점을 맞춘다면, 전처리에는 모델이 자료를 사용할 수 있도록 표현을 바꾸는 작업도 포함됩니다."
+            "text": " at the moment of the question."
           }
         ]
       },
@@ -88815,29 +88102,48 @@
         "children": [
           {
             "_type": "span",
+            "_key": "s1h",
+            "marks": [],
+            "text": "Imagine that you want to find spam when a mail "
+          },
+          {
+            "_type": "span",
+            "_key": "s1i",
+            "marks": ["strong"],
+            "text": "arrives"
+          },
+          {
+            "_type": "span",
+            "_key": "s1j",
+            "marks": [],
+            "text": ". In your old data, there is a column: \"The user clicked on "
+          },
+          { "_type": "span", "_key": "s1k", "marks": ["em"], "text": "spam" },
+          {
+            "_type": "span",
             "_key": "s1l",
             "marks": [],
-            "text": "예를 들어 텍스트를 토큰이나 수치 표현으로 바꾸거나, 범주형 값을 모델이 처리할 수 있는 형태로 변환할 수 있습니다. 수치의 범위가 크게 다른 입력은 필요에 따라 크기를 조정하기도 합니다. 어떤 변환이 필요한지는 모델과 문제에 따라 달라지므로 모든 데이터에 같은 절차를 적용하지는 않습니다."
+            "text": " the next day.\" The AI loves it. The test is almost perfect."
           }
         ]
       },
       {
         "_type": "block",
         "_key": "b1o",
-        "style": "h2",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s1n",
             "marks": [],
-            "text": "테스트 자료로 평균을 먼저 구하면 왜 문제일까요?"
+            "text": "But for a new mail, there is no next day yet. So the AI is useless."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1q",
+        "_key": "b1s",
         "style": "normal",
         "markDefs": [],
         "children": [
@@ -88845,61 +88151,61 @@
             "_type": "span",
             "_key": "s1p",
             "marks": [],
-            "text": "결측된 글자 수를 평균으로 채운다고 가정해 보겠습니다. 먼저 학습용과 테스트용을 구분하지 않고 전체 자료의 평균을 계산하면, 테스트 자료의 정보가 학습용 자료를 준비하는 과정에 들어갑니다. 이는 평가를 왜곡할 수 있는 데이터 누출입니다."
+            "text": "This is called "
+          },
+          {
+            "_type": "span",
+            "_key": "s1q",
+            "marks": ["strong"],
+            "text": "data leakage"
+          },
+          {
+            "_type": "span",
+            "_key": "s1r",
+            "marks": [],
+            "text": ". It is one of the most common mistakes, and also experts make it. If a result looks too good, look for this first. Ask for each column:"
           }
         ]
       },
       {
         "_type": "block",
         "_key": "b1u",
-        "style": "normal",
+        "style": "blockquote",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1r",
-            "marks": [],
-            "text": "일반적으로는 "
-          },
-          {
-            "_type": "span",
-            "_key": "s1s",
-            "marks": ["strong"],
-            "text": "학습용 자료에서만 평균 같은 전처리 기준을 계산하고"
-          },
-          {
-            "_type": "span",
             "_key": "s1t",
-            "marks": [],
-            "text": ", 그 기준을 검증용·테스트용과 새로운 입력에 동일하게 적용합니다. 예를 들어 학습용에서 계산한 평균이 500자라면 테스트용의 빈칸도 테스트 자료의 평균을 새로 구하지 않고 500자로 채웁니다."
+            "marks": ["strong"],
+            "text": "\"Do I really know this at the moment when I need the answer?\""
           }
         ]
       },
       {
         "_type": "block",
         "_key": "b1w",
-        "style": "normal",
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s1v",
             "marks": [],
-            "text": "중복 사례가 양쪽에 섞이지 않도록 데이터의 관계를 살피는 일도 필요합니다. 중복 탐지나 고정된 형식 검사처럼 분할 설계에 필요한 사전 확인은 할 수 있지만, 테스트 자료로부터 평균·범주 목록 등 학습되는 변환 기준을 계산해 학습에 사용해서는 안 됩니다."
+            "text": "What about clues about people?"
           }
         ]
       },
       {
         "_type": "block",
         "_key": "b1y",
-        "style": "h2",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s1x",
             "marks": [],
-            "text": "정제 결과뿐 아니라 선택한 이유도 남깁니다"
+            "text": "Be careful. A postcode can say a lot about income or origin. If you leave out \"origin\" but keep the postcode, the AI can still find it."
           }
         ]
       },
@@ -88913,41 +88219,23 @@
             "_type": "span",
             "_key": "s1z",
             "marks": [],
-            "text": "데이터를 다듬을 때는 바뀐 값만큼 바뀐 이유가 중요합니다. 다음을 남겨두면 결과가 달라졌을 때 원인을 찾기 쉽습니다."
+            "text": "So \"we do not use this column\" does not mean \"it plays no role\". For decisions about jobs, loans or flats, compare the results for different groups. And there are laws for such cases."
           }
         ]
       },
       {
         "_type": "block",
         "_key": "b22",
-        "style": "normal",
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s21",
             "marks": [],
-            "text": "어떤 자료와 기간을 사용했는지"
+            "text": "Are more clues better?"
           }
-        ],
-        "listItem": "bullet",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b24",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s23",
-            "marks": [],
-            "text": "결측값을 복구·제외·대체한 기준"
-          }
-        ],
-        "listItem": "bullet",
-        "level": 1
+        ]
       },
       {
         "_type": "block",
@@ -88957,29 +88245,23 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s25",
+            "_key": "s23",
             "marks": [],
-            "text": "어떤 사례를 중복으로 판단했는지"
-          }
-        ],
-        "listItem": "bullet",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b28",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+            "text": "No. Each new clue is also a new chance to find something "
+          },
           {
             "_type": "span",
-            "_key": "s27",
+            "_key": "s24",
+            "marks": ["strong"],
+            "text": "by accident"
+          },
+          {
+            "_type": "span",
+            "_key": "s25",
             "marks": [],
-            "text": "변환 규칙과 학습 자료에서 계산한 기준"
+            "text": ". With 1,000 columns and 100 examples, one column will always fit. Maybe it is the number of letters in the name."
           }
-        ],
-        "listItem": "bullet",
-        "level": 1
+        ]
       },
       {
         "_type": "block",
@@ -88989,126 +88271,116 @@
         "children": [
           {
             "_type": "span",
+            "_key": "s27",
+            "marks": [],
+            "text": "Start with "
+          },
+          {
+            "_type": "span",
+            "_key": "s28",
+            "marks": ["strong"],
+            "text": "five"
+          },
+          {
+            "_type": "span",
             "_key": "s29",
             "marks": [],
-            "text": "변경 날짜와 데이터 버전, 처리 전후 건수"
+            "text": " clues that make sense."
           }
         ],
-        "listItem": "bullet",
+        "listItem": "number",
         "level": 1
       },
       {
         "_type": "block",
-        "_key": "b2e",
+        "_key": "b2c",
         "style": "normal",
         "markDefs": [],
         "children": [
-          {
-            "_type": "span",
-            "_key": "s2b",
-            "marks": [],
-            "text": "정제가 끝났다고 해서 모든 편향이나 오류가 사라지는 것은 아닙니다. 다만 원본을 보존하고, 판단의 근거를 남기면 무엇을 고쳐야 할지 더 분명해집니다. 좋은 전처리는 자료를 무조건 깨끗하게 보이게 만드는 일이 아니라 "
-          },
-          {
-            "_type": "span",
-            "_key": "s2c",
-            "marks": ["strong"],
-            "text": "실제 문제를 풀기에 적합한 형태로 준비하는 일"
-          },
-          { "_type": "span", "_key": "s2d", "marks": [], "text": "입니다." }
-        ]
+          { "_type": "span", "_key": "s2b", "marks": [], "text": "Test." }
+        ],
+        "listItem": "number",
+        "level": 1
       },
       {
         "_type": "block",
         "_key": "b2g",
-        "style": "h2",
+        "style": "normal",
         "markDefs": [],
         "children": [
-          { "_type": "span", "_key": "s2f", "marks": [], "text": "확인한 자료" }
-        ]
+          { "_type": "span", "_key": "s2d", "marks": [], "text": "Add " },
+          {
+            "_type": "span",
+            "_key": "s2e",
+            "marks": ["strong"],
+            "text": "one"
+          },
+          {
+            "_type": "span",
+            "_key": "s2f",
+            "marks": [],
+            "text": ". Is it better with new examples?"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2i",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2h",
+            "marks": [],
+            "text": "No? Take it out again."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
       },
       {
         "_type": "block",
         "_key": "b2k",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l2h",
-            "_type": "link",
-            "href": "https://developers.google.com/machine-learning/guides/data-traps/quality",
-            "openInNewTab": true
-          }
-        ],
+        "style": "h2",
+        "markDefs": [],
         "children": [
-          {
-            "_type": "span",
-            "_key": "s2i",
-            "marks": ["l2h"],
-            "text": "Google — Data quality and interpretation"
-          },
           {
             "_type": "span",
             "_key": "s2j",
             "marks": [],
-            "text": ": 누락값, 단위와 표기 등 데이터 품질 문제."
+            "text": "Do we still need this today?"
           }
-        ],
-        "listItem": "bullet",
-        "level": 1
+        ]
       },
       {
         "_type": "block",
-        "_key": "b2o",
+        "_key": "b2m",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l2l",
-            "_type": "link",
-            "href": "https://developers.google.com/machine-learning/crash-course/numerical-data/scrubbing",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
-          {
-            "_type": "span",
-            "_key": "s2m",
-            "marks": ["l2l"],
-            "text": "Google — Numerical data: Scrubbing"
-          },
+          { "_type": "span", "_key": "s2l", "marks": [], "text": "It depends." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2p",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
           {
             "_type": "span",
             "_key": "s2n",
-            "marks": [],
-            "text": ": 결측·중복·범위 밖 값의 확인."
-          }
-        ],
-        "listItem": "bullet",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2s",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l2p",
-            "_type": "link",
-            "href": "https://scikit-learn.org/stable/common_pitfalls.html",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2q",
-            "marks": ["l2p"],
-            "text": "scikit-learn — Common pitfalls"
+            "marks": ["strong"],
+            "text": "Photos, sound, text:"
           },
           {
             "_type": "span",
-            "_key": "s2r",
+            "_key": "s2o",
             "marks": [],
-            "text": ": 학습·평가 자료 분리와 전처리 시 데이터 누출."
+            "text": " hardly. Large AI models find their own clues. This is one reason for their success."
           }
         ],
         "listItem": "bullet",
@@ -89122,9 +88394,1186 @@
         "children": [
           {
             "_type": "span",
+            "_key": "s2q",
+            "marks": ["strong"],
+            "text": "Tables"
+          },
+          {
+            "_type": "span",
+            "_key": "s2r",
+            "marks": [],
+            "text": " with sales, customers or machines: "
+          },
+          {
+            "_type": "span",
+            "_key": "s2s",
+            "marks": ["strong"],
+            "text": "yes"
+          },
+          {
+            "_type": "span",
             "_key": "s2t",
             "marks": [],
-            "text": "※ 메일 기록과 수치는 이해를 돕기 위한 가상 예시입니다."
+            "text": ". A good column often helps more than a bigger model."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2w",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2v",
+            "marks": [],
+            "text": "And with a chatbot, you do something similar. \"Write a mail to my customer\" is poor. \"Write to a customer who has waited three weeks and is angry\" has a much better clue. You choose what the AI can see. That is the same work with another name."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b31",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2y",
+            "_type": "link",
+            "href": "https://dechive.dev/knowledge/data-cleaning-and-preprocessing",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2x",
+            "marks": [],
+            "text": "Before you make clues, the data must be in order. Read "
+          },
+          {
+            "_type": "span",
+            "_key": "s2z",
+            "marks": ["l2y"],
+            "text": "how to clean data"
+          },
+          { "_type": "span", "_key": "s30", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b33",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s32",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b37",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l35",
+            "_type": "link",
+            "href": "https://scikit-learn.org/stable/modules/preprocessing.html",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s34",
+            "marks": [],
+            "text": "scikit-learn, "
+          },
+          {
+            "_type": "span",
+            "_key": "s36",
+            "marks": ["l35"],
+            "text": "Preprocessing data"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3b",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l39",
+            "_type": "link",
+            "href": "https://scikit-learn.org/stable/common_pitfalls.html",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s38",
+            "marks": [],
+            "text": "scikit-learn, "
+          },
+          {
+            "_type": "span",
+            "_key": "s3a",
+            "marks": ["l39"],
+            "text": "Common pitfalls: data leakage"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3f",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3d",
+            "_type": "link",
+            "href": "https://developers.google.com/machine-learning/crash-course/numerical-data",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3c",
+            "marks": [],
+            "text": "Google for Developers, "
+          },
+          {
+            "_type": "span",
+            "_key": "s3e",
+            "marks": ["l3d"],
+            "text": "Working with numerical data"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3j",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3g",
+            "marks": [],
+            "text": "All sources were checked on December 22, 2026. Dechive calculated the flower results from the iris data in scikit-learn. We looked for the best borders with the same 150 flowers, so new flowers could give a slightly worse result. The \"outer leaf\" is called a "
+          },
+          { "_type": "span", "_key": "s3h", "marks": ["em"], "text": "sepal" },
+          { "_type": "span", "_key": "s3i", "marks": [], "text": "." }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "knowledge-data-cleaning-and-preprocessing",
+    "title": "How to clean data before AI uses it: a simple guide",
+    "summary": "A spacecraft was lost because of two different units. Excel turned the names of genes into dates. Small mistakes in data can be expensive. Here is a simple guide to clean your table, step by step.",
+    "slug": "data-cleaning-and-preprocessing",
+    "publishedAt": "2026-11-09T06:14:33.373Z",
+    "updatedAt": "2026-12-22T00:00:00Z",
+    "category": "Data & Machine Learning",
+    "categorySlug": "foundations-data-ml",
+    "layer": "foundations",
+    "tags": [],
+    "keywords": [
+      "how to clean data",
+      "data cleaning steps",
+      "data preprocessing",
+      "missing values",
+      "duplicate data",
+      "Excel gene name errors",
+      "Mars Climate Orbiter units"
+    ],
+    "thumbnail": {
+      "_type": "image",
+      "alt": "Bundles of old paper tied with string lie on a red-brown desk beside a printed table and a magnifying glass",
+      "caption": "Before the machine learns, somebody must look. · DECHIVE",
+      "asset": {
+        "_id": "3cda398cfeece4ab38379445b698a595dc45aa8b-1672x941",
+        "url": "/media/3cda398cfeece4ab38379445b698a595dc45aa8b-1672x941",
+        "metadata": {
+          "dimensions": {
+            "width": 1672,
+            "height": 941,
+            "aspectRatio": 1.7768331562167907
+          }
+        }
+      }
+    },
+    "bodyText": "Data cleaning means that you find and repair mistakes in your data before you use it: empty fields, doubles, wrong units, five ways to write the same day.\n\nPreprocessing is the bigger word. It means everything that you do until the computer can work with the data.\n\nIt is not exciting work. But look what can happen without it.\n\nTwo true stories\n\nThe lost spacecraft. In 1999, NASA lost the Mars Climate Orbiter. One program on the ground used English units. The program on board used metric units. Nobody noticed. The spacecraft came too close to Mars and was lost.[1]\n\nThe genes that became dates. For many years, there was a gene with the name MARCH1. If you typed it into Excel, you could get \"1-Mar\". Researchers checked more than 11,000 scientific articles with gene lists in Excel. In 30.9%, they found such mistakes.[2] Because of this problem, some genes even got a new name: MARCH1 became MARCHF1.\n\nIn both cases, no value was missing, and nothing looked broken. That is the danger.\n\nStep 1: Keep the original\n\nMake a copy and never change the first file. You will make a mistake. Everybody does. Then you are happy that you can go back.\n\nStep 2: One form for everything\n\nChoose one form for each column and write it down:\n\nDates: year-month-day. Then nobody asks if 03/04 is March or April.\n\nUnits: write them in the name of the column: weight_kg.\n\nNames: \"USA\", \"U.S.\" and \"United States\" become one.\n\nYes and no: not \"yes\", \"Y\", \"1\" and \"ok\" in the same column.\n\nStep 3: Look at the empty fields\n\nAn empty field is not zero. Zero visits means: he never came. Empty means: we do not know.\n\nFirst ask why it is empty. Then choose:\n\nThe last trick is useful, because \"empty\" can be a clue. Maybe people with a high income do not like to answer.\n\nAnd be careful with leaving out. If all empty lines come from one group, this group is gone afterwards.\n\nStep 4: Find the doubles\n\nTwo lines that are completely the same are often a mistake. But not always: a customer can buy the same coffee twice on one day.\n\nMore difficult are doubles that look different: \"Anna Smith\" and \"Smith, Anna\". Look for the same phone number or the same mail address.\n\nDoubles are dangerous for the test of an AI. If the same person is in the training and in the test, the result is too good.\n\nStep 5: Look at the strange values\n\nSort each column and look at the top and at the bottom. An age of 199 is a mistake. A bill of $90,000 may be real. Do not delete what you do not understand. Ask.\n\nStep 6: Write down what you did\n\nOne line for each change is enough: \"14 lines without a date left out, 22 December.\" In half a year, somebody will ask. Probably you.\n\nCan AI do this for me?\n\nIt can help a lot. A chatbot finds \"USA\" and \"U.S.\" quickly, or writes a formula for you. But there are two rules:\n\nLet it show you the changes before it makes them. An AI can also fill an empty field with a value that only sounds right.\n\nThink about private data before you upload a list of customers.\n\nIs there a mistake that even experts make?\n\nYes: they clean everything first and take the test data away later. If you fill empty fields with the average of all data, a little of the test is already in the training.\n\nThe right order: first put the test data away. Then calculate the average only from the rest. Then use this same number for both.[3]\n\nWhen the table is clean, you can make better clues for the AI.\n\nSources checked\n\nNASA, Mars Climate Orbiter\n\nAbeysooriya and others, Gene name errors: lessons not learned (2021)\n\nscikit-learn, Common pitfalls\n\nNature, Autocorrect errors in Excel still creating genomics headache (2021)\n\nscikit-learn, Filling in missing values\n\nAll sources were checked on December 22, 2026. Why is it empty? What you can do Somebody forgot it Ask, or look it up It makes no sense, such as \"name of husband\" for a single person Write \"does not apply\" Only a few, by chance Leave these lines out Many Fill in the middle value, **and** add a column: \"was empty\"",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "b2",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s0",
+            "marks": ["strong"],
+            "text": "Data cleaning"
+          },
+          {
+            "_type": "span",
+            "_key": "s1",
+            "marks": [],
+            "text": " means that you find and repair mistakes in your data before you use it: empty fields, doubles, wrong units, five ways to write the same day."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3",
+            "marks": ["strong"],
+            "text": "Preprocessing"
+          },
+          {
+            "_type": "span",
+            "_key": "s4",
+            "marks": [],
+            "text": " is the bigger word. It means everything that you do until the computer can work with the data."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6",
+            "marks": [],
+            "text": "It is not exciting work. But look what can happen without it."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b9",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8",
+            "marks": [],
+            "text": "Two true stories"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bg",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "le",
+            "_type": "link",
+            "href": "https://science.nasa.gov/mission/mars-climate-orbiter/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sa",
+            "marks": ["strong"],
+            "text": "The lost spacecraft."
+          },
+          {
+            "_type": "span",
+            "_key": "sb",
+            "marks": [],
+            "text": " In 1999, NASA lost the "
+          },
+          {
+            "_type": "span",
+            "_key": "sc",
+            "marks": ["em"],
+            "text": "Mars Climate Orbiter"
+          },
+          {
+            "_type": "span",
+            "_key": "sd",
+            "marks": [],
+            "text": ". One program on the ground used English units. The program on board used metric units. Nobody noticed. The spacecraft came too close to Mars and was lost."
+          },
+          { "_type": "span", "_key": "sf", "marks": ["le"], "text": "[1]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bu",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "ln",
+            "_type": "link",
+            "href": "https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1008984",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sh",
+            "marks": ["strong"],
+            "text": "The genes that became dates."
+          },
+          {
+            "_type": "span",
+            "_key": "si",
+            "marks": [],
+            "text": " For many years, there was a gene with the name "
+          },
+          { "_type": "span", "_key": "sj", "marks": ["em"], "text": "MARCH1" },
+          {
+            "_type": "span",
+            "_key": "sk",
+            "marks": [],
+            "text": ". If you typed it into Excel, you could get \"1-Mar\". Researchers checked more than 11,000 scientific articles with gene lists in Excel. In "
+          },
+          {
+            "_type": "span",
+            "_key": "sl",
+            "marks": ["strong"],
+            "text": "30.9%"
+          },
+          {
+            "_type": "span",
+            "_key": "sm",
+            "marks": [],
+            "text": ", they found such mistakes."
+          },
+          { "_type": "span", "_key": "so", "marks": ["ln"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "sp",
+            "marks": [],
+            "text": " Because of this problem, some genes even got a new name: "
+          },
+          { "_type": "span", "_key": "sq", "marks": ["em"], "text": "MARCH1" },
+          { "_type": "span", "_key": "sr", "marks": [], "text": " became " },
+          { "_type": "span", "_key": "ss", "marks": ["em"], "text": "MARCHF1" },
+          { "_type": "span", "_key": "st", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bw",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sv",
+            "marks": [],
+            "text": "In both cases, no value was missing, and nothing looked broken. That is the danger."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "by",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sx",
+            "marks": [],
+            "text": "Step 1: Keep the original"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b12",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sz",
+            "marks": [],
+            "text": "Make a copy and "
+          },
+          {
+            "_type": "span",
+            "_key": "s10",
+            "marks": ["strong"],
+            "text": "never"
+          },
+          {
+            "_type": "span",
+            "_key": "s11",
+            "marks": [],
+            "text": " change the first file. You will make a mistake. Everybody does. Then you are happy that you can go back."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b14",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s13",
+            "marks": [],
+            "text": "Step 2: One form for everything"
+          }
+        ]
+      },
+      {
+        "_type": "bodyImage",
+        "_key": "i15",
+        "alt": "Diagram: five ways to write the same day, such as 03/04/2026 and 4 March 26, become one form: 2026-03-04",
+        "caption": "For a person, it is the same day. For a computer, there are five. · DECHIVE",
+        "asset": {
+          "_id": "d98cb91083dfaec4cb62975746bd537af1577083-1672x941",
+          "url": "/media/d98cb91083dfaec4cb62975746bd537af1577083-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
+        "_type": "block",
+        "_key": "b19",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s16", "marks": [], "text": "Choose " },
+          {
+            "_type": "span",
+            "_key": "s17",
+            "marks": ["strong"],
+            "text": "one"
+          },
+          {
+            "_type": "span",
+            "_key": "s18",
+            "marks": [],
+            "text": " form for each column and write it down:"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1c",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1a",
+            "marks": ["strong"],
+            "text": "Dates:"
+          },
+          {
+            "_type": "span",
+            "_key": "s1b",
+            "marks": [],
+            "text": " year-month-day. Then nobody asks if 03/04 is March or April."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1h",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1d",
+            "marks": ["strong"],
+            "text": "Units:"
+          },
+          {
+            "_type": "span",
+            "_key": "s1e",
+            "marks": [],
+            "text": " write them in the name of the column: "
+          },
+          {
+            "_type": "span",
+            "_key": "s1f",
+            "marks": ["code"],
+            "text": "weight_kg"
+          },
+          { "_type": "span", "_key": "s1g", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1k",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1i",
+            "marks": ["strong"],
+            "text": "Names:"
+          },
+          {
+            "_type": "span",
+            "_key": "s1j",
+            "marks": [],
+            "text": " \"USA\", \"U.S.\" and \"United States\" become one."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1n",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1l",
+            "marks": ["strong"],
+            "text": "Yes and no:"
+          },
+          {
+            "_type": "span",
+            "_key": "s1m",
+            "marks": [],
+            "text": " not \"yes\", \"Y\", \"1\" and \"ok\" in the same column."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1p",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1o",
+            "marks": [],
+            "text": "Step 3: Look at the empty fields"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1t",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1q",
+            "marks": [],
+            "text": "An empty field is "
+          },
+          {
+            "_type": "span",
+            "_key": "s1r",
+            "marks": ["strong"],
+            "text": "not zero"
+          },
+          {
+            "_type": "span",
+            "_key": "s1s",
+            "marks": [],
+            "text": ". Zero visits means: he never came. Empty means: we do not know."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1x",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s1u", "marks": [], "text": "First ask " },
+          {
+            "_type": "span",
+            "_key": "s1v",
+            "marks": ["strong"],
+            "text": "why"
+          },
+          {
+            "_type": "span",
+            "_key": "s1w",
+            "marks": [],
+            "text": " it is empty. Then choose:"
+          }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t23",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r1y",
+            "cells": ["Why is it empty?", "What you can do"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1z",
+            "cells": ["Somebody forgot it", "Ask, or look it up"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r20",
+            "cells": [
+              "It makes no sense, such as \"name of husband\" for a single person",
+              "Write \"does not apply\""
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r21",
+            "cells": ["Only a few, by chance", "Leave these lines out"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r22",
+            "cells": [
+              "Many",
+              "Fill in the middle value, **and** add a column: \"was empty\""
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b25",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s24",
+            "marks": [],
+            "text": "The last trick is useful, because \"empty\" can be a clue. Maybe people with a high income do not like to answer."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b27",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s26",
+            "marks": [],
+            "text": "And be careful with leaving out. If all empty lines come from one group, this group is gone afterwards."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b29",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s28",
+            "marks": [],
+            "text": "Step 4: Find the doubles"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2b",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2a",
+            "marks": [],
+            "text": "Two lines that are completely the same are often a mistake. But not always: a customer can buy the same coffee twice on one day."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2f",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2c",
+            "marks": [],
+            "text": "More difficult are doubles that look "
+          },
+          {
+            "_type": "span",
+            "_key": "s2d",
+            "marks": ["strong"],
+            "text": "different"
+          },
+          {
+            "_type": "span",
+            "_key": "s2e",
+            "marks": [],
+            "text": ": \"Anna Smith\" and \"Smith, Anna\". Look for the same phone number or the same mail address."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2h",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2g",
+            "marks": [],
+            "text": "Doubles are dangerous for the test of an AI. If the same person is in the training and in the test, the result is too good."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2j",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2i",
+            "marks": [],
+            "text": "Step 5: Look at the strange values"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2n",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2k",
+            "marks": [],
+            "text": "Sort each column and look at the top and at the bottom. An age of 199 is a mistake. A bill of $90,000 may be real. "
+          },
+          {
+            "_type": "span",
+            "_key": "s2l",
+            "marks": ["strong"],
+            "text": "Do not delete what you do not understand."
+          },
+          { "_type": "span", "_key": "s2m", "marks": [], "text": " Ask." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2p",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2o",
+            "marks": [],
+            "text": "Step 6: Write down what you did"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2r",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2q",
+            "marks": [],
+            "text": "One line for each change is enough: \"14 lines without a date left out, 22 December.\" In half a year, somebody will ask. Probably you."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2t",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2s",
+            "marks": [],
+            "text": "Can AI do this for me?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2v",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2u",
+            "marks": [],
+            "text": "It can help a lot. A chatbot finds \"USA\" and \"U.S.\" quickly, or writes a formula for you. But there are two rules:"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2y",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2w",
+            "marks": ["strong"],
+            "text": "Let it show you the changes before it makes them."
+          },
+          {
+            "_type": "span",
+            "_key": "s2x",
+            "marks": [],
+            "text": " An AI can also fill an empty field with a value that only sounds right."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b31",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2z",
+            "marks": ["strong"],
+            "text": "Think about private data"
+          },
+          {
+            "_type": "span",
+            "_key": "s30",
+            "marks": [],
+            "text": " before you upload a list of customers."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b33",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s32",
+            "marks": [],
+            "text": "Is there a mistake that even experts make?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b39",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s34",
+            "marks": [],
+            "text": "Yes: they clean "
+          },
+          {
+            "_type": "span",
+            "_key": "s35",
+            "marks": ["strong"],
+            "text": "everything"
+          },
+          {
+            "_type": "span",
+            "_key": "s36",
+            "marks": [],
+            "text": " first and take the test data away later. If you fill empty fields with the average of "
+          },
+          { "_type": "span", "_key": "s37", "marks": ["em"], "text": "all" },
+          {
+            "_type": "span",
+            "_key": "s38",
+            "marks": [],
+            "text": " data, a little of the test is already in the training."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3d",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3b",
+            "_type": "link",
+            "href": "https://scikit-learn.org/stable/common_pitfalls.html",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3a",
+            "marks": [],
+            "text": "The right order: first put the test data away. Then calculate the average only from the rest. Then use this same number for both."
+          },
+          { "_type": "span", "_key": "s3c", "marks": ["l3b"], "text": "[3]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3i",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3f",
+            "_type": "link",
+            "href": "https://dechive.dev/knowledge/what-is-feature-engineering",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3e",
+            "marks": [],
+            "text": "When the table is clean, you can make "
+          },
+          {
+            "_type": "span",
+            "_key": "s3g",
+            "marks": ["l3f"],
+            "text": "better clues for the AI"
+          },
+          { "_type": "span", "_key": "s3h", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3k",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3j",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3o",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3m",
+            "_type": "link",
+            "href": "https://science.nasa.gov/mission/mars-climate-orbiter/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s3l", "marks": [], "text": "NASA, " },
+          {
+            "_type": "span",
+            "_key": "s3n",
+            "marks": ["l3m"],
+            "text": "Mars Climate Orbiter"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3t",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3q",
+            "_type": "link",
+            "href": "https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1008984",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3p",
+            "marks": [],
+            "text": "Abeysooriya and others, "
+          },
+          {
+            "_type": "span",
+            "_key": "s3r",
+            "marks": ["l3q"],
+            "text": "Gene name errors: lessons not learned"
+          },
+          { "_type": "span", "_key": "s3s", "marks": [], "text": " (2021)" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3x",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3v",
+            "_type": "link",
+            "href": "https://scikit-learn.org/stable/common_pitfalls.html",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3u",
+            "marks": [],
+            "text": "scikit-learn, "
+          },
+          {
+            "_type": "span",
+            "_key": "s3w",
+            "marks": ["l3v"],
+            "text": "Common pitfalls"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b43",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l40",
+            "_type": "link",
+            "href": "https://www.nature.com/articles/d41586-021-02211-4",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s3y", "marks": ["em"], "text": "Nature" },
+          { "_type": "span", "_key": "s3z", "marks": [], "text": ", " },
+          {
+            "_type": "span",
+            "_key": "s41",
+            "marks": ["l40"],
+            "text": "Autocorrect errors in Excel still creating genomics headache"
+          },
+          { "_type": "span", "_key": "s42", "marks": [], "text": " (2021)" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b47",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l45",
+            "_type": "link",
+            "href": "https://scikit-learn.org/stable/modules/impute.html",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s44",
+            "marks": [],
+            "text": "scikit-learn, "
+          },
+          {
+            "_type": "span",
+            "_key": "s46",
+            "marks": ["l45"],
+            "text": "Filling in missing values"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b49",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s48",
+            "marks": [],
+            "text": "All sources were checked on December 22, 2026."
           }
         ]
       }
