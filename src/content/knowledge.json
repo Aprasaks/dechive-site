@@ -102979,32 +102979,31 @@
   },
   {
     "_id": "knowledge-what-is-cosine-similarity",
-    "title": "코사인 유사도는 무엇을 비교할까? — AI가 벡터의 방향으로 비슷함을 계산하는 방법",
-    "summary": "코사인 유사도는 숫자로 표현한 두 대상의 방향이 얼마나 비슷한지 계산합니다. 화살표와 간단한 취향 예시로 각도와 점수의 관계, 내적을 길이로 나누는 이유, 문서 검색에서의 쓰임을 설명합니다. 점수 0.8이 정답 확률 80%가 아닌 이유와 영벡터·기준값 해석의 주의점도 정리합니다.",
+    "title": "What is cosine similarity? How AI finds things that match",
+    "summary": "AI turns texts and tastes into arrows. Cosine similarity asks only one thing: do the arrows point the same way? See how it works, and why \"dog bites man\" can score a perfect 1.0 with \"man bites dog\".",
     "slug": "what-is-cosine-similarity",
     "publishedAt": "2026-10-16T14:19:12.072Z",
-    "updatedAt": "2026-10-16T14:19:12Z",
+    "updatedAt": "2026-12-22T00:00:00Z",
     "category": "Math & Statistics",
     "categorySlug": "foundations-math-statistics",
     "layer": "foundations",
     "tags": [],
     "keywords": [
-      "코사인 유사도",
-      "Cosine Similarity",
-      "벡터",
-      "내적",
-      "정규화",
-      "임베딩",
-      "의미 검색",
-      "코사인 거리"
+      "what is cosine similarity",
+      "cosine similarity explained",
+      "cosine similarity example",
+      "how AI search works",
+      "embeddings similarity score",
+      "cosine distance",
+      "vector search for beginners"
     ],
     "thumbnail": {
       "_type": "image",
-      "alt": "어두운 서재 책상 위 투명한 원형 황동 각도 장치에서 파란색과 보라색 지침의 방향 차이를 살펴보는 편집형 이미지",
-      "caption": "코사인 유사도는 벡터 끝점 사이의 거리 대신 두 벡터가 향하는 방향을 비교합니다. · DECHIVE",
+      "alt": "A round glass dial on a marble stand shows a purple and a blue arrow of light with a brass arc between them",
+      "caption": "The question is not how long they are, but where they point. · DECHIVE",
       "asset": {
-        "_id": "89042dc35e42fcc58d5fdb726f8cda1bf6e92093-1672x941",
-        "url": "/media/89042dc35e42fcc58d5fdb726f8cda1bf6e92093-1672x941",
+        "_id": "320dd2d3111b5764126de91cc2cbb27b763347ec-1672x941",
+        "url": "/media/320dd2d3111b5764126de91cc2cbb27b763347ec-1672x941",
         "metadata": {
           "dimensions": {
             "width": 1672,
@@ -103014,102 +103013,78 @@
         }
       }
     },
-    "bodyText": "안녕하세요, DECHIVE입니다.\n\nAI가 질문과 비슷한 문서를 찾았다고 할 때, ‘코사인 유사도’라는 말이 등장하곤 합니다. 이름은 어렵지만 처음 떠올릴 그림은 간단합니다.\n\n같은 출발점에서 뻗어나가는 화살표 두 개입니다.\n\n하나는 짧고 하나는 길어도 같은 방향을 향할 수 있습니다. 반대로 길이가 같아도 전혀 다른 방향을 향할 수 있습니다. 코사인 유사도는 이 중에서 방향의 차이에 주목합니다.\n\n한 문장으로 먼저 정리하면\n\n코사인 유사도는 같은 차원의, 0이 아닌 두 실수 벡터 사이의 각도에 코사인을 적용해, 방향이 얼마나 비슷한지 나타내는 값입니다. 내적을 두 벡터 길이의 곱으로 나누어 계산합니다.\n\n값은 -1부터 1 사이입니다. 1이면 같은 방향, 0이면 직각, -1이면 정반대 방향입니다.\n\n다만 이것은 먼저 숫자 공간에서의 관계입니다. 문장의 의미가 같은지, 검색 결과가 정답인지까지 자동으로 보증하지는 않습니다.\n\n화살표의 길이와 방향은 다른 정보입니다\n\n두 사람이 책과 영화에 쓴 가상의 관심 점수를 비교한다고 하겠습니다. 숫자의 순서는 [책, 영화]입니다.\n\nA: [1, 2]\n\nB: [2, 4]\n\nC: [2, 1]\n\nA와 B는 점수의 크기가 다릅니다. 하지만 책과 영화에 대한 비율은 모두 1:2입니다. 원점에서 화살표를 그리면 같은 방향을 향합니다.\n\nA와 C는 두 값의 비율이 다릅니다. A는 영화 쪽 값이 더 크고, C는 책 쪽 값이 더 큽니다.\n\n코사인 유사도는 A와 B에 1을, A와 C에는 0.8을 줍니다. 이 수치는 DECHIVE의 가상 벡터를 직접 계산한 예시입니다. 실제 사람의 취향이나 모델의 임베딩을 측정한 결과가 아닙니다.\n\n여기서 배울 점은 ‘취향이 80% 같다’가 아닙니다. 길이가 달라도 방향이 같을 수 있고, 코사인 유사도는 그 방향을 비교한다는 것입니다.\n\n왜 내적을 길이로 나눌까요?\n\n두 벡터의 내적은 같은 자리의 값을 곱해 모두 더하는 계산입니다.\n\nA와 B의 내적은 다음과 같습니다.\n\n1×2 + 2×4 = 10\n\nB를 두 배 늘려 [4, 8]로 만들면 내적은 20이 됩니다. 방향은 그대로인데 점수는 커집니다.\n\n코사인 유사도는 이런 길이의 영향을 나누어 제거합니다.\n\n코사인 유사도 = 내적 ÷ (첫 벡터의 길이 × 둘째 벡터의 길이)\n\nA의 길이는 √5, B의 길이는 √20입니다. 따라서 10 ÷ (√5 × √20) = 1입니다. B를 양의 배수로 늘려도 방향이 그대로라면 코사인 유사도는 바뀌지 않습니다.[1]\n\n수식을 외우기보다 내적에는 크기의 영향이 함께 들어가므로, 방향을 비교하려고 길이로 나눈다고 이해하면 됩니다.\n\n각도가 달라지면 점수도 달라집니다\n\n숫자는 각도에 비례해서 일정하게 줄어들지 않습니다. 60도가 180도의 3분의 1이라고 해서 점수를 같은 비율로 해석할 수는 없습니다.\n\n또한 0이 ‘내용상 아무 관련이 없다’, -1이 ‘반대 주장을 한다’는 뜻은 아닙니다. 그런 해석이 가능한지는 벡터를 만든 방식과 업무의 맥락을 따로 살펴야 합니다.\n\n문서 검색에서는 어떻게 사용할까요?\n\n문서의 숫자 표현과 질문의 숫자 표현을 비교해 후보 문서의 순서를 정하는 데 사용할 수 있습니다. 전통적인 정보 검색에서는 단어의 가중치로 만든 벡터를, 의미 검색에서는 모델이 만든 임베딩을 비교할 수 있습니다.[2][3]\n\n예를 들어 ‘비밀번호를 잊었어요’라는 질문과 ‘계정 비밀번호 재설정 방법’이라는 문서를 생각해 보겠습니다. 표현이 완전히 같지 않아도, 의미 관계를 잘 표현하도록 학습된 모델이라면 관련 후보로 찾는 데 도움이 될 수 있습니다.\n\n하지만 코사인 공식 자체가 단어의 뜻을 이해하는 것은 아닙니다. 어떤 정보를 벡터에 담았는지가 먼저 중요합니다. 같은 계산식도 벡터 표현이 달라지면 다른 결과를 냅니다.\n\n질문과 문서의 벡터는 서로 비교하도록 설계된 모델·설정을 사용해야 합니다. 서로 다른 모델이 만든 벡터를 길이가 같다는 이유만으로 비교하면, 점수의 의미를 보장하기 어렵습니다.\n\n문서 길이가 달라도 항상 괜찮을까요?\n\n정보 검색에서 길이 정규화는 긴 문서가 단어 수만 많다는 이유로 유리해지는 영향을 줄이는 데 쓰입니다.[2]\n\n그렇다고 문서를 길게 늘려도 언제나 같은 점수가 나온다는 뜻은 아닙니다.\n\n벡터를 단순히 양의 배수로 늘리는 것과 실제 문서에 문장을 추가하는 것은 다른 작업입니다. 내용이 추가되면 표현의 방향 자체가 바뀔 수 있고, 모델의 입력 길이 제한이나 문서 분할 방식도 영향을 줄 수 있습니다.\n\n벡터 길이의 영향을 제거한다는 말과, 원문 길이의 영향을 모두 없앤다는 말은 구분해야 합니다.\n\n정규화된 내적과는 어떤 관계일까요?\n\n0이 아닌 각 벡터를 자기 길이로 나누면 길이가 1이 됩니다. 이를 L2 정규화라고 합니다.\n\n두 벡터를 모두 이렇게 정규화한 뒤 내적을 계산하면 코사인 유사도와 같습니다. scikit-learn 공식 문서도 코사인 유사도를 정규화된 내적으로 설명합니다.[1]\n\n이미 정규화된 임베딩이라면 내적으로 같은 점수를 얻을 수 있습니다. 다만 내적을 사용한다는 설명만 보고 정규화 여부까지 추정해서는 안 됩니다. 모델과 저장·검색 과정의 조건을 확인해야 합니다.\n\n점수 0.8이면 정답 확률이 80%일까요?\n\n아닙니다. 코사인 유사도는 각도에서 나온 비교 값입니다. 정답 여부에 대한 확률로 정의된 값이 아닙니다.\n\n또한 ‘0.8 이상이면 관련 문서’처럼 모든 모델과 업무에 공통으로 적용할 기준도 없습니다. 모델, 자료의 종류, 질문, 전처리, 비교 후보가 달라지면 점수를 해석할 조건이 달라집니다.\n\n실무에서는 실제 질문과 자료로 시험해야 합니다. 관련 문서를 놓치는 경우와 관계없는 문서를 가져오는 경우를 함께 보며 기준을 정해야 합니다.\n\n가장 높은 점수를 가진 문서도 정답이 아닐 수 있습니다. 후보 전부가 질문과 무관해도 그중 1등은 존재하기 때문입니다.\n\n유사한 내용과 검증된 근거는 다릅니다\n\n같은 환불 규정을 다루는 문서라도 하나는 작년 기준이고 다른 하나는 올해 기준일 수 있습니다. 주제가 비슷하다고 적용 시점까지 같은 것은 아닙니다.\n\n문서에 질문과 관련된 단어가 많이 나와도, 필요한 조건이나 예외가 빠져 있을 수 있습니다.\n\n따라서 유사도로 후보를 찾은 다음에는 원문을 열어 날짜·대상·조건을 확인해야 합니다. 관련 자료를 찾는 단계와, 그 자료가 실제 주장을 뒷받침하는지 확인하는 단계는 이어지지만 서로 다릅니다.\n\n0벡터와 코사인 거리는 주의해서 읽어야 합니다\n\n모든 값이 0인 벡터는 길이도 0입니다. 따라서 위 공식에서는 분모가 0이 되어 코사인 유사도를 정의할 수 없습니다.\n\n라이브러리가 이런 입력에 편의상 값을 반환할 수는 있습니다. 예를 들어 scikit-learn의 공식 예시에서는 0벡터와의 비교에 0이 반환됩니다.[1] 이를 수학적으로 ‘직각 방향’이 확인됐다는 뜻으로 해석하면 안 됩니다. 데이터가 비어 있거나 전처리에서 문제가 생겼는지 확인해야 합니다.\n\n또한 코사인 거리라는 이름도 만날 수 있습니다. SciPy는 이를 1 − 코사인 유사도로 정의합니다.[4] 이 정의에서는 유사도가 클수록 거리는 작아집니다. 이름이 비슷해도 점수를 정렬하는 방향을 확인해야 합니다.\n\n흔한 오해\n\n“코사인 유사도 1이면 같은 문장이다.” 같은 방향의 벡터라는 뜻입니다. 원문이 동일하거나 모든 정보가 같다는 보장은 아닙니다.\n\n“값은 항상 0부터 1 사이다.” 0이 아닌 실수 벡터에서는 -1부터 1 사이입니다. 다만 좌표가 모두 0 이상인 표현에서는 음수가 나오지 않습니다.\n\n“벡터가 길수록 코사인 유사도가 높다.” 양의 배수로 길이만 바뀌면 점수는 같습니다. 방향의 차이를 비교하기 때문입니다.\n\n“문장을 두 배 늘려도 점수는 같다.” 원문을 바꾸면 벡터의 방향도 달라질 수 있습니다. 벡터의 배수 조정과 문서 편집은 다릅니다.\n\n“상위 문서만 가져오면 사실 확인은 끝난다.” 후보 순위와 사실의 검증은 다릅니다. 원문의 조건과 실제 주장을 대조해야 합니다.\n\n그래서 무엇을 기억해야 할까요?\n\n코사인 유사도는 벡터의 길이보다 방향에 집중하는 비교 방법입니다. 문서와 질문을 숫자로 표현한 뒤 관련 후보를 찾는 데 활용할 수 있습니다.\n\n하지만 점수는 벡터 표현과 모델, 입력 조건에 기대어 의미를 갖습니다. 높은 값이 원문의 동일성이나 정답 확률, 근거의 충분함을 보증하지는 않습니다.\n\n코사인 유사도는 어디를 먼저 살펴볼지 도와주는 점수입니다. 무엇을 믿어야 할지까지 대신 결정해주지는 않습니다.\n\n어떤 모델과 자료에서 계산한 점수인지 확인하고, 찾은 원문이 실제 질문에 답하는지 다시 읽어야 합니다. 비교 계산과 검증의 역할을 구분할 때 이 숫자를 더 유용하게 사용할 수 있습니다.\n\n확인한 자료\n\nscikit-learn — cosine_similarity: 정규화된 내적 정의, L2 정규화 관계, 0벡터 입력 예시 확인.\n\nManning, Raghavan & Schütze — Introduction to Information Retrieval: Dot products: 문서 길이 정규화와 코사인 비교 설명 확인.\n\nSentence Transformers — Semantic Textual Similarity: 문장 임베딩과 유사도 계산 사용 방식 확인.\n\nSciPy — scipy.spatial.distance.cosine: 코사인 거리의 정의 확인. 두 벡터 사이의 각도 코사인 유사도 수학적 의미 0도 1 같은 방향 60도 0.5 0도보다 방향 차이가 큼 90도 0 서로 직각 180도 -1 정반대 방향",
+    "bodyText": "Cosine similarity is a number that says how much two arrows point in the same direction. 1 means: exactly the same way. 0 means: at a right angle. −1 means: the opposite way.\n\nWhy arrows? Because AI turns everything into lists of numbers, and you can draw such a list as an arrow.\n\nHow can taste be an arrow?\n\nThree friends say how many books and films they enjoy in a week (invented numbers):\n\nNow draw them: books to the right, films up.\n\nBen's arrow is twice as long as Ann's, because he has more time. But both like films twice as much as books. The same direction, so the same taste: 1.0.\n\nCleo likes books more. Her arrow points somewhere else: 0.8.\n\nThis is the whole idea. The length says \"how much\". The direction says \"what kind\". Cosine similarity looks only at the direction.\n\nHow do you calculate it?\n\nFor Ann (1, 2) and Cleo (2, 1):\n\nMultiply what belongs together, and add: 1×2 + 2×1 = 4\n\nLength of each arrow: √(1² + 2²) = √5, and the same for Cleo.\n\nDivide: 4 ÷ (√5 × √5) = 4 ÷ 5 = 0.8\n\nStep 1 is called the dot product. Step 3 takes the length away.[1] That is all, also for real AI. Only that its arrows do not have 2 numbers, but often hundreds or more.\n\nHow does AI use it for searching?\n\nYou type: \"I forgot my password.\" The help page is called \"How to reset your login\". Not one important word is the same. How can it be found?\n\nA language model turns each text into an arrow, a so-called embedding. It has learned to let texts with a similar meaning point in a similar direction. Then the computer compares your arrow with those of all pages and shows the nearest ones.\n\nThe same trick finds similar songs, pictures and products.\n\nDoes the number understand the meaning?\n\nNo. The arrows do, more or less. The number only compares them. We tried it with very simple arrows that only count words:\n\nThe dog and the man get a perfect 1.0, because the same words are in both sentences. And the two sentences about logging in, which belong together, have the lowest number!\n\nModern embeddings do this much better. But the lesson stays: first ask how the arrow was made. A good formula cannot save a bad arrow. Researchers even showed in 2024 that with certain models the numbers can be \"arbitrary and therefore meaningless\".[2]\n\nDoes 0.8 mean 80% correct?\n\nNo. This is the most common mistake. 0.8 is not a percentage and not a chance.\n\nIt is also not \"good\" or \"bad\" by itself. With one model, 0.8 is a great match. With another, it may be nothing special. So only compare numbers from the same model.\n\nAnd there is always a first place. If you search for \"elephant\" in a cookbook, one recipe will still win.\n\nWhat must I check if a tool uses it?\n\nIf a chatbot searches in your documents, it often works exactly like this. Then:\n\nOpen what it found. \"Similar\" is not \"true\". The rules from last year are very similar to the rules from this year.\n\nWatch out for \"not\". \"Is allowed\" and \"is not allowed\" point in nearly the same direction.\n\nTry ten real questions for which you know the right page. How often is it among the first three?\n\nDo not mix models. Arrows from two different models cannot be compared. It is like comparing metres with miles.\n\nWhat is cosine distance?\n\nThe same thing the other way round: 1 − similarity. So for distance, small is good. For similarity, big is good. If a list looks completely wrong, maybe somebody mixed up these two.\n\nWhy the name \"cosine\"? It is a word from school. It belongs to the angle between two arrows. 0 degrees gives 1, 60 degrees gives 0.5, 90 degrees gives 0.\n\nIs direction always the best way to compare? No. Read what \"similar\" can mean for AI.\n\nSources checked\n\nscikit-learn, cosine_similarity\n\nHarald Steck and others, Is cosine-similarity of embeddings really about similarity?\n\nSentence Transformers, Semantic textual similarity\n\nSciPy, Cosine distance\n\nAll sources were checked on December 22, 2026. The three friends are invented. Dechive calculated the sentence scores itself, by counting words. | Books Films Ann 1 2 Ben 2 4 Cleo 2 1 Sentence 1 Sentence 2 Score The dog bites the man The man bites the dog **1.00** I like this film I do not like this film **0.82** I forgot my password I forgot my umbrella **0.75** I forgot my password I cannot log in any more **0.20**",
     "body": [
       {
         "_type": "block",
-        "_key": "b1",
+        "_key": "b2",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s0",
-            "marks": [],
-            "text": "안녕하세요, DECHIVE입니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2",
-            "marks": [],
-            "text": "AI가 질문과 비슷한 문서를 찾았다고 할 때, ‘코사인 유사도’라는 말이 등장하곤 합니다. 이름은 어렵지만 처음 떠올릴 그림은 간단합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b5",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4",
-            "marks": [],
-            "text": "같은 출발점에서 뻗어나가는 화살표 두 개입니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b9",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s6",
-            "marks": [],
-            "text": "하나는 짧고 하나는 길어도 같은 방향을 향할 수 있습니다. 반대로 길이가 같아도 전혀 다른 방향을 향할 수 있습니다. 코사인 유사도는 이 중에서 "
-          },
-          {
-            "_type": "span",
-            "_key": "s7",
             "marks": ["strong"],
-            "text": "방향의 차이"
+            "text": "Cosine similarity is a number that says how much two arrows point in the same direction."
           },
           {
             "_type": "span",
-            "_key": "s8",
+            "_key": "s1",
             "marks": [],
-            "text": "에 주목합니다."
+            "text": " 1 means: exactly the same way. 0 means: at a right angle. −1 means: the opposite way."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "bb",
+        "_key": "b4",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3",
+            "marks": [],
+            "text": "Why arrows? Because AI turns everything into lists of numbers, and you can draw such a list as an arrow."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "sa",
+            "_key": "s5",
             "marks": [],
-            "text": "한 문장으로 먼저 정리하면"
+            "text": "How can taste be an arrow?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "bd",
-        "style": "blockquote",
+        "_key": "b8",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "sc",
-            "marks": ["strong"],
-            "text": "코사인 유사도는 같은 차원의, 0이 아닌 두 실수 벡터 사이의 각도에 코사인을 적용해, 방향이 얼마나 비슷한지 나타내는 값입니다. 내적을 두 벡터 길이의 곱으로 나누어 계산합니다."
+            "_key": "s7",
+            "marks": [],
+            "text": "Three friends say how many books and films they enjoy in a week (invented numbers):"
           }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "td",
+        "rows": [
+          { "_type": "tableRow", "_key": "r9", "cells": ["| Books", "Films"] },
+          { "_type": "tableRow", "_key": "ra", "cells": ["Ann", "1", "2"] },
+          { "_type": "tableRow", "_key": "rb", "cells": ["Ben", "2", "4"] },
+          { "_type": "tableRow", "_key": "rc", "cells": ["Cleo", "2", "1"] }
         ]
       },
       {
@@ -103122,9 +103097,26 @@
             "_type": "span",
             "_key": "se",
             "marks": [],
-            "text": "값은 -1부터 1 사이입니다. 1이면 같은 방향, 0이면 직각, -1이면 정반대 방향입니다."
+            "text": "Now draw them: books to the right, films up."
           }
         ]
+      },
+      {
+        "_type": "bodyImage",
+        "_key": "ig",
+        "alt": "Diagram: the arrows of Ann and Ben point in the same direction, similarity 1.0; Ann and Cleo point in different directions, similarity 0.8",
+        "caption": "Ben has more free time. But he has the same taste as Ann. · DECHIVE",
+        "asset": {
+          "_id": "c585ba509ea7baee79004a085ca953d5a971a795-1672x941",
+          "url": "/media/c585ba509ea7baee79004a085ca953d5a971a795-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
       },
       {
         "_type": "block",
@@ -103134,41 +103126,35 @@
         "children": [
           {
             "_type": "span",
-            "_key": "sg",
-            "marks": [],
-            "text": "다만 이것은 먼저 "
-          },
-          {
-            "_type": "span",
             "_key": "sh",
-            "marks": ["strong"],
-            "text": "숫자 공간에서의 관계"
+            "marks": [],
+            "text": "Ben's arrow is twice as long as Ann's, because he has more time. But both like films twice as much as books. "
           },
           {
             "_type": "span",
             "_key": "si",
-            "marks": [],
-            "text": "입니다. 문장의 의미가 같은지, 검색 결과가 정답인지까지 자동으로 보증하지는 않습니다."
+            "marks": ["strong"],
+            "text": "The same direction, so the same taste: 1.0."
           }
         ]
       },
       {
         "_type": "block",
         "_key": "bl",
-        "style": "h2",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "sk",
             "marks": [],
-            "text": "화살표의 길이와 방향은 다른 정보입니다"
+            "text": "Cleo likes books more. Her arrow points somewhere else: 0.8."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "bp",
+        "_key": "br",
         "style": "normal",
         "markDefs": [],
         "children": [
@@ -103176,28 +103162,47 @@
             "_type": "span",
             "_key": "sm",
             "marks": [],
-            "text": "두 사람이 책과 영화에 쓴 가상의 관심 점수를 비교한다고 하겠습니다. 숫자의 순서는 "
+            "text": "This is the whole idea. The "
           },
           {
             "_type": "span",
             "_key": "sn",
-            "marks": ["code"],
-            "text": "[책, 영화]"
+            "marks": ["strong"],
+            "text": "length"
           },
-          { "_type": "span", "_key": "so", "marks": [], "text": "입니다." }
+          {
+            "_type": "span",
+            "_key": "so",
+            "marks": [],
+            "text": " says \"how much\". The "
+          },
+          {
+            "_type": "span",
+            "_key": "sp",
+            "marks": ["strong"],
+            "text": "direction"
+          },
+          {
+            "_type": "span",
+            "_key": "sq",
+            "marks": [],
+            "text": " says \"what kind\". Cosine similarity looks only at the direction."
+          }
         ]
       },
       {
         "_type": "block",
-        "_key": "bs",
-        "style": "normal",
+        "_key": "bt",
+        "style": "h2",
         "markDefs": [],
         "children": [
-          { "_type": "span", "_key": "sq", "marks": [], "text": "A: " },
-          { "_type": "span", "_key": "sr", "marks": ["code"], "text": "[1, 2]" }
-        ],
-        "listItem": "bullet",
-        "level": 1
+          {
+            "_type": "span",
+            "_key": "ss",
+            "marks": [],
+            "text": "How do you calculate it?"
+          }
+        ]
       },
       {
         "_type": "block",
@@ -103205,11 +103210,13 @@
         "style": "normal",
         "markDefs": [],
         "children": [
-          { "_type": "span", "_key": "st", "marks": [], "text": "B: " },
-          { "_type": "span", "_key": "su", "marks": ["code"], "text": "[2, 4]" }
-        ],
-        "listItem": "bullet",
-        "level": 1
+          {
+            "_type": "span",
+            "_key": "su",
+            "marks": [],
+            "text": "For Ann (1, 2) and Cleo (2, 1):"
+          }
+        ]
       },
       {
         "_type": "block",
@@ -103217,10 +103224,15 @@
         "style": "normal",
         "markDefs": [],
         "children": [
-          { "_type": "span", "_key": "sw", "marks": [], "text": "C: " },
-          { "_type": "span", "_key": "sx", "marks": ["code"], "text": "[2, 1]" }
+          {
+            "_type": "span",
+            "_key": "sw",
+            "marks": [],
+            "text": "Multiply what belongs together, and add: 1×2 + 2×1 = "
+          },
+          { "_type": "span", "_key": "sx", "marks": ["strong"], "text": "4" }
         ],
-        "listItem": "bullet",
+        "listItem": "number",
         "level": 1
       },
       {
@@ -103233,13 +103245,15 @@
             "_type": "span",
             "_key": "sz",
             "marks": [],
-            "text": "A와 B는 점수의 크기가 다릅니다. 하지만 책과 영화에 대한 비율은 모두 1:2입니다. 원점에서 화살표를 그리면 같은 방향을 향합니다."
+            "text": "Length of each arrow: √(1² + 2²) = √5, and the same for Cleo."
           }
-        ]
+        ],
+        "listItem": "number",
+        "level": 1
       },
       {
         "_type": "block",
-        "_key": "b12",
+        "_key": "b13",
         "style": "normal",
         "markDefs": [],
         "children": [
@@ -103247,59 +103261,50 @@
             "_type": "span",
             "_key": "s11",
             "marks": [],
-            "text": "A와 C는 두 값의 비율이 다릅니다. A는 영화 쪽 값이 더 크고, C는 책 쪽 값이 더 큽니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b16",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s13",
-            "marks": [],
-            "text": "코사인 유사도는 A와 B에 1을, A와 C에는 0.8을 줍니다. 이 수치는 "
+            "text": "Divide: 4 ÷ (√5 × √5) = 4 ÷ 5 = "
           },
-          {
-            "_type": "span",
-            "_key": "s14",
-            "marks": ["strong"],
-            "text": "DECHIVE의 가상 벡터를 직접 계산한 예시"
-          },
-          {
-            "_type": "span",
-            "_key": "s15",
-            "marks": [],
-            "text": "입니다. 실제 사람의 취향이나 모델의 임베딩을 측정한 결과가 아닙니다."
-          }
-        ]
+          { "_type": "span", "_key": "s12", "marks": ["strong"], "text": "0.8" }
+        ],
+        "listItem": "number",
+        "level": 1
       },
       {
         "_type": "block",
         "_key": "b1a",
         "style": "normal",
-        "markDefs": [],
+        "markDefs": [
+          {
+            "_key": "l17",
+            "_type": "link",
+            "href": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.pairwise.cosine_similarity.html",
+            "openInNewTab": true
+          }
+        ],
         "children": [
           {
             "_type": "span",
-            "_key": "s17",
+            "_key": "s14",
             "marks": [],
-            "text": "여기서 배울 점은 ‘취향이 80% 같다’가 아닙니다. "
+            "text": "Step 1 is called the "
           },
           {
             "_type": "span",
-            "_key": "s18",
-            "marks": ["strong"],
-            "text": "길이가 달라도 방향이 같을 수 있고, 코사인 유사도는 그 방향을 비교한다"
+            "_key": "s15",
+            "marks": ["em"],
+            "text": "dot product"
           },
+          {
+            "_type": "span",
+            "_key": "s16",
+            "marks": [],
+            "text": ". Step 3 takes the length away."
+          },
+          { "_type": "span", "_key": "s18", "marks": ["l17"], "text": "[1]" },
           {
             "_type": "span",
             "_key": "s19",
             "marks": [],
-            "text": "는 것입니다."
+            "text": " That is all, also for real AI. Only that its arrows do not have 2 numbers, but often hundreds or more."
           }
         ]
       },
@@ -103313,7 +103318,7 @@
             "_type": "span",
             "_key": "s1b",
             "marks": [],
-            "text": "왜 내적을 길이로 나눌까요?"
+            "text": "How does AI use it for searching?"
           }
         ]
       },
@@ -103327,21 +103332,7 @@
             "_type": "span",
             "_key": "s1d",
             "marks": [],
-            "text": "두 벡터의 내적은 같은 자리의 값을 곱해 모두 더하는 계산입니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1g",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1f",
-            "marks": [],
-            "text": "A와 B의 내적은 다음과 같습니다."
+            "text": "You type: \"I forgot my password.\" The help page is called \"How to reset your login\". Not one important word is the same. How can it be found?"
           }
         ]
       },
@@ -103353,15 +103344,27 @@
         "children": [
           {
             "_type": "span",
+            "_key": "s1f",
+            "marks": [],
+            "text": "A language model turns each text into an arrow, a so-called "
+          },
+          {
+            "_type": "span",
+            "_key": "s1g",
+            "marks": ["em"],
+            "text": "embedding"
+          },
+          {
+            "_type": "span",
             "_key": "s1h",
-            "marks": ["code"],
-            "text": "1×2 + 2×4 = 10"
+            "marks": [],
+            "text": ". It has learned to let texts with a similar meaning point in a similar direction. Then the computer compares your arrow with those of all pages and shows the nearest ones."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1m",
+        "_key": "b1k",
         "style": "normal",
         "markDefs": [],
         "children": [
@@ -103369,315 +103372,336 @@
             "_type": "span",
             "_key": "s1j",
             "marks": [],
-            "text": "B를 두 배 늘려 "
-          },
-          {
-            "_type": "span",
-            "_key": "s1k",
-            "marks": ["code"],
-            "text": "[4, 8]"
-          },
-          {
-            "_type": "span",
-            "_key": "s1l",
-            "marks": [],
-            "text": "로 만들면 내적은 20이 됩니다. 방향은 그대로인데 점수는 커집니다."
+            "text": "The same trick finds similar songs, pictures and products."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1o",
+        "_key": "b1m",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1l",
+            "marks": [],
+            "text": "Does the number understand the meaning?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1p",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s1n",
-            "marks": [],
-            "text": "코사인 유사도는 이런 길이의 영향을 나누어 제거합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1q",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1p",
-            "marks": ["code"],
-            "text": "코사인 유사도 = 내적 ÷ (첫 벡터의 길이 × 둘째 벡터의 길이)"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1y",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1r",
-            "marks": [],
-            "text": "A의 길이는 "
-          },
-          { "_type": "span", "_key": "s1s", "marks": ["code"], "text": "√5" },
-          {
-            "_type": "span",
-            "_key": "s1t",
-            "marks": [],
-            "text": ", B의 길이는 "
-          },
-          { "_type": "span", "_key": "s1u", "marks": ["code"], "text": "√20" },
-          {
-            "_type": "span",
-            "_key": "s1v",
-            "marks": [],
-            "text": "입니다. 따라서 "
-          },
-          {
-            "_type": "span",
-            "_key": "s1w",
-            "marks": ["code"],
-            "text": "10 ÷ (√5 × √20) = 1"
-          },
-          {
-            "_type": "span",
-            "_key": "s1x",
-            "marks": [],
-            "text": "입니다. B를 양의 배수로 늘려도 방향이 그대로라면 코사인 유사도는 바뀌지 않습니다.[1]"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b22",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1z",
-            "marks": [],
-            "text": "수식을 외우기보다 "
-          },
-          {
-            "_type": "span",
-            "_key": "s20",
             "marks": ["strong"],
-            "text": "내적에는 크기의 영향이 함께 들어가므로, 방향을 비교하려고 길이로 나눈다"
+            "text": "No. The arrows do, more or less. The number only compares them."
           },
           {
             "_type": "span",
-            "_key": "s21",
+            "_key": "s1o",
             "marks": [],
-            "text": "고 이해하면 됩니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b24",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s23",
-            "marks": [],
-            "text": "각도가 달라지면 점수도 달라집니다"
+            "text": " We tried it with very simple arrows that only count words:"
           }
         ]
       },
       {
         "_type": "table",
-        "_key": "t2a",
-        "caption": "각도에 따른 코사인 유사도",
+        "_key": "t1v",
         "rows": [
           {
             "_type": "tableRow",
-            "_key": "r25",
-            "cells": ["두 벡터 사이의 각도", "코사인 유사도", "수학적 의미"]
+            "_key": "r1q",
+            "cells": ["Sentence 1", "Sentence 2", "Score"]
           },
           {
             "_type": "tableRow",
-            "_key": "r26",
-            "cells": ["0도", "1", "같은 방향"]
+            "_key": "r1r",
+            "cells": [
+              "The dog bites the man",
+              "The man bites the dog",
+              "**1.00**"
+            ]
           },
           {
             "_type": "tableRow",
-            "_key": "r27",
-            "cells": ["60도", "0.5", "0도보다 방향 차이가 큼"]
+            "_key": "r1s",
+            "cells": ["I like this film", "I do not like this film", "**0.82**"]
           },
           {
             "_type": "tableRow",
-            "_key": "r28",
-            "cells": ["90도", "0", "서로 직각"]
+            "_key": "r1t",
+            "cells": [
+              "I forgot my password",
+              "I forgot my umbrella",
+              "**0.75**"
+            ]
           },
           {
             "_type": "tableRow",
-            "_key": "r29",
-            "cells": ["180도", "-1", "정반대 방향"]
+            "_key": "r1u",
+            "cells": [
+              "I forgot my password",
+              "I cannot log in any more",
+              "**0.20**"
+            ]
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b2c",
+        "_key": "b1x",
         "style": "normal",
         "markDefs": [],
         "children": [
+          {
+            "_type": "span",
+            "_key": "s1w",
+            "marks": [],
+            "text": "The dog and the man get a perfect 1.0, because the same words are in both sentences. And the two sentences about logging in, which belong together, have the lowest number!"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b23",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l21",
+            "_type": "link",
+            "href": "https://arxiv.org/abs/2403.05440",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1y",
+            "marks": [],
+            "text": "Modern embeddings do this much better. But the lesson stays: "
+          },
+          {
+            "_type": "span",
+            "_key": "s1z",
+            "marks": ["strong"],
+            "text": "first ask how the arrow was made."
+          },
+          {
+            "_type": "span",
+            "_key": "s20",
+            "marks": [],
+            "text": " A good formula cannot save a bad arrow. Researchers even showed in 2024 that with certain models the numbers can be \"arbitrary and therefore meaningless\"."
+          },
+          { "_type": "span", "_key": "s22", "marks": ["l21"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b25",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s24",
+            "marks": [],
+            "text": "Does 0.8 mean 80% correct?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b27",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s26",
+            "marks": [],
+            "text": "No. This is the most common mistake. 0.8 is not a percentage and not a chance."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b29",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s28",
+            "marks": [],
+            "text": "It is also not \"good\" or \"bad\" by itself. With one model, 0.8 is a great match. With another, it may be nothing special. So only compare numbers from the same model."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2d",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2a",
+            "marks": [],
+            "text": "And there is "
+          },
           {
             "_type": "span",
             "_key": "s2b",
+            "marks": ["strong"],
+            "text": "always a first place"
+          },
+          {
+            "_type": "span",
+            "_key": "s2c",
             "marks": [],
-            "text": "숫자는 각도에 비례해서 일정하게 줄어들지 않습니다. 60도가 180도의 3분의 1이라고 해서 점수를 같은 비율로 해석할 수는 없습니다."
+            "text": ". If you search for \"elephant\" in a cookbook, one recipe will still win."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b2e",
-        "style": "normal",
+        "_key": "b2f",
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s2d",
+            "_key": "s2e",
             "marks": [],
-            "text": "또한 0이 ‘내용상 아무 관련이 없다’, -1이 ‘반대 주장을 한다’는 뜻은 아닙니다. 그런 해석이 가능한지는 벡터를 만든 방식과 업무의 맥락을 따로 살펴야 합니다."
+            "text": "What must I check if a tool uses it?"
           }
         ]
-      },
-      {
-        "_type": "bodyImage",
-        "_key": "i2f",
-        "alt": "기준 벡터와 0도·60도·90도·180도를 이루는 단위 벡터를 원 위에 나타내고 코사인 유사도가 각각 1·0.5·0·마이너스 1임을 비교하는 도식",
-        "caption": "같은 방향은 1, 직각은 0, 정반대 방향은 -1입니다. 이해를 돕기 위해 길이를 1로 맞춘 2차원 벡터를 사용한 DECHIVE의 수학 예시입니다. · DECHIVE",
-        "asset": {
-          "_id": "b13ff987d0eef646c73e8208f8c9be24c44dff26-1672x941",
-          "url": "/media/b13ff987d0eef646c73e8208f8c9be24c44dff26-1672x941",
-          "metadata": {
-            "dimensions": {
-              "width": 1672,
-              "height": 941,
-              "aspectRatio": 1.7768331562167907
-            }
-          }
-        }
       },
       {
         "_type": "block",
         "_key": "b2h",
-        "style": "h2",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s2g",
             "marks": [],
-            "text": "문서 검색에서는 어떻게 사용할까요?"
+            "text": "If a chatbot searches in your documents, it often works exactly like this. Then:"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b2j",
+        "_key": "b2k",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s2i",
-            "marks": [],
-            "text": "문서의 숫자 표현과 질문의 숫자 표현을 비교해 후보 문서의 순서를 정하는 데 사용할 수 있습니다. 전통적인 정보 검색에서는 단어의 가중치로 만든 벡터를, 의미 검색에서는 모델이 만든 임베딩을 비교할 수 있습니다.[2][3]"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2l",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2k",
-            "marks": [],
-            "text": "예를 들어 ‘비밀번호를 잊었어요’라는 질문과 ‘계정 비밀번호 재설정 방법’이라는 문서를 생각해 보겠습니다. 표현이 완전히 같지 않아도, 의미 관계를 잘 표현하도록 학습된 모델이라면 관련 후보로 찾는 데 도움이 될 수 있습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2p",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          { "_type": "span", "_key": "s2m", "marks": [], "text": "하지만 " },
-          {
-            "_type": "span",
-            "_key": "s2n",
             "marks": ["strong"],
-            "text": "코사인 공식 자체가 단어의 뜻을 이해하는 것은 아닙니다."
+            "text": "Open what it found."
           },
           {
             "_type": "span",
-            "_key": "s2o",
+            "_key": "s2j",
             "marks": [],
-            "text": " 어떤 정보를 벡터에 담았는지가 먼저 중요합니다. 같은 계산식도 벡터 표현이 달라지면 다른 결과를 냅니다."
+            "text": " \"Similar\" is not \"true\". The rules from last year are very similar to the rules from this year."
           }
-        ]
+        ],
+        "listItem": "number",
+        "level": 1
       },
       {
         "_type": "block",
-        "_key": "b2r",
+        "_key": "b2n",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s2q",
+            "_key": "s2l",
+            "marks": ["strong"],
+            "text": "Watch out for \"not\"."
+          },
+          {
+            "_type": "span",
+            "_key": "s2m",
             "marks": [],
-            "text": "질문과 문서의 벡터는 서로 비교하도록 설계된 모델·설정을 사용해야 합니다. 서로 다른 모델이 만든 벡터를 길이가 같다는 이유만으로 비교하면, 점수의 의미를 보장하기 어렵습니다."
+            "text": " \"Is allowed\" and \"is not allowed\" point in nearly the same direction."
           }
-        ]
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2q",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2o",
+            "marks": ["strong"],
+            "text": "Try ten real questions"
+          },
+          {
+            "_type": "span",
+            "_key": "s2p",
+            "marks": [],
+            "text": " for which you know the right page. How often is it among the first three?"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
       },
       {
         "_type": "block",
         "_key": "b2t",
-        "style": "h2",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
+            "_key": "s2r",
+            "marks": ["strong"],
+            "text": "Do not mix models."
+          },
+          {
+            "_type": "span",
             "_key": "s2s",
             "marks": [],
-            "text": "문서 길이가 달라도 항상 괜찮을까요?"
+            "text": " Arrows from two different models cannot be compared. It is like comparing metres with miles."
           }
-        ]
+        ],
+        "listItem": "number",
+        "level": 1
       },
       {
         "_type": "block",
         "_key": "b2v",
-        "style": "normal",
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s2u",
             "marks": [],
-            "text": "정보 검색에서 길이 정규화는 긴 문서가 단어 수만 많다는 이유로 유리해지는 영향을 줄이는 데 쓰입니다.[2]"
+            "text": "What is cosine distance?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b2x",
+        "_key": "b33",
         "style": "normal",
         "markDefs": [],
         "children": [
@@ -103685,49 +103709,33 @@
             "_type": "span",
             "_key": "s2w",
             "marks": [],
-            "text": "그렇다고 문서를 길게 늘려도 언제나 같은 점수가 나온다는 뜻은 아닙니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2z",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+            "text": "The same thing the other way round: "
+          },
+          {
+            "_type": "span",
+            "_key": "s2x",
+            "marks": ["strong"],
+            "text": "1 − similarity"
+          },
           {
             "_type": "span",
             "_key": "s2y",
             "marks": [],
-            "text": "벡터를 단순히 양의 배수로 늘리는 것과 실제 문서에 문장을 추가하는 것은 다른 작업입니다. 내용이 추가되면 표현의 방향 자체가 바뀔 수 있고, 모델의 입력 길이 제한이나 문서 분할 방식도 영향을 줄 수 있습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b31",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+            "text": ". So for distance, "
+          },
+          { "_type": "span", "_key": "s2z", "marks": ["em"], "text": "small" },
           {
             "_type": "span",
             "_key": "s30",
-            "marks": ["strong"],
-            "text": "벡터 길이의 영향을 제거한다는 말과, 원문 길이의 영향을 모두 없앤다는 말은 구분해야 합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b33",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
+            "marks": [],
+            "text": " is good. For similarity, "
+          },
+          { "_type": "span", "_key": "s31", "marks": ["em"], "text": "big" },
           {
             "_type": "span",
             "_key": "s32",
             "marks": [],
-            "text": "정규화된 내적과는 어떤 관계일까요?"
+            "text": " is good. If a list looks completely wrong, maybe somebody mixed up these two."
           }
         ]
       },
@@ -103741,440 +103749,59 @@
             "_type": "span",
             "_key": "s34",
             "marks": [],
-            "text": "0이 아닌 각 벡터를 자기 길이로 나누면 길이가 1이 됩니다. 이를 L2 정규화라고 합니다."
+            "text": "Why the name \"cosine\"? It is a word from school. It belongs to the angle between two arrows. 0 degrees gives 1, 60 degrees gives 0.5, 90 degrees gives 0."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b37",
+        "_key": "b3a",
         "style": "normal",
-        "markDefs": [],
+        "markDefs": [
+          {
+            "_key": "l37",
+            "_type": "link",
+            "href": "https://dechive.dev/knowledge/distance-similarity-dot-product",
+            "openInNewTab": true
+          }
+        ],
         "children": [
           {
             "_type": "span",
             "_key": "s36",
             "marks": [],
-            "text": "두 벡터를 모두 이렇게 정규화한 뒤 내적을 계산하면 코사인 유사도와 같습니다. scikit-learn 공식 문서도 코사인 유사도를 정규화된 내적으로 설명합니다.[1]"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b39",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+            "text": "Is direction always the best way to compare? No. Read "
+          },
           {
             "_type": "span",
             "_key": "s38",
-            "marks": [],
-            "text": "이미 정규화된 임베딩이라면 내적으로 같은 점수를 얻을 수 있습니다. 다만 내적을 사용한다는 설명만 보고 정규화 여부까지 추정해서는 안 됩니다. 모델과 저장·검색 과정의 조건을 확인해야 합니다."
-          }
+            "marks": ["l37"],
+            "text": "what \"similar\" can mean for AI"
+          },
+          { "_type": "span", "_key": "s39", "marks": [], "text": "." }
         ]
       },
       {
         "_type": "block",
-        "_key": "b3b",
+        "_key": "b3c",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s3a",
+            "_key": "s3b",
             "marks": [],
-            "text": "점수 0.8이면 정답 확률이 80%일까요?"
+            "text": "Sources checked"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b3d",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3c",
-            "marks": [],
-            "text": "아닙니다. 코사인 유사도는 각도에서 나온 비교 값입니다. 정답 여부에 대한 확률로 정의된 값이 아닙니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3f",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3e",
-            "marks": [],
-            "text": "또한 ‘0.8 이상이면 관련 문서’처럼 모든 모델과 업무에 공통으로 적용할 기준도 없습니다. 모델, 자료의 종류, 질문, 전처리, 비교 후보가 달라지면 점수를 해석할 조건이 달라집니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3h",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3g",
-            "marks": [],
-            "text": "실무에서는 실제 질문과 자료로 시험해야 합니다. 관련 문서를 놓치는 경우와 관계없는 문서를 가져오는 경우를 함께 보며 기준을 정해야 합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3j",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3i",
-            "marks": [],
-            "text": "가장 높은 점수를 가진 문서도 정답이 아닐 수 있습니다. 후보 전부가 질문과 무관해도 그중 1등은 존재하기 때문입니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3l",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3k",
-            "marks": [],
-            "text": "유사한 내용과 검증된 근거는 다릅니다"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3n",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3m",
-            "marks": [],
-            "text": "같은 환불 규정을 다루는 문서라도 하나는 작년 기준이고 다른 하나는 올해 기준일 수 있습니다. 주제가 비슷하다고 적용 시점까지 같은 것은 아닙니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3p",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3o",
-            "marks": [],
-            "text": "문서에 질문과 관련된 단어가 많이 나와도, 필요한 조건이나 예외가 빠져 있을 수 있습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3s",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3q",
-            "marks": [],
-            "text": "따라서 유사도로 후보를 찾은 다음에는 원문을 열어 날짜·대상·조건을 확인해야 합니다. "
-          },
-          {
-            "_type": "span",
-            "_key": "s3r",
-            "marks": ["strong"],
-            "text": "관련 자료를 찾는 단계와, 그 자료가 실제 주장을 뒷받침하는지 확인하는 단계는 이어지지만 서로 다릅니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3u",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3t",
-            "marks": [],
-            "text": "0벡터와 코사인 거리는 주의해서 읽어야 합니다"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3w",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3v",
-            "marks": [],
-            "text": "모든 값이 0인 벡터는 길이도 0입니다. 따라서 위 공식에서는 분모가 0이 되어 코사인 유사도를 정의할 수 없습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3y",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3x",
-            "marks": [],
-            "text": "라이브러리가 이런 입력에 편의상 값을 반환할 수는 있습니다. 예를 들어 scikit-learn의 공식 예시에서는 0벡터와의 비교에 0이 반환됩니다.[1] 이를 수학적으로 ‘직각 방향’이 확인됐다는 뜻으로 해석하면 안 됩니다. 데이터가 비어 있거나 전처리에서 문제가 생겼는지 확인해야 합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b44",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          { "_type": "span", "_key": "s3z", "marks": [], "text": "또한 " },
-          {
-            "_type": "span",
-            "_key": "s40",
-            "marks": ["strong"],
-            "text": "코사인 거리"
-          },
-          {
-            "_type": "span",
-            "_key": "s41",
-            "marks": [],
-            "text": "라는 이름도 만날 수 있습니다. SciPy는 이를 "
-          },
-          {
-            "_type": "span",
-            "_key": "s42",
-            "marks": ["code"],
-            "text": "1 − 코사인 유사도"
-          },
-          {
-            "_type": "span",
-            "_key": "s43",
-            "marks": [],
-            "text": "로 정의합니다.[4] 이 정의에서는 유사도가 클수록 거리는 작아집니다. 이름이 비슷해도 점수를 정렬하는 방향을 확인해야 합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b46",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          { "_type": "span", "_key": "s45", "marks": [], "text": "흔한 오해" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b49",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s47",
-            "marks": ["strong"],
-            "text": "“코사인 유사도 1이면 같은 문장이다.”"
-          },
-          {
-            "_type": "span",
-            "_key": "s48",
-            "marks": [],
-            "text": " 같은 방향의 벡터라는 뜻입니다. 원문이 동일하거나 모든 정보가 같다는 보장은 아닙니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4c",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4a",
-            "marks": ["strong"],
-            "text": "“값은 항상 0부터 1 사이다.”"
-          },
-          {
-            "_type": "span",
-            "_key": "s4b",
-            "marks": [],
-            "text": " 0이 아닌 실수 벡터에서는 -1부터 1 사이입니다. 다만 좌표가 모두 0 이상인 표현에서는 음수가 나오지 않습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4f",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4d",
-            "marks": ["strong"],
-            "text": "“벡터가 길수록 코사인 유사도가 높다.”"
-          },
-          {
-            "_type": "span",
-            "_key": "s4e",
-            "marks": [],
-            "text": " 양의 배수로 길이만 바뀌면 점수는 같습니다. 방향의 차이를 비교하기 때문입니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4i",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4g",
-            "marks": ["strong"],
-            "text": "“문장을 두 배 늘려도 점수는 같다.”"
-          },
-          {
-            "_type": "span",
-            "_key": "s4h",
-            "marks": [],
-            "text": " 원문을 바꾸면 벡터의 방향도 달라질 수 있습니다. 벡터의 배수 조정과 문서 편집은 다릅니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4l",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4j",
-            "marks": ["strong"],
-            "text": "“상위 문서만 가져오면 사실 확인은 끝난다.”"
-          },
-          {
-            "_type": "span",
-            "_key": "s4k",
-            "marks": [],
-            "text": " 후보 순위와 사실의 검증은 다릅니다. 원문의 조건과 실제 주장을 대조해야 합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4n",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4m",
-            "marks": [],
-            "text": "그래서 무엇을 기억해야 할까요?"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4p",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4o",
-            "marks": [],
-            "text": "코사인 유사도는 벡터의 길이보다 방향에 집중하는 비교 방법입니다. 문서와 질문을 숫자로 표현한 뒤 관련 후보를 찾는 데 활용할 수 있습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4r",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4q",
-            "marks": [],
-            "text": "하지만 점수는 벡터 표현과 모델, 입력 조건에 기대어 의미를 갖습니다. 높은 값이 원문의 동일성이나 정답 확률, 근거의 충분함을 보증하지는 않습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4t",
-        "style": "blockquote",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4s",
-            "marks": ["strong"],
-            "text": "코사인 유사도는 어디를 먼저 살펴볼지 도와주는 점수입니다. 무엇을 믿어야 할지까지 대신 결정해주지는 않습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4v",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4u",
-            "marks": [],
-            "text": "어떤 모델과 자료에서 계산한 점수인지 확인하고, 찾은 원문이 실제 질문에 답하는지 다시 읽어야 합니다. 비교 계산과 검증의 역할을 구분할 때 이 숫자를 더 유용하게 사용할 수 있습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4x",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          { "_type": "span", "_key": "s4w", "marks": [], "text": "확인한 자료" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b51",
+        "_key": "b3g",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l4y",
+            "_key": "l3e",
             "_type": "link",
             "href": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.pairwise.cosine_similarity.html",
             "openInNewTab": true
@@ -104183,15 +103810,15 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s4z",
-            "marks": ["l4y"],
-            "text": "scikit-learn — cosine_similarity"
+            "_key": "s3d",
+            "marks": [],
+            "text": "scikit-learn, "
           },
           {
             "_type": "span",
-            "_key": "s50",
-            "marks": [],
-            "text": ": 정규화된 내적 정의, L2 정규화 관계, 0벡터 입력 예시 확인."
+            "_key": "s3f",
+            "marks": ["l3e"],
+            "text": "cosine_similarity"
           }
         ],
         "listItem": "number",
@@ -104199,28 +103826,28 @@
       },
       {
         "_type": "block",
-        "_key": "b55",
+        "_key": "b3k",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l52",
+            "_key": "l3i",
             "_type": "link",
-            "href": "https://nlp.stanford.edu/IR-book/html/htmledition/dot-products-1.html",
+            "href": "https://arxiv.org/abs/2403.05440",
             "openInNewTab": true
           }
         ],
         "children": [
           {
             "_type": "span",
-            "_key": "s53",
-            "marks": ["l52"],
-            "text": "Manning, Raghavan & Schütze — Introduction to Information Retrieval: Dot products"
+            "_key": "s3h",
+            "marks": [],
+            "text": "Harald Steck and others, "
           },
           {
             "_type": "span",
-            "_key": "s54",
-            "marks": [],
-            "text": ": 문서 길이 정규화와 코사인 비교 설명 확인."
+            "_key": "s3j",
+            "marks": ["l3i"],
+            "text": "Is cosine-similarity of embeddings really about similarity?"
           }
         ],
         "listItem": "number",
@@ -104228,11 +103855,11 @@
       },
       {
         "_type": "block",
-        "_key": "b59",
+        "_key": "b3o",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l56",
+            "_key": "l3m",
             "_type": "link",
             "href": "https://www.sbert.net/docs/sentence_transformer/usage/semantic_textual_similarity.html",
             "openInNewTab": true
@@ -104241,15 +103868,15 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s57",
-            "marks": ["l56"],
-            "text": "Sentence Transformers — Semantic Textual Similarity"
+            "_key": "s3l",
+            "marks": [],
+            "text": "Sentence Transformers, "
           },
           {
             "_type": "span",
-            "_key": "s58",
-            "marks": [],
-            "text": ": 문장 임베딩과 유사도 계산 사용 방식 확인."
+            "_key": "s3n",
+            "marks": ["l3m"],
+            "text": "Semantic textual similarity"
           }
         ],
         "listItem": "number",
@@ -104257,63 +103884,71 @@
       },
       {
         "_type": "block",
-        "_key": "b5d",
+        "_key": "b3s",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l5a",
+            "_key": "l3q",
             "_type": "link",
             "href": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.distance.cosine.html",
             "openInNewTab": true
           }
         ],
         "children": [
+          { "_type": "span", "_key": "s3p", "marks": [], "text": "SciPy, " },
           {
             "_type": "span",
-            "_key": "s5b",
-            "marks": ["l5a"],
-            "text": "SciPy — scipy.spatial.distance.cosine"
-          },
-          {
-            "_type": "span",
-            "_key": "s5c",
-            "marks": [],
-            "text": ": 코사인 거리의 정의 확인."
+            "_key": "s3r",
+            "marks": ["l3q"],
+            "text": "Cosine distance"
           }
         ],
         "listItem": "number",
         "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3u",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3t",
+            "marks": [],
+            "text": "All sources were checked on December 22, 2026. The three friends are invented. Dechive calculated the sentence scores itself, by counting words."
+          }
+        ]
       }
     ]
   },
   {
     "_id": "knowledge-distance-similarity-dot-product",
-    "title": "AI는 무엇을 보고 ‘비슷하다’고 할까? — 거리·유사도·내적의 차이",
-    "summary": "AI가 비슷한 문서나 상품을 찾을 때는 어떤 기준으로 비교할까요? 거리는 얼마나 떨어졌는지 측정하고, 유사도는 정한 기준에서 얼마나 비슷한지 점수로 나타냅니다. 내적은 같은 위치의 값을 곱해 더하는 계산으로, 방향과 크기에 함께 영향을 받습니다. 같은 벡터도 기준에 따라 순위가 달라지는 예시와 점수 해석 시 확인할 조건을 설명합니다.",
+    "title": "What does \"similar\" mean to AI? Three ways to compare",
+    "summary": "Which flat fits you better? It can depend on whether you count in dollars or in hundreds of dollars. Learn distance, dot product and cosine similarity, and why the same data can have two winners.",
     "slug": "distance-similarity-dot-product",
     "publishedAt": "2026-10-15T13:58:58.412Z",
-    "updatedAt": "2026-10-15T13:58:58Z",
+    "updatedAt": "2026-12-22T00:00:00Z",
     "category": "Math & Statistics",
     "categorySlug": "foundations-math-statistics",
     "layer": "foundations",
     "tags": [],
     "keywords": [
-      "거리",
-      "유사도",
-      "내적",
-      "벡터",
-      "유클리드 거리",
-      "코사인 유사도",
-      "정규화",
-      "임베딩"
+      "distance vs similarity",
+      "dot product explained simply",
+      "Euclidean distance vs cosine similarity",
+      "feature scaling example",
+      "how recommendations work",
+      "vector similarity for beginners",
+      "embedding comparison"
     ],
     "thumbnail": {
       "_type": "image",
-      "alt": "어두운 서재의 투명한 좌표 장치에서 여러 화살표의 끝점 간격과 방향 차이를 황동 측정 도구로 살펴보는 편집형 이미지",
-      "caption": "가깝다는 것과 같은 방향이라는 것은 다릅니다. AI가 비슷함을 계산하는 기준에 따라 결과의 순위도 달라질 수 있습니다. · DECHIVE",
+      "alt": "Three arrows of light start at one brass ball inside a glass frame; a small ruler measures the gap between two tips",
+      "caption": "Close together, or in the same direction? That is not the same. · DECHIVE",
       "asset": {
-        "_id": "1e65a98a16ec14eeee85ff4231a260138902505d-1672x941",
-        "url": "/media/1e65a98a16ec14eeee85ff4231a260138902505d-1672x941",
+        "_id": "b3cfb4385ad1059e351066b940a331f15d745320-1672x941",
+        "url": "/media/b3cfb4385ad1059e351066b940a331f15d745320-1672x941",
         "metadata": {
           "dimensions": {
             "width": 1672,
@@ -104323,22 +103958,8 @@
         }
       }
     },
-    "bodyText": "안녕하세요, DECHIVE입니다.\n\n검색창에 질문을 넣으면 관련 문서가 나오고, 쇼핑몰에서는 내가 본 상품과 비슷한 상품을 추천합니다. AI가 ‘비슷한 것’을 찾아주는 장면입니다.\n\n그런데 여기서 한 가지 궁금해집니다.\n\n“무엇이 얼마나 같아야 비슷하다고 하는 걸까?”\n\n가격이 비슷한 상품과 디자인이 비슷한 상품은 다릅니다. 문서도 단어가 많이 겹치는 것과 질문에 필요한 내용을 담고 있는 것은 다를 수 있습니다.\n\nAI가 숫자로 표현한 데이터를 비교할 때도 기준이 필요합니다. 거리, 유사도, 내적은 그 기준을 이해하는 데 자주 등장하는 개념입니다.\n\n한 문장으로 먼저 정리하면\n\n거리는 두 대상이 얼마나 떨어졌는지 측정하는 값이고, 유사도는 정한 기준에서 얼마나 비슷한지 나타내는 점수입니다. 내적은 두 벡터의 같은 위치 값을 곱해 더하는 계산이며, 유사도 점수를 만드는 데 사용할 수 있습니다.\n\n세 가지가 완전히 분리된 기능은 아닙니다. 내적을 이용해 유사도를 계산할 수 있고, 거리를 유사도 형태의 점수로 바꿀 수도 있습니다.[1]\n\n다만 이름만 보고 모두 같은 의미로 해석해서는 안 됩니다. 어떤 계산을 했는지에 따라 작은 값이 좋은지, 큰 값이 좋은지, 벡터의 크기가 영향을 주는지가 달라집니다.\n\n먼저 비교할 대상을 같은 방식으로 표현해야 합니다\n\n벡터는 순서 있는 숫자 묶음으로 생각할 수 있습니다. 예를 들어 어떤 상품을 [가격, 무게]처럼 표현할 수 있습니다.\n\n이때 비교하는 두 벡터의 첫 번째 자리는 같은 의미여야 합니다. 한쪽은 가격인데 다른 쪽은 무게라면 그대로 비교한 결과를 해석하기 어렵습니다.\n\n문서와 이미지에서도 비슷합니다. 모델이 만든 숫자 표현인 임베딩을 비교한다면, 서로 비교하도록 설계된 표현인지 확인해야 합니다. 길이가 같다는 사실만으로 같은 좌표 체계를 사용한다는 뜻은 아닙니다.\n\n계산식을 고르기 전에 무엇을 어떤 숫자로 표현했는가부터 확인해야 하는 이유입니다.\n\n거리: 얼마나 떨어져 있는지 봅니다\n\n지도에서 두 지점 사이의 간격을 떠올리면 됩니다. 일반적인 거리 계산에서는 값이 작을수록 가깝습니다.\n\n대표적인 유클리드 거리는 두 점 사이의 직선거리를 구합니다. 각 좌표의 차이를 제곱해 더한 뒤 제곱근을 구하는 방식입니다.[2]\n\n2차원 예시에서 기준점 Q가 [1, 1], 후보 A가 [1, 2]라고 하겠습니다. 첫 번째 좌표는 같고 두 번째 좌표만 1만큼 다르므로 거리는 1입니다.\n\n반면 후보 B가 [3, 3]이라면 두 좌표가 각각 2씩 다릅니다. 거리는 √(2² + 2²), 약 2.828입니다.\n\n따라서 이 기준에서는 A가 Q에 더 가깝습니다.\n\n모든 거리가 직선거리인 것은 아닙니다. 좌표별 차이의 절댓값을 더하는 맨해튼 거리처럼 다른 계산법도 있습니다. 어떤 차이를 얼마나 중요하게 볼 것인지에 따라 적절한 거리 정의가 달라집니다.\n\n유사도: 무엇을 비슷하다고 볼지 정합니다\n\n유사도는 보통 값이 클수록 더 비슷하다고 해석하도록 정한 점수입니다. 하지만 유사도라는 이름 하나에 단일한 공식이 정해져 있는 것은 아닙니다.\n\n단어의 겹침을 볼 수도 있고, 벡터의 방향을 볼 수도 있습니다. 어떤 모델이 학습한 관계를 점수로 만들 수도 있습니다.\n\n예를 들어 두 사람이 책과 영화를 얼마나 좋아하는지 [책, 영화]라는 가상의 숫자 두 개로 표현한다고 하겠습니다.\n\n[1, 1]과 [3, 3]은 숫자의 크기는 다르지만 두 값의 비율은 같습니다. 벡터를 원점에서 출발하는 화살표로 그리면 같은 방향을 향합니다.\n\n이런 방향의 유사성을 측정하는 대표적인 방법이 코사인 유사도입니다. 0이 아닌 두 실수 벡터에서 길이의 영향을 나누어 제거하고 방향을 비교합니다.[3]\n\n코사인 유사도의 자세한 원리와 사용법은 다음 주제에서 다룹니다. 여기서는 끝점이 가깝다는 것과 방향이 비슷하다는 것이 다르다는 점을 먼저 기억하면 됩니다.\n\n내적: 같은 자리끼리 곱한 뒤 더합니다\n\n내적은 계산 방법부터 보면 어렵지 않습니다. 이 글에서는 실수 좌표를 가진 벡터의 표준 내적을 설명합니다.\n\n[1, 1] · [1, 2] = 1×1 + 1×2 = 3\n\n같은 위치의 숫자를 곱한 다음 모두 더합니다. 결과는 벡터가 아니라 숫자 하나입니다.[4]\n\n후보를 [3, 3]으로 바꾸면 다음과 같습니다.\n\n[1, 1] · [3, 3] = 1×3 + 1×3 = 6\n\n내적을 큰 값이 우선인 비교 점수로 사용한다면, 두 후보 중 B가 앞에 옵니다.\n\n기하학적으로 표준 내적은 두 벡터의 길이의 곱과 사이각의 코사인으로 나타낼 수 있습니다.[5] 따라서 방향만 비교하는 값은 아닙니다. 벡터의 크기도 영향을 줍니다.\n\n이 때문에 “내적이 더 크니 방향이 더 비슷하다”라고 바로 단정하면 안 됩니다. 방향이 같아도 길이가 달라지면 내적이 달라질 수 있습니다.\n\n같은 데이터도 비교 기준에 따라 순위가 달라집니다\n\n기준 Q와 두 후보를 다시 모아보겠습니다.\n\n기준 Q: [1, 1]\n\n후보 A: [1, 2]\n\n후보 B: [3, 3]\n\n이 값은 원리를 설명하기 위한 DECHIVE의 가상 예시입니다. 특정 문서나 상품의 실제 임베딩이 아닙니다.\n\n유클리드 거리 — 작을수록 가까움: Q와 A 1.000 · Q와 B 2.828 · 이 기준에서 우선하는 후보 A\n\n내적 — 큰 점수를 우선한다고 정할 때: Q와 A 3 · Q와 B 6 · 이 기준에서 우선하는 후보 B\n\n코사인 유사도 — 클수록 방향이 비슷함: Q와 A 0.949 · Q와 B 1.000 · 이 기준에서 우선하는 후보 B\n\n소수는 셋째 자리까지 반올림한 값입니다.\n\nA는 Q의 끝점에 더 가깝습니다. B는 Q와 정확히 같은 방향이고, 길이는 더 깁니다.\n\n두 결과가 다르다고 어느 한쪽의 계산이 틀린 것은 아닙니다. 서로 다른 성질을 비교했기 때문에 순위가 달라진 것입니다.\n\n벡터의 길이를 맞추면 관계가 달라집니다\n\n0이 아닌 벡터를 자기 길이로 나누어 길이를 1로 만드는 작업을 L2 정규화라고 합니다. 방향은 유지하면서 길이를 맞추는 것입니다.\n\n두 벡터를 모두 이렇게 정규화하면 표준 내적과 코사인 유사도가 같아집니다.[3]\n\n또한 단위 길이인 두 벡터 사이에서는 다음 관계가 성립합니다.\n\n유클리드 거리의 제곱 = 2 − 2 × 코사인 유사도\n\n따라서 두 벡터 모두 길이가 1인 조건에서는 코사인 유사도가 클수록 유클리드 거리가 작아집니다. 이 관계는 앞서 설명한 정의에서 얻을 수 있는 수학적 결과입니다.\n\n반대로 벡터의 길이를 그대로 둔 상황에서, 거리·내적·코사인 유사도가 언제나 같은 순위를 만든다고 생각하면 안 됩니다.\n\n정규화가 무조건 더 좋은 것도 아닙니다. 벡터의 크기에 필요한 정보가 담겨 있다면 이를 제거할지 판단해야 합니다. 사용하는 모델과 비교 방식이 기대하는 조건을 따라야 합니다.\n\n숫자의 단위도 결과에 영향을 줍니다\n\n가격과 평점을 한 벡터에 넣는다고 생각해 보겠습니다. 가격은 수만 단위인데 평점은 1~5 사이일 수 있습니다.\n\n이런 값을 그대로 거리 계산에 넣으면, 가격의 숫자 차이가 평점의 차이보다 훨씬 크게 작용할 수 있습니다. 원을 천 원 단위로 바꾸는 것만으로도 두 특징이 계산에 기여하는 비율이 달라집니다.\n\nscikit-learn의 공식 예제도 특징별 숫자 범위가 다르면 거리 기반 이웃 관계가 달라질 수 있음을 보여줍니다.[6]\n\n따라서 특징별 스케일 조정이나 가중치가 필요할 수 있습니다. 다만 모든 값을 똑같이 맞추는 것이 정답은 아닙니다. 무엇을 더 중요하게 비교할 것인지에 맞춰 결정해야 합니다.\n\n여기서 특징별 스케일 조정과 벡터 전체의 길이를 1로 맞추는 L2 정규화는 구분해야 합니다. 전자는 각 좌표의 척도를, 후자는 한 벡터의 길이를 다루는 서로 다른 작업입니다.\n\n높은 유사도가 사실의 일치까지 보장할까요?\n\n그렇지 않습니다. 비교 점수는 정한 표현과 계산법에서의 관계를 나타냅니다.\n\n예를 들어 환불 규정을 찾았는데, 현재 규정과 과거 규정 모두 질문과 비슷한 주제를 다룰 수 있습니다. 주제가 가깝다는 이유만으로 어느 규정이 지금 적용되는지까지 결정할 수는 없습니다.\n\n따라서 검색 결과의 유사도가 높아도 날짜와 적용 대상, 예외 조건을 원문에서 확인해야 합니다. 서로 반대되는 문장도 주제와 단어가 겹칠 수 있으므로, 내용이 같은 주장인지도 별도로 봐야 합니다.\n\n또한 유사도 0.9가 ‘90% 확률로 정답’이라는 뜻은 아닙니다. 그 값이 확률로 해석되도록 별도의 근거가 마련되어 있지 않다면, 비교 점수를 정답 확률로 읽으면 안 됩니다.\n\n점수를 볼 때 무엇을 확인하면 될까요?\n\n무엇을 비교했나요? 원래 특징값인지, 학습된 임베딩인지 확인합니다.\n\n어떤 계산을 사용했나요? 거리인지 내적인지, 특정 유사도인지 봅니다.\n\n어느 방향이 좋은가요? 값이 작아야 가까운지, 커야 우선하는지 확인합니다.\n\n어떤 전처리를 했나요? 축의 순서, 특징 단위, 스케일 조정, 벡터 정규화 여부를 확인합니다.\n\n점수가 무엇을 보장하나요? 검색 후보의 관련성인지, 사실의 일치인지, 확률인지 구분합니다.\n\n계산식을 전부 외우지 않아도 이 질문을 할 수 있습니다. ‘유사도가 높다’는 설명을 구체적인 조건으로 바꾸는 방법입니다.\n\n흔한 오해\n\n“거리와 유사도는 이름만 다른 같은 값이다.” 서로 관련지어 정의할 수 있지만, 사용한 공식과 전처리에 따라 다른 순위를 만들 수 있습니다.\n\n“내적은 방향만 비교한다.” 표준 내적에는 두 벡터의 길이도 영향을 줍니다. 두 벡터 모두 단위 길이로 맞춘 조건에서는 코사인 유사도와 같아집니다.\n\n“유사도는 항상 0부터 1 사이다.” 계산법에 따라 범위가 다릅니다. 표준 내적은 1보다 클 수 있고 음수도 나올 수 있습니다. 0이 아닌 실수 벡터의 코사인 유사도는 -1부터 1 사이입니다.\n\n“내적이 0이면 현실에서도 아무 관련이 없다.” 두 벡터가 모두 0이 아닐 때 표준 내적이 0이면 수학적으로 직교한다는 뜻입니다. 현실의 관계가 없다는 결론은 표현 방식과 맥락을 따로 살펴야 합니다.\n\n“가장 비슷하게 검색된 문서가 곧 정답이다.” 정한 기준에서 우선순위가 높다는 뜻입니다. 적용 조건과 사실 여부는 원문으로 확인해야 합니다.\n\n그래서 무엇을 기억해야 할까요?\n\nAI가 비슷한 것을 찾는다는 말에는 비교 기준이 숨어 있습니다.\n\n거리는 떨어진 정도를 측정합니다. 유사도는 정한 관점에서의 비슷함을 점수로 나타냅니다. 내적은 대응하는 숫자를 곱해 더하는 계산으로, 유사도와 모델 계산에 활용될 수 있습니다.\n\n같은 벡터도 무엇을 측정하느냐에 따라 순위가 달라집니다. 데이터의 표현, 단위, 정규화 조건도 결과에 영향을 줍니다.\n\n‘얼마나 비슷한가?’를 보기 전에, ‘무엇을 기준으로 비슷하다고 계산했는가?’를 확인하세요.\n\n그 기준을 알아야 높은 점수를 어디까지 믿을 수 있는지 판단할 수 있습니다. 숫자로 비교한 결과를 실제 의미와 연결하는 일은 계산이 끝난 뒤에도 남아 있습니다.\n\n확인한 자료\n\nscikit-learn — Pairwise metrics, Affinities and Kernels: 거리와 유사도 관련 비교 방식, 내적과 정규화 관계 확인.\n\nSciPy — scipy.spatial.distance.euclidean: 유클리드 거리 정의 확인.\n\nscikit-learn — cosine_similarity: 정규화된 내적으로 계산하는 코사인 유사도 확인.\n\nNumPy — numpy.dot: 실수 1차원 배열의 내적 연산 확인.\n\nOpenStax — Calculus Volume 3, The Dot Product: 표준 내적의 좌표 계산과 길이·사이각 관계 확인.\n\nscikit-learn — Importance of Feature Scaling: 특징의 숫자 범위가 거리 기반 비교에 미치는 영향 확인. ",
+    "bodyText": "\"You may also like this.\" \"Similar results.\" \"People like you.\" AI compares things all day. But similar is not a fact. It is a choice. Somebody has to decide how to measure it.\n\nThere are three common ways:\n\nDistance: how far apart are they?\n\nThis is like a ruler on a map. The closer, the more similar.\n\nBut a map has the same metres in each direction. Our lists often do not. Say you look for a flat: $800 a month and 3 rooms. There are two:\n\nIn dollars, flat A is closer: only 10 dollars away. The two missing rooms count like two dollars! In hundreds of dollars, flat B wins, and this is what you would say too.\n\nThe computer did not make a mistake. We forgot to tell it that one room is more important than one dollar. So before measuring, you bring all numbers to a similar size. This is called feature scaling.[1]\n\nCosine similarity: the same direction?\n\nHere, size does not count. A short text about cats and a long book about cats point in the same direction. For texts, this is often what we want. You can read more in what is cosine similarity?\n\nBut sometimes size is important. For a doctor, 1 tablet and 100 tablets point in the same direction. They are not similar at all.\n\nDot product: the same direction and strong?\n\nYou multiply what belongs together, and add. Two people and one film:\n\nTom: 3×2 + 1×0 = 6\n\nMia: 3×0 + 1×2 = 2\n\nSo the film is for Tom. If you are a big action fan and the film is full of action, both numbers are big, and the result is even bigger. This is why the dot product is popular for recommendations: it also shows how strong something is.\n\nIt has a weakness: whoever has big numbers often wins, even if the direction is not perfect.\n\nCan the three ways disagree?\n\nYes. Take the point (1, 1), and look for the most similar one:\n\nA is closer. B points in exactly the same direction. Who is right? Both. They answer different questions.\n\nIf you make all arrows equally long first, the three ways agree on the order. Many AI programs do this.\n\nWhich one should I take?\n\nIs size important? Prices, ages, places on a map: take distance, and scale the numbers first.\n\nIs only the kind important? Texts and topics: take cosine similarity.\n\nDo you use a finished AI model? Do not choose yourself. Take the way that is written in its manual. It was trained with exactly this one.\n\nAnd then the best test: take 20 examples where you know what belongs together. Which way finds them?\n\nWhy does an app show me strange things?\n\nNow you can understand it. You bought one fridge, and now you see fridges for three weeks. For the computer, a fridge is most similar to a fridge. It is right! It only compared the wrong thing. What you need after buying a fridge is not a second one.\n\nSo the next time you read \"similar\" or \"matches 93%\", ask:\n\nSimilar in what? Price, colour, words, or what other people bought?\n\nSimilar for whom? For me, or for the shop?\n\nAnd is it also true? An old rule can be very similar to the new one.\n\n93% is not a chance that something is right. It is only a number from one of these three ways.\n\nBefore comparing, an AI must turn things into numbers. How this works: what is feature engineering?\n\nSources checked\n\nscikit-learn, Importance of feature scaling\n\nSciPy, Euclidean distance\n\nOpenStax, The dot product\n\nscikit-learn, cosine_similarity\n\nSentence Transformers, Semantic textual similarity\n\nAll sources were checked on December 22, 2026. The flats, the film and the two people are invented. Dechive did the calculations itself. | Question Better is **Distance** How far apart are they? small **Cosine similarity** Do they point in the same direction? big **Dot product** Same direction **and** strong? big | Action Romance The film has 3 1 Tom likes 2 0 Mia likes 0 2 | A = (1, 2) B = (3, 3) Winner Distance 1.0 2.8 **A** Dot product 3 6 **B** Cosine similarity 0.95 1.00 **B**",
     "body": [
-      {
-        "_type": "block",
-        "_key": "b1",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s0",
-            "marks": [],
-            "text": "안녕하세요, DECHIVE입니다."
-          }
-        ]
-      },
       {
         "_type": "block",
         "_key": "b3",
@@ -104347,9 +103968,21 @@
         "children": [
           {
             "_type": "span",
+            "_key": "s0",
+            "marks": [],
+            "text": "\"You may also like this.\" \"Similar results.\" \"People like you.\" AI compares things all day. But "
+          },
+          {
+            "_type": "span",
+            "_key": "s1",
+            "marks": ["strong"],
+            "text": "similar is not a fact. It is a choice."
+          },
+          {
+            "_type": "span",
             "_key": "s2",
             "marks": [],
-            "text": "검색창에 질문을 넣으면 관련 문서가 나오고, 쇼핑몰에서는 내가 본 상품과 비슷한 상품을 추천합니다. AI가 ‘비슷한 것’을 찾아주는 장면입니다."
+            "text": " Somebody has to decide how to measure it."
           }
         ]
       },
@@ -104363,306 +103996,312 @@
             "_type": "span",
             "_key": "s4",
             "marks": [],
-            "text": "그런데 여기서 한 가지 궁금해집니다."
+            "text": "There are three common ways:"
           }
         ]
       },
       {
-        "_type": "block",
-        "_key": "b7",
-        "style": "blockquote",
-        "markDefs": [],
-        "children": [
+        "_type": "table",
+        "_key": "ta",
+        "rows": [
           {
-            "_type": "span",
-            "_key": "s6",
-            "marks": [],
-            "text": "“무엇이 얼마나 같아야 비슷하다고 하는 걸까?”"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b9",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+            "_type": "tableRow",
+            "_key": "r6",
+            "cells": ["| Question", "Better is"]
+          },
           {
-            "_type": "span",
-            "_key": "s8",
-            "marks": [],
-            "text": "가격이 비슷한 상품과 디자인이 비슷한 상품은 다릅니다. 문서도 단어가 많이 겹치는 것과 질문에 필요한 내용을 담고 있는 것은 다를 수 있습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bb",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+            "_type": "tableRow",
+            "_key": "r7",
+            "cells": ["**Distance**", "How far apart are they?", "small"]
+          },
           {
-            "_type": "span",
-            "_key": "sa",
-            "marks": [],
-            "text": "AI가 숫자로 표현한 데이터를 비교할 때도 기준이 필요합니다. 거리, 유사도, 내적은 그 기준을 이해하는 데 자주 등장하는 개념입니다."
+            "_type": "tableRow",
+            "_key": "r8",
+            "cells": [
+              "**Cosine similarity**",
+              "Do they point in the same direction?",
+              "big"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r9",
+            "cells": [
+              "**Dot product**",
+              "Same direction **and** strong?",
+              "big"
+            ]
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "bd",
+        "_key": "bc",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "sc",
+            "_key": "sb",
             "marks": [],
-            "text": "한 문장으로 먼저 정리하면"
+            "text": "Distance: how far apart are they?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "bf",
-        "style": "blockquote",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "se",
-            "marks": ["strong"],
-            "text": "거리는 두 대상이 얼마나 떨어졌는지 측정하는 값이고, 유사도는 정한 기준에서 얼마나 비슷한지 나타내는 점수입니다. 내적은 두 벡터의 같은 위치 값을 곱해 더하는 계산이며, 유사도 점수를 만드는 데 사용할 수 있습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bh",
+        "_key": "be",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "sg",
+            "_key": "sd",
             "marks": [],
-            "text": "세 가지가 완전히 분리된 기능은 아닙니다. 내적을 이용해 유사도를 계산할 수 있고, 거리를 유사도 형태의 점수로 바꿀 수도 있습니다.[1]"
+            "text": "This is like a ruler on a map. The closer, the more similar."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "bk",
+        "_key": "bi",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "si",
+            "_key": "sf",
             "marks": [],
-            "text": "다만 이름만 보고 모두 같은 의미로 해석해서는 안 됩니다. "
+            "text": "But a map has the same metres in each direction. Our lists often do not. Say you look for a flat: "
           },
           {
             "_type": "span",
-            "_key": "sj",
+            "_key": "sg",
             "marks": ["strong"],
-            "text": "어떤 계산을 했는지에 따라 작은 값이 좋은지, 큰 값이 좋은지, 벡터의 크기가 영향을 주는지가 달라집니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bm",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
+            "text": "$800 a month and 3 rooms"
+          },
           {
             "_type": "span",
-            "_key": "sl",
+            "_key": "sh",
             "marks": [],
-            "text": "먼저 비교할 대상을 같은 방식으로 표현해야 합니다"
+            "text": ". There are two:"
           }
         ]
       },
       {
+        "_type": "bodyImage",
+        "_key": "ij",
+        "alt": "Diagram: flat A costs 790 dollars with 1 room, flat B costs 850 dollars with 3 rooms; counted in dollars A is closer, counted in hundreds of dollars B is closer",
+        "caption": "Nobody has changed the flats. · DECHIVE",
+        "asset": {
+          "_id": "1212aef82376e8bd2be6f8b2f46a3657bed48f94-1672x941",
+          "url": "/media/1212aef82376e8bd2be6f8b2f46a3657bed48f94-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
         "_type": "block",
-        "_key": "bq",
+        "_key": "bl",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "sn",
+            "_key": "sk",
             "marks": [],
-            "text": "벡터는 순서 있는 숫자 묶음으로 생각할 수 있습니다. 예를 들어 어떤 상품을 "
+            "text": "In dollars, flat A is closer: only 10 dollars away. The two missing rooms count like two dollars! In hundreds of dollars, flat B wins, and this is what you would say too."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bt",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lr",
+            "_type": "link",
+            "href": "https://scikit-learn.org/stable/auto_examples/preprocessing/plot_scaling_importance.html",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sm",
+            "marks": [],
+            "text": "The computer did not make a mistake. We forgot to tell it that "
+          },
+          {
+            "_type": "span",
+            "_key": "sn",
+            "marks": ["strong"],
+            "text": "one room is more important than one dollar"
           },
           {
             "_type": "span",
             "_key": "so",
-            "marks": ["code"],
-            "text": "[가격, 무게]"
+            "marks": [],
+            "text": ". So before measuring, you bring all numbers to a similar size. This is called "
           },
           {
             "_type": "span",
             "_key": "sp",
-            "marks": [],
-            "text": "처럼 표현할 수 있습니다."
-          }
+            "marks": ["em"],
+            "text": "feature scaling"
+          },
+          { "_type": "span", "_key": "sq", "marks": [], "text": "." },
+          { "_type": "span", "_key": "ss", "marks": ["lr"], "text": "[1]" }
         ]
       },
       {
         "_type": "block",
-        "_key": "bs",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sr",
-            "marks": [],
-            "text": "이때 비교하는 두 벡터의 첫 번째 자리는 같은 의미여야 합니다. 한쪽은 가격인데 다른 쪽은 무게라면 그대로 비교한 결과를 해석하기 어렵습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bw",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "st",
-            "marks": [],
-            "text": "문서와 이미지에서도 비슷합니다. 모델이 만든 숫자 표현인 "
-          },
-          {
-            "_type": "span",
-            "_key": "su",
-            "marks": ["strong"],
-            "text": "임베딩"
-          },
-          {
-            "_type": "span",
-            "_key": "sv",
-            "marks": [],
-            "text": "을 비교한다면, 서로 비교하도록 설계된 표현인지 확인해야 합니다. 길이가 같다는 사실만으로 같은 좌표 체계를 사용한다는 뜻은 아닙니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b10",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sx",
-            "marks": [],
-            "text": "계산식을 고르기 전에 "
-          },
-          {
-            "_type": "span",
-            "_key": "sy",
-            "marks": ["strong"],
-            "text": "무엇을 어떤 숫자로 표현했는가"
-          },
-          {
-            "_type": "span",
-            "_key": "sz",
-            "marks": [],
-            "text": "부터 확인해야 하는 이유입니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b12",
+        "_key": "bv",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s11",
+            "_key": "su",
             "marks": [],
-            "text": "거리: 얼마나 떨어져 있는지 봅니다"
+            "text": "Cosine similarity: the same direction?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b14",
+        "_key": "bz",
         "style": "normal",
-        "markDefs": [],
+        "markDefs": [
+          {
+            "_key": "lx",
+            "_type": "link",
+            "href": "https://dechive.dev/knowledge/what-is-cosine-similarity",
+            "openInNewTab": true
+          }
+        ],
         "children": [
           {
             "_type": "span",
-            "_key": "s13",
+            "_key": "sw",
             "marks": [],
-            "text": "지도에서 두 지점 사이의 간격을 떠올리면 됩니다. 일반적인 거리 계산에서는 값이 작을수록 가깝습니다."
+            "text": "Here, size does not count. A short text about cats and a long book about cats point in the same direction. For texts, this is often what we want. You can read more in "
+          },
+          {
+            "_type": "span",
+            "_key": "sy",
+            "marks": ["lx"],
+            "text": "what is cosine similarity?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b18",
+        "_key": "b11",
         "style": "normal",
         "markDefs": [],
         "children": [
-          { "_type": "span", "_key": "s15", "marks": [], "text": "대표적인 " },
           {
             "_type": "span",
-            "_key": "s16",
-            "marks": ["strong"],
-            "text": "유클리드 거리"
-          },
-          {
-            "_type": "span",
-            "_key": "s17",
+            "_key": "s10",
             "marks": [],
-            "text": "는 두 점 사이의 직선거리를 구합니다. 각 좌표의 차이를 제곱해 더한 뒤 제곱근을 구하는 방식입니다.[2]"
+            "text": "But sometimes size is important. For a doctor, 1 tablet and 100 tablets point in the same direction. They are not similar at all."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1e",
+        "_key": "b13",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s12",
+            "marks": [],
+            "text": "Dot product: the same direction and strong?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b15",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s19",
+            "_key": "s14",
             "marks": [],
-            "text": "2차원 예시에서 기준점 Q가 "
+            "text": "You multiply what belongs together, and add. Two people and one film:"
+          }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t1a",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r16",
+            "cells": ["| Action", "Romance"]
           },
           {
-            "_type": "span",
-            "_key": "s1a",
-            "marks": ["code"],
-            "text": "[1, 1]"
+            "_type": "tableRow",
+            "_key": "r17",
+            "cells": ["The film has", "3", "1"]
           },
+          {
+            "_type": "tableRow",
+            "_key": "r18",
+            "cells": ["Tom likes", "2", "0"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r19",
+            "cells": ["Mia likes", "0", "2"]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1d",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
           {
             "_type": "span",
             "_key": "s1b",
             "marks": [],
-            "text": ", 후보 A가 "
+            "text": "Tom: 3×2 + 1×0 = "
           },
+          { "_type": "span", "_key": "s1c", "marks": ["strong"], "text": "6" }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1g",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
           {
             "_type": "span",
-            "_key": "s1c",
-            "marks": ["code"],
-            "text": "[1, 2]"
-          },
-          {
-            "_type": "span",
-            "_key": "s1d",
+            "_key": "s1e",
             "marks": [],
-            "text": "라고 하겠습니다. 첫 번째 좌표는 같고 두 번째 좌표만 1만큼 다르므로 거리는 1입니다."
-          }
-        ]
+            "text": "Mia: 3×0 + 1×2 = "
+          },
+          { "_type": "span", "_key": "s1f", "marks": ["strong"], "text": "2" }
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
@@ -104672,33 +104311,21 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s1f",
-            "marks": [],
-            "text": "반면 후보 B가 "
-          },
-          {
-            "_type": "span",
-            "_key": "s1g",
-            "marks": ["code"],
-            "text": "[3, 3]"
-          },
-          {
-            "_type": "span",
             "_key": "s1h",
             "marks": [],
-            "text": "이라면 두 좌표가 각각 2씩 다릅니다. 거리는 "
+            "text": "So the film is for Tom. If you are a big action fan and the film is full of action, both numbers are big, and the result is even bigger. This is why the dot product is popular for recommendations: it also shows "
           },
           {
             "_type": "span",
             "_key": "s1i",
-            "marks": ["code"],
-            "text": "√(2² + 2²)"
+            "marks": ["strong"],
+            "text": "how strong"
           },
           {
             "_type": "span",
             "_key": "s1j",
             "marks": [],
-            "text": ", 약 2.828입니다."
+            "text": " something is."
           }
         ]
       },
@@ -104712,69 +104339,61 @@
             "_type": "span",
             "_key": "s1l",
             "marks": [],
-            "text": "따라서 이 기준에서는 A가 Q에 더 가깝습니다."
+            "text": "It has a weakness: whoever has big numbers often wins, even if the direction is not perfect."
           }
         ]
       },
       {
         "_type": "block",
         "_key": "b1o",
-        "style": "normal",
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s1n",
             "marks": [],
-            "text": "모든 거리가 직선거리인 것은 아닙니다. 좌표별 차이의 절댓값을 더하는 맨해튼 거리처럼 다른 계산법도 있습니다. 어떤 차이를 얼마나 중요하게 볼 것인지에 따라 적절한 거리 정의가 달라집니다."
+            "text": "Can the three ways disagree?"
           }
         ]
       },
       {
         "_type": "block",
         "_key": "b1q",
-        "style": "h2",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s1p",
             "marks": [],
-            "text": "유사도: 무엇을 비슷하다고 볼지 정합니다"
+            "text": "Yes. Take the point (1, 1), and look for the most similar one:"
           }
         ]
       },
       {
-        "_type": "block",
-        "_key": "b1t",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+        "_type": "table",
+        "_key": "t1v",
+        "rows": [
           {
-            "_type": "span",
-            "_key": "s1r",
-            "marks": [],
-            "text": "유사도는 보통 값이 클수록 더 비슷하다고 해석하도록 정한 점수입니다. 하지만 "
+            "_type": "tableRow",
+            "_key": "r1r",
+            "cells": ["| A = (1, 2)", "B = (3, 3)", "Winner"]
           },
           {
-            "_type": "span",
-            "_key": "s1s",
-            "marks": ["strong"],
-            "text": "유사도라는 이름 하나에 단일한 공식이 정해져 있는 것은 아닙니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1v",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+            "_type": "tableRow",
+            "_key": "r1s",
+            "cells": ["Distance", "1.0", "2.8", "**A**"]
+          },
           {
-            "_type": "span",
-            "_key": "s1u",
-            "marks": [],
-            "text": "단어의 겹침을 볼 수도 있고, 벡터의 방향을 볼 수도 있습니다. 어떤 모델이 학습한 관계를 점수로 만들 수도 있습니다."
+            "_type": "tableRow",
+            "_key": "r1t",
+            "cells": ["Dot product", "3", "6", "**B**"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1u",
+            "cells": ["Cosine similarity", "0.95", "1.00", "**B**"]
           }
         ]
       },
@@ -104788,74 +104407,93 @@
             "_type": "span",
             "_key": "s1w",
             "marks": [],
-            "text": "예를 들어 두 사람이 책과 영화를 얼마나 좋아하는지 "
+            "text": "A is closer. B points in exactly the same direction. Who is right? "
           },
           {
             "_type": "span",
             "_key": "s1x",
-            "marks": ["code"],
-            "text": "[책, 영화]"
+            "marks": ["strong"],
+            "text": "Both."
           },
           {
             "_type": "span",
             "_key": "s1y",
             "marks": [],
-            "text": "라는 가상의 숫자 두 개로 표현한다고 하겠습니다."
+            "text": " They answer different questions."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b24",
+        "_key": "b21",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s20",
-            "marks": ["code"],
-            "text": "[1, 1]"
-          },
-          { "_type": "span", "_key": "s21", "marks": [], "text": "과 " },
-          {
-            "_type": "span",
-            "_key": "s22",
-            "marks": ["code"],
-            "text": "[3, 3]"
-          },
-          {
-            "_type": "span",
-            "_key": "s23",
             "marks": [],
-            "text": "은 숫자의 크기는 다르지만 두 값의 비율은 같습니다. 벡터를 원점에서 출발하는 화살표로 그리면 같은 방향을 향합니다."
+            "text": "If you make all arrows equally long first, the three ways agree on the order. Many AI programs do this."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b28",
+        "_key": "b23",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s22",
+            "marks": [],
+            "text": "Which one should I take?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b26",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s25",
-            "marks": [],
-            "text": "이런 방향의 유사성을 측정하는 대표적인 방법이 "
+            "_key": "s24",
+            "marks": ["strong"],
+            "text": "Is size important?"
           },
           {
             "_type": "span",
-            "_key": "s26",
-            "marks": ["strong"],
-            "text": "코사인 유사도"
-          },
+            "_key": "s25",
+            "marks": [],
+            "text": " Prices, ages, places on a map: take distance, and scale the numbers first."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b29",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
           {
             "_type": "span",
             "_key": "s27",
+            "marks": ["strong"],
+            "text": "Is only the kind important?"
+          },
+          {
+            "_type": "span",
+            "_key": "s28",
             "marks": [],
-            "text": "입니다. 0이 아닌 두 실수 벡터에서 길이의 영향을 나누어 제거하고 방향을 비교합니다.[3]"
+            "text": " Texts and topics: take cosine similarity."
           }
-        ]
+        ],
+        "listItem": "number",
+        "level": 1
       },
       {
         "_type": "block",
@@ -104865,37 +104503,19 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s29",
-            "marks": [],
-            "text": "코사인 유사도의 자세한 원리와 사용법은 다음 주제에서 다룹니다. 여기서는 "
-          },
-          {
-            "_type": "span",
             "_key": "s2a",
             "marks": ["strong"],
-            "text": "끝점이 가깝다는 것과 방향이 비슷하다는 것이 다르다"
+            "text": "Do you use a finished AI model?"
           },
           {
             "_type": "span",
             "_key": "s2b",
             "marks": [],
-            "text": "는 점을 먼저 기억하면 됩니다."
+            "text": " Do not choose yourself. Take the way that is written in its manual. It was trained with exactly this one."
           }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2e",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2d",
-            "marks": [],
-            "text": "내적: 같은 자리끼리 곱한 뒤 더합니다"
-          }
-        ]
+        ],
+        "listItem": "number",
+        "level": 1
       },
       {
         "_type": "block",
@@ -104905,23 +104525,30 @@
         "children": [
           {
             "_type": "span",
+            "_key": "s2d",
+            "marks": [],
+            "text": "And then the best test: take 20 examples where "
+          },
+          { "_type": "span", "_key": "s2e", "marks": ["em"], "text": "you" },
+          {
+            "_type": "span",
             "_key": "s2f",
             "marks": [],
-            "text": "내적은 계산 방법부터 보면 어렵지 않습니다. 이 글에서는 실수 좌표를 가진 벡터의 표준 내적을 설명합니다."
+            "text": " know what belongs together. Which way finds them?"
           }
         ]
       },
       {
         "_type": "block",
         "_key": "b2i",
-        "style": "normal",
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s2h",
-            "marks": ["code"],
-            "text": "[1, 1] · [1, 2] = 1×1 + 1×2 = 3"
+            "marks": [],
+            "text": "Why does an app show me strange things?"
           }
         ]
       },
@@ -104935,44 +104562,45 @@
             "_type": "span",
             "_key": "s2j",
             "marks": [],
-            "text": "같은 위치의 숫자를 곱한 다음 모두 더합니다. 결과는 벡터가 아니라 숫자 하나입니다.[4]"
+            "text": "Now you can understand it. You bought one fridge, and now you see fridges for three weeks. For the computer, a fridge is most similar to a fridge. It is right! It only compared the wrong thing. What you need after buying a fridge is not a second one."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b2o",
+        "_key": "b2m",
         "style": "normal",
         "markDefs": [],
         "children": [
-          { "_type": "span", "_key": "s2l", "marks": [], "text": "후보를 " },
           {
             "_type": "span",
-            "_key": "s2m",
-            "marks": ["code"],
-            "text": "[3, 3]"
-          },
+            "_key": "s2l",
+            "marks": [],
+            "text": "So the next time you read \"similar\" or \"matches 93%\", ask:"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2p",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
           {
             "_type": "span",
             "_key": "s2n",
-            "marks": [],
-            "text": "으로 바꾸면 다음과 같습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2q",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+            "marks": ["strong"],
+            "text": "Similar in what?"
+          },
           {
             "_type": "span",
-            "_key": "s2p",
-            "marks": ["code"],
-            "text": "[1, 1] · [3, 3] = 1×3 + 1×3 = 6"
+            "_key": "s2o",
+            "marks": [],
+            "text": " Price, colour, words, or what other people bought?"
           }
-        ]
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
@@ -104982,92 +104610,37 @@
         "children": [
           {
             "_type": "span",
+            "_key": "s2q",
+            "marks": ["strong"],
+            "text": "Similar for whom?"
+          },
+          {
+            "_type": "span",
             "_key": "s2r",
             "marks": [],
-            "text": "내적을 큰 값이 우선인 비교 점수로 사용한다면, 두 후보 중 B가 앞에 옵니다."
+            "text": " For me, or for the shop?"
           }
-        ]
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
-        "_key": "b2w",
+        "_key": "b2v",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s2t",
-            "marks": [],
-            "text": "기하학적으로 표준 내적은 두 벡터의 "
+            "marks": ["strong"],
+            "text": "And is it also true?"
           },
           {
             "_type": "span",
             "_key": "s2u",
-            "marks": ["strong"],
-            "text": "길이의 곱과 사이각의 코사인"
-          },
-          {
-            "_type": "span",
-            "_key": "s2v",
             "marks": [],
-            "text": "으로 나타낼 수 있습니다.[5] 따라서 방향만 비교하는 값은 아닙니다. 벡터의 크기도 영향을 줍니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2y",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2x",
-            "marks": [],
-            "text": "이 때문에 “내적이 더 크니 방향이 더 비슷하다”라고 바로 단정하면 안 됩니다. 방향이 같아도 길이가 달라지면 내적이 달라질 수 있습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b30",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2z",
-            "marks": [],
-            "text": "같은 데이터도 비교 기준에 따라 순위가 달라집니다"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b32",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s31",
-            "marks": [],
-            "text": "기준 Q와 두 후보를 다시 모아보겠습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b35",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          { "_type": "span", "_key": "s33", "marks": [], "text": "기준 Q: " },
-          {
-            "_type": "span",
-            "_key": "s34",
-            "marks": ["code"],
-            "text": "[1, 1]"
+            "text": " An old rule can be very similar to the new one."
           }
         ],
         "listItem": "bullet",
@@ -105075,125 +104648,193 @@
       },
       {
         "_type": "block",
-        "_key": "b38",
+        "_key": "b2x",
         "style": "normal",
         "markDefs": [],
         "children": [
-          { "_type": "span", "_key": "s36", "marks": [], "text": "후보 A: " },
           {
             "_type": "span",
-            "_key": "s37",
-            "marks": ["code"],
-            "text": "[1, 2]"
+            "_key": "s2w",
+            "marks": [],
+            "text": "93% is not a chance that something is right. It is only a number from one of these three ways."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b31",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2z",
+            "_type": "link",
+            "href": "https://dechive.dev/knowledge/what-is-feature-engineering",
+            "openInNewTab": true
           }
         ],
-        "listItem": "bullet",
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2y",
+            "marks": [],
+            "text": "Before comparing, an AI must turn things into numbers. How this works: "
+          },
+          {
+            "_type": "span",
+            "_key": "s30",
+            "marks": ["l2z"],
+            "text": "what is feature engineering?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b33",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s32",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b37",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l35",
+            "_type": "link",
+            "href": "https://scikit-learn.org/stable/auto_examples/preprocessing/plot_scaling_importance.html",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s34",
+            "marks": [],
+            "text": "scikit-learn, "
+          },
+          {
+            "_type": "span",
+            "_key": "s36",
+            "marks": ["l35"],
+            "text": "Importance of feature scaling"
+          }
+        ],
+        "listItem": "number",
         "level": 1
       },
       {
         "_type": "block",
         "_key": "b3b",
         "style": "normal",
-        "markDefs": [],
+        "markDefs": [
+          {
+            "_key": "l39",
+            "_type": "link",
+            "href": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.distance.euclidean.html",
+            "openInNewTab": true
+          }
+        ],
         "children": [
-          { "_type": "span", "_key": "s39", "marks": [], "text": "후보 B: " },
+          { "_type": "span", "_key": "s38", "marks": [], "text": "SciPy, " },
           {
             "_type": "span",
             "_key": "s3a",
-            "marks": ["code"],
-            "text": "[3, 3]"
+            "marks": ["l39"],
+            "text": "Euclidean distance"
           }
         ],
-        "listItem": "bullet",
+        "listItem": "number",
         "level": 1
       },
       {
         "_type": "block",
         "_key": "b3f",
         "style": "normal",
-        "markDefs": [],
+        "markDefs": [
+          {
+            "_key": "l3d",
+            "_type": "link",
+            "href": "https://openstax.org/books/calculus-volume-3/pages/2-3-the-dot-product",
+            "openInNewTab": true
+          }
+        ],
         "children": [
-          {
-            "_type": "span",
-            "_key": "s3c",
-            "marks": [],
-            "text": "이 값은 원리를 설명하기 위한 "
-          },
-          {
-            "_type": "span",
-            "_key": "s3d",
-            "marks": ["strong"],
-            "text": "DECHIVE의 가상 예시"
-          },
+          { "_type": "span", "_key": "s3c", "marks": [], "text": "OpenStax, " },
           {
             "_type": "span",
             "_key": "s3e",
-            "marks": [],
-            "text": "입니다. 특정 문서나 상품의 실제 임베딩이 아닙니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3h",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3g",
-            "marks": [],
-            "text": "유클리드 거리 — 작을수록 가까움: Q와 A 1.000 · Q와 B 2.828 · 이 기준에서 우선하는 후보 A"
+            "marks": ["l3d"],
+            "text": "The dot product"
           }
         ],
-        "listItem": "bullet",
+        "listItem": "number",
         "level": 1
       },
       {
         "_type": "block",
         "_key": "b3j",
         "style": "normal",
-        "markDefs": [],
+        "markDefs": [
+          {
+            "_key": "l3h",
+            "_type": "link",
+            "href": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.pairwise.cosine_similarity.html",
+            "openInNewTab": true
+          }
+        ],
         "children": [
+          {
+            "_type": "span",
+            "_key": "s3g",
+            "marks": [],
+            "text": "scikit-learn, "
+          },
           {
             "_type": "span",
             "_key": "s3i",
-            "marks": [],
-            "text": "내적 — 큰 점수를 우선한다고 정할 때: Q와 A 3 · Q와 B 6 · 이 기준에서 우선하는 후보 B"
+            "marks": ["l3h"],
+            "text": "cosine_similarity"
           }
         ],
-        "listItem": "bullet",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b3l",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3k",
-            "marks": [],
-            "text": "코사인 유사도 — 클수록 방향이 비슷함: Q와 A 0.949 · Q와 B 1.000 · 이 기준에서 우선하는 후보 B"
-          }
-        ],
-        "listItem": "bullet",
+        "listItem": "number",
         "level": 1
       },
       {
         "_type": "block",
         "_key": "b3n",
         "style": "normal",
-        "markDefs": [],
+        "markDefs": [
+          {
+            "_key": "l3l",
+            "_type": "link",
+            "href": "https://www.sbert.net/docs/sentence_transformer/usage/semantic_textual_similarity.html",
+            "openInNewTab": true
+          }
+        ],
         "children": [
           {
             "_type": "span",
+            "_key": "s3k",
+            "marks": [],
+            "text": "Sentence Transformers, "
+          },
+          {
+            "_type": "span",
             "_key": "s3m",
-            "marks": ["em"],
-            "text": "소수는 셋째 자리까지 반올림한 값입니다."
+            "marks": ["l3l"],
+            "text": "Semantic textual similarity"
           }
-        ]
+        ],
+        "listItem": "number",
+        "level": 1
       },
       {
         "_type": "block",
@@ -105205,866 +104846,9 @@
             "_type": "span",
             "_key": "s3o",
             "marks": [],
-            "text": "A는 Q의 끝점에 더 가깝습니다. B는 Q와 정확히 같은 방향이고, 길이는 더 깁니다."
+            "text": "All sources were checked on December 22, 2026. The flats, the film and the two people are invented. Dechive did the calculations itself."
           }
         ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3s",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3q",
-            "marks": [],
-            "text": "두 결과가 다르다고 어느 한쪽의 계산이 틀린 것은 아닙니다. "
-          },
-          {
-            "_type": "span",
-            "_key": "s3r",
-            "marks": ["strong"],
-            "text": "서로 다른 성질을 비교했기 때문에 순위가 달라진 것입니다."
-          }
-        ]
-      },
-      {
-        "_type": "bodyImage",
-        "_key": "i3t",
-        "alt": "기준 벡터 Q가 1,1이고 후보 A가 1,2, 후보 B가 3,3일 때의 좌표와 유클리드 거리·내적·코사인 유사도 결과를 비교하는 도식",
-        "caption": "Q에 더 가까운 후보는 A이지만, 내적과 코사인 유사도가 더 큰 후보는 B입니다. DECHIVE의 가상 2차원 벡터 예시이며 소수는 셋째 자리까지 반올림했습니다. · DECHIVE",
-        "asset": {
-          "_id": "2943cad7418b821f11c8945b1a1a816136d495a4-1672x941",
-          "url": "/media/2943cad7418b821f11c8945b1a1a816136d495a4-1672x941",
-          "metadata": {
-            "dimensions": {
-              "width": 1672,
-              "height": 941,
-              "aspectRatio": 1.7768331562167907
-            }
-          }
-        }
-      },
-      {
-        "_type": "block",
-        "_key": "b3v",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3u",
-            "marks": [],
-            "text": "벡터의 길이를 맞추면 관계가 달라집니다"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3z",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3w",
-            "marks": [],
-            "text": "0이 아닌 벡터를 자기 길이로 나누어 길이를 1로 만드는 작업을 "
-          },
-          {
-            "_type": "span",
-            "_key": "s3x",
-            "marks": ["strong"],
-            "text": "L2 정규화"
-          },
-          {
-            "_type": "span",
-            "_key": "s3y",
-            "marks": [],
-            "text": "라고 합니다. 방향은 유지하면서 길이를 맞추는 것입니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b41",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s40",
-            "marks": [],
-            "text": "두 벡터를 모두 이렇게 정규화하면 표준 내적과 코사인 유사도가 같아집니다.[3]"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b43",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s42",
-            "marks": [],
-            "text": "또한 단위 길이인 두 벡터 사이에서는 다음 관계가 성립합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b45",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s44",
-            "marks": ["code"],
-            "text": "유클리드 거리의 제곱 = 2 − 2 × 코사인 유사도"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b49",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          { "_type": "span", "_key": "s46", "marks": [], "text": "따라서 " },
-          {
-            "_type": "span",
-            "_key": "s47",
-            "marks": ["strong"],
-            "text": "두 벡터 모두 길이가 1인 조건"
-          },
-          {
-            "_type": "span",
-            "_key": "s48",
-            "marks": [],
-            "text": "에서는 코사인 유사도가 클수록 유클리드 거리가 작아집니다. 이 관계는 앞서 설명한 정의에서 얻을 수 있는 수학적 결과입니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4b",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4a",
-            "marks": [],
-            "text": "반대로 벡터의 길이를 그대로 둔 상황에서, 거리·내적·코사인 유사도가 언제나 같은 순위를 만든다고 생각하면 안 됩니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4d",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4c",
-            "marks": [],
-            "text": "정규화가 무조건 더 좋은 것도 아닙니다. 벡터의 크기에 필요한 정보가 담겨 있다면 이를 제거할지 판단해야 합니다. 사용하는 모델과 비교 방식이 기대하는 조건을 따라야 합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4f",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4e",
-            "marks": [],
-            "text": "숫자의 단위도 결과에 영향을 줍니다"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4h",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4g",
-            "marks": [],
-            "text": "가격과 평점을 한 벡터에 넣는다고 생각해 보겠습니다. 가격은 수만 단위인데 평점은 1~5 사이일 수 있습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4j",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4i",
-            "marks": [],
-            "text": "이런 값을 그대로 거리 계산에 넣으면, 가격의 숫자 차이가 평점의 차이보다 훨씬 크게 작용할 수 있습니다. 원을 천 원 단위로 바꾸는 것만으로도 두 특징이 계산에 기여하는 비율이 달라집니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4l",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4k",
-            "marks": [],
-            "text": "scikit-learn의 공식 예제도 특징별 숫자 범위가 다르면 거리 기반 이웃 관계가 달라질 수 있음을 보여줍니다.[6]"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4n",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4m",
-            "marks": [],
-            "text": "따라서 특징별 스케일 조정이나 가중치가 필요할 수 있습니다. 다만 모든 값을 똑같이 맞추는 것이 정답은 아닙니다. 무엇을 더 중요하게 비교할 것인지에 맞춰 결정해야 합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4t",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          { "_type": "span", "_key": "s4o", "marks": [], "text": "여기서 " },
-          {
-            "_type": "span",
-            "_key": "s4p",
-            "marks": ["strong"],
-            "text": "특징별 스케일 조정"
-          },
-          { "_type": "span", "_key": "s4q", "marks": [], "text": "과 " },
-          {
-            "_type": "span",
-            "_key": "s4r",
-            "marks": ["strong"],
-            "text": "벡터 전체의 길이를 1로 맞추는 L2 정규화"
-          },
-          {
-            "_type": "span",
-            "_key": "s4s",
-            "marks": [],
-            "text": "는 구분해야 합니다. 전자는 각 좌표의 척도를, 후자는 한 벡터의 길이를 다루는 서로 다른 작업입니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4v",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4u",
-            "marks": [],
-            "text": "높은 유사도가 사실의 일치까지 보장할까요?"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4x",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4w",
-            "marks": [],
-            "text": "그렇지 않습니다. 비교 점수는 정한 표현과 계산법에서의 관계를 나타냅니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4z",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4y",
-            "marks": [],
-            "text": "예를 들어 환불 규정을 찾았는데, 현재 규정과 과거 규정 모두 질문과 비슷한 주제를 다룰 수 있습니다. 주제가 가깝다는 이유만으로 어느 규정이 지금 적용되는지까지 결정할 수는 없습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b51",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s50",
-            "marks": [],
-            "text": "따라서 검색 결과의 유사도가 높아도 날짜와 적용 대상, 예외 조건을 원문에서 확인해야 합니다. 서로 반대되는 문장도 주제와 단어가 겹칠 수 있으므로, 내용이 같은 주장인지도 별도로 봐야 합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b55",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          { "_type": "span", "_key": "s52", "marks": [], "text": "또한 " },
-          {
-            "_type": "span",
-            "_key": "s53",
-            "marks": ["strong"],
-            "text": "유사도 0.9가 ‘90% 확률로 정답’이라는 뜻은 아닙니다."
-          },
-          {
-            "_type": "span",
-            "_key": "s54",
-            "marks": [],
-            "text": " 그 값이 확률로 해석되도록 별도의 근거가 마련되어 있지 않다면, 비교 점수를 정답 확률로 읽으면 안 됩니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b57",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s56",
-            "marks": [],
-            "text": "점수를 볼 때 무엇을 확인하면 될까요?"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b5a",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s58",
-            "marks": ["strong"],
-            "text": "무엇을 비교했나요?"
-          },
-          {
-            "_type": "span",
-            "_key": "s59",
-            "marks": [],
-            "text": " 원래 특징값인지, 학습된 임베딩인지 확인합니다."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b5d",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s5b",
-            "marks": ["strong"],
-            "text": "어떤 계산을 사용했나요?"
-          },
-          {
-            "_type": "span",
-            "_key": "s5c",
-            "marks": [],
-            "text": " 거리인지 내적인지, 특정 유사도인지 봅니다."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b5g",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s5e",
-            "marks": ["strong"],
-            "text": "어느 방향이 좋은가요?"
-          },
-          {
-            "_type": "span",
-            "_key": "s5f",
-            "marks": [],
-            "text": " 값이 작아야 가까운지, 커야 우선하는지 확인합니다."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b5j",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s5h",
-            "marks": ["strong"],
-            "text": "어떤 전처리를 했나요?"
-          },
-          {
-            "_type": "span",
-            "_key": "s5i",
-            "marks": [],
-            "text": " 축의 순서, 특징 단위, 스케일 조정, 벡터 정규화 여부를 확인합니다."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b5m",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s5k",
-            "marks": ["strong"],
-            "text": "점수가 무엇을 보장하나요?"
-          },
-          {
-            "_type": "span",
-            "_key": "s5l",
-            "marks": [],
-            "text": " 검색 후보의 관련성인지, 사실의 일치인지, 확률인지 구분합니다."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b5o",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s5n",
-            "marks": [],
-            "text": "계산식을 전부 외우지 않아도 이 질문을 할 수 있습니다. ‘유사도가 높다’는 설명을 구체적인 조건으로 바꾸는 방법입니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b5q",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          { "_type": "span", "_key": "s5p", "marks": [], "text": "흔한 오해" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b5t",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s5r",
-            "marks": ["strong"],
-            "text": "“거리와 유사도는 이름만 다른 같은 값이다.”"
-          },
-          {
-            "_type": "span",
-            "_key": "s5s",
-            "marks": [],
-            "text": " 서로 관련지어 정의할 수 있지만, 사용한 공식과 전처리에 따라 다른 순위를 만들 수 있습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b5w",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s5u",
-            "marks": ["strong"],
-            "text": "“내적은 방향만 비교한다.”"
-          },
-          {
-            "_type": "span",
-            "_key": "s5v",
-            "marks": [],
-            "text": " 표준 내적에는 두 벡터의 길이도 영향을 줍니다. 두 벡터 모두 단위 길이로 맞춘 조건에서는 코사인 유사도와 같아집니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b5z",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s5x",
-            "marks": ["strong"],
-            "text": "“유사도는 항상 0부터 1 사이다.”"
-          },
-          {
-            "_type": "span",
-            "_key": "s5y",
-            "marks": [],
-            "text": " 계산법에 따라 범위가 다릅니다. 표준 내적은 1보다 클 수 있고 음수도 나올 수 있습니다. 0이 아닌 실수 벡터의 코사인 유사도는 -1부터 1 사이입니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b62",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s60",
-            "marks": ["strong"],
-            "text": "“내적이 0이면 현실에서도 아무 관련이 없다.”"
-          },
-          {
-            "_type": "span",
-            "_key": "s61",
-            "marks": [],
-            "text": " 두 벡터가 모두 0이 아닐 때 표준 내적이 0이면 수학적으로 직교한다는 뜻입니다. 현실의 관계가 없다는 결론은 표현 방식과 맥락을 따로 살펴야 합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b65",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s63",
-            "marks": ["strong"],
-            "text": "“가장 비슷하게 검색된 문서가 곧 정답이다.”"
-          },
-          {
-            "_type": "span",
-            "_key": "s64",
-            "marks": [],
-            "text": " 정한 기준에서 우선순위가 높다는 뜻입니다. 적용 조건과 사실 여부는 원문으로 확인해야 합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b67",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s66",
-            "marks": [],
-            "text": "그래서 무엇을 기억해야 할까요?"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b69",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s68",
-            "marks": [],
-            "text": "AI가 비슷한 것을 찾는다는 말에는 비교 기준이 숨어 있습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b6b",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s6a",
-            "marks": [],
-            "text": "거리는 떨어진 정도를 측정합니다. 유사도는 정한 관점에서의 비슷함을 점수로 나타냅니다. 내적은 대응하는 숫자를 곱해 더하는 계산으로, 유사도와 모델 계산에 활용될 수 있습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b6d",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s6c",
-            "marks": [],
-            "text": "같은 벡터도 무엇을 측정하느냐에 따라 순위가 달라집니다. 데이터의 표현, 단위, 정규화 조건도 결과에 영향을 줍니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b6f",
-        "style": "blockquote",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s6e",
-            "marks": ["strong"],
-            "text": "‘얼마나 비슷한가?’를 보기 전에, ‘무엇을 기준으로 비슷하다고 계산했는가?’를 확인하세요."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b6h",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s6g",
-            "marks": [],
-            "text": "그 기준을 알아야 높은 점수를 어디까지 믿을 수 있는지 판단할 수 있습니다. 숫자로 비교한 결과를 실제 의미와 연결하는 일은 계산이 끝난 뒤에도 남아 있습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b6j",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          { "_type": "span", "_key": "s6i", "marks": [], "text": "확인한 자료" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b6n",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l6k",
-            "_type": "link",
-            "href": "https://scikit-learn.org/stable/modules/metrics.html",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s6l",
-            "marks": ["l6k"],
-            "text": "scikit-learn — Pairwise metrics, Affinities and Kernels"
-          },
-          {
-            "_type": "span",
-            "_key": "s6m",
-            "marks": [],
-            "text": ": 거리와 유사도 관련 비교 방식, 내적과 정규화 관계 확인."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b6r",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l6o",
-            "_type": "link",
-            "href": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.distance.euclidean.html",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s6p",
-            "marks": ["l6o"],
-            "text": "SciPy — scipy.spatial.distance.euclidean"
-          },
-          {
-            "_type": "span",
-            "_key": "s6q",
-            "marks": [],
-            "text": ": 유클리드 거리 정의 확인."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b6v",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l6s",
-            "_type": "link",
-            "href": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.pairwise.cosine_similarity.html",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s6t",
-            "marks": ["l6s"],
-            "text": "scikit-learn — cosine_similarity"
-          },
-          {
-            "_type": "span",
-            "_key": "s6u",
-            "marks": [],
-            "text": ": 정규화된 내적으로 계산하는 코사인 유사도 확인."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b6z",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l6w",
-            "_type": "link",
-            "href": "https://numpy.org/doc/stable/reference/generated/numpy.dot.html",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s6x",
-            "marks": ["l6w"],
-            "text": "NumPy — numpy.dot"
-          },
-          {
-            "_type": "span",
-            "_key": "s6y",
-            "marks": [],
-            "text": ": 실수 1차원 배열의 내적 연산 확인."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b73",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l70",
-            "_type": "link",
-            "href": "https://openstax.org/books/calculus-volume-3/pages/2-3-the-dot-product",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s71",
-            "marks": ["l70"],
-            "text": "OpenStax — Calculus Volume 3, The Dot Product"
-          },
-          {
-            "_type": "span",
-            "_key": "s72",
-            "marks": [],
-            "text": ": 표준 내적의 좌표 계산과 길이·사이각 관계 확인."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b77",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l74",
-            "_type": "link",
-            "href": "https://scikit-learn.org/stable/auto_examples/preprocessing/plot_scaling_importance.html",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s75",
-            "marks": ["l74"],
-            "text": "scikit-learn — Importance of Feature Scaling"
-          },
-          {
-            "_type": "span",
-            "_key": "s76",
-            "marks": [],
-            "text": ": 특징의 숫자 범위가 거리 기반 비교에 미치는 영향 확인."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
       }
     ]
   },
