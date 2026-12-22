@@ -26146,31 +26146,31 @@
   },
   {
     "_id": "knowledge-what-is-on-device-ai",
-    "title": "온디바이스 AI란 무엇일까 — 클라우드 AI와 무엇이 다를까",
-    "summary": "온디바이스 AI는 모델의 추론을 내 스마트폰·PC 같은 기기에서 수행하는 방식입니다. 클라우드 AI와의 차이, 기대할 수 있는 이점과 한계, 서비스 설명을 확인하는 질문을 차근차근 살펴봅니다.",
+    "title": "What is on-device AI — and is it more private than the cloud?",
+    "summary": "On-device AI runs on your own phone or computer instead of a company's server. Learn how it differs from cloud AI, whether it works offline, what it means for your privacy, and how to check what an app really does.",
     "slug": "what-is-on-device-ai",
     "publishedAt": "2026-12-12T09:20:04.737Z",
-    "updatedAt": "2026-12-12T09:20:04Z",
+    "updatedAt": "2026-12-22T00:00:00Z",
     "category": "Infrastructure",
     "categorySlug": "infrastructure",
     "layer": "topics",
     "tags": ["on-device"],
     "keywords": [
-      "온디바이스 AI",
-      "클라우드 AI",
-      "AI 추론",
-      "로컬 처리",
-      "하이브리드 AI",
-      "개인정보",
-      "오프라인 AI"
+      "on-device AI",
+      "cloud AI",
+      "AI inference",
+      "local processing",
+      "hybrid AI",
+      "privacy",
+      "offline AI"
     ],
     "thumbnail": {
       "_type": "image",
-      "alt": "어두운 남색 서재의 오른쪽 책상 위에서 황동 조명과 함께 놓인 화면이 비어 있는 스마트폰",
-      "caption": "AI의 차이는 화면이 아니라, 입력을 어느 곳에서 계산하는지에서 시작합니다. · DECHIVE",
+      "alt": "A smartphone with a blank screen on a stand, beside a brass lamp and a magnifying glass in a dark navy study",
+      "caption": "The question is where the AI does its work. · DECHIVE",
       "asset": {
-        "_id": "d9d8c9de4ff381c02b1f339ef2ff4736b2846744-1672x941",
-        "url": "/media/d9d8c9de4ff381c02b1f339ef2ff4736b2846744-1672x941",
+        "_id": "8a8dc0f3924e6b90836daa8af45a7891b570665f-1672x941",
+        "url": "/media/8a8dc0f3924e6b90836daa8af45a7891b570665f-1672x941",
         "metadata": {
           "dimensions": {
             "width": 1672,
@@ -26180,126 +26180,151 @@
         }
       }
     },
-    "bodyText": "온디바이스 AI(on-device AI)는 AI 모델이 새 입력을 해석하거나 결과를 만드는 추론(inference)을 사용자의 기기 안에서 수행하는 방식입니다. 스마트폰에서 사진 속 글자를 읽거나, 노트북에서 문장을 요약하거나, 이어폰에서 음성을 자막으로 바꿀 때 그 계산이 기기 안의 모델에서 끝난다면 온디바이스 AI라고 볼 수 있습니다.[1]\n\n여기서 핵심은 AI의 종류가 아니라 계산하는 위치입니다. 같은 요약 기능도 기기 안에서 실행될 수 있고, 입력을 인터넷으로 보내 데이터센터의 모델이 실행할 수도 있습니다. 후자는 보통 클라우드 AI라고 부릅니다. 어떤 기능이 온디바이스인지 알려면 “이 앱에 AI가 있나?”보다 “내 입력과 모델의 추론은 어디에서 일어나나?”를 물어야 합니다.\n\n먼저 구분할 것: 학습과 추론\n\nAI 모델을 만드는 과정과 사용하는 과정은 다릅니다. 학습은 많은 데이터로 모델의 매개변수를 조정하는 과정이고, 추론은 준비된 모델에 새 입력을 넣어 분류·추천·요약·생성 결과를 얻는 과정입니다. 일상에서 말하는 온디바이스 AI는 대체로 후자, 즉 배포된 모델의 추론 위치를 가리킵니다.[2]\n\n따라서 온디바이스 AI가 곧 “기기에서 학습하는 AI”라는 뜻은 아닙니다. 일부 시스템은 기기에서 개인 데이터로 미세 조정할 수도 있지만, 모델 학습 전체는 여전히 서버나 데이터센터에서 이뤄질 수 있습니다. 반대로 기기에 모델 파일이 있더라도 실제 요청을 서버로 보내면 그 기능의 주된 추론은 클라우드일 수 있습니다.\n\n같은 입력, 다른 경로\n\n사진 한 장을 설명해 달라고 요청한다고 가정해 보겠습니다. 온디바이스 방식에서는 사진이 기기에 있는 모델로 들어가고, 그 모델이 결과를 만듭니다. 클라우드 방식에서는 사진이나 그로부터 만든 데이터가 네트워크를 거쳐 서버의 모델로 전달되고 결과가 돌아옵니다. Android 개발자 문서도 온디바이스 모델과 클라우드 모델을 ‘오프라인에서 가능한가, 서버와 상호작용해야 하는가’라는 모델 위치로 구분합니다.[3]\n\n이 구분은 결과의 좋고 나쁨을 가르는 서열이 아닙니다. 작고 빠른 로컬 모델이 알맞은 일이 있고, 더 큰 모델이나 최신 외부 정보가 필요한 서버 처리가 알맞은 일도 있습니다. 실제 제품은 두 방식을 함께 쓰기도 합니다.\n\n온디바이스에서 기대할 수 있는 점\n\n입력이 기기 안에서 처리되면, 그 추론 요청 자체를 외부 서버로 보내지 않아도 될 수 있습니다. 그래서 네트워크 왕복 시간이 줄고, 필요한 모델과 기능이 이미 기기에 있다면 연결이 불안정하거나 없는 상황에서도 작동할 수 있습니다. Apple은 기기에서만 모델을 실행하면 네트워크 연결이 필요 없어지고, 데이터가 기기에 남으며 앱의 반응성을 높이는 데 도움이 된다고 설명합니다.[4]\n\n짧은 음성 받아쓰기, 사진 속 문구 읽기, 키보드 다음 단어 제안처럼 즉시 반응해야 하거나 민감한 입력을 다루는 기능은 이 장점과 잘 맞을 수 있습니다. 기기 안에서 CPU·GPU·NPU 같은 연산 장치를 활용하도록 모델을 최적화하는 이유도 여기에 있습니다.[5]\n\n클라우드가 여전히 유용한 점\n\n클라우드는 기기마다 모델 파일과 연산 부담을 모두 떠안지 않아도 되므로, 더 큰 모델이나 복잡한 작업을 비교적 일관된 환경에서 제공하기 좋습니다. 서버의 검색 색인, 사내 데이터, 최신 정보처럼 기기 밖의 자원을 함께 써야 하는 기능에도 자연스럽습니다.\n\n그 대신 사용 경험은 연결 상태, 서버의 혼잡도, 전송 시간에 영향을 받습니다. 입력이 서버로 갈 수 있으므로 서비스 운영자는 어떤 데이터가 전송·보관되는지 분명히 설명해야 합니다. ‘클라우드’라고 해서 언제나 느리거나 ‘온디바이스’라고 해서 언제나 빠르다는 뜻은 아닙니다. 입력 크기, 모델 크기, 기기 성능, 네트워크 품질을 함께 봐야 합니다.\n\n흔한 오해 네 가지\n\n하이브리드 AI는 어떻게 동작할까?\n\n하이브리드 방식은 ‘둘 다 쓴다’는 말만으로 충분하지 않습니다. 예를 들어 짧은 문장 다듬기는 기기에서 처리하고, 기기에 모델이 없거나 복잡한 요청은 사용자에게 알린 뒤 서버 모델로 넘길 수 있습니다. 혹은 입력의 일부만 로컬에서 전처리하고, 필요한 부분만 서버 요청에 포함할 수도 있습니다.\n\n이때 중요한 것은 전환 기준입니다. 네트워크가 끊기면 결과가 어떻게 달라지는지, 지원되지 않는 기기에서는 무엇이 실행되는지, 서버로 전환될 때 어떤 데이터가 나가는지 사용자가 알 수 있어야 합니다. Android 문서도 기기가 온디바이스 모델을 지원하지 않을 때 클라우드를 대체 경로로 쓰는 하이브리드 추론을 안내합니다.[6]\n\n최근 사례는 개념을 어떻게 보여 줄까?\n\n2026년 12월 카카오는 텍스트·이미지·음성을 함께 이해하는 Kanana-2-o-1.3b를 온디바이스 옴니모달 모델로 공개했습니다. 공식 발표에 따르면 이 모델은 스마트폰 등에서도 활용할 수 있는 1.3B 규모의 경량 모델이며, 기기 내 추론에서는 사진이나 음성 데이터를 외부 서버로 보내지 않고 처리할 수 있습니다.[7]\n\n이 사례에서 오래 남는 개념은 모델 이름이나 벤치마크 수치가 아닙니다. 사진을 보여 주고 음성으로 질문하는 것처럼 입력 형식이 여러 개여도, 그 입력을 기기 안에서 해석하고 응답을 만드는 추론 경로를 만들 수 있다는 점입니다. 다만 실제 앱에 적용할 때는 지원 기기, 모델 다운로드 여부, 오프라인에서 가능한 기능의 범위를 따로 확인해야 합니다.\n\n서비스 설명을 읽을 때 확인할 질문\n\n‘온디바이스 AI’라는 표현만으로 데이터 경로 전체를 알 수는 없습니다. 다음 질문을 제품 설명, 개인정보 처리방침, 네트워크 권한 안내에서 확인하면 실제 동작을 더 잘 판단할 수 있습니다.\n\n이 기능의 입력과 결과 생성은 모두 기기에서 이뤄지는가, 아니면 일부 요청이 서버로 가는가?\n\n인터넷이 끊겼을 때 어떤 기능이 그대로 작동하고, 어떤 기능이 멈추는가?\n\n모델은 처음부터 기기에 있나, 별도로 내려받나? 업데이트는 어떻게 이뤄지나?\n\n지원 기기·운영체제·저장 공간·메모리 조건은 무엇인가?\n\n오류 분석, 품질 개선, 백업을 위해 전송하거나 보관하는 데이터는 무엇인가?\n\n온디바이스 AI는 AI를 작게 만드는 유행어가 아니라 추론의 장소를 기기로 옮기는 설계 선택입니다. 그 선택은 개인정보 경로, 오프라인 동작, 응답 시간에 이점을 줄 수 있지만 기기 성능과 모델 규모라는 제약도 함께 가져옵니다. 기능의 이름보다 실제 데이터 경로와 전환 조건을 확인할 때, 클라우드 AI와의 차이를 가장 정확하게 이해할 수 있습니다.\n\n확인한 자료\n\nAndroid Developers, Gemini Nano\n\nGoogle for Developers, Machine Learning Glossary\n\nAndroid Developers, Find the right AI/ML solution for your feature\n\nApple Developer, Core ML\n\nGoogle AI Edge\n\nAndroid Developers, Gemini Nano\n\n카카오, 온디바이스 옴니모달 AI 모델 오픈소스 공개 오해 더 정확한 설명 온디바이스면 인터넷을 절대 쓰지 않는다 추론은 로컬일 수 있지만 모델 내려받기, 업데이트, 계정 동기화, 다른 기능은 네트워크를 쓸 수 있습니다. 온디바이스면 개인정보 문제가 자동으로 해결된다 입력을 어디까지 로컬에서 처리하는지, 로그·분석·백업으로 무엇을 보내는지는 서비스마다 따로 확인해야 합니다. 온디바이스면 성능이 낮다 기기 성능과 모델 최적화에 달렸습니다. 다만 기기 메모리·전력·발열·지원 기종이 제약이 됩니다. 온디바이스와 클라우드 중 하나만 골라야 한다 로컬에서 먼저 처리하고, 지원되지 않는 기기나 더 복잡한 요청만 서버로 넘기는 하이브리드 방식도 있습니다.",
+    "bodyText": "On-device AI is AI that does its work on your own phone, computer or earbuds instead of on a company's server. Your photo, voice or text goes into a model stored on the device, and the result is made there.\n\nIt can be more private, because that request does not need to leave the device. But the label alone does not prove that nothing is sent.\n\nHow is on-device AI different from cloud AI?\n\nThe difference is where the AI runs, not what it can do.\n\nNeither is always better. A small model on a phone can be ideal for reading text in a photo. A long research task may need a server.\n\nDoes on-device AI learn from my data?\n\nNot necessarily. Training builds a model from large amounts of data. Inference is using the finished model to answer a new request.[1]\n\n\"On-device\" usually refers to inference. The model was normally trained elsewhere, then placed on your device.\n\nDoes on-device AI work offline?\n\nOften, yes. Google says that its Gemini Nano model lets Android apps offer AI features without a network connection and without sending data to the cloud.[2]\n\nThere are two conditions. The model must already be on the device, and the feature must not need anything from the internet. Downloads, updates and account syncing still use a connection.\n\nIs on-device AI private?\n\nIt removes one risk: the request itself does not have to travel to a server. That helps with sensitive photos, voice recordings and messages.\n\nIt does not answer every privacy question. An app can still send usage logs, error reports or backups. Read what the app says about those separately.\n\nWhat is hybrid AI?\n\nHybrid AI uses the device for some requests and the cloud for others. Many real products work this way.\n\nApple says that many Apple Intelligence models run entirely on the device. When a request needs more power, it may go to Apple's servers, called Private Cloud Compute.[3]\n\nGoogle gives Android developers a way to use a cloud model when Gemini Nano is not available on a phone.[2]\n\nSo one app can be on-device for you and cloud-based for a friend with an older phone.\n\nWhat can small on-device models do now?\n\nMore than text. In December 2026, the Korean company Kakao released Kanana-2-o-1.3b, an open model that understands text, images and speech together. Kakao says that it is light enough for smartphones, and that photos and voice can be processed without going to an outside server.[4]\n\nThat is the maker's description. How well a model like this works depends on the phone and the app.\n\nHow can you check what an app really does?\n\nTry flight mode. If the feature still works, the AI step can run on the device.\n\nLook for exceptions. Does the app say when a request goes to a server?\n\nCheck the requirements. Which phones, how much storage, and is there a download?\n\nRead the privacy page. What is sent for errors, improvements or backup?\n\nFlight mode is a useful clue, not full proof. An app may work offline and still send data later, when you reconnect.\n\nSources checked\n\nGoogle, Machine Learning Glossary: inference\n\nAndroid Developers, Gemini Nano\n\nApple, Apple Intelligence & Privacy\n\nKakao, Press release on Kanana-2-o-1.3b (December 11, 2026, in Korean)\n\nAll sources were checked on December 22, 2026. | On-device AI Cloud AI Where it runs On your device On a server Internet Not needed for the AI step itself Needed Size of the model Limited by the device Can be much larger Good for Quick, private or offline tasks Complex tasks and fresh information Main limits Memory, battery and supported devices Connection and data handling",
     "body": [
       {
         "_type": "block",
-        "_key": "b5",
+        "_key": "b3",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l3",
-            "_type": "link",
-            "href": "https://developer.android.com/ai/gemini-nano",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s0",
             "marks": [],
-            "text": "온디바이스 AI(on-device AI)는 "
+            "text": "On-device AI is "
           },
           {
             "_type": "span",
             "_key": "s1",
             "marks": ["strong"],
-            "text": "AI 모델이 새 입력을 해석하거나 결과를 만드는 추론(inference)을 사용자의 기기 안에서 수행하는 방식"
+            "text": "AI that does its work on your own phone, computer or earbuds instead of on a company's server"
           },
           {
             "_type": "span",
             "_key": "s2",
             "marks": [],
-            "text": "입니다. 스마트폰에서 사진 속 글자를 읽거나, 노트북에서 문장을 요약하거나, 이어폰에서 음성을 자막으로 바꿀 때 그 계산이 기기 안의 모델에서 끝난다면 온디바이스 AI라고 볼 수 있습니다."
-          },
-          { "_type": "span", "_key": "s4", "marks": ["l3"], "text": "[1]" }
+            "text": ". Your photo, voice or text goes into a model stored on the device, and the result is made there."
+          }
         ]
       },
       {
         "_type": "block",
-        "_key": "b9",
+        "_key": "b5",
         "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4",
+            "marks": [],
+            "text": "It can be more private, because that request does not need to leave the device. But the label alone does not prove that nothing is sent."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7",
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s6",
             "marks": [],
-            "text": "여기서 핵심은 AI의 종류가 아니라 "
-          },
-          {
-            "_type": "span",
-            "_key": "s7",
-            "marks": ["strong"],
-            "text": "계산하는 위치"
-          },
-          {
-            "_type": "span",
-            "_key": "s8",
-            "marks": [],
-            "text": "입니다. 같은 요약 기능도 기기 안에서 실행될 수 있고, 입력을 인터넷으로 보내 데이터센터의 모델이 실행할 수도 있습니다. 후자는 보통 클라우드 AI라고 부릅니다. 어떤 기능이 온디바이스인지 알려면 “이 앱에 AI가 있나?”보다 “내 입력과 모델의 추론은 어디에서 일어나나?”를 물어야 합니다."
+            "text": "How is on-device AI different from cloud AI?"
           }
         ]
       },
       {
         "_type": "block",
         "_key": "bb",
-        "style": "h2",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
+            "_key": "s8",
+            "marks": [],
+            "text": "The difference is "
+          },
+          {
+            "_type": "span",
+            "_key": "s9",
+            "marks": ["strong"],
+            "text": "where the AI runs"
+          },
+          {
+            "_type": "span",
             "_key": "sa",
             "marks": [],
-            "text": "먼저 구분할 것: 학습과 추론"
+            "text": ", not what it can do."
           }
         ]
       },
       {
-        "_type": "block",
-        "_key": "bj",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "lh",
-            "_type": "link",
-            "href": "https://developers.google.com/machine-learning/glossary#inference",
-            "openInNewTab": true
+        "_type": "bodyImage",
+        "_key": "ic",
+        "alt": "Diagram: with on-device AI, your input goes to an AI on your phone and the data can stay there; with cloud AI, your input goes over the internet to an AI on a server",
+        "caption": "The same request can take two different paths. · DECHIVE",
+        "asset": {
+          "_id": "24ab2046c01c1bef661da12587603b0fc6103ee0-1672x941",
+          "url": "/media/24ab2046c01c1bef661da12587603b0fc6103ee0-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
           }
-        ],
-        "children": [
+        }
+      },
+      {
+        "_type": "table",
+        "_key": "tj",
+        "rows": [
           {
-            "_type": "span",
-            "_key": "sc",
-            "marks": [],
-            "text": "AI 모델을 만드는 과정과 사용하는 과정은 다릅니다. "
+            "_type": "tableRow",
+            "_key": "rd",
+            "cells": ["| On-device AI", "Cloud AI"]
           },
           {
-            "_type": "span",
-            "_key": "sd",
-            "marks": ["strong"],
-            "text": "학습"
+            "_type": "tableRow",
+            "_key": "re",
+            "cells": ["Where it runs", "On your device", "On a server"]
           },
           {
-            "_type": "span",
-            "_key": "se",
-            "marks": [],
-            "text": "은 많은 데이터로 모델의 매개변수를 조정하는 과정이고, "
+            "_type": "tableRow",
+            "_key": "rf",
+            "cells": ["Internet", "Not needed for the AI step itself", "Needed"]
           },
           {
-            "_type": "span",
-            "_key": "sf",
-            "marks": ["strong"],
-            "text": "추론"
+            "_type": "tableRow",
+            "_key": "rg",
+            "cells": [
+              "Size of the model",
+              "Limited by the device",
+              "Can be much larger"
+            ]
           },
           {
-            "_type": "span",
-            "_key": "sg",
-            "marks": [],
-            "text": "은 준비된 모델에 새 입력을 넣어 분류·추천·요약·생성 결과를 얻는 과정입니다. 일상에서 말하는 온디바이스 AI는 대체로 후자, 즉 배포된 모델의 추론 위치를 가리킵니다."
+            "_type": "tableRow",
+            "_key": "rh",
+            "cells": [
+              "Good for",
+              "Quick, private or offline tasks",
+              "Complex tasks and fresh information"
+            ]
           },
-          { "_type": "span", "_key": "si", "marks": ["lh"], "text": "[2]" }
+          {
+            "_type": "tableRow",
+            "_key": "ri",
+            "cells": [
+              "Main limits",
+              "Memory, battery and supported devices",
+              "Connection and data handling"
+            ]
+          }
         ]
       },
       {
@@ -26312,7 +26337,7 @@
             "_type": "span",
             "_key": "sk",
             "marks": [],
-            "text": "따라서 온디바이스 AI가 곧 “기기에서 학습하는 AI”라는 뜻은 아닙니다. 일부 시스템은 기기에서 개인 데이터로 미세 조정할 수도 있지만, 모델 학습 전체는 여전히 서버나 데이터센터에서 이뤄질 수 있습니다. 반대로 기기에 모델 파일이 있더라도 실제 요청을 서버로 보내면 그 기능의 주된 추론은 클라우드일 수 있습니다."
+            "text": "Neither is always better. A small model on a phone can be ideal for reading text in a photo. A long research task may need a server."
           }
         ]
       },
@@ -26326,19 +26351,19 @@
             "_type": "span",
             "_key": "sm",
             "marks": [],
-            "text": "같은 입력, 다른 경로"
+            "text": "Does on-device AI learn from my data?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "br",
+        "_key": "bv",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "lp",
+            "_key": "lt",
             "_type": "link",
-            "href": "https://developer.android.com/ai/overview",
+            "href": "https://developers.google.com/machine-learning/glossary",
             "openInNewTab": true
           }
         ],
@@ -26347,259 +26372,247 @@
             "_type": "span",
             "_key": "so",
             "marks": [],
-            "text": "사진 한 장을 설명해 달라고 요청한다고 가정해 보겠습니다. 온디바이스 방식에서는 사진이 기기에 있는 모델로 들어가고, 그 모델이 결과를 만듭니다. 클라우드 방식에서는 사진이나 그로부터 만든 데이터가 네트워크를 거쳐 서버의 모델로 전달되고 결과가 돌아옵니다. Android 개발자 문서도 온디바이스 모델과 클라우드 모델을 ‘오프라인에서 가능한가, 서버와 상호작용해야 하는가’라는 모델 위치로 구분합니다."
+            "text": "Not necessarily. "
           },
-          { "_type": "span", "_key": "sq", "marks": ["lp"], "text": "[3]" }
+          {
+            "_type": "span",
+            "_key": "sp",
+            "marks": ["strong"],
+            "text": "Training"
+          },
+          {
+            "_type": "span",
+            "_key": "sq",
+            "marks": [],
+            "text": " builds a model from large amounts of data. "
+          },
+          {
+            "_type": "span",
+            "_key": "sr",
+            "marks": ["strong"],
+            "text": "Inference"
+          },
+          {
+            "_type": "span",
+            "_key": "ss",
+            "marks": [],
+            "text": " is using the finished model to answer a new request."
+          },
+          { "_type": "span", "_key": "su", "marks": ["lt"], "text": "[1]" }
         ]
       },
       {
-        "_type": "bodyImage",
-        "_key": "is",
-        "alt": "사진·음성·텍스트 입력이 온디바이스 AI에서는 기기 안에서, 클라우드 AI에서는 서버에서 처리되는 흐름도",
-        "caption": "같은 입력이라도 모델이 추론하는 위치에 따라 데이터 경로와 필요한 조건이 달라집니다. · DECHIVE",
-        "asset": {
-          "_id": "7a5fe68e37282c67de24487f02e8a3664d5154b9-1672x941",
-          "url": "/media/7a5fe68e37282c67de24487f02e8a3664d5154b9-1672x941",
-          "metadata": {
-            "dimensions": {
-              "width": 1672,
-              "height": 941,
-              "aspectRatio": 1.7768331562167907
-            }
-          }
-        }
-      },
-      {
         "_type": "block",
-        "_key": "bu",
+        "_key": "bx",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "st",
+            "_key": "sw",
             "marks": [],
-            "text": "이 구분은 결과의 좋고 나쁨을 가르는 서열이 아닙니다. 작고 빠른 로컬 모델이 알맞은 일이 있고, 더 큰 모델이나 최신 외부 정보가 필요한 서버 처리가 알맞은 일도 있습니다. 실제 제품은 두 방식을 함께 쓰기도 합니다."
+            "text": "\"On-device\" usually refers to inference. The model was normally trained elsewhere, then placed on your device."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "bw",
-        "style": "h3",
+        "_key": "bz",
+        "style": "h2",
         "markDefs": [],
         "children": [
-          {
-            "_type": "span",
-            "_key": "sv",
-            "marks": [],
-            "text": "온디바이스에서 기대할 수 있는 점"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b12",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l10",
-            "_type": "link",
-            "href": "https://developer.apple.com/documentation/coreml",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sx",
-            "marks": [],
-            "text": "입력이 기기 안에서 처리되면, 그 "
-          },
           {
             "_type": "span",
             "_key": "sy",
-            "marks": ["strong"],
-            "text": "추론 요청 자체"
-          },
-          {
-            "_type": "span",
-            "_key": "sz",
             "marks": [],
-            "text": "를 외부 서버로 보내지 않아도 될 수 있습니다. 그래서 네트워크 왕복 시간이 줄고, 필요한 모델과 기능이 이미 기기에 있다면 연결이 불안정하거나 없는 상황에서도 작동할 수 있습니다. Apple은 기기에서만 모델을 실행하면 네트워크 연결이 필요 없어지고, 데이터가 기기에 남으며 앱의 반응성을 높이는 데 도움이 된다고 설명합니다."
-          },
-          { "_type": "span", "_key": "s11", "marks": ["l10"], "text": "[4]" }
+            "text": "Does on-device AI work offline?"
+          }
         ]
       },
       {
         "_type": "block",
-        "_key": "b16",
+        "_key": "b13",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l14",
+            "_key": "l11",
             "_type": "link",
-            "href": "https://developers.google.com/edge",
+            "href": "https://developer.android.com/ai/gemini-nano",
             "openInNewTab": true
           }
         ],
         "children": [
           {
             "_type": "span",
-            "_key": "s13",
+            "_key": "s10",
             "marks": [],
-            "text": "짧은 음성 받아쓰기, 사진 속 문구 읽기, 키보드 다음 단어 제안처럼 즉시 반응해야 하거나 민감한 입력을 다루는 기능은 이 장점과 잘 맞을 수 있습니다. 기기 안에서 CPU·GPU·NPU 같은 연산 장치를 활용하도록 모델을 최적화하는 이유도 여기에 있습니다."
+            "text": "Often, yes. Google says that its Gemini Nano model lets Android apps offer AI features without a network connection and without sending data to the cloud."
           },
-          { "_type": "span", "_key": "s15", "marks": ["l14"], "text": "[5]" }
+          { "_type": "span", "_key": "s12", "marks": ["l11"], "text": "[2]" }
         ]
       },
       {
         "_type": "block",
-        "_key": "b18",
-        "style": "h3",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s17",
-            "marks": [],
-            "text": "클라우드가 여전히 유용한 점"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1a",
+        "_key": "b15",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s19",
+            "_key": "s14",
             "marks": [],
-            "text": "클라우드는 기기마다 모델 파일과 연산 부담을 모두 떠안지 않아도 되므로, 더 큰 모델이나 복잡한 작업을 비교적 일관된 환경에서 제공하기 좋습니다. 서버의 검색 색인, 사내 데이터, 최신 정보처럼 기기 밖의 자원을 함께 써야 하는 기능에도 자연스럽습니다."
+            "text": "There are two conditions. The model must already be on the device, and the feature must not need anything from the internet. Downloads, updates and account syncing still use a connection."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1c",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1b",
-            "marks": [],
-            "text": "그 대신 사용 경험은 연결 상태, 서버의 혼잡도, 전송 시간에 영향을 받습니다. 입력이 서버로 갈 수 있으므로 서비스 운영자는 어떤 데이터가 전송·보관되는지 분명히 설명해야 합니다. ‘클라우드’라고 해서 언제나 느리거나 ‘온디바이스’라고 해서 언제나 빠르다는 뜻은 아닙니다. 입력 크기, 모델 크기, 기기 성능, 네트워크 품질을 함께 봐야 합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1e",
+        "_key": "b17",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1d",
+            "_key": "s16",
             "marks": [],
-            "text": "흔한 오해 네 가지"
-          }
-        ]
-      },
-      {
-        "_type": "table",
-        "_key": "t1k",
-        "rows": [
-          {
-            "_type": "tableRow",
-            "_key": "r1f",
-            "cells": ["오해", "더 정확한 설명"]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r1g",
-            "cells": [
-              "온디바이스면 인터넷을 절대 쓰지 않는다",
-              "추론은 로컬일 수 있지만 모델 내려받기, 업데이트, 계정 동기화, 다른 기능은 네트워크를 쓸 수 있습니다."
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r1h",
-            "cells": [
-              "온디바이스면 개인정보 문제가 자동으로 해결된다",
-              "입력을 어디까지 로컬에서 처리하는지, 로그·분석·백업으로 무엇을 보내는지는 서비스마다 따로 확인해야 합니다."
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r1i",
-            "cells": [
-              "온디바이스면 성능이 낮다",
-              "기기 성능과 모델 최적화에 달렸습니다. 다만 기기 메모리·전력·발열·지원 기종이 제약이 됩니다."
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r1j",
-            "cells": [
-              "온디바이스와 클라우드 중 하나만 골라야 한다",
-              "로컬에서 먼저 처리하고, 지원되지 않는 기기나 더 복잡한 요청만 서버로 넘기는 하이브리드 방식도 있습니다."
-            ]
+            "text": "Is on-device AI private?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1m",
+        "_key": "b19",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s18",
+            "marks": [],
+            "text": "It removes one risk: the request itself does not have to travel to a server. That helps with sensitive photos, voice recordings and messages."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1b",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1a",
+            "marks": [],
+            "text": "It does not answer every privacy question. An app can still send usage logs, error reports or backups. Read what the app says about those separately."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1d",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1l",
+            "_key": "s1c",
             "marks": [],
-            "text": "하이브리드 AI는 어떻게 동작할까?"
+            "text": "What is hybrid AI?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1o",
+        "_key": "b1g",
         "style": "normal",
         "markDefs": [],
         "children": [
+          {
+            "_type": "span",
+            "_key": "s1e",
+            "marks": ["strong"],
+            "text": "Hybrid AI"
+          },
+          {
+            "_type": "span",
+            "_key": "s1f",
+            "marks": [],
+            "text": " uses the device for some requests and the cloud for others. Many real products work this way."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1l",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1j",
+            "_type": "link",
+            "href": "https://www.apple.com/legal/privacy/data/en/intelligence-engine/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1h",
+            "marks": ["strong"],
+            "text": "Apple"
+          },
+          {
+            "_type": "span",
+            "_key": "s1i",
+            "marks": [],
+            "text": " says that many Apple Intelligence models run entirely on the device. When a request needs more power, it may go to Apple's servers, called Private Cloud Compute."
+          },
+          { "_type": "span", "_key": "s1k", "marks": ["l1j"], "text": "[3]" }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1q",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1o",
+            "_type": "link",
+            "href": "https://developer.android.com/ai/gemini-nano",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1m",
+            "marks": ["strong"],
+            "text": "Google"
+          },
           {
             "_type": "span",
             "_key": "s1n",
             "marks": [],
-            "text": "하이브리드 방식은 ‘둘 다 쓴다’는 말만으로 충분하지 않습니다. 예를 들어 짧은 문장 다듬기는 기기에서 처리하고, 기기에 모델이 없거나 복잡한 요청은 사용자에게 알린 뒤 서버 모델로 넘길 수 있습니다. 혹은 입력의 일부만 로컬에서 전처리하고, 필요한 부분만 서버 요청에 포함할 수도 있습니다."
-          }
-        ]
+            "text": " gives Android developers a way to use a cloud model when Gemini Nano is not available on a phone."
+          },
+          { "_type": "span", "_key": "s1p", "marks": ["l1o"], "text": "[2]" }
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
         "_key": "b1s",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l1q",
-            "_type": "link",
-            "href": "https://developer.android.com/ai/gemini-nano#when-to-use-hybrid-inference",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1p",
+            "_key": "s1r",
             "marks": [],
-            "text": "이때 중요한 것은 전환 기준입니다. 네트워크가 끊기면 결과가 어떻게 달라지는지, 지원되지 않는 기기에서는 무엇이 실행되는지, 서버로 전환될 때 어떤 데이터가 나가는지 사용자가 알 수 있어야 합니다. Android 문서도 기기가 온디바이스 모델을 지원하지 않을 때 클라우드를 대체 경로로 쓰는 하이브리드 추론을 안내합니다."
-          },
-          { "_type": "span", "_key": "s1r", "marks": ["l1q"], "text": "[6]" }
+            "text": "So one app can be on-device for you and cloud-based for a friend with an older phone."
+          }
         ]
       },
       {
@@ -26612,17 +26625,17 @@
             "_type": "span",
             "_key": "s1t",
             "marks": [],
-            "text": "최근 사례는 개념을 어떻게 보여 줄까?"
+            "text": "What can small on-device models do now?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b20",
+        "_key": "b1y",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l1y",
+            "_key": "l1w",
             "_type": "link",
             "href": "https://www.kakaocorp.com/page/detail/12224?lang=KOR",
             "openInNewTab": true
@@ -26633,64 +26646,60 @@
             "_type": "span",
             "_key": "s1v",
             "marks": [],
-            "text": "2026년 12월 카카오는 텍스트·이미지·음성을 함께 이해하는 "
+            "text": "More than text. In December 2026, the Korean company Kakao released Kanana-2-o-1.3b, an open model that understands text, images and speech together. Kakao says that it is light enough for smartphones, and that photos and voice can be processed without going to an outside server."
           },
+          { "_type": "span", "_key": "s1x", "marks": ["l1w"], "text": "[4]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b20",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
           {
             "_type": "span",
-            "_key": "s1w",
-            "marks": ["code"],
-            "text": "Kanana-2-o-1.3b"
-          },
-          {
-            "_type": "span",
-            "_key": "s1x",
+            "_key": "s1z",
             "marks": [],
-            "text": "를 온디바이스 옴니모달 모델로 공개했습니다. 공식 발표에 따르면 이 모델은 스마트폰 등에서도 활용할 수 있는 1.3B 규모의 경량 모델이며, 기기 내 추론에서는 사진이나 음성 데이터를 외부 서버로 보내지 않고 처리할 수 있습니다."
-          },
-          { "_type": "span", "_key": "s1z", "marks": ["l1y"], "text": "[7]" }
+            "text": "That is the maker's description. How well a model like this works depends on the phone and the app."
+          }
         ]
       },
       {
         "_type": "block",
         "_key": "b22",
-        "style": "normal",
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s21",
             "marks": [],
-            "text": "이 사례에서 오래 남는 개념은 모델 이름이나 벤치마크 수치가 아닙니다. 사진을 보여 주고 음성으로 질문하는 것처럼 입력 형식이 여러 개여도, 그 입력을 기기 안에서 해석하고 응답을 만드는 추론 경로를 만들 수 있다는 점입니다. 다만 실제 앱에 적용할 때는 지원 기기, 모델 다운로드 여부, 오프라인에서 가능한 기능의 범위를 따로 확인해야 합니다."
+            "text": "How can you check what an app really does?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b24",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s23",
-            "marks": [],
-            "text": "서비스 설명을 읽을 때 확인할 질문"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b26",
+        "_key": "b25",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s25",
+            "_key": "s23",
+            "marks": ["strong"],
+            "text": "Try flight mode."
+          },
+          {
+            "_type": "span",
+            "_key": "s24",
             "marks": [],
-            "text": "‘온디바이스 AI’라는 표현만으로 데이터 경로 전체를 알 수는 없습니다. 다음 질문을 제품 설명, 개인정보 처리방침, 네트워크 권한 안내에서 확인하면 실제 동작을 더 잘 판단할 수 있습니다."
+            "text": " If the feature still works, the AI step can run on the device."
           }
-        ]
+        ],
+        "listItem": "number",
+        "level": 1
       },
       {
         "_type": "block",
@@ -26700,9 +26709,15 @@
         "children": [
           {
             "_type": "span",
+            "_key": "s26",
+            "marks": ["strong"],
+            "text": "Look for exceptions."
+          },
+          {
+            "_type": "span",
             "_key": "s27",
             "marks": [],
-            "text": "이 기능의 입력과 결과 생성은 모두 기기에서 이뤄지는가, 아니면 일부 요청이 서버로 가는가?"
+            "text": " Does the app say when a request goes to a server?"
           }
         ],
         "listItem": "number",
@@ -26710,31 +26725,21 @@
       },
       {
         "_type": "block",
-        "_key": "b2a",
+        "_key": "b2b",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s29",
-            "marks": [],
-            "text": "인터넷이 끊겼을 때 어떤 기능이 그대로 작동하고, 어떤 기능이 멈추는가?"
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2c",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+            "marks": ["strong"],
+            "text": "Check the requirements."
+          },
           {
             "_type": "span",
-            "_key": "s2b",
+            "_key": "s2a",
             "marks": [],
-            "text": "모델은 처음부터 기기에 있나, 별도로 내려받나? 업데이트는 어떻게 이뤄지나?"
+            "text": " Which phones, how much storage, and is there a download?"
           }
         ],
         "listItem": "number",
@@ -26748,9 +26753,15 @@
         "children": [
           {
             "_type": "span",
+            "_key": "s2c",
+            "marks": ["strong"],
+            "text": "Read the privacy page."
+          },
+          {
+            "_type": "span",
             "_key": "s2d",
             "marks": [],
-            "text": "지원 기기·운영체제·저장 공간·메모리 조건은 무엇인가?"
+            "text": " What is sent for errors, improvements or backup?"
           }
         ],
         "listItem": "number",
@@ -26766,7 +26777,43 @@
             "_type": "span",
             "_key": "s2f",
             "marks": [],
-            "text": "오류 분석, 품질 개선, 백업을 위해 전송하거나 보관하는 데이터는 무엇인가?"
+            "text": "Flight mode is a useful clue, not full proof. An app may work offline and still send data later, when you reconnect."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2i",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2h",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2m",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2k",
+            "_type": "link",
+            "href": "https://developers.google.com/machine-learning/glossary",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s2j", "marks": [], "text": "Google, " },
+          {
+            "_type": "span",
+            "_key": "s2l",
+            "marks": ["l2k"],
+            "text": "Machine Learning Glossary: inference"
           }
         ],
         "listItem": "number",
@@ -26774,46 +26821,11 @@
       },
       {
         "_type": "block",
-        "_key": "b2k",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2h",
-            "marks": [],
-            "text": "온디바이스 AI는 AI를 작게 만드는 유행어가 아니라 "
-          },
-          {
-            "_type": "span",
-            "_key": "s2i",
-            "marks": ["strong"],
-            "text": "추론의 장소를 기기로 옮기는 설계 선택"
-          },
-          {
-            "_type": "span",
-            "_key": "s2j",
-            "marks": [],
-            "text": "입니다. 그 선택은 개인정보 경로, 오프라인 동작, 응답 시간에 이점을 줄 수 있지만 기기 성능과 모델 규모라는 제약도 함께 가져옵니다. 기능의 이름보다 실제 데이터 경로와 전환 조건을 확인할 때, 클라우드 AI와의 차이를 가장 정확하게 이해할 수 있습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2m",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          { "_type": "span", "_key": "s2l", "marks": [], "text": "확인한 자료" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2p",
+        "_key": "b2q",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l2n",
+            "_key": "l2o",
             "_type": "link",
             "href": "https://developer.android.com/ai/gemini-nano",
             "openInNewTab": true
@@ -26822,9 +26834,15 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s2o",
-            "marks": ["l2n"],
-            "text": "Android Developers, Gemini Nano"
+            "_key": "s2n",
+            "marks": [],
+            "text": "Android Developers, "
+          },
+          {
+            "_type": "span",
+            "_key": "s2p",
+            "marks": ["l2o"],
+            "text": "Gemini Nano"
           }
         ],
         "listItem": "number",
@@ -26832,22 +26850,23 @@
       },
       {
         "_type": "block",
-        "_key": "b2s",
+        "_key": "b2u",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l2q",
+            "_key": "l2s",
             "_type": "link",
-            "href": "https://developers.google.com/machine-learning/glossary#inference",
+            "href": "https://www.apple.com/legal/privacy/data/en/intelligence-engine/",
             "openInNewTab": true
           }
         ],
         "children": [
+          { "_type": "span", "_key": "s2r", "marks": [], "text": "Apple, " },
           {
             "_type": "span",
-            "_key": "s2r",
-            "marks": ["l2q"],
-            "text": "Google for Developers, Machine Learning Glossary"
+            "_key": "s2t",
+            "marks": ["l2s"],
+            "text": "Apple Intelligence & Privacy"
           }
         ],
         "listItem": "number",
@@ -26855,45 +26874,29 @@
       },
       {
         "_type": "block",
-        "_key": "b2v",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l2t",
-            "_type": "link",
-            "href": "https://developer.android.com/ai/overview",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2u",
-            "marks": ["l2t"],
-            "text": "Android Developers, Find the right AI/ML solution for your feature"
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2y",
+        "_key": "b2z",
         "style": "normal",
         "markDefs": [
           {
             "_key": "l2w",
             "_type": "link",
-            "href": "https://developer.apple.com/documentation/coreml",
+            "href": "https://www.kakaocorp.com/page/detail/12224?lang=KOR",
             "openInNewTab": true
           }
         ],
         "children": [
+          { "_type": "span", "_key": "s2v", "marks": [], "text": "Kakao, " },
           {
             "_type": "span",
             "_key": "s2x",
             "marks": ["l2w"],
-            "text": "Apple Developer, Core ML"
+            "text": "Press release on Kanana-2-o-1.3b"
+          },
+          {
+            "_type": "span",
+            "_key": "s2y",
+            "marks": [],
+            "text": " (December 11, 2026, in Korean)"
           }
         ],
         "listItem": "number",
@@ -26903,70 +26906,15 @@
         "_type": "block",
         "_key": "b31",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l2z",
-            "_type": "link",
-            "href": "https://developers.google.com/edge",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s30",
-            "marks": ["l2z"],
-            "text": "Google AI Edge"
+            "marks": [],
+            "text": "All sources were checked on December 22, 2026."
           }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b34",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l32",
-            "_type": "link",
-            "href": "https://developer.android.com/ai/gemini-nano#when-to-use-hybrid-inference",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s33",
-            "marks": ["l32"],
-            "text": "Android Developers, Gemini Nano"
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b37",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l35",
-            "_type": "link",
-            "href": "https://www.kakaocorp.com/page/detail/12224?lang=KOR",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s36",
-            "marks": ["l35"],
-            "text": "카카오, 온디바이스 옴니모달 AI 모델 오픈소스 공개"
-          }
-        ],
-        "listItem": "number",
-        "level": 1
+        ]
       }
     ]
   },
