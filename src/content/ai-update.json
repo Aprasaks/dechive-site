@@ -24331,15 +24331,15 @@
   },
   {
     "_id": "ai-update-google-medgemma-2-health-ai",
-    "title": "Google, MedGemma 2 공개…의료 AI 오픈 모델에 도구 호출과 소스 인용 기능 추가",
-    "summary": "Google Research가 의료 특화 오픈 모델 MedGemma 2를 공개했다. 서버용 26B MoE와 에지용 E4B 두 가지 크기로 제공되며, SQL·FHIR 쿼리 생성, 임상 계산 Python 코드, 가이드라인 인용 등 도구 호출 기능이 새로 추가됐다.",
+    "title": "Google releases MedGemma 2, an open medical AI that uses tools",
+    "summary": "On December 3, 2026, Google released MedGemma 2, an open model for health AI developers. It can write queries for patient records, write code for clinical formulas and cite sources. Its answers are not meant to guide care directly.",
     "slug": "google-medgemma-2-health-ai",
     "publishedAt": "2026-12-05T03:00:00.000Z",
-    "updatedAt": "2026-12-05T22:53:19Z",
+    "updatedAt": "2026-12-22T00:00:00Z",
     "thumbnail": {
       "_type": "image",
-      "alt": "MedGemma 2와 Gemma 4의 MedAgentBench·AgentEHR·MedCalc-Bench 벤치마크 성능 비교 막대 그래프",
-      "caption": "출처: Google Research 공식 블로그 (실제 화면 캡처)",
+      "alt": "Google's bar chart comparing MedGemma 2 with Gemma 4 on MedAgentBench, MedCalc-Bench-Verified, AgentEHR and ClinSeek-Bench",
+      "caption": "Source: Google Research blog (screenshot)",
       "asset": {
         "_id": "851a4b121021d1e1e2825ab40b834d478ebd7e42-1672x941",
         "url": "/media/851a4b121021d1e1e2825ab40b834d478ebd7e42-1672x941",
@@ -24352,7 +24352,7 @@
         }
       }
     },
-    "bodyText": "발표일과 조사 기준\n\nGoogle Research가 2026년 12월 3일 MedGemma 2를 공식 발표했다. DECHIVE 기록일은 2026-12-05 낮 12:00 KST다. 모델 가중치는 Hugging Face에서 즉시 내려받을 수 있으며, 별도 지역 제한 없이 전 세계 개발자가 접근할 수 있다. 단, 의료 진단에 직접 사용하는 것은 이용 약관으로 금지되어 있다.\n\n무엇이 발표됐는가\n\nMedGemma 2는 Gemma 4를 기반으로 의료 데이터에 특화 학습한 오픈 모델이다. 두 가지 크기로 제공된다.\n\nMedGemma 2 26B MoE: 26B 파라미터, 추론 시 토큰당 4B 활성화. 병원 서버·클라우드 환경을 대상으로 한다. GPU 메모리 약 58GB 필요(A100·H100 등).\n\nMedGemma 2 E4B: 효율적 4B 파라미터 에지 모델. 16비트 기준 약 18GB(L4·RTX 4090), 4비트 양자화 시 4~5GB(모바일 기기)로 오프라인 클리닉 워크스테이션이나 모바일에서도 실행할 수 있다.\n\n새로 추가된 핵심 기능: 도구 호출과 소스 인용\n\n기존 MedGemma와 달리 MedGemma 2는 도구 호출(native tool calling)과 근거 인용(grounding) 기능을 내장했다.\n\nSQL·FHIR 쿼리 생성: 환자 전자 기록(EHR)에 접근하는 쿼리를 모델이 직접 생성해 실행한다.\n\n임상 계산 Python 코드: 크레아티닌 클리어런스 등 임상 점수·의학 공식 평가를 위한 Python 코드를 생성한다.\n\n출처 인용: 기관 가이드라인이나 생명과학 논문 등 공급된 참고 문헌에서 근거 구절을 직접 인용해 답변을 작성한다.\n\n이 기능들은 모델이 도구를 연달아 사용하는 복잡한 에이전트 시나리오를 처리할 수 있도록 설계됐다.\n\n벤치마크 성능\n\n공식 블로그에 따르면 MedGemma 2는 직전 모델(Gemma 4 기반 비교) 대비 주요 의료 AI 벤치마크에서 성능이 올랐다.\n\nMedAgentBench: 26B MoE +6%, E4B +9%\n\nAgentEHR: 26B MoE F1 스코어 31% 상대적 향상\n\nMedCalc-Bench-Verified: 26B MoE +10%, E4B +56%\n\n특히 MedCalc-Bench에서 E4B의 56% 향상은 소형 에지 모델이 의학 계산 작업에서 크게 개선됐음을 보여준다.\n\n실행 환경\n\nHugging Face Transformers, vLLM, Ollama, llama.cpp, MLX, Unsloth 등 주요 프레임워크 모두에서 실행할 수 있다. 기존 방식\n\n기존 의료 AI 오픈 모델은 단순 텍스트 질의응답 수준에 머물렀다. 외부 데이터베이스 접근, 임상 계산, 근거 인용은 개발자가 별도로 파이프라인을 구축해야 했다. 소형 에지 모델의 의료 성능은 대형 모델과 격차가 컸다.\n\n변경된 방식\n\nMedGemma 2는 도구 호출 기능을 모델 수준에서 내장해 EHR 쿼리, 임상 계산, 가이드라인 인용을 단일 모델로 처리할 수 있다. E4B 4비트 모델은 4~5GB 메모리로 실행되므로 인터넷 연결이 없는 의료 현장 기기에서도 동작한다.\n\n실제 영향 — DECHIVE 해석\n\n의료 AI 개발자에게 가장 주목할 변화는 에이전트 아키텍처와의 결합이다. 기존에는 LLM + 외부 도구 호출 로직을 따로 조합해야 했지만, MedGemma 2는 도구 호출을 모델 내부에서 처리하므로 EHR 접근부터 임상 계산, 출처 명시 보고서 생성까지 단일 에이전트 파이프라인으로 구성할 수 있다.\n\nE4B 모델이 MedCalc-Bench에서 56% 향상이라는 큰 폭의 개선을 보인 점도 주목할 만하다. 소형 에지 모델의 의료 활용 가능성이 높아진다는 신호다. 활용 사례 A — EHR 기반 임상 의사결정 지원 에이전트\n\n적합한 사용자: 전자 의무 기록(EMR/EHR) 시스템을 운영하는 의료 IT 개발자 / 어떻게 시작하나: MedGemma 2 26B MoE를 Hugging Face에서 내려받아 vLLM 서버에 올리고, FHIR API와 연결한다. 모델이 환자 ID로 FHIR 쿼리를 생성하고 결과를 해석해 임상 요약을 작성하는 파이프라인을 구성한다. / 주의점: 모델 출력을 임상 의사결정의 최종 판단으로 쓸 수 없다. Google 이용 약관이 의료 진단 직접 사용을 금지하고 있으므로 의사의 검토 단계를 반드시 포함해야 한다.\n\n활용 사례 B — 오프라인 의료 현장 보조 도구\n\n적합한 사용자: 인터넷 연결이 불안정한 지역 클리닉이나 현장 의료팀 / 어떻게 시작하나: ollama run medgemma2:e4b-4bit 형태로 E4B 4비트 모델을 현장 기기에 올린다. 4~5GB GPU 메모리를 갖춘 노트북이나 모바일 워크스테이션에서 실행할 수 있다. / 주의점: 4비트 양자화 모델은 성능이 16비트 대비 낮을 수 있으므로 배포 전 목표 작업별 평가를 별도로 수행해야 한다.\n\n활용 사례 C — 가이드라인 기반 근거 인용 보고서 생성\n\n적합한 사용자: 임상 가이드라인 준수 여부를 문서화해야 하는 의료기관 연구팀 / 어떻게 시작하나: 기관 가이드라인 PDF를 컨텍스트로 주입하고, MedGemma 2에게 임상 질의에 대해 가이드라인 구절을 직접 인용해 답변하도록 프롬프트를 구성한다. 모델이 근거 구절을 명시하므로 답변 검토 시간이 줄어든다. / 주의점: 모델이 인용하는 구절의 정확성을 사람이 최종 확인해야 한다.",
+    "bodyText": "Dates and scope\n\nAnnounced: December 3, 2026\n\nRecorded by DECHIVE: December 5, 2026, 12:00 KST. Checked again on December 22, 2026, with the terms of use and model card added\n\nAvailability: the model files can be downloaded from Hugging Face. Google's Health AI Developer Foundations terms apply\n\nWhat was announced\n\nMedGemma 2 is a model for developers who build health software. It is based on Google's Gemma 4 and trained further on medical data with personal details removed. You can download it and run it on your own computers, so patient data does not have to leave them.\n\nThe main change from earlier versions is tool use. The model can work out what information is missing, ask for the right tool and use the result.\n\nPatient records. It can write SQL and FHIR queries. FHIR is a common standard for exchanging health records.\n\nClinical formulas. It can write Python code for medical scores, which your software then runs.\n\nSources. It can base an answer on guidelines or papers you supply, and cite the passages.\n\nThe model writes the query or the code. Your own system has to run it. Google says that developers should do this in a restricted, isolated environment.\n\nWhich size should you use?\n\nThe 26B model uses about 4 billion of its 26 billion parameters for each token. Only the E4B model supports medical audio.\n\nHow much better is it?\n\nGoogle compared MedGemma 2 with Gemma 4, the general model that it is built on. Scores are out of 100.\n\nThe gains are real, but look at the final scores too. The small model rose by 56% on calculations and still reached only 59.1. These are Google's own tests, and Google says that the prompts were mainly in English.\n\nCan it be used to diagnose patients?\n\nNot directly. Google's model card says that the outputs are not intended to directly inform diagnosis, patient management, treatment recommendations or clinical calculations. Developers must adapt and test the model for their own use.\n\nThe terms of use also require developers to seek approval from health regulators where it applies. The linked policy bans unlicensed medical practice and automated decisions in areas that affect people's wellbeing, including healthcare.\n\nWhat the official sources don't say\n\nHow MedGemma 2 performs in real clinics. The published results are from tests.\n\nHow well it works in languages other than English. Before\n\nGoogle says that MedGemma 1 and 1.5 were built for simple questions and answers. Developers who wanted the model to look up records, run calculations or cite sources had to build more of that themselves.\n\nNow\n\nMedGemma 2 is trained to use tools and cite the material it is given. Developers still have to connect the tools, run the code and check the results.\n\nWhat it means — DECHIVE's read\n\nThe most useful part may be where it runs. Hospitals often cannot send patient data to an outside service. An open model that runs on their own servers, or on a laptop with no internet, removes one obstacle.\n\nIt does not remove the others. A tool that queries patient records needs access controls, logs and human review. A cited source also has to be opened and read, because Google warns that the model can still say things its sources do not support. Use case A — A record search assistant for hospital developers\n\nWho it's for: health IT teams that already run a FHIR system.\n\nHow to start: run the 26B model on your own server and connect it to a test system with made-up patients. Let it write read-only queries and summaries.\n\nWatch out: do not connect it to real records until access rights, logging and review by a clinician are in place.\n\nUse case B — An offline prototype\n\nWho it's for: developers building for clinics with a poor internet connection.\n\nHow to start: try the smaller model with ollama run medgemma2:e4b, or use Google's LiteRT version for phones and laptops.\n\nWatch out: smaller, compressed versions can perform differently from the original. Google says to test them separately.\n\nUse case C — Answers with quotes from your guidelines\n\nWho it's for: research or quality teams that check documents against clinical guidelines.\n\nHow to start: supply the guideline text, ask a question and require a quoted passage for each point.\n\nWatch out: compare each quote with the original. A citation shows where to look. It does not prove that the answer is right.",
     "body": [
       {
         "_type": "block",
@@ -24364,7 +24364,7 @@
             "_type": "span",
             "_key": "s0",
             "marks": [],
-            "text": "발표일과 조사 기준"
+            "text": "Dates and scope"
           }
         ]
       },
@@ -24378,23 +24378,27 @@
             "_type": "span",
             "_key": "s2",
             "marks": [],
-            "text": "Google Research가 2026년 12월 3일 MedGemma 2를 공식 발표했다. DECHIVE 기록일은 2026-12-05 낮 12:00 KST다. 모델 가중치는 Hugging Face에서 즉시 내려받을 수 있으며, 별도 지역 제한 없이 전 세계 개발자가 접근할 수 있다. 단, 의료 진단에 직접 사용하는 것은 이용 약관으로 금지되어 있다."
+            "text": "Announced: December 3, 2026"
           }
-        ]
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
         "_key": "b5",
-        "style": "h2",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s4",
             "marks": [],
-            "text": "무엇이 발표됐는가"
+            "text": "Recorded by DECHIVE: December 5, 2026, 12:00 KST. Checked again on December 22, 2026, with the terms of use and model card added"
           }
-        ]
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
@@ -24406,118 +24410,96 @@
             "_type": "span",
             "_key": "s6",
             "marks": [],
-            "text": "MedGemma 2는 Gemma 4를 기반으로 의료 데이터에 특화 학습한 오픈 모델이다. 두 가지 크기로 제공된다."
+            "text": "Availability: the model files can be downloaded from Hugging Face. Google's Health AI Developer Foundations terms apply"
           }
-        ]
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
-        "_key": "ba",
-        "style": "normal",
+        "_key": "b9",
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s8",
-            "marks": ["strong"],
-            "text": "MedGemma 2 26B MoE"
-          },
-          {
-            "_type": "span",
-            "_key": "s9",
             "marks": [],
-            "text": ": 26B 파라미터, 추론 시 토큰당 4B 활성화. 병원 서버·클라우드 환경을 대상으로 한다. GPU 메모리 약 58GB 필요(A100·H100 등)."
+            "text": "What was announced"
           }
-        ],
-        "listItem": "bullet",
-        "level": 1
+        ]
       },
       {
         "_type": "block",
         "_key": "bd",
         "style": "normal",
-        "markDefs": [],
+        "markDefs": [
+          {
+            "_key": "la",
+            "_type": "link",
+            "href": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/",
+            "openInNewTab": true
+          }
+        ],
         "children": [
           {
             "_type": "span",
             "_key": "sb",
-            "marks": ["strong"],
-            "text": "MedGemma 2 E4B"
+            "marks": ["la"],
+            "text": "MedGemma 2"
           },
           {
             "_type": "span",
             "_key": "sc",
             "marks": [],
-            "text": ": 효율적 4B 파라미터 에지 모델. 16비트 기준 약 18GB(L4·RTX 4090), 4비트 양자화 시 4~5GB(모바일 기기)로 오프라인 클리닉 워크스테이션이나 모바일에서도 실행할 수 있다."
+            "text": " is a model for developers who build health software. It is based on Google's Gemma 4 and trained further on medical data with personal details removed. You can download it and run it on your own computers, so patient data does not have to leave them."
           }
-        ],
-        "listItem": "bullet",
-        "level": 1
+        ]
       },
       {
         "_type": "block",
-        "_key": "bf",
-        "style": "h3",
+        "_key": "bh",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "se",
             "marks": [],
-            "text": "새로 추가된 핵심 기능: 도구 호출과 소스 인용"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bl",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+            "text": "The main change from earlier versions is "
+          },
+          {
+            "_type": "span",
+            "_key": "sf",
+            "marks": ["strong"],
+            "text": "tool use"
+          },
           {
             "_type": "span",
             "_key": "sg",
             "marks": [],
-            "text": "기존 MedGemma와 달리 MedGemma 2는 "
-          },
-          {
-            "_type": "span",
-            "_key": "sh",
-            "marks": ["strong"],
-            "text": "도구 호출(native tool calling)"
-          },
-          { "_type": "span", "_key": "si", "marks": [], "text": "과 " },
-          {
-            "_type": "span",
-            "_key": "sj",
-            "marks": ["strong"],
-            "text": "근거 인용(grounding)"
-          },
-          {
-            "_type": "span",
-            "_key": "sk",
-            "marks": [],
-            "text": " 기능을 내장했다."
+            "text": ". The model can work out what information is missing, ask for the right tool and use the result."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "bo",
+        "_key": "bk",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "sm",
+            "_key": "si",
             "marks": ["strong"],
-            "text": "SQL·FHIR 쿼리 생성"
+            "text": "Patient records."
           },
           {
             "_type": "span",
-            "_key": "sn",
+            "_key": "sj",
             "marks": [],
-            "text": ": 환자 전자 기록(EHR)에 접근하는 쿼리를 모델이 직접 생성해 실행한다."
+            "text": " It can write SQL and FHIR queries. FHIR is a common standard for exchanging health records."
           }
         ],
         "listItem": "bullet",
@@ -24525,21 +24507,43 @@
       },
       {
         "_type": "block",
-        "_key": "br",
+        "_key": "bn",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "sp",
+            "_key": "sl",
             "marks": ["strong"],
-            "text": "임상 계산 Python 코드"
+            "text": "Clinical formulas."
           },
           {
             "_type": "span",
-            "_key": "sq",
+            "_key": "sm",
             "marks": [],
-            "text": ": 크레아티닌 클리어런스 등 임상 점수·의학 공식 평가를 위한 Python 코드를 생성한다."
+            "text": " It can write Python code for medical scores, which your software then runs."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bq",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "so",
+            "marks": ["strong"],
+            "text": "Sources."
+          },
+          {
+            "_type": "span",
+            "_key": "sp",
+            "marks": [],
+            "text": " It can base an answer on guidelines or papers you supply, and cite the passages."
           }
         ],
         "listItem": "bullet",
@@ -24553,237 +24557,272 @@
         "children": [
           {
             "_type": "span",
+            "_key": "sr",
+            "marks": [],
+            "text": "The model writes the query or the code. "
+          },
+          {
+            "_type": "span",
             "_key": "ss",
             "marks": ["strong"],
-            "text": "출처 인용"
+            "text": "Your own system has to run it."
           },
           {
             "_type": "span",
             "_key": "st",
             "marks": [],
-            "text": ": 기관 가이드라인이나 생명과학 논문 등 공급된 참고 문헌에서 근거 구절을 직접 인용해 답변을 작성한다."
+            "text": " Google says that developers should do this in a restricted, isolated environment."
           }
-        ],
-        "listItem": "bullet",
-        "level": 1
+        ]
       },
       {
         "_type": "block",
         "_key": "bw",
-        "style": "normal",
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "sv",
             "marks": [],
-            "text": "이 기능들은 모델이 도구를 연달아 사용하는 복잡한 에이전트 시나리오를 처리할 수 있도록 설계됐다."
+            "text": "Which size should you use?"
+          }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t11",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "rx",
+            "cells": ["| 26B MoE", "E4B", "E4B, 4/8-bit version"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "ry",
+            "cells": [
+              "Memory needed",
+              "About 58 GB",
+              "About 18 GB",
+              "About 4–5 GB"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rz",
+            "cells": [
+              "Runs on",
+              "Hospital servers or cloud, with an 80 GB GPU",
+              "One 24 GB GPU, or a strong PC or Mac",
+              "Phones, tablets and laptops"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r10",
+            "cells": [
+              "Best for",
+              "Complex tasks, many users",
+              "Testing and fine-tuning",
+              "Offline apps"
+            ]
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "by",
-        "style": "h3",
+        "_key": "b13",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "sx",
+            "_key": "s12",
             "marks": [],
-            "text": "벤치마크 성능"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b12",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "lz",
-            "_type": "link",
-            "href": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s10",
-            "marks": ["lz"],
-            "text": "공식 블로그"
-          },
-          {
-            "_type": "span",
-            "_key": "s11",
-            "marks": [],
-            "text": "에 따르면 MedGemma 2는 직전 모델(Gemma 4 기반 비교) 대비 주요 의료 AI 벤치마크에서 성능이 올랐다."
+            "text": "The 26B model uses about 4 billion of its 26 billion parameters for each token. Only the E4B model supports medical audio."
           }
         ]
       },
       {
         "_type": "block",
         "_key": "b15",
-        "style": "normal",
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s13",
-            "marks": ["strong"],
-            "text": "MedAgentBench"
-          },
-          {
-            "_type": "span",
             "_key": "s14",
             "marks": [],
-            "text": ": 26B MoE +6%, E4B +9%"
+            "text": "How much better is it?"
           }
-        ],
-        "listItem": "bullet",
-        "level": 1
+        ]
       },
       {
         "_type": "block",
-        "_key": "b18",
+        "_key": "b17",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s16",
-            "marks": ["strong"],
-            "text": "AgentEHR"
-          },
-          {
-            "_type": "span",
-            "_key": "s17",
             "marks": [],
-            "text": ": 26B MoE F1 스코어 31% 상대적 향상"
+            "text": "Google compared MedGemma 2 with Gemma 4, the general model that it is built on. Scores are out of 100."
           }
-        ],
-        "listItem": "bullet",
-        "level": 1
+        ]
       },
       {
-        "_type": "block",
-        "_key": "b1b",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+        "_type": "table",
+        "_key": "t1d",
+        "rows": [
           {
-            "_type": "span",
-            "_key": "s19",
-            "marks": ["strong"],
-            "text": "MedCalc-Bench-Verified"
+            "_type": "tableRow",
+            "_key": "r18",
+            "cells": [
+              "Test",
+              "E4B: Gemma 4 → MedGemma 2",
+              "26B: Gemma 4 → MedGemma 2"
+            ]
           },
           {
-            "_type": "span",
-            "_key": "s1a",
-            "marks": [],
-            "text": ": 26B MoE +10%, E4B +56%"
-          }
-        ],
-        "listItem": "bullet",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b1d",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+            "_type": "tableRow",
+            "_key": "r19",
+            "cells": [
+              "MedAgentBench (record lookups and orders)",
+              "48.7 → 53.3",
+              "81.3 → 86.3"
+            ]
+          },
           {
-            "_type": "span",
-            "_key": "s1c",
-            "marks": [],
-            "text": "특히 MedCalc-Bench에서 E4B의 56% 향상은 소형 에지 모델이 의학 계산 작업에서 크게 개선됐음을 보여준다."
+            "_type": "tableRow",
+            "_key": "r1a",
+            "cells": [
+              "MedCalc-Bench-Verified (clinical calculations)",
+              "37.9 → 59.1",
+              "66.2 → 72.8"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1b",
+            "cells": [
+              "AgentEHR (predictions from records)",
+              "10.2 → 27.7",
+              "23.5 → 30.7"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1c",
+            "cells": [
+              "ClinSeek-Bench (finding evidence)",
+              "33.5 → 44.0",
+              "47.2 → 49.1"
+            ]
           }
         ]
       },
       {
         "_type": "block",
         "_key": "b1f",
-        "style": "h3",
+        "style": "normal",
         "markDefs": [],
         "children": [
-          { "_type": "span", "_key": "s1e", "marks": [], "text": "실행 환경" }
+          {
+            "_type": "span",
+            "_key": "s1e",
+            "marks": [],
+            "text": "The gains are real, but look at the final scores too. The small model rose by 56% on calculations and still reached only 59.1. These are Google's own tests, and Google says that the prompts were mainly in English."
+          }
         ]
       },
       {
         "_type": "block",
         "_key": "b1h",
-        "style": "normal",
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s1g",
             "marks": [],
-            "text": "Hugging Face Transformers, vLLM, Ollama, llama.cpp, MLX, Unsloth 등 주요 프레임워크 모두에서 실행할 수 있다."
+            "text": "Can it be used to diagnose patients?"
           }
-        ]
-      }
-    ],
-    "changes": [
-      {
-        "_type": "block",
-        "_key": "b1j",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          { "_type": "span", "_key": "s1i", "marks": [], "text": "기존 방식" }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1l",
+        "_key": "b1m",
         "style": "normal",
-        "markDefs": [],
+        "markDefs": [
+          {
+            "_key": "l1j",
+            "_type": "link",
+            "href": "https://developers.google.com/health-ai-developer-foundations/medgemma/model-card",
+            "openInNewTab": true
+          }
+        ],
         "children": [
+          {
+            "_type": "span",
+            "_key": "s1i",
+            "marks": [],
+            "text": "Not directly. Google's "
+          },
           {
             "_type": "span",
             "_key": "s1k",
-            "marks": [],
-            "text": "기존 의료 AI 오픈 모델은 단순 텍스트 질의응답 수준에 머물렀다. 외부 데이터베이스 접근, 임상 계산, 근거 인용은 개발자가 별도로 파이프라인을 구축해야 했다. 소형 에지 모델의 의료 성능은 대형 모델과 격차가 컸다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1n",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          { "_type": "span", "_key": "s1m", "marks": [], "text": "변경된 방식" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1p",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+            "marks": ["l1j"],
+            "text": "model card"
+          },
           {
             "_type": "span",
-            "_key": "s1o",
+            "_key": "s1l",
             "marks": [],
-            "text": "MedGemma 2는 도구 호출 기능을 모델 수준에서 내장해 EHR 쿼리, 임상 계산, 가이드라인 인용을 단일 모델로 처리할 수 있다. E4B 4비트 모델은 4~5GB 메모리로 실행되므로 인터넷 연결이 없는 의료 현장 기기에서도 동작한다."
+            "text": " says that the outputs are not intended to directly inform diagnosis, patient management, treatment recommendations or clinical calculations. Developers must adapt and test the model for their own use."
           }
         ]
       },
       {
         "_type": "block",
         "_key": "b1r",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1o",
+            "_type": "link",
+            "href": "https://developers.google.com/health-ai-developer-foundations/terms",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s1n", "marks": [], "text": "The " },
+          {
+            "_type": "span",
+            "_key": "s1p",
+            "marks": ["l1o"],
+            "text": "terms of use"
+          },
+          {
+            "_type": "span",
+            "_key": "s1q",
+            "marks": [],
+            "text": " also require developers to seek approval from health regulators where it applies. The linked policy bans unlicensed medical practice and automated decisions in areas that affect people's wellbeing, including healthcare."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1t",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1q",
+            "_key": "s1s",
             "marks": [],
-            "text": "실제 영향 — DECHIVE 해석"
+            "text": "What the official sources don't say"
           }
         ]
       },
@@ -24795,23 +24834,13 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s1s",
-            "marks": [],
-            "text": "의료 AI 개발자에게 가장 주목할 변화는 "
-          },
-          {
-            "_type": "span",
-            "_key": "s1t",
-            "marks": ["strong"],
-            "text": "에이전트 아키텍처와의 결합"
-          },
-          {
-            "_type": "span",
             "_key": "s1u",
             "marks": [],
-            "text": "이다. 기존에는 LLM + 외부 도구 호출 로직을 따로 조합해야 했지만, MedGemma 2는 도구 호출을 모델 내부에서 처리하므로 EHR 접근부터 임상 계산, 출처 명시 보고서 생성까지 단일 에이전트 파이프라인으로 구성할 수 있다."
+            "text": "How MedGemma 2 performs in real clinics. The published results are from tests."
           }
-        ]
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
@@ -24823,24 +24852,21 @@
             "_type": "span",
             "_key": "s1w",
             "marks": [],
-            "text": "E4B 모델이 MedCalc-Bench에서 56% 향상이라는 큰 폭의 개선을 보인 점도 주목할 만하다. 소형 에지 모델의 의료 활용 가능성이 높아진다는 신호다."
+            "text": "How well it works in languages other than English."
           }
-        ]
+        ],
+        "listItem": "bullet",
+        "level": 1
       }
     ],
-    "possibilities": [
+    "changes": [
       {
         "_type": "block",
         "_key": "b1z",
-        "style": "h3",
+        "style": "h2",
         "markDefs": [],
         "children": [
-          {
-            "_type": "span",
-            "_key": "s1y",
-            "marks": [],
-            "text": "활용 사례 A — EHR 기반 임상 의사결정 지원 에이전트"
-          }
+          { "_type": "span", "_key": "s1y", "marks": [], "text": "Before" }
         ]
       },
       {
@@ -24853,27 +24879,22 @@
             "_type": "span",
             "_key": "s20",
             "marks": [],
-            "text": "적합한 사용자: 전자 의무 기록(EMR/EHR) 시스템을 운영하는 의료 IT 개발자 / 어떻게 시작하나: MedGemma 2 26B MoE를 Hugging Face에서 내려받아 vLLM 서버에 올리고, FHIR API와 연결한다. 모델이 환자 ID로 FHIR 쿼리를 생성하고 결과를 해석해 임상 요약을 작성하는 파이프라인을 구성한다. / 주의점: 모델 출력을 임상 의사결정의 최종 판단으로 쓸 수 없다. Google 이용 약관이 의료 진단 직접 사용을 금지하고 있으므로 의사의 검토 단계를 반드시 포함해야 한다."
+            "text": "Google says that MedGemma 1 and 1.5 were built for simple questions and answers. Developers who wanted the model to look up records, run calculations or cite sources had to build more of that themselves."
           }
         ]
       },
       {
         "_type": "block",
         "_key": "b23",
-        "style": "h3",
+        "style": "h2",
         "markDefs": [],
         "children": [
-          {
-            "_type": "span",
-            "_key": "s22",
-            "marks": [],
-            "text": "활용 사례 B — 오프라인 의료 현장 보조 도구"
-          }
+          { "_type": "span", "_key": "s22", "marks": [], "text": "Now" }
         ]
       },
       {
         "_type": "block",
-        "_key": "b27",
+        "_key": "b25",
         "style": "normal",
         "markDefs": [],
         "children": [
@@ -24881,33 +24902,35 @@
             "_type": "span",
             "_key": "s24",
             "marks": [],
-            "text": "적합한 사용자: 인터넷 연결이 불안정한 지역 클리닉이나 현장 의료팀 / 어떻게 시작하나: "
-          },
-          {
-            "_type": "span",
-            "_key": "s25",
-            "marks": ["code"],
-            "text": "ollama run medgemma2:e4b-4bit"
-          },
+            "text": "MedGemma 2 is trained to use tools and cite the material it is given. Developers still have to connect the tools, run the code and check the results."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b27",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
           {
             "_type": "span",
             "_key": "s26",
             "marks": [],
-            "text": " 형태로 E4B 4비트 모델을 현장 기기에 올린다. 4~5GB GPU 메모리를 갖춘 노트북이나 모바일 워크스테이션에서 실행할 수 있다. / 주의점: 4비트 양자화 모델은 성능이 16비트 대비 낮을 수 있으므로 배포 전 목표 작업별 평가를 별도로 수행해야 한다."
+            "text": "What it means — DECHIVE's read"
           }
         ]
       },
       {
         "_type": "block",
         "_key": "b29",
-        "style": "h3",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s28",
             "marks": [],
-            "text": "활용 사례 C — 가이드라인 기반 근거 인용 보고서 생성"
+            "text": "The most useful part may be where it runs. Hospitals often cannot send patient data to an outside service. An open model that runs on their own servers, or on a laptop with no internet, removes one obstacle."
           }
         ]
       },
@@ -24921,7 +24944,189 @@
             "_type": "span",
             "_key": "s2a",
             "marks": [],
-            "text": "적합한 사용자: 임상 가이드라인 준수 여부를 문서화해야 하는 의료기관 연구팀 / 어떻게 시작하나: 기관 가이드라인 PDF를 컨텍스트로 주입하고, MedGemma 2에게 임상 질의에 대해 가이드라인 구절을 직접 인용해 답변하도록 프롬프트를 구성한다. 모델이 근거 구절을 명시하므로 답변 검토 시간이 줄어든다. / 주의점: 모델이 인용하는 구절의 정확성을 사람이 최종 확인해야 한다."
+            "text": "It does not remove the others. A tool that queries patient records needs access controls, logs and human review. A cited source also has to be opened and read, because Google warns that the model can still say things its sources do not support."
+          }
+        ]
+      }
+    ],
+    "possibilities": [
+      {
+        "_type": "block",
+        "_key": "b2d",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2c",
+            "marks": [],
+            "text": "Use case A — A record search assistant for hospital developers"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2f",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2e",
+            "marks": [],
+            "text": "Who it's for: health IT teams that already run a FHIR system."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2h",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2g",
+            "marks": [],
+            "text": "How to start: run the 26B model on your own server and connect it to a test system with made-up patients. Let it write read-only queries and summaries."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2j",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2i",
+            "marks": [],
+            "text": "Watch out: do not connect it to real records until access rights, logging and review by a clinician are in place."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2l",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2k",
+            "marks": [],
+            "text": "Use case B — An offline prototype"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2n",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2m",
+            "marks": [],
+            "text": "Who it's for: developers building for clinics with a poor internet connection."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2r",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2o",
+            "marks": [],
+            "text": "How to start: try the smaller model with "
+          },
+          {
+            "_type": "span",
+            "_key": "s2p",
+            "marks": ["code"],
+            "text": "ollama run medgemma2:e4b"
+          },
+          {
+            "_type": "span",
+            "_key": "s2q",
+            "marks": [],
+            "text": ", or use Google's LiteRT version for phones and laptops."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2t",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2s",
+            "marks": [],
+            "text": "Watch out: smaller, compressed versions can perform differently from the original. Google says to test them separately."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2v",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2u",
+            "marks": [],
+            "text": "Use case C — Answers with quotes from your guidelines"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2x",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2w",
+            "marks": [],
+            "text": "Who it's for: research or quality teams that check documents against clinical guidelines."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2z",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2y",
+            "marks": [],
+            "text": "How to start: supply the guideline text, ask a question and require a quoted passage for each point."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b31",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s30",
+            "marks": [],
+            "text": "Watch out: compare each quote with the original. A citation shows where to look. It does not prove that the answer is right."
           }
         ]
       }
