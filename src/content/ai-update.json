@@ -31063,15 +31063,15 @@
   },
   {
     "_id": "ai-update-openai-decisions-api-general-availability",
-    "title": "OpenAI, Decisions API 정식 출시…AI 에이전트의 작은 판단을 구조화한다",
-    "summary": "OpenAI가 AI 애플리케이션의 분류·선택·평가 작업을 빠르게 처리하는 Decisions API를 정식 출시했다. GPT-6 Luna 기반으로 작동하며 텍스트·이미지·JSON을 분석해 확률, 선택지, 점수를 반환한다. 일반 Responses API 대비 최대 10배 빠른 처리를 지원한다고 발표했다.",
+    "title": "OpenAI Decisions API: fast yes/no answers for apps, explained",
+    "summary": "OpenAI's Decisions API went live for all developers on October 22, 2026. It returns a probability, a choice or a score instead of a long answer. Here is what it costs, how to start, and why a fast answer still needs checking.",
     "slug": "openai-decisions-api-general-availability",
     "publishedAt": "2026-10-23T03:00:00.000Z",
-    "updatedAt": "2026-10-23T07:14:53Z",
+    "updatedAt": "2026-12-22T00:00:00Z",
     "thumbnail": {
       "_type": "image",
-      "alt": "OpenAI Decisions API가 텍스트, 이미지, JSON 데이터를 GPT-6 Luna 모델로 분석해 조건의 확률, 사전 정의된 선택지, 평가 점수를 반환하는 구조를 설명한 DECHIVE AI Update 이미지.",
-      "caption": "Decisions API가 입력을 분석해 확률·선택지·점수를 반환하는 개념도. 출처: OpenAI 공식 발표(2026.10.22). 이미지: DECHIVE 자체 제작.",
+      "alt": "Concept image: text, an image and JSON data go into GPT-6 Luna, which returns a probability, a choice or a score",
+      "caption": "Concept image by DECHIVE. Information: OpenAI, October 22, 2026.",
       "asset": {
         "_id": "5b41285fc5c40bb2aaedc0c402356514f861ee64-1536x1024",
         "url": "/media/5b41285fc5c40bb2aaedc0c402356514f861ee64-1536x1024",
@@ -31080,7 +31080,7 @@
         }
       }
     },
-    "bodyText": "발표 일시와 조사 기준\n\n발표 주체: OpenAI\n\n공식 발표일: 2026년 10월 22일\n\n정확한 발표 시각: 미확인\n\nDECHIVE 기록·표시 일시: 2026년 10월 23일 12:00(한국시간)\n\n조사 기준: 한국시간 10월 22일 12:00 ~ 10월 23일 12:00\n\n출시 상태: 일반 제공(GA)\n\n공식 발표의 정확한 시각을 확인할 수 없어 위 조사 구간에 포함되는지는 확정할 수 없습니다. 원고의 기록·표시 일시와 공식 발표 일시는 별도로 구분합니다.\n\nAI가 모든 질문에 긴 답변을 만들어야 할까?\n\n생성형 AI는 질문을 받으면 문장을 생성하는 방식으로 널리 사용된다.\n\n사용자가 어떤 내용을 설명해 달라고 요청하거나 문서를 작성해 달라고 한다면 이러한 방식이 적합하다.\n\n하지만 모든 AI 작업에 긴 문장이 필요한 것은 아니다.\n\n예를 들어 고객 문의를 분류하는 시스템을 생각해 보자.\n\n고객이 환불을 요청했는지, 배송 상태를 문의했는지, 상담원 연결이 필요한지를 판단하는 작업에는 긴 설명보다 정확한 분류 결과가 중요하다.\n\nAI 에이전트 역시 여러 작업을 수행하는 과정에서 작은 판단을 반복한다.\n\n어떤 도구를 사용할 것인지, 현재 작업을 계속할 것인지, 사용자에게 추가 질문을 해야 할 것인지 결정해야 한다.\n\n이러한 판단이 수백 번 반복된다면 각각의 처리 시간과 비용이 전체 시스템의 성능에 영향을 미친다.\n\nOpenAI는 이 문제를 해결하기 위한 전용 API를 정식 출시했다.\n\n무엇이 발표됐는가?\n\n2026년 10월 22일 OpenAI는 Decisions API의 일반 제공을 시작했다.\n\nDecisions API는 GPT-6 Luna를 기반으로 작동한다.\n\n일반적인 생성형 AI API와 달리 개발자가 미리 정의한 질문과 가능한 결과를 중심으로 입력을 평가한다.\n\nOpenAI는 일반 Responses API를 통한 GPT-6 Luna 사용과 비교해 최대 10배 빠른 처리가 가능하다고 설명한다.\n\n다만 이는 제공사의 성능 주장으로, 모든 환경에서 동일한 속도 향상을 보장하는 수치는 아니다.\n\n주요 기능 ① Predicate — 조건 판단\n\nPredicate는 특정 조건이 참일 가능성을 평가한다.\n\n예를 들어 상품 사진을 분석하는 시스템에서 다음과 같은 질문을 정의할 수 있다.\n\n\"이 상품에 눈에 보이는 손상이 있는가?\"\n\nAPI는 해당 조건이 참일 것으로 추정하는 확률을 0에서 1 사이의 값으로 반환한다.\n\n여기서 주의할 점이 있다.\n\n0.95라는 결과가 나왔다고 해서 실제로 95%의 정확성이 검증됐다는 의미는 아니다.\n\n반환된 값은 모델이 추정한 확률이며, 실제 판단 기준으로 사용하려면 별도의 평가 데이터로 검증해야 한다.\n\n주요 기능 ② Choice — 선택지 분류\n\nChoice는 개발자가 미리 정의한 선택지 중 하나를 고른다.\n\n예를 들어 고객 문의를 다음과 같이 구분할 수 있다.\n\n환불 문의\n\n배송 문의\n\n상품 문의\n\n상담원 연결\n\n모델은 입력된 문의 내용을 분석해 가장 적합하다고 판단한 선택지를 반환한다.\n\n선택 결과와 함께 확률 분포 및 confidence 값도 제공한다.\n\n이를 활용하면 고객 문의를 담당 부서로 자동 전달하거나, AI 에이전트가 다음 작업을 선택하도록 만들 수 있다.\n\n주요 기능 ③ Score — 기준에 따른 평가\n\nScore는 순서가 있는 평가 기준을 사용한다.\n\n예를 들어 고객 문의의 긴급도를 다음과 같이 정의할 수 있다.\n\n0: 일반 문의\n\n1: 빠른 확인 필요\n\n2: 긴급 대응 필요\n\n모델은 해당 입력을 평가하고 정의된 수준에 대한 확률 분포를 계산한다.\n\n단계 인덱스는 0부터 시작한다. 최종 점수는 각 수준의 인덱스를 확률로 가중 평균한 값이다.\n\n따라서 결과가 반드시 정수로만 반환되는 것은 아니다.\n\n이러한 구조는 단순 분류보다 우선순위 판단이 필요한 시스템에 활용할 수 있다.\n\n주요 기능 ④ 한 번의 요청으로 최대 400개 질문\n\nDecisions API는 하나의 요청에 최대 400개 질문을 포함할 수 있다.\n\n공개 베타 당시 최대 200개였던 제한이 두 배로 확대됐다.\n\n개발자는 동일한 입력에 대해 여러 조건을 한 번에 평가할 수 있다.\n\n예를 들어 하나의 고객 문의를 분석하면서 문의 유형, 긴급도, 추가 확인 필요 여부를 함께 평가할 수 있다.\n\n다만 앞선 질문의 결과에 따라 다음 질문이 달라지는 경우에는 별도의 요청으로 처리해야 한다.\n\n주요 기능 ⑤ GPT-Live와 연동\n\n이번 정식 출시에서는 GPT-Live와의 기본 연동도 추가됐다.\n\n음성 AI가 대화하는 동안 Decisions API를 이용해 다음 행동을 선택할 수 있다.\n\n예를 들어 고객 상담 AI가 사용자의 발화를 분석해 추가 질문을 할지, 다른 부서로 연결할지, 현재 대화를 계속할지 결정하도록 구성할 수 있다.\n\nOpenAI는 음성 입력과 출력의 전사 이벤트를 이용해 Decisions API를 호출하는 방법을 공식 문서에서 안내한다.\n\n주요 기능 ⑥ 프롬프트 캐싱과 JSON 입력\n\n반복되는 입력 내용을 재사용할 수 있도록 프롬프트 캐싱을 지원한다.\n\n또한 구조화된 JSON 데이터를 문자열로 변환하지 않고 입력할 수 있다.\n\n질문별 이미지 입력도 지원한다. 이미지 수 제한은 실제 구현 시 최신 API 참조와 계정 조건을 확인해야 한다.\n\n파일 ID나 오디오 자체를 직접 전달하는 방식과 도구를 실제 실행하는 기능은 지원하지 않는다. 도구 호출 및 결과 기록을 판단 자료로 전달하는 것과 도구 실행은 구분해야 한다.\n\n도구를 실제 실행해야 한다면 애플리케이션이나 다른 API가 그 작업을 수행해야 한다.\n\n이용 대상과 지원 환경\n\nDecisions API는 OpenAI API를 사용하는 개발자와 기업을 대상으로 한다.\n\n주요 활용 영역은 다음과 같다.\n\n고객 문의 분류\n\n콘텐츠 평가 및 검토\n\nAI 에이전트 작업 경로 선택\n\n위험도가 높은 작업의 사전 평가\n\n실시간 음성 애플리케이션의 행동 선택\n\n반복적인 데이터 분류\n\n현재 지원 모델은 GPT-6 Luna 하나다.\n\n개발자는 전용 엔드포인트인 POST /v1/decisions를 사용한다.\n\n일반 ChatGPT 사용자에게 별도의 Decisions API 버튼이 추가된 것은 아니다.\n\n출시 상태·가격·제한\n\n2026년 10월 23일 공식 개발자 문서 기준이다.\n\n출시 상태: 일반 제공(GA)\n\n지원 모델: GPT-6 Luna\n\n일반 입력 가격: 100만 토큰당 $0.10\n\n캐시된 입력 가격: 100만 토큰당 $0.01\n\n30분 캐시 쓰기: 100만 토큰당 $0.125\n\n출력 토큰 요금: 없음\n\n요청당 질문 수: 1~400개\n\nZero Data Retention: 자격을 충족하는 고객 대상\n\n지역별 추론 처리: 미국·유럽 지원\n\n위 캐시 요금은 GPT-6 Luna의 표준 요금 기준이다. 일반 모델 가격표에는 12시간 캐시 쓰기 요금도 있지만, 현재 Decisions API 참조의 prompt_cache_options.ttl은 30m만 지원한다고 명시한다. 12시간 캐시를 이 API에서 선택할 수 있다고 해석해서는 안 된다.\n\n지역 처리 추가 요금과 긴 컨텍스트 입력 요금 배수가 적용될 수 있다.\n\n일반 API 지원 지역 전체에서 지역별 추론 처리가 동일하게 제공되는 것은 아니다.\n\n한국을 포함한 모든 국가에서 같은 처리 지역을 선택할 수 있다고 단정해서는 안 된다.\n\n또한 일반 제공 상태와 특정 계정의 실제 이용 가능 여부는 구분해야 한다. 계정별 호출 한도와 이용 조건은 API 대시보드에서 확인해야 한다.\n\n공식 출처\n\nOpenAI — Decisions API 정식 출시 발표\n\nOpenAI Developers — Decisions API Guide\n\nOpenAI Developers — Create a Decision\n\nOpenAI Developers — API Pricing\n\nOpenAI Developers — Data controls\n\n성능 개선 수치는 OpenAI가 발표한 수치이며, DECHIVE가 독립적으로 재현한 결과는 아니다. 기존 방식\n\n개발자는 작은 분류 작업에도 일반적인 생성형 AI 모델을 호출할 수 있었다.\n\n모델이 생성한 문장을 애플리케이션에서 다시 해석해 분류 결과나 다음 작업을 결정하는 방식이었다.\n\n물론 기존에도 구조화된 출력과 분류 모델을 이용하는 방법은 존재했다.\n\n변경된 방식\n\nDecisions API는 이러한 판단 작업에 특화된 전용 인터페이스를 제공한다.\n\n개발자가 가능한 결과와 평가 기준을 정의하면 모델이 확률, 선택지 또는 점수를 반환한다.\n\n실제 영향 — DECHIVE 해석\n\n이번 변화는 AI가 모든 작업에서 자연어 답변을 생성할 필요는 없다는 점을 보여준다.\n\n특히 AI 에이전트가 여러 도구와 작업을 연결하는 환경에서는 다음 행동을 빠르게 결정하는 기능이 중요하다.\n\n다만 판단 속도가 빨라졌다는 사실과 판단이 정확하다는 사실은 다르다.\n\n빠른 분류 결과를 얻는 기술과 그 결과를 신뢰할 수 있는지 검증하는 기술은 별도로 필요하다. 활용 사례 A — 고객 문의 자동 분류\n\n고객 문의가 접수되면 AI가 내용을 분석해 담당 부서를 선택하도록 만들 수 있다.\n\n실행 방법\n\n먼저 문의 유형을 정의한다.\n\n이후 과거 고객 문의 중 사람이 정확하게 분류한 데이터를 준비한다.\n\nDecisions API의 Choice 유형으로 문의를 분류하고, 실제 정답과 비교한다.\n\n확신이 낮거나 여러 부서에 걸친 문의는 사람이 검토하도록 처리한다.\n\n주의점: 모델이 선택한 부서가 항상 정답이라고 가정해서는 안 된다.\n\n활용 사례 B — AI 에이전트의 작업 실행 전 검토\n\nAI 에이전트가 특정 명령을 실행하기 전에 위험도를 평가하도록 구성할 수 있다.\n\n예를 들어 파일 삭제나 시스템 설정 변경 요청을 분석해 추가 승인 여부를 판단할 수 있다.\n\n실행 방법\n\n먼저 작업 유형별 위험 기준을 정한다.\n\nDecisions API가 위험도를 평가하도록 구성하고, 높은 위험으로 분류된 작업은 실행을 보류한다.\n\n실제 실행 권한은 별도의 시스템에서 통제한다.\n\n주의점: Decisions API의 판단을 보안 경계 자체로 사용해서는 안 된다. 권한 제한과 승인 절차가 별도로 필요하다.\n\n활용 사례 C — DECHIVE의 AI 검증 시스템\n\nDECHIVE 관점에서는 AI가 생성한 답변을 검토할 때 어떤 부분을 추가로 확인해야 하는지 분류하는 보조 계층으로 활용할 수 있다.\n\n예를 들어 AI 답변에 대해 다음 항목을 평가할 수 있다.\n\n출처 확인이 필요한 주장인가?\n\n수치나 날짜가 포함돼 있는가?\n\n최신 정보에 의존하는 내용인가?\n\n사람의 추가 검토가 필요한가?\n\n다만 이 결과는 검증 우선순위를 정하는 데 활용하는 것이지, 주장 자체가 사실임을 증명하는 것은 아니다.\n\n실제 API 실행 방법\n\n개발자는 공식 Playground에서 입력과 판단 기준을 먼저 시험할 수 있다.\n\n그다음 API 요청에 모델, 입력 데이터, 평가 질문을 전달한다.\n\nPOST /v1/decisions에 전달하는 요청 본문 예시는 다음과 같다.\n\n{\"model\": \"gpt-6-luna\", \"input\": \"주문한 상품이 파손되어 도착했습니다.\", \"questions\": [{\"type\": \"predicate\", \"name\": \"damage_report\", \"instructions\": \"고객이 상품 파손을 신고했는가?\"}]}\n\n정상적인 Predicate 응답의 answers 배열에는 해당 조건이 참일 것으로 추정한 probability가 반환된다. 질문에 따라 refusal이 반환될 수도 있으므로 애플리케이션에서 별도로 처리해야 한다.\n\n개발자는 사전에 검증한 임계값을 기준으로 다음 행동을 결정할 수 있다.\n\n실제 서비스에 적용하기 전에는 오탐과 미탐을 각각 측정해야 한다.\n\nDECHIVE의 검증 질문\n\nAI가 빠르게 판단할 수 있다면, 그 판단을 바로 실행해도 될까?\n\nAI 에이전트는 점점 더 많은 작업을 수행하고 있다.\n\n사용자의 요청을 이해하고, 필요한 도구를 선택하고, 실제 시스템에서 작업을 실행한다.\n\n이 과정에서 빠른 판단은 중요한 요소다.\n\n하지만 판단 속도가 빨라진다고 해서 판단의 정확성까지 자동으로 높아지는 것은 아니다.\n\n예를 들어 AI가 고객 문의를 잘못 분류하면 상담이 지연될 수 있다.\n\n위험한 시스템 명령을 안전하다고 잘못 판단하면 더 심각한 문제가 발생할 수 있다.\n\n이번 Decisions API는 이러한 판단 작업을 빠르고 구조적으로 처리하기 위한 도구다.\n\n그러나 최종적으로 중요한 질문은 여전히 남아 있다.\n\nAI가 어떤 기준으로 판단했는가?\n\n그 기준은 실제 업무에 적합한가?\n\n판단 결과를 검증할 수 있는가?\n\n잘못된 판단이 실제 행동으로 이어지지 않도록 보호할 수 있는가?\n\nDecisions API는 판단을 자동화하는 데 도움을 줄 수 있다.\n\n하지만 판단이 올바르다는 사실까지 보장하지는 않는다.\n\nAI가 더 빠르게 결정할수록, 우리는 그 결정이 실제로 옳은지 검증할 기준을 더 명확하게 만들어야 한다.",
+    "bodyText": "Dates and scope\n\nAnnounced: October 22, 2026, by OpenAI. The public beta began on October 6\n\nRecorded by DECHIVE: October 23, 2026, 12:00 KST. Checked again on December 22, 2026\n\nAvailability: generally available to developers who use the OpenAI API. It is not a new button in ChatGPT\n\nWhat was announced\n\nThe Decisions API is a service for apps that need a small, clear answer instead of a paragraph. The developer writes a question and the allowed answers. The model, GPT-6 Luna, picks from them.\n\nOpenAI says that it is up to 10 times faster than using the same model through its usual Responses API. That is OpenAI's own figure, and DECHIVE has not tested it.\n\nWhat kinds of answer can it give?\n\nIt accepts text, images and JSON. One request can hold up to 400 questions, twice the beta limit. If a question depends on an earlier answer, it needs a separate request.\n\nIt does not accept files or audio, and it does not carry out actions. Your app does that. It can, however, connect to GPT-Live, OpenAI's voice system, and choose the next step from the words being spoken.\n\nHow much does the Decisions API cost?\n\nThese are the standard GPT-6 Luna rates, checked on December 22, 2026.\n\nVery long inputs cost more, and so does processing in a chosen region. Regional processing is offered in the United States and Europe.\n\nDoes 0.95 mean that it is 95% correct?\n\nNo. It is the model's own estimate that the condition is true. To learn how often it is right, compare its answers with examples that people have already labelled.\n\nWhat the official sources don't say\n\nHow accurate the answers are for your kind of data. The customer results in the announcement come from those companies' own tests.\n\nWhere to set the limit for acting on an answer. That depends on what a mistake would cost you. Before\n\nDevelopers often asked a general model for text, then turned that text into a decision. Structured outputs and separate classifiers were other options.\n\nNow\n\nThere is one endpoint, POST /v1/decisions, made for this job. It returns typed values that an app can use directly.\n\nWhat it means — DECHIVE's read\n\nAI agents make many small choices: continue, retry, ask or stop. Making each one faster and cheaper can make the whole agent feel quicker.\n\nBut speed is not accuracy. A wrong decision also arrives faster, so the checks around it matter more. Use case A — Sorting customer messages\n\nWho it's for: support teams with many similar requests.\n\nHow to start: list your departments as choices. Run old messages that people have already sorted, and compare the results. Send low-confidence cases to a person.\n\nWatch out: a message can belong to two departments. Add an \"unclear\" option.\n\nUse case B — A risk check before an agent acts\n\nWho it's for: developers whose agents can delete files or change settings.\n\nHow to start: score each action for risk, and hold the high ones for human approval.\n\nWatch out: this is an extra check, not a security barrier. Keep real permission limits as well.\n\nUse case C — Finding claims that need checking\n\nWho it's for: editors and researchers.\n\nHow to start: ask several questions about each paragraph. Does it contain a number or a date? Could it be out of date? Does it need a source?\n\nWatch out: the result tells you what to check first. It does not tell you what is true.\n\nA first request to try\n\nSend this to POST /v1/decisions:\n\n{\"model\": \"gpt-6-luna\", \"input\": \"My order arrived broken.\", \"questions\": [{\"type\": \"predicate\", \"name\": \"damage_report\", \"instructions\": \"Is the customer reporting damage?\"}]}\n\nThe answer contains a probability. The model can also return a refusal, so handle that case too.",
     "body": [
       {
         "_type": "block",
@@ -31092,7 +31092,7 @@
             "_type": "span",
             "_key": "s0",
             "marks": [],
-            "text": "발표 일시와 조사 기준"
+            "text": "Dates and scope"
           }
         ]
       },
@@ -31106,7 +31106,7 @@
             "_type": "span",
             "_key": "s2",
             "marks": [],
-            "text": "발표 주체: OpenAI"
+            "text": "Announced: October 22, 2026, by OpenAI. The public beta began on October 6"
           }
         ],
         "listItem": "bullet",
@@ -31122,7 +31122,7 @@
             "_type": "span",
             "_key": "s4",
             "marks": [],
-            "text": "공식 발표일: 2026년 10월 22일"
+            "text": "Recorded by DECHIVE: October 23, 2026, 12:00 KST. Checked again on December 22, 2026"
           }
         ],
         "listItem": "bullet",
@@ -31138,7 +31138,7 @@
             "_type": "span",
             "_key": "s6",
             "marks": [],
-            "text": "정확한 발표 시각: 미확인"
+            "text": "Availability: generally available to developers who use the OpenAI API. It is not a new button in ChatGPT"
           }
         ],
         "listItem": "bullet",
@@ -31147,244 +31147,205 @@
       {
         "_type": "block",
         "_key": "b9",
-        "style": "normal",
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s8",
             "marks": [],
-            "text": "DECHIVE 기록·표시 일시: 2026년 10월 23일 12:00(한국시간)"
-          }
-        ],
-        "listItem": "bullet",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "bb",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sa",
-            "marks": [],
-            "text": "조사 기준: 한국시간 10월 22일 12:00 ~ 10월 23일 12:00"
-          }
-        ],
-        "listItem": "bullet",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "bd",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sc",
-            "marks": [],
-            "text": "출시 상태: 일반 제공(GA)"
-          }
-        ],
-        "listItem": "bullet",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "bf",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "se",
-            "marks": [],
-            "text": "공식 발표의 정확한 시각을 확인할 수 없어 위 조사 구간에 포함되는지는 확정할 수 없습니다. 원고의 기록·표시 일시와 공식 발표 일시는 별도로 구분합니다."
+            "text": "What was announced"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "bh",
+        "_key": "bg",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lb",
+            "_type": "link",
+            "href": "https://openai.com/index/decisions-api/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "sa", "marks": [], "text": "The " },
+          {
+            "_type": "span",
+            "_key": "sc",
+            "marks": ["lb"],
+            "text": "Decisions API"
+          },
+          {
+            "_type": "span",
+            "_key": "sd",
+            "marks": [],
+            "text": " is a service for apps that need a small, clear answer instead of a paragraph. The developer writes a question and the allowed answers. The model, "
+          },
+          {
+            "_type": "span",
+            "_key": "se",
+            "marks": ["strong"],
+            "text": "GPT-6 Luna"
+          },
+          {
+            "_type": "span",
+            "_key": "sf",
+            "marks": [],
+            "text": ", picks from them."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bk",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sh",
+            "marks": [],
+            "text": "OpenAI says that it is "
+          },
+          {
+            "_type": "span",
+            "_key": "si",
+            "marks": ["strong"],
+            "text": "up to 10 times faster"
+          },
+          {
+            "_type": "span",
+            "_key": "sj",
+            "marks": [],
+            "text": " than using the same model through its usual Responses API. That is OpenAI's own figure, and DECHIVE has not tested it."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bm",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "sg",
+            "_key": "sl",
             "marks": [],
-            "text": "AI가 모든 질문에 긴 답변을 만들어야 할까?"
+            "text": "What kinds of answer can it give?"
           }
         ]
       },
       {
-        "_type": "block",
-        "_key": "bj",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+        "_type": "table",
+        "_key": "tr",
+        "rows": [
           {
-            "_type": "span",
-            "_key": "si",
-            "marks": [],
-            "text": "생성형 AI는 질문을 받으면 문장을 생성하는 방식으로 널리 사용된다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bl",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+            "_type": "tableRow",
+            "_key": "rn",
+            "cells": ["Type", "Example question", "What comes back"]
+          },
           {
-            "_type": "span",
-            "_key": "sk",
-            "marks": [],
-            "text": "사용자가 어떤 내용을 설명해 달라고 요청하거나 문서를 작성해 달라고 한다면 이러한 방식이 적합하다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bn",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+            "_type": "tableRow",
+            "_key": "ro",
+            "cells": [
+              "Predicate",
+              "Is this product visibly damaged?",
+              "A probability from 0 to 1"
+            ]
+          },
           {
-            "_type": "span",
-            "_key": "sm",
-            "marks": [],
-            "text": "하지만 모든 AI 작업에 긴 문장이 필요한 것은 아니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bp",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+            "_type": "tableRow",
+            "_key": "rp",
+            "cells": [
+              "Choice",
+              "Which team should handle this message?",
+              "One of your options, with a confidence value"
+            ]
+          },
           {
-            "_type": "span",
-            "_key": "so",
-            "marks": [],
-            "text": "예를 들어 고객 문의를 분류하는 시스템을 생각해 보자."
+            "_type": "tableRow",
+            "_key": "rq",
+            "cells": [
+              "Score",
+              "How urgent is this, from 0 to 2?",
+              "A weighted average, so it can be 1.4"
+            ]
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "br",
+        "_key": "bw",
         "style": "normal",
-        "markDefs": [],
-        "children": [
+        "markDefs": [
           {
-            "_type": "span",
-            "_key": "sq",
-            "marks": [],
-            "text": "고객이 환불을 요청했는지, 배송 상태를 문의했는지, 상담원 연결이 필요한지를 판단하는 작업에는 긴 설명보다 정확한 분류 결과가 중요하다."
+            "_key": "lt",
+            "_type": "link",
+            "href": "https://developers.openai.com/api/docs/guides/decisions",
+            "openInNewTab": true
           }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bt",
-        "style": "normal",
-        "markDefs": [],
+        ],
         "children": [
           {
             "_type": "span",
             "_key": "ss",
             "marks": [],
-            "text": "AI 에이전트 역시 여러 작업을 수행하는 과정에서 작은 판단을 반복한다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bv",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+            "text": "It accepts text, images and JSON. One request can hold "
+          },
           {
             "_type": "span",
             "_key": "su",
+            "marks": ["lt"],
+            "text": "up to 400 questions"
+          },
+          {
+            "_type": "span",
+            "_key": "sv",
             "marks": [],
-            "text": "어떤 도구를 사용할 것인지, 현재 작업을 계속할 것인지, 사용자에게 추가 질문을 해야 할 것인지 결정해야 한다."
+            "text": ", twice the beta limit. If a question depends on an earlier answer, it needs a separate request."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "bx",
+        "_key": "b10",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "sw",
+            "_key": "sx",
             "marks": [],
-            "text": "이러한 판단이 수백 번 반복된다면 각각의 처리 시간과 비용이 전체 시스템의 성능에 영향을 미친다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bz",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+            "text": "It does not accept files or audio, and it does not carry out actions. Your app does that. It can, however, connect to "
+          },
           {
             "_type": "span",
             "_key": "sy",
+            "marks": ["strong"],
+            "text": "GPT-Live"
+          },
+          {
+            "_type": "span",
+            "_key": "sz",
             "marks": [],
-            "text": "OpenAI는 이 문제를 해결하기 위한 전용 API를 정식 출시했다."
+            "text": ", OpenAI's voice system, and choose the next step from the words being spoken."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b11",
+        "_key": "b12",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s10",
+            "_key": "s11",
             "marks": [],
-            "text": "무엇이 발표됐는가?"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b13",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s12",
-            "marks": [],
-            "text": "2026년 10월 22일 OpenAI는 Decisions API의 일반 제공을 시작했다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b15",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s14",
-            "marks": [],
-            "text": "Decisions API는 GPT-6 Luna를 기반으로 작동한다."
+            "text": "How much does the Decisions API cost?"
           }
         ]
       },
@@ -31392,56 +31353,56 @@
         "_type": "block",
         "_key": "b17",
         "style": "normal",
-        "markDefs": [],
+        "markDefs": [
+          {
+            "_key": "l14",
+            "_type": "link",
+            "href": "https://developers.openai.com/api/docs/pricing",
+            "openInNewTab": true
+          }
+        ],
         "children": [
+          {
+            "_type": "span",
+            "_key": "s13",
+            "marks": [],
+            "text": "These are the "
+          },
+          {
+            "_type": "span",
+            "_key": "s15",
+            "marks": ["l14"],
+            "text": "standard GPT-6 Luna rates"
+          },
           {
             "_type": "span",
             "_key": "s16",
             "marks": [],
-            "text": "일반적인 생성형 AI API와 달리 개발자가 미리 정의한 질문과 가능한 결과를 중심으로 입력을 평가한다."
+            "text": ", checked on December 22, 2026."
           }
         ]
       },
       {
-        "_type": "block",
-        "_key": "b19",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+        "_type": "table",
+        "_key": "t1d",
+        "rows": [
           {
-            "_type": "span",
-            "_key": "s18",
-            "marks": [],
-            "text": "OpenAI는 일반 Responses API를 통한 GPT-6 Luna 사용과 비교해 최대 10배 빠른 처리가 가능하다고 설명한다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1b",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+            "_type": "tableRow",
+            "_key": "r18",
+            "cells": ["Per 1 million tokens", "Price"]
+          },
+          { "_type": "tableRow", "_key": "r19", "cells": ["Input", "$0.10"] },
           {
-            "_type": "span",
-            "_key": "s1a",
-            "marks": [],
-            "text": "다만 이는 제공사의 성능 주장으로, 모든 환경에서 동일한 속도 향상을 보장하는 수치는 아니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1d",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
+            "_type": "tableRow",
+            "_key": "r1a",
+            "cells": ["Reused (cached) input", "$0.01"]
+          },
           {
-            "_type": "span",
-            "_key": "s1c",
-            "marks": [],
-            "text": "주요 기능 ① Predicate — 조건 판단"
-          }
+            "_type": "tableRow",
+            "_key": "r1b",
+            "cells": ["Saving input to the cache", "$0.125"]
+          },
+          { "_type": "tableRow", "_key": "r1c", "cells": ["Output", "Free"] }
         ]
       },
       {
@@ -31454,21 +31415,21 @@
             "_type": "span",
             "_key": "s1e",
             "marks": [],
-            "text": "Predicate는 특정 조건이 참일 가능성을 평가한다."
+            "text": "Very long inputs cost more, and so does processing in a chosen region. Regional processing is offered in the United States and Europe."
           }
         ]
       },
       {
         "_type": "block",
         "_key": "b1h",
-        "style": "normal",
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s1g",
             "marks": [],
-            "text": "예를 들어 상품 사진을 분석하는 시스템에서 다음과 같은 질문을 정의할 수 있다."
+            "text": "Does 0.95 mean that it is 95% correct?"
           }
         ]
       },
@@ -31482,21 +31443,21 @@
             "_type": "span",
             "_key": "s1i",
             "marks": [],
-            "text": "\"이 상품에 눈에 보이는 손상이 있는가?\""
+            "text": "No. It is the model's own estimate that the condition is true. To learn how often it is right, compare its answers with examples that people have already labelled."
           }
         ]
       },
       {
         "_type": "block",
         "_key": "b1l",
-        "style": "normal",
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s1k",
             "marks": [],
-            "text": "API는 해당 조건이 참일 것으로 추정하는 확률을 0에서 1 사이의 값으로 반환한다."
+            "text": "What the official sources don't say"
           }
         ]
       },
@@ -31510,9 +31471,11 @@
             "_type": "span",
             "_key": "s1m",
             "marks": [],
-            "text": "여기서 주의할 점이 있다."
+            "text": "How accurate the answers are for your kind of data. The customer results in the announcement come from those companies' own tests."
           }
-        ]
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
@@ -31524,64 +31487,44 @@
             "_type": "span",
             "_key": "s1o",
             "marks": [],
-            "text": "0.95라는 결과가 나왔다고 해서 실제로 95%의 정확성이 검증됐다는 의미는 아니다."
+            "text": "Where to set the limit for acting on an answer. That depends on what a mistake would cost you."
           }
-        ]
-      },
+        ],
+        "listItem": "bullet",
+        "level": 1
+      }
+    ],
+    "changes": [
       {
         "_type": "block",
         "_key": "b1r",
-        "style": "normal",
+        "style": "h2",
         "markDefs": [],
         "children": [
-          {
-            "_type": "span",
-            "_key": "s1q",
-            "marks": [],
-            "text": "반환된 값은 모델이 추정한 확률이며, 실제 판단 기준으로 사용하려면 별도의 평가 데이터로 검증해야 한다."
-          }
+          { "_type": "span", "_key": "s1q", "marks": [], "text": "Before" }
         ]
       },
       {
         "_type": "block",
         "_key": "b1t",
-        "style": "h2",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s1s",
             "marks": [],
-            "text": "주요 기능 ② Choice — 선택지 분류"
+            "text": "Developers often asked a general model for text, then turned that text into a decision. Structured outputs and separate classifiers were other options."
           }
         ]
       },
       {
         "_type": "block",
         "_key": "b1v",
-        "style": "normal",
+        "style": "h2",
         "markDefs": [],
         "children": [
-          {
-            "_type": "span",
-            "_key": "s1u",
-            "marks": [],
-            "text": "Choice는 개발자가 미리 정의한 선택지 중 하나를 고른다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1x",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1w",
-            "marks": [],
-            "text": "예를 들어 고객 문의를 다음과 같이 구분할 수 있다."
-          }
+          { "_type": "span", "_key": "s1u", "marks": [], "text": "Now" }
         ]
       },
       {
@@ -31590,21 +31533,39 @@
         "style": "normal",
         "markDefs": [],
         "children": [
-          { "_type": "span", "_key": "s1y", "marks": [], "text": "환불 문의" }
-        ],
-        "listItem": "bullet",
-        "level": 1
+          {
+            "_type": "span",
+            "_key": "s1w",
+            "marks": [],
+            "text": "There is one endpoint, "
+          },
+          {
+            "_type": "span",
+            "_key": "s1x",
+            "marks": ["code"],
+            "text": "POST /v1/decisions"
+          },
+          {
+            "_type": "span",
+            "_key": "s1y",
+            "marks": [],
+            "text": ", made for this job. It returns typed values that an app can use directly."
+          }
+        ]
       },
       {
         "_type": "block",
         "_key": "b21",
-        "style": "normal",
+        "style": "h2",
         "markDefs": [],
         "children": [
-          { "_type": "span", "_key": "s20", "marks": [], "text": "배송 문의" }
-        ],
-        "listItem": "bullet",
-        "level": 1
+          {
+            "_type": "span",
+            "_key": "s20",
+            "marks": [],
+            "text": "What it means — DECHIVE's read"
+          }
+        ]
       },
       {
         "_type": "block",
@@ -31612,10 +31573,13 @@
         "style": "normal",
         "markDefs": [],
         "children": [
-          { "_type": "span", "_key": "s22", "marks": [], "text": "상품 문의" }
-        ],
-        "listItem": "bullet",
-        "level": 1
+          {
+            "_type": "span",
+            "_key": "s22",
+            "marks": [],
+            "text": "AI agents make many small choices: continue, retry, ask or stop. Making each one faster and cheaper can make the whole agent feel quicker."
+          }
+        ]
       },
       {
         "_type": "block",
@@ -31623,22 +31587,27 @@
         "style": "normal",
         "markDefs": [],
         "children": [
-          { "_type": "span", "_key": "s24", "marks": [], "text": "상담원 연결" }
-        ],
-        "listItem": "bullet",
-        "level": 1
-      },
+          {
+            "_type": "span",
+            "_key": "s24",
+            "marks": [],
+            "text": "But speed is not accuracy. A wrong decision also arrives faster, so the checks around it matter more."
+          }
+        ]
+      }
+    ],
+    "possibilities": [
       {
         "_type": "block",
         "_key": "b27",
-        "style": "normal",
+        "style": "h3",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s26",
             "marks": [],
-            "text": "모델은 입력된 문의 내용을 분석해 가장 적합하다고 판단한 선택지를 반환한다."
+            "text": "Use case A — Sorting customer messages"
           }
         ]
       },
@@ -31652,7 +31621,7 @@
             "_type": "span",
             "_key": "s28",
             "marks": [],
-            "text": "선택 결과와 함께 확률 분포 및 confidence 값도 제공한다."
+            "text": "Who it's for: support teams with many similar requests."
           }
         ]
       },
@@ -31666,35 +31635,35 @@
             "_type": "span",
             "_key": "s2a",
             "marks": [],
-            "text": "이를 활용하면 고객 문의를 담당 부서로 자동 전달하거나, AI 에이전트가 다음 작업을 선택하도록 만들 수 있다."
+            "text": "How to start: list your departments as choices. Run old messages that people have already sorted, and compare the results. Send low-confidence cases to a person."
           }
         ]
       },
       {
         "_type": "block",
         "_key": "b2d",
-        "style": "h2",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s2c",
             "marks": [],
-            "text": "주요 기능 ③ Score — 기준에 따른 평가"
+            "text": "Watch out: a message can belong to two departments. Add an \"unclear\" option."
           }
         ]
       },
       {
         "_type": "block",
         "_key": "b2f",
-        "style": "normal",
+        "style": "h3",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s2e",
             "marks": [],
-            "text": "Score는 순서가 있는 평가 기준을 사용한다."
+            "text": "Use case B — A risk check before an agent acts"
           }
         ]
       },
@@ -31708,7 +31677,7 @@
             "_type": "span",
             "_key": "s2g",
             "marks": [],
-            "text": "예를 들어 고객 문의의 긴급도를 다음과 같이 정의할 수 있다."
+            "text": "Who it's for: developers whose agents can delete files or change settings."
           }
         ]
       },
@@ -31722,11 +31691,9 @@
             "_type": "span",
             "_key": "s2i",
             "marks": [],
-            "text": "0: 일반 문의"
+            "text": "How to start: score each action for risk, and hold the high ones for human approval."
           }
-        ],
-        "listItem": "bullet",
-        "level": 1
+        ]
       },
       {
         "_type": "block",
@@ -31738,27 +31705,23 @@
             "_type": "span",
             "_key": "s2k",
             "marks": [],
-            "text": "1: 빠른 확인 필요"
+            "text": "Watch out: this is an extra check, not a security barrier. Keep real permission limits as well."
           }
-        ],
-        "listItem": "bullet",
-        "level": 1
+        ]
       },
       {
         "_type": "block",
         "_key": "b2n",
-        "style": "normal",
+        "style": "h3",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s2m",
             "marks": [],
-            "text": "2: 긴급 대응 필요"
+            "text": "Use case C — Finding claims that need checking"
           }
-        ],
-        "listItem": "bullet",
-        "level": 1
+        ]
       },
       {
         "_type": "block",
@@ -31770,7 +31733,7 @@
             "_type": "span",
             "_key": "s2o",
             "marks": [],
-            "text": "모델은 해당 입력을 평가하고 정의된 수준에 대한 확률 분포를 계산한다."
+            "text": "Who it's for: editors and researchers."
           }
         ]
       },
@@ -31784,7 +31747,7 @@
             "_type": "span",
             "_key": "s2q",
             "marks": [],
-            "text": "단계 인덱스는 0부터 시작한다. 최종 점수는 각 수준의 인덱스를 확률로 가중 평균한 값이다."
+            "text": "How to start: ask several questions about each paragraph. Does it contain a number or a date? Could it be out of date? Does it need a source?"
           }
         ]
       },
@@ -31798,35 +31761,21 @@
             "_type": "span",
             "_key": "s2s",
             "marks": [],
-            "text": "따라서 결과가 반드시 정수로만 반환되는 것은 아니다."
+            "text": "Watch out: the result tells you what to check first. It does not tell you what is true."
           }
         ]
       },
       {
         "_type": "block",
         "_key": "b2v",
-        "style": "normal",
+        "style": "h3",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s2u",
             "marks": [],
-            "text": "이러한 구조는 단순 분류보다 우선순위 판단이 필요한 시스템에 활용할 수 있다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2x",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2w",
-            "marks": [],
-            "text": "주요 기능 ④ 한 번의 요청으로 최대 400개 질문"
+            "text": "A first request to try"
           }
         ]
       },
@@ -31838,10 +31787,17 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s2y",
+            "_key": "s2w",
             "marks": [],
-            "text": "Decisions API는 하나의 요청에 최대 400개 질문을 포함할 수 있다."
-          }
+            "text": "Send this to "
+          },
+          {
+            "_type": "span",
+            "_key": "s2x",
+            "marks": ["code"],
+            "text": "POST /v1/decisions"
+          },
+          { "_type": "span", "_key": "s2y", "marks": [], "text": ":" }
         ]
       },
       {
@@ -31853,36 +31809,8 @@
           {
             "_type": "span",
             "_key": "s30",
-            "marks": [],
-            "text": "공개 베타 당시 최대 200개였던 제한이 두 배로 확대됐다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b33",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s32",
-            "marks": [],
-            "text": "개발자는 동일한 입력에 대해 여러 조건을 한 번에 평가할 수 있다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b35",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s34",
-            "marks": [],
-            "text": "예를 들어 하나의 고객 문의를 분석하면서 문의 유형, 긴급도, 추가 확인 필요 여부를 함께 평가할 수 있다."
+            "marks": ["code"],
+            "text": "{\"model\": \"gpt-6-luna\", \"input\": \"My order arrived broken.\", \"questions\": [{\"type\": \"predicate\", \"name\": \"damage_report\", \"instructions\": \"Is the customer reporting damage?\"}]}"
           }
         ]
       },
@@ -31894,1641 +31822,39 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s36",
+            "_key": "s32",
             "marks": [],
-            "text": "다만 앞선 질문의 결과에 따라 다음 질문이 달라지는 경우에는 별도의 요청으로 처리해야 한다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b39",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s38",
-            "marks": [],
-            "text": "주요 기능 ⑤ GPT-Live와 연동"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3b",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3a",
-            "marks": [],
-            "text": "이번 정식 출시에서는 GPT-Live와의 기본 연동도 추가됐다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3d",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3c",
-            "marks": [],
-            "text": "음성 AI가 대화하는 동안 Decisions API를 이용해 다음 행동을 선택할 수 있다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3f",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3e",
-            "marks": [],
-            "text": "예를 들어 고객 상담 AI가 사용자의 발화를 분석해 추가 질문을 할지, 다른 부서로 연결할지, 현재 대화를 계속할지 결정하도록 구성할 수 있다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3h",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3g",
-            "marks": [],
-            "text": "OpenAI는 음성 입력과 출력의 전사 이벤트를 이용해 Decisions API를 호출하는 방법을 공식 문서에서 안내한다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3j",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3i",
-            "marks": [],
-            "text": "주요 기능 ⑥ 프롬프트 캐싱과 JSON 입력"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3l",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3k",
-            "marks": [],
-            "text": "반복되는 입력 내용을 재사용할 수 있도록 프롬프트 캐싱을 지원한다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3n",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3m",
-            "marks": [],
-            "text": "또한 구조화된 JSON 데이터를 문자열로 변환하지 않고 입력할 수 있다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3p",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3o",
-            "marks": [],
-            "text": "질문별 이미지 입력도 지원한다. 이미지 수 제한은 실제 구현 시 최신 API 참조와 계정 조건을 확인해야 한다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3r",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3q",
-            "marks": [],
-            "text": "파일 ID나 오디오 자체를 직접 전달하는 방식과 도구를 실제 실행하는 기능은 지원하지 않는다. 도구 호출 및 결과 기록을 판단 자료로 전달하는 것과 도구 실행은 구분해야 한다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3t",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3s",
-            "marks": [],
-            "text": "도구를 실제 실행해야 한다면 애플리케이션이나 다른 API가 그 작업을 수행해야 한다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3v",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3u",
-            "marks": [],
-            "text": "이용 대상과 지원 환경"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3x",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3w",
-            "marks": [],
-            "text": "Decisions API는 OpenAI API를 사용하는 개발자와 기업을 대상으로 한다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b3z",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s3y",
-            "marks": [],
-            "text": "주요 활용 영역은 다음과 같다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b41",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s40",
-            "marks": [],
-            "text": "고객 문의 분류"
-          }
-        ],
-        "listItem": "bullet",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b43",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s42",
-            "marks": [],
-            "text": "콘텐츠 평가 및 검토"
-          }
-        ],
-        "listItem": "bullet",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b45",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s44",
-            "marks": [],
-            "text": "AI 에이전트 작업 경로 선택"
-          }
-        ],
-        "listItem": "bullet",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b47",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s46",
-            "marks": [],
-            "text": "위험도가 높은 작업의 사전 평가"
-          }
-        ],
-        "listItem": "bullet",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b49",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s48",
-            "marks": [],
-            "text": "실시간 음성 애플리케이션의 행동 선택"
-          }
-        ],
-        "listItem": "bullet",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b4b",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4a",
-            "marks": [],
-            "text": "반복적인 데이터 분류"
-          }
-        ],
-        "listItem": "bullet",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b4d",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4c",
-            "marks": [],
-            "text": "현재 지원 모델은 GPT-6 Luna 하나다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4f",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4e",
-            "marks": [],
-            "text": "개발자는 전용 엔드포인트인 POST /v1/decisions를 사용한다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4h",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4g",
-            "marks": [],
-            "text": "일반 ChatGPT 사용자에게 별도의 Decisions API 버튼이 추가된 것은 아니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4j",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4i",
-            "marks": [],
-            "text": "출시 상태·가격·제한"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4l",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4k",
-            "marks": [],
-            "text": "2026년 10월 23일 공식 개발자 문서 기준이다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b4n",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4m",
-            "marks": [],
-            "text": "출시 상태: 일반 제공(GA)"
-          }
-        ],
-        "listItem": "bullet",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b4p",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4o",
-            "marks": [],
-            "text": "지원 모델: GPT-6 Luna"
-          }
-        ],
-        "listItem": "bullet",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b4r",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4q",
-            "marks": [],
-            "text": "일반 입력 가격: 100만 토큰당 $0.10"
-          }
-        ],
-        "listItem": "bullet",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b4t",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4s",
-            "marks": [],
-            "text": "캐시된 입력 가격: 100만 토큰당 $0.01"
-          }
-        ],
-        "listItem": "bullet",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b4v",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4u",
-            "marks": [],
-            "text": "30분 캐시 쓰기: 100만 토큰당 $0.125"
-          }
-        ],
-        "listItem": "bullet",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b4x",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4w",
-            "marks": [],
-            "text": "출력 토큰 요금: 없음"
-          }
-        ],
-        "listItem": "bullet",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b4z",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s4y",
-            "marks": [],
-            "text": "요청당 질문 수: 1~400개"
-          }
-        ],
-        "listItem": "bullet",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b51",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s50",
-            "marks": [],
-            "text": "Zero Data Retention: 자격을 충족하는 고객 대상"
-          }
-        ],
-        "listItem": "bullet",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b53",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s52",
-            "marks": [],
-            "text": "지역별 추론 처리: 미국·유럽 지원"
-          }
-        ],
-        "listItem": "bullet",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b59",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s54",
-            "marks": [],
-            "text": "위 캐시 요금은 GPT-6 Luna의 표준 요금 기준이다. 일반 모델 가격표에는 12시간 캐시 쓰기 요금도 있지만, 현재 Decisions API 참조의 "
+            "text": "The answer contains a "
           },
           {
             "_type": "span",
-            "_key": "s55",
-            "marks": ["code"],
-            "text": "prompt_cache_options.ttl"
-          },
-          { "_type": "span", "_key": "s56", "marks": [], "text": "은 " },
-          { "_type": "span", "_key": "s57", "marks": ["code"], "text": "30m" },
-          {
-            "_type": "span",
-            "_key": "s58",
-            "marks": [],
-            "text": "만 지원한다고 명시한다. 12시간 캐시를 이 API에서 선택할 수 있다고 해석해서는 안 된다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b5b",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s5a",
-            "marks": [],
-            "text": "지역 처리 추가 요금과 긴 컨텍스트 입력 요금 배수가 적용될 수 있다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b5d",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s5c",
-            "marks": [],
-            "text": "일반 API 지원 지역 전체에서 지역별 추론 처리가 동일하게 제공되는 것은 아니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b5f",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s5e",
-            "marks": [],
-            "text": "한국을 포함한 모든 국가에서 같은 처리 지역을 선택할 수 있다고 단정해서는 안 된다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b5h",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s5g",
-            "marks": [],
-            "text": "또한 일반 제공 상태와 특정 계정의 실제 이용 가능 여부는 구분해야 한다. 계정별 호출 한도와 이용 조건은 API 대시보드에서 확인해야 한다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b5j",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          { "_type": "span", "_key": "s5i", "marks": [], "text": "공식 출처" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b5m",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l5k",
-            "_type": "link",
-            "href": "https://openai.com/index/decisions-api/",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s5l",
-            "marks": ["l5k"],
-            "text": "OpenAI — Decisions API 정식 출시 발표"
-          }
-        ],
-        "listItem": "bullet",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b5p",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l5n",
-            "_type": "link",
-            "href": "https://developers.openai.com/api/docs/guides/decisions",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s5o",
-            "marks": ["l5n"],
-            "text": "OpenAI Developers — Decisions API Guide"
-          }
-        ],
-        "listItem": "bullet",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b5s",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l5q",
-            "_type": "link",
-            "href": "https://developers.openai.com/api/reference/resources/decisions/methods/create",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s5r",
-            "marks": ["l5q"],
-            "text": "OpenAI Developers — Create a Decision"
-          }
-        ],
-        "listItem": "bullet",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b5v",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l5t",
-            "_type": "link",
-            "href": "https://developers.openai.com/api/docs/pricing",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s5u",
-            "marks": ["l5t"],
-            "text": "OpenAI Developers — API Pricing"
-          }
-        ],
-        "listItem": "bullet",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b5y",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l5w",
-            "_type": "link",
-            "href": "https://developers.openai.com/api/docs/guides/your-data",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s5x",
-            "marks": ["l5w"],
-            "text": "OpenAI Developers — Data controls"
-          }
-        ],
-        "listItem": "bullet",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b60",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s5z",
-            "marks": [],
-            "text": "성능 개선 수치는 OpenAI가 발표한 수치이며, DECHIVE가 독립적으로 재현한 결과는 아니다."
-          }
-        ]
-      }
-    ],
-    "changes": [
-      {
-        "_type": "block",
-        "_key": "b62",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          { "_type": "span", "_key": "s61", "marks": [], "text": "기존 방식" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b64",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s63",
-            "marks": [],
-            "text": "개발자는 작은 분류 작업에도 일반적인 생성형 AI 모델을 호출할 수 있었다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b66",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s65",
-            "marks": [],
-            "text": "모델이 생성한 문장을 애플리케이션에서 다시 해석해 분류 결과나 다음 작업을 결정하는 방식이었다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b68",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s67",
-            "marks": [],
-            "text": "물론 기존에도 구조화된 출력과 분류 모델을 이용하는 방법은 존재했다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b6a",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          { "_type": "span", "_key": "s69", "marks": [], "text": "변경된 방식" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b6c",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s6b",
-            "marks": [],
-            "text": "Decisions API는 이러한 판단 작업에 특화된 전용 인터페이스를 제공한다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b6e",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s6d",
-            "marks": [],
-            "text": "개발자가 가능한 결과와 평가 기준을 정의하면 모델이 확률, 선택지 또는 점수를 반환한다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b6g",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s6f",
-            "marks": [],
-            "text": "실제 영향 — DECHIVE 해석"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b6i",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s6h",
-            "marks": [],
-            "text": "이번 변화는 AI가 모든 작업에서 자연어 답변을 생성할 필요는 없다는 점을 보여준다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b6k",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s6j",
-            "marks": [],
-            "text": "특히 AI 에이전트가 여러 도구와 작업을 연결하는 환경에서는 다음 행동을 빠르게 결정하는 기능이 중요하다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b6m",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s6l",
-            "marks": [],
-            "text": "다만 판단 속도가 빨라졌다는 사실과 판단이 정확하다는 사실은 다르다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b6o",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s6n",
-            "marks": [],
-            "text": "빠른 분류 결과를 얻는 기술과 그 결과를 신뢰할 수 있는지 검증하는 기술은 별도로 필요하다."
-          }
-        ]
-      }
-    ],
-    "possibilities": [
-      {
-        "_type": "block",
-        "_key": "b6q",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s6p",
-            "marks": [],
-            "text": "활용 사례 A — 고객 문의 자동 분류"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b6s",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s6r",
-            "marks": [],
-            "text": "고객 문의가 접수되면 AI가 내용을 분석해 담당 부서를 선택하도록 만들 수 있다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b6u",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s6t",
-            "marks": ["strong"],
-            "text": "실행 방법"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b6w",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s6v",
-            "marks": [],
-            "text": "먼저 문의 유형을 정의한다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b6y",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s6x",
-            "marks": [],
-            "text": "이후 과거 고객 문의 중 사람이 정확하게 분류한 데이터를 준비한다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b70",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s6z",
-            "marks": [],
-            "text": "Decisions API의 Choice 유형으로 문의를 분류하고, 실제 정답과 비교한다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b72",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s71",
-            "marks": [],
-            "text": "확신이 낮거나 여러 부서에 걸친 문의는 사람이 검토하도록 처리한다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b74",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s73",
-            "marks": [],
-            "text": "주의점: 모델이 선택한 부서가 항상 정답이라고 가정해서는 안 된다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b76",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s75",
-            "marks": [],
-            "text": "활용 사례 B — AI 에이전트의 작업 실행 전 검토"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b78",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s77",
-            "marks": [],
-            "text": "AI 에이전트가 특정 명령을 실행하기 전에 위험도를 평가하도록 구성할 수 있다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b7a",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s79",
-            "marks": [],
-            "text": "예를 들어 파일 삭제나 시스템 설정 변경 요청을 분석해 추가 승인 여부를 판단할 수 있다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b7c",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s7b",
-            "marks": ["strong"],
-            "text": "실행 방법"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b7e",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s7d",
-            "marks": [],
-            "text": "먼저 작업 유형별 위험 기준을 정한다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b7g",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s7f",
-            "marks": [],
-            "text": "Decisions API가 위험도를 평가하도록 구성하고, 높은 위험으로 분류된 작업은 실행을 보류한다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b7i",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s7h",
-            "marks": [],
-            "text": "실제 실행 권한은 별도의 시스템에서 통제한다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b7k",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s7j",
-            "marks": [],
-            "text": "주의점: Decisions API의 판단을 보안 경계 자체로 사용해서는 안 된다. 권한 제한과 승인 절차가 별도로 필요하다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b7m",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s7l",
-            "marks": [],
-            "text": "활용 사례 C — DECHIVE의 AI 검증 시스템"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b7o",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s7n",
-            "marks": [],
-            "text": "DECHIVE 관점에서는 AI가 생성한 답변을 검토할 때 어떤 부분을 추가로 확인해야 하는지 분류하는 보조 계층으로 활용할 수 있다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b7q",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s7p",
-            "marks": [],
-            "text": "예를 들어 AI 답변에 대해 다음 항목을 평가할 수 있다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b7s",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s7r",
-            "marks": [],
-            "text": "출처 확인이 필요한 주장인가?"
-          }
-        ],
-        "listItem": "bullet",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b7u",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s7t",
-            "marks": [],
-            "text": "수치나 날짜가 포함돼 있는가?"
-          }
-        ],
-        "listItem": "bullet",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b7w",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s7v",
-            "marks": [],
-            "text": "최신 정보에 의존하는 내용인가?"
-          }
-        ],
-        "listItem": "bullet",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b7y",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s7x",
-            "marks": [],
-            "text": "사람의 추가 검토가 필요한가?"
-          }
-        ],
-        "listItem": "bullet",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b80",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s7z",
-            "marks": [],
-            "text": "다만 이 결과는 검증 우선순위를 정하는 데 활용하는 것이지, 주장 자체가 사실임을 증명하는 것은 아니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b82",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s81",
-            "marks": [],
-            "text": "실제 API 실행 방법"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b84",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s83",
-            "marks": [],
-            "text": "개발자는 공식 Playground에서 입력과 판단 기준을 먼저 시험할 수 있다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b86",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s85",
-            "marks": [],
-            "text": "그다음 API 요청에 모델, 입력 데이터, 평가 질문을 전달한다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b89",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s87",
-            "marks": ["code"],
-            "text": "POST /v1/decisions"
-          },
-          {
-            "_type": "span",
-            "_key": "s88",
-            "marks": [],
-            "text": "에 전달하는 요청 본문 예시는 다음과 같다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b8b",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s8a",
-            "marks": ["code"],
-            "text": "{\"model\": \"gpt-6-luna\", \"input\": \"주문한 상품이 파손되어 도착했습니다.\", \"questions\": [{\"type\": \"predicate\", \"name\": \"damage_report\", \"instructions\": \"고객이 상품 파손을 신고했는가?\"}]}"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b8j",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s8c",
-            "marks": [],
-            "text": "정상적인 Predicate 응답의 "
-          },
-          {
-            "_type": "span",
-            "_key": "s8d",
-            "marks": ["code"],
-            "text": "answers"
-          },
-          {
-            "_type": "span",
-            "_key": "s8e",
-            "marks": [],
-            "text": " 배열에는 해당 조건이 참일 것으로 추정한 "
-          },
-          {
-            "_type": "span",
-            "_key": "s8f",
+            "_key": "s33",
             "marks": ["code"],
             "text": "probability"
           },
           {
             "_type": "span",
-            "_key": "s8g",
+            "_key": "s34",
             "marks": [],
-            "text": "가 반환된다. 질문에 따라 "
+            "text": ". The model can also return a "
           },
           {
             "_type": "span",
-            "_key": "s8h",
+            "_key": "s35",
             "marks": ["code"],
             "text": "refusal"
           },
           {
             "_type": "span",
-            "_key": "s8i",
+            "_key": "s36",
             "marks": [],
-            "text": "이 반환될 수도 있으므로 애플리케이션에서 별도로 처리해야 한다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b8l",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s8k",
-            "marks": [],
-            "text": "개발자는 사전에 검증한 임계값을 기준으로 다음 행동을 결정할 수 있다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b8n",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s8m",
-            "marks": [],
-            "text": "실제 서비스에 적용하기 전에는 오탐과 미탐을 각각 측정해야 한다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b8p",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s8o",
-            "marks": [],
-            "text": "DECHIVE의 검증 질문"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b8r",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s8q",
-            "marks": [],
-            "text": "AI가 빠르게 판단할 수 있다면, 그 판단을 바로 실행해도 될까?"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b8t",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s8s",
-            "marks": [],
-            "text": "AI 에이전트는 점점 더 많은 작업을 수행하고 있다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b8v",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s8u",
-            "marks": [],
-            "text": "사용자의 요청을 이해하고, 필요한 도구를 선택하고, 실제 시스템에서 작업을 실행한다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b8x",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s8w",
-            "marks": [],
-            "text": "이 과정에서 빠른 판단은 중요한 요소다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b8z",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s8y",
-            "marks": [],
-            "text": "하지만 판단 속도가 빨라진다고 해서 판단의 정확성까지 자동으로 높아지는 것은 아니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b91",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s90",
-            "marks": [],
-            "text": "예를 들어 AI가 고객 문의를 잘못 분류하면 상담이 지연될 수 있다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b93",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s92",
-            "marks": [],
-            "text": "위험한 시스템 명령을 안전하다고 잘못 판단하면 더 심각한 문제가 발생할 수 있다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b95",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s94",
-            "marks": [],
-            "text": "이번 Decisions API는 이러한 판단 작업을 빠르고 구조적으로 처리하기 위한 도구다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b97",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s96",
-            "marks": [],
-            "text": "그러나 최종적으로 중요한 질문은 여전히 남아 있다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b99",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s98",
-            "marks": [],
-            "text": "AI가 어떤 기준으로 판단했는가?"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b9b",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s9a",
-            "marks": [],
-            "text": "그 기준은 실제 업무에 적합한가?"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b9d",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s9c",
-            "marks": [],
-            "text": "판단 결과를 검증할 수 있는가?"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b9f",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s9e",
-            "marks": [],
-            "text": "잘못된 판단이 실제 행동으로 이어지지 않도록 보호할 수 있는가?"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b9h",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s9g",
-            "marks": [],
-            "text": "Decisions API는 판단을 자동화하는 데 도움을 줄 수 있다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b9j",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s9i",
-            "marks": [],
-            "text": "하지만 판단이 올바르다는 사실까지 보장하지는 않는다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b9l",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s9k",
-            "marks": [],
-            "text": "AI가 더 빠르게 결정할수록, 우리는 그 결정이 실제로 옳은지 검증할 기준을 더 명확하게 만들어야 한다."
+            "text": ", so handle that case too."
           }
         ]
       }
     ],
     "officialLink": "https://openai.com/index/decisions-api/",
-    "officialLinkLabel": "OpenAI — Decisions API 정식 출시 발표"
+    "officialLinkLabel": "OpenAI — Build more responsive apps with the Decisions API"
   },
   {
     "_id": "ai-update-openai-agents-weakened-misalignment-monitoring",
