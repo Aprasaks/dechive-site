@@ -39101,31 +39101,31 @@
   },
   {
     "_id": "knowledge-what-is-time-series-forecasting",
-    "title": "시계열 예측이란? 과거 흐름으로 다음 값을 맞히는 방법",
-    "summary": "시계열 예측은 시간 순서가 있는 관측값에서 과거에 알려진 정보만 사용해 다음 값을 추정하는 방법입니다. 추세와 계절성, 예측 시점, 시간 순서 검증, 오차와 기준선 비교를 차례로 알아봅니다.",
+    "title": "What is time series forecasting — and how do you test it?",
+    "summary": "Time series forecasting uses values from the past, in order, to estimate the next ones: sales, visitors, energy use. Learn trend and season, the simple forecast to beat, and the mistake that makes a model look too good.",
     "slug": "what-is-time-series-forecasting",
     "publishedAt": "2026-12-10T05:10:47.206Z",
-    "updatedAt": "2026-12-10T05:10:47Z",
+    "updatedAt": "2026-12-22T00:00:00Z",
     "category": "How AI Works",
     "categorySlug": "how-ai-works",
     "layer": "topics",
     "tags": ["model-types"],
     "keywords": [
-      "시계열 예측",
       "time series forecasting",
-      "시계열",
-      "예측 오차",
-      "계절성",
-      "시계열 검증",
-      "데이터 누출"
+      "time series",
+      "demand forecasting",
+      "trend and seasonality",
+      "data leakage",
+      "forecast error",
+      "MAE"
     ],
     "thumbnail": {
       "_type": "image",
-      "alt": "어두운 남색 서재의 오른쪽 책상 위에 선 그래프가 그려진 공책과 황동 조명이 놓인 모습",
-      "caption": "시간에 따라 이어진 기록은 다음 순간을 가늠할 단서가 됩니다. · DECHIVE",
+      "alt": "A notebook with a line chart on its cover, a pencil and a brass lamp in a dark navy study",
+      "caption": "Yesterday's line is the best clue about tomorrow, not a promise. · DECHIVE",
       "asset": {
-        "_id": "9e84efb52c57ffce7d786f38d00bca82ca3e3fc0-1672x941",
-        "url": "/media/9e84efb52c57ffce7d786f38d00bca82ca3e3fc0-1672x941",
+        "_id": "d6d6905875801914e8be275d47faa6da1cada775-1672x941",
+        "url": "/media/d6d6905875801914e8be275d47faa6da1cada775-1672x941",
         "metadata": {
           "dimensions": {
             "width": 1672,
@@ -39135,47 +39135,71 @@
         }
       }
     },
-    "bodyText": "시계열 예측(time series forecasting)은 시간 순서가 있는 관측값을 바탕으로 아직 관측하지 않은 다음 시점의 값을 추정하는 일입니다. 오늘까지의 일별 방문자 수로 내일의 방문자 수를, 최근 센서 기록으로 다음 10초의 위치를 가늠하는 식입니다. 시계열에서는 값의 순서가 정보입니다. NIST는 시계열을 일정한 시간 간격으로 정렬한 값의 열로 설명하며, 시간에 따라 얻은 값에는 자기상관·추세·계절 변동 같은 내부 구조가 있을 수 있다고 짚습니다.[1][2]\n\n핵심은 “과거와 미래를 섞지 않는다”는 데 있습니다. 예를 들어 6월 1일의 전력 사용량을 예측할 때 모델이 이용할 수 있는 것은 그 순간까지 확보된 사용량, 날씨 예보처럼 그때 이미 알 수 있었던 정보뿐입니다. 6월 1일이 끝난 뒤의 실제 기온이나 사용량을 입력에 넣으면, 예측이 아니라 정답을 미리 본 계산이 됩니다.\n\n무엇을 예측하는가?\n\n시계열의 한 행에는 보통 시각과 값이 있습니다. 값은 매출, 재고, 온도, 접속 수, 이동 위치처럼 연속적인 수일 수 있고, 다음 시간대의 수요처럼 별도의 목표가 될 수도 있습니다. 관측 간격은 문제 정의의 일부입니다. 매일의 매출을 예측할지, 매시간의 호출 수를 예측할지에 따라 필요한 데이터와 오차의 의미가 달라집니다.\n\n예측을 시작하는 마지막 관측 시점을 기준 시점이라 하고, 그 뒤 얼마나 먼 미래를 볼지를 예측 구간 또는 예측 지평(horizon)이라고 합니다. 내일만 맞히는 1단계 예측과 30일 뒤까지 한꺼번에 내다보는 예측은 같은 문제처럼 보여도 난도가 다릅니다. 일반적으로 지평이 멀수록 불확실성이 커지므로, “다음 값”이 정확히 몇 분·몇 시간·몇 일 뒤인지를 먼저 정해야 합니다.[7]\n\n최근 공항 주변 조류 이동정보 수집을 포함한 AI 실증 과제가 공식 공고에 제시된 것도 시간 순서가 있는 관측의 한 사례로 볼 수 있습니다.[3] 레이더나 카메라에서 얻은 위치 기록을 시간순으로 놓고, 현재까지 확인된 흐름으로 짧은 뒤의 위치를 추정하는 문제입니다. 이 글의 초점은 그 과제의 성과가 아니라, 이런 문제에서 공통으로 쓰이는 예측의 기본 원리입니다.\n\n예측은 어떻게 만들어질까?\n\n가장 단순한 출발점은 마지막 값을 다음 값의 예측으로 쓰는 것입니다. 어제의 판매량을 오늘의 예측으로 삼는 방식입니다. 이 방법이 단순해도 중요한 이유는, 복잡한 모델이 정말 더 나은지 비교할 기준선이 되기 때문입니다.\n\n그다음 모델은 과거에서 반복되는 단서를 찾습니다. 최근에 계속 오르는 흐름은 추세, 매주 월요일마다 되풀이되는 변화는 계절성 또는 주기성, 가까운 시점의 값끼리 닮는 경향은 자기상관의 예입니다. 이동평균·지수평활·ARIMA 같은 전통적 방법과 회귀·트리·신경망 모델은 이 단서를 서로 다른 방식으로 다룹니다. 어떤 방법이든 현재 시점에 알 수 있는 정보로 미래를 추정한다는 원리는 같습니다.[2]\n\n모델은 과거 값만 볼 수도 있고, 예측 시점에 미리 알 수 있는 추가 정보를 함께 볼 수도 있습니다. 예를 들어 다음 주 수요를 예측할 때 달력의 요일·공휴일 정보와 이미 발표된 행사 일정은 입력 후보가 될 수 있습니다. 반면 다음 주의 실제 날씨처럼 아직 관측되지 않은 정보는 쓸 수 없습니다. 날씨 예보를 쓴다면, 학습과 평가에서도 당시 이용 가능했을 예보값을 써야 합니다. 서비스 시점에 없는 정보를 학습에 쓰지 말라는 원칙은 실제 운영과 학습 조건을 맞추기 위한 기본 점검입니다.[4]\n\n시계열 예측과 헷갈리기 쉬운 것\n\n시간이 들어간다고 모두 시계열 예측은 아닙니다. 아래 구분을 해 두면 목표와 검증 방법이 흔들리지 않습니다.\n\n예측값도 “미래가 반드시 이렇게 된다”는 선언이 아닙니다. 보통은 가장 그럴듯한 하나의 값인 점 예측을 내고, 필요하면 가능한 범위를 함께 제시합니다. 변동성이 큰 구간이나 먼 지평에서는 범위가 넓어질 수 있습니다. 점 하나가 편리하더라도, 재고·인력·안전처럼 의사결정의 비용이 큰 문제에서는 범위와 실패했을 때의 대응을 함께 설계해야 합니다.\n\n시간 순서대로 검증해야 하는 이유\n\n일반적인 표본에서는 행을 무작위로 섞어 학습용·평가용으로 나누기도 합니다. 시계열에 그대로 적용하면 미래 값으로 과거를 맞히는 상황이 생길 수 있습니다. scikit-learn의 TimeSeriesSplit도 다른 교차검증 방법은 미래 자료로 학습해 과거 자료를 평가하게 만들 수 있어 시계열에 부적절하다고 설명합니다.[5]\n\n가장 기본적인 방법은 앞부분으로 학습하고, 그 뒤의 연속 구간을 평가용으로 남기는 것입니다. 더 안정적으로 보려면 기준 시점을 여러 번 앞으로 옮기는 롤링 검증을 합니다. 예를 들어 1월까지 학습해 2월을 예측하고, 다음에는 2월까지 학습해 3월을 예측하는 식입니다. 매번 실제 운영과 같은 순서를 재현해야 합니다.\n\n검증할 때는 예측 지평도 맞춰야 합니다. 내일 예측이 필요한 서비스라면 1일 앞 오차를 중심으로 보고, 4주 앞 계획이 필요하다면 4주 앞 오차를 따로 봐야 합니다. 학습 데이터에 잘 맞는 모델이 새 데이터도 잘 예측하는 것은 아닙니다. 그래서 학습에 쓰지 않은 뒤쪽 데이터에서 진짜 예측 오차를 확인해야 합니다.[6]\n\n무엇으로 ‘잘 맞혔다’고 판단할까?\n\n가장 먼저 실제값과 예측값의 차이, 즉 오차를 정의합니다. 단위가 중요한 문제라면 평균 절대 오차(MAE)가 직관적입니다. “평균적으로 12명 차이”처럼 읽을 수 있기 때문입니다. 큰 실수를 더 무겁게 다루고 싶다면 오차를 제곱해 평균 내는 RMSE를 씁니다. 백분율 오차는 규모가 다른 계열을 비교할 때 편리할 수 있지만, 실제값이 0이거나 매우 작으면 불안정해질 수 있습니다.[6]\n\n실무에서는 숫자 하나만 보지 않는 편이 안전합니다.\n\n마지막 값 유지, 지난주 같은 요일 값 같은 단순 기준선보다 나은지 비교합니다.\n\n전체 평균뿐 아니라 요일·계절·지역·수요 수준별 오차를 나눠 봅니다.\n\n1단계 앞, 1주 앞처럼 지평별 오차를 따로 기록합니다.\n\n예측 범위를 제공했다면 실제값이 그 범위에 들어온 비율도 함께 점검합니다.\n\n시간이 지나며 수요·측정 방식·사용자 행동이 바뀌는지 감시하고 필요하면 다시 학습합니다.\n\n시계열 예측은 복잡한 모델을 고르는 일부터 시작하지 않습니다. 무엇을 언제까지 미리 알아야 하는지 정하고, 그 순간 실제로 알 수 있는 과거 정보만 사용하며, 시간 순서가 보존된 미래 구간에서 기준선과 비교하는 일이 먼저입니다. 이 세 가지가 지켜질 때 과거의 흐름은 다음 값을 판단하는 쓸모 있는 근거가 됩니다.\n\n확인한 자료\n\nNIST/SEMATECH, “Definitions, Applications and Techniques”\n\nNIST/SEMATECH, “Introduction to Time Series Analysis”\n\n범부처통합연구지원시스템(IRIS), “2027년 AX실증밸리조성(R&D) 사업 신규지원대상 과제 통합 공고”\n\nGoogle for Developers, “Production ML systems: Monitoring pipelines”\n\nscikit-learn, “TimeSeriesSplit”\n\nRob J Hyndman and George Athanasopoulos, “Evaluating point forecast accuracy”\n\nRob J Hyndman and George Athanasopoulos, “Forecasting on training and test sets” 구분 묻는 질문 주의할 점 시계열 예측 다음 시점의 값은 얼마인가? 기준 시점 뒤의 정보를 입력에 쓰지 않음 보간 기록이 빠진 과거 시점의 값은 무엇이었나? 앞뒤의 값을 모두 볼 수 있어 예측과 조건이 다름 이상 탐지 지금 값이 평소와 다른가? 미래값을 꼭 맞힐 필요는 없음 인과 추정 어떤 조치가 값을 바꾸었나? 함께 움직인다고 원인이라는 뜻은 아님",
+    "bodyText": "Time series forecasting means using past values, in time order, to estimate values that have not happened yet. For example, a shop uses the sales of the last year to estimate next week's sales.\n\nThe order matters. If you mix the days, you lose the most useful information.\n\nWhat does a forecast look for in the past?\n\nThree common patterns help:\n\nTrend: sales rise slowly for several months.\n\nSeason: a café is busier every Saturday.\n\nConnection: today is often similar to yesterday.\n\nThe American standards institute NIST explains that time series data can have an internal structure like this, and that special methods should take it into account.[1]\n\nWhat is the simplest forecast?\n\nTomorrow will be the same as today. This is called the naïve method. A textbook by two forecasting experts says that it works remarkably well for many economic and financial series.[2]\n\nA close relative is better for weekly patterns: next Saturday will be like last Saturday.\n\nThese simple forecasts are your baseline. If a complex AI model cannot beat them, you do not need the complex AI model.\n\nWhat must I decide before I start?\n\nThe last question is the most important. You cannot use tomorrow's real temperature to forecast tomorrow. You can use only the weather forecast that you have today.\n\nWhat is data leakage?\n\nData leakage happens when information from the future enters the training data by mistake. The model then looks excellent in the test and fails in real life.\n\nA common cause is mixing all the days before you divide them into training and test data. The documentation of scikit-learn, a popular Python library, warns about this: other ways to divide the data would train on future data and test on past data.[3]\n\nHow do I test a forecast correctly?\n\nMove forward in time, as in real life:\n\nTrain on January. Forecast February.\n\nTrain on January and February. Forecast March.\n\nContinue, and compare every forecast with the real value.\n\nA model that fits the past very well does not always forecast well.[4]\n\nHow do I measure the error?\n\nThe easiest measure is MAE, the mean absolute error. It is the average size of the mistake.\n\nSuppose that you forecast 100, 120 and 90 lunches, and you sell 110, 115 and 93. The mistakes are 10, 5 and 3. The MAE is 18 ÷ 3 = 6 lunches.\n\nNow you can ask a useful question: is being wrong by about six lunches a problem?\n\nCan AI predict the future, then?\n\nNo. It estimates what is likely if the future is similar to the past. A new competitor, a storm or a new law can break the pattern.\n\nAsk for a range, such as \"between 90 and 115\", and not only one number.\n\nExpect larger mistakes when you look further ahead.\n\nCheck the error every month, and train again when it grows.\n\nSources checked\n\nNIST/SEMATECH, Introduction to Time Series Analysis\n\nHyndman and Athanasopoulos, Some simple forecasting methods\n\nscikit-learn, TimeSeriesSplit\n\nHyndman and Athanasopoulos, Evaluating point forecast accuracy\n\nAll sources were checked on December 22, 2026. Question Example What do I forecast? Number of lunches sold How often? Every day How far ahead? Seven days What will I know at that time? The date, holidays, the weather *forecast*",
     "body": [
       {
         "_type": "block",
-        "_key": "b7",
+        "_key": "b2",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l3",
-            "_type": "link",
-            "href": "https://www.itl.nist.gov/div898/handbook/pmc/section4/pmc41.htm",
-            "openInNewTab": true
-          },
-          {
-            "_key": "l5",
-            "_type": "link",
-            "href": "https://www.itl.nist.gov/div898/handbook/pmc/section4/pmc4.htm",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s0",
-            "marks": [],
-            "text": "시계열 예측(time series forecasting)은 "
+            "marks": ["strong"],
+            "text": "Time series forecasting"
           },
           {
             "_type": "span",
             "_key": "s1",
-            "marks": ["strong"],
-            "text": "시간 순서가 있는 관측값을 바탕으로 아직 관측하지 않은 다음 시점의 값을 추정하는 일"
-          },
+            "marks": [],
+            "text": " means using past values, in time order, to estimate values that have not happened yet. For example, a shop uses the sales of the last year to estimate next week's sales."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
           {
             "_type": "span",
-            "_key": "s2",
+            "_key": "s3",
             "marks": [],
-            "text": "입니다. 오늘까지의 일별 방문자 수로 내일의 방문자 수를, 최근 센서 기록으로 다음 10초의 위치를 가늠하는 식입니다. 시계열에서는 값의 순서가 정보입니다. NIST는 시계열을 일정한 시간 간격으로 정렬한 값의 열로 설명하며, 시간에 따라 얻은 값에는 자기상관·추세·계절 변동 같은 내부 구조가 있을 수 있다고 짚습니다."
-          },
-          { "_type": "span", "_key": "s4", "marks": ["l3"], "text": "[1]" },
-          { "_type": "span", "_key": "s6", "marks": ["l5"], "text": "[2]" }
+            "text": "The order matters. If you mix the days, you lose the most useful information."
+          }
+        ]
+      },
+      {
+        "_type": "bodyImage",
+        "_key": "i5",
+        "alt": "Diagram: a line of known values up to today, then a dotted forecast and the real values; later the two are compared",
+        "caption": "A forecast can be judged only after the real value arrives. · DECHIVE",
+        "asset": {
+          "_id": "1578be49ac2a90512c611634d9138fef6c1fd075-1672x941",
+          "url": "/media/1578be49ac2a90512c611634d9138fef6c1fd075-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
+        "_type": "block",
+        "_key": "b7",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6",
+            "marks": [],
+            "text": "What does a forecast look for in the past?"
+          }
         ]
       },
       {
@@ -39188,168 +39212,83 @@
             "_type": "span",
             "_key": "s8",
             "marks": [],
-            "text": "핵심은 “과거와 미래를 섞지 않는다”는 데 있습니다. 예를 들어 6월 1일의 전력 사용량을 예측할 때 모델이 이용할 수 있는 것은 그 순간까지 확보된 사용량, 날씨 예보처럼 그때 이미 알 수 있었던 정보뿐입니다. 6월 1일이 끝난 뒤의 실제 기온이나 사용량을 입력에 넣으면, 예측이 아니라 정답을 미리 본 계산이 됩니다."
+            "text": "Three common patterns help:"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "bb",
-        "style": "h2",
+        "_key": "bc",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "sa",
+            "marks": ["strong"],
+            "text": "Trend:"
+          },
+          {
+            "_type": "span",
+            "_key": "sb",
             "marks": [],
-            "text": "무엇을 예측하는가?"
+            "text": " sales rise slowly for several months."
           }
-        ]
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
-        "_key": "bh",
+        "_key": "bf",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "sc",
-            "marks": [],
-            "text": "시계열의 한 행에는 보통 "
+            "_key": "sd",
+            "marks": ["strong"],
+            "text": "Season:"
           },
-          { "_type": "span", "_key": "sd", "marks": ["code"], "text": "시각" },
-          { "_type": "span", "_key": "se", "marks": [], "text": "과 " },
-          { "_type": "span", "_key": "sf", "marks": ["code"], "text": "값" },
+          {
+            "_type": "span",
+            "_key": "se",
+            "marks": [],
+            "text": " a café is busier every Saturday."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bi",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
           {
             "_type": "span",
             "_key": "sg",
-            "marks": [],
-            "text": "이 있습니다. 값은 매출, 재고, 온도, 접속 수, 이동 위치처럼 연속적인 수일 수 있고, 다음 시간대의 수요처럼 별도의 목표가 될 수도 있습니다. 관측 간격은 문제 정의의 일부입니다. 매일의 매출을 예측할지, 매시간의 호출 수를 예측할지에 따라 필요한 데이터와 오차의 의미가 달라집니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bp",
-        "style": "normal",
-        "markDefs": [
+            "marks": ["strong"],
+            "text": "Connection:"
+          },
           {
-            "_key": "ln",
-            "_type": "link",
-            "href": "https://otexts.com/fpptr/training-test.html",
-            "openInNewTab": true
+            "_type": "span",
+            "_key": "sh",
+            "marks": [],
+            "text": " today is often similar to yesterday."
           }
         ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "si",
-            "marks": [],
-            "text": "예측을 시작하는 마지막 관측 시점을 "
-          },
-          {
-            "_type": "span",
-            "_key": "sj",
-            "marks": ["strong"],
-            "text": "기준 시점"
-          },
-          {
-            "_type": "span",
-            "_key": "sk",
-            "marks": [],
-            "text": "이라 하고, 그 뒤 얼마나 먼 미래를 볼지를 "
-          },
-          {
-            "_type": "span",
-            "_key": "sl",
-            "marks": ["strong"],
-            "text": "예측 구간"
-          },
-          {
-            "_type": "span",
-            "_key": "sm",
-            "marks": [],
-            "text": " 또는 예측 지평(horizon)이라고 합니다. 내일만 맞히는 1단계 예측과 30일 뒤까지 한꺼번에 내다보는 예측은 같은 문제처럼 보여도 난도가 다릅니다. 일반적으로 지평이 멀수록 불확실성이 커지므로, “다음 값”이 정확히 몇 분·몇 시간·몇 일 뒤인지를 먼저 정해야 합니다."
-          },
-          { "_type": "span", "_key": "so", "marks": ["ln"], "text": "[7]" }
-        ]
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
-        "_key": "bu",
+        "_key": "bm",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "lr",
-            "_type": "link",
-            "href": "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025157&ancmPrg=ancmPre",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sq",
-            "marks": [],
-            "text": "최근 공항 주변 조류 이동정보 수집을 포함한 AI 실증 과제가 공식 공고에 제시된 것도 시간 순서가 있는 관측의 한 사례로 볼 수 있습니다."
-          },
-          { "_type": "span", "_key": "ss", "marks": ["lr"], "text": "[3]" },
-          {
-            "_type": "span",
-            "_key": "st",
-            "marks": [],
-            "text": " 레이더나 카메라에서 얻은 위치 기록을 시간순으로 놓고, 현재까지 확인된 흐름으로 짧은 뒤의 위치를 추정하는 문제입니다. 이 글의 초점은 그 과제의 성과가 아니라, 이런 문제에서 공통으로 쓰이는 예측의 기본 원리입니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bw",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sv",
-            "marks": [],
-            "text": "예측은 어떻게 만들어질까?"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b10",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sx",
-            "marks": [],
-            "text": "가장 단순한 출발점은 마지막 값을 다음 값의 예측으로 쓰는 것입니다. 어제의 판매량을 오늘의 예측으로 삼는 방식입니다. 이 방법이 단순해도 중요한 이유는, 복잡한 모델이 정말 더 나은지 비교할 "
-          },
-          {
-            "_type": "span",
-            "_key": "sy",
-            "marks": ["strong"],
-            "text": "기준선"
-          },
-          {
-            "_type": "span",
-            "_key": "sz",
-            "marks": [],
-            "text": "이 되기 때문입니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b14",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l12",
+            "_key": "lk",
             "_type": "link",
             "href": "https://www.itl.nist.gov/div898/handbook/pmc/section4/pmc4.htm",
             "openInNewTab": true
@@ -39358,174 +39297,216 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s11",
+            "_key": "sj",
             "marks": [],
-            "text": "그다음 모델은 과거에서 반복되는 단서를 찾습니다. 최근에 계속 오르는 흐름은 추세, 매주 월요일마다 되풀이되는 변화는 계절성 또는 주기성, 가까운 시점의 값끼리 닮는 경향은 자기상관의 예입니다. 이동평균·지수평활·ARIMA 같은 전통적 방법과 회귀·트리·신경망 모델은 이 단서를 서로 다른 방식으로 다룹니다. 어떤 방법이든 현재 시점에 알 수 있는 정보로 미래를 추정한다는 원리는 같습니다."
+            "text": "The American standards institute NIST explains that time series data can have an internal structure like this, and that special methods should take it into account."
           },
-          { "_type": "span", "_key": "s13", "marks": ["l12"], "text": "[2]" }
+          { "_type": "span", "_key": "sl", "marks": ["lk"], "text": "[1]" }
         ]
       },
       {
-        "_type": "bodyImage",
-        "_key": "i15",
-        "alt": "과거 관측값에서 흐름을 학습해 미래 값을 예측하고 나중의 실제값과 오차를 비교하는 흐름도",
-        "caption": "예측에는 기준 시점까지 알려진 값만 쓰고, 뒤늦게 확인한 실제값으로 성능을 점검합니다. · DECHIVE",
-        "asset": {
-          "_id": "305305833232a26ac0853b3c3684b2c584bb08b6-1672x941",
-          "url": "/media/305305833232a26ac0853b3c3684b2c584bb08b6-1672x941",
-          "metadata": {
-            "dimensions": {
-              "width": 1672,
-              "height": 941,
-              "aspectRatio": 1.7768331562167907
-            }
+        "_type": "block",
+        "_key": "bo",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sn",
+            "marks": [],
+            "text": "What is the simplest forecast?"
           }
-        }
+        ]
       },
       {
         "_type": "block",
-        "_key": "b1b",
+        "_key": "bv",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l19",
+            "_key": "lt",
             "_type": "link",
-            "href": "https://developers.google.com/machine-learning/crash-course/production-ml-systems/monitoring",
+            "href": "https://otexts.com/fpp3/simple-methods.html",
             "openInNewTab": true
           }
         ],
         "children": [
           {
             "_type": "span",
-            "_key": "s16",
-            "marks": [],
-            "text": "모델은 과거 값만 볼 수도 있고, 예측 시점에 미리 알 수 있는 추가 정보를 함께 볼 수도 있습니다. 예를 들어 다음 주 수요를 예측할 때 달력의 요일·공휴일 정보와 이미 발표된 행사 일정은 입력 후보가 될 수 있습니다. 반면 다음 주의 실제 날씨처럼 아직 관측되지 않은 정보는 쓸 수 없습니다. 날씨 "
-          },
-          {
-            "_type": "span",
-            "_key": "s17",
+            "_key": "sp",
             "marks": ["strong"],
-            "text": "예보"
+            "text": "Tomorrow will be the same as today."
           },
           {
             "_type": "span",
-            "_key": "s18",
+            "_key": "sq",
             "marks": [],
-            "text": "를 쓴다면, 학습과 평가에서도 당시 이용 가능했을 예보값을 써야 합니다. 서비스 시점에 없는 정보를 학습에 쓰지 말라는 원칙은 실제 운영과 학습 조건을 맞추기 위한 기본 점검입니다."
+            "text": " This is called the "
           },
-          { "_type": "span", "_key": "s1a", "marks": ["l19"], "text": "[4]" }
+          {
+            "_type": "span",
+            "_key": "sr",
+            "marks": ["em"],
+            "text": "naïve method"
+          },
+          {
+            "_type": "span",
+            "_key": "ss",
+            "marks": [],
+            "text": ". A textbook by two forecasting experts says that it works remarkably well for many economic and financial series."
+          },
+          { "_type": "span", "_key": "su", "marks": ["lt"], "text": "[2]" }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1d",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1c",
-            "marks": [],
-            "text": "시계열 예측과 헷갈리기 쉬운 것"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1f",
+        "_key": "by",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1e",
+            "_key": "sw",
             "marks": [],
-            "text": "시간이 들어간다고 모두 시계열 예측은 아닙니다. 아래 구분을 해 두면 목표와 검증 방법이 흔들리지 않습니다."
+            "text": "A close relative is better for weekly patterns: "
+          },
+          {
+            "_type": "span",
+            "_key": "sx",
+            "marks": ["em"],
+            "text": "next Saturday will be like last Saturday."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b12",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sz",
+            "marks": [],
+            "text": "These simple forecasts are your "
+          },
+          {
+            "_type": "span",
+            "_key": "s10",
+            "marks": ["strong"],
+            "text": "baseline"
+          },
+          {
+            "_type": "span",
+            "_key": "s11",
+            "marks": [],
+            "text": ". If a complex AI model cannot beat them, you do not need the complex AI model."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b14",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s13",
+            "marks": [],
+            "text": "What must I decide before I start?"
           }
         ]
       },
       {
         "_type": "table",
-        "_key": "t1l",
+        "_key": "t1a",
         "rows": [
           {
             "_type": "tableRow",
-            "_key": "r1g",
-            "cells": ["구분", "묻는 질문", "주의할 점"]
+            "_key": "r15",
+            "cells": ["Question", "Example"]
           },
           {
             "_type": "tableRow",
-            "_key": "r1h",
-            "cells": [
-              "시계열 예측",
-              "다음 시점의 값은 얼마인가?",
-              "기준 시점 뒤의 정보를 입력에 쓰지 않음"
-            ]
+            "_key": "r16",
+            "cells": ["What do I forecast?", "Number of lunches sold"]
           },
           {
             "_type": "tableRow",
-            "_key": "r1i",
-            "cells": [
-              "보간",
-              "기록이 빠진 과거 시점의 값은 무엇이었나?",
-              "앞뒤의 값을 모두 볼 수 있어 예측과 조건이 다름"
-            ]
+            "_key": "r17",
+            "cells": ["How often?", "Every day"]
           },
           {
             "_type": "tableRow",
-            "_key": "r1j",
-            "cells": [
-              "이상 탐지",
-              "지금 값이 평소와 다른가?",
-              "미래값을 꼭 맞힐 필요는 없음"
-            ]
+            "_key": "r18",
+            "cells": ["How far ahead?", "Seven days"]
           },
           {
             "_type": "tableRow",
-            "_key": "r1k",
+            "_key": "r19",
             "cells": [
-              "인과 추정",
-              "어떤 조치가 값을 바꾸었나?",
-              "함께 움직인다고 원인이라는 뜻은 아님"
+              "What will I know at that time?",
+              "The date, holidays, the weather *forecast*"
             ]
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1n",
+        "_key": "b1c",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1m",
+            "_key": "s1b",
             "marks": [],
-            "text": "예측값도 “미래가 반드시 이렇게 된다”는 선언이 아닙니다. 보통은 가장 그럴듯한 하나의 값인 점 예측을 내고, 필요하면 가능한 범위를 함께 제시합니다. 변동성이 큰 구간이나 먼 지평에서는 범위가 넓어질 수 있습니다. 점 하나가 편리하더라도, 재고·인력·안전처럼 의사결정의 비용이 큰 문제에서는 범위와 실패했을 때의 대응을 함께 설계해야 합니다."
+            "text": "The last question is the most important. You cannot use tomorrow's real temperature to forecast tomorrow. You can use only the weather forecast that you have today."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1p",
+        "_key": "b1e",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1o",
+            "_key": "s1d",
             "marks": [],
-            "text": "시간 순서대로 검증해야 하는 이유"
+            "text": "What is data leakage?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1v",
+        "_key": "b1h",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1f",
+            "marks": ["strong"],
+            "text": "Data leakage"
+          },
+          {
+            "_type": "span",
+            "_key": "s1g",
+            "marks": [],
+            "text": " happens when information from the future enters the training data by mistake. The model then looks excellent in the test and fails in real life."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1l",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l1t",
+            "_key": "l1j",
             "_type": "link",
             "href": "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html",
             "openInNewTab": true
@@ -39534,107 +39515,156 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s1q",
+            "_key": "s1i",
             "marks": [],
-            "text": "일반적인 표본에서는 행을 무작위로 섞어 학습용·평가용으로 나누기도 합니다. 시계열에 그대로 적용하면 미래 값으로 과거를 맞히는 상황이 생길 수 있습니다. scikit-learn의 "
+            "text": "A common cause is mixing all the days before you divide them into training and test data. The documentation of scikit-learn, a popular Python library, warns about this: other ways to divide the data would train on future data and test on past data."
           },
-          {
-            "_type": "span",
-            "_key": "s1r",
-            "marks": ["code"],
-            "text": "TimeSeriesSplit"
-          },
-          {
-            "_type": "span",
-            "_key": "s1s",
-            "marks": [],
-            "text": "도 다른 교차검증 방법은 미래 자료로 학습해 과거 자료를 평가하게 만들 수 있어 시계열에 부적절하다고 설명합니다."
-          },
-          { "_type": "span", "_key": "s1u", "marks": ["l1t"], "text": "[5]" }
+          { "_type": "span", "_key": "s1k", "marks": ["l1j"], "text": "[3]" }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1z",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1w",
-            "marks": [],
-            "text": "가장 기본적인 방법은 앞부분으로 학습하고, 그 뒤의 연속 구간을 평가용으로 남기는 것입니다. 더 안정적으로 보려면 기준 시점을 여러 번 앞으로 옮기는 "
-          },
-          {
-            "_type": "span",
-            "_key": "s1x",
-            "marks": ["strong"],
-            "text": "롤링 검증"
-          },
-          {
-            "_type": "span",
-            "_key": "s1y",
-            "marks": [],
-            "text": "을 합니다. 예를 들어 1월까지 학습해 2월을 예측하고, 다음에는 2월까지 학습해 3월을 예측하는 식입니다. 매번 실제 운영과 같은 순서를 재현해야 합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b23",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l21",
-            "_type": "link",
-            "href": "https://otexts.com/fpp3/toolbox.html",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s20",
-            "marks": [],
-            "text": "검증할 때는 예측 지평도 맞춰야 합니다. 내일 예측이 필요한 서비스라면 1일 앞 오차를 중심으로 보고, 4주 앞 계획이 필요하다면 4주 앞 오차를 따로 봐야 합니다. 학습 데이터에 잘 맞는 모델이 새 데이터도 잘 예측하는 것은 아닙니다. 그래서 학습에 쓰지 않은 뒤쪽 데이터에서 진짜 예측 오차를 확인해야 합니다."
-          },
-          { "_type": "span", "_key": "s22", "marks": ["l21"], "text": "[6]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b25",
+        "_key": "b1n",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s24",
+            "_key": "s1m",
             "marks": [],
-            "text": "무엇으로 ‘잘 맞혔다’고 판단할까?"
+            "text": "How do I test a forecast correctly?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b29",
+        "_key": "b1p",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1o",
+            "marks": [],
+            "text": "Move forward in time, as in real life:"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1r",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1q",
+            "marks": [],
+            "text": "Train on January. Forecast February."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1t",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1s",
+            "marks": [],
+            "text": "Train on January and February. Forecast March."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1v",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1u",
+            "marks": [],
+            "text": "Continue, and compare every forecast with the real value."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1z",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l27",
+            "_key": "l1x",
             "_type": "link",
-            "href": "https://otexts.com/fpp3/toolbox.html",
+            "href": "https://otexts.com/fpp3/accuracy.html",
             "openInNewTab": true
           }
         ],
         "children": [
           {
             "_type": "span",
+            "_key": "s1w",
+            "marks": [],
+            "text": "A model that fits the past very well does not always forecast well."
+          },
+          { "_type": "span", "_key": "s1y", "marks": ["l1x"], "text": "[4]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b21",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s20",
+            "marks": [],
+            "text": "How do I measure the error?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b27",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s22",
+            "marks": [],
+            "text": "The easiest measure is "
+          },
+          {
+            "_type": "span",
+            "_key": "s23",
+            "marks": ["strong"],
+            "text": "MAE"
+          },
+          { "_type": "span", "_key": "s24", "marks": [], "text": ", the " },
+          {
+            "_type": "span",
+            "_key": "s25",
+            "marks": ["em"],
+            "text": "mean absolute error"
+          },
+          {
+            "_type": "span",
             "_key": "s26",
             "marks": [],
-            "text": "가장 먼저 실제값과 예측값의 차이, 즉 오차를 정의합니다. 단위가 중요한 문제라면 평균 절대 오차(MAE)가 직관적입니다. “평균적으로 12명 차이”처럼 읽을 수 있기 때문입니다. 큰 실수를 더 무겁게 다루고 싶다면 오차를 제곱해 평균 내는 RMSE를 씁니다. 백분율 오차는 규모가 다른 계열을 비교할 때 편리할 수 있지만, 실제값이 0이거나 매우 작으면 불안정해질 수 있습니다."
-          },
-          { "_type": "span", "_key": "s28", "marks": ["l27"], "text": "[6]" }
+            "text": ". It is the average size of the mistake."
+          }
         ]
       },
       {
@@ -39645,15 +39675,22 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s2a",
+            "_key": "s28",
             "marks": [],
-            "text": "실무에서는 숫자 하나만 보지 않는 편이 안전합니다."
-          }
+            "text": "Suppose that you forecast 100, 120 and 90 lunches, and you sell 110, 115 and 93. The mistakes are 10, 5 and 3. The MAE is 18 ÷ 3 = "
+          },
+          {
+            "_type": "span",
+            "_key": "s29",
+            "marks": ["strong"],
+            "text": "6 lunches"
+          },
+          { "_type": "span", "_key": "s2a", "marks": [], "text": "." }
         ]
       },
       {
         "_type": "block",
-        "_key": "b2d",
+        "_key": "b2e",
         "style": "normal",
         "markDefs": [],
         "children": [
@@ -39661,109 +39698,116 @@
             "_type": "span",
             "_key": "s2c",
             "marks": [],
-            "text": "마지막 값 유지, 지난주 같은 요일 값 같은 단순 기준선보다 나은지 비교합니다."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2f",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2e",
-            "marks": [],
-            "text": "전체 평균뿐 아니라 요일·계절·지역·수요 수준별 오차를 나눠 봅니다."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2h",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2g",
-            "marks": [],
-            "text": "1단계 앞, 1주 앞처럼 지평별 오차를 따로 기록합니다."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2j",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2i",
-            "marks": [],
-            "text": "예측 범위를 제공했다면 실제값이 그 범위에 들어온 비율도 함께 점검합니다."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2l",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2k",
-            "marks": [],
-            "text": "시간이 지나며 수요·측정 방식·사용자 행동이 바뀌는지 감시하고 필요하면 다시 학습합니다."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2p",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2m",
-            "marks": [],
-            "text": "시계열 예측은 복잡한 모델을 고르는 일부터 시작하지 않습니다. "
+            "text": "Now you can ask a useful question: "
           },
           {
             "_type": "span",
-            "_key": "s2n",
-            "marks": ["strong"],
-            "text": "무엇을 언제까지 미리 알아야 하는지 정하고, 그 순간 실제로 알 수 있는 과거 정보만 사용하며, 시간 순서가 보존된 미래 구간에서 기준선과 비교하는 일"
-          },
-          {
-            "_type": "span",
-            "_key": "s2o",
-            "marks": [],
-            "text": "이 먼저입니다. 이 세 가지가 지켜질 때 과거의 흐름은 다음 값을 판단하는 쓸모 있는 근거가 됩니다."
+            "_key": "s2d",
+            "marks": ["em"],
+            "text": "is being wrong by about six lunches a problem?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b2r",
+        "_key": "b2g",
         "style": "h2",
         "markDefs": [],
         "children": [
-          { "_type": "span", "_key": "s2q", "marks": [], "text": "확인한 자료" }
+          {
+            "_type": "span",
+            "_key": "s2f",
+            "marks": [],
+            "text": "Can AI predict the future, then?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2k",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2h",
+            "marks": [],
+            "text": "No. It estimates what is likely "
+          },
+          {
+            "_type": "span",
+            "_key": "s2i",
+            "marks": ["strong"],
+            "text": "if the future is similar to the past"
+          },
+          {
+            "_type": "span",
+            "_key": "s2j",
+            "marks": [],
+            "text": ". A new competitor, a storm or a new law can break the pattern."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2m",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2l",
+            "marks": [],
+            "text": "Ask for a range, such as \"between 90 and 115\", and not only one number."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2o",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2n",
+            "marks": [],
+            "text": "Expect larger mistakes when you look further ahead."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2q",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2p",
+            "marks": [],
+            "text": "Check the error every month, and train again when it grows."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2s",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2r",
+            "marks": [],
+            "text": "Sources checked"
+          }
         ]
       },
       {
@@ -39772,37 +39816,7 @@
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l2t",
-            "_type": "link",
-            "href": "https://www.itl.nist.gov/div898/handbook/pmc/section4/pmc41.htm",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2s",
-            "marks": [],
-            "text": "NIST/SEMATECH, “"
-          },
-          {
-            "_type": "span",
-            "_key": "s2u",
-            "marks": ["l2t"],
-            "text": "Definitions, Applications and Techniques"
-          },
-          { "_type": "span", "_key": "s2v", "marks": [], "text": "”" }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b31",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l2y",
+            "_key": "l2u",
             "_type": "link",
             "href": "https://www.itl.nist.gov/div898/handbook/pmc/section4/pmc4.htm",
             "openInNewTab": true
@@ -39811,88 +39825,56 @@
         "children": [
           {
             "_type": "span",
+            "_key": "s2t",
+            "marks": [],
+            "text": "NIST/SEMATECH, "
+          },
+          {
+            "_type": "span",
+            "_key": "s2v",
+            "marks": ["l2u"],
+            "text": "Introduction to Time Series Analysis"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b30",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2y",
+            "_type": "link",
+            "href": "https://otexts.com/fpp3/simple-methods.html",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
             "_key": "s2x",
             "marks": [],
-            "text": "NIST/SEMATECH, “"
+            "text": "Hyndman and Athanasopoulos, "
           },
           {
             "_type": "span",
             "_key": "s2z",
             "marks": ["l2y"],
-            "text": "Introduction to Time Series Analysis"
-          },
-          { "_type": "span", "_key": "s30", "marks": [], "text": "”" }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b36",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l33",
-            "_type": "link",
-            "href": "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025157&ancmPrg=ancmPre",
-            "openInNewTab": true
+            "text": "Some simple forecasting methods"
           }
         ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s32",
-            "marks": [],
-            "text": "범부처통합연구지원시스템(IRIS), “"
-          },
-          {
-            "_type": "span",
-            "_key": "s34",
-            "marks": ["l33"],
-            "text": "2027년 AX실증밸리조성(R&D) 사업 신규지원대상 과제 통합 공고"
-          },
-          { "_type": "span", "_key": "s35", "marks": [], "text": "”" }
-        ],
         "listItem": "number",
         "level": 1
       },
       {
         "_type": "block",
-        "_key": "b3b",
+        "_key": "b34",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l38",
-            "_type": "link",
-            "href": "https://developers.google.com/machine-learning/crash-course/production-ml-systems/monitoring",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s37",
-            "marks": [],
-            "text": "Google for Developers, “"
-          },
-          {
-            "_type": "span",
-            "_key": "s39",
-            "marks": ["l38"],
-            "text": "Production ML systems: Monitoring pipelines"
-          },
-          { "_type": "span", "_key": "s3a", "marks": [], "text": "”" }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b3g",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l3d",
+            "_key": "l32",
             "_type": "link",
             "href": "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html",
             "openInNewTab": true
@@ -39901,80 +39883,62 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s3c",
+            "_key": "s31",
             "marks": [],
-            "text": "scikit-learn, “"
+            "text": "scikit-learn, "
           },
           {
             "_type": "span",
-            "_key": "s3e",
-            "marks": ["l3d"],
+            "_key": "s33",
+            "marks": ["l32"],
             "text": "TimeSeriesSplit"
-          },
-          { "_type": "span", "_key": "s3f", "marks": [], "text": "”" }
+          }
         ],
         "listItem": "number",
         "level": 1
       },
       {
         "_type": "block",
-        "_key": "b3l",
+        "_key": "b38",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l3i",
+            "_key": "l36",
             "_type": "link",
-            "href": "https://otexts.com/fpp3/toolbox.html",
+            "href": "https://otexts.com/fpp3/accuracy.html",
             "openInNewTab": true
           }
         ],
         "children": [
           {
             "_type": "span",
-            "_key": "s3h",
+            "_key": "s35",
             "marks": [],
-            "text": "Rob J Hyndman and George Athanasopoulos, “"
+            "text": "Hyndman and Athanasopoulos, "
           },
           {
             "_type": "span",
-            "_key": "s3j",
-            "marks": ["l3i"],
+            "_key": "s37",
+            "marks": ["l36"],
             "text": "Evaluating point forecast accuracy"
-          },
-          { "_type": "span", "_key": "s3k", "marks": [], "text": "”" }
+          }
         ],
         "listItem": "number",
         "level": 1
       },
       {
         "_type": "block",
-        "_key": "b3q",
+        "_key": "b3a",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l3n",
-            "_type": "link",
-            "href": "https://otexts.com/fpptr/training-test.html",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s3m",
+            "_key": "s39",
             "marks": [],
-            "text": "Rob J Hyndman and George Athanasopoulos, “"
-          },
-          {
-            "_type": "span",
-            "_key": "s3o",
-            "marks": ["l3n"],
-            "text": "Forecasting on training and test sets"
-          },
-          { "_type": "span", "_key": "s3p", "marks": [], "text": "”" }
-        ],
-        "listItem": "number",
-        "level": 1
+            "text": "All sources were checked on December 22, 2026."
+          }
+        ]
       }
     ]
   },
