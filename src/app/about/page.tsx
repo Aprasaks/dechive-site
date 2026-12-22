@@ -216,11 +216,12 @@ export default function AboutPage() {
             A NOTE ON LANGUAGE
           </p>
           <h2 className="font-editorial mt-3 text-2xl leading-snug sm:text-3xl">
-            A few older pieces are still in Korean.
+            Every piece is now in English.
           </h2>
           <p className="mt-3 max-w-2xl text-xs leading-6 opacity-70 sm:text-[13px]">
-            New pieces are written in English, and the last older ones are being
-            translated one by one at the same address. Questions or corrections:{" "}
+            DECHIVE began in Korean. In December 2026, every older piece was
+            rewritten in English at the same address, and its sources were
+            checked again. Questions or corrections:{" "}
             <Link href="/contact" className="underline underline-offset-2">
               contact us
             </Link>

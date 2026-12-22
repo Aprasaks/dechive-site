@@ -26,7 +26,7 @@ export async function GET() {
     "",
     "DECHIVE is an independent research and engineering archive run by Dechive AI Center (Korea).",
     "Every piece is drafted with AI and checked by a person before it is published; each one lists the sources it checked.",
-    "The site is in English. Older pieces are still in Korean and are being translated at the same address.",
+    "The site is in English. Every piece that was first written in Korean was rewritten in English in December 2026, at the same address.",
     "",
     `- [About](${SITE_URL}/about): who makes DECHIVE and how pieces are checked`,
     `- [Contact](${SITE_URL}/contact): corrections and questions`,

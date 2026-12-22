@@ -18,7 +18,7 @@ function dateKey(value: string | Date) {
 }
 
 export function formatUpdateTime(value: string) {
-  return new Intl.DateTimeFormat("ko-KR", {
+  return new Intl.DateTimeFormat("en-GB", {
     timeZone: SEOUL_TIME_ZONE,
     hour: "2-digit",
     minute: "2-digit",

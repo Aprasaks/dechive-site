@@ -8,7 +8,7 @@ export function formatPublishedDate(value: string) {
   }).format(new Date(value));
 }
 
-/** English is counted in words, the remaining Korean pieces in characters. */
+/** English is counted in words; Korean, if there is ever any, in characters. */
 export function readingTime(text: string) {
   const characters = text.replace(/\s/g, "").length;
   const hangul = text.match(/[\uac00-\ud7a3]/g)?.length ?? 0;

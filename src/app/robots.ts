@@ -2,8 +2,7 @@ import type { MetadataRoute } from "next";
 
 import { SITE_URL } from "@/lib/seo";
 
-const DISALLOW = ["/jarvis-remote", "/practice"];
-
+// Closed old addresses answer 410; they are not disallowed, so crawlers can see that.
 // DECHIVE wants to be read and cited by search and AI answer engines, so their
 // crawlers are allowed by name (same rules as everyone). Listed so a change of
 // policy is one edit here.
@@ -25,8 +24,8 @@ const AI_CRAWLERS = [
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
-      { userAgent: "*", allow: "/", disallow: DISALLOW },
-      { userAgent: AI_CRAWLERS, allow: "/", disallow: DISALLOW },
+      { userAgent: "*", allow: "/" },
+      { userAgent: AI_CRAWLERS, allow: "/" },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,
     host: SITE_URL,
