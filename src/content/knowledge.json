@@ -36573,31 +36573,31 @@
   },
   {
     "_id": "knowledge-how-ai-meeting-notes-work-speech-recognition-summary",
-    "title": "AI 회의록은 어떻게 만들어질까 — 음성 인식과 요약의 원리와 한계",
-    "summary": "AI 회의록은 녹음된 소리를 글로 바꾸고, 누가 언제 말했는지 구분한 뒤, 대화록에서 핵심을 추려 초안을 만드는 과정입니다. 각 단계가 무엇을 할 수 있고 무엇을 확인해야 하는지 살펴봅니다.",
+    "title": "How do AI meeting notes work — and can you trust the summary?",
+    "summary": "AI meeting notes turn speech into text, separate the speakers and write a short summary. A small mistake at the start can change the ending. See each step, the most common errors and a two-minute check.",
     "slug": "how-ai-meeting-notes-work-speech-recognition-summary",
     "publishedAt": "2026-12-11T01:22:24.773Z",
-    "updatedAt": "2026-12-11T01:22:25Z",
+    "updatedAt": "2026-12-22T00:00:00Z",
     "category": "How AI Works",
     "categorySlug": "how-ai-works",
     "layer": "topics",
     "tags": ["voice"],
     "keywords": [
-      "AI 회의록",
-      "음성 인식",
-      "화자 분리",
-      "대화록",
-      "텍스트 요약",
-      "회의 요약",
-      "생성형 AI"
+      "AI meeting notes",
+      "AI note taker",
+      "speech recognition",
+      "speaker diarization",
+      "meeting transcript",
+      "meeting summary",
+      "word error rate"
     ],
     "thumbnail": {
       "_type": "image",
-      "alt": "어두운 남색 서재의 나무 책상 오른쪽에 황동 스탠드와 빈티지 마이크, 녹음 장치가 놓인 모습",
-      "caption": "회의의 소리는 먼저 기록이 되고, 그 기록을 바탕으로 회의록 초안이 만들어집니다. · DECHIVE",
+      "alt": "A vintage microphone and a small recorder under a brass lamp in a dark navy study",
+      "caption": "Sound becomes text first. The notes are written from that text. · DECHIVE",
       "asset": {
-        "_id": "971603a9945c136a4d38d7fccded21d7c66ed935-1672x941",
-        "url": "/media/971603a9945c136a4d38d7fccded21d7c66ed935-1672x941",
+        "_id": "b2eda56fbd757e0d3bed05bb93a62d58d186c1ec-1672x941",
+        "url": "/media/b2eda56fbd757e0d3bed05bb93a62d58d186c1ec-1672x941",
         "metadata": {
           "dimensions": {
             "width": 1672,
@@ -36607,144 +36607,62 @@
         }
       }
     },
-    "bodyText": "AI 회의록은 회의 내용을 마법처럼 ‘이해해’ 완성본으로 바꾸는 한 가지 기능이 아닙니다. 보통은 녹음된 소리를 글로 옮기고, 발화자를 구분하고, 그 대화록에서 결정·할 일·쟁점을 골라 읽기 쉬운 초안으로 만드는 연결 과정입니다. 어느 한 단계에서 이름, 숫자, 부정 표현이 틀리면 뒤의 요약도 그 오류를 바탕으로 만들어질 수 있습니다.\n\n최근 LG유플러스는 유독에 AI 회의록 서비스 Tiro를 출시하며 화상·대면 회의와 전화 통화를 기록하고 요약·할 일 목록으로 정리한다고 안내했습니다.[1] 이런 서비스가 편리한 이유는 회의에 없던 사람이 먼저 핵심을 훑고, 참석자는 받아쓰기에 쓰던 주의를 대화에 돌릴 수 있기 때문입니다. 다만 ‘자동 요약’은 회의 사실을 확정하는 장치가 아니라, 확인하기 좋게 만든 출발점으로 이해하는 편이 안전합니다.\n\n회의록 AI는 세 단계를 잇는다\n\n먼저 앱이나 회의 플랫폼이 마이크·통화·화상회의에서 온 음성을 받아 녹음합니다. 다음으로 음성 인식이 소리 신호를 단어와 문장으로 바꾸고, 각 부분이 나온 시각을 붙입니다. 그 뒤 화자 분리가 어느 구간을 같은 사람이 말했는지 묶어 ‘화자 1’, ‘화자 2’처럼 표시합니다. 마지막으로 요약 모델이 이 대화록을 읽어 정해진 형식의 초안을 만듭니다.\n\n이 순서는 이해를 돕는 기본 흐름입니다. 실제 제품은 음성 인식과 화자 분리를 함께 처리하거나, 회의가 진행되는 동안 임시 대화록을 계속 갱신하기도 합니다. 녹음이 끝난 뒤 다시 처리하면 문장부호, 문장 경계, 화자 표기가 달라질 수도 있습니다. OpenAI의 공식 문서도 파일을 처리해 최종 대화록을 받는 방식과, 들어오는 음성을 실시간으로 처리하는 방식을 구분합니다.[2]\n\n1. 음성 인식은 ‘가장 그럴듯한 글’을 고르는 일이다\n\n컴퓨터가 받는 것은 글자가 아니라 소리의 시간 변화입니다. 음성 인식 모델은 이를 짧은 구간으로 나누어 말소리의 패턴을 살피고, 앞뒤 맥락도 참고해 어떤 단어열일 가능성이 큰지 계산합니다. 그래서 결과에는 보통 문장, 구간 또는 단어의 시각 정보가 함께 붙습니다. 녹음 품질이 좋고 발화가 또렷할수록 유리하지만, 이 원리는 소리를 완벽하게 복사하는 것과는 다릅니다.\n\n사람이 겹쳐 말하거나, 마이크가 멀거나, 사무실 소음이 크거나, 낯선 제품명·약어·숫자가 나오면 오류가 늘어날 수 있습니다. “승인하지 않는다”의 ‘않’이 빠지는 식의 작은 오류도 결론을 뒤집을 수 있습니다. 전문 용어와 참석자 이름을 미리 제공하면 도움이 될 수 있지만, 그 정보가 맞는지와 실제 회의에서 그렇게 말했는지는 별도로 확인해야 합니다.\n\n음성 인식 결과는 흔히 단어 오류율(WER)로 평가합니다. 기준 대화록과 비교해 바뀐 단어, 빠진 단어, 불필요하게 들어간 단어를 세어 기준 단어 수로 나누는 방식입니다.[3] 하지만 이 숫자 하나만으로 회의록 품질을 판단하기는 어렵습니다. 고유명사 하나나 금액 하나의 오류는 WER이 낮아도 심각할 수 있고, 한국어처럼 띄어쓰기와 토큰화 방식에 따라 비교 단위가 달라질 수도 있습니다.\n\n2. 화자 분리는 ‘누가 언제 말했나’를 나누는 일이다\n\n여러 사람이 말한 녹음에서 화자 분리(speaker diarization)는 목소리 특성, 발화 구간, 전환 지점을 바탕으로 화자를 구분합니다. 중요한 점은 이것이 대개 목소리에 번호를 붙이는 작업이지, 자동으로 실명 신원을 확인하는 작업은 아니라는 것입니다. Microsoft의 공식 안내도 화자 분리가 대화 참여자를 구별하고, 결과의 화자 ID는 인식 과정에서 붙는 일반 식별자라고 설명합니다.[4]\n\n그래서 ‘화자 1’과 실제 참석자 이름을 연결하려면 회의 초대 정보, 각자의 마이크 채널, 본인의 확인 같은 별도 단서가 필요할 수 있습니다. 특히 한 마이크를 여러 명이 공유하거나 두 사람이 겹쳐 말하면 한 사람의 발화가 둘로 나뉘거나, 두 사람의 발화가 하나로 합쳐질 수 있습니다. 서비스 화면에 실명이 보여도, 중요한 발언의 화자 표기는 재생 위치와 함께 확인하는 편이 좋습니다.\n\n요약은 대화록을 압축하는 동시에 다시 쓰는 일이다\n\n요약 단계는 보통 대화록 전체 또는 잘라 낸 여러 구간을 입력으로 받아, “결정 사항·할 일·담당자·기한을 표로 정리하라” 같은 지시에 맞춰 새 문장을 만듭니다. 단순히 원문 문장을 짧게 잘라 붙이는 경우도 있지만, 오늘의 생성형 AI 회의록은 대개 여러 발언을 묶고 표현을 바꾸며 구조를 정합니다. 그래서 결과물은 회의의 원문이 아니라 원문을 근거로 만든 해석 가능한 초안입니다.\n\n여기서 두 종류의 오류를 구분하면 원인을 찾기 쉽습니다. 대화록에 ‘15일’이 ‘50일’로 적혔다면 앞 단계의 인식 오류가 요약으로 전파된 것입니다. 반대로 대화록에는 없는 담당자나 기한을 요약이 채워 넣었다면, 요약 단계가 그럴듯하지만 근거 없는 내용을 생성한 경우입니다. Google의 공식 용어집은 사실처럼 보이지만 사실과 다른 생성형 AI 출력을 환각(hallucination)으로 정의합니다.[5]\n\n‘논의했다’와 ‘결정했다’도 구분해야 합니다. 회의에서 여러 안을 비교했을 뿐인데 요약이 하나를 확정된 결론처럼 쓰면, 문장은 매끄러워도 회의록으로는 틀립니다. 반대로 조건부 합의, 반대 의견, 미결 쟁점이 빠지면 독자는 회의의 불확실성을 보지 못합니다. 이 때문에 좋은 요약 지시는 항목 수만 정하기보다 결정 여부, 근거 시각, 미결 사항을 어떻게 표시할지도 정합니다.\n\n회의록과 대화록을 혼동하지 않는다\n\n대화록은 가능한 한 발화의 순서와 표현을 남기는 기록입니다. 회의록은 그중 업무에 필요한 내용을 골라 구조화한 문서입니다. 둘은 서로 대체재가 아니라 확인을 위한 짝입니다.\n\n검수는 처음부터 끝까지 녹음을 다시 듣는 일만 뜻하지 않습니다. 요약의 각 결정·할 일에 시간 표시를 연결해 두면, 검토자는 의심스러운 항목부터 원문으로 돌아갈 수 있습니다. 숫자, 고유명사, 비용, 기한, 책임자, 계약·인사·안전처럼 잘못되었을 때 영향이 큰 내용은 특히 이 방식으로 확인해야 합니다.\n\n도입 전에 확인할 기준\n\n제품의 ‘정확도 몇 퍼센트’만 비교하기보다, 실제 회의 환경에서 각 단계를 나누어 살피는 것이 좋습니다.\n\n회의실·원격 접속·전화처럼 실제로 쓸 환경의 짧은 녹음으로 대화록을 비교합니다. 소음, 겹침 말하기, 전문 용어, 여러 언어가 섞인 경우를 포함합니다.\n\n이름·금액·날짜·부정 표현처럼 업무상 중요한 항목을 따로 표본 검사합니다. 전체 문장이 자연스러운지는 이 항목의 정확성과 다릅니다.\n\n화자 표기가 실제 참석자와 맞는지, 특히 전환 지점과 공유 마이크 환경에서 확인합니다. 화자 번호가 맞아도 실명 연결이 틀릴 수 있습니다.\n\n요약의 모든 결정·할 일에 원문 또는 시간 정보를 따라갈 수 있는지 봅니다. 근거를 찾을 수 없는 항목은 확정 사실로 배포하지 않습니다.\n\n녹음 전에는 참석자에게 기록 목적과 사용 범위를 알리고, 서비스의 접근 권한·공유 범위·보관 및 삭제 설정이 조직의 정책과 맞는지 확인합니다.\n\nAI 회의록의 가치는 받아쓰기와 정리를 빠르게 해 주는 데 있습니다. 반면 사실을 확정하는 책임까지 자동으로 넘겨주지는 않습니다. 좋은 사용법은 원본을 버리고 요약만 믿는 것이 아니라, 대화록·시간 정보·화자 표시를 남겨 두고 중요한 문장을 빠르게 대조할 수 있게 만드는 것입니다.\n\n확인한 자료\n\nLG유플러스 뉴스룸\n\nOpenAI Developers — Transcription\n\nNIST — OpenASR 2020 Challenge Evaluation Plan\n\nMicrosoft Learn — Real-time diarization\n\nGoogle for Developers — Generative AI glossary 보고 싶은 것 먼저 볼 자료 확인 질문 누가 무슨 표현을 했는가 시간 정보가 있는 대화록과 녹음 이름·숫자·부정 표현이 맞는가? 무엇이 결정되었는가 요약 초안과 해당 발화 제안인가, 확정인가, 조건부인가? 누가 무엇을 언제 하는가 할 일 목록과 해당 발화 담당자와 기한이 실제로 언급됐는가? 회의에 없던 사람의 빠른 이해 요약 초안 빠진 반대 의견이나 미결 쟁점은 없는가?",
+    "bodyText": "AI meeting notes are made in steps. First, the software turns speech into text. Then it separates the speakers. Finally, a language model writes a summary with decisions and tasks.\n\nThe result is a draft, not proof of what was said.\n\nHow does speech become text?\n\nThis step is called speech recognition. The model listens to small pieces of sound and chooses the most likely words. It also uses the words around them.\n\n\"Most likely\" is not the same as \"exactly what was said\". Errors increase when:\n\ntwo people speak at the same time\n\nthe microphone is far away\n\nthere are names, numbers or unusual product words\n\nOne lost word can change a decision. \"We will not approve it\" can become \"We will approve it\".\n\nHow does AI know who is speaking?\n\nThis step is called speaker diarization. It groups parts of the sound by voice.\n\nIt does not usually know the person's name. Microsoft explains that its service gives each voice a general label.[1] To connect \"Speaker 1\" with \"Anna\", the app needs other information, such as the meeting account or a separate microphone.\n\nIf several people share one microphone, check the names carefully.\n\nHow is the summary written?\n\nA language model reads the text and writes new sentences. Two different things can go wrong.\n\nThe second type is called a hallucination: an answer that sounds right but is false.[2]\n\nThere is also a quieter problem. A summary can turn \"we discussed it\" into \"we decided it\".\n\nWhat does \"95% accurate\" mean?\n\nBe careful with this number. Speech tools are often measured by word error rate: the wrong, missing and added words, divided by the number of words that were really said.[3]\n\nAt a 5% error rate, a meeting of 6,000 words has about 300 errors. Most are harmless. One wrong price is not.\n\nWhat is the difference between a transcript and meeting notes?\n\nA transcript keeps the words in order. Use it to check who said what.\n\nMeeting notes keep only what matters. Use them to see what happens next.\n\nKeep both. The notes are quick to read, and the transcript lets you check them.\n\nHow can I check AI notes in two minutes?\n\nNumbers: prices, dates and amounts.\n\nNames: people, companies and products.\n\n\"Not\": check every important negative.\n\nDecisions: was it agreed, or only discussed?\n\nTasks: did that person accept the task and the date?\n\nIf the app shows a time beside each point, jump to that moment and listen.\n\nWhat should I do before I record a meeting?\n\nTell everyone, and ask for their agreement. In some places the law requires it.\n\nFind out who can read the recording, and how long it is kept.\n\nTest the tool with a short, real recording from your own room, in your own language.\n\nSources checked\n\nMicrosoft Learn, Real-time diarization\n\nGoogle for Developers, Generative AI glossary\n\nNIST, OpenASR 2020 evaluation plan (PDF)\n\nAll sources were checked on December 22, 2026. Error Example Where it began A wrong word is copied \"15th\" was heard as \"50th\" Speech recognition Something is invented A deadline that nobody mentioned The summary",
     "body": [
       {
         "_type": "block",
-        "_key": "b3",
+        "_key": "b2",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s0",
-            "marks": [],
-            "text": "AI 회의록은 회의 내용을 마법처럼 ‘이해해’ 완성본으로 바꾸는 한 가지 기능이 아닙니다. 보통은 녹음된 소리를 글로 옮기고, 발화자를 구분하고, 그 대화록에서 결정·할 일·쟁점을 골라 "
+            "marks": ["strong"],
+            "text": "AI meeting notes"
           },
           {
             "_type": "span",
             "_key": "s1",
-            "marks": ["strong"],
-            "text": "읽기 쉬운 초안"
-          },
-          {
-            "_type": "span",
-            "_key": "s2",
             "marks": [],
-            "text": "으로 만드는 연결 과정입니다. 어느 한 단계에서 이름, 숫자, 부정 표현이 틀리면 뒤의 요약도 그 오류를 바탕으로 만들어질 수 있습니다."
+            "text": " are made in steps. First, the software turns speech into text. Then it separates the speakers. Finally, a language model writes a summary with decisions and tasks."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b8",
+        "_key": "b6",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l5",
-            "_type": "link",
-            "href": "https://news.lguplus.com/23528",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
+          {
+            "_type": "span",
+            "_key": "s3",
+            "marks": [],
+            "text": "The result is a "
+          },
           {
             "_type": "span",
             "_key": "s4",
-            "marks": [],
-            "text": "최근 LG유플러스는 유독에 AI 회의록 서비스 Tiro를 출시하며 화상·대면 회의와 전화 통화를 기록하고 요약·할 일 목록으로 정리한다고 안내했습니다."
-          },
-          { "_type": "span", "_key": "s6", "marks": ["l5"], "text": "[1]" },
-          {
-            "_type": "span",
-            "_key": "s7",
-            "marks": [],
-            "text": " 이런 서비스가 편리한 이유는 회의에 없던 사람이 먼저 핵심을 훑고, 참석자는 받아쓰기에 쓰던 주의를 대화에 돌릴 수 있기 때문입니다. 다만 ‘자동 요약’은 회의 사실을 확정하는 장치가 아니라, 확인하기 좋게 만든 출발점으로 이해하는 편이 안전합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "ba",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s9",
-            "marks": [],
-            "text": "회의록 AI는 세 단계를 잇는다"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bg",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sb",
-            "marks": [],
-            "text": "먼저 앱이나 회의 플랫폼이 마이크·통화·화상회의에서 온 음성을 받아 녹음합니다. 다음으로 "
-          },
-          {
-            "_type": "span",
-            "_key": "sc",
             "marks": ["strong"],
-            "text": "음성 인식"
+            "text": "draft"
           },
           {
             "_type": "span",
-            "_key": "sd",
+            "_key": "s5",
             "marks": [],
-            "text": "이 소리 신호를 단어와 문장으로 바꾸고, 각 부분이 나온 시각을 붙입니다. 그 뒤 "
-          },
-          {
-            "_type": "span",
-            "_key": "se",
-            "marks": ["strong"],
-            "text": "화자 분리"
-          },
-          {
-            "_type": "span",
-            "_key": "sf",
-            "marks": [],
-            "text": "가 어느 구간을 같은 사람이 말했는지 묶어 ‘화자 1’, ‘화자 2’처럼 표시합니다. 마지막으로 요약 모델이 이 대화록을 읽어 정해진 형식의 초안을 만듭니다."
+            "text": ", not proof of what was said."
           }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bk",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "li",
-            "_type": "link",
-            "href": "https://developers.openai.com/api/docs/guides/transcription",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sh",
-            "marks": [],
-            "text": "이 순서는 이해를 돕는 기본 흐름입니다. 실제 제품은 음성 인식과 화자 분리를 함께 처리하거나, 회의가 진행되는 동안 임시 대화록을 계속 갱신하기도 합니다. 녹음이 끝난 뒤 다시 처리하면 문장부호, 문장 경계, 화자 표기가 달라질 수도 있습니다. OpenAI의 공식 문서도 파일을 처리해 최종 대화록을 받는 방식과, 들어오는 음성을 실시간으로 처리하는 방식을 구분합니다."
-          },
-          { "_type": "span", "_key": "sj", "marks": ["li"], "text": "[2]" }
         ]
       },
       {
         "_type": "bodyImage",
-        "_key": "il",
-        "alt": "녹음된 음성이 음성 인식, 화자 분리, 요약 초안의 순서로 처리되고 원문·시간·화자 표시로 확인하는 흐름도",
-        "caption": "회의록은 음성 인식, 화자 분리, 요약이 이어진 결과이며 마지막 판단은 원문 대조로 보완합니다. · DECHIVE",
+        "_key": "i7",
+        "alt": "Diagram: record voices and background noise; transcribe speech into text with times; mark who spoke and when; write a draft summary of decisions and tasks",
+        "caption": "An early mistake travels to the end. · DECHIVE",
         "asset": {
-          "_id": "4210dff86ab796f73e577a160e4ef07a9ea2405f-1672x941",
-          "url": "/media/4210dff86ab796f73e577a160e4ef07a9ea2405f-1672x941",
+          "_id": "724ea1381c25f5346c8d6df5666dcf66febdf5a4-1672x941",
+          "url": "/media/724ea1381c25f5346c8d6df5666dcf66febdf5a4-1672x941",
           "metadata": {
             "dimensions": {
               "width": 1672,
@@ -36756,17 +36674,105 @@
       },
       {
         "_type": "block",
-        "_key": "bn",
-        "style": "h3",
+        "_key": "b9",
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "sm",
+            "_key": "s8",
             "marks": [],
-            "text": "1. 음성 인식은 ‘가장 그럴듯한 글’을 고르는 일이다"
+            "text": "How does speech become text?"
           }
         ]
+      },
+      {
+        "_type": "block",
+        "_key": "bd",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sa",
+            "marks": [],
+            "text": "This step is called "
+          },
+          {
+            "_type": "span",
+            "_key": "sb",
+            "marks": ["strong"],
+            "text": "speech recognition"
+          },
+          {
+            "_type": "span",
+            "_key": "sc",
+            "marks": [],
+            "text": ". The model listens to small pieces of sound and chooses the most likely words. It also uses the words around them."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bf",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "se",
+            "marks": [],
+            "text": "\"Most likely\" is not the same as \"exactly what was said\". Errors increase when:"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bh",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sg",
+            "marks": [],
+            "text": "two people speak at the same time"
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bj",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "si",
+            "marks": [],
+            "text": "the microphone is far away"
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bl",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sk",
+            "marks": [],
+            "text": "there are names, numbers or unusual product words"
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
@@ -36776,75 +36782,66 @@
         "children": [
           {
             "_type": "span",
+            "_key": "sm",
+            "marks": [],
+            "text": "One lost word can change a decision. \"We will "
+          },
+          { "_type": "span", "_key": "sn", "marks": ["strong"], "text": "not" },
+          {
+            "_type": "span",
             "_key": "so",
             "marks": [],
-            "text": "컴퓨터가 받는 것은 글자가 아니라 소리의 시간 변화입니다. 음성 인식 모델은 이를 짧은 구간으로 나누어 말소리의 패턴을 살피고, 앞뒤 맥락도 참고해 어떤 단어열일 가능성이 큰지 계산합니다. 그래서 결과에는 보통 문장, 구간 또는 단어의 시각 정보가 함께 붙습니다. 녹음 품질이 좋고 발화가 또렷할수록 유리하지만, 이 원리는 소리를 완벽하게 복사하는 것과는 다릅니다."
+            "text": " approve it\" can become \"We will approve it\"."
           }
         ]
       },
       {
         "_type": "block",
         "_key": "br",
-        "style": "normal",
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "sq",
             "marks": [],
-            "text": "사람이 겹쳐 말하거나, 마이크가 멀거나, 사무실 소음이 크거나, 낯선 제품명·약어·숫자가 나오면 오류가 늘어날 수 있습니다. “승인하지 않는다”의 ‘않’이 빠지는 식의 작은 오류도 결론을 뒤집을 수 있습니다. 전문 용어와 참석자 이름을 미리 제공하면 도움이 될 수 있지만, 그 정보가 맞는지와 실제 회의에서 그렇게 말했는지는 별도로 확인해야 합니다."
+            "text": "How does AI know who is speaking?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "bw",
+        "_key": "bv",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "lt",
-            "_type": "link",
-            "href": "https://www.nist.gov/system/files/documents/2021/08/03/OpenASR20_EvalPlan_v1_5.pdf",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "ss",
             "marks": [],
-            "text": "음성 인식 결과는 흔히 단어 오류율(WER)로 평가합니다. 기준 대화록과 비교해 바뀐 단어, 빠진 단어, 불필요하게 들어간 단어를 세어 기준 단어 수로 나누는 방식입니다."
+            "text": "This step is called "
           },
-          { "_type": "span", "_key": "su", "marks": ["lt"], "text": "[3]" },
           {
             "_type": "span",
-            "_key": "sv",
+            "_key": "st",
+            "marks": ["strong"],
+            "text": "speaker diarization"
+          },
+          {
+            "_type": "span",
+            "_key": "su",
             "marks": [],
-            "text": " 하지만 이 숫자 하나만으로 회의록 품질을 판단하기는 어렵습니다. 고유명사 하나나 금액 하나의 오류는 WER이 낮아도 심각할 수 있고, 한국어처럼 띄어쓰기와 토큰화 방식에 따라 비교 단위가 달라질 수도 있습니다."
+            "text": ". It groups parts of the sound by voice."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "by",
-        "style": "h3",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sx",
-            "marks": [],
-            "text": "2. 화자 분리는 ‘누가 언제 말했나’를 나누는 일이다"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b14",
+        "_key": "b10",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l12",
+            "_key": "lx",
             "_type": "link",
             "href": "https://learn.microsoft.com/azure/ai-services/speech-service/get-started-stt-diarization",
             "openInNewTab": true
@@ -36853,23 +36850,45 @@
         "children": [
           {
             "_type": "span",
-            "_key": "sz",
+            "_key": "sw",
             "marks": [],
-            "text": "여러 사람이 말한 녹음에서 화자 분리(speaker diarization)는 목소리 특성, 발화 구간, 전환 지점을 바탕으로 화자를 구분합니다. 중요한 점은 이것이 대개 "
+            "text": "It does not usually know the person's name. Microsoft explains that its service gives each voice a general label."
           },
+          { "_type": "span", "_key": "sy", "marks": ["lx"], "text": "[1]" },
           {
             "_type": "span",
-            "_key": "s10",
-            "marks": ["strong"],
-            "text": "목소리에 번호를 붙이는 작업"
-          },
+            "_key": "sz",
+            "marks": [],
+            "text": " To connect \"Speaker 1\" with \"Anna\", the app needs other information, such as the meeting account or a separate microphone."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b12",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
           {
             "_type": "span",
             "_key": "s11",
             "marks": [],
-            "text": "이지, 자동으로 실명 신원을 확인하는 작업은 아니라는 것입니다. Microsoft의 공식 안내도 화자 분리가 대화 참여자를 구별하고, 결과의 화자 ID는 인식 과정에서 붙는 일반 식별자라고 설명합니다."
-          },
-          { "_type": "span", "_key": "s13", "marks": ["l12"], "text": "[4]" }
+            "text": "If several people share one microphone, check the names carefully."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b14",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s13",
+            "marks": [],
+            "text": "How is the summary written?"
+          }
         ]
       },
       {
@@ -36882,43 +36901,37 @@
             "_type": "span",
             "_key": "s15",
             "marks": [],
-            "text": "그래서 ‘화자 1’과 실제 참석자 이름을 연결하려면 회의 초대 정보, 각자의 마이크 채널, 본인의 확인 같은 별도 단서가 필요할 수 있습니다. 특히 한 마이크를 여러 명이 공유하거나 두 사람이 겹쳐 말하면 한 사람의 발화가 둘로 나뉘거나, 두 사람의 발화가 하나로 합쳐질 수 있습니다. 서비스 화면에 실명이 보여도, 중요한 발언의 화자 표기는 재생 위치와 함께 확인하는 편이 좋습니다."
+            "text": "A language model reads the text and writes new sentences. Two different things can go wrong."
           }
         ]
       },
       {
-        "_type": "block",
-        "_key": "b18",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
+        "_type": "table",
+        "_key": "t1a",
+        "rows": [
           {
-            "_type": "span",
-            "_key": "s17",
-            "marks": [],
-            "text": "요약은 대화록을 압축하는 동시에 다시 쓰는 일이다"
+            "_type": "tableRow",
+            "_key": "r17",
+            "cells": ["Error", "Example", "Where it began"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r18",
+            "cells": [
+              "A wrong word is copied",
+              "\"15th\" was heard as \"50th\"",
+              "Speech recognition"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r19",
+            "cells": [
+              "Something is invented",
+              "A deadline that nobody mentioned",
+              "The summary"
+            ]
           }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1c",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s19",
-            "marks": [],
-            "text": "요약 단계는 보통 대화록 전체 또는 잘라 낸 여러 구간을 입력으로 받아, “결정 사항·할 일·담당자·기한을 표로 정리하라” 같은 지시에 맞춰 새 문장을 만듭니다. 단순히 원문 문장을 짧게 잘라 붙이는 경우도 있지만, 오늘의 생성형 AI 회의록은 대개 여러 발언을 묶고 표현을 바꾸며 구조를 정합니다. 그래서 결과물은 회의의 원문이 아니라 "
-          },
-          {
-            "_type": "span",
-            "_key": "s1a",
-            "marks": ["strong"],
-            "text": "원문을 근거로 만든 해석 가능한 초안"
-          },
-          { "_type": "span", "_key": "s1b", "marks": [], "text": "입니다." }
         ]
       },
       {
@@ -36936,11 +36949,23 @@
         "children": [
           {
             "_type": "span",
+            "_key": "s1b",
+            "marks": [],
+            "text": "The second type is called a "
+          },
+          {
+            "_type": "span",
+            "_key": "s1c",
+            "marks": ["strong"],
+            "text": "hallucination"
+          },
+          {
+            "_type": "span",
             "_key": "s1d",
             "marks": [],
-            "text": "여기서 두 종류의 오류를 구분하면 원인을 찾기 쉽습니다. 대화록에 ‘15일’이 ‘50일’로 적혔다면 앞 단계의 인식 오류가 요약으로 전파된 것입니다. 반대로 대화록에는 없는 담당자나 기한을 요약이 채워 넣었다면, 요약 단계가 그럴듯하지만 근거 없는 내용을 생성한 경우입니다. Google의 공식 용어집은 사실처럼 보이지만 사실과 다른 생성형 AI 출력을 환각(hallucination)으로 정의합니다."
+            "text": ": an answer that sounds right but is false."
           },
-          { "_type": "span", "_key": "s1f", "marks": ["l1e"], "text": "[5]" }
+          { "_type": "span", "_key": "s1f", "marks": ["l1e"], "text": "[2]" }
         ]
       },
       {
@@ -36953,7 +36978,7 @@
             "_type": "span",
             "_key": "s1h",
             "marks": [],
-            "text": "‘논의했다’와 ‘결정했다’도 구분해야 합니다. 회의에서 여러 안을 비교했을 뿐인데 요약이 하나를 확정된 결론처럼 쓰면, 문장은 매끄러워도 회의록으로는 틀립니다. 반대로 조건부 합의, 반대 의견, 미결 쟁점이 빠지면 독자는 회의의 불확실성을 보지 못합니다. 이 때문에 좋은 요약 지시는 항목 수만 정하기보다 결정 여부, 근거 시각, 미결 사항을 어떻게 표시할지도 정합니다."
+            "text": "There is also a quieter problem. A summary can turn \"we discussed it\" into \"we decided it\"."
           }
         ]
       },
@@ -36967,110 +36992,69 @@
             "_type": "span",
             "_key": "s1j",
             "marks": [],
-            "text": "회의록과 대화록을 혼동하지 않는다"
+            "text": "What does \"95% accurate\" mean?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1m",
+        "_key": "b1q",
         "style": "normal",
-        "markDefs": [],
+        "markDefs": [
+          {
+            "_key": "l1o",
+            "_type": "link",
+            "href": "https://www.nist.gov/system/files/documents/2021/08/03/OpenASR20_EvalPlan_v1_5.pdf",
+            "openInNewTab": true
+          }
+        ],
         "children": [
           {
             "_type": "span",
             "_key": "s1l",
             "marks": [],
-            "text": "대화록은 가능한 한 발화의 순서와 표현을 남기는 기록입니다. 회의록은 그중 업무에 필요한 내용을 골라 구조화한 문서입니다. 둘은 서로 대체재가 아니라 확인을 위한 짝입니다."
-          }
+            "text": "Be careful with this number. Speech tools are often measured by "
+          },
+          {
+            "_type": "span",
+            "_key": "s1m",
+            "marks": ["strong"],
+            "text": "word error rate"
+          },
+          {
+            "_type": "span",
+            "_key": "s1n",
+            "marks": [],
+            "text": ": the wrong, missing and added words, divided by the number of words that were really said."
+          },
+          { "_type": "span", "_key": "s1p", "marks": ["l1o"], "text": "[3]" }
         ]
       },
       {
-        "_type": "table",
-        "_key": "t1s",
-        "rows": [
+        "_type": "block",
+        "_key": "b1s",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
           {
-            "_type": "tableRow",
-            "_key": "r1n",
-            "cells": ["보고 싶은 것", "먼저 볼 자료", "확인 질문"]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r1o",
-            "cells": [
-              "누가 무슨 표현을 했는가",
-              "시간 정보가 있는 대화록과 녹음",
-              "이름·숫자·부정 표현이 맞는가?"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r1p",
-            "cells": [
-              "무엇이 결정되었는가",
-              "요약 초안과 해당 발화",
-              "제안인가, 확정인가, 조건부인가?"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r1q",
-            "cells": [
-              "누가 무엇을 언제 하는가",
-              "할 일 목록과 해당 발화",
-              "담당자와 기한이 실제로 언급됐는가?"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r1r",
-            "cells": [
-              "회의에 없던 사람의 빠른 이해",
-              "요약 초안",
-              "빠진 반대 의견이나 미결 쟁점은 없는가?"
-            ]
+            "_type": "span",
+            "_key": "s1r",
+            "marks": [],
+            "text": "At a 5% error rate, a meeting of 6,000 words has about 300 errors. Most are harmless. One wrong price is not."
           }
         ]
       },
       {
         "_type": "block",
         "_key": "b1u",
-        "style": "normal",
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s1t",
             "marks": [],
-            "text": "검수는 처음부터 끝까지 녹음을 다시 듣는 일만 뜻하지 않습니다. 요약의 각 결정·할 일에 시간 표시를 연결해 두면, 검토자는 의심스러운 항목부터 원문으로 돌아갈 수 있습니다. 숫자, 고유명사, 비용, 기한, 책임자, 계약·인사·안전처럼 잘못되었을 때 영향이 큰 내용은 특히 이 방식으로 확인해야 합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1w",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1v",
-            "marks": [],
-            "text": "도입 전에 확인할 기준"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1y",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1x",
-            "marks": [],
-            "text": "제품의 ‘정확도 몇 퍼센트’만 비교하기보다, 실제 회의 환경에서 각 단계를 나누어 살피는 것이 좋습니다."
+            "text": "What is the difference between a transcript and meeting notes?"
           }
         ]
       },
@@ -37080,79 +37064,86 @@
         "style": "normal",
         "markDefs": [],
         "children": [
+          { "_type": "span", "_key": "s1v", "marks": [], "text": "A " },
           {
             "_type": "span",
-            "_key": "s1z",
+            "_key": "s1w",
+            "marks": ["strong"],
+            "text": "transcript"
+          },
+          {
+            "_type": "span",
+            "_key": "s1x",
             "marks": [],
-            "text": "회의실·원격 접속·전화처럼 실제로 쓸 환경의 짧은 녹음으로 대화록을 비교합니다. 소음, 겹침 말하기, 전문 용어, 여러 언어가 섞인 경우를 포함합니다."
-          }
+            "text": " keeps the words in order. Use it to check "
+          },
+          {
+            "_type": "span",
+            "_key": "s1y",
+            "marks": ["em"],
+            "text": "who said what"
+          },
+          { "_type": "span", "_key": "s1z", "marks": [], "text": "." }
         ],
-        "listItem": "number",
+        "listItem": "bullet",
         "level": 1
       },
       {
         "_type": "block",
-        "_key": "b22",
+        "_key": "b25",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s21",
+            "marks": ["strong"],
+            "text": "Meeting notes"
+          },
+          {
+            "_type": "span",
+            "_key": "s22",
             "marks": [],
-            "text": "이름·금액·날짜·부정 표현처럼 업무상 중요한 항목을 따로 표본 검사합니다. 전체 문장이 자연스러운지는 이 항목의 정확성과 다릅니다."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b24",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+            "text": " keep only what matters. Use them to see "
+          },
           {
             "_type": "span",
             "_key": "s23",
-            "marks": [],
-            "text": "화자 표기가 실제 참석자와 맞는지, 특히 전환 지점과 공유 마이크 환경에서 확인합니다. 화자 번호가 맞아도 실명 연결이 틀릴 수 있습니다."
-          }
+            "marks": ["em"],
+            "text": "what happens next"
+          },
+          { "_type": "span", "_key": "s24", "marks": [], "text": "." }
         ],
-        "listItem": "number",
+        "listItem": "bullet",
         "level": 1
       },
       {
         "_type": "block",
-        "_key": "b26",
+        "_key": "b27",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s25",
+            "_key": "s26",
             "marks": [],
-            "text": "요약의 모든 결정·할 일에 원문 또는 시간 정보를 따라갈 수 있는지 봅니다. 근거를 찾을 수 없는 항목은 확정 사실로 배포하지 않습니다."
+            "text": "Keep both. The notes are quick to read, and the transcript lets you check them."
           }
-        ],
-        "listItem": "number",
-        "level": 1
+        ]
       },
       {
         "_type": "block",
-        "_key": "b28",
-        "style": "normal",
+        "_key": "b29",
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s27",
+            "_key": "s28",
             "marks": [],
-            "text": "녹음 전에는 참석자에게 기록 목적과 사용 범위를 알리고, 서비스의 접근 권한·공유 범위·보관 및 삭제 설정이 조직의 정책과 맞는지 확인합니다."
+            "text": "How can I check AI notes in two minutes?"
           }
-        ],
-        "listItem": "number",
-        "level": 1
+        ]
       },
       {
         "_type": "block",
@@ -37162,46 +37153,59 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s29",
-            "marks": [],
-            "text": "AI 회의록의 가치는 받아쓰기와 정리를 빠르게 해 주는 데 있습니다. 반면 사실을 확정하는 책임까지 자동으로 넘겨주지는 않습니다. "
+            "_key": "s2a",
+            "marks": ["strong"],
+            "text": "Numbers:"
           },
           {
             "_type": "span",
-            "_key": "s2a",
-            "marks": ["strong"],
-            "text": "좋은 사용법은 원본을 버리고 요약만 믿는 것이 아니라, 대화록·시간 정보·화자 표시를 남겨 두고 중요한 문장을 빠르게 대조할 수 있게 만드는 것"
-          },
-          { "_type": "span", "_key": "s2b", "marks": [], "text": "입니다." }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2e",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          { "_type": "span", "_key": "s2d", "marks": [], "text": "확인한 자료" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2h",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l2f",
-            "_type": "link",
-            "href": "https://news.lguplus.com/23528",
-            "openInNewTab": true
+            "_key": "s2b",
+            "marks": [],
+            "text": " prices, dates and amounts."
           }
         ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2f",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2d",
+            "marks": ["strong"],
+            "text": "Names:"
+          },
+          {
+            "_type": "span",
+            "_key": "s2e",
+            "marks": [],
+            "text": " people, companies and products."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2i",
+        "style": "normal",
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s2g",
-            "marks": ["l2f"],
-            "text": "LG유플러스 뉴스룸"
+            "marks": ["strong"],
+            "text": "\"Not\":"
+          },
+          {
+            "_type": "span",
+            "_key": "s2h",
+            "marks": [],
+            "text": " check every important negative."
           }
         ],
         "listItem": "number",
@@ -37209,22 +37213,21 @@
       },
       {
         "_type": "block",
-        "_key": "b2k",
+        "_key": "b2l",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l2i",
-            "_type": "link",
-            "href": "https://developers.openai.com/api/docs/guides/transcription",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s2j",
-            "marks": ["l2i"],
-            "text": "OpenAI Developers — Transcription"
+            "marks": ["strong"],
+            "text": "Decisions:"
+          },
+          {
+            "_type": "span",
+            "_key": "s2k",
+            "marks": [],
+            "text": " was it agreed, or only discussed?"
           }
         ],
         "listItem": "number",
@@ -37232,22 +37235,21 @@
       },
       {
         "_type": "block",
-        "_key": "b2n",
+        "_key": "b2o",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l2l",
-            "_type": "link",
-            "href": "https://www.nist.gov/system/files/documents/2021/08/03/OpenASR20_EvalPlan_v1_5.pdf",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s2m",
-            "marks": ["l2l"],
-            "text": "NIST — OpenASR 2020 Challenge Evaluation Plan"
+            "marks": ["strong"],
+            "text": "Tasks:"
+          },
+          {
+            "_type": "span",
+            "_key": "s2n",
+            "marks": [],
+            "text": " did that person accept the task and the date?"
           }
         ],
         "listItem": "number",
@@ -37257,9 +37259,99 @@
         "_type": "block",
         "_key": "b2q",
         "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2p",
+            "marks": [],
+            "text": "If the app shows a time beside each point, jump to that moment and listen."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2s",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2r",
+            "marks": [],
+            "text": "What should I do before I record a meeting?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2u",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2t",
+            "marks": [],
+            "text": "Tell everyone, and ask for their agreement. In some places the law requires it."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2w",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2v",
+            "marks": [],
+            "text": "Find out who can read the recording, and how long it is kept."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2y",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2x",
+            "marks": [],
+            "text": "Test the tool with a short, real recording from your own room, in your own language."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b30",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2z",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b34",
+        "style": "normal",
         "markDefs": [
           {
-            "_key": "l2o",
+            "_key": "l32",
             "_type": "link",
             "href": "https://learn.microsoft.com/azure/ai-services/speech-service/get-started-stt-diarization",
             "openInNewTab": true
@@ -37268,9 +37360,15 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s2p",
-            "marks": ["l2o"],
-            "text": "Microsoft Learn — Real-time diarization"
+            "_key": "s31",
+            "marks": [],
+            "text": "Microsoft Learn, "
+          },
+          {
+            "_type": "span",
+            "_key": "s33",
+            "marks": ["l32"],
+            "text": "Real-time diarization"
           }
         ],
         "listItem": "number",
@@ -37278,11 +37376,11 @@
       },
       {
         "_type": "block",
-        "_key": "b2t",
+        "_key": "b38",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l2r",
+            "_key": "l36",
             "_type": "link",
             "href": "https://developers.google.com/machine-learning/glossary/generative",
             "openInNewTab": true
@@ -37291,13 +37389,58 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s2s",
-            "marks": ["l2r"],
-            "text": "Google for Developers — Generative AI glossary"
+            "_key": "s35",
+            "marks": [],
+            "text": "Google for Developers, "
+          },
+          {
+            "_type": "span",
+            "_key": "s37",
+            "marks": ["l36"],
+            "text": "Generative AI glossary"
           }
         ],
         "listItem": "number",
         "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3d",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3a",
+            "_type": "link",
+            "href": "https://www.nist.gov/system/files/documents/2021/08/03/OpenASR20_EvalPlan_v1_5.pdf",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s39", "marks": [], "text": "NIST, " },
+          {
+            "_type": "span",
+            "_key": "s3b",
+            "marks": ["l3a"],
+            "text": "OpenASR 2020 evaluation plan"
+          },
+          { "_type": "span", "_key": "s3c", "marks": [], "text": " (PDF)" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3f",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3e",
+            "marks": [],
+            "text": "All sources were checked on December 22, 2026."
+          }
+        ]
       }
     ]
   },
