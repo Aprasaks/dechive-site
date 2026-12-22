@@ -82129,31 +82129,31 @@
   },
   {
     "_id": "knowledge-knowledge-k03-11",
-    "title": "비지도학습이란? 정답 없이 데이터의 구조를 찾는 방법",
-    "summary": "비지도학습은 정답 라벨을 학습 목표로 주지 않고 데이터의 유사성·분포·잠재 구조를 찾는 방법입니다. 군집화와 차원 축소의 쓰임, 지도학습과의 차이, 결과를 해석하고 검증하는 기준을 살펴봅니다.",
+    "title": "What is unsupervised learning? Finding patterns, no answers",
+    "summary": "Nobody tells the computer what to look for. It can find groups, strange cases and short summaries. But we gave it pure chance, and it found groups there too. Learn how to use it without being fooled.",
     "slug": "knowledge-k03-11",
     "publishedAt": "2026-11-27T15:30:08.233Z",
-    "updatedAt": "2026-11-27T15:30:08Z",
+    "updatedAt": "2026-12-22T00:00:00Z",
     "category": "Data & Machine Learning",
     "categorySlug": "foundations-data-ml",
     "layer": "foundations",
     "tags": [],
     "keywords": [
-      "비지도학습",
-      "unsupervised learning",
-      "군집화",
-      "차원 축소",
-      "K-평균",
-      "PCA",
-      "이상치 탐지"
+      "what is unsupervised learning",
+      "unsupervised learning examples",
+      "supervised vs unsupervised learning",
+      "clustering",
+      "anomaly detection",
+      "dimensionality reduction",
+      "machine learning without labels"
     ],
     "thumbnail": {
       "_type": "image",
-      "alt": "어두운 남색 서재의 책상 위에서 세 무리로 나뉜 반투명 유리 토큰을 황동 스탠드가 비추는 표지",
-      "caption": "비지도학습은 미리 붙인 정답 대신 데이터 안의 닮음과 차이를 단서로 구조를 살핍니다. · DECHIVE",
+      "alt": "Blue, green and violet glass stones lie in three groups on a dark desk beside a magnifying glass",
+      "caption": "You see three groups at once. But what do they mean? · DECHIVE",
       "asset": {
-        "_id": "8b74901785ad2e8f768273e2d241271cd1bcd8ad-1672x941",
-        "url": "/media/8b74901785ad2e8f768273e2d241271cd1bcd8ad-1672x941",
+        "_id": "68c4d4f06c2da8956c9599bc80a5ad9b9fae2c50-1672x941",
+        "url": "/media/68c4d4f06c2da8956c9599bc80a5ad9b9fae2c50-1672x941",
         "metadata": {
           "dimensions": {
             "width": 1672,
@@ -82163,45 +82163,44 @@
         }
       }
     },
-    "bodyText": "비지도학습(unsupervised learning)은 각 사례의 정답 라벨을 목표값으로 주지 않은 채 데이터 안의 구조를 찾는 기계학습입니다. 여기서 구조란 비슷한 사례의 묶음, 자주 함께 나타나는 패턴, 데이터를 더 적은 축으로 요약한 표현처럼 관측값 사이에서 드러나는 관계를 말합니다. 예를 들어 고객마다 방문 빈도·구매 금액·구매 품목 같은 특징만 있을 때, “우수 고객”이라는 정답을 먼저 가르치지 않고 비슷한 행동을 보이는 고객을 찾아볼 수 있습니다.[1]\n\n‘라벨이 없다’는 말은 데이터베이스의 모든 칸이 비어 있다는 뜻이 아닙니다. 나이, 클릭 수, 문서의 단어 빈도처럼 입력 특징은 있습니다. 다만 이번 학습에서 맞혀야 할 정답 열을 사용하지 않는다는 뜻입니다. 그래서 비지도학습의 결과는 자동으로 진실이나 원인이 되지 않습니다. 데이터의 표현, 거리 또는 유사성의 정의, 알고리즘의 가정에 따라 달라지는 탐색의 출발점입니다.\n\n지도학습과 무엇이 다를까?\n\n지도학습은 입력과 정답의 짝으로부터 새 입력의 정답을 예측합니다. 반면 비지도학습은 정답을 맞히는 오차를 최소화하는 대신, 사례들이 어떤 방식으로 가까운지·어떤 축에서 달라지는지·어떤 관측값이 드문지를 살핍니다. 따라서 군집 번호 0, 1, 2는 ‘좋음·보통·나쁨’ 같은 의미를 저절로 갖지 않습니다. 번호는 단지 구분을 위한 식별자입니다.\n\n현실에서는 둘을 이어 쓰기도 합니다. 먼저 고객 행동을 군집으로 요약하고, 그 군집을 분석의 단서나 이후 모델의 입력으로 사용할 수 있습니다. 하지만 군집 결과를 곧바로 사람의 고정된 속성으로 단정하면 안 됩니다. 관측한 특징이 바뀌면 묶음도 바뀔 수 있기 때문입니다.\n\n군집은 어떻게 만들어질까?\n\n군집화(clustering)는 라벨 없는 사례를 정한 유사성 기준에 따라 묶는 대표적인 비지도학습입니다. 먼저 어떤 특징을 쓸지 정하고, 숫자의 단위와 범위를 점검한 뒤, 거리·밀도·연결성 같은 기준으로 가까운 사례를 판단합니다. Google의 설명처럼 실제 자료에서는 “닮음”을 어떤 특징과 척도로 계산할지 명시해야 합니다.[1]\n\nK-평균(K-means)은 미리 정한 개수의 중심을 두고 각 사례를 가까운 중심에 배정하는 방식입니다. 비슷한 크기의 둥근 묶음이 기대될 때 출발점으로 쓸 수 있지만, 군집 수를 정해야 하고 거리의 스케일에 민감합니다. scikit-learn의 방법 비교표도 K-평균을 일반 목적의 평평한 기하 구조에, DBSCAN을 불규칙한 모양·이상치 제거가 필요한 경우에 각각 제시합니다.[2]\n\n따라서 알고리즘 이름만 보고 선택하지 않습니다.\n\n분석 목적과 실제 의사결정을 먼저 적습니다.\n\n특징의 단위·결측·극단값을 점검하고, 필요하면 표준화 방법을 정합니다.\n\n데이터 모양과 규모에 맞춰 거리 기반·밀도 기반·계층적 방법을 후보로 둡니다.\n\n군집 수나 이웃 크기 같은 설정을 바꾸어 결과가 얼마나 달라지는지 확인합니다.\n\n각 묶음의 특징을 원자료로 되돌아가 검토하고, 필요하면 도메인 담당자와 의미를 확인합니다.\n\n차원 축소는 ‘그림’만 만드는 일이 아니다\n\n데이터에 특징이 수백 개 이상이면 사람은 사례 간 관계를 바로 보기 어렵습니다. 차원 축소는 많은 특징을 더 적은 수의 축으로 표현해 요약·시각화·후속 계산에 쓰는 방법입니다. PCA(주성분 분석)는 다변량 자료를 분산을 많이 설명하는 서로 직교한 성분으로 분해하고, 새 데이터를 그 성분 위로 투영할 수 있습니다.[3]\n\n다만 2차원 산점도는 유용한 요약이지 원본의 모든 거리를 보존한 지도는 아닙니다. 두 점이 그림에서 가깝다고 해서 원래 모든 특징에서도 반드시 가깝다는 뜻은 아닙니다. 특히 시각화 결과를 보고 군집 수나 전처리 방식을 계속 바꾸면, 보기 좋은 그림을 찾는 과정이 될 수 있습니다. 그림은 가설을 만들기 위한 도구로 쓰고, 중요한 판단은 원자료와 별도의 기준으로 다시 확인해야 합니다.\n\n자주 섞이는 개념과 한계\n\n비지도학습은 강화학습과도 다릅니다. 강화학습은 행동 뒤에 보상 신호를 받아 정책을 개선하지만, 비지도학습은 보통 그런 보상도 정답 라벨도 전제로 하지 않습니다. 반지도학습은 일부 라벨과 많은 비라벨 데이터를 함께 쓰므로, 라벨을 전혀 쓰지 않는 비지도학습과 구별해야 합니다.\n\n또한 군집은 인과관계를 증명하지 않습니다. 구매 행동이 비슷한 두 집단이 발견되었다고 해서 같은 이유로 구매했다는 뜻은 아닙니다. 특징 선택에 사회적 편향이나 민감한 속성의 대리변수가 들어 있으면 결과도 그 영향을 받을 수 있습니다. 개인을 대상으로 한 분류·가격·접근 제한처럼 영향이 큰 용도라면, 군집을 단독 자동결정에 사용하지 말고 목적·표현·영향을 별도로 검토해야 합니다.\n\n결과는 어떻게 검증할까?\n\n정답 라벨이 없으므로 지도학습의 정확도 하나로 끝낼 수 없습니다. 검증은 “무엇을 위해 이 구조를 찾는가”에 맞춰 설계합니다. 내부 지표는 데이터와 설정이 바뀌었을 때 묶음이 얼마나 조밀하고 분리되는지 비교하는 데 도움이 되지만, 그것만으로 의미 있는 고객군이나 과학적 발견을 보장하지는 않습니다. 외부 라벨을 나중에 확보한다면, 학습에는 쓰지 않았더라도 결과를 해석하는 참고 자료로 삼을 수 있습니다.\n\n다음 기준을 함께 확인하는 편이 안전합니다.\n\n표본을 조금 바꾸거나 재추출했을 때 비슷한 구조가 다시 나타나는지 봅니다.\n\n특징 집합, 표준화, 거리 척도, 군집 수를 바꾼 결과를 비교합니다.\n\n각 군집의 원자료를 읽고, 붙인 설명이 실제 특징과 맞는지 확인합니다.\n\n후속 목적이 있다면, 군집을 쓰지 않은 기준선과 비교해 실제 개선이 있는지 평가합니다.\n\n의사결정에 영향을 주는 경우, 누가 불리해질 수 있는지와 사람이 검토할 절차를 점검합니다.\n\n비지도학습은 정답을 대신 만들어 주는 기계가 아닙니다. 라벨 없는 데이터에서 어떤 관계가 있을지 체계적으로 살펴보는 방법입니다. 좋은 결과는 알고리즘의 이름보다, 질문에 맞는 특징과 유사성 기준을 고르고 결과를 원자료·안정성·실제 목적에 비추어 검증할 때 나옵니다.\n\n확인한 자료\n\nGoogle for Developers, “What is clustering?” — 라벨 없는 사례를 유사성 기준으로 묶는 군집화의 정의와 유사성 정의의 필요성.\n\nscikit-learn, “Clustering” — K-평균·DBSCAN 등을 포함한 군집화 방법의 입력과 사용 조건 비교.\n\nscikit-learn, “Decomposing signals in components” — PCA의 직교 성분 분해와 새 데이터 투영 설명. 질문 지도학습 비지도학습 학습에 쓰는 목표값 예: 스팸/정상, 가격 필수 아님 주된 목적 정답 예측 구조·유사성·표현 탐색 결과의 예 새 메일의 스팸 확률 비슷한 메일 묶음, 2차원 요약 확인의 핵심 독립 자료에서 예측 성능 구조의 안정성·해석 가능성·후속 목적 적합성",
+    "bodyText": "In unsupervised learning, a computer looks for patterns in data without any right answers. Nobody says \"this is a cat\". It only sees what is similar and what is different.\n\nThink of a box of old photos from a stranger. You do not know the names. But you can still put the same faces together.\n\nWhat can it do?\n\nThere are three common jobs.\n\nYou can read more about grouping with k-means and about making data short with PCA.\n\nCan it fool me?\n\nYes, very easily. We made a test. We put 150 points on a page by pure chance. There is nothing to find. Then we asked for three groups.\n\nThe computer did not say: \"Sorry, there are no groups.\" It gave us three neat groups with nice borders. If these were customers, somebody would now give them names: \"the savers\", \"the dreamers\", \"the hurried\".\n\nThis is the most important thing to know: it always finds something.\n\nHow do I know if a pattern is real?\n\nNobody has the right answers, so you cannot count mistakes. Use these five checks:\n\nDo it again with half of the data. Do you get the same groups?\n\nChange a small thing, such as one column. If everything falls apart, it was weak.\n\nLook at real examples. Take five from each group. Do you see it too?\n\nTry chance. Mix the data and run it again. If the result looks as good as before, it means nothing.\n\nUse it. Does the pattern help you to do something better?\n\nHow do strange cases work?\n\nThe idea is simple: who is far away from everybody?\n\nWe tried it with 150 iris flowers. The loneliest one is number 107. It belongs to the big kind, but its petals are short. Is it a mistake, a sick flower, or just a small one? The computer cannot tell you. It only says: \"Look here.\"\n\nThat is also how you should use it with people. \"Strange\" does not mean \"guilty\". A strange payment is a reason to ask, not to punish.\n\nWhat is the difference from learning with answers?\n\nMany people choose the second one because it needs no answers. But the work does not go away. It only comes later.\n\nWhen should I use it?\n\nYou have new data and want a first look.\n\nYou want to find mistakes in a table.\n\nYou have too many columns to draw anything.\n\nAnd when not? If you already know your question, such as \"Will this customer leave?\", collect answers and use supervised learning.\n\nIs ChatGPT unsupervised?\n\nAlmost. It learned first from texts that nobody had marked. But there was a right answer: the next word in the text. So people now call it self-supervised.\n\nSources checked\n\nscikit-learn, Unsupervised learning\n\nscikit-learn, Novelty and outlier detection\n\nGoogle for Developers, What is machine learning?\n\nAll sources were checked on December 22, 2026. Dechive made the picture with random points and k-means, and calculated the loneliest flower from the iris data in scikit-learn. Job The question Example **Grouping** Who is similar? Customers who buy in a similar way **Finding strange cases** Who does not fit? A payment at 3 a.m. in another country **Making it short** What is most important? 100 columns become 2, so you can draw them | [Supervised](https://dechive.dev/knowledge/knowledge-k03-10) Unsupervised Right answers Yes, from people No Goal Give the answer for a new case Understand what is there Is it good? Count the mistakes Hard to say Expensive part Writing the answers **Understanding the result**",
     "body": [
       {
         "_type": "block",
         "_key": "b5",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l3",
-            "_type": "link",
-            "href": "https://developers.google.com/machine-learning/clustering/overview",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
-          {
-            "_type": "span",
-            "_key": "s0",
-            "marks": [],
-            "text": "비지도학습(unsupervised learning)은 "
-          },
+          { "_type": "span", "_key": "s0", "marks": [], "text": "In " },
           {
             "_type": "span",
             "_key": "s1",
             "marks": ["strong"],
-            "text": "각 사례의 정답 라벨을 목표값으로 주지 않은 채 데이터 안의 구조를 찾는 기계학습"
+            "text": "unsupervised learning"
           },
           {
             "_type": "span",
             "_key": "s2",
             "marks": [],
-            "text": "입니다. 여기서 구조란 비슷한 사례의 묶음, 자주 함께 나타나는 패턴, 데이터를 더 적은 축으로 요약한 표현처럼 관측값 사이에서 드러나는 관계를 말합니다. 예를 들어 고객마다 방문 빈도·구매 금액·구매 품목 같은 특징만 있을 때, “우수 고객”이라는 정답을 먼저 가르치지 않고 비슷한 행동을 보이는 고객을 찾아볼 수 있습니다."
+            "text": ", a computer looks for patterns in data "
           },
-          { "_type": "span", "_key": "s4", "marks": ["l3"], "text": "[1]" }
+          {
+            "_type": "span",
+            "_key": "s3",
+            "marks": ["strong"],
+            "text": "without any right answers"
+          },
+          {
+            "_type": "span",
+            "_key": "s4",
+            "marks": [],
+            "text": ". Nobody says \"this is a cat\". It only sees what is similar and what is different."
+          }
         ]
       },
       {
         "_type": "block",
-        "_key": "b9",
+        "_key": "b7",
         "style": "normal",
         "markDefs": [],
         "children": [
@@ -82209,142 +82208,160 @@
             "_type": "span",
             "_key": "s6",
             "marks": [],
-            "text": "‘라벨이 없다’는 말은 데이터베이스의 모든 칸이 비어 있다는 뜻이 아닙니다. 나이, 클릭 수, 문서의 단어 빈도처럼 입력 특징은 있습니다. 다만 이번 학습에서 맞혀야 할 정답 열을 사용하지 않는다는 뜻입니다. 그래서 비지도학습의 결과는 자동으로 진실이나 원인이 되지 않습니다. 데이터의 표현, 거리 또는 유사성의 정의, 알고리즘의 가정에 따라 달라지는 "
-          },
+            "text": "Think of a box of old photos from a stranger. You do not know the names. But you can still put the same faces together."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b9",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
           {
             "_type": "span",
-            "_key": "s7",
-            "marks": ["strong"],
-            "text": "탐색의 출발점"
-          },
-          { "_type": "span", "_key": "s8", "marks": [], "text": "입니다." }
+            "_key": "s8",
+            "marks": [],
+            "text": "What can it do?"
+          }
         ]
       },
       {
         "_type": "block",
         "_key": "bb",
-        "style": "h2",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "sa",
             "marks": [],
-            "text": "지도학습과 무엇이 다를까?"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bd",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sc",
-            "marks": [],
-            "text": "지도학습은 입력과 정답의 짝으로부터 새 입력의 정답을 예측합니다. 반면 비지도학습은 정답을 맞히는 오차를 최소화하는 대신, 사례들이 어떤 방식으로 가까운지·어떤 축에서 달라지는지·어떤 관측값이 드문지를 살핍니다. 따라서 군집 번호 0, 1, 2는 ‘좋음·보통·나쁨’ 같은 의미를 저절로 갖지 않습니다. 번호는 단지 구분을 위한 식별자입니다."
+            "text": "There are three common jobs."
           }
         ]
       },
       {
         "_type": "table",
-        "_key": "tj",
+        "_key": "tg",
         "rows": [
           {
             "_type": "tableRow",
+            "_key": "rc",
+            "cells": ["Job", "The question", "Example"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rd",
+            "cells": [
+              "**Grouping**",
+              "Who is similar?",
+              "Customers who buy in a similar way"
+            ]
+          },
+          {
+            "_type": "tableRow",
             "_key": "re",
-            "cells": ["질문", "지도학습", "비지도학습"]
+            "cells": [
+              "**Finding strange cases**",
+              "Who does not fit?",
+              "A payment at 3 a.m. in another country"
+            ]
           },
           {
             "_type": "tableRow",
             "_key": "rf",
-            "cells": ["학습에 쓰는 목표값", "예: 스팸/정상, 가격", "필수 아님"]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "rg",
-            "cells": ["주된 목적", "정답 예측", "구조·유사성·표현 탐색"]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "rh",
             "cells": [
-              "결과의 예",
-              "새 메일의 스팸 확률",
-              "비슷한 메일 묶음, 2차원 요약"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "ri",
-            "cells": [
-              "확인의 핵심",
-              "독립 자료에서 예측 성능",
-              "구조의 안정성·해석 가능성·후속 목적 적합성"
+              "**Making it short**",
+              "What is most important?",
+              "100 columns become 2, so you can draw them"
             ]
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "bl",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sk",
-            "marks": [],
-            "text": "현실에서는 둘을 이어 쓰기도 합니다. 먼저 고객 행동을 군집으로 요약하고, 그 군집을 분석의 단서나 이후 모델의 입력으로 사용할 수 있습니다. 하지만 군집 결과를 곧바로 사람의 고정된 속성으로 단정하면 안 됩니다. 관측한 특징이 바뀌면 묶음도 바뀔 수 있기 때문입니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bn",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sm",
-            "marks": [],
-            "text": "군집은 어떻게 만들어질까?"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "br",
+        "_key": "bo",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "lp",
+            "_key": "li",
             "_type": "link",
-            "href": "https://developers.google.com/machine-learning/clustering/overview",
+            "href": "https://dechive.dev/knowledge/knowledge-k03-21",
+            "openInNewTab": true
+          },
+          {
+            "_key": "ll",
+            "_type": "link",
+            "href": "https://dechive.dev/knowledge/knowledge-k03-22",
             "openInNewTab": true
           }
         ],
         "children": [
           {
             "_type": "span",
-            "_key": "so",
+            "_key": "sh",
             "marks": [],
-            "text": "군집화(clustering)는 라벨 없는 사례를 정한 유사성 기준에 따라 묶는 대표적인 비지도학습입니다. 먼저 어떤 특징을 쓸지 정하고, 숫자의 단위와 범위를 점검한 뒤, 거리·밀도·연결성 같은 기준으로 가까운 사례를 판단합니다. Google의 설명처럼 실제 자료에서는 “닮음”을 어떤 특징과 척도로 계산할지 명시해야 합니다."
+            "text": "You can read more about grouping with "
           },
-          { "_type": "span", "_key": "sq", "marks": ["lp"], "text": "[1]" }
+          { "_type": "span", "_key": "sj", "marks": ["li"], "text": "k-means" },
+          {
+            "_type": "span",
+            "_key": "sk",
+            "marks": [],
+            "text": " and about making data short with "
+          },
+          { "_type": "span", "_key": "sm", "marks": ["ll"], "text": "PCA" },
+          { "_type": "span", "_key": "sn", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bq",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sp",
+            "marks": [],
+            "text": "Can it fool me?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bu",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sr",
+            "marks": [],
+            "text": "Yes, very easily. We made a test. We put 150 points on a page "
+          },
+          {
+            "_type": "span",
+            "_key": "ss",
+            "marks": ["strong"],
+            "text": "by pure chance"
+          },
+          {
+            "_type": "span",
+            "_key": "st",
+            "marks": [],
+            "text": ". There is nothing to find. Then we asked for three groups."
+          }
         ]
       },
       {
         "_type": "bodyImage",
-        "_key": "is",
-        "alt": "라벨 없는 데이터, 유사성 기준, 발견한 구조의 세 상자가 화살표로 이어진 비지도학습 흐름도",
-        "caption": "군집의 번호는 정답이 아니라, 선택한 특징과 유사성 기준에서 나온 묶음입니다. · DECHIVE",
+        "_key": "iv",
+        "alt": "Diagram: on the left 150 grey points placed by chance; on the right the same points coloured as three neat groups",
+        "caption": "Three beautiful groups that mean nothing. · DECHIVE",
         "asset": {
-          "_id": "cc8a192940c3c28a39668550c008eee74e76c70e-1672x941",
-          "url": "/media/cc8a192940c3c28a39668550c008eee74e76c70e-1672x941",
+          "_id": "e21d66f95f3e10d587bc0c30c6c922c56bc6b904-1672x941",
+          "url": "/media/e21d66f95f3e10d587bc0c30c6c922c56bc6b904-1672x941",
           "metadata": {
             "dimensions": {
               "width": 1672,
@@ -82356,55 +82373,29 @@
       },
       {
         "_type": "block",
-        "_key": "bw",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "lu",
-            "_type": "link",
-            "href": "https://scikit-learn.org/stable/modules/clustering.html",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "st",
-            "marks": [],
-            "text": "K-평균(K-means)은 미리 정한 개수의 중심을 두고 각 사례를 가까운 중심에 배정하는 방식입니다. 비슷한 크기의 둥근 묶음이 기대될 때 출발점으로 쓸 수 있지만, 군집 수를 정해야 하고 거리의 스케일에 민감합니다. scikit-learn의 방법 비교표도 K-평균을 일반 목적의 평평한 기하 구조에, DBSCAN을 불규칙한 모양·이상치 제거가 필요한 경우에 각각 제시합니다."
-          },
-          { "_type": "span", "_key": "sv", "marks": ["lu"], "text": "[2]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "by",
+        "_key": "bz",
         "style": "normal",
         "markDefs": [],
         "children": [
+          {
+            "_type": "span",
+            "_key": "sw",
+            "marks": [],
+            "text": "The computer did not say: \"Sorry, there are no groups.\" It gave us "
+          },
           {
             "_type": "span",
             "_key": "sx",
-            "marks": [],
-            "text": "따라서 알고리즘 이름만 보고 선택하지 않습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b10",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+            "marks": ["strong"],
+            "text": "three neat groups"
+          },
           {
             "_type": "span",
-            "_key": "sz",
+            "_key": "sy",
             "marks": [],
-            "text": "분석 목적과 실제 의사결정을 먼저 적습니다."
+            "text": " with nice borders. If these were customers, somebody would now give them names: \"the savers\", \"the dreamers\", \"the hurried\"."
           }
-        ],
-        "listItem": "number",
-        "level": 1
+        ]
       },
       {
         "_type": "block",
@@ -82414,29 +82405,31 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s11",
+            "_key": "s10",
             "marks": [],
-            "text": "특징의 단위·결측·극단값을 점검하고, 필요하면 표준화 방법을 정합니다."
+            "text": "This is the most important thing to know: "
+          },
+          {
+            "_type": "span",
+            "_key": "s11",
+            "marks": ["strong"],
+            "text": "it always finds something."
           }
-        ],
-        "listItem": "number",
-        "level": 1
+        ]
       },
       {
         "_type": "block",
         "_key": "b14",
-        "style": "normal",
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s13",
             "marks": [],
-            "text": "데이터 모양과 규모에 맞춰 거리 기반·밀도 기반·계층적 방법을 후보로 둡니다."
+            "text": "How do I know if a pattern is real?"
           }
-        ],
-        "listItem": "number",
-        "level": 1
+        ]
       },
       {
         "_type": "block",
@@ -82448,23 +82441,27 @@
             "_type": "span",
             "_key": "s15",
             "marks": [],
-            "text": "군집 수나 이웃 크기 같은 설정을 바꾸어 결과가 얼마나 달라지는지 확인합니다."
+            "text": "Nobody has the right answers, so you cannot count mistakes. Use these five checks:"
           }
-        ],
-        "listItem": "number",
-        "level": 1
+        ]
       },
       {
         "_type": "block",
-        "_key": "b18",
+        "_key": "b19",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s17",
+            "marks": ["strong"],
+            "text": "Do it again"
+          },
+          {
+            "_type": "span",
+            "_key": "s18",
             "marks": [],
-            "text": "각 묶음의 특징을 원자료로 되돌아가 검토하고, 필요하면 도메인 담당자와 의미를 확인합니다."
+            "text": " with half of the data. Do you get the same groups?"
           }
         ],
         "listItem": "number",
@@ -82472,318 +82469,412 @@
       },
       {
         "_type": "block",
-        "_key": "b1a",
-        "style": "h2",
+        "_key": "b1c",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s19",
-            "marks": [],
-            "text": "차원 축소는 ‘그림’만 만드는 일이 아니다"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1e",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l1c",
-            "_type": "link",
-            "href": "https://scikit-learn.org/stable/modules/decomposition.html",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
+            "_key": "s1a",
+            "marks": ["strong"],
+            "text": "Change a small thing"
+          },
           {
             "_type": "span",
             "_key": "s1b",
             "marks": [],
-            "text": "데이터에 특징이 수백 개 이상이면 사람은 사례 간 관계를 바로 보기 어렵습니다. 차원 축소는 많은 특징을 더 적은 수의 축으로 표현해 요약·시각화·후속 계산에 쓰는 방법입니다. PCA(주성분 분석)는 다변량 자료를 분산을 많이 설명하는 서로 직교한 성분으로 분해하고, 새 데이터를 그 성분 위로 투영할 수 있습니다."
-          },
-          { "_type": "span", "_key": "s1d", "marks": ["l1c"], "text": "[3]" }
-        ]
+            "text": ", such as one column. If everything falls apart, it was weak."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
       },
       {
         "_type": "block",
-        "_key": "b1g",
+        "_key": "b1f",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1f",
+            "_key": "s1d",
+            "marks": ["strong"],
+            "text": "Look at real examples."
+          },
+          {
+            "_type": "span",
+            "_key": "s1e",
             "marks": [],
-            "text": "다만 2차원 산점도는 유용한 요약이지 원본의 모든 거리를 보존한 지도는 아닙니다. 두 점이 그림에서 가깝다고 해서 원래 모든 특징에서도 반드시 가깝다는 뜻은 아닙니다. 특히 시각화 결과를 보고 군집 수나 전처리 방식을 계속 바꾸면, 보기 좋은 그림을 찾는 과정이 될 수 있습니다. 그림은 가설을 만들기 위한 도구로 쓰고, 중요한 판단은 원자료와 별도의 기준으로 다시 확인해야 합니다."
+            "text": " Take five from each group. Do you see it too?"
           }
-        ]
+        ],
+        "listItem": "number",
+        "level": 1
       },
       {
         "_type": "block",
         "_key": "b1i",
-        "style": "h2",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
+            "_key": "s1g",
+            "marks": ["strong"],
+            "text": "Try chance."
+          },
+          {
+            "_type": "span",
             "_key": "s1h",
             "marks": [],
-            "text": "자주 섞이는 개념과 한계"
+            "text": " Mix the data and run it again. If the result looks as good as before, it means nothing."
           }
-        ]
+        ],
+        "listItem": "number",
+        "level": 1
       },
       {
         "_type": "block",
-        "_key": "b1k",
+        "_key": "b1l",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s1j",
-            "marks": [],
-            "text": "비지도학습은 강화학습과도 다릅니다. 강화학습은 행동 뒤에 보상 신호를 받아 정책을 개선하지만, 비지도학습은 보통 그런 보상도 정답 라벨도 전제로 하지 않습니다. 반지도학습은 일부 라벨과 많은 비라벨 데이터를 함께 쓰므로, 라벨을 전혀 쓰지 않는 비지도학습과 구별해야 합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1m",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+            "marks": ["strong"],
+            "text": "Use it."
+          },
           {
             "_type": "span",
-            "_key": "s1l",
+            "_key": "s1k",
             "marks": [],
-            "text": "또한 군집은 인과관계를 증명하지 않습니다. 구매 행동이 비슷한 두 집단이 발견되었다고 해서 같은 이유로 구매했다는 뜻은 아닙니다. 특징 선택에 사회적 편향이나 민감한 속성의 대리변수가 들어 있으면 결과도 그 영향을 받을 수 있습니다. 개인을 대상으로 한 분류·가격·접근 제한처럼 영향이 큰 용도라면, 군집을 단독 자동결정에 사용하지 말고 목적·표현·영향을 별도로 검토해야 합니다."
+            "text": " Does the pattern help you to do something better?"
           }
-        ]
+        ],
+        "listItem": "number",
+        "level": 1
       },
       {
         "_type": "block",
-        "_key": "b1o",
+        "_key": "b1n",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1n",
+            "_key": "s1m",
             "marks": [],
-            "text": "결과는 어떻게 검증할까?"
+            "text": "How do strange cases work?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1q",
+        "_key": "b1p",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1p",
+            "_key": "s1o",
             "marks": [],
-            "text": "정답 라벨이 없으므로 지도학습의 정확도 하나로 끝낼 수 없습니다. 검증은 “무엇을 위해 이 구조를 찾는가”에 맞춰 설계합니다. 내부 지표는 데이터와 설정이 바뀌었을 때 묶음이 얼마나 조밀하고 분리되는지 비교하는 데 도움이 되지만, 그것만으로 의미 있는 고객군이나 과학적 발견을 보장하지는 않습니다. 외부 라벨을 나중에 확보한다면, 학습에는 쓰지 않았더라도 결과를 해석하는 참고 자료로 삼을 수 있습니다."
+            "text": "The idea is simple: who is far away from everybody?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1s",
+        "_key": "b1v",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1r",
+            "_key": "s1q",
             "marks": [],
-            "text": "다음 기준을 함께 확인하는 편이 안전합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1u",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+            "text": "We tried it with 150 iris flowers. The loneliest one is number 107. It belongs to the "
+          },
+          { "_type": "span", "_key": "s1r", "marks": ["em"], "text": "big" },
+          {
+            "_type": "span",
+            "_key": "s1s",
+            "marks": [],
+            "text": " kind, but its petals are short. Is it a mistake, a sick flower, or just a small one? "
+          },
           {
             "_type": "span",
             "_key": "s1t",
-            "marks": [],
-            "text": "표본을 조금 바꾸거나 재추출했을 때 비슷한 구조가 다시 나타나는지 봅니다."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b1w",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1v",
-            "marks": [],
-            "text": "특징 집합, 표준화, 거리 척도, 군집 수를 바꾼 결과를 비교합니다."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b1y",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1x",
-            "marks": [],
-            "text": "각 군집의 원자료를 읽고, 붙인 설명이 실제 특징과 맞는지 확인합니다."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b20",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1z",
-            "marks": [],
-            "text": "후속 목적이 있다면, 군집을 쓰지 않은 기준선과 비교해 실제 개선이 있는지 평가합니다."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b22",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s21",
-            "marks": [],
-            "text": "의사결정에 영향을 주는 경우, 누가 불리해질 수 있는지와 사람이 검토할 절차를 점검합니다."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b26",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s23",
-            "marks": [],
-            "text": "비지도학습은 정답을 대신 만들어 주는 기계가 아닙니다. "
-          },
-          {
-            "_type": "span",
-            "_key": "s24",
             "marks": ["strong"],
-            "text": "라벨 없는 데이터에서 어떤 관계가 있을지 체계적으로 살펴보는 방법"
+            "text": "The computer cannot tell you."
           },
           {
             "_type": "span",
-            "_key": "s25",
+            "_key": "s1u",
             "marks": [],
-            "text": "입니다. 좋은 결과는 알고리즘의 이름보다, 질문에 맞는 특징과 유사성 기준을 고르고 결과를 원자료·안정성·실제 목적에 비추어 검증할 때 나옵니다."
+            "text": " It only says: \"Look here.\""
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b28",
+        "_key": "b1x",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1w",
+            "marks": [],
+            "text": "That is also how you should use it with people. \"Strange\" does not mean \"guilty\". A strange payment is a reason to ask, not to punish."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1z",
         "style": "h2",
         "markDefs": [],
         "children": [
-          { "_type": "span", "_key": "s27", "marks": [], "text": "확인한 자료" }
+          {
+            "_type": "span",
+            "_key": "s1y",
+            "marks": [],
+            "text": "What is the difference from learning with answers?"
+          }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t25",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r20",
+            "cells": [
+              "| [Supervised](https://dechive.dev/knowledge/knowledge-k03-10)",
+              "Unsupervised"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r21",
+            "cells": ["Right answers", "Yes, from people", "No"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r22",
+            "cells": [
+              "Goal",
+              "Give the answer for a new case",
+              "Understand what is there"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r23",
+            "cells": ["Is it good?", "Count the mistakes", "Hard to say"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r24",
+            "cells": [
+              "Expensive part",
+              "Writing the answers",
+              "**Understanding the result**"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b27",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s26",
+            "marks": [],
+            "text": "Many people choose the second one because it needs no answers. But the work does not go away. It only comes later."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b29",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s28",
+            "marks": [],
+            "text": "When should I use it?"
+          }
         ]
       },
       {
         "_type": "block",
         "_key": "b2d",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l2a",
-            "_type": "link",
-            "href": "https://developers.google.com/machine-learning/clustering/overview",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
-          {
-            "_type": "span",
-            "_key": "s29",
-            "marks": [],
-            "text": "Google for Developers, “"
-          },
+          { "_type": "span", "_key": "s2a", "marks": [], "text": "You have " },
           {
             "_type": "span",
             "_key": "s2b",
-            "marks": ["l2a"],
-            "text": "What is clustering?"
+            "marks": ["strong"],
+            "text": "new data"
           },
           {
             "_type": "span",
             "_key": "s2c",
             "marks": [],
-            "text": "” — 라벨 없는 사례를 유사성 기준으로 묶는 군집화의 정의와 유사성 정의의 필요성."
+            "text": " and want a first look."
           }
         ],
-        "listItem": "number",
+        "listItem": "bullet",
         "level": 1
       },
       {
         "_type": "block",
-        "_key": "b2i",
+        "_key": "b2h",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l2f",
-            "_type": "link",
-            "href": "https://scikit-learn.org/stable/modules/clustering.html",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s2e",
             "marks": [],
-            "text": "scikit-learn, “"
+            "text": "You want to find "
+          },
+          {
+            "_type": "span",
+            "_key": "s2f",
+            "marks": ["strong"],
+            "text": "mistakes"
           },
           {
             "_type": "span",
             "_key": "s2g",
-            "marks": ["l2f"],
-            "text": "Clustering"
+            "marks": [],
+            "text": " in a table."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2j",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2i",
+            "marks": [],
+            "text": "You have too many columns to draw anything."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2l",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2k",
+            "marks": [],
+            "text": "And when not? If you already know your question, such as \"Will this customer leave?\", collect answers and use supervised learning."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2n",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2m",
+            "marks": [],
+            "text": "Is ChatGPT unsupervised?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2s",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2p",
+            "_type": "link",
+            "href": "https://dechive.dev/knowledge/knowledge-k03-12",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2o",
+            "marks": [],
+            "text": "Almost. It learned first from texts that nobody had marked. But there was a right answer: the next word in the text. So people now call it "
           },
           {
             "_type": "span",
-            "_key": "s2h",
+            "_key": "s2q",
+            "marks": ["l2p"],
+            "text": "self-supervised"
+          },
+          { "_type": "span", "_key": "s2r", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2u",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2t",
             "marks": [],
-            "text": "” — K-평균·DBSCAN 등을 포함한 군집화 방법의 입력과 사용 조건 비교."
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2y",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2w",
+            "_type": "link",
+            "href": "https://scikit-learn.org/stable/unsupervised_learning.html",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2v",
+            "marks": [],
+            "text": "scikit-learn, "
+          },
+          {
+            "_type": "span",
+            "_key": "s2x",
+            "marks": ["l2w"],
+            "text": "Unsupervised learning"
           }
         ],
         "listItem": "number",
@@ -82791,68 +82882,105 @@
       },
       {
         "_type": "block",
-        "_key": "b2n",
+        "_key": "b32",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l2k",
+            "_key": "l30",
             "_type": "link",
-            "href": "https://scikit-learn.org/stable/modules/decomposition.html",
+            "href": "https://scikit-learn.org/stable/modules/outlier_detection.html",
             "openInNewTab": true
           }
         ],
         "children": [
           {
             "_type": "span",
-            "_key": "s2j",
+            "_key": "s2z",
             "marks": [],
-            "text": "scikit-learn, “"
+            "text": "scikit-learn, "
           },
           {
             "_type": "span",
-            "_key": "s2l",
-            "marks": ["l2k"],
-            "text": "Decomposing signals in components"
-          },
-          {
-            "_type": "span",
-            "_key": "s2m",
-            "marks": [],
-            "text": "” — PCA의 직교 성분 분해와 새 데이터 투영 설명."
+            "_key": "s31",
+            "marks": ["l30"],
+            "text": "Novelty and outlier detection"
           }
         ],
         "listItem": "number",
         "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b36",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l34",
+            "_type": "link",
+            "href": "https://developers.google.com/machine-learning/intro-to-ml/what-is-ml",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s33",
+            "marks": [],
+            "text": "Google for Developers, "
+          },
+          {
+            "_type": "span",
+            "_key": "s35",
+            "marks": ["l34"],
+            "text": "What is machine learning?"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b38",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s37",
+            "marks": [],
+            "text": "All sources were checked on December 22, 2026. Dechive made the picture with random points and k-means, and calculated the loneliest flower from the iris data in scikit-learn."
+          }
+        ]
       }
     ]
   },
   {
     "_id": "knowledge-knowledge-k03-10",
-    "title": "지도학습이란? 정답이 있는 예시로 배우는 머신러닝",
-    "summary": "지도학습은 입력의 특징과 정답 라벨이 함께 있는 사례로 관계를 학습해, 처음 보는 입력의 값을 예측하는 방법입니다. 분류와 회귀의 차이, 평가 자료를 분리하는 이유, 검증 기준을 살펴봅니다.",
+    "title": "What is supervised learning? AI that learns from answers",
+    "summary": "Show a computer many examples with the right answer, and it learns to answer new ones. But what if the answer sheet is wrong? We tested it. Learn how it works and what makes it good or bad.",
     "slug": "knowledge-k03-10",
     "publishedAt": "2026-11-27T15:29:41.564Z",
-    "updatedAt": "2026-11-27T15:29:41Z",
+    "updatedAt": "2026-12-22T00:00:00Z",
     "category": "Data & Machine Learning",
     "categorySlug": "foundations-data-ml",
     "layer": "foundations",
     "tags": [],
     "keywords": [
-      "지도학습",
-      "supervised learning",
-      "라벨",
-      "특성",
-      "분류",
-      "회귀",
-      "모델 평가"
+      "what is supervised learning",
+      "supervised learning examples",
+      "labels and features",
+      "training data",
+      "label errors",
+      "training and test data",
+      "machine learning for beginners"
     ],
     "thumbnail": {
       "_type": "image",
-      "alt": "어두운 남색 서재의 나무 책상 위에서 황동 스탠드가 특성 카드와 라벨 카드를 비추는 장면",
-      "caption": "지도학습은 입력의 단서와 이미 알려진 답을 함께 보며 관계를 찾습니다. · DECHIVE",
+      "alt": "Cards with a circle, a triangle and a square are tied to small tags with the same shapes on a desk under a lamp",
+      "caption": "Every card has its answer on a tag. · DECHIVE",
       "asset": {
-        "_id": "afba35fc05b0c204fd43a21451abb6c98b68c5a1-1672x941",
-        "url": "/media/afba35fc05b0c204fd43a21451abb6c98b68c5a1-1672x941",
+        "_id": "ae5a2dd28058a7902afae67bca31b7249c2d7f19-1672x941",
+        "url": "/media/ae5a2dd28058a7902afae67bca31b7249c2d7f19-1672x941",
         "metadata": {
           "dimensions": {
             "width": 1672,
@@ -82862,83 +82990,89 @@
         }
       }
     },
-    "bodyText": "지도학습(supervised learning)은 입력의 특징과 그에 대응하는 정답을 함께 가진 사례로 모델을 학습시키고, 처음 보는 입력의 정답을 예측하게 하는 방법입니다. 여기서 입력에 쓰는 값은 특성(feature), 예측하려는 답은 라벨(label) 또는 목표값(target)이라고 부릅니다.[1] 예를 들어 집의 면적·방 수·위치와 실제 거래 가격을 함께 모아 두면, 새 집의 정보에서 가격을 추정하는 모델을 만들 수 있습니다.\n\n핵심은 ‘정답을 외운다’가 아닙니다. 학습에 없던 사례에서도 쓸 수 있는 관계를 찾는 일입니다. 따라서 데이터가 많기만 한 것보다, 실제로 만날 상황을 충분히 담은 다양성과 정확한 라벨이 중요합니다.[1]\n\n특성과 라벨은 무엇이 다른가?\n\n한 사례를 표의 한 행처럼 생각하면 구분이 쉬워집니다. 특성은 모델에 보여 주는 단서이고, 라벨은 모델이 맞혀야 하는 답입니다. 아래는 주택 가격을 설명하기 위한 가상 예시입니다.\n\n모델은 이 한 행만으로 규칙을 만들지 않습니다. 많은 라벨된 사례에서 특성의 패턴과 가격의 관계를 조정합니다. 새 집에는 아직 거래 가격이라는 라벨이 없으므로, 특성을 넣어 예측값을 얻습니다. 라벨이 없는 자료만으로 데이터의 구조를 찾는 비지도학습과 구별되는 지점입니다.\n\n학습은 무엇을 하는가?\n\n학습 과정에서 모델은 각 사례의 예측을 실제 라벨과 비교합니다. 차이를 손실(loss)로 정하고, 그 차이가 작아지도록 모델의 내부 값을 반복해서 갱신합니다.[1] 손실이 낮다는 사실만으로 좋은 모델이라고 단정할 수는 없지만, 학습이 향하는 기준은 분명해집니다.\n\n학습이 끝난 뒤 새 입력에 답을 만드는 일을 추론(inference)이라고 합니다. 예를 들어 스팸 분류기는 메일의 제목·본문·링크 수 같은 특성을 받고 ‘스팸’ 또는 ‘정상’이라는 범주를 예측할 수 있습니다. 이때 모델이 내놓은 값은 관찰된 사실이 아니라, 학습한 관계에 근거한 예측입니다.\n\n분류와 회귀: 답의 형태가 다르다\n\n지도학습은 라벨의 형태에 따라 흔히 두 문제로 나뉩니다.\n\n분류에서 정확도만 보면 드문 중요한 범주를 놓칠 수 있습니다. 예컨대 실제 스팸이 드문 환경에서는 모두 ‘정상’이라고 해도 정확도가 높아 보일 수 있습니다. 그래서 양성이라고 예측한 것 중 맞은 비율인 정밀도와, 실제 양성 중 찾아낸 비율인 재현율을 과제의 비용과 함께 봅니다.[3] 회귀에서는 예측값이 실제값에서 얼마나 벗어났는지를 수치 오차로 확인합니다.\n\n평가 자료를 따로 두는 이유\n\n학습에 사용한 자료에서만 성능을 재면 모델이 이미 본 사례를 잘 맞힌 결과일 수 있습니다. 일반화, 즉 낯선 사례에도 잘 작동하는지를 보려면 학습에 쓰지 않은 평가 자료가 필요합니다. TensorFlow의 기본 분류 예제도 학습용 이미지·라벨과 별도의 테스트용 이미지·라벨을 나누어 사용합니다.[2]\n\n실무에서는 보통 다음 순서를 지킵니다.\n\n먼저 원본 사례를 학습·검증·테스트 용도로 나눕니다.\n\n학습 자료로 후보 모델을 맞추고, 검증 자료로 모델과 설정을 비교합니다.\n\n선택을 끝낸 뒤 테스트 자료로 최종 성능을 한 번 확인합니다.\n\n전처리의 기준값을 전체 데이터로 미리 계산하거나 테스트 사례를 반복해 보며 설정을 고르면, 평가 정보가 학습에 스며드는 데이터 누출이 생길 수 있습니다. scikit-learn은 테스트 데이터를 포함해 fit하면 과도하게 낙관적인 점수가 나올 수 있으며, 분할과 파이프라인 사용으로 이를 피하라고 안내합니다.[4]\n\n잘 되는 모델인지 어떻게 확인할까?\n\n좋은 검증은 단일 점수 하나로 끝나지 않습니다. 문제에 맞는 지표를 정하고, 오류 사례를 직접 살피며, 실제 사용 환경과 비슷한 독립 자료에서도 확인해야 합니다. 특히 시간 순서가 있는 예측에서는 미래 자료가 학습에 섞이지 않도록 분할 방식도 과제에 맞춰야 합니다.\n\n다음 질문을 기록해 두면 지도학습의 한계를 더 잘 드러낼 수 있습니다.\n\n라벨은 일관된 기준으로 붙었는가?\n\n학습 자료가 실제 사용 환경의 중요한 경우를 포함하는가?\n\n평가 자료가 학습·설정 선택 과정에서 독립적으로 보호되었는가?\n\n오류의 비용을 반영한 지표와 기준값을 사용했는가?\n\n지도학습은 정답이 붙은 과거 사례에서 규칙을 찾는 강력한 도구이지만, 잘못 붙은 라벨이나 편향된 사례를 스스로 고치지는 못합니다. 특성과 라벨의 뜻을 분명히 하고, 새 사례에서의 성능을 독립적으로 평가하는 일이 모델 선택만큼 중요합니다.\n\n확인한 자료\n\nGoogle for Developers, “Supervised Learning” — 특성·라벨, 학습·평가·추론의 기본 정의와 데이터 다양성 설명.\n\nTensorFlow, “Basic classification: Classify images of clothing” — 학습용 이미지·라벨과 별도 테스트 세트의 사용 예.\n\nscikit-learn, “Metrics and scoring: quantifying the quality of predictions” — 분류와 회귀에 사용하는 평가 지표 안내.\n\nscikit-learn, “Common pitfalls and recommended practices” — 테스트 데이터 누출과 파이프라인을 통한 방지 원칙. 특성 값 라벨 면적 84㎡ 거래 가격 방 수 3 6억 원 역까지 거리 700m  문제 예측하는 답 예시 확인할 지표 예 분류 범주 메일이 스팸인가 정확도, 정밀도, 재현율 회귀 연속된 수치 집 가격은 얼마인가 평균 절대 오차, 평균 제곱 오차",
+    "bodyText": "Supervised learning means that an AI learns from examples with the right answer. It sees many of them. Then it gives the answer for a new case.\n\nIt is like learning words with cards. On the front is the question, on the back is the answer.\n\nHow does it work?\n\nCollect examples: 1,000 mails.\n\nWrite the answers: a person marks each one, \"spam\" or \"not spam\".\n\nLearn: the computer guesses, compares with the answer and changes a little. Again and again.\n\nTest: it gets mails that it has never seen.\n\nUse it.\n\nTwo words that you will often read:\n\nWhat can it answer?\n\nTwo kinds of questions:\n\nWhich one? Spam or not. Cat or dog. This is classification.\n\nHow much? A price, a temperature. This is regression.\n\nMore about this: which method do I need?\n\nWhat if the answers are wrong?\n\nThis is not a rare problem. Researchers checked ten well-known test data sets for AI. On average, at least 3.3% of the answers were wrong. In the famous picture test ImageNet, it was at least 6%.[1]\n\nHow bad is that? We tested it with 150 iris flowers and gave some of them a wrong name on purpose.\n\nThe first model believes one example. With 20% wrong answers, it falls from 96% to 77%. The second one asks fifteen examples and lets them vote. It stays at about 96%.\n\nSo two things help: clean answers, and a model that does not believe a single example.\n\nBut be careful. Our mistakes were made by chance. If a person always makes the same mistake, no vote can help. Then the AI learns the mistake as the truth.\n\nWhy do I need a test with new examples?\n\nImagine a pupil who gets the exam one day before. The result is 100%. What does it tell you? Nothing.\n\nIt is the same here. If you test with the learning examples, the AI may only remember them. So put some examples away before you start, and do not look at them until the end.\n\nA common mistake is hidden: the same person is in both parts, or the same photo in two sizes. scikit-learn calls it data leakage. The result looks too good, and later in real life it is worse.[2]\n\nHow many examples do I need?\n\nThere is no fixed number. It depends on how difficult the question is. But this order is a good plan:\n\nTake 100 examples and write the answers yourself. You will see how hard it is.\n\nAsk a second person to do the same 100. How often do you agree? If two people agree only in 80% of the cases, the AI cannot be much better.\n\nLearn with half of them, then with all. Is it still getting better? Then more examples help.\n\nAlso ask who is missing. If all photos show the day, the AI knows nothing about the night.\n\nWhen is it the wrong choice?\n\nYou have no answers, and they are too expensive. Look at semi-supervised learning.\n\nYou do not know the question yet. Look at unsupervised learning.\n\nThe world changes fast. Answers from last year may be wrong today.\n\nThe old decisions were unfair. The AI does not learn what is right. It learns what people did.\n\nIs it still important today?\n\nYes. Even a chatbot goes through this school. After it has read a lot of text, people show it good answers to copy. Then it learns to be helpful.\n\nAnd most quiet AI around you works this way: the spam filter, the check of your bank card, the search for faces in your photos.\n\nSources checked\n\nNorthcutt, Athalye and Mueller, Pervasive label errors in test sets (2021)\n\nscikit-learn, Common pitfalls\n\nGoogle for Developers, Supervised learning\n\nAll sources were checked on December 22, 2026. Dechive ran the flower test itself, 2,000 times for each line, with kNN and the iris data in scikit-learn. Word Meaning In our example **Feature** What the computer can see The words, the sender, the links **Label** The right answer \"Spam\"",
     "body": [
       {
         "_type": "block",
-        "_key": "b6",
+        "_key": "b4",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l3",
-            "_type": "link",
-            "href": "https://developers.google.com/machine-learning/intro-to-ml/supervised",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s0",
-            "marks": [],
-            "text": "지도학습(supervised learning)은 "
+            "marks": ["strong"],
+            "text": "Supervised learning"
           },
           {
             "_type": "span",
             "_key": "s1",
-            "marks": ["strong"],
-            "text": "입력의 특징과 그에 대응하는 정답을 함께 가진 사례"
+            "marks": [],
+            "text": " means that an AI learns from "
           },
           {
             "_type": "span",
             "_key": "s2",
-            "marks": [],
-            "text": "로 모델을 학습시키고, 처음 보는 입력의 정답을 예측하게 하는 방법입니다. 여기서 입력에 쓰는 값은 특성(feature), 예측하려는 답은 라벨(label) 또는 목표값(target)이라고 부릅니다."
+            "marks": ["strong"],
+            "text": "examples with the right answer"
           },
-          { "_type": "span", "_key": "s4", "marks": ["l3"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s3",
+            "marks": [],
+            "text": ". It sees many of them. Then it gives the answer for a new case."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
           {
             "_type": "span",
             "_key": "s5",
             "marks": [],
-            "text": " 예를 들어 집의 면적·방 수·위치와 실제 거래 가격을 함께 모아 두면, 새 집의 정보에서 가격을 추정하는 모델을 만들 수 있습니다."
+            "text": "It is like learning words with cards. On the front is the question, on the back is the answer."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "ba",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l8",
-            "_type": "link",
-            "href": "https://developers.google.com/machine-learning/intro-to-ml/supervised",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s7",
-            "marks": [],
-            "text": "핵심은 ‘정답을 외운다’가 아닙니다. 학습에 없던 사례에서도 쓸 수 있는 관계를 찾는 일입니다. 따라서 데이터가 많기만 한 것보다, 실제로 만날 상황을 충분히 담은 다양성과 정확한 라벨이 중요합니다."
-          },
-          { "_type": "span", "_key": "s9", "marks": ["l8"], "text": "[1]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bc",
+        "_key": "b8",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "sb",
+            "_key": "s7",
             "marks": [],
-            "text": "특성과 라벨은 무엇이 다른가?"
+            "text": "How does it work?"
           }
         ]
+      },
+      {
+        "_type": "block",
+        "_key": "bb",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s9",
+            "marks": ["strong"],
+            "text": "Collect"
+          },
+          {
+            "_type": "span",
+            "_key": "sa",
+            "marks": [],
+            "text": " examples: 1,000 mails."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
       },
       {
         "_type": "block",
@@ -82948,102 +83082,310 @@
         "children": [
           {
             "_type": "span",
+            "_key": "sc",
+            "marks": ["strong"],
+            "text": "Write the answers"
+          },
+          {
+            "_type": "span",
             "_key": "sd",
             "marks": [],
-            "text": "한 사례를 표의 한 행처럼 생각하면 구분이 쉬워집니다. 특성은 모델에 보여 주는 단서이고, 라벨은 모델이 맞혀야 하는 답입니다. 아래는 주택 가격을 설명하기 위한 가상 예시입니다."
+            "text": ": a person marks each one, \"spam\" or \"not spam\"."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bh",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sf",
+            "marks": ["strong"],
+            "text": "Learn"
+          },
+          {
+            "_type": "span",
+            "_key": "sg",
+            "marks": [],
+            "text": ": the computer guesses, compares with the answer and changes a little. Again and again."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bk",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "si",
+            "marks": ["strong"],
+            "text": "Test"
+          },
+          {
+            "_type": "span",
+            "_key": "sj",
+            "marks": [],
+            "text": ": it gets mails that it has never seen."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bn",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "sl", "marks": ["strong"], "text": "Use" },
+          { "_type": "span", "_key": "sm", "marks": [], "text": " it." }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bp",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "so",
+            "marks": [],
+            "text": "Two words that you will often read:"
           }
         ]
       },
       {
         "_type": "table",
-        "_key": "tj",
+        "_key": "tt",
         "rows": [
           {
             "_type": "tableRow",
-            "_key": "rf",
-            "cells": ["특성", "값", "라벨"]
+            "_key": "rq",
+            "cells": ["Word", "Meaning", "In our example"]
           },
           {
             "_type": "tableRow",
-            "_key": "rg",
-            "cells": ["면적", "84㎡", "거래 가격"]
+            "_key": "rr",
+            "cells": [
+              "**Feature**",
+              "What the computer can see",
+              "The words, the sender, the links"
+            ]
           },
           {
             "_type": "tableRow",
-            "_key": "rh",
-            "cells": ["방 수", "3", "6억 원"]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "ri",
-            "cells": ["역까지 거리", "700m", ""]
+            "_key": "rs",
+            "cells": ["**Label**", "The right answer", "\"Spam\""]
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "bl",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sk",
-            "marks": [],
-            "text": "모델은 이 한 행만으로 규칙을 만들지 않습니다. 많은 라벨된 사례에서 특성의 패턴과 가격의 관계를 조정합니다. 새 집에는 아직 거래 가격이라는 라벨이 없으므로, 특성을 넣어 예측값을 얻습니다. 라벨이 없는 자료만으로 데이터의 구조를 찾는 비지도학습과 구별되는 지점입니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bn",
+        "_key": "bv",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "sm",
+            "_key": "su",
             "marks": [],
-            "text": "학습은 무엇을 하는가?"
+            "text": "What can it answer?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "bs",
+        "_key": "bx",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sw",
+            "marks": [],
+            "text": "Two kinds of questions:"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b12",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sy",
+            "marks": ["strong"],
+            "text": "Which one?"
+          },
+          {
+            "_type": "span",
+            "_key": "sz",
+            "marks": [],
+            "text": " Spam or not. Cat or dog. This is "
+          },
+          {
+            "_type": "span",
+            "_key": "s10",
+            "marks": ["em"],
+            "text": "classification"
+          },
+          { "_type": "span", "_key": "s11", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b17",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s13",
+            "marks": ["strong"],
+            "text": "How much?"
+          },
+          {
+            "_type": "span",
+            "_key": "s14",
+            "marks": [],
+            "text": " A price, a temperature. This is "
+          },
+          {
+            "_type": "span",
+            "_key": "s15",
+            "marks": ["em"],
+            "text": "regression"
+          },
+          { "_type": "span", "_key": "s16", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1b",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "lp",
+            "_key": "l19",
             "_type": "link",
-            "href": "https://developers.google.com/machine-learning/intro-to-ml/supervised",
+            "href": "https://dechive.dev/knowledge/knowledge-k03-15",
             "openInNewTab": true
           }
         ],
         "children": [
           {
             "_type": "span",
-            "_key": "so",
+            "_key": "s18",
             "marks": [],
-            "text": "학습 과정에서 모델은 각 사례의 예측을 실제 라벨과 비교합니다. 차이를 손실(loss)로 정하고, 그 차이가 작아지도록 모델의 내부 값을 반복해서 갱신합니다."
+            "text": "More about this: "
           },
-          { "_type": "span", "_key": "sq", "marks": ["lp"], "text": "[1]" },
           {
             "_type": "span",
-            "_key": "sr",
+            "_key": "s1a",
+            "marks": ["l19"],
+            "text": "which method do I need?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1d",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1c",
             "marks": [],
-            "text": " 손실이 낮다는 사실만으로 좋은 모델이라고 단정할 수는 없지만, 학습이 향하는 기준은 분명해집니다."
+            "text": "What if the answers are wrong?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1l",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1j",
+            "_type": "link",
+            "href": "https://arxiv.org/abs/2103.14749",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1e",
+            "marks": [],
+            "text": "This is not a rare problem. Researchers checked ten well-known test data sets for AI. On average, at least "
+          },
+          {
+            "_type": "span",
+            "_key": "s1f",
+            "marks": ["strong"],
+            "text": "3.3%"
+          },
+          {
+            "_type": "span",
+            "_key": "s1g",
+            "marks": [],
+            "text": " of the answers were wrong. In the famous picture test "
+          },
+          {
+            "_type": "span",
+            "_key": "s1h",
+            "marks": ["em"],
+            "text": "ImageNet"
+          },
+          {
+            "_type": "span",
+            "_key": "s1i",
+            "marks": [],
+            "text": ", it was at least 6%."
+          },
+          { "_type": "span", "_key": "s1k", "marks": ["l1j"], "text": "[1]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1n",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1m",
+            "marks": [],
+            "text": "How bad is that? We tested it with 150 iris flowers and gave some of them a wrong name on purpose."
           }
         ]
       },
       {
         "_type": "bodyImage",
-        "_key": "it",
-        "alt": "학습 데이터의 특성과 정답 라벨이 모델 학습을 거쳐 정답 없는 새 입력의 예측으로 이어지는 흐름도",
-        "caption": "학습 때는 특성과 정답을 함께 쓰고, 사용 때는 새 입력에서 예측을 만듭니다. · DECHIVE",
+        "_key": "i1o",
+        "alt": "Diagram: with 20 percent wrong answers, a model that asks one neighbour falls from 96 to 77 percent; one that asks 15 neighbours stays at 96",
+        "caption": "The same mistakes, but one model believes everything. · DECHIVE",
         "asset": {
-          "_id": "f14660454f3b6e10a675ada0d5970ec96e989939-1672x941",
-          "url": "/media/f14660454f3b6e10a675ada0d5970ec96e989939-1672x941",
+          "_id": "76b8c1d984a44771bdd405d4002de3e4535d7cb0-1672x941",
+          "url": "/media/76b8c1d984a44771bdd405d4002de3e4535d7cb0-1672x941",
           "metadata": {
             "dimensions": {
               "width": 1672,
@@ -83055,257 +83397,39 @@
       },
       {
         "_type": "block",
-        "_key": "bv",
+        "_key": "b1u",
         "style": "normal",
         "markDefs": [],
         "children": [
-          {
-            "_type": "span",
-            "_key": "su",
-            "marks": [],
-            "text": "학습이 끝난 뒤 새 입력에 답을 만드는 일을 추론(inference)이라고 합니다. 예를 들어 스팸 분류기는 메일의 제목·본문·링크 수 같은 특성을 받고 ‘스팸’ 또는 ‘정상’이라는 범주를 예측할 수 있습니다. 이때 모델이 내놓은 값은 관찰된 사실이 아니라, 학습한 관계에 근거한 예측입니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bx",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sw",
-            "marks": [],
-            "text": "분류와 회귀: 답의 형태가 다르다"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bz",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sy",
-            "marks": [],
-            "text": "지도학습은 라벨의 형태에 따라 흔히 두 문제로 나뉩니다."
-          }
-        ]
-      },
-      {
-        "_type": "table",
-        "_key": "t13",
-        "rows": [
-          {
-            "_type": "tableRow",
-            "_key": "r10",
-            "cells": ["문제", "예측하는 답", "예시", "확인할 지표 예"]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r11",
-            "cells": [
-              "분류",
-              "범주",
-              "메일이 스팸인가",
-              "정확도, 정밀도, 재현율"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r12",
-            "cells": [
-              "회귀",
-              "연속된 수치",
-              "집 가격은 얼마인가",
-              "평균 절대 오차, 평균 제곱 오차"
-            ]
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b18",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l15",
-            "_type": "link",
-            "href": "https://scikit-learn.org/stable/model_evaluation.html",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s14",
-            "marks": [],
-            "text": "분류에서 정확도만 보면 드문 중요한 범주를 놓칠 수 있습니다. 예컨대 실제 스팸이 드문 환경에서는 모두 ‘정상’이라고 해도 정확도가 높아 보일 수 있습니다. 그래서 양성이라고 예측한 것 중 맞은 비율인 정밀도와, 실제 양성 중 찾아낸 비율인 재현율을 과제의 비용과 함께 봅니다."
-          },
-          { "_type": "span", "_key": "s16", "marks": ["l15"], "text": "[3]" },
-          {
-            "_type": "span",
-            "_key": "s17",
-            "marks": [],
-            "text": " 회귀에서는 예측값이 실제값에서 얼마나 벗어났는지를 수치 오차로 확인합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1a",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s19",
-            "marks": [],
-            "text": "평가 자료를 따로 두는 이유"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1e",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l1c",
-            "_type": "link",
-            "href": "https://www.tensorflow.org/tutorials/keras/classification",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1b",
-            "marks": [],
-            "text": "학습에 사용한 자료에서만 성능을 재면 모델이 이미 본 사례를 잘 맞힌 결과일 수 있습니다. 일반화, 즉 낯선 사례에도 잘 작동하는지를 보려면 학습에 쓰지 않은 평가 자료가 필요합니다. TensorFlow의 기본 분류 예제도 학습용 이미지·라벨과 별도의 테스트용 이미지·라벨을 나누어 사용합니다."
-          },
-          { "_type": "span", "_key": "s1d", "marks": ["l1c"], "text": "[2]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1g",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1f",
-            "marks": [],
-            "text": "실무에서는 보통 다음 순서를 지킵니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1i",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1h",
-            "marks": [],
-            "text": "먼저 원본 사례를 학습·검증·테스트 용도로 나눕니다."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b1k",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1j",
-            "marks": [],
-            "text": "학습 자료로 후보 모델을 맞추고, 검증 자료로 모델과 설정을 비교합니다."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b1m",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1l",
-            "marks": [],
-            "text": "선택을 끝낸 뒤 테스트 자료로 최종 성능을 한 번 확인합니다."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b1s",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l1q",
-            "_type": "link",
-            "href": "https://scikit-learn.org/stable/common_pitfalls.html",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1n",
-            "marks": [],
-            "text": "전처리의 기준값을 전체 데이터로 미리 계산하거나 테스트 사례를 반복해 보며 설정을 고르면, 평가 정보가 학습에 스며드는 데이터 누출이 생길 수 있습니다. scikit-learn은 테스트 데이터를 포함해 "
-          },
-          { "_type": "span", "_key": "s1o", "marks": ["code"], "text": "fit" },
           {
             "_type": "span",
             "_key": "s1p",
             "marks": [],
-            "text": "하면 과도하게 낙관적인 점수가 나올 수 있으며, 분할과 파이프라인 사용으로 이를 피하라고 안내합니다."
+            "text": "The first model believes "
           },
-          { "_type": "span", "_key": "s1r", "marks": ["l1q"], "text": "[4]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1u",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
+          {
+            "_type": "span",
+            "_key": "s1q",
+            "marks": ["strong"],
+            "text": "one"
+          },
+          {
+            "_type": "span",
+            "_key": "s1r",
+            "marks": [],
+            "text": " example. With 20% wrong answers, it falls from 96% to 77%. The second one asks "
+          },
+          {
+            "_type": "span",
+            "_key": "s1s",
+            "marks": ["strong"],
+            "text": "fifteen"
+          },
           {
             "_type": "span",
             "_key": "s1t",
             "marks": [],
-            "text": "잘 되는 모델인지 어떻게 확인할까?"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1w",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1v",
-            "marks": [],
-            "text": "좋은 검증은 단일 점수 하나로 끝나지 않습니다. 문제에 맞는 지표를 정하고, 오류 사례를 직접 살피며, 실제 사용 환경과 비슷한 독립 자료에서도 확인해야 합니다. 특히 시간 순서가 있는 예측에서는 미래 자료가 학습에 섞이지 않도록 분할 방식도 과제에 맞춰야 합니다."
+            "text": " examples and lets them vote. It stays at about 96%."
           }
         ]
       },
@@ -83317,27 +83441,23 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s1x",
+            "_key": "s1v",
             "marks": [],
-            "text": "다음 질문을 기록해 두면 지도학습의 한계를 더 잘 드러낼 수 있습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b20",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+            "text": "So two things help: "
+          },
           {
             "_type": "span",
-            "_key": "s1z",
+            "_key": "s1w",
+            "marks": ["strong"],
+            "text": "clean answers"
+          },
+          {
+            "_type": "span",
+            "_key": "s1x",
             "marks": [],
-            "text": "라벨은 일관된 기준으로 붙었는가?"
+            "text": ", and a model that does not believe a single example."
           }
-        ],
-        "listItem": "number",
-        "level": 1
+        ]
       },
       {
         "_type": "block",
@@ -83347,29 +83467,37 @@
         "children": [
           {
             "_type": "span",
+            "_key": "s1z",
+            "marks": [],
+            "text": "But be careful. Our mistakes were made by chance. If a person always makes the "
+          },
+          {
+            "_type": "span",
+            "_key": "s20",
+            "marks": ["strong"],
+            "text": "same"
+          },
+          {
+            "_type": "span",
             "_key": "s21",
             "marks": [],
-            "text": "학습 자료가 실제 사용 환경의 중요한 경우를 포함하는가?"
+            "text": " mistake, no vote can help. Then the AI learns the mistake as the truth."
           }
-        ],
-        "listItem": "number",
-        "level": 1
+        ]
       },
       {
         "_type": "block",
         "_key": "b24",
-        "style": "normal",
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s23",
             "marks": [],
-            "text": "평가 자료가 학습·설정 선택 과정에서 독립적으로 보호되었는가?"
+            "text": "Why do I need a test with new examples?"
           }
-        ],
-        "listItem": "number",
-        "level": 1
+        ]
       },
       {
         "_type": "block",
@@ -83381,15 +83509,13 @@
             "_type": "span",
             "_key": "s25",
             "marks": [],
-            "text": "오류의 비용을 반영한 지표와 기준값을 사용했는가?"
+            "text": "Imagine a pupil who gets the exam one day before. The result is 100%. What does it tell you? Nothing."
           }
-        ],
-        "listItem": "number",
-        "level": 1
+        ]
       },
       {
         "_type": "block",
-        "_key": "b2a",
+        "_key": "b2c",
         "style": "normal",
         "markDefs": [],
         "children": [
@@ -83397,143 +83523,41 @@
             "_type": "span",
             "_key": "s27",
             "marks": [],
-            "text": "지도학습은 정답이 붙은 과거 사례에서 규칙을 찾는 강력한 도구이지만, 잘못 붙은 라벨이나 편향된 사례를 스스로 고치지는 못합니다. "
+            "text": "It is the same here. If you test with the learning examples, the AI may only "
           },
           {
             "_type": "span",
             "_key": "s28",
             "marks": ["strong"],
-            "text": "특성과 라벨의 뜻을 분명히 하고, 새 사례에서의 성능을 독립적으로 평가하는 일"
+            "text": "remember"
           },
           {
             "_type": "span",
             "_key": "s29",
             "marks": [],
-            "text": "이 모델 선택만큼 중요합니다."
+            "text": " them. So put some examples away "
+          },
+          {
+            "_type": "span",
+            "_key": "s2a",
+            "marks": ["strong"],
+            "text": "before"
+          },
+          {
+            "_type": "span",
+            "_key": "s2b",
+            "marks": [],
+            "text": " you start, and do not look at them until the end."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b2c",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          { "_type": "span", "_key": "s2b", "marks": [], "text": "확인한 자료" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2h",
+        "_key": "b2i",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l2e",
-            "_type": "link",
-            "href": "https://developers.google.com/machine-learning/intro-to-ml/supervised",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2d",
-            "marks": [],
-            "text": "Google for Developers, “"
-          },
-          {
-            "_type": "span",
-            "_key": "s2f",
-            "marks": ["l2e"],
-            "text": "Supervised Learning"
-          },
-          {
-            "_type": "span",
-            "_key": "s2g",
-            "marks": [],
-            "text": "” — 특성·라벨, 학습·평가·추론의 기본 정의와 데이터 다양성 설명."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2m",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l2j",
-            "_type": "link",
-            "href": "https://www.tensorflow.org/tutorials/keras/classification",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2i",
-            "marks": [],
-            "text": "TensorFlow, “"
-          },
-          {
-            "_type": "span",
-            "_key": "s2k",
-            "marks": ["l2j"],
-            "text": "Basic classification: Classify images of clothing"
-          },
-          {
-            "_type": "span",
-            "_key": "s2l",
-            "marks": [],
-            "text": "” — 학습용 이미지·라벨과 별도 테스트 세트의 사용 예."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2r",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l2o",
-            "_type": "link",
-            "href": "https://scikit-learn.org/stable/model_evaluation.html",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2n",
-            "marks": [],
-            "text": "scikit-learn, “"
-          },
-          {
-            "_type": "span",
-            "_key": "s2p",
-            "marks": ["l2o"],
-            "text": "Metrics and scoring: quantifying the quality of predictions"
-          },
-          {
-            "_type": "span",
-            "_key": "s2q",
-            "marks": [],
-            "text": "” — 분류와 회귀에 사용하는 평가 지표 안내."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2w",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l2t",
+            "_key": "l2g",
             "_type": "link",
             "href": "https://scikit-learn.org/stable/common_pitfalls.html",
             "openInNewTab": true
@@ -83542,25 +83566,430 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s2s",
+            "_key": "s2d",
             "marks": [],
-            "text": "scikit-learn, “"
+            "text": "A common mistake is hidden: the same person is in both parts, or the same photo in two sizes. scikit-learn calls it "
           },
           {
             "_type": "span",
-            "_key": "s2u",
-            "marks": ["l2t"],
-            "text": "Common pitfalls and recommended practices"
+            "_key": "s2e",
+            "marks": ["em"],
+            "text": "data leakage"
           },
           {
             "_type": "span",
-            "_key": "s2v",
+            "_key": "s2f",
             "marks": [],
-            "text": "” — 테스트 데이터 누출과 파이프라인을 통한 방지 원칙."
+            "text": ". The result looks too good, and later in real life it is worse."
+          },
+          { "_type": "span", "_key": "s2h", "marks": ["l2g"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2k",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2j",
+            "marks": [],
+            "text": "How many examples do I need?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2m",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2l",
+            "marks": [],
+            "text": "There is no fixed number. It depends on how difficult the question is. But this order is a good plan:"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2q",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2n",
+            "marks": [],
+            "text": "Take 100 examples and write the answers "
+          },
+          {
+            "_type": "span",
+            "_key": "s2o",
+            "marks": ["strong"],
+            "text": "yourself"
+          },
+          {
+            "_type": "span",
+            "_key": "s2p",
+            "marks": [],
+            "text": ". You will see how hard it is."
           }
         ],
         "listItem": "number",
         "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2s",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2r",
+            "marks": [],
+            "text": "Ask a second person to do the same 100. How often do you agree? If two people agree only in 80% of the cases, the AI cannot be much better."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2u",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2t",
+            "marks": [],
+            "text": "Learn with half of them, then with all. Is it still getting better? Then more examples help."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2y",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s2v", "marks": [], "text": "Also ask " },
+          {
+            "_type": "span",
+            "_key": "s2w",
+            "marks": ["strong"],
+            "text": "who is missing"
+          },
+          {
+            "_type": "span",
+            "_key": "s2x",
+            "marks": [],
+            "text": ". If all photos show the day, the AI knows nothing about the night."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b30",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2z",
+            "marks": [],
+            "text": "When is it the wrong choice?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b36",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l33",
+            "_type": "link",
+            "href": "https://dechive.dev/knowledge/knowledge-k03-13",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s31",
+            "marks": ["strong"],
+            "text": "You have no answers"
+          },
+          {
+            "_type": "span",
+            "_key": "s32",
+            "marks": [],
+            "text": ", and they are too expensive. Look at "
+          },
+          {
+            "_type": "span",
+            "_key": "s34",
+            "marks": ["l33"],
+            "text": "semi-supervised learning"
+          },
+          { "_type": "span", "_key": "s35", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3c",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l39",
+            "_type": "link",
+            "href": "https://dechive.dev/knowledge/knowledge-k03-11",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s37",
+            "marks": ["strong"],
+            "text": "You do not know the question yet."
+          },
+          { "_type": "span", "_key": "s38", "marks": [], "text": " Look at " },
+          {
+            "_type": "span",
+            "_key": "s3a",
+            "marks": ["l39"],
+            "text": "unsupervised learning"
+          },
+          { "_type": "span", "_key": "s3b", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3f",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3d",
+            "marks": ["strong"],
+            "text": "The world changes fast."
+          },
+          {
+            "_type": "span",
+            "_key": "s3e",
+            "marks": [],
+            "text": " Answers from last year may be wrong today."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3i",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3g",
+            "marks": ["strong"],
+            "text": "The old decisions were unfair."
+          },
+          {
+            "_type": "span",
+            "_key": "s3h",
+            "marks": [],
+            "text": " The AI does not learn what is right. It learns what people did."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3k",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3j",
+            "marks": [],
+            "text": "Is it still important today?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3m",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3l",
+            "marks": [],
+            "text": "Yes. Even a chatbot goes through this school. After it has read a lot of text, people show it good answers to copy. Then it learns to be helpful."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3o",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3n",
+            "marks": [],
+            "text": "And most quiet AI around you works this way: the spam filter, the check of your bank card, the search for faces in your photos."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3q",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3p",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3v",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3s",
+            "_type": "link",
+            "href": "https://arxiv.org/abs/2103.14749",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3r",
+            "marks": [],
+            "text": "Northcutt, Athalye and Mueller, "
+          },
+          {
+            "_type": "span",
+            "_key": "s3t",
+            "marks": ["l3s"],
+            "text": "Pervasive label errors in test sets"
+          },
+          { "_type": "span", "_key": "s3u", "marks": [], "text": " (2021)" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3z",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3x",
+            "_type": "link",
+            "href": "https://scikit-learn.org/stable/common_pitfalls.html",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3w",
+            "marks": [],
+            "text": "scikit-learn, "
+          },
+          {
+            "_type": "span",
+            "_key": "s3y",
+            "marks": ["l3x"],
+            "text": "Common pitfalls"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b43",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l41",
+            "_type": "link",
+            "href": "https://developers.google.com/machine-learning/intro-to-ml/supervised",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s40",
+            "marks": [],
+            "text": "Google for Developers, "
+          },
+          {
+            "_type": "span",
+            "_key": "s42",
+            "marks": ["l41"],
+            "text": "Supervised learning"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b48",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l45",
+            "_type": "link",
+            "href": "https://dechive.dev/knowledge/knowledge-k03-20",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s44",
+            "marks": [],
+            "text": "All sources were checked on December 22, 2026. Dechive ran the flower test itself, 2,000 times for each line, with "
+          },
+          { "_type": "span", "_key": "s46", "marks": ["l45"], "text": "kNN" },
+          {
+            "_type": "span",
+            "_key": "s47",
+            "marks": [],
+            "text": " and the iris data in scikit-learn."
+          }
+        ]
       }
     ]
   },
