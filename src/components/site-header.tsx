@@ -1,6 +1,3 @@
-"use client";
-
-import Image from "next/image";
 import Link from "next/link";
 
 // Research joins the menu when the first report is published (plan: 플랫폼/dechive.dev/README).
@@ -12,41 +9,33 @@ const navigation = [
 
 export function SiteHeader() {
   return (
-    <header className="site-header fixed inset-x-0 top-0 z-50 h-[var(--header-height)] text-[var(--navy)]">
-      <div className="relative mx-auto flex h-full w-full max-w-[1440px] items-center px-5 sm:px-7 lg:px-10 xl:px-12">
+    <header className="mx-auto w-full max-w-[1320px] px-5 text-[var(--navy)] sm:px-7 lg:px-10">
+      <div className="grid grid-cols-[auto_1fr] items-center gap-y-4 border-b-2 border-[var(--navy)] pt-6 pb-4 lg:grid-cols-[1fr_auto_1fr] lg:py-7">
         <Link
           href="/"
-          className="flex items-center gap-2 text-sm font-bold tracking-[0.24em] sm:text-[15px]"
+          className="font-editorial text-[1.6rem] leading-none font-bold tracking-[0.12em] lg:text-[2.25rem]"
           aria-label="DECHIVE home"
         >
-          <Image
-            src="/brand/dechive-mark.png"
-            alt=""
-            width={24}
-            height={24}
-            className="h-6 w-6 shrink-0"
-            priority
-          />
-          <span>DECHIVE</span>
+          DECHIVE
         </Link>
 
         <nav
-          className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-7 lg:flex xl:gap-9"
+          className="order-last col-span-2 flex items-center gap-7 lg:order-none lg:col-span-1 lg:gap-9"
           aria-label="Main menu"
         >
           {navigation.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="text-sm whitespace-nowrap transition-opacity hover:opacity-60"
+              className="py-1 text-[15px] whitespace-nowrap underline-offset-8 hover:underline lg:text-base"
             >
               {item.label}
             </Link>
           ))}
         </nav>
 
-        <p className="font-handwriting ml-auto text-xl leading-none sm:text-[22px]">
-          Humans verify
+        <p className="font-editorial justify-self-end text-right text-[13px] leading-tight text-[var(--accent)] italic sm:text-base lg:text-lg">
+          AI creates. Humans verify.
         </p>
       </div>
     </header>

@@ -44,64 +44,64 @@ export default function ContactPage() {
   return (
     <main
       lang="en"
-      className="mx-auto w-full max-w-[1440px] px-5 pt-4 pb-8 text-[var(--navy)] sm:px-7 lg:px-10 xl:px-12"
+      className="mx-auto w-full max-w-[1320px] px-5 pt-4 pb-8 text-[var(--navy)] sm:px-7 lg:px-10"
     >
-      <section className="grid gap-8 border-b border-[color:rgb(9_41_68_/_18%)] py-7 lg:grid-cols-[minmax(0,0.6fr)_minmax(350px,0.4fr)] lg:items-stretch lg:gap-12 lg:py-10">
+      <section className="grid gap-8 border-b border-[color:rgb(15_31_46_/_18%)] py-7 lg:grid-cols-[minmax(0,0.6fr)_minmax(350px,0.4fr)] lg:items-stretch lg:gap-12 lg:py-10">
         <div className="flex flex-col justify-center">
-          <div className="flex items-center gap-4 text-[11px] tracking-[0.12em]">
-            <span className="font-bold text-[var(--terracotta)]">CONTACT</span>
-            <span className="h-px w-5 bg-[var(--terracotta)]" />
-            <span className="opacity-52">GET IN TOUCH</span>
+          <div className="flex items-center gap-4 text-xs tracking-[0.12em]">
+            <span className="font-bold text-[var(--accent)]">CONTACT</span>
+            <span className="h-px w-5 bg-[var(--accent)]" />
+            <span className="opacity-70">GET IN TOUCH</span>
           </div>
 
-          <h1 className="font-editorial mt-5 text-[2.45rem] leading-[1.16] font-semibold tracking-[-0.05em] sm:text-5xl lg:text-[3.25rem]">
+          <h1 className="font-editorial mt-5 text-[2.45rem] leading-[1.16] tracking-[-0.05em] sm:text-5xl lg:text-[3.25rem]">
             Tell us what
             <br />
             you found.
           </h1>
-          <p className="mt-5 max-w-2xl text-sm leading-7 opacity-68 sm:text-[15px]">
+          <p className="mt-5 max-w-2xl text-sm leading-7 opacity-70 sm:text-[15px]">
             Every piece on DECHIVE is checked by a person, and people still miss
             things. If you spot an error, have a question, or want to work
             together, write to us. English or Korean is fine.
           </p>
         </div>
 
-        <div className="border border-[color:rgb(9_41_68_/_14%)] bg-[color:rgb(255_255_255_/_16%)] px-6 py-7 sm:px-8 lg:flex lg:flex-col lg:justify-center">
-          <p className="text-[10px] font-bold tracking-[0.2em] text-[var(--terracotta)]">
+        <div className="border border-[color:rgb(15_31_46_/_14%)] bg-[color:rgb(255_255_255_/_16%)] px-6 py-7 sm:px-8 lg:flex lg:flex-col lg:justify-center">
+          <p className="text-xs font-bold tracking-[0.2em] text-[var(--accent)]">
             DIRECT CONTACT
           </p>
-          <div className="mt-5 divide-y divide-[color:rgb(9_41_68_/_13%)] border-y border-[color:rgb(9_41_68_/_15%)]">
+          <div className="mt-5 divide-y divide-[color:rgb(15_31_46_/_13%)] border-y border-[color:rgb(15_31_46_/_15%)]">
             {contactDetails.map((contact) => (
               <a
                 key={contact.label}
                 href={contact.href}
-                className="group block py-5 transition-colors hover:text-[var(--terracotta)]"
+                className="group block py-5 transition-colors hover:text-[var(--accent)]"
               >
                 <div className="flex items-center justify-between gap-4">
-                  <span className="text-[10px] font-bold tracking-[0.18em] opacity-48">
+                  <span className="text-xs font-bold tracking-[0.18em] opacity-70">
                     {contact.label}
                   </span>
-                  <span className="text-xs text-[var(--terracotta)]">
+                  <span className="text-xs text-[var(--accent)]">
                     {contact.action} →
                   </span>
                 </div>
-                <p className="font-editorial mt-2 text-lg font-semibold break-all sm:text-xl">
+                <p className="font-editorial mt-2 text-lg break-all sm:text-xl">
                   {contact.value}
                 </p>
               </a>
             ))}
           </div>
-          <p className="mt-5 text-[11px] leading-5 opacity-52">
+          <p className="mt-5 text-xs leading-5 opacity-70">
             We reply in the order messages arrive. Email is best; we are on
             Korea Standard Time (UTC+9).
           </p>
         </div>
       </section>
 
-      <section className="border-b border-[color:rgb(9_41_68_/_14%)] py-7">
+      <section className="border-b border-[color:rgb(15_31_46_/_14%)] py-7">
         <div className="flex items-baseline gap-4">
-          <span className="font-editorial text-sm opacity-50">01</span>
-          <h2 className="font-editorial text-xl font-semibold sm:text-2xl">
+          <span className="font-editorial text-sm opacity-70">01</span>
+          <h2 className="font-editorial text-xl sm:text-2xl">
             What to write about
           </h2>
         </div>
@@ -110,20 +110,18 @@ export default function ContactPage() {
           {inquiryTypes.map((inquiry) => (
             <article
               key={inquiry.number}
-              className="border border-[color:rgb(9_41_68_/_11%)] bg-[color:rgb(255_255_255_/_14%)] p-5"
+              className="border border-[color:rgb(15_31_46_/_11%)] bg-[color:rgb(255_255_255_/_14%)] p-5"
             >
               <div className="flex items-center justify-between gap-4">
-                <span className="font-editorial text-sm text-[var(--terracotta)]">
+                <span className="font-editorial text-sm text-[var(--accent)]">
                   {inquiry.number}
                 </span>
-                <span className="text-[9px] font-bold tracking-[0.2em] opacity-42">
+                <span className="text-[9px] font-bold tracking-[0.2em] opacity-70">
                   {inquiry.english}
                 </span>
               </div>
-              <h3 className="font-editorial mt-7 text-lg font-semibold">
-                {inquiry.title}
-              </h3>
-              <p className="mt-2 text-xs leading-5 opacity-60">
+              <h3 className="font-editorial mt-7 text-lg">{inquiry.title}</h3>
+              <p className="mt-2 text-xs leading-5 opacity-70">
                 {inquiry.description}
               </p>
             </article>
@@ -131,51 +129,45 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="grid gap-7 border-b border-[color:rgb(9_41_68_/_14%)] py-7 lg:grid-cols-[minmax(0,0.34fr)_minmax(0,0.66fr)] lg:gap-12">
+      <section className="grid gap-7 border-b border-[color:rgb(15_31_46_/_14%)] py-7 lg:grid-cols-[minmax(0,0.34fr)_minmax(0,0.66fr)] lg:gap-12">
         <div>
           <div className="flex items-baseline gap-4">
-            <span className="font-editorial text-sm opacity-50">02</span>
-            <h2 className="font-editorial text-xl font-semibold sm:text-2xl">
+            <span className="font-editorial text-sm opacity-70">02</span>
+            <h2 className="font-editorial text-xl sm:text-2xl">
               What helps us reply
             </h2>
           </div>
-          <p className="mt-4 pl-0 text-xs leading-6 opacity-60 sm:pl-9">
+          <p className="mt-4 pl-0 text-xs leading-6 opacity-70 sm:pl-9">
             There is no form. These three things help us answer faster and more
             accurately.
           </p>
         </div>
 
-        <ol className="divide-y divide-[color:rgb(9_41_68_/_12%)] border-y border-[color:rgb(9_41_68_/_14%)]">
+        <ol className="divide-y divide-[color:rgb(15_31_46_/_12%)] border-y border-[color:rgb(15_31_46_/_14%)]">
           <li className="grid gap-2 py-4 sm:grid-cols-[42px_150px_minmax(0,1fr)] sm:items-baseline">
-            <span className="font-editorial text-sm text-[var(--terracotta)]">
+            <span className="font-editorial text-sm text-[var(--accent)]">
               01
             </span>
-            <strong className="font-editorial font-semibold">
-              Which piece
-            </strong>
-            <span className="text-xs leading-5 opacity-58">
+            <strong className="font-editorial">Which piece</strong>
+            <span className="text-xs leading-5 opacity-70">
               The link, or the title of the piece you mean
             </span>
           </li>
           <li className="grid gap-2 py-4 sm:grid-cols-[42px_150px_minmax(0,1fr)] sm:items-baseline">
-            <span className="font-editorial text-sm text-[var(--terracotta)]">
+            <span className="font-editorial text-sm text-[var(--accent)]">
               02
             </span>
-            <strong className="font-editorial font-semibold">
-              What you saw
-            </strong>
-            <span className="text-xs leading-5 opacity-58">
+            <strong className="font-editorial">What you saw</strong>
+            <span className="text-xs leading-5 opacity-70">
               What looks wrong or unclear, and what you expected
             </span>
           </li>
           <li className="grid gap-2 py-4 sm:grid-cols-[42px_150px_minmax(0,1fr)] sm:items-baseline">
-            <span className="font-editorial text-sm text-[var(--terracotta)]">
+            <span className="font-editorial text-sm text-[var(--accent)]">
               03
             </span>
-            <strong className="font-editorial font-semibold">
-              Your source
-            </strong>
-            <span className="text-xs leading-5 opacity-58">
+            <strong className="font-editorial">Your source</strong>
+            <span className="text-xs leading-5 opacity-70">
               An official page, a doc, or a screenshot if you have one
             </span>
           </li>
@@ -184,20 +176,20 @@ export default function ContactPage() {
 
       <section className="grid gap-6 py-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
         <div>
-          <p className="text-[10px] font-bold tracking-[0.2em] text-[var(--terracotta)]">
+          <p className="text-xs font-bold tracking-[0.2em] text-[var(--accent)]">
             START WITH AN EMAIL
           </p>
-          <h2 className="font-editorial mt-3 text-2xl leading-snug font-semibold sm:text-3xl">
+          <h2 className="font-editorial mt-3 text-2xl leading-snug sm:text-3xl">
             Corrections make the record better.
           </h2>
-          <p className="mt-3 max-w-2xl text-xs leading-6 opacity-62 sm:text-[13px]">
+          <p className="mt-3 max-w-2xl text-xs leading-6 opacity-70 sm:text-[13px]">
             A short note is enough. Fixed pieces keep their address, so the link
             you shared stays right.
           </p>
         </div>
         <a
           href="mailto:heavenis0113@gmail.com"
-          className="inline-flex h-10 w-fit items-center border border-[var(--terracotta)] px-5 text-xs font-semibold text-[var(--terracotta)] transition-colors hover:bg-[var(--terracotta)] hover:text-[#fffaf2]"
+          className="inline-flex h-10 w-fit items-center border border-[var(--accent)] px-5 text-xs font-semibold text-[var(--accent)] transition-colors hover:bg-[var(--accent)] hover:text-[#fffaf2]"
         >
           Email us →
         </a>

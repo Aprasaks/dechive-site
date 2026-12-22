@@ -13,12 +13,12 @@ const footerNavigation = [
 
 export function SiteFooter() {
   return (
-    <footer className="mt-auto border-t border-[color:rgb(9_41_68_/_12%)] bg-[color:rgb(9_41_68_/_3%)] text-[var(--navy)]">
-      <div className="mx-auto w-full max-w-[1440px] px-5 pt-4 pb-3.5 sm:px-7 lg:px-10 xl:px-12">
+    <footer className="mt-auto border-t border-[color:rgb(15_31_46_/_12%)] bg-[color:rgb(15_31_46_/_3%)] text-[var(--navy)]">
+      <div className="mx-auto w-full max-w-[1320px] px-5 pt-4 pb-3.5 sm:px-7 lg:px-10">
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1.5">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-[11px] leading-none font-bold tracking-[0.2em]"
+            className="inline-flex items-center gap-1.5 text-xs leading-none font-bold tracking-[0.2em]"
             aria-label="DECHIVE home"
           >
             <Image
@@ -52,7 +52,7 @@ export function SiteFooter() {
             </Link>
           </nav>
         </div>
-        <p className="mt-1.5 text-[11px] opacity-50">
+        <p className="mt-1.5 text-xs opacity-70">
           © 2026 Dechive AI Center · Business Registration No. 170-09-03667
         </p>
       </div>

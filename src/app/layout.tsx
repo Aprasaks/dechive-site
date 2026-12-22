@@ -4,7 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { body, editorial, handwriting } from "@/lib/fonts";
+import { editorial } from "@/lib/fonts";
 import {
   DEFAULT_SHARE_IMAGE,
   ogBase,
@@ -34,13 +34,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${body.variable} ${editorial.variable} ${handwriting.variable}`}
-    >
+    <html lang="en" className={editorial.variable}>
       <body>
-        <SiteHeader />
-        <div className="flex min-h-[calc(100vh-var(--header-height))] flex-col">
+        <div className="flex min-h-screen flex-col">
+          <SiteHeader />
           <div className="flex-1">{children}</div>
           <SiteFooter />
         </div>

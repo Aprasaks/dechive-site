@@ -33,33 +33,31 @@ export function LegalDocument({
   return (
     <main
       lang="en"
-      className="mx-auto w-full max-w-[1440px] px-5 pt-4 pb-8 text-[var(--navy)] sm:px-7 lg:px-10 xl:px-12"
+      className="mx-auto w-full max-w-[1320px] px-5 pt-4 pb-8 text-[var(--navy)] sm:px-7 lg:px-10"
     >
-      <section className="grid gap-7 border-b border-[color:rgb(9_41_68_/_18%)] py-7 lg:grid-cols-[minmax(0,0.64fr)_minmax(280px,0.36fr)] lg:items-end lg:gap-12 lg:py-10">
+      <section className="grid gap-7 border-b border-[color:rgb(15_31_46_/_18%)] py-7 lg:grid-cols-[minmax(0,0.64fr)_minmax(280px,0.36fr)] lg:items-end lg:gap-12 lg:py-10">
         <div>
-          <div className="flex items-center gap-4 text-[11px] tracking-[0.12em]">
-            <span className="font-bold text-[var(--terracotta)]">
-              {eyebrow}
-            </span>
-            <span className="h-px w-5 bg-[var(--terracotta)]" />
-            <span className="opacity-52">DECHIVE</span>
+          <div className="flex items-center gap-4 text-xs tracking-[0.12em]">
+            <span className="font-bold text-[var(--accent)]">{eyebrow}</span>
+            <span className="h-px w-5 bg-[var(--accent)]" />
+            <span className="opacity-70">DECHIVE</span>
           </div>
-          <h1 className="font-editorial mt-5 text-[2.3rem] leading-[1.15] font-semibold tracking-[-0.045em] sm:text-5xl lg:text-[3.15rem]">
+          <h1 className="font-editorial mt-5 text-[2.3rem] leading-[1.15] tracking-[-0.045em] sm:text-5xl lg:text-[3.15rem]">
             {title}
           </h1>
-          <p className="mt-5 max-w-3xl text-sm leading-7 opacity-68 sm:text-[15px]">
+          <p className="mt-5 max-w-3xl text-sm leading-7 opacity-70 sm:text-[15px]">
             {description}
           </p>
         </div>
 
-        <div className="border-l border-[color:rgb(9_41_68_/_20%)] pl-6 lg:pb-1">
-          <p className="text-[10px] font-semibold tracking-[0.2em] text-[var(--terracotta)]">
+        <div className="border-l border-[color:rgb(15_31_46_/_20%)] pl-6 lg:pb-1">
+          <p className="text-xs font-semibold tracking-[0.2em] text-[var(--accent)]">
             EFFECTIVE DATE
           </p>
-          <p className="font-editorial mt-3 text-2xl leading-tight font-semibold sm:text-3xl">
+          <p className="font-editorial mt-3 text-2xl leading-tight sm:text-3xl">
             {effectiveDate}
           </p>
-          <p className="mt-4 max-w-xs text-xs leading-5 opacity-56">
+          <p className="mt-4 max-w-xs text-xs leading-5 opacity-70">
             Written in plain language, so you know what we do and what we
             expect.
           </p>
@@ -72,17 +70,17 @@ export function LegalDocument({
             <section
               key={section.id}
               id={section.id}
-              className="scroll-mt-20 border-b border-[color:rgb(9_41_68_/_14%)] py-6 last:border-b-0"
+              className="scroll-mt-20 border-b border-[color:rgb(15_31_46_/_14%)] py-6 last:border-b-0"
             >
               <div className="grid gap-3 sm:grid-cols-[38px_minmax(0,1fr)] sm:gap-5">
-                <span className="font-editorial text-sm opacity-48">
+                <span className="font-editorial text-sm opacity-70">
                   {section.number}
                 </span>
                 <div>
-                  <h2 className="font-editorial text-xl font-semibold sm:text-[1.35rem]">
+                  <h2 className="font-editorial text-xl sm:text-[1.35rem]">
                     {section.title}
                   </h2>
-                  <div className="legal-copy mt-3 space-y-3 text-xs leading-6 opacity-68 sm:text-[13px]">
+                  <div className="legal-copy mt-3 space-y-3 text-xs leading-6 opacity-70 sm:text-[13px]">
                     {section.content}
                   </div>
                 </div>
@@ -91,17 +89,17 @@ export function LegalDocument({
           ))}
         </article>
 
-        <aside className="border-t border-[color:rgb(9_41_68_/_14%)] py-6 lg:border-t-0 lg:border-l lg:pl-7 xl:pl-8">
-          <div className="lg:sticky lg:top-[calc(var(--header-height)+24px)]">
-            <h2 className="font-editorial text-lg font-semibold">Contents</h2>
-            <ol className="mt-3 divide-y divide-[color:rgb(9_41_68_/_11%)] border-y border-[color:rgb(9_41_68_/_13%)]">
+        <aside className="border-t border-[color:rgb(15_31_46_/_14%)] py-6 lg:border-t-0 lg:border-l lg:pl-7 xl:pl-8">
+          <div className="lg:sticky lg:top-6">
+            <h2 className="font-editorial text-lg">Contents</h2>
+            <ol className="mt-3 divide-y divide-[color:rgb(15_31_46_/_11%)] border-y border-[color:rgb(15_31_46_/_13%)]">
               {sections.map((section) => (
                 <li key={section.id}>
                   <a
                     href={`#${section.id}`}
-                    className="grid grid-cols-[26px_minmax(0,1fr)] gap-2 py-2.5 text-[11px] leading-4 transition-colors hover:text-[var(--terracotta)]"
+                    className="grid grid-cols-[26px_minmax(0,1fr)] gap-2 py-2.5 text-xs leading-4 transition-colors hover:text-[var(--accent)]"
                   >
-                    <span className="font-editorial opacity-44">
+                    <span className="font-editorial opacity-70">
                       {section.number}
                     </span>
                     <span>{section.title}</span>
@@ -112,9 +110,7 @@ export function LegalDocument({
 
             {relatedLinks.length > 0 ? (
               <section className="mt-6">
-                <h2 className="font-editorial text-lg font-semibold">
-                  Related
-                </h2>
+                <h2 className="font-editorial text-lg">Related</h2>
                 <div className="mt-3 space-y-2">
                   {relatedLinks.map((link) => (
                     <a
@@ -122,7 +118,7 @@ export function LegalDocument({
                       href={link.href}
                       target={link.external ? "_blank" : undefined}
                       rel={link.external ? "noreferrer" : undefined}
-                      className="flex items-center justify-between border-b border-[color:rgb(9_41_68_/_12%)] py-2 text-[11px] transition-colors hover:text-[var(--terracotta)]"
+                      className="flex items-center justify-between border-b border-[color:rgb(15_31_46_/_12%)] py-2 text-xs transition-colors hover:text-[var(--accent)]"
                     >
                       <span>{link.label}</span>
                       <span aria-hidden="true">↗</span>
@@ -132,13 +128,13 @@ export function LegalDocument({
               </section>
             ) : null}
 
-            <blockquote className="mt-6 border border-[color:rgb(9_41_68_/_12%)] px-5 py-5 text-center">
-              <p className="font-editorial text-sm leading-6 text-[var(--terracotta)]">
+            <blockquote className="mt-6 border border-[color:rgb(15_31_46_/_12%)] px-5 py-5 text-center">
+              <p className="font-editorial text-sm leading-6 text-[var(--accent)]">
                 AI creates,
                 <br />
                 Humans verify.
               </p>
-              <footer className="mt-3 text-[9px] tracking-[0.18em] opacity-48">
+              <footer className="mt-3 text-[9px] tracking-[0.18em] opacity-70">
                 — DECHIVE
               </footer>
             </blockquote>

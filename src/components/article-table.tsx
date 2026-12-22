@@ -22,7 +22,7 @@ function cellContent(text: string): ReactNode[] {
           href={href}
           target={external ? "_blank" : undefined}
           rel={external ? "noreferrer noopener" : undefined}
-          className="font-semibold text-[var(--terracotta)] underline decoration-1 underline-offset-4"
+          className="font-semibold text-[var(--accent)] underline decoration-1 underline-offset-4"
         >
           {cellContent(label)}
         </a>,
@@ -33,7 +33,7 @@ function cellContent(text: string): ReactNode[] {
       out.push(
         <code
           key={match.index}
-          className="bg-[color:rgb(9_41_68_/_7%)] px-1.5 py-0.5 text-[0.9em]"
+          className="bg-[color:rgb(15_31_46_/_7%)] px-1.5 py-0.5 text-[0.9em]"
         >
           {code}
         </code>,
@@ -56,7 +56,7 @@ export function ArticleTable({ table }: { table: KnowledgeTable }) {
       role="region"
       aria-label={table.caption || "Comparison table"}
       tabIndex={0}
-      className="my-8 overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--terracotta)]"
+      className="my-8 overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
     >
       <table className="w-full min-w-[480px] border-collapse text-left text-sm leading-7">
         {table.caption ? (
@@ -65,7 +65,7 @@ export function ArticleTable({ table }: { table: KnowledgeTable }) {
           </caption>
         ) : null}
         <thead>
-          <tr className="border-y border-[color:rgb(9_41_68_/_25%)] bg-[color:rgb(9_41_68_/_5%)]">
+          <tr className="border-y border-[color:rgb(15_31_46_/_25%)] bg-[color:rgb(15_31_46_/_5%)]">
             {header.cells.map((cell, index) => (
               <th key={index} scope="col" className="px-4 py-3 font-semibold">
                 {cellContent(cell)}
@@ -77,7 +77,7 @@ export function ArticleTable({ table }: { table: KnowledgeTable }) {
           {rows.map((row) => (
             <tr
               key={row._key}
-              className="border-b border-[color:rgb(9_41_68_/_16%)]"
+              className="border-b border-[color:rgb(15_31_46_/_16%)]"
             >
               {row.cells.map((cell, index) => (
                 <td key={index} className="px-4 py-3">

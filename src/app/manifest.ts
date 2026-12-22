@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "AI creates. Humans verify. What changes in AI, how to use it, and the knowledge behind it.",
     start_url: "/",
     display: "standalone",
-    background_color: "#f4efe6",
-    theme_color: "#092944",
+    background_color: "#fbfbf8",
+    theme_color: "#0f1f2e",
     icons: [
       {
         src: "/icons/dechive-icon-192.png",

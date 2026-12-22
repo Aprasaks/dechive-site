@@ -1,19 +1,11 @@
-import { Caveat, Noto_Sans_KR, Noto_Serif_KR } from "next/font/google";
+import { Gelasio } from "next/font/google";
 
-export const body = Noto_Sans_KR({
+// Georgia comes with macOS, iOS and Windows. Gelasio has the same letter widths
+// and is only downloaded where Georgia is missing (mostly Android).
+export const editorial = Gelasio({
   subsets: ["latin"],
-  variable: "--font-body",
-  display: "swap",
-});
-
-export const editorial = Noto_Serif_KR({
-  subsets: ["latin"],
+  style: ["normal", "italic"],
   variable: "--font-editorial",
   display: "swap",
-});
-
-export const handwriting = Caveat({
-  subsets: ["latin"],
-  variable: "--font-handwriting",
-  display: "swap",
+  preload: false,
 });

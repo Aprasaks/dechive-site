@@ -4,9 +4,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { AiUpdateBody } from "@/components/ai-update-body";
-import { formatUpdateDate, formatUpdateTime } from "@/lib/ai-update";
+import { formatUpdateTime } from "@/lib/ai-update";
 import { pieceLang } from "@/lib/content/lang";
-import { readingTime } from "@/lib/knowledge";
+import { readingTime, formatPublishedDate } from "@/lib/knowledge";
 import { getAiUpdate, getAiUpdates } from "@/lib/content/ai-update";
 import { knowledgeImageUrl } from "@/lib/content/image";
 import {
@@ -89,12 +89,12 @@ export default async function AiUpdateDetailPage({
   );
   const showUpdated =
     Boolean(update.updatedAt) &&
-    formatUpdateDate(update.updatedAt) !==
-      formatUpdateDate(update.publishedAt) &&
+    formatPublishedDate(update.updatedAt) !==
+      formatPublishedDate(update.publishedAt) &&
     laterDate(update.publishedAt, update.updatedAt) === update.updatedAt;
 
   return (
-    <main className="mx-auto w-full max-w-[1240px] px-5 pt-7 pb-16 text-[var(--navy)] sm:px-7 lg:px-10 xl:px-12">
+    <main className="mx-auto w-full max-w-[1320px] px-5 pt-7 pb-16 text-[var(--navy)] sm:px-7 lg:px-10">
       <article lang={pieceLang(update.title)}>
         <script
           type="application/ld+json"
@@ -103,44 +103,42 @@ export default async function AiUpdateDetailPage({
           }}
         />
 
-        <header className="grid gap-7 border-b border-[color:rgb(9_41_68_/_18%)] pb-8 lg:grid-cols-[minmax(0,0.49fr)_minmax(0,0.51fr)] lg:items-center lg:gap-10">
+        <header className="grid gap-7 border-b border-[color:rgb(15_31_46_/_18%)] pb-8 lg:grid-cols-[minmax(0,0.49fr)_minmax(0,0.51fr)] lg:items-center lg:gap-10">
           <div>
             <div className="flex flex-wrap items-center gap-3 text-xs tracking-[0.07em]">
-              <span className="font-bold text-[var(--terracotta)]">
-                AI UPDATE
-              </span>
-              <span className="h-px w-5 bg-[var(--terracotta)]" />
-              <time className="opacity-50" dateTime={update.publishedAt}>
-                {formatUpdateDate(update.publishedAt)} ·{" "}
+              <span className="font-bold text-[var(--accent)]">AI UPDATE</span>
+              <span className="h-px w-5 bg-[var(--accent)]" />
+              <time className="opacity-70" dateTime={update.publishedAt}>
+                {formatPublishedDate(update.publishedAt)} ·{" "}
                 {formatUpdateTime(update.publishedAt)}
               </time>
               {showUpdated ? (
                 <>
                   <span className="opacity-30">·</span>
-                  <span className="opacity-50">
+                  <span className="opacity-70">
                     Updated{" "}
                     <time dateTime={update.updatedAt}>
-                      {formatUpdateDate(update.updatedAt)}
+                      {formatPublishedDate(update.updatedAt)}
                     </time>
                   </span>
                 </>
               ) : null}
               <span className="opacity-30">·</span>
-              <span className="opacity-50">
+              <span className="opacity-70">
                 {readingTime(update.bodyText)} min read
               </span>
             </div>
 
-            <h1 className="font-editorial mt-5 text-[2.15rem] leading-[1.16] font-semibold tracking-[-0.04em] text-balance sm:text-[2.5rem] lg:text-[2.25rem] xl:text-[2.4rem]">
+            <h1 className="font-editorial mt-5 text-[2.15rem] leading-[1.16] tracking-[-0.04em] text-balance sm:text-[2.5rem] lg:text-[2.25rem] xl:text-[2.4rem]">
               {update.title}
             </h1>
-            <p className="mt-5 text-sm leading-7 opacity-68 sm:text-[15px]">
+            <p className="mt-5 text-sm leading-7 opacity-70 sm:text-[15px]">
               {update.summary}
             </p>
           </div>
 
           <figure>
-            <div className="relative aspect-[16/9] overflow-hidden border border-[color:rgb(9_41_68_/_14%)]">
+            <div className="relative aspect-[16/9] overflow-hidden border border-[color:rgb(15_31_46_/_14%)]">
               <Image
                 src={knowledgeImageUrl(update.thumbnail, 1600, 900)}
                 alt={update.thumbnail.alt}
@@ -152,7 +150,7 @@ export default async function AiUpdateDetailPage({
               />
             </div>
             {update.thumbnail.caption ? (
-              <figcaption className="mt-2 text-xs leading-5 opacity-50">
+              <figcaption className="mt-2 text-xs leading-5 opacity-70">
                 {update.thumbnail.caption}
               </figcaption>
             ) : null}
@@ -163,39 +161,39 @@ export default async function AiUpdateDetailPage({
           <section aria-labelledby="update-detail-heading">
             <h2
               id="update-detail-heading"
-              className="mb-6 text-xs font-bold tracking-[0.2em] text-[var(--terracotta)]"
+              className="mb-6 text-xs font-bold tracking-[0.2em] text-[var(--accent)]"
             >
               UPDATE DETAIL
             </h2>
             <AiUpdateBody value={update.body} />
           </section>
 
-          <section className="mt-14 border-t border-[color:rgb(9_41_68_/_16%)] pt-8">
-            <p className="text-xs font-bold tracking-[0.2em] text-[var(--terracotta)]">
+          <section className="mt-14 border-t border-[color:rgb(15_31_46_/_16%)] pt-8">
+            <p className="text-xs font-bold tracking-[0.2em] text-[var(--accent)]">
               WHAT CHANGED
             </p>
-            <h2 className="font-editorial mt-3 mb-6 text-3xl font-semibold tracking-[-0.025em]">
+            <h2 className="font-editorial mt-3 mb-6 text-3xl tracking-[-0.025em]">
               What changes
             </h2>
             <AiUpdateBody value={update.changes} />
           </section>
 
-          <section className="mt-14 border-y border-[var(--terracotta)] bg-[color:rgb(185_79_44_/_5%)] px-5 py-8 sm:px-8">
-            <p className="text-xs font-bold tracking-[0.2em] text-[var(--terracotta)]">
+          <section className="mt-14 border-y border-[var(--accent)] bg-[color:rgb(185_79_44_/_5%)] px-5 py-8 sm:px-8">
+            <p className="text-xs font-bold tracking-[0.2em] text-[var(--accent)]">
               WHAT WE CAN DO
             </p>
-            <h2 className="font-editorial mt-3 mb-6 text-3xl font-semibold tracking-[-0.025em]">
+            <h2 className="font-editorial mt-3 mb-6 text-3xl tracking-[-0.025em]">
               What you can do with it
             </h2>
             <AiUpdateBody value={update.possibilities} />
           </section>
 
-          <aside className="mt-10 flex flex-col gap-4 border border-[color:rgb(9_41_68_/_16%)] p-5 sm:flex-row sm:items-center sm:justify-between">
+          <aside className="mt-10 flex flex-col gap-4 border border-[color:rgb(15_31_46_/_16%)] p-5 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p className="text-[11px] font-bold tracking-[0.18em] opacity-50">
+              <p className="text-xs font-bold tracking-[0.18em] opacity-70">
                 OFFICIAL LINK
               </p>
-              <p className="mt-1 text-sm opacity-65">
+              <p className="mt-1 text-sm opacity-70">
                 The original announcement has the full details.
               </p>
             </div>
@@ -203,7 +201,7 @@ export default async function AiUpdateDetailPage({
               href={update.officialLink}
               target="_blank"
               rel="noreferrer noopener"
-              className="shrink-0 border-b border-[var(--terracotta)] pb-1 text-sm font-semibold text-[var(--terracotta)] transition-opacity hover:opacity-60"
+              className="shrink-0 border-b border-[var(--accent)] pb-1 text-sm font-semibold text-[var(--accent)] transition-opacity hover:opacity-60"
             >
               {update.officialLinkLabel} ↗
             </a>
@@ -211,7 +209,7 @@ export default async function AiUpdateDetailPage({
 
           <Link
             href="/ai-update"
-            className="mt-10 inline-block border-b border-[var(--terracotta)] pb-1 text-sm font-semibold text-[var(--terracotta)] transition-opacity hover:opacity-60"
+            className="mt-10 inline-block border-b border-[var(--accent)] pb-1 text-sm font-semibold text-[var(--accent)] transition-opacity hover:opacity-60"
           >
             ← All AI Updates
           </Link>

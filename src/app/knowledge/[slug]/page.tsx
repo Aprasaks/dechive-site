@@ -107,7 +107,7 @@ export default async function KnowledgeDetailPage({
     laterDate(post.publishedAt, post.updatedAt) === post.updatedAt;
 
   return (
-    <main className="mx-auto w-full max-w-[1240px] px-5 pt-7 pb-16 text-[var(--navy)] sm:px-7 lg:px-10 xl:px-12">
+    <main className="mx-auto w-full max-w-[1320px] px-5 pt-7 pb-16 text-[var(--navy)] sm:px-7 lg:px-10">
       <article lang={pieceLang(post.title)}>
         <script
           type="application/ld+json"
@@ -115,48 +115,48 @@ export default async function KnowledgeDetailPage({
             __html: jsonLd,
           }}
         />
-        <header className="grid gap-7 border-b border-[color:rgb(9_41_68_/_18%)] pb-8 lg:grid-cols-[minmax(0,0.46fr)_minmax(0,0.54fr)] lg:items-center lg:gap-12">
+        <header className="grid gap-7 border-b border-[color:rgb(15_31_46_/_18%)] pb-8 lg:grid-cols-[minmax(0,0.46fr)_minmax(0,0.54fr)] lg:items-center lg:gap-12">
           <div>
             <div className="flex flex-wrap items-center gap-3 text-xs tracking-[0.07em]">
-              <span className="font-bold text-[var(--terracotta)]">
+              <span className="font-bold text-[var(--accent)]">
                 {post.category?.toUpperCase() ?? "KNOWLEDGE"}
               </span>
-              <span className="h-px w-5 bg-[var(--terracotta)]" />
-              <time className="opacity-50" dateTime={post.publishedAt}>
+              <span className="h-px w-5 bg-[var(--accent)]" />
+              <time className="opacity-70" dateTime={post.publishedAt}>
                 {formatPublishedDate(post.publishedAt)}
               </time>
               {showUpdated ? (
                 <>
                   <span className="opacity-30">·</span>
-                  <span className="opacity-50">
+                  <span className="opacity-70">
                     Updated{" "}
                     <time dateTime={post.updatedAt}>{updatedLabel}</time>
                   </span>
                 </>
               ) : null}
               <span className="opacity-30">·</span>
-              <span className="opacity-50">
+              <span className="opacity-70">
                 {readingTime(post.bodyText)} min read
               </span>
             </div>
 
             <h1 className="font-editorial mt-5 break-keep">
-              <span className="block text-[2.15rem] leading-[1.18] font-semibold tracking-[-0.04em] text-balance sm:text-[2.5rem] lg:text-[2.75rem]">
+              <span className="block text-[2.15rem] leading-[1.14] tracking-[-0.03em] text-balance sm:text-[2.5rem] lg:text-[2.75rem]">
                 {headline}
               </span>
               {subheading ? (
-                <span className="mt-3 block text-xl leading-snug font-medium tracking-[-0.025em] opacity-68 sm:text-2xl lg:text-[1.625rem]">
+                <span className="mt-3 block text-xl leading-snug tracking-[-0.02em] opacity-75 sm:text-2xl lg:text-[1.625rem]">
                   {subheading}
                 </span>
               ) : null}
             </h1>
-            <p className="mt-5 text-sm leading-7 opacity-68 sm:text-[15px]">
+            <p className="mt-5 text-sm leading-7 opacity-70 sm:text-[15px]">
               {post.summary}
             </p>
           </div>
 
           <figure>
-            <div className="relative aspect-[16/9] overflow-hidden border border-[color:rgb(9_41_68_/_14%)]">
+            <div className="relative aspect-[16/9] overflow-hidden border border-[color:rgb(15_31_46_/_14%)]">
               <Image
                 src={knowledgeImageUrl(post.thumbnail, 1600, 900)}
                 alt={post.thumbnail.alt}
@@ -168,7 +168,7 @@ export default async function KnowledgeDetailPage({
               />
             </div>
             {post.thumbnail.caption ? (
-              <figcaption className="mt-2 text-xs leading-5 opacity-50">
+              <figcaption className="mt-2 text-xs leading-5 opacity-70">
                 {post.thumbnail.caption}
               </figcaption>
             ) : null}
@@ -179,15 +179,15 @@ export default async function KnowledgeDetailPage({
           <KnowledgeBody value={post.body} />
 
           {post.keywords.length > 0 ? (
-            <footer className="mt-14 border-t border-[color:rgb(9_41_68_/_16%)] pt-6">
-              <p className="text-[11px] font-bold tracking-[0.18em] opacity-55">
+            <footer className="mt-14 border-t border-[color:rgb(15_31_46_/_16%)] pt-6">
+              <p className="text-xs font-bold tracking-[0.18em] opacity-70">
                 KEYWORDS
               </p>
               <ul className="mt-3 flex flex-wrap gap-2">
                 {post.keywords.map((keyword) => (
                   <li
                     key={keyword}
-                    className="border border-[color:rgb(9_41_68_/_18%)] px-3 py-1.5 text-xs"
+                    className="border border-[color:rgb(15_31_46_/_18%)] px-3 py-1.5 text-xs"
                   >
                     {keyword}
                   </li>
@@ -199,9 +199,9 @@ export default async function KnowledgeDetailPage({
           {previous || next || related.length > 0 ? (
             <nav
               aria-label="Keep reading"
-              className="mt-14 border-t border-[color:rgb(9_41_68_/_16%)] pt-6"
+              className="mt-14 border-t border-[color:rgb(15_31_46_/_16%)] pt-6"
             >
-              <p className="text-[11px] font-bold tracking-[0.18em] opacity-55">
+              <p className="text-xs font-bold tracking-[0.18em] opacity-70">
                 Keep reading
               </p>
               {previous || next ? (
@@ -209,12 +209,12 @@ export default async function KnowledgeDetailPage({
                   {previous ? (
                     <Link
                       href={`/knowledge/${previous.slug}`}
-                      className="group border border-[color:rgb(9_41_68_/_16%)] p-4 transition-colors hover:border-[var(--terracotta)]"
+                      className="group border border-[color:rgb(15_31_46_/_16%)] p-4 transition-colors hover:border-[var(--accent)]"
                     >
-                      <span className="text-[11px] font-semibold tracking-[0.08em] text-[var(--terracotta)]">
+                      <span className="text-xs font-semibold tracking-[0.08em] text-[var(--accent)]">
                         ← Previous
                       </span>
-                      <span className="mt-2 block text-sm leading-6 font-semibold break-keep group-hover:text-[var(--terracotta)]">
+                      <span className="mt-2 block text-sm leading-6 font-semibold break-keep group-hover:text-[var(--accent)]">
                         {previous.title}
                       </span>
                     </Link>
@@ -224,12 +224,12 @@ export default async function KnowledgeDetailPage({
                   {next ? (
                     <Link
                       href={`/knowledge/${next.slug}`}
-                      className="group border border-[color:rgb(9_41_68_/_16%)] p-4 text-right transition-colors hover:border-[var(--terracotta)]"
+                      className="group border border-[color:rgb(15_31_46_/_16%)] p-4 text-right transition-colors hover:border-[var(--accent)]"
                     >
-                      <span className="text-[11px] font-semibold tracking-[0.08em] text-[var(--terracotta)]">
+                      <span className="text-xs font-semibold tracking-[0.08em] text-[var(--accent)]">
                         Next →
                       </span>
-                      <span className="mt-2 block text-sm leading-6 font-semibold break-keep group-hover:text-[var(--terracotta)]">
+                      <span className="mt-2 block text-sm leading-6 font-semibold break-keep group-hover:text-[var(--accent)]">
                         {next.title}
                       </span>
                     </Link>
@@ -238,20 +238,20 @@ export default async function KnowledgeDetailPage({
               ) : null}
               {related.length > 0 ? (
                 <div className="mt-8">
-                  <p className="text-xs font-semibold opacity-60">
+                  <p className="text-xs font-semibold opacity-70">
                     {post.category
                       ? `More in ${post.category}`
                       : "More in this section"}
                   </p>
-                  <ul className="mt-3 divide-y divide-[color:rgb(9_41_68_/_12%)]">
+                  <ul className="mt-3 divide-y divide-[color:rgb(15_31_46_/_12%)]">
                     {related.map((item) => (
                       <li key={item.slug}>
                         <Link
                           href={`/knowledge/${item.slug}`}
-                          className="block py-3 text-sm leading-6 break-keep transition-colors hover:text-[var(--terracotta)]"
+                          className="block py-3 text-sm leading-6 break-keep transition-colors hover:text-[var(--accent)]"
                         >
                           {item.title}
-                          <span className="mt-0.5 line-clamp-2 text-xs leading-5 opacity-55">
+                          <span className="mt-0.5 line-clamp-2 text-xs leading-5 opacity-70">
                             {item.summary}
                           </span>
                         </Link>
@@ -265,7 +265,7 @@ export default async function KnowledgeDetailPage({
 
           <Link
             href="/knowledge"
-            className="mt-10 inline-block border-b border-[var(--terracotta)] pb-1 text-sm font-semibold text-[var(--terracotta)] transition-opacity hover:opacity-60"
+            className="mt-10 inline-block border-b border-[var(--accent)] pb-1 text-sm font-semibold text-[var(--accent)] transition-opacity hover:opacity-60"
           >
             ← All Knowledge
           </Link>

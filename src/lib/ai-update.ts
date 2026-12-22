@@ -1,3 +1,4 @@
+import { formatPublishedDate } from "@/lib/knowledge";
 import type { AiUpdateSummary } from "@/lib/content/types";
 
 const SEOUL_TIME_ZONE = "Asia/Seoul";
@@ -14,10 +15,6 @@ function dateKey(value: string | Date) {
     parts.map((part) => [part.type, part.value]),
   );
   return `${values.year}-${values.month}-${values.day}`;
-}
-
-export function formatUpdateDate(value: string) {
-  return dateKey(value).replaceAll("-", ".");
 }
 
 export function formatUpdateTime(value: string) {
@@ -51,7 +48,7 @@ export function groupAiUpdates(updates: AiUpdateSummary[]) {
   return Array.from(grouped, ([key, items]) => ({
     key,
     label: relativeDateLabel(key),
-    date: key.replaceAll("-", "."),
+    date: formatPublishedDate(items[0].publishedAt),
     items,
   }));
 }

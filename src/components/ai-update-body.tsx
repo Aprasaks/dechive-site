@@ -22,17 +22,17 @@ const components: PortableTextComponents = {
       </p>
     ),
     h2: ({ children }) => (
-      <h2 className="font-editorial mt-12 mb-5 text-3xl leading-tight font-semibold tracking-[-0.025em]">
+      <h2 className="font-editorial mt-12 mb-5 text-3xl leading-tight tracking-[-0.025em]">
         {children}
       </h2>
     ),
     h3: ({ children }) => (
-      <h3 className="font-editorial mt-9 mb-4 text-2xl leading-snug font-semibold">
+      <h3 className="font-editorial mt-9 mb-4 text-2xl leading-snug">
         {children}
       </h3>
     ),
     blockquote: ({ children }) => (
-      <blockquote className="my-8 border-l-2 border-[var(--terracotta)] py-1 pl-5 text-lg leading-8 font-semibold">
+      <blockquote className="my-8 border-l-2 border-[var(--accent)] py-1 pl-5 text-lg leading-8 font-semibold">
         {children}
       </blockquote>
     ),
@@ -60,14 +60,14 @@ const components: PortableTextComponents = {
           href={link.href}
           target={openInNewTab ? "_blank" : undefined}
           rel={openInNewTab ? "noreferrer noopener" : undefined}
-          className="font-semibold text-[var(--terracotta)] underline decoration-1 underline-offset-4"
+          className="font-semibold text-[var(--accent)] underline decoration-1 underline-offset-4"
         >
           {children}
         </a>
       );
     },
     code: ({ children }) => (
-      <code className="bg-[color:rgb(9_41_68_/_7%)] px-1.5 py-0.5 text-[0.9em]">
+      <code className="bg-[color:rgb(15_31_46_/_7%)] px-1.5 py-0.5 text-[0.9em]">
         {children}
       </code>
     ),
@@ -87,10 +87,10 @@ const components: PortableTextComponents = {
               1400 / (image.asset.metadata.dimensions.aspectRatio || 1.5),
             )}
             sizes="(min-width: 768px) 800px, 100vw"
-            className="h-auto w-full border border-[color:rgb(9_41_68_/_14%)]"
+            className="h-auto w-full border border-[color:rgb(15_31_46_/_14%)]"
           />
           {image.caption ? (
-            <figcaption className="mt-2 text-xs leading-5 opacity-50">
+            <figcaption className="mt-2 text-xs leading-5 opacity-70">
               {image.caption}
             </figcaption>
           ) : null}
