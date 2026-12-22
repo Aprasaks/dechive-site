@@ -33890,31 +33890,31 @@
   },
   {
     "_id": "knowledge-how-ai-digital-watermarking-works",
-    "title": "AI 워터마크는 어떻게 작동할까 — 보이지 않는 표시를 넣고 찾는 원리",
-    "summary": "AI 워터마크는 생성 순간에 사람이 알아차리기 어려운 신호를 심고, 나중에 검출기가 그 패턴을 찾게 하는 기술입니다. 이미지·소리·텍스트에서 신호를 넣는 방식, 탐지 결과가 뜻하는 범위와 한계를 설명합니다.",
+    "title": "How do invisible AI watermarks work — and what can they prove?",
+    "summary": "An invisible AI watermark is a hidden pattern added when AI makes a picture, sound, video or text. A detector can find it later. See how it works, when it fails, and why no watermark does not mean a person made it.",
     "slug": "how-ai-digital-watermarking-works",
     "publishedAt": "2026-12-11T08:10:49.933Z",
-    "updatedAt": "2026-12-11T08:10:50Z",
+    "updatedAt": "2026-12-22T00:00:00Z",
     "category": "Checking AI",
     "categorySlug": "checking-ai",
     "layer": "topics",
     "tags": ["provenance"],
     "keywords": [
-      "AI 워터마크",
-      "디지털 워터마크",
+      "AI watermark",
+      "invisible watermark",
       "SynthID",
-      "콘텐츠 출처",
+      "content provenance",
       "C2PA",
-      "생성형 AI",
-      "AI 탐지"
+      "Content Credentials",
+      "how to detect AI images"
     ],
     "thumbnail": {
       "_type": "image",
-      "alt": "어두운 남색 서재의 오른쪽 책상 위 황동 조명과 미세한 점무늬가 보이는 태블릿, 돋보기",
-      "caption": "눈에 보이지 않는 신호도 생성 순간에 넣고 나중에 검사할 수 있습니다. · DECHIVE",
+      "alt": "A tablet showing a faint pattern of dots and a magnifying glass under a brass lamp in a dark navy study",
+      "caption": "The mark is added when the content is made, and checked later. · DECHIVE",
       "asset": {
-        "_id": "4d22902471ba0a24a5b956f1c504fd7f27aa84c0-1672x941",
-        "url": "/media/4d22902471ba0a24a5b956f1c504fd7f27aa84c0-1672x941",
+        "_id": "851fa2081e4ec7a9cceaf4ac0e4268cbd3d6df4b-1672x941",
+        "url": "/media/851fa2081e4ec7a9cceaf4ac0e4268cbd3d6df4b-1672x941",
         "metadata": {
           "dimensions": {
             "width": 1672,
@@ -33924,89 +33924,36 @@
         }
       }
     },
-    "bodyText": "AI 워터마크는 생성된 콘텐츠 안에 나중에 다시 찾을 수 있는 신호를 넣는 기술입니다. 화면 한쪽의 로고처럼 보이는 표시가 아니라, 이미지의 픽셀·소리의 신호·텍스트의 단어 선택처럼 콘텐츠 자체에 아주 작은 규칙을 남기는 방식이 대표적입니다. 사람에게는 품질이나 뜻이 크게 달라지지 않아야 하고, 전용 검출기는 그 규칙이 있는지 판정할 수 있어야 합니다.[1]\n\n중요한 전제부터 짚겠습니다. 워터마크가 찾는 것은 보통 “이 콘텐츠에 특정 시스템이 넣은 신호가 남아 있는가”입니다. 내용이 사실인지, 누가 작성했는지, 모든 AI 도구가 만들었는지를 단독으로 증명하는 장치는 아닙니다. 그러므로 워터마크는 출처를 살필 때 쓰는 한 가지 단서이지 진위 판정의 종착점은 아닙니다.\n\n보이는 로고와 무엇이 다를까?\n\n보이는 워터마크는 이미지 위에 이름이나 로고를 겹쳐 놓습니다. 사람이 즉시 알아볼 수 있지만, 잘라 내거나 가릴 수 있고 내용과 분리되어 있습니다. 반대로 보이지 않는 디지털 워터마크는 콘텐츠가 만들어질 때 신호를 섞습니다. 재인코딩, 약한 압축, 일부 잘라 내기 같은 흔한 편집 뒤에도 신호를 찾을 수 있도록 설계하는 것이 목표입니다. Google은 SynthID 이미지·영상 워터마크를 생성 시점에 넣고, 자르기·필터·프레임률 변경·손실 압축 같은 변형을 견디도록 설계한다고 설명합니다.[1]\n\n그렇다고 신호가 마법처럼 사라지지 않는다는 뜻은 아닙니다. 워터마크마다 넣는 위치와 검출 규칙이 다르고, 지원하지 않는 생성 도구에는 애초에 그 신호가 없습니다. 충분히 크게 바꾸거나 새로 생성한 결과에는 원래 신호가 약해지거나 없어질 수 있습니다. 따라서 ‘검출되지 않음’은 사람이 만들었다는 증거가 아니라, 검사한 방식으로는 해당 신호를 찾지 못했다는 결과입니다.\n\n생성 순간에 신호를 넣는 방법\n\n이미지·영상·소리에서는 작은 변화의 조합을 쓴다\n\n이미지나 영상의 경우 워터마크는 픽셀 또는 프레임에 직접 들어갈 수 있습니다. 한 픽셀에 눈에 띄는 표식을 찍기보다, 넓은 영역에 나뉜 미세한 변화의 조합으로 생각하는 편이 가깝습니다. 영상은 프레임들의 연속이므로 프레임마다 신호를 넣는 방식도 가능합니다. SynthID는 영상의 모든 프레임에 워터마크를 넣는다고 설명합니다.[2]\n\n오디오도 비슷한 목적을 가집니다. 사람 귀에는 들리지 않게 하면서, 검출기가 신호의 패턴을 찾도록 만듭니다. 다만 ‘어떤 부분을 얼마나 바꾸는가’는 매체와 구현마다 다릅니다. 여기서 핵심은 사람이 알아채기 어려운 변화와 기계가 누적해서 읽을 수 있는 변화 사이의 균형입니다.\n\n텍스트에서는 단어 뒤의 확률을 조금 기울인다\n\n텍스트 워터마크는 눈에 보이지 않는 특수 문자나 문장 끝의 숨은 태그를 뜻하지 않습니다. 언어 모델은 다음에 올 토큰을 하나씩 고르며, 후보 토큰마다 확률 점수를 계산합니다. 토큰은 단어 전체일 수도 있고 단어 조각이나 문자일 수도 있습니다. 워터마크 시스템은 이 후보 확률의 분포를 아주 작게 조정해, 자연스러운 선택들 가운데 특정한 통계적 흔적이 더 자주 나타나도록 만듭니다.[2]\n\n예를 들어 다음 단어로 자연스러운 후보가 여러 개 있을 때, 시스템은 문장 품질을 크게 해치지 않는 범위에서 일부 후보의 선택 가능성을 조금 높이거나 낮출 수 있습니다. 독자는 각 단어만 보고 그 조정을 알아채기 어렵습니다. 그러나 긴 글 전체에는 그런 선택이 누적됩니다. 검출기는 한두 단어를 “수상하다”고 판정하는 대신, 전체 토큰 선택이 워터마크가 있는 경우의 예상 패턴에 얼마나 가까운지 봅니다.\n\n탐지는 무엇을 비교할까?\n\n검출에는 워터마크를 만든 쪽이 정한 규칙 또는 그 규칙을 반영한 검출기가 필요합니다. 입력 콘텐츠에서 신호 점수를 계산한 뒤, 그 점수가 워터마크가 있는 콘텐츠와 없는 콘텐츠에서 기대되는 분포 중 어디에 더 가까운지 비교합니다. SynthID의 설명도 생성된 토큰 선택과 조정된 확률 점수의 패턴을, 워터마크가 있는 텍스트와 없는 텍스트의 예상 패턴에 대조한다고 말합니다.[2]\n\n이 때문에 탐지는 대개 확률적 판단입니다. 콘텐츠가 길고, 선택할 표현의 폭이 넓을수록 누적할 증거가 많습니다. 반대로 아주 짧은 답, 정답이 하나로 거의 정해진 사실 질문, 정해진 문구를 그대로 재현해야 하는 요청은 선택을 조정할 여지가 적습니다. Google DeepMind는 텍스트 워터마크가 길고 다양한 응답에서 가장 잘 작동하며, 사실형 프롬프트에서는 효과가 낮을 수 있다고 설명합니다.[2]\n\n왜 편집과 번역이 중요한가?\n\n워터마크는 보통의 편집에 어느 정도 견디도록 만들 수 있지만, 견디는 범위에는 차이가 있습니다. 이미지의 크기를 바꾸거나 압축하는 일과 문장을 완전히 새로 쓰는 일은 신호에 미치는 영향이 다릅니다. 텍스트의 경우 일부 단어 수정이나 가벼운 바꿔쓰기는 버틸 수 있어도, 대폭 재작성하거나 다른 언어로 번역하면 검출 신뢰도가 크게 낮아질 수 있다고 Google DeepMind는 밝힙니다.[2]\n\n그러므로 검출 결과를 읽을 때는 콘텐츠의 이력을 함께 물어야 합니다. 원본인가, 어느 도구가 만들었는가, 얼마나 편집됐는가, 검사기가 어떤 형식과 어떤 워터마크를 지원하는가가 모두 결과의 의미를 바꿉니다. 워터마크가 악의적인 사용을 직접 막는 장치가 아니라는 점도 중요합니다. Google DeepMind 역시 SynthID를 만능 해결책이 아니라, 더 신뢰할 수 있는 식별 도구를 만드는 한 구성 요소로 설명합니다.[2]\n\n워터마크와 C2PA 콘텐츠 자격증명은 다르다\n\n워터마크와 C2PA Content Credentials는 함께 언급되기 쉽지만, 같은 기술은 아닙니다. C2PA는 미디어의 출처와 이력(provenance)을 인증하는 기술 표준을 만드는 연합입니다.[3] 워터마크가 콘텐츠 안에서 찾는 신호라면, 콘텐츠 자격증명은 출처·편집 이력에 관한 검증 가능한 정보를 전달하려는 체계입니다.\n\n최근 사례로, Google은 2026년 12월 SynthID Detector가 업로드한 이미지·영상·오디오에서 SynthID 워터마크와 함께 C2PA 콘텐츠 자격증명을 확인한다고 발표했습니다.[4] 이것은 두 종류의 단서를 한 화면에서 볼 수 있게 한 예시입니다. 어느 하나만으로 콘텐츠의 모든 맥락이나 진실성을 판결한다는 뜻은 아닙니다.\n\n결과를 검증하는 다섯 가지 질문\n\n워터마크 결과를 인용하거나 판단에 쓰기 전에는 다음을 함께 확인하는 편이 안전합니다.\n\n검사기가 어떤 생성 도구와 어떤 형식의 워터마크를 지원하는가?\n\n결과가 ‘검출됨’, ‘검출되지 않음’, ‘판정 불가’ 중 무엇이며, 신뢰도나 적용 범위가 함께 표시되는가?\n\n파일이 원본인지, 압축·자르기·번역·재작성 같은 변형을 거쳤는가?\n\nC2PA 같은 출처 정보와 생성 서비스의 기록처럼 독립된 단서가 있는가?\n\n워터마크 판정을 내용의 사실성·저작권·작성자 신원 판정과 혼동하지 않았는가?\n\nAI 워터마크의 핵심은 보이지 않는 글자를 숨기는 데 있지 않습니다. 생성 단계의 아주 작은 선택에 일관된 규칙을 남기고, 나중에 그 규칙이 누적된 패턴을 찾는 일입니다. 이 원리를 알면 검출 결과를 과장하지도, 단순한 ‘AI 판별기’로 오해하지도 않게 됩니다. 워터마크는 출처를 살피는 유용한 단서이고, 좋은 검증은 그 단서를 편집 이력·출처 정보·내용 자체의 근거 확인과 함께 읽는 데서 시작합니다.\n\n확인한 자료\n\nGoogle DeepMind, “Google SynthID”\n\nGoogle DeepMind, “Watermarking AI-generated text and video with SynthID”\n\nCoalition for Content Provenance and Authenticity, “C2PA Specifications”\n\nGoogle, “New updates to SynthID Detector” 흔한 오해 더 정확한 이해 표시가 안 보이니 파일 어딘가에 숨은 글자가 있다 매체에 따라 픽셀·음향 신호·토큰 선택의 통계 패턴일 수 있다 한 문장만 보면 AI 여부를 알 수 있다 텍스트 방식은 보통 여러 선택이 누적된 패턴을 본다 탐지 양성은 내용이 참이라는 뜻이다 양성은 특정 워터마크 신호가 검출됐다는 뜻이며 사실 검증과 별개다 탐지 음성은 사람이 만들었다는 뜻이다 지원 범위 밖의 도구, 편집, 짧은 입력 등 여러 이유가 가능하다 구분 AI 워터마크 C2PA 콘텐츠 자격증명 주된 위치 이미지·소리·텍스트 등 콘텐츠 생성 과정의 신호 미디어의 출처와 이력을 인증하기 위한 정보 체계 확인 질문 특정 워터마크 신호가 남아 있는가? 어떤 출처·이력 정보가 인증돼 있는가? 함께 볼 이유 편집 뒤에도 신호 탐지를 시도할 수 있다 생성·편집의 맥락을 별도로 확인할 수 있다",
+    "bodyText": "An invisible AI watermark is a hidden pattern that an AI tool adds while it makes a picture, a video, a sound or a text. People do not notice it, but a special detector can find it later.\n\nIt is not a logo in the corner. It is part of the content itself.[1]\n\nHow is a watermark hidden in a picture or a sound?\n\nThe tool makes many tiny changes across the whole picture. Each one is too small to see. Together they form a pattern that a computer can read. In a video, SynthID from Google DeepMind marks every frame.[2]\n\nSound works in a similar way: people cannot hear the mark.\n\nGoogle says that SynthID is designed to survive common changes, such as cropping, filters and compression.[1]\n\nHow can plain text have a watermark?\n\nThere are no secret letters. The mark is in the choice of words.\n\nAn AI writes one small piece at a time, and often several words would fit. The watermark makes some of those words slightly more likely. One choice tells you nothing. Hundreds of choices together make a pattern.[2]\n\nThat is why it works best on long, varied text. A short factual answer, such as the capital of France, leaves almost no choice of words.\n\nCan a watermark be removed?\n\nSometimes, yes.\n\nThe results for text come from Google DeepMind's own description.[2] It also says that SynthID is not a perfect answer to the problem of identifying AI content.\n\nWhat does a detection result really mean?\n\nA mark was found: a tool that uses this watermark probably made or changed the content.\n\nNo mark was found: the detector did not find its own mark. The content may come from another AI tool, or it may have been changed too much.\n\nA watermark cannot tell you whether the content is true, who made it, or who owns it. A real photo can have a false caption, and an AI picture can be honest.\n\nWhat is the difference between a watermark and C2PA?\n\nC2PA is a group that writes technical standards for the source and history of media.[3] The two methods work well together.\n\nHow can I check a picture?\n\nUse a detector that covers several tools. Since December 10, 2026, Google's SynthID Detector checks pictures, video and sound for both SynthID marks and C2PA records. It covers marks from Google and partners, including OpenAI, NVIDIA and Apple.[4]\n\nFind the original file. A screenshot of a copy has lost information.\n\nLook for the first place it was published.\n\nCheck the claim itself with another reliable source.\n\nTreat the watermark as one clue, not as the final answer.\n\nSources checked\n\nGoogle DeepMind, SynthID\n\nGoogle DeepMind, Watermarking AI-generated text and video with SynthID\n\nCoalition for Content Provenance and Authenticity, C2PA specifications\n\nGoogle, New updates to SynthID Detector (December 10, 2026)\n\nAll sources were checked on December 22, 2026. Change What usually happens Cropping or compressing a picture The mark is designed to survive Changing a few words The mark often survives Rewriting the whole text Detection becomes much weaker Translating the text Detection becomes much weaker | Invisible watermark C2PA Content Credentials What is it? A pattern inside the content A signed record about the file What does it tell you? This mark is present Where the file came from and how it was edited Main weakness Works only with supported tools The record can be lost when a file is copied or saved again",
     "body": [
       {
         "_type": "block",
-        "_key": "b5",
+        "_key": "b3",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l3",
-            "_type": "link",
-            "href": "https://deepmind.google/models/synthid/",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
-          {
-            "_type": "span",
-            "_key": "s0",
-            "marks": [],
-            "text": "AI 워터마크는 "
-          },
+          { "_type": "span", "_key": "s0", "marks": [], "text": "An " },
           {
             "_type": "span",
             "_key": "s1",
             "marks": ["strong"],
-            "text": "생성된 콘텐츠 안에 나중에 다시 찾을 수 있는 신호를 넣는 기술"
+            "text": "invisible AI watermark"
           },
           {
             "_type": "span",
             "_key": "s2",
             "marks": [],
-            "text": "입니다. 화면 한쪽의 로고처럼 보이는 표시가 아니라, 이미지의 픽셀·소리의 신호·텍스트의 단어 선택처럼 콘텐츠 자체에 아주 작은 규칙을 남기는 방식이 대표적입니다. 사람에게는 품질이나 뜻이 크게 달라지지 않아야 하고, 전용 검출기는 그 규칙이 있는지 판정할 수 있어야 합니다."
-          },
-          { "_type": "span", "_key": "s4", "marks": ["l3"], "text": "[1]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b9",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s6",
-            "marks": [],
-            "text": "중요한 전제부터 짚겠습니다. 워터마크가 찾는 것은 보통 “이 콘텐츠에 특정 시스템이 넣은 신호가 남아 있는가”입니다. "
-          },
-          {
-            "_type": "span",
-            "_key": "s7",
-            "marks": ["strong"],
-            "text": "내용이 사실인지, 누가 작성했는지, 모든 AI 도구가 만들었는지"
-          },
-          {
-            "_type": "span",
-            "_key": "s8",
-            "marks": [],
-            "text": "를 단독으로 증명하는 장치는 아닙니다. 그러므로 워터마크는 출처를 살필 때 쓰는 한 가지 단서이지 진위 판정의 종착점은 아닙니다."
+            "text": " is a hidden pattern that an AI tool adds while it makes a picture, a video, a sound or a text. People do not notice it, but a special detector can find it later."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "bb",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sa",
-            "marks": [],
-            "text": "보이는 로고와 무엇이 다를까?"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bf",
+        "_key": "b7",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "ld",
+            "_key": "l5",
             "_type": "link",
             "href": "https://deepmind.google/models/synthid/",
             "openInNewTab": true
@@ -34015,209 +33962,21 @@
         "children": [
           {
             "_type": "span",
-            "_key": "sc",
+            "_key": "s4",
             "marks": [],
-            "text": "보이는 워터마크는 이미지 위에 이름이나 로고를 겹쳐 놓습니다. 사람이 즉시 알아볼 수 있지만, 잘라 내거나 가릴 수 있고 내용과 분리되어 있습니다. 반대로 보이지 않는 디지털 워터마크는 콘텐츠가 만들어질 때 신호를 섞습니다. 재인코딩, 약한 압축, 일부 잘라 내기 같은 흔한 편집 뒤에도 신호를 찾을 수 있도록 설계하는 것이 목표입니다. Google은 SynthID 이미지·영상 워터마크를 생성 시점에 넣고, 자르기·필터·프레임률 변경·손실 압축 같은 변형을 견디도록 설계한다고 설명합니다."
+            "text": "It is not a logo in the corner. It is part of the content itself."
           },
-          { "_type": "span", "_key": "se", "marks": ["ld"], "text": "[1]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bj",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sg",
-            "marks": [],
-            "text": "그렇다고 신호가 마법처럼 사라지지 않는다는 뜻은 아닙니다. 워터마크마다 넣는 위치와 검출 규칙이 다르고, 지원하지 않는 생성 도구에는 애초에 그 신호가 없습니다. 충분히 크게 바꾸거나 새로 생성한 결과에는 원래 신호가 약해지거나 없어질 수 있습니다. 따라서 ‘검출되지 않음’은 사람이 만들었다는 증거가 아니라, "
-          },
-          {
-            "_type": "span",
-            "_key": "sh",
-            "marks": ["strong"],
-            "text": "검사한 방식으로는 해당 신호를 찾지 못했다"
-          },
-          {
-            "_type": "span",
-            "_key": "si",
-            "marks": [],
-            "text": "는 결과입니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bl",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sk",
-            "marks": [],
-            "text": "생성 순간에 신호를 넣는 방법"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bn",
-        "style": "h3",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sm",
-            "marks": [],
-            "text": "이미지·영상·소리에서는 작은 변화의 조합을 쓴다"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "br",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "lp",
-            "_type": "link",
-            "href": "https://deepmind.google/blog/watermarking-ai-generated-text-and-video-with-synthid/",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "so",
-            "marks": [],
-            "text": "이미지나 영상의 경우 워터마크는 픽셀 또는 프레임에 직접 들어갈 수 있습니다. 한 픽셀에 눈에 띄는 표식을 찍기보다, 넓은 영역에 나뉜 미세한 변화의 조합으로 생각하는 편이 가깝습니다. 영상은 프레임들의 연속이므로 프레임마다 신호를 넣는 방식도 가능합니다. SynthID는 영상의 모든 프레임에 워터마크를 넣는다고 설명합니다."
-          },
-          { "_type": "span", "_key": "sq", "marks": ["lp"], "text": "[2]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bt",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "ss",
-            "marks": [],
-            "text": "오디오도 비슷한 목적을 가집니다. 사람 귀에는 들리지 않게 하면서, 검출기가 신호의 패턴을 찾도록 만듭니다. 다만 ‘어떤 부분을 얼마나 바꾸는가’는 매체와 구현마다 다릅니다. 여기서 핵심은 사람이 알아채기 어려운 변화와 기계가 누적해서 읽을 수 있는 변화 사이의 균형입니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bv",
-        "style": "h3",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "su",
-            "marks": [],
-            "text": "텍스트에서는 단어 뒤의 확률을 조금 기울인다"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b11",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "lz",
-            "_type": "link",
-            "href": "https://deepmind.google/blog/watermarking-ai-generated-text-and-video-with-synthid/",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sw",
-            "marks": [],
-            "text": "텍스트 워터마크는 눈에 보이지 않는 특수 문자나 문장 끝의 숨은 태그를 뜻하지 않습니다. 언어 모델은 다음에 올 토큰을 하나씩 고르며, 후보 토큰마다 확률 점수를 계산합니다. 토큰은 단어 전체일 수도 있고 단어 조각이나 문자일 수도 있습니다. 워터마크 시스템은 이 "
-          },
-          {
-            "_type": "span",
-            "_key": "sx",
-            "marks": ["strong"],
-            "text": "후보 확률의 분포를 아주 작게 조정"
-          },
-          {
-            "_type": "span",
-            "_key": "sy",
-            "marks": [],
-            "text": "해, 자연스러운 선택들 가운데 특정한 통계적 흔적이 더 자주 나타나도록 만듭니다."
-          },
-          { "_type": "span", "_key": "s10", "marks": ["lz"], "text": "[2]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b13",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s12",
-            "marks": [],
-            "text": "예를 들어 다음 단어로 자연스러운 후보가 여러 개 있을 때, 시스템은 문장 품질을 크게 해치지 않는 범위에서 일부 후보의 선택 가능성을 조금 높이거나 낮출 수 있습니다. 독자는 각 단어만 보고 그 조정을 알아채기 어렵습니다. 그러나 긴 글 전체에는 그런 선택이 누적됩니다. 검출기는 한두 단어를 “수상하다”고 판정하는 대신, 전체 토큰 선택이 워터마크가 있는 경우의 예상 패턴에 얼마나 가까운지 봅니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b15",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s14",
-            "marks": [],
-            "text": "탐지는 무엇을 비교할까?"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b19",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l17",
-            "_type": "link",
-            "href": "https://deepmind.google/blog/watermarking-ai-generated-text-and-video-with-synthid/",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s16",
-            "marks": [],
-            "text": "검출에는 워터마크를 만든 쪽이 정한 규칙 또는 그 규칙을 반영한 검출기가 필요합니다. 입력 콘텐츠에서 신호 점수를 계산한 뒤, 그 점수가 워터마크가 있는 콘텐츠와 없는 콘텐츠에서 기대되는 분포 중 어디에 더 가까운지 비교합니다. SynthID의 설명도 생성된 토큰 선택과 조정된 확률 점수의 패턴을, 워터마크가 있는 텍스트와 없는 텍스트의 예상 패턴에 대조한다고 말합니다."
-          },
-          { "_type": "span", "_key": "s18", "marks": ["l17"], "text": "[2]" }
+          { "_type": "span", "_key": "s6", "marks": ["l5"], "text": "[1]" }
         ]
       },
       {
         "_type": "bodyImage",
-        "_key": "i1a",
-        "alt": "생성 단계에서 표현 선택을 미세 조정해 신호를 넣고 검출기가 패턴을 비교하는 세 단계 도식",
-        "caption": "워터마크는 생성 중 넣은 패턴을 나중에 통계적으로 비교해 찾습니다. · DECHIVE",
+        "_key": "i8",
+        "alt": "Diagram: the AI makes a picture, a sound or some text; tiny changes add a pattern that people do not notice; later a detector looks for the same pattern",
+        "caption": "Mark it when it is made. Check it later. · DECHIVE",
         "asset": {
-          "_id": "171f95cfe2e518a72640c3c06ec716464bb1f8ee-1672x941",
-          "url": "/media/171f95cfe2e518a72640c3c06ec716464bb1f8ee-1672x941",
+          "_id": "7b983230ccdc7fdf7677eabddff3ce5a86c7a7c9-1672x941",
+          "url": "/media/7b983230ccdc7fdf7677eabddff3ce5a86c7a7c9-1672x941",
           "metadata": {
             "dimensions": {
               "width": 1672,
@@ -34229,11 +33988,25 @@
       },
       {
         "_type": "block",
-        "_key": "b1e",
+        "_key": "ba",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s9",
+            "marks": [],
+            "text": "How is a watermark hidden in a picture or a sound?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "be",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l1c",
+            "_key": "lc",
             "_type": "link",
             "href": "https://deepmind.google/blog/watermarking-ai-generated-text-and-video-with-synthid/",
             "openInNewTab": true
@@ -34242,125 +34015,358 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s1b",
+            "_key": "sb",
             "marks": [],
-            "text": "이 때문에 탐지는 대개 확률적 판단입니다. 콘텐츠가 길고, 선택할 표현의 폭이 넓을수록 누적할 증거가 많습니다. 반대로 아주 짧은 답, 정답이 하나로 거의 정해진 사실 질문, 정해진 문구를 그대로 재현해야 하는 요청은 선택을 조정할 여지가 적습니다. Google DeepMind는 텍스트 워터마크가 길고 다양한 응답에서 가장 잘 작동하며, 사실형 프롬프트에서는 효과가 낮을 수 있다고 설명합니다."
+            "text": "The tool makes many tiny changes across the whole picture. Each one is too small to see. Together they form a pattern that a computer can read. In a video, SynthID from Google DeepMind marks every frame."
           },
-          { "_type": "span", "_key": "s1d", "marks": ["l1c"], "text": "[2]" }
+          { "_type": "span", "_key": "sd", "marks": ["lc"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bg",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sf",
+            "marks": [],
+            "text": "Sound works in a similar way: people cannot hear the mark."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bk",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "li",
+            "_type": "link",
+            "href": "https://deepmind.google/models/synthid/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sh",
+            "marks": [],
+            "text": "Google says that SynthID is designed to survive common changes, such as cropping, filters and compression."
+          },
+          { "_type": "span", "_key": "sj", "marks": ["li"], "text": "[1]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bm",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sl",
+            "marks": [],
+            "text": "How can plain text have a watermark?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bq",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sn",
+            "marks": [],
+            "text": "There are no secret letters. The mark is in the "
+          },
+          {
+            "_type": "span",
+            "_key": "so",
+            "marks": ["strong"],
+            "text": "choice of words"
+          },
+          { "_type": "span", "_key": "sp", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bu",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "ls",
+            "_type": "link",
+            "href": "https://deepmind.google/blog/watermarking-ai-generated-text-and-video-with-synthid/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sr",
+            "marks": [],
+            "text": "An AI writes one small piece at a time, and often several words would fit. The watermark makes some of those words slightly more likely. One choice tells you nothing. Hundreds of choices together make a pattern."
+          },
+          { "_type": "span", "_key": "st", "marks": ["ls"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bw",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sv",
+            "marks": [],
+            "text": "That is why it works best on long, varied text. A short factual answer, such as the capital of France, leaves almost no choice of words."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "by",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sx",
+            "marks": [],
+            "text": "Can a watermark be removed?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b10",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sz",
+            "marks": [],
+            "text": "Sometimes, yes."
+          }
         ]
       },
       {
         "_type": "table",
-        "_key": "t1k",
+        "_key": "t16",
         "rows": [
           {
             "_type": "tableRow",
-            "_key": "r1f",
-            "cells": ["흔한 오해", "더 정확한 이해"]
+            "_key": "r11",
+            "cells": ["Change", "What usually happens"]
           },
           {
             "_type": "tableRow",
-            "_key": "r1g",
+            "_key": "r12",
             "cells": [
-              "표시가 안 보이니 파일 어딘가에 숨은 글자가 있다",
-              "매체에 따라 픽셀·음향 신호·토큰 선택의 통계 패턴일 수 있다"
+              "Cropping or compressing a picture",
+              "The mark is designed to survive"
             ]
           },
           {
             "_type": "tableRow",
-            "_key": "r1h",
+            "_key": "r13",
+            "cells": ["Changing a few words", "The mark often survives"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r14",
             "cells": [
-              "한 문장만 보면 AI 여부를 알 수 있다",
-              "텍스트 방식은 보통 여러 선택이 누적된 패턴을 본다"
+              "Rewriting the whole text",
+              "Detection becomes much weaker"
             ]
           },
           {
             "_type": "tableRow",
-            "_key": "r1i",
-            "cells": [
-              "탐지 양성은 내용이 참이라는 뜻이다",
-              "양성은 특정 워터마크 신호가 검출됐다는 뜻이며 사실 검증과 별개다"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r1j",
-            "cells": [
-              "탐지 음성은 사람이 만들었다는 뜻이다",
-              "지원 범위 밖의 도구, 편집, 짧은 입력 등 여러 이유가 가능하다"
-            ]
+            "_key": "r15",
+            "cells": ["Translating the text", "Detection becomes much weaker"]
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1m",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1l",
-            "marks": [],
-            "text": "왜 편집과 번역이 중요한가?"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1q",
+        "_key": "b1b",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l1o",
+            "_key": "l18",
             "_type": "link",
             "href": "https://deepmind.google/blog/watermarking-ai-generated-text-and-video-with-synthid/",
             "openInNewTab": true
           }
         ],
         "children": [
+          {
+            "_type": "span",
+            "_key": "s17",
+            "marks": [],
+            "text": "The results for text come from Google DeepMind's own description."
+          },
+          { "_type": "span", "_key": "s19", "marks": ["l18"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "s1a",
+            "marks": [],
+            "text": " It also says that SynthID is not a perfect answer to the problem of identifying AI content."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1d",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1c",
+            "marks": [],
+            "text": "What does a detection result really mean?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1g",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1e",
+            "marks": ["strong"],
+            "text": "A mark was found:"
+          },
+          {
+            "_type": "span",
+            "_key": "s1f",
+            "marks": [],
+            "text": " a tool that uses this watermark probably made or changed the content."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1l",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1h",
+            "marks": ["strong"],
+            "text": "No mark was found:"
+          },
+          {
+            "_type": "span",
+            "_key": "s1i",
+            "marks": [],
+            "text": " the detector did not find "
+          },
+          {
+            "_type": "span",
+            "_key": "s1j",
+            "marks": ["em"],
+            "text": "its own"
+          },
+          {
+            "_type": "span",
+            "_key": "s1k",
+            "marks": [],
+            "text": " mark. The content may come from another AI tool, or it may have been changed too much."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1p",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1m",
+            "marks": [],
+            "text": "A watermark cannot tell you whether the content is "
+          },
           {
             "_type": "span",
             "_key": "s1n",
-            "marks": [],
-            "text": "워터마크는 보통의 편집에 어느 정도 견디도록 만들 수 있지만, 견디는 범위에는 차이가 있습니다. 이미지의 크기를 바꾸거나 압축하는 일과 문장을 완전히 새로 쓰는 일은 신호에 미치는 영향이 다릅니다. 텍스트의 경우 일부 단어 수정이나 가벼운 바꿔쓰기는 버틸 수 있어도, 대폭 재작성하거나 다른 언어로 번역하면 검출 신뢰도가 크게 낮아질 수 있다고 Google DeepMind는 밝힙니다."
+            "marks": ["strong"],
+            "text": "true"
           },
-          { "_type": "span", "_key": "s1p", "marks": ["l1o"], "text": "[2]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1u",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l1s",
-            "_type": "link",
-            "href": "https://deepmind.google/blog/watermarking-ai-generated-text-and-video-with-synthid/",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
           {
             "_type": "span",
-            "_key": "s1r",
+            "_key": "s1o",
             "marks": [],
-            "text": "그러므로 검출 결과를 읽을 때는 콘텐츠의 이력을 함께 물어야 합니다. 원본인가, 어느 도구가 만들었는가, 얼마나 편집됐는가, 검사기가 어떤 형식과 어떤 워터마크를 지원하는가가 모두 결과의 의미를 바꿉니다. 워터마크가 악의적인 사용을 직접 막는 장치가 아니라는 점도 중요합니다. Google DeepMind 역시 SynthID를 만능 해결책이 아니라, 더 신뢰할 수 있는 식별 도구를 만드는 한 구성 요소로 설명합니다."
-          },
-          { "_type": "span", "_key": "s1t", "marks": ["l1s"], "text": "[2]" }
+            "text": ", who made it, or who owns it. A real photo can have a false caption, and an AI picture can be honest."
+          }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1w",
+        "_key": "b1r",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1v",
+            "_key": "s1q",
             "marks": [],
-            "text": "워터마크와 C2PA 콘텐츠 자격증명은 다르다"
+            "text": "What is the difference between a watermark and C2PA?"
+          }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t1w",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r1s",
+            "cells": ["| Invisible watermark", "C2PA Content Credentials"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1t",
+            "cells": [
+              "What is it?",
+              "A pattern inside the content",
+              "A signed record about the file"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1u",
+            "cells": [
+              "What does it tell you?",
+              "This mark is present",
+              "Where the file came from and how it was edited"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1v",
+            "cells": [
+              "Main weakness",
+              "Works only with supported tools",
+              "The record can be lost when a file is copied or saved again"
+            ]
           }
         ]
       },
@@ -34381,62 +34387,38 @@
             "_type": "span",
             "_key": "s1x",
             "marks": [],
-            "text": "워터마크와 C2PA Content Credentials는 함께 언급되기 쉽지만, 같은 기술은 아닙니다. C2PA는 미디어의 출처와 이력(provenance)을 인증하는 기술 표준을 만드는 연합입니다."
+            "text": "C2PA is a group that writes technical standards for the source and history of media."
           },
           { "_type": "span", "_key": "s1z", "marks": ["l1y"], "text": "[3]" },
           {
             "_type": "span",
             "_key": "s20",
             "marks": [],
-            "text": " 워터마크가 콘텐츠 안에서 찾는 신호라면, 콘텐츠 자격증명은 출처·편집 이력에 관한 검증 가능한 정보를 전달하려는 체계입니다."
-          }
-        ]
-      },
-      {
-        "_type": "table",
-        "_key": "t26",
-        "rows": [
-          {
-            "_type": "tableRow",
-            "_key": "r22",
-            "cells": ["구분", "AI 워터마크", "C2PA 콘텐츠 자격증명"]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r23",
-            "cells": [
-              "주된 위치",
-              "이미지·소리·텍스트 등 콘텐츠 생성 과정의 신호",
-              "미디어의 출처와 이력을 인증하기 위한 정보 체계"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r24",
-            "cells": [
-              "확인 질문",
-              "특정 워터마크 신호가 남아 있는가?",
-              "어떤 출처·이력 정보가 인증돼 있는가?"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r25",
-            "cells": [
-              "함께 볼 이유",
-              "편집 뒤에도 신호 탐지를 시도할 수 있다",
-              "생성·편집의 맥락을 별도로 확인할 수 있다"
-            ]
+            "text": " The two methods work well together."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b2b",
+        "_key": "b23",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s22",
+            "marks": [],
+            "text": "How can I check a picture?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b28",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l28",
+            "_key": "l26",
             "_type": "link",
             "href": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/",
             "openInNewTab": true
@@ -34445,169 +34427,116 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s27",
-            "marks": [],
-            "text": "최근 사례로, Google은 2026년 12월 SynthID Detector가 업로드한 이미지·영상·오디오에서 SynthID 워터마크와 함께 C2PA 콘텐츠 자격증명을 확인한다고 발표했습니다."
+            "_key": "s24",
+            "marks": ["strong"],
+            "text": "Use a detector that covers several tools."
           },
-          { "_type": "span", "_key": "s29", "marks": ["l28"], "text": "[4]" },
+          {
+            "_type": "span",
+            "_key": "s25",
+            "marks": [],
+            "text": " Since December 10, 2026, Google's SynthID Detector checks pictures, video and sound for both SynthID marks and C2PA records. It covers marks from Google and partners, including OpenAI, NVIDIA and Apple."
+          },
+          { "_type": "span", "_key": "s27", "marks": ["l26"], "text": "[4]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2b",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s29",
+            "marks": ["strong"],
+            "text": "Find the original file."
+          },
           {
             "_type": "span",
             "_key": "s2a",
             "marks": [],
-            "text": " 이것은 두 종류의 단서를 한 화면에서 볼 수 있게 한 예시입니다. 어느 하나만으로 콘텐츠의 모든 맥락이나 진실성을 판결한다는 뜻은 아닙니다."
+            "text": " A screenshot of a copy has lost information."
           }
-        ]
+        ],
+        "listItem": "number",
+        "level": 1
       },
       {
         "_type": "block",
         "_key": "b2d",
-        "style": "h2",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s2c",
-            "marks": [],
-            "text": "결과를 검증하는 다섯 가지 질문"
+            "marks": ["strong"],
+            "text": "Look for the first place it was published."
           }
-        ]
+        ],
+        "listItem": "number",
+        "level": 1
       },
       {
         "_type": "block",
-        "_key": "b2f",
+        "_key": "b2g",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s2e",
-            "marks": [],
-            "text": "워터마크 결과를 인용하거나 판단에 쓰기 전에는 다음을 함께 확인하는 편이 안전합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2h",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2g",
-            "marks": [],
-            "text": "검사기가 어떤 생성 도구와 어떤 형식의 워터마크를 지원하는가?"
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2j",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2i",
-            "marks": [],
-            "text": "결과가 ‘검출됨’, ‘검출되지 않음’, ‘판정 불가’ 중 무엇이며, 신뢰도나 적용 범위가 함께 표시되는가?"
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2l",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2k",
-            "marks": [],
-            "text": "파일이 원본인지, 압축·자르기·번역·재작성 같은 변형을 거쳤는가?"
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2n",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2m",
-            "marks": [],
-            "text": "C2PA 같은 출처 정보와 생성 서비스의 기록처럼 독립된 단서가 있는가?"
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2p",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2o",
-            "marks": [],
-            "text": "워터마크 판정을 내용의 사실성·저작권·작성자 신원 판정과 혼동하지 않았는가?"
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2t",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2q",
-            "marks": [],
-            "text": "AI 워터마크의 핵심은 보이지 않는 글자를 숨기는 데 있지 않습니다. "
-          },
-          {
-            "_type": "span",
-            "_key": "s2r",
             "marks": ["strong"],
-            "text": "생성 단계의 아주 작은 선택에 일관된 규칙을 남기고, 나중에 그 규칙이 누적된 패턴을 찾는 일"
+            "text": "Check the claim itself"
           },
           {
             "_type": "span",
-            "_key": "s2s",
+            "_key": "s2f",
             "marks": [],
-            "text": "입니다. 이 원리를 알면 검출 결과를 과장하지도, 단순한 ‘AI 판별기’로 오해하지도 않게 됩니다. 워터마크는 출처를 살피는 유용한 단서이고, 좋은 검증은 그 단서를 편집 이력·출처 정보·내용 자체의 근거 확인과 함께 읽는 데서 시작합니다."
+            "text": " with another reliable source."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2i",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2h",
+            "marks": [],
+            "text": "Treat the watermark as one clue, not as the final answer."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b2v",
+        "_key": "b2k",
         "style": "h2",
         "markDefs": [],
         "children": [
-          { "_type": "span", "_key": "s2u", "marks": [], "text": "확인한 자료" }
+          {
+            "_type": "span",
+            "_key": "s2j",
+            "marks": [],
+            "text": "Sources checked"
+          }
         ]
       },
       {
         "_type": "block",
-        "_key": "b2y",
+        "_key": "b2o",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l2w",
+            "_key": "l2m",
             "_type": "link",
             "href": "https://deepmind.google/models/synthid/",
             "openInNewTab": true
@@ -34616,9 +34545,73 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s2x",
-            "marks": ["l2w"],
-            "text": "Google DeepMind, “Google SynthID”"
+            "_key": "s2l",
+            "marks": [],
+            "text": "Google DeepMind, "
+          },
+          {
+            "_type": "span",
+            "_key": "s2n",
+            "marks": ["l2m"],
+            "text": "SynthID"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2s",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2q",
+            "_type": "link",
+            "href": "https://deepmind.google/blog/watermarking-ai-generated-text-and-video-with-synthid/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2p",
+            "marks": [],
+            "text": "Google DeepMind, "
+          },
+          {
+            "_type": "span",
+            "_key": "s2r",
+            "marks": ["l2q"],
+            "text": "Watermarking AI-generated text and video with SynthID"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2w",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2u",
+            "_type": "link",
+            "href": "https://spec.c2pa.org/specifications/specifications/2.2/index.html",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2t",
+            "marks": [],
+            "text": "Coalition for Content Provenance and Authenticity, "
+          },
+          {
+            "_type": "span",
+            "_key": "s2v",
+            "marks": ["l2u"],
+            "text": "C2PA specifications"
           }
         ],
         "listItem": "number",
@@ -34630,68 +34623,43 @@
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l2z",
-            "_type": "link",
-            "href": "https://deepmind.google/blog/watermarking-ai-generated-text-and-video-with-synthid/",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s30",
-            "marks": ["l2z"],
-            "text": "Google DeepMind, “Watermarking AI-generated text and video with SynthID”"
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b34",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l32",
-            "_type": "link",
-            "href": "https://spec.c2pa.org/specifications/specifications/2.2/index.html",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s33",
-            "marks": ["l32"],
-            "text": "Coalition for Content Provenance and Authenticity, “C2PA Specifications”"
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b37",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l35",
+            "_key": "l2y",
             "_type": "link",
             "href": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/",
             "openInNewTab": true
           }
         ],
         "children": [
+          { "_type": "span", "_key": "s2x", "marks": [], "text": "Google, " },
           {
             "_type": "span",
-            "_key": "s36",
-            "marks": ["l35"],
-            "text": "Google, “New updates to SynthID Detector”"
+            "_key": "s2z",
+            "marks": ["l2y"],
+            "text": "New updates to SynthID Detector"
+          },
+          {
+            "_type": "span",
+            "_key": "s30",
+            "marks": [],
+            "text": " (December 10, 2026)"
           }
         ],
         "listItem": "number",
         "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b33",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s32",
+            "marks": [],
+            "text": "All sources were checked on December 22, 2026."
+          }
+        ]
       }
     ]
   },
