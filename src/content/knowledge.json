@@ -47579,31 +47579,31 @@
   },
   {
     "_id": "knowledge-how-ai-image-generation-models-work",
-    "title": "AI는 어떻게 그림을 만들까 — 이미지 생성 모델의 원리와 한계",
-    "summary": "이미지 생성 모델은 학습한 시각적 패턴과 입력 조건을 바탕으로, 무작위 상태에서 그럴듯한 이미지를 찾아가는 시스템입니다. 확산 모델의 기본 흐름, 프롬프트와 편집의 역할, 사실성·일관성·출처 확인의 한계를 살펴봅니다.",
+    "title": "How does AI make a picture — and can you trust it?",
+    "summary": "An AI image starts as random dots and becomes a picture step by step, guided by your words. See how it works, why text and left or right go wrong, and how to check an image before you use it.",
     "slug": "how-ai-image-generation-models-work",
     "publishedAt": "2026-12-09T23:44:01.187Z",
-    "updatedAt": "2026-12-09T23:44:01Z",
+    "updatedAt": "2026-12-22T00:00:00Z",
     "category": "How AI Works",
     "categorySlug": "how-ai-works",
     "layer": "topics",
     "tags": ["generation"],
     "keywords": [
-      "이미지 생성 AI",
-      "확산 모델",
-      "텍스트-이미지",
-      "프롬프트",
-      "이미지 편집",
-      "생성형 AI",
-      "콘텐츠 검증"
+      "AI image generation",
+      "how AI images work",
+      "diffusion model",
+      "text to image",
+      "AI image mistakes",
+      "AI image editing",
+      "check AI images"
     ],
     "thumbnail": {
       "_type": "image",
-      "alt": "어두운 남색 서재의 오른쪽 책상 위에 황동 조명, 프리즘, 추상 이미지가 담긴 필름과 반투명 카드가 놓인 장면",
-      "caption": "이미지 생성은 빈 캔버스에 무언가를 붙이는 일이 아니라, 학습한 시각적 패턴에서 조건에 맞는 결과를 찾아가는 과정입니다. · DECHIVE",
+      "alt": "Glass cards, strips of colourful film and a prism lie under a green lamp on a desk in a dark navy study",
+      "caption": "The AI does not search for a picture. It builds one. · DECHIVE",
       "asset": {
-        "_id": "bbcb364c8c2b7b6b40d967af3d0eeabed5f2b509-1672x941",
-        "url": "/media/bbcb364c8c2b7b6b40d967af3d0eeabed5f2b509-1672x941",
+        "_id": "948d948e70a3da709f507d921ffe78603be6844f-1672x941",
+        "url": "/media/948d948e70a3da709f507d921ffe78603be6844f-1672x941",
         "metadata": {
           "dimensions": {
             "width": 1672,
@@ -47613,7 +47613,7 @@
         }
       }
     },
-    "bodyText": "AI가 그림을 만든다고 할 때, 모델이 머릿속에 있는 장면을 꺼내 그리는 것은 아닙니다. 많은 이미지 생성 시스템은 대량의 이미지와 그에 딸린 설명에서 시각적 패턴을 학습하고, 사용자가 준 조건에 맞는 새 픽셀 배치를 확률적으로 찾아갑니다. 결과가 사진처럼 보여도 그것은 카메라가 기록한 사실이라는 뜻이 아닙니다.\n\n제품마다 내부 구조는 다릅니다. 이 글은 오늘 널리 쓰이는 방식 가운데, 확산(diffusion) 계열을 중심으로 원리를 설명합니다. 확산 모델은 고품질 이미지 합성을 위해 제안된 생성 모델 계열이며, 텍스트 조건을 이미지 생성에 연결하는 대표적 구조에는 교차 주의(cross-attention)가 쓰입니다.[1][2] 따라서 아래 흐름은 모든 제품의 설계도를 단정하는 설명이 아니라, 이미지 생성의 핵심 질문을 이해하기 위한 공통 지도입니다.\n\n먼저 구분할 것: 검색, 합성, 편집\n\n검색은 이미 존재하는 사진이나 그림을 찾아 보여 주는 일입니다. 반면 생성은 학습된 모델의 매개변수와 무작위성, 입력 조건을 이용해 새 이미지 후보를 계산하는 일입니다. 모델이 학습 자료를 ‘파일 폴더’처럼 보관했다가 검색하는 것은 아닙니다. 그렇다고 결과가 자동으로 독창적이거나 저작권 문제가 없다는 뜻도 아닙니다. 학습 자료, 모델 정책, 출력의 유사성은 따로 검토해야 할 문제입니다.\n\n편집은 이 둘의 중간처럼 보이지만, 내부적으로는 생성과 가깝습니다. 원본 이미지, 마스크, 선택 영역, 텍스트 지시를 조건으로 주고 바꿀 부분에 맞는 새 픽셀을 다시 추정합니다. 그래서 “배경만 바꿔 달라”는 요청에서도 조명, 그림자, 경계가 함께 달라질 수 있습니다. 최근 Google Search의 이미지 기능 발표도 텍스트 요청으로 생성하고, 이미지를 올려 편집할 수 있는 사용 흐름을 예로 듭니다.[3]\n\n학습할 때: 노이즈를 되돌리는 규칙을 익힌다\n\n대표적인 확산 모델은 학습 이미지에 조금씩 잡음을 섞어 원래 모습이 흐려지는 과정을 만들고, 각 단계에서 그 잡음을 얼마나 제거해야 하는지 맞히도록 훈련합니다. 여기서 모델이 배우는 것은 “이 픽셀 자리에 정답 색 하나”가 아니라, 흐트러진 상태와 주변 맥락에서 그럴듯한 다음 상태가 무엇인지에 대한 수많은 조정 규칙입니다.[1]\n\n텍스트-이미지 모델에서는 이미지와 설명의 관계도 조건으로 학습합니다. ‘노란 우산’, ‘비 오는 거리’, ‘위에서 본 구도’처럼 단어와 표현이 이미지 안의 대상·관계·스타일과 함께 나타나는 경향을 연결합니다. 잠재 확산(latent diffusion) 방식은 모든 픽셀을 그대로 다루는 대신, 이미지를 압축한 표현 공간에서 확산을 수행해 계산량을 줄이고, 텍스트 표현을 교차 주의로 연결하는 방식을 제시했습니다.[2]\n\n여기서 자주 생기는 오해가 있습니다. 모델은 문장을 사람처럼 이해해 세계의 참을 판정한 뒤 그림을 그리는 것이 아닙니다. 학습에서 자주 함께 나타난 시각적 단서와 언어 단서를 이용해, 조건에 잘 맞아 보이는 결과의 확률을 높입니다. 그러므로 아주 자연스러운 장면과 틀린 표지판, 불가능한 구조, 부정확한 지식이 한 장 안에 공존할 수 있습니다.\n\n그림이 나올 때: 노이즈에서 조건부 결과로\n\n생성은 보통 무작위 노이즈에서 시작합니다. 모델은 프롬프트를 조건으로 참고하며, 한 번에 완성본을 찍어 내기보다 여러 단계에 걸쳐 노이즈를 줄입니다. 각 단계는 앞 단계의 후보를 조금 고치므로, 시작 난수나 설정이 달라지면 같은 문장에서도 다른 결과가 나올 수 있습니다. 이 무작위성은 오류가 아니라 여러 가능한 결과를 탐색하는 생성 과정의 일부입니다.\n\n프롬프트는 결과를 보장하는 계약서가 아니라, 이 탐색을 특정 방향으로 기울이는 조건입니다. 짧은 요청은 모델이 학습한 전형적인 장면으로 빈칸을 많이 채우게 합니다. 대상 수, 관계, 시점, 재질, 바꾸지 말아야 할 요소처럼 중요한 조건을 분명히 하면 의도를 전달하기 쉬워지지만, 복잡한 조건들이 모두 정확히 지켜진다는 보장은 없습니다.\n\n도식의 ‘학습’과 ‘생성’을 분리해 보는 것이 중요합니다. 학습은 오랜 시간 데이터에서 패턴을 조정하는 단계이고, 생성은 이미 조정된 모델에 프롬프트나 원본 이미지를 넣어 결과를 샘플링하는 단계입니다. 사용자가 프롬프트를 바꾼다고 학습 데이터 자체가 즉시 바뀌는 것은 아닙니다.\n\n잠재 공간은 비밀 이미지 보관함이 아니다\n\n‘잠재 공간’은 모델이 이미지를 계산하기 편한 수치 표현 공간을 가리키는 말입니다. 이를 방 안에 숨은 사진들의 서랍이라고 이해하면 오해하기 쉽습니다. 잠재 표현은 이미지의 모든 의미를 사람이 읽을 수 있는 목록으로 저장한 것이 아니라, 모델이 압축·복원과 생성을 위해 쓰는 숫자 구조입니다. 어떤 제품이 잠재 확산을 쓰는지, 다른 구조를 쓰는지는 공개된 기술 문서가 있어야 알 수 있습니다.\n\n잘 그려도 틀릴 수 있는 이유\n\n이미지 생성 모델은 대체로 ‘그럴듯함’을 잘 최적화합니다. 그러나 그럴듯함과 사실성, 정확성, 공정성은 같은 기준이 아닙니다. Google의 현재 이미지 모델 카드도 환각, 작은 글자와 긴 문단의 품질, 인물 일관성, 지시 일부 누락, 좌우 같은 공간 위치의 혼동, 세계 지식·3D 추론·사실성의 한계를 알려 둡니다.[4]\n\n‘손가락을 세어 보면 된다’처럼 한 가지 시각적 오류만 찾는 방법도 충분하지 않습니다. 모델은 빠르게 개선되고, 실제 사진도 압축·보정·합성될 수 있습니다. 반대로 오류가 없다고 진짜 사진이라는 결론도 낼 수 없습니다. 검증은 이미지 자체의 이상 징후, 파일의 출처 정보, 게시 경로, 독립적인 사실 확인을 함께 보는 일입니다.\n\n출처 표시는 무엇을 알려 주나\n\n일부 서비스는 생성·편집 사실을 확인할 수 있도록 워터마크나 콘텐츠 자격 증명을 넣습니다. Google은 SynthID가 AI 생성 이미지에 사람이 알아차리기 어려운 디지털 워터마크를 넣고, 그 기술로 검출할 수 있다고 설명합니다.[5] Nano Banana 3의 모델 카드는 SynthID와 C2PA 콘텐츠 자격 증명이 생성·편집된 AI 콘텐츠와 이미지의 출처·편집 이력을 확인하는 데 쓰인다고 안내합니다.[4]\n\n다만 이것은 ‘사진 속 사건이 참’이라는 증명서와는 다릅니다. 워터마크나 자격 증명은 알 수 있는 제작 경로에 대한 신호입니다. 검출되지 않았다고 사람이 촬영한 사진이라고 결론 내릴 수도 없고, 검출됐다고 이미지 속 주장까지 자동으로 거짓이 되는 것도 아닙니다. 중요한 이미지일수록 원 기록과 독립 자료를 확인해야 합니다.\n\n사용할 때의 실용적인 기준\n\n이미지 생성은 아이디어를 빠르게 시각화하고, 초안 구도를 비교하고, 단순한 편집의 출발점을 만드는 데 유용합니다. 하지만 로고의 작은 문구, 의료·법률·재난 현장 같은 고위험 정보, 실제 인물의 신원과 발언, 제품 사양처럼 틀리면 피해가 큰 내용은 별도의 검수 없이는 결과에 맡기면 안 됩니다.\n\n다음 세 가지를 습관으로 두면 좋습니다.\n\n결과를 사실의 증거가 아니라 검토할 초안으로 취급합니다.\n\n정확해야 하는 텍스트, 수치, 로고, 인물의 핵심 특징은 원자료와 대조합니다.\n\n공개·업무 사용 전에는 서비스 약관, 사용 권한, 출처 표시 요구를 확인하고 필요한 경우 생성 사실을 밝힙니다.\n\n이미지 생성 모델의 핵심은 ‘문장을 이해해 현실을 복제하는 마법’이 아니라, 학습한 시각 패턴을 조건에 맞춰 샘플링하는 계산입니다. 이 차이를 알면 프롬프트를 더 잘 쓰는 데서 그치지 않고, 결과를 어디까지 믿고 무엇을 다시 확인해야 하는지도 판단할 수 있습니다.\n\n확인한 자료\n\nDenoising Diffusion Probabilistic Models\n\nHigh-Resolution Image Synthesis with Latent Diffusion Models\n\nCreate and edit images in Search with Nano Banana 3\n\nNano Banana 3 Model Card\n\nGoogle SynthID 확인할 질문 모델 결과만으로 부족한 이유 확인 방법 이 장면이 실제 사건인가? 자연스러운 장면도 합성될 수 있음 원 출처, 촬영 맥락, 독립 보도를 확인 글자·숫자가 정확한가? 작은 글자와 긴 문장은 왜곡될 수 있음 원문과 한 글자씩 대조 사람·상품이 같은 대상인가? 인물과 제품의 일관성이 완벽하지 않음 기준 이미지와 특징을 나란히 비교 수정이 요청한 부분에만 머물렀나? 편집은 주변 픽셀도 다시 계산할 수 있음 수정 전후를 겹쳐 보고 중요한 부분 재검토 AI로 만들어졌는가? 눈으로만 제작 경로를 단정하기 어려움 콘텐츠 자격 증명과 서비스의 검증 도구 확인",
+    "bodyText": "An AI image generator makes a new picture from your words. It learned from many images how things usually look, and it builds a picture that fits your request.\n\nIt does not take a photo, and it does not look up a ready picture. So a result that looks real is not proof that something happened.\n\nHow does it work?\n\nMany tools use a method called diffusion.[1]\n\nWhile it learns: noise is added to real images, and the AI practises taking it away. It also sees descriptions, so it learns which words go with which shapes.\n\nWhen you use it: the AI starts with pure noise. It removes the noise step by step, and your words show the direction.\n\nThe start is random. That is why the same words give a new picture each time.\n\nDoes the AI store the pictures it learned from?\n\nNot like photos in a folder. After learning, the model is a very large set of numbers.\n\nBut this does not make every result original or free of legal problems. A picture can still come out very close to an existing work. If you want to sell it or print it on a product, check this first.\n\nWhy do AI pictures have strange mistakes?\n\nThe AI aims for what looks likely. It does not check what is true. Google lists these weak points for its own model, Nano Banana 3 (December 2026):[2]\n\nsmall text and long paragraphs\n\nthe same person, who may look a little different in a new picture\n\nleft and right\n\nrequests with several parts, where one part is forgotten\n\nWhat happens when I edit a photo with AI?\n\nThe AI makes new pixels for the part that you want to change. Other parts can change too: a shadow, an edge, even a face.\n\nSo put the old and the new picture side by side. This matters most for faces, products and documents.\n\nHow do I write a better request?\n\nSay what, where, from which side and what must stay the same. If it goes wrong, change one thing at a time.\n\nHow do I check a picture before I use it?\n\nRead every letter and number in it.\n\nCount what you can count: people, fingers, windows.\n\nCompare a person or product with a real photo.\n\nRead the rules of the tool, for example about selling the picture.\n\nSay that it is AI if people could think it is a real photo.\n\nHow can I tell if a picture was made by AI?\n\nLooking is not enough. Good AI pictures have no clear mistakes, and real photos can look strange.\n\nSome companies add hidden signs. Google puts an invisible mark, SynthID, into its AI images. Some files also carry a note about their origin, called Content Credentials.\n\nYou find a sign: AI was probably used.\n\nYou find no sign: you know nothing new.\n\nFor important pictures, ask who published it first, and look for a second source.\n\nThe same method can also make moving pictures.\n\nSources checked\n\nHo and others, Denoising Diffusion Probabilistic Models (2020)\n\nGoogle DeepMind, Nano Banana 3 model card (December 2026)\n\nRombach and others, High-Resolution Image Synthesis with Latent Diffusion Models (2021)\n\nGoogle DeepMind, SynthID\n\nAll sources were checked on December 22, 2026. Weak Better \"a dog\" \"a small brown dog on a red sofa, seen from the front\" \"make it nicer\" \"make the background light grey, change nothing else\" \"a poster\" \"a poster with only these words: OPEN SUNDAY\"",
     "body": [
       {
         "_type": "block",
@@ -47621,144 +47621,63 @@
         "style": "normal",
         "markDefs": [],
         "children": [
-          {
-            "_type": "span",
-            "_key": "s0",
-            "marks": [],
-            "text": "AI가 그림을 만든다고 할 때, 모델이 머릿속에 있는 장면을 꺼내 그리는 것은 아닙니다. "
-          },
+          { "_type": "span", "_key": "s0", "marks": [], "text": "An " },
           {
             "_type": "span",
             "_key": "s1",
             "marks": ["strong"],
-            "text": "많은 이미지 생성 시스템은 대량의 이미지와 그에 딸린 설명에서 시각적 패턴을 학습하고, 사용자가 준 조건에 맞는 새 픽셀 배치를 확률적으로 찾아갑니다."
+            "text": "AI image generator"
           },
           {
             "_type": "span",
             "_key": "s2",
             "marks": [],
-            "text": " 결과가 사진처럼 보여도 그것은 카메라가 기록한 사실이라는 뜻이 아닙니다."
+            "text": " makes a new picture from your words. It learned from many images how things usually look, and it builds a picture that fits your request."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "ba",
+        "_key": "b7",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l5",
-            "_type": "link",
-            "href": "https://arxiv.org/abs/2006.11239",
-            "openInNewTab": true
-          },
-          {
-            "_key": "l7",
-            "_type": "link",
-            "href": "https://arxiv.org/abs/2112.10752",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s4",
             "marks": [],
-            "text": "제품마다 내부 구조는 다릅니다. 이 글은 오늘 널리 쓰이는 방식 가운데, 확산(diffusion) 계열을 중심으로 원리를 설명합니다. 확산 모델은 고품질 이미지 합성을 위해 제안된 생성 모델 계열이며, 텍스트 조건을 이미지 생성에 연결하는 대표적 구조에는 교차 주의(cross-attention)가 쓰입니다."
-          },
-          { "_type": "span", "_key": "s6", "marks": ["l5"], "text": "[1]" },
-          { "_type": "span", "_key": "s8", "marks": ["l7"], "text": "[2]" },
-          {
-            "_type": "span",
-            "_key": "s9",
-            "marks": [],
-            "text": " 따라서 아래 흐름은 모든 제품의 설계도를 단정하는 설명이 아니라, 이미지 생성의 핵심 질문을 이해하기 위한 공통 지도입니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bc",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sb",
-            "marks": [],
-            "text": "먼저 구분할 것: 검색, 합성, 편집"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bg",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sd",
-            "marks": [],
-            "text": "검색은 이미 존재하는 사진이나 그림을 찾아 보여 주는 일입니다. 반면 생성은 학습된 모델의 매개변수와 무작위성, 입력 조건을 이용해 "
+            "text": "It does not take a photo, and it does not look up a ready picture. So a result that looks real is "
           },
           {
             "_type": "span",
-            "_key": "se",
+            "_key": "s5",
             "marks": ["strong"],
-            "text": "새 이미지 후보를 계산"
+            "text": "not proof that something happened"
           },
-          {
-            "_type": "span",
-            "_key": "sf",
-            "marks": [],
-            "text": "하는 일입니다. 모델이 학습 자료를 ‘파일 폴더’처럼 보관했다가 검색하는 것은 아닙니다. 그렇다고 결과가 자동으로 독창적이거나 저작권 문제가 없다는 뜻도 아닙니다. 학습 자료, 모델 정책, 출력의 유사성은 따로 검토해야 할 문제입니다."
-          }
+          { "_type": "span", "_key": "s6", "marks": [], "text": "." }
         ]
       },
       {
         "_type": "block",
-        "_key": "bk",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "li",
-            "_type": "link",
-            "href": "https://blog.google/products-and-platforms/products/search/nano-banana-3-search/",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sh",
-            "marks": [],
-            "text": "편집은 이 둘의 중간처럼 보이지만, 내부적으로는 생성과 가깝습니다. 원본 이미지, 마스크, 선택 영역, 텍스트 지시를 조건으로 주고 바꿀 부분에 맞는 새 픽셀을 다시 추정합니다. 그래서 “배경만 바꿔 달라”는 요청에서도 조명, 그림자, 경계가 함께 달라질 수 있습니다. 최근 Google Search의 이미지 기능 발표도 텍스트 요청으로 생성하고, 이미지를 올려 편집할 수 있는 사용 흐름을 예로 듭니다."
-          },
-          { "_type": "span", "_key": "sj", "marks": ["li"], "text": "[3]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bm",
+        "_key": "b9",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "sl",
+            "_key": "s8",
             "marks": [],
-            "text": "학습할 때: 노이즈를 되돌리는 규칙을 익힌다"
+            "text": "How does it work?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "bs",
+        "_key": "bf",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "lq",
+            "_key": "ld",
             "_type": "link",
             "href": "https://arxiv.org/abs/2006.11239",
             "openInNewTab": true
@@ -47767,111 +47686,28 @@
         "children": [
           {
             "_type": "span",
-            "_key": "sn",
+            "_key": "sa",
             "marks": [],
-            "text": "대표적인 확산 모델은 학습 이미지에 조금씩 잡음을 섞어 원래 모습이 흐려지는 과정을 만들고, 각 단계에서 그 잡음을 얼마나 제거해야 하는지 맞히도록 훈련합니다. 여기서 모델이 배우는 것은 “이 픽셀 자리에 정답 색 하나”가 아니라, 흐트러진 상태와 주변 맥락에서 "
+            "text": "Many tools use a method called "
           },
           {
             "_type": "span",
-            "_key": "so",
-            "marks": ["strong"],
-            "text": "그럴듯한 다음 상태가 무엇인지"
+            "_key": "sb",
+            "marks": ["em"],
+            "text": "diffusion"
           },
-          {
-            "_type": "span",
-            "_key": "sp",
-            "marks": [],
-            "text": "에 대한 수많은 조정 규칙입니다."
-          },
-          { "_type": "span", "_key": "sr", "marks": ["lq"], "text": "[1]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bw",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "lu",
-            "_type": "link",
-            "href": "https://arxiv.org/abs/2112.10752",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "st",
-            "marks": [],
-            "text": "텍스트-이미지 모델에서는 이미지와 설명의 관계도 조건으로 학습합니다. ‘노란 우산’, ‘비 오는 거리’, ‘위에서 본 구도’처럼 단어와 표현이 이미지 안의 대상·관계·스타일과 함께 나타나는 경향을 연결합니다. 잠재 확산(latent diffusion) 방식은 모든 픽셀을 그대로 다루는 대신, 이미지를 압축한 표현 공간에서 확산을 수행해 계산량을 줄이고, 텍스트 표현을 교차 주의로 연결하는 방식을 제시했습니다."
-          },
-          { "_type": "span", "_key": "sv", "marks": ["lu"], "text": "[2]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "by",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sx",
-            "marks": [],
-            "text": "여기서 자주 생기는 오해가 있습니다. 모델은 문장을 사람처럼 이해해 세계의 참을 판정한 뒤 그림을 그리는 것이 아닙니다. 학습에서 자주 함께 나타난 시각적 단서와 언어 단서를 이용해, 조건에 잘 맞아 보이는 결과의 확률을 높입니다. 그러므로 아주 자연스러운 장면과 틀린 표지판, 불가능한 구조, 부정확한 지식이 한 장 안에 공존할 수 있습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b10",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sz",
-            "marks": [],
-            "text": "그림이 나올 때: 노이즈에서 조건부 결과로"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b12",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s11",
-            "marks": [],
-            "text": "생성은 보통 무작위 노이즈에서 시작합니다. 모델은 프롬프트를 조건으로 참고하며, 한 번에 완성본을 찍어 내기보다 여러 단계에 걸쳐 노이즈를 줄입니다. 각 단계는 앞 단계의 후보를 조금 고치므로, 시작 난수나 설정이 달라지면 같은 문장에서도 다른 결과가 나올 수 있습니다. 이 무작위성은 오류가 아니라 여러 가능한 결과를 탐색하는 생성 과정의 일부입니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b14",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s13",
-            "marks": [],
-            "text": "프롬프트는 결과를 보장하는 계약서가 아니라, 이 탐색을 특정 방향으로 기울이는 조건입니다. 짧은 요청은 모델이 학습한 전형적인 장면으로 빈칸을 많이 채우게 합니다. 대상 수, 관계, 시점, 재질, 바꾸지 말아야 할 요소처럼 중요한 조건을 분명히 하면 의도를 전달하기 쉬워지지만, 복잡한 조건들이 모두 정확히 지켜진다는 보장은 없습니다."
-          }
+          { "_type": "span", "_key": "sc", "marks": [], "text": "." },
+          { "_type": "span", "_key": "se", "marks": ["ld"], "text": "[1]" }
         ]
       },
       {
         "_type": "bodyImage",
-        "_key": "i15",
-        "alt": "이미지와 설명으로 패턴을 학습한 뒤, 프롬프트 조건을 보며 노이즈를 반복적으로 정리해 생성 이미지를 만드는 흐름도",
-        "caption": "생성 단계는 프롬프트를 그대로 그림으로 번역하는 한 번의 명령이 아니라, 조건을 참고해 후보를 반복적으로 정리하는 과정으로 볼 수 있습니다. · DECHIVE",
+        "_key": "ig",
+        "alt": "Diagram: a square of random dots becomes a yellow umbrella in the rain in four steps",
+        "caption": "A simplified picture. Real models take many small steps. · DECHIVE",
         "asset": {
-          "_id": "584cdcb02f7e5b426fc234c68dfedffe12ecf2a5-1672x941",
-          "url": "/media/584cdcb02f7e5b426fc234c68dfedffe12ecf2a5-1672x941",
+          "_id": "3e242182fa8c7b23dd0dc31730a4bc79ed68fc70-1672x941",
+          "url": "/media/3e242182fa8c7b23dd0dc31730a4bc79ed68fc70-1672x941",
           "metadata": {
             "dimensions": {
               "width": 1672,
@@ -47883,67 +47719,121 @@
       },
       {
         "_type": "block",
-        "_key": "b17",
+        "_key": "bj",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s16",
-            "marks": [],
-            "text": "도식의 ‘학습’과 ‘생성’을 분리해 보는 것이 중요합니다. 학습은 오랜 시간 데이터에서 패턴을 조정하는 단계이고, 생성은 이미 조정된 모델에 프롬프트나 원본 이미지를 넣어 결과를 샘플링하는 단계입니다. 사용자가 프롬프트를 바꾼다고 학습 데이터 자체가 즉시 바뀌는 것은 아닙니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b19",
-        "style": "h3",
-        "markDefs": [],
-        "children": [
+            "_key": "sh",
+            "marks": ["strong"],
+            "text": "While it learns:"
+          },
           {
             "_type": "span",
-            "_key": "s18",
+            "_key": "si",
             "marks": [],
-            "text": "잠재 공간은 비밀 이미지 보관함이 아니다"
+            "text": " noise is added to real images, and the AI practises taking it away. It also sees descriptions, so it learns which words go with which shapes."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1b",
+        "_key": "bm",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1a",
+            "_key": "sk",
+            "marks": ["strong"],
+            "text": "When you use it:"
+          },
+          {
+            "_type": "span",
+            "_key": "sl",
             "marks": [],
-            "text": "‘잠재 공간’은 모델이 이미지를 계산하기 편한 수치 표현 공간을 가리키는 말입니다. 이를 방 안에 숨은 사진들의 서랍이라고 이해하면 오해하기 쉽습니다. 잠재 표현은 이미지의 모든 의미를 사람이 읽을 수 있는 목록으로 저장한 것이 아니라, 모델이 압축·복원과 생성을 위해 쓰는 숫자 구조입니다. 어떤 제품이 잠재 확산을 쓰는지, 다른 구조를 쓰는지는 공개된 기술 문서가 있어야 알 수 있습니다."
+            "text": " the AI starts with pure noise. It removes the noise step by step, and your words show the direction."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1d",
+        "_key": "bo",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sn",
+            "marks": [],
+            "text": "The start is random. That is why the same words give a new picture each time."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bq",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1c",
+            "_key": "sp",
             "marks": [],
-            "text": "잘 그려도 틀릴 수 있는 이유"
+            "text": "Does the AI store the pictures it learned from?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1h",
+        "_key": "bs",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sr",
+            "marks": [],
+            "text": "Not like photos in a folder. After learning, the model is a very large set of numbers."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bu",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "st",
+            "marks": [],
+            "text": "But this does not make every result original or free of legal problems. A picture can still come out very close to an existing work. If you want to sell it or print it on a product, check this first."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bw",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sv",
+            "marks": [],
+            "text": "Why do AI pictures have strange mistakes?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b14",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l1f",
+            "_key": "l12",
             "_type": "link",
             "href": "https://deepmind.google/models/model-cards/nano-banana-3/",
             "openInNewTab": true
@@ -47952,185 +47842,272 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s1e",
+            "_key": "sx",
             "marks": [],
-            "text": "이미지 생성 모델은 대체로 ‘그럴듯함’을 잘 최적화합니다. 그러나 그럴듯함과 사실성, 정확성, 공정성은 같은 기준이 아닙니다. Google의 현재 이미지 모델 카드도 환각, 작은 글자와 긴 문단의 품질, 인물 일관성, 지시 일부 누락, 좌우 같은 공간 위치의 혼동, 세계 지식·3D 추론·사실성의 한계를 알려 둡니다."
+            "text": "The AI aims for what "
           },
-          { "_type": "span", "_key": "s1g", "marks": ["l1f"], "text": "[4]" }
+          {
+            "_type": "span",
+            "_key": "sy",
+            "marks": ["strong"],
+            "text": "looks likely"
+          },
+          {
+            "_type": "span",
+            "_key": "sz",
+            "marks": [],
+            "text": ". It does not check what is "
+          },
+          {
+            "_type": "span",
+            "_key": "s10",
+            "marks": ["strong"],
+            "text": "true"
+          },
+          {
+            "_type": "span",
+            "_key": "s11",
+            "marks": [],
+            "text": ". Google lists these weak points for its own model, Nano Banana 3 (December 2026):"
+          },
+          { "_type": "span", "_key": "s13", "marks": ["l12"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b16",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s15",
+            "marks": [],
+            "text": "small text and long paragraphs"
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b18",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s17",
+            "marks": [],
+            "text": "the same person, who may look a little different in a new picture"
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1a",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s19",
+            "marks": [],
+            "text": "left and right"
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1c",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1b",
+            "marks": [],
+            "text": "requests with several parts, where one part is forgotten"
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1e",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1d",
+            "marks": [],
+            "text": "What happens when I edit a photo with AI?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1i",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1f",
+            "marks": [],
+            "text": "The AI makes "
+          },
+          {
+            "_type": "span",
+            "_key": "s1g",
+            "marks": ["strong"],
+            "text": "new pixels"
+          },
+          {
+            "_type": "span",
+            "_key": "s1h",
+            "marks": [],
+            "text": " for the part that you want to change. Other parts can change too: a shadow, an edge, even a face."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1k",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1j",
+            "marks": [],
+            "text": "So put the old and the new picture side by side. This matters most for faces, products and documents."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1m",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1l",
+            "marks": [],
+            "text": "How do I write a better request?"
+          }
         ]
       },
       {
         "_type": "table",
-        "_key": "t1o",
+        "_key": "t1r",
         "rows": [
+          { "_type": "tableRow", "_key": "r1n", "cells": ["Weak", "Better"] },
           {
             "_type": "tableRow",
-            "_key": "r1i",
-            "cells": ["확인할 질문", "모델 결과만으로 부족한 이유", "확인 방법"]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r1j",
+            "_key": "r1o",
             "cells": [
-              "이 장면이 실제 사건인가?",
-              "자연스러운 장면도 합성될 수 있음",
-              "원 출처, 촬영 맥락, 독립 보도를 확인"
+              "\"a dog\"",
+              "\"a small brown dog on a red sofa, seen from the front\""
             ]
           },
           {
             "_type": "tableRow",
-            "_key": "r1k",
+            "_key": "r1p",
             "cells": [
-              "글자·숫자가 정확한가?",
-              "작은 글자와 긴 문장은 왜곡될 수 있음",
-              "원문과 한 글자씩 대조"
+              "\"make it nicer\"",
+              "\"make the background light grey, change nothing else\""
             ]
           },
           {
             "_type": "tableRow",
-            "_key": "r1l",
+            "_key": "r1q",
             "cells": [
-              "사람·상품이 같은 대상인가?",
-              "인물과 제품의 일관성이 완벽하지 않음",
-              "기준 이미지와 특징을 나란히 비교"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r1m",
-            "cells": [
-              "수정이 요청한 부분에만 머물렀나?",
-              "편집은 주변 픽셀도 다시 계산할 수 있음",
-              "수정 전후를 겹쳐 보고 중요한 부분 재검토"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r1n",
-            "cells": [
-              "AI로 만들어졌는가?",
-              "눈으로만 제작 경로를 단정하기 어려움",
-              "콘텐츠 자격 증명과 서비스의 검증 도구 확인"
+              "\"a poster\"",
+              "\"a poster with only these words: OPEN SUNDAY\""
             ]
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1q",
+        "_key": "b21",
         "style": "normal",
         "markDefs": [],
         "children": [
-          {
-            "_type": "span",
-            "_key": "s1p",
-            "marks": [],
-            "text": "‘손가락을 세어 보면 된다’처럼 한 가지 시각적 오류만 찾는 방법도 충분하지 않습니다. 모델은 빠르게 개선되고, 실제 사진도 압축·보정·합성될 수 있습니다. 반대로 오류가 없다고 진짜 사진이라는 결론도 낼 수 없습니다. 검증은 이미지 자체의 이상 징후, 파일의 출처 정보, 게시 경로, 독립적인 사실 확인을 함께 보는 일입니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1s",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1r",
-            "marks": [],
-            "text": "출처 표시는 무엇을 알려 주나"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1z",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l1u",
-            "_type": "link",
-            "href": "https://deepmind.google/models/synthid/",
-            "openInNewTab": true
-          },
-          {
-            "_key": "l1x",
-            "_type": "link",
-            "href": "https://deepmind.google/models/model-cards/nano-banana-3/",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
+          { "_type": "span", "_key": "s1s", "marks": [], "text": "Say " },
           {
             "_type": "span",
             "_key": "s1t",
-            "marks": [],
-            "text": "일부 서비스는 생성·편집 사실을 확인할 수 있도록 워터마크나 콘텐츠 자격 증명을 넣습니다. Google은 SynthID가 AI 생성 이미지에 사람이 알아차리기 어려운 디지털 워터마크를 넣고, 그 기술로 검출할 수 있다고 설명합니다."
+            "marks": ["strong"],
+            "text": "what"
           },
-          { "_type": "span", "_key": "s1v", "marks": ["l1u"], "text": "[5]" },
+          { "_type": "span", "_key": "s1u", "marks": [], "text": ", " },
           {
             "_type": "span",
-            "_key": "s1w",
-            "marks": [],
-            "text": " Nano Banana 3의 모델 카드는 SynthID와 C2PA 콘텐츠 자격 증명이 생성·편집된 AI 콘텐츠와 이미지의 출처·편집 이력을 확인하는 데 쓰인다고 안내합니다."
+            "_key": "s1v",
+            "marks": ["strong"],
+            "text": "where"
           },
-          { "_type": "span", "_key": "s1y", "marks": ["l1x"], "text": "[4]" }
+          { "_type": "span", "_key": "s1w", "marks": [], "text": ", " },
+          {
+            "_type": "span",
+            "_key": "s1x",
+            "marks": ["strong"],
+            "text": "from which side"
+          },
+          { "_type": "span", "_key": "s1y", "marks": [], "text": " and " },
+          {
+            "_type": "span",
+            "_key": "s1z",
+            "marks": ["strong"],
+            "text": "what must stay the same"
+          },
+          {
+            "_type": "span",
+            "_key": "s20",
+            "marks": [],
+            "text": ". If it goes wrong, change one thing at a time."
+          }
         ]
       },
       {
         "_type": "block",
         "_key": "b23",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s20",
-            "marks": [],
-            "text": "다만 이것은 ‘사진 속 사건이 참’이라는 증명서와는 다릅니다. 워터마크나 자격 증명은 "
-          },
-          {
-            "_type": "span",
-            "_key": "s21",
-            "marks": ["strong"],
-            "text": "알 수 있는 제작 경로"
-          },
-          {
-            "_type": "span",
-            "_key": "s22",
-            "marks": [],
-            "text": "에 대한 신호입니다. 검출되지 않았다고 사람이 촬영한 사진이라고 결론 내릴 수도 없고, 검출됐다고 이미지 속 주장까지 자동으로 거짓이 되는 것도 아닙니다. 중요한 이미지일수록 원 기록과 독립 자료를 확인해야 합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b25",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s24",
+            "_key": "s22",
             "marks": [],
-            "text": "사용할 때의 실용적인 기준"
+            "text": "How do I check a picture before I use it?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b27",
+        "_key": "b26",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s26",
-            "marks": [],
-            "text": "이미지 생성은 아이디어를 빠르게 시각화하고, 초안 구도를 비교하고, 단순한 편집의 출발점을 만드는 데 유용합니다. 하지만 로고의 작은 문구, 의료·법률·재난 현장 같은 고위험 정보, 실제 인물의 신원과 발언, 제품 사양처럼 틀리면 피해가 큰 내용은 별도의 검수 없이는 결과에 맡기면 안 됩니다."
-          }
-        ]
+            "_key": "s24",
+            "marks": ["strong"],
+            "text": "Read every letter and number"
+          },
+          { "_type": "span", "_key": "s25", "marks": [], "text": " in it." }
+        ],
+        "listItem": "number",
+        "level": 1
       },
       {
         "_type": "block",
@@ -48140,23 +48117,15 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s28",
-            "marks": [],
-            "text": "다음 세 가지를 습관으로 두면 좋습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2b",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+            "_key": "s27",
+            "marks": ["strong"],
+            "text": "Count"
+          },
           {
             "_type": "span",
-            "_key": "s2a",
+            "_key": "s28",
             "marks": [],
-            "text": "결과를 사실의 증거가 아니라 검토할 초안으로 취급합니다."
+            "text": " what you can count: people, fingers, windows."
           }
         ],
         "listItem": "number",
@@ -48164,15 +48133,21 @@
       },
       {
         "_type": "block",
-        "_key": "b2d",
+        "_key": "b2c",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s2c",
+            "_key": "s2a",
+            "marks": ["strong"],
+            "text": "Compare"
+          },
+          {
+            "_type": "span",
+            "_key": "s2b",
             "marks": [],
-            "text": "정확해야 하는 텍스트, 수치, 로고, 인물의 핵심 특징은 원자료와 대조합니다."
+            "text": " a person or product with a real photo."
           }
         ],
         "listItem": "number",
@@ -48186,9 +48161,15 @@
         "children": [
           {
             "_type": "span",
+            "_key": "s2d",
+            "marks": ["strong"],
+            "text": "Read the rules"
+          },
+          {
+            "_type": "span",
             "_key": "s2e",
             "marks": [],
-            "text": "공개·업무 사용 전에는 서비스 약관, 사용 권한, 출처 표시 요구를 확인하고 필요한 경우 생성 사실을 밝힙니다."
+            "text": " of the tool, for example about selling the picture."
           }
         ],
         "listItem": "number",
@@ -48196,34 +48177,201 @@
       },
       {
         "_type": "block",
-        "_key": "b2h",
+        "_key": "b2i",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s2g",
+            "marks": ["strong"],
+            "text": "Say that it is AI"
+          },
+          {
+            "_type": "span",
+            "_key": "s2h",
             "marks": [],
-            "text": "이미지 생성 모델의 핵심은 ‘문장을 이해해 현실을 복제하는 마법’이 아니라, 학습한 시각 패턴을 조건에 맞춰 샘플링하는 계산입니다. 이 차이를 알면 프롬프트를 더 잘 쓰는 데서 그치지 않고, 결과를 어디까지 믿고 무엇을 다시 확인해야 하는지도 판단할 수 있습니다."
+            "text": " if people could think it is a real photo."
           }
-        ]
+        ],
+        "listItem": "number",
+        "level": 1
       },
       {
         "_type": "block",
-        "_key": "b2j",
+        "_key": "b2k",
         "style": "h2",
         "markDefs": [],
         "children": [
-          { "_type": "span", "_key": "s2i", "marks": [], "text": "확인한 자료" }
+          {
+            "_type": "span",
+            "_key": "s2j",
+            "marks": [],
+            "text": "How can I tell if a picture was made by AI?"
+          }
         ]
       },
       {
         "_type": "block",
         "_key": "b2m",
         "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2l",
+            "marks": [],
+            "text": "Looking is not enough. Good AI pictures have no clear mistakes, and real photos can look strange."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2t",
+        "style": "normal",
         "markDefs": [
           {
-            "_key": "l2k",
+            "_key": "l2o",
+            "_type": "link",
+            "href": "https://deepmind.google/models/synthid/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2n",
+            "marks": [],
+            "text": "Some companies add hidden signs. Google puts an invisible mark, "
+          },
+          {
+            "_type": "span",
+            "_key": "s2p",
+            "marks": ["l2o"],
+            "text": "SynthID"
+          },
+          {
+            "_type": "span",
+            "_key": "s2q",
+            "marks": [],
+            "text": ", into its AI images. Some files also carry a note about their origin, called "
+          },
+          {
+            "_type": "span",
+            "_key": "s2r",
+            "marks": ["em"],
+            "text": "Content Credentials"
+          },
+          { "_type": "span", "_key": "s2s", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2w",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2u",
+            "marks": ["strong"],
+            "text": "You find a sign:"
+          },
+          {
+            "_type": "span",
+            "_key": "s2v",
+            "marks": [],
+            "text": " AI was probably used."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2z",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2x",
+            "marks": ["strong"],
+            "text": "You find no sign:"
+          },
+          {
+            "_type": "span",
+            "_key": "s2y",
+            "marks": [],
+            "text": " you know nothing new."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b31",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s30",
+            "marks": [],
+            "text": "For important pictures, ask who published it first, and look for a second source."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b36",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l33",
+            "_type": "link",
+            "href": "https://dechive.dev/knowledge/how-ai-video-generation-works",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s32",
+            "marks": [],
+            "text": "The same method can also make "
+          },
+          {
+            "_type": "span",
+            "_key": "s34",
+            "marks": ["l33"],
+            "text": "moving pictures"
+          },
+          { "_type": "span", "_key": "s35", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b38",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s37",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3d",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3a",
             "_type": "link",
             "href": "https://arxiv.org/abs/2006.11239",
             "openInNewTab": true
@@ -48232,9 +48380,51 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s2l",
-            "marks": ["l2k"],
+            "_key": "s39",
+            "marks": [],
+            "text": "Ho and others, "
+          },
+          {
+            "_type": "span",
+            "_key": "s3b",
+            "marks": ["l3a"],
             "text": "Denoising Diffusion Probabilistic Models"
+          },
+          { "_type": "span", "_key": "s3c", "marks": [], "text": " (2020)" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3i",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3f",
+            "_type": "link",
+            "href": "https://deepmind.google/models/model-cards/nano-banana-3/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3e",
+            "marks": [],
+            "text": "Google DeepMind, "
+          },
+          {
+            "_type": "span",
+            "_key": "s3g",
+            "marks": ["l3f"],
+            "text": "Nano Banana 3 model card"
+          },
+          {
+            "_type": "span",
+            "_key": "s3h",
+            "marks": [],
+            "text": " (December 2026)"
           }
         ],
         "listItem": "number",
@@ -48242,11 +48432,11 @@
       },
       {
         "_type": "block",
-        "_key": "b2p",
+        "_key": "b3n",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l2n",
+            "_key": "l3k",
             "_type": "link",
             "href": "https://arxiv.org/abs/2112.10752",
             "openInNewTab": true
@@ -48255,9 +48445,729 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s2o",
-            "marks": ["l2n"],
+            "_key": "s3j",
+            "marks": [],
+            "text": "Rombach and others, "
+          },
+          {
+            "_type": "span",
+            "_key": "s3l",
+            "marks": ["l3k"],
             "text": "High-Resolution Image Synthesis with Latent Diffusion Models"
+          },
+          { "_type": "span", "_key": "s3m", "marks": [], "text": " (2021)" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3r",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3p",
+            "_type": "link",
+            "href": "https://deepmind.google/models/synthid/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3o",
+            "marks": [],
+            "text": "Google DeepMind, "
+          },
+          {
+            "_type": "span",
+            "_key": "s3q",
+            "marks": ["l3p"],
+            "text": "SynthID"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3t",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3s",
+            "marks": [],
+            "text": "All sources were checked on December 22, 2026."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "knowledge-ai-data-center-cooling-air-vs-liquid",
+    "title": "Air or liquid cooling: how do AI data centres stay cool?",
+    "summary": "AI chips turn almost all their electricity into heat. See how air cooling and liquid cooling carry it away, why new AI computers often need both, and if liquid cooling really uses more water.",
+    "slug": "ai-data-center-cooling-air-vs-liquid",
+    "publishedAt": "2026-12-09T23:39:53.309Z",
+    "updatedAt": "2026-12-22T00:00:00Z",
+    "category": "Infrastructure",
+    "categorySlug": "infrastructure",
+    "layer": "topics",
+    "tags": ["data-centers", "energy"],
+    "keywords": [
+      "data centre cooling",
+      "liquid cooling",
+      "air cooling",
+      "direct-to-chip cooling",
+      "immersion cooling",
+      "AI data centre water use",
+      "CDU"
+    ],
+    "thumbnail": {
+      "_type": "image",
+      "alt": "A small server cabinet with blue cooling tubes and a copper plate stands under a brass lamp in a dark navy study",
+      "caption": "Every computer is also a heater. · DECHIVE",
+      "asset": {
+        "_id": "908b22bd60fd17849b549f64b8c810042345cfb2-1672x941",
+        "url": "/media/908b22bd60fd17849b549f64b8c810042345cfb2-1672x941",
+        "metadata": {
+          "dimensions": {
+            "width": 1672,
+            "height": 941,
+            "aspectRatio": 1.7768331562167907
+          }
+        }
+      }
+    },
+    "bodyText": "Air cooling uses fans to blow heat away from computer chips. Liquid cooling brings a liquid close to the chip, and the liquid carries the heat away in pipes.\n\nAI data centres need this because almost all the electricity that a chip uses becomes heat. If the heat stays, the computer slows down or switches off.\n\nHow do the two methods work?\n\nAir: metal fins on the chip take the heat. A fan blows air through them. Large machines then cool the air in the room.\n\nLiquid: a metal cold plate sits on the chip, and liquid flows inside it. The liquid never touches the electronics. A machine called a CDU passes the heat on to the water system of the building, but the two liquids do not mix.[1]\n\nWhy is a fan not enough for AI?\n\nAI computers put many strong chips into one small cabinet. More heat in the same space needs more and faster air, and at some point this is too loud, too large or too expensive.\n\nLiquid is much better at this job. One litre of water can take about 3,500 times as much heat as one litre of air for the same rise in temperature.\n\nOur calculation, with normal values at room temperature: water 4.18 kilojoules, air about 0.0012 kilojoules per litre and degree.\n\nIs all cooling in an AI data centre liquid now?\n\nNo. Many systems use both. NVIDIA says that its DGX GB200 computers use liquid and air.[2]\n\nIn such a mix, the liquid usually takes the heat of the hottest chips, and air cools the smaller parts.\n\nWhat is immersion cooling?\n\nIt is another kind of liquid cooling. The whole computer goes into a bath of a special liquid that does not conduct electricity.\n\nSo when you read \"liquid cooling\", ask which kind is meant.\n\nDoes liquid cooling use more water?\n\nNot automatically. The liquid near the chips moves in a closed circle, like the water in a car's cooling system. It is used again and again.\n\nThe big question is what happens at the end, outside:\n\nSome cooling towers let water evaporate. This water is gone and must be replaced.\n\nOther systems give the heat to the outside air and evaporate no water.\n\nMicrosoft wrote in 2024 that its new design evaporates no water for cooling and avoids more than 125 million litres per year in each data centre. It expected the first of these new sites to start in late 2027.[3]\n\nThere is a price. Microsoft also says that cooling without evaporation can need more electricity.\n\nWhy is warm water good news?\n\nIt sounds strange, but modern chips can be cooled with warm liquid. NVIDIA describes a design with liquid at 45 °C.[4]\n\nWarm liquid can often give its heat to the outside air directly. Then the building needs less work from its refrigeration machines, and more of the power is left for the computers.\n\nWhat should I ask when a company says \"efficient cooling\"?\n\nWhere does the heat go at the end?\n\nHow much water is used in one year, and from where?\n\nHow much electricity do the pumps, fans and cooling machines need?\n\nDo the numbers include the hottest days of the year?\n\nIs it a plan, or a measured result?\n\nMore about the whole picture: How much electricity and water does a ChatGPT question use?\n\nSources checked\n\nNVIDIA, Data Center Design\n\nNVIDIA, DGX SuperPOD architecture with GB200\n\nMicrosoft, Datacenters that consume zero water for cooling (December 9, 2024)\n\nNVIDIA, DSX MaxLPS overview\n\nASHRAE, Data Centers and Telecommunication Facilities\n\nAll sources were checked on December 22, 2026. | Air cooling Liquid cooling Carries the heat Air Liquid in pipes Good for Normal servers Many strong AI chips close together Easy part Well known, simple to repair Takes much heat from a small space Difficult part Noise, large air flow Pipes, pumps, leaks, clean liquid",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "b4",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s0",
+            "marks": ["strong"],
+            "text": "Air cooling"
+          },
+          {
+            "_type": "span",
+            "_key": "s1",
+            "marks": [],
+            "text": " uses fans to blow heat away from computer chips. "
+          },
+          {
+            "_type": "span",
+            "_key": "s2",
+            "marks": ["strong"],
+            "text": "Liquid cooling"
+          },
+          {
+            "_type": "span",
+            "_key": "s3",
+            "marks": [],
+            "text": " brings a liquid close to the chip, and the liquid carries the heat away in pipes."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5",
+            "marks": [],
+            "text": "AI data centres need this because almost all the electricity that a chip uses becomes heat. If the heat stays, the computer slows down or switches off."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b8",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7",
+            "marks": [],
+            "text": "How do the two methods work?"
+          }
+        ]
+      },
+      {
+        "_type": "bodyImage",
+        "_key": "i9",
+        "alt": "Diagram: with air cooling, heat goes from the chip to metal fins, to the air in the room and outside; with liquid cooling, it goes to a cold plate, to liquid in pipes and outside",
+        "caption": "Both roads end outside the building. · DECHIVE",
+        "asset": {
+          "_id": "bbaefc325384ed993e437852cfc79ef1d0c6c5bf-1672x941",
+          "url": "/media/bbaefc325384ed993e437852cfc79ef1d0c6c5bf-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
+        "_type": "block",
+        "_key": "bc",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sa",
+            "marks": ["strong"],
+            "text": "Air:"
+          },
+          {
+            "_type": "span",
+            "_key": "sb",
+            "marks": [],
+            "text": " metal fins on the chip take the heat. A fan blows air through them. Large machines then cool the air in the room."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bl",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lj",
+            "_type": "link",
+            "href": "https://docs.nvidia.com/reference-architectures/vera-rubin-nvl72-ai-factory/data-center-design",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sd",
+            "marks": ["strong"],
+            "text": "Liquid:"
+          },
+          { "_type": "span", "_key": "se", "marks": [], "text": " a metal " },
+          {
+            "_type": "span",
+            "_key": "sf",
+            "marks": ["em"],
+            "text": "cold plate"
+          },
+          {
+            "_type": "span",
+            "_key": "sg",
+            "marks": [],
+            "text": " sits on the chip, and liquid flows inside it. The liquid never touches the electronics. A machine called a "
+          },
+          { "_type": "span", "_key": "sh", "marks": ["strong"], "text": "CDU" },
+          {
+            "_type": "span",
+            "_key": "si",
+            "marks": [],
+            "text": " passes the heat on to the water system of the building, but the two liquids do not mix."
+          },
+          { "_type": "span", "_key": "sk", "marks": ["lj"], "text": "[1]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bn",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sm",
+            "marks": [],
+            "text": "Why is a fan not enough for AI?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bp",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "so",
+            "marks": [],
+            "text": "AI computers put many strong chips into one small cabinet. More heat in the same space needs more and faster air, and at some point this is too loud, too large or too expensive."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bt",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sq",
+            "marks": [],
+            "text": "Liquid is much better at this job. "
+          },
+          {
+            "_type": "span",
+            "_key": "sr",
+            "marks": ["strong"],
+            "text": "One litre of water can take about 3,500 times as much heat as one litre of air"
+          },
+          {
+            "_type": "span",
+            "_key": "ss",
+            "marks": [],
+            "text": " for the same rise in temperature."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bv",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "su",
+            "marks": ["em"],
+            "text": "Our calculation, with normal values at room temperature: water 4.18 kilojoules, air about 0.0012 kilojoules per litre and degree."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bx",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sw",
+            "marks": [],
+            "text": "Is all cooling in an AI data centre liquid now?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b13",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l11",
+            "_type": "link",
+            "href": "https://docs.nvidia.com/dgx-superpod/reference-architecture-scalable-infrastructure-gb200/latest/dgx-superpod-architecture.html",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sy",
+            "marks": [],
+            "text": "No. Many systems use both. NVIDIA says that its DGX GB200 computers use liquid "
+          },
+          { "_type": "span", "_key": "sz", "marks": ["strong"], "text": "and" },
+          { "_type": "span", "_key": "s10", "marks": [], "text": " air." },
+          { "_type": "span", "_key": "s12", "marks": ["l11"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b15",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s14",
+            "marks": [],
+            "text": "In such a mix, the liquid usually takes the heat of the hottest chips, and air cools the smaller parts."
+          }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t1b",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r16",
+            "cells": ["| Air cooling", "Liquid cooling"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r17",
+            "cells": ["Carries the heat", "Air", "Liquid in pipes"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r18",
+            "cells": [
+              "Good for",
+              "Normal servers",
+              "Many strong AI chips close together"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r19",
+            "cells": [
+              "Easy part",
+              "Well known, simple to repair",
+              "Takes much heat from a small space"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1a",
+            "cells": [
+              "Difficult part",
+              "Noise, large air flow",
+              "Pipes, pumps, leaks, clean liquid"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1d",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1c",
+            "marks": [],
+            "text": "What is immersion cooling?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1f",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1e",
+            "marks": [],
+            "text": "It is another kind of liquid cooling. The whole computer goes into a bath of a special liquid that does not conduct electricity."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1h",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1g",
+            "marks": [],
+            "text": "So when you read \"liquid cooling\", ask which kind is meant."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1j",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1i",
+            "marks": [],
+            "text": "Does liquid cooling use more water?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1m",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1k",
+            "marks": ["strong"],
+            "text": "Not automatically."
+          },
+          {
+            "_type": "span",
+            "_key": "s1l",
+            "marks": [],
+            "text": " The liquid near the chips moves in a closed circle, like the water in a car's cooling system. It is used again and again."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1q",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1n",
+            "marks": [],
+            "text": "The big question is what happens "
+          },
+          {
+            "_type": "span",
+            "_key": "s1o",
+            "marks": ["strong"],
+            "text": "at the end"
+          },
+          { "_type": "span", "_key": "s1p", "marks": [], "text": ", outside:" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1s",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1r",
+            "marks": [],
+            "text": "Some cooling towers let water evaporate. This water is gone and must be replaced."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1u",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1t",
+            "marks": [],
+            "text": "Other systems give the heat to the outside air and evaporate no water."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b20",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1y",
+            "_type": "link",
+            "href": "https://www.microsoft.com/en-us/microsoft-cloud/blog/2024/12/09/sustainable-by-design-next-generation-datacenters-consume-zero-water-for-cooling/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1v",
+            "marks": [],
+            "text": "Microsoft wrote in 2024 that its new design evaporates no water for cooling and avoids more than "
+          },
+          {
+            "_type": "span",
+            "_key": "s1w",
+            "marks": ["strong"],
+            "text": "125 million litres per year in each data centre"
+          },
+          {
+            "_type": "span",
+            "_key": "s1x",
+            "marks": [],
+            "text": ". It expected the first of these new sites to start in late 2027."
+          },
+          { "_type": "span", "_key": "s1z", "marks": ["l1y"], "text": "[3]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b22",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s21",
+            "marks": [],
+            "text": "There is a price. Microsoft also says that cooling without evaporation can need more electricity."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b24",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s23",
+            "marks": [],
+            "text": "Why is warm water good news?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2a",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l28",
+            "_type": "link",
+            "href": "https://docs.nvidia.com/dsx/maxlps/overview.html",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s25",
+            "marks": [],
+            "text": "It sounds strange, but modern chips can be cooled with warm liquid. NVIDIA describes a design with liquid at "
+          },
+          {
+            "_type": "span",
+            "_key": "s26",
+            "marks": ["strong"],
+            "text": "45 °C"
+          },
+          { "_type": "span", "_key": "s27", "marks": [], "text": "." },
+          { "_type": "span", "_key": "s29", "marks": ["l28"], "text": "[4]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2c",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2b",
+            "marks": [],
+            "text": "Warm liquid can often give its heat to the outside air directly. Then the building needs less work from its refrigeration machines, and more of the power is left for the computers."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2e",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2d",
+            "marks": [],
+            "text": "What should I ask when a company says \"efficient cooling\"?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2g",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2f",
+            "marks": [],
+            "text": "Where does the heat go at the end?"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2i",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2h",
+            "marks": [],
+            "text": "How much water is used in one year, and from where?"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2k",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2j",
+            "marks": [],
+            "text": "How much electricity do the pumps, fans and cooling machines need?"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2m",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2l",
+            "marks": [],
+            "text": "Do the numbers include the hottest days of the year?"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2o",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2n",
+            "marks": [],
+            "text": "Is it a plan, or a measured result?"
           }
         ],
         "listItem": "number",
@@ -48271,43 +49181,38 @@
           {
             "_key": "l2q",
             "_type": "link",
-            "href": "https://blog.google/products-and-platforms/products/search/nano-banana-3-search/",
+            "href": "https://dechive.dev/knowledge/ai-data-center-electricity-and-water-use",
             "openInNewTab": true
           }
         ],
         "children": [
+          {
+            "_type": "span",
+            "_key": "s2p",
+            "marks": [],
+            "text": "More about the whole picture: "
+          },
           {
             "_type": "span",
             "_key": "s2r",
             "marks": ["l2q"],
-            "text": "Create and edit images in Search with Nano Banana 3"
+            "text": "How much electricity and water does a ChatGPT question use?"
           }
-        ],
-        "listItem": "number",
-        "level": 1
+        ]
       },
       {
         "_type": "block",
-        "_key": "b2v",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l2t",
-            "_type": "link",
-            "href": "https://deepmind.google/models/model-cards/nano-banana-3/",
-            "openInNewTab": true
-          }
-        ],
+        "_key": "b2u",
+        "style": "h2",
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s2u",
-            "marks": ["l2t"],
-            "text": "Nano Banana 3 Model Card"
+            "_key": "s2t",
+            "marks": [],
+            "text": "Sources checked"
           }
-        ],
-        "listItem": "number",
-        "level": 1
+        ]
       },
       {
         "_type": "block",
@@ -48317,758 +49222,17 @@
           {
             "_key": "l2w",
             "_type": "link",
-            "href": "https://deepmind.google/models/synthid/",
+            "href": "https://docs.nvidia.com/reference-architectures/vera-rubin-nvl72-ai-factory/data-center-design",
             "openInNewTab": true
           }
         ],
         "children": [
+          { "_type": "span", "_key": "s2v", "marks": [], "text": "NVIDIA, " },
           {
             "_type": "span",
             "_key": "s2x",
             "marks": ["l2w"],
-            "text": "Google SynthID"
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      }
-    ]
-  },
-  {
-    "_id": "knowledge-ai-data-center-cooling-air-vs-liquid",
-    "title": "AI 데이터센터는 왜 냉각이 중요할까 — 공랭과 액체 냉각의 차이",
-    "summary": "AI 데이터센터의 열은 어디로 가는지부터 공랭과 액체 냉각의 열 이동 경로, 혼합형 구성, 물·전력·신뢰성을 함께 확인하는 기준까지 차근차근 설명합니다.",
-    "slug": "ai-data-center-cooling-air-vs-liquid",
-    "publishedAt": "2026-12-09T23:39:53.309Z",
-    "updatedAt": "2026-12-09T23:39:53Z",
-    "category": "Infrastructure",
-    "categorySlug": "infrastructure",
-    "layer": "topics",
-    "tags": ["data-centers", "energy"],
-    "keywords": [
-      "AI 데이터센터",
-      "데이터센터 냉각",
-      "공랭",
-      "액체 냉각",
-      "직접 액체 냉각",
-      "CDU",
-      "PUE"
-    ],
-    "thumbnail": {
-      "_type": "image",
-      "alt": "어두운 남색 서재의 오른쪽 책상 위에 파란 냉각 튜브가 보이는 서버 랙과 황동 스탠드가 놓인 장면",
-      "caption": "AI 데이터센터의 냉각은 열을 칩에서 시설 밖까지 안정적으로 옮기는 설계입니다. · DECHIVE",
-      "asset": {
-        "_id": "a4791d8b3294a1759505e7bf492490b4389abb59-1672x941",
-        "url": "/media/a4791d8b3294a1759505e7bf492490b4389abb59-1672x941",
-        "metadata": {
-          "dimensions": {
-            "width": 1672,
-            "height": 941,
-            "aspectRatio": 1.7768331562167907
-          }
-        }
-      }
-    },
-    "bodyText": "AI 데이터센터에서 냉각은 부수 설비가 아닙니다. 연산에 쓰인 전력은 결국 열로 나타나고, 그 열을 제때 옮겨 내지 못하면 장비가 허용 온도를 벗어나 성능을 낮추거나 보호 동작에 들어갈 수 있습니다. 데이터센터는 그래서 전기와 네트워크뿐 아니라 열이 칩에서 건물 밖으로 가는 길도 함께 설계합니다. 미국 에너지부는 데이터센터의 고전력 장비에 과열을 막을 신뢰성 있는 냉각이 필요하다고 설명합니다.[1]\n\nAI용 GPU와 가속기는 많은 전력을 작은 공간에서 쓰는 경우가 많습니다. 랙의 열부하가 커질수록 같은 열을 공기로만 실어 나르기 위해 더 큰 공기 흐름, 팬, 공조 설비가 필요해집니다. ASHRAE도 랙 열부하가 계속 높아지면서 충분한 풍량이나 냉기가 많은 시설에서 한계에 가까워진다고 짚습니다.[2]\n\n중요한 점은 냉각이 ‘차갑게 만드는 일’만은 아니라는 것입니다. 칩에서 열을 받아 운반하고, 시설의 다른 루프에 넘기고, 마지막에는 외부 공기·냉각탑·기타 열방출 설비로 버리는 연속 과정입니다. 어느 한 구간만 바꿔도 전체가 저절로 효율적이 되지는 않습니다.\n\n공랭과 액체 냉각은 열의 길이부터 다르다\n\n공랭(air cooling)은 칩 위의 방열판이 열을 받고, 팬이 공기를 방열판 사이로 흘려 열을 공기에 싣는 방식입니다. 더워진 공기는 랙과 실내 공조 장비를 거쳐 열을 시설의 열방출 설비로 보냅니다. 즉 공기가 칩 근처부터 실내를 지나가는 열 운반체입니다.\n\n직접 액체 냉각(direct liquid cooling)은 칩 가까이에 붙인 냉각판(cold plate)에 액체를 흐르게 해 열을 받습니다. 랙에서 나온 따뜻한 액체는 CDU(coolant distribution unit)로 돌아가며, CDU의 열교환기는 IT 장비용 2차 루프와 시설 냉각수 루프를 서로 섞지 않은 채 열만 넘깁니다. NVIDIA의 참조 설계도 이 CDU·냉각판·공급/회수 헤더의 구성을 설명합니다.[3]\n\n액체는 공기보다 같은 부피에서 열을 더 많이 옮길 수 있어, 칩 가까운 지점에서 큰 열부하를 받아 시설 루프로 보내는 데 유리합니다. 반대로 공랭은 서버와 실내에 공기를 순환시키는 구성이 직관적이고 널리 쓰여 왔습니다. 둘은 ‘구식 대 신식’의 관계가 아니라, 열밀도와 건물 설비 조건에 따라 열의 첫 번째 운반 구간을 다르게 고르는 방법입니다.\n\n‘액체 냉각’도 한 가지가 아니다\n\n직접 액체 냉각은 보통 냉각판 안에 액체를 가두고 칩의 열을 받는 방식을 뜻합니다. 액체가 전자부품에 직접 닿는 침지 냉각(immersion cooling)과는 다릅니다. Open Compute Project는 냉각판 안의 유체를 쓰는 방식과, 절연성 액체가 IT 부품에 직접 닿는 침지 방식을 구분합니다.[4]\n\n또한 랙 뒤문이나 랙 안의 열교환기로 공기 중 열을 액체 쪽으로 옮기는 방식도 있습니다. 이는 공기가 서버 안에서 열을 받은 뒤 액체로 넘기는 구성입니다. 그러므로 “액체 냉각”이라는 말만으로 칩에 냉각판이 붙어 있는지, 침지인지, 랙 수준 열교환기인지는 알 수 없습니다. 도입 제안서를 볼 때는 열을 처음 받는 위치와 액체가 닿는 범위를 확인해야 합니다.\n\nAI 장비에서 액체 냉각 이야기가 커진 이유\n\nAI 작업은 많은 가속기를 촘촘히 묶어 오래 돌리는 배치가 흔합니다. 이때 문제는 데이터센터 전체 전력량만이 아니라 랙 한 대 안에서 어느 정도의 열을 계속 빼내야 하는지입니다. ASHRAE의 설명처럼 랙 열부하가 커질수록 풍량과 냉기 공급만으로 감당하기 어려운 구간이 생길 수 있습니다.[2]\n\n그렇다고 AI 랙이 모두 순수 액체 냉각인 것은 아닙니다. NVIDIA의 GB200 기반 DGX SuperPOD 문서는 한 랙의 열을 관리할 때 직접 액체 냉각과 공랭을 함께 쓰는 혼합형(hybrid) 구성을 명시합니다.[5] 액체는 특히 뜨거운 칩 쪽을 맡고, 팬·공조는 메모리·전원·네트워크·보조 장비 등 남은 열원과 실내 환경을 다루는 식입니다. 실제 설계에서는 이 경계가 제품마다 다릅니다.\n\n최근 냉각 기업 인수 소식도 이 변화를 이해하는 하나의 사례입니다. 삼성전자는 2026년 12월 9일 모덱서스 솔루션스 인수 계약을 승인했다고 발표하면서, 해당 기업의 칠러와 공기냉각·액체냉각 제품군을 언급했습니다.[6] 이것은 특정 기업의 사업 소식이며, 공랭과 액체 냉각의 원리 자체를 바꾸는 사실은 아닙니다. 다만 AI 데이터센터의 냉각이 칩·랙·시설을 함께 다루는 분야라는 점을 보여 줍니다.\n\n액체 냉각이 자동으로 해결하지 않는 것\n\n액체 냉각은 열을 없애지 않습니다. 열을 더 가까운 곳에서 받아 다른 경로로 옮길 뿐입니다. 따라서 최종 열방출 장비, 현지 기후, 물 관리, 펌프 전력, 배관과 제어까지 함께 봐야 합니다.\n\n물 사용량은 설계와 장소에 달려 있다\n\n‘액체 냉각’이라는 이름 때문에 물을 많이 쓰거나 반대로 물을 전혀 쓰지 않는다고 단정하기 쉽습니다. 그러나 랙의 폐회로와 시설의 열방출 방식은 별개의 설계 선택입니다. 예를 들어 건식 냉각기(dry cooler)는 열을 외부 공기로 내보낼 수 있고, 증발식 냉각탑은 물을 사용합니다. NVIDIA는 따뜻한 액체를 쓰는 설계가 현장·계절 조건에 따라 건식 냉각 기회를 넓힐 수 있지만, 더운 시기에는 보조 또는 기계식 냉각이 필요할 수 있다고 안내합니다.[7]\n\n이 차이는 이름이 아니라 계통도로 확인해야 합니다. 랙 안에는 어떤 유체가 도는지, CDU 이후에는 어느 시설 루프로 가는지, 마지막 열방출기가 무엇인지, 보충수는 어디에 쓰이는지를 따로 물어야 합니다.\n\n효율은 장비 하나가 아니라 계통으로 판단한다\n\n액체가 칩에서 열을 잘 받더라도 펌프·열교환기·보조 냉동기·제어가 비효율적이면 시설 전체 이점은 줄 수 있습니다. 반대로 높은 공급수 온도를 허용하는 장비와 기후 조건이 맞으면 냉동기 운전을 줄일 여지가 생깁니다. ASHRAE는 액체 냉각 등급에 따라 일부 시설은 대부분의 장소에서 냉동기 없이 운전할 수 있지만, 다른 위치에서는 필요할 수 있다고 구분합니다.[2]\n\n따라서 “공랭보다 전기를 몇 % 덜 쓴다”는 일반 문구만으로 결론 내리면 안 됩니다. 미국 에너지부의 설계 가이드는 냉각계의 평균 전력(kW)을 평균 냉각부하(ton)로 나눈 값을 냉각 효율의 대표 지표로 제시하고, PUE·WUE·냉각 효율 비율 같은 데이터센터 지표도 함께 열거합니다.[8]\n\n신뢰성은 누수 여부만의 문제가 아니다\n\n배관이 들어오면 누수 위험만 떠올리기 쉽지만, 실제 운영의 핵심은 물질 호환성, 수질, 유량·압력, 연결부, 정비 절차, 응결 방지입니다. ASHRAE는 장기 신뢰성을 위해 냉각수와 접하는 재질의 호환성, 설계·설치 단계의 청결, 세척 계획을 검토해야 한다고 설명합니다.[9]\n\n공랭에도 팬 고장, 필터·공기 흐름, 온습도, 핫스폿 문제가 있습니다. 어느 방식이든 단일 부품이 아닌 센서, 경보, 우회 경로, 예비 용량, 정비 방식까지 포함한 운영 설계가 필요합니다.\n\n무엇을 확인하면 비교가 공정할까?\n\n냉각 방식을 고를 때는 제품 이름이나 ‘AI용’이라는 문구보다 같은 업무·같은 장소에서 열을 어떻게 처리하는지 비교해야 합니다. 다음 표는 제안서나 운영 자료에서 확인할 질문입니다.\n\n특히 PUE가 낮다는 사실만으로 공랭 또는 액체 냉각의 우열을 증명할 수는 없습니다. PUE는 냉각뿐 아니라 전력 분배 등 시설 전반의 전력 사용을 함께 반영합니다. 물도 마찬가지입니다. 랙의 액체 루프와 냉각탑의 보충수, 지역의 물 사정은 한 숫자로 단순화하기 어렵습니다.\n\n결국 AI 데이터센터 냉각의 질문은 “공기냐 액체냐”에서 끝나지 않습니다. 열이 어디서 생기고, 어떤 운반체를 타며, 어디서 방출되고, 그 경로를 얼마나 안정적이고 적은 자원으로 운영할 수 있는가가 핵심입니다. 공랭은 공기로, 직접 액체 냉각은 냉각판과 액체로 첫 구간의 열을 옮깁니다. 높은 열밀도와 시설 조건이 그 선택의 비중을 바꾸지만, 좋은 설계는 언제나 랙과 건물을 하나의 열 경로로 검증합니다.\n\n확인한 자료\n\nU.S. Department of Energy — Geothermal and Data Centers\n\nASHRAE Handbook — Data Centers and Telecommunication Facilities\n\nNVIDIA Reference Architectures — Data Center Design\n\nOpen Compute Project — Immersion Requirements\n\nNVIDIA DGX SuperPOD — Architecture\n\n삼성전자 뉴스룸 — 모덱서스 솔루션스 인수 발표\n\nNVIDIA DSX — MaxLPS Overview\n\nU.S. Department of Energy — Best Practices Guide for Energy-Efficient Data Center Design\n\nASHRAE — Emergence and Expansion of Liquid Cooling in Mainstream Data Centers 확인 항목 물어볼 질문 확인할 근거 열밀도 랙과 칩이 최대 부하에서 얼마나 많은 열을 내는가? 제조사의 열·유량·공급 온도 허용 범위, 부하 시험 열의 경로 칩·팬·냉각판·CDU·시설 루프 중 어디까지 액체가 맡는가? P&ID 또는 계통도, 랙 구성도 전력 냉각계가 같은 열부하를 처리하는 데 쓴 전력은 얼마인가? 냉각 kW/ton, 펌프·팬·냉동기 계측값 물 보충수는 어느 설비에서, 어떤 계절에 얼마나 쓰이는가? WUE와 열방출 방식, 수원·수처리 기록 신뢰성 고장·정비 때 어느 경로가 남고, 누수·유량 이상은 어떻게 감지하는가? 이중화 설계, 경보·정비 절차, 시운전 기록 현장 조건 가장 더운 날에도 목표 온도를 지키는가? 지역 기후 데이터와 계절별 설계·운전 검증",
-    "body": [
-      {
-        "_type": "block",
-        "_key": "b5",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l3",
-            "_type": "link",
-            "href": "https://www.energy.gov/hgeo/geothermal/geothermal-and-data-centers",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s0",
-            "marks": [],
-            "text": "AI 데이터센터에서 냉각은 부수 설비가 아닙니다. 연산에 쓰인 전력은 결국 열로 나타나고, 그 열을 제때 옮겨 내지 못하면 장비가 허용 온도를 벗어나 성능을 낮추거나 보호 동작에 들어갈 수 있습니다. 데이터센터는 그래서 전기와 네트워크뿐 아니라 "
-          },
-          {
-            "_type": "span",
-            "_key": "s1",
-            "marks": ["strong"],
-            "text": "열이 칩에서 건물 밖으로 가는 길"
-          },
-          {
-            "_type": "span",
-            "_key": "s2",
-            "marks": [],
-            "text": "도 함께 설계합니다. 미국 에너지부는 데이터센터의 고전력 장비에 과열을 막을 신뢰성 있는 냉각이 필요하다고 설명합니다."
-          },
-          { "_type": "span", "_key": "s4", "marks": ["l3"], "text": "[1]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b9",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l7",
-            "_type": "link",
-            "href": "https://handbook.ashrae.org/handbooks/A23/IP/a23_ch20/a23_ch20_ip.aspx",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s6",
-            "marks": [],
-            "text": "AI용 GPU와 가속기는 많은 전력을 작은 공간에서 쓰는 경우가 많습니다. 랙의 열부하가 커질수록 같은 열을 공기로만 실어 나르기 위해 더 큰 공기 흐름, 팬, 공조 설비가 필요해집니다. ASHRAE도 랙 열부하가 계속 높아지면서 충분한 풍량이나 냉기가 많은 시설에서 한계에 가까워진다고 짚습니다."
-          },
-          { "_type": "span", "_key": "s8", "marks": ["l7"], "text": "[2]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bb",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sa",
-            "marks": [],
-            "text": "중요한 점은 냉각이 ‘차갑게 만드는 일’만은 아니라는 것입니다. 칩에서 열을 받아 운반하고, 시설의 다른 루프에 넘기고, 마지막에는 외부 공기·냉각탑·기타 열방출 설비로 버리는 연속 과정입니다. 어느 한 구간만 바꿔도 전체가 저절로 효율적이 되지는 않습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bd",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sc",
-            "marks": [],
-            "text": "공랭과 액체 냉각은 열의 길이부터 다르다"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bf",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "se",
-            "marks": [],
-            "text": "공랭(air cooling)은 칩 위의 방열판이 열을 받고, 팬이 공기를 방열판 사이로 흘려 열을 공기에 싣는 방식입니다. 더워진 공기는 랙과 실내 공조 장비를 거쳐 열을 시설의 열방출 설비로 보냅니다. 즉 공기가 칩 근처부터 실내를 지나가는 열 운반체입니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bj",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "lh",
-            "_type": "link",
-            "href": "https://docs.nvidia.com/reference-architectures/vera-rubin-nvl72-ai-factory/data-center-design",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sg",
-            "marks": [],
-            "text": "직접 액체 냉각(direct liquid cooling)은 칩 가까이에 붙인 냉각판(cold plate)에 액체를 흐르게 해 열을 받습니다. 랙에서 나온 따뜻한 액체는 CDU(coolant distribution unit)로 돌아가며, CDU의 열교환기는 IT 장비용 2차 루프와 시설 냉각수 루프를 서로 섞지 않은 채 열만 넘깁니다. NVIDIA의 참조 설계도 이 CDU·냉각판·공급/회수 헤더의 구성을 설명합니다."
-          },
-          { "_type": "span", "_key": "si", "marks": ["lh"], "text": "[3]" }
-        ]
-      },
-      {
-        "_type": "bodyImage",
-        "_key": "ik",
-        "alt": "공랭은 칩의 열을 방열판과 팬을 거쳐 공기로 배출하고, 액체 냉각은 냉각판과 CDU를 거쳐 시설 루프로 전달하는 비교 도식",
-        "caption": "두 방식의 핵심 차이는 칩 가까이에서 열을 받는 운반체가 공기인가 액체인가에 있습니다. · DECHIVE",
-        "asset": {
-          "_id": "8ff0cb056a93fee7bc4aeedcb2753a9dbaf29f59-1672x941",
-          "url": "/media/8ff0cb056a93fee7bc4aeedcb2753a9dbaf29f59-1672x941",
-          "metadata": {
-            "dimensions": {
-              "width": 1672,
-              "height": 941,
-              "aspectRatio": 1.7768331562167907
-            }
-          }
-        }
-      },
-      {
-        "_type": "block",
-        "_key": "bm",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sl",
-            "marks": [],
-            "text": "액체는 공기보다 같은 부피에서 열을 더 많이 옮길 수 있어, 칩 가까운 지점에서 큰 열부하를 받아 시설 루프로 보내는 데 유리합니다. 반대로 공랭은 서버와 실내에 공기를 순환시키는 구성이 직관적이고 널리 쓰여 왔습니다. 둘은 ‘구식 대 신식’의 관계가 아니라, 열밀도와 건물 설비 조건에 따라 열의 첫 번째 운반 구간을 다르게 고르는 방법입니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bo",
-        "style": "h3",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sn",
-            "marks": [],
-            "text": "‘액체 냉각’도 한 가지가 아니다"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bs",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "lq",
-            "_type": "link",
-            "href": "https://www.opencompute.org/documents/ocp-acs-immersion-requirements-rev-2-1-pdf",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sp",
-            "marks": [],
-            "text": "직접 액체 냉각은 보통 냉각판 안에 액체를 가두고 칩의 열을 받는 방식을 뜻합니다. 액체가 전자부품에 직접 닿는 침지 냉각(immersion cooling)과는 다릅니다. Open Compute Project는 냉각판 안의 유체를 쓰는 방식과, 절연성 액체가 IT 부품에 직접 닿는 침지 방식을 구분합니다."
-          },
-          { "_type": "span", "_key": "sr", "marks": ["lq"], "text": "[4]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bw",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "st",
-            "marks": [],
-            "text": "또한 랙 뒤문이나 랙 안의 열교환기로 공기 중 열을 액체 쪽으로 옮기는 방식도 있습니다. 이는 공기가 서버 안에서 열을 받은 뒤 액체로 넘기는 구성입니다. 그러므로 “액체 냉각”이라는 말만으로 칩에 냉각판이 붙어 있는지, 침지인지, 랙 수준 열교환기인지는 알 수 없습니다. 도입 제안서를 볼 때는 "
-          },
-          {
-            "_type": "span",
-            "_key": "su",
-            "marks": ["strong"],
-            "text": "열을 처음 받는 위치와 액체가 닿는 범위"
-          },
-          {
-            "_type": "span",
-            "_key": "sv",
-            "marks": [],
-            "text": "를 확인해야 합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "by",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sx",
-            "marks": [],
-            "text": "AI 장비에서 액체 냉각 이야기가 커진 이유"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b12",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l10",
-            "_type": "link",
-            "href": "https://handbook.ashrae.org/handbooks/A23/IP/a23_ch20/a23_ch20_ip.aspx",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sz",
-            "marks": [],
-            "text": "AI 작업은 많은 가속기를 촘촘히 묶어 오래 돌리는 배치가 흔합니다. 이때 문제는 데이터센터 전체 전력량만이 아니라 랙 한 대 안에서 어느 정도의 열을 계속 빼내야 하는지입니다. ASHRAE의 설명처럼 랙 열부하가 커질수록 풍량과 냉기 공급만으로 감당하기 어려운 구간이 생길 수 있습니다."
-          },
-          { "_type": "span", "_key": "s11", "marks": ["l10"], "text": "[2]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b17",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l14",
-            "_type": "link",
-            "href": "https://docs.nvidia.com/dgx-superpod/reference-architecture-scalable-infrastructure-gb200/latest/dgx-superpod-architecture.html",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s13",
-            "marks": [],
-            "text": "그렇다고 AI 랙이 모두 순수 액체 냉각인 것은 아닙니다. NVIDIA의 GB200 기반 DGX SuperPOD 문서는 한 랙의 열을 관리할 때 직접 액체 냉각과 공랭을 함께 쓰는 혼합형(hybrid) 구성을 명시합니다."
-          },
-          { "_type": "span", "_key": "s15", "marks": ["l14"], "text": "[5]" },
-          {
-            "_type": "span",
-            "_key": "s16",
-            "marks": [],
-            "text": " 액체는 특히 뜨거운 칩 쪽을 맡고, 팬·공조는 메모리·전원·네트워크·보조 장비 등 남은 열원과 실내 환경을 다루는 식입니다. 실제 설계에서는 이 경계가 제품마다 다릅니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1c",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l19",
-            "_type": "link",
-            "href": "https://news.samsung.com/kr/%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90-ai%EB%8D%B0%EC%9D%B4%ED%84%B0%EC%84%BC%ED%84%B0-%EB%83%89%EA%B0%81-%EC%84%A0%EB%8F%84%EA%B8%B0%EC%97%85-%E7%BE%8E-%EB%AA%A8%EB%8D%B1%EC%84%9C%EC%8A%A4-%EC%9D%B8",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s18",
-            "marks": [],
-            "text": "최근 냉각 기업 인수 소식도 이 변화를 이해하는 하나의 사례입니다. 삼성전자는 2026년 12월 9일 모덱서스 솔루션스 인수 계약을 승인했다고 발표하면서, 해당 기업의 칠러와 공기냉각·액체냉각 제품군을 언급했습니다."
-          },
-          { "_type": "span", "_key": "s1a", "marks": ["l19"], "text": "[6]" },
-          {
-            "_type": "span",
-            "_key": "s1b",
-            "marks": [],
-            "text": " 이것은 특정 기업의 사업 소식이며, 공랭과 액체 냉각의 원리 자체를 바꾸는 사실은 아닙니다. 다만 AI 데이터센터의 냉각이 칩·랙·시설을 함께 다루는 분야라는 점을 보여 줍니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1e",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1d",
-            "marks": [],
-            "text": "액체 냉각이 자동으로 해결하지 않는 것"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1g",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1f",
-            "marks": [],
-            "text": "액체 냉각은 열을 없애지 않습니다. 열을 더 가까운 곳에서 받아 다른 경로로 옮길 뿐입니다. 따라서 최종 열방출 장비, 현지 기후, 물 관리, 펌프 전력, 배관과 제어까지 함께 봐야 합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1i",
-        "style": "h3",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1h",
-            "marks": [],
-            "text": "물 사용량은 설계와 장소에 달려 있다"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1m",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l1k",
-            "_type": "link",
-            "href": "https://docs.nvidia.com/dsx/maxlps/overview.html",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1j",
-            "marks": [],
-            "text": "‘액체 냉각’이라는 이름 때문에 물을 많이 쓰거나 반대로 물을 전혀 쓰지 않는다고 단정하기 쉽습니다. 그러나 랙의 폐회로와 시설의 열방출 방식은 별개의 설계 선택입니다. 예를 들어 건식 냉각기(dry cooler)는 열을 외부 공기로 내보낼 수 있고, 증발식 냉각탑은 물을 사용합니다. NVIDIA는 따뜻한 액체를 쓰는 설계가 현장·계절 조건에 따라 건식 냉각 기회를 넓힐 수 있지만, 더운 시기에는 보조 또는 기계식 냉각이 필요할 수 있다고 안내합니다."
-          },
-          { "_type": "span", "_key": "s1l", "marks": ["l1k"], "text": "[7]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1o",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1n",
-            "marks": [],
-            "text": "이 차이는 이름이 아니라 계통도로 확인해야 합니다. 랙 안에는 어떤 유체가 도는지, CDU 이후에는 어느 시설 루프로 가는지, 마지막 열방출기가 무엇인지, 보충수는 어디에 쓰이는지를 따로 물어야 합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1q",
-        "style": "h3",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1p",
-            "marks": [],
-            "text": "효율은 장비 하나가 아니라 계통으로 판단한다"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1u",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l1s",
-            "_type": "link",
-            "href": "https://handbook.ashrae.org/handbooks/A23/IP/a23_ch20/a23_ch20_ip.aspx",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1r",
-            "marks": [],
-            "text": "액체가 칩에서 열을 잘 받더라도 펌프·열교환기·보조 냉동기·제어가 비효율적이면 시설 전체 이점은 줄 수 있습니다. 반대로 높은 공급수 온도를 허용하는 장비와 기후 조건이 맞으면 냉동기 운전을 줄일 여지가 생깁니다. ASHRAE는 액체 냉각 등급에 따라 일부 시설은 대부분의 장소에서 냉동기 없이 운전할 수 있지만, 다른 위치에서는 필요할 수 있다고 구분합니다."
-          },
-          { "_type": "span", "_key": "s1t", "marks": ["l1s"], "text": "[2]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1y",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l1w",
-            "_type": "link",
-            "href": "https://www.energy.gov/sites/default/files/2024-07/best-practice-guide-data-center-design_0.pdf",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1v",
-            "marks": [],
-            "text": "따라서 “공랭보다 전기를 몇 % 덜 쓴다”는 일반 문구만으로 결론 내리면 안 됩니다. 미국 에너지부의 설계 가이드는 냉각계의 평균 전력(kW)을 평균 냉각부하(ton)로 나눈 값을 냉각 효율의 대표 지표로 제시하고, PUE·WUE·냉각 효율 비율 같은 데이터센터 지표도 함께 열거합니다."
-          },
-          { "_type": "span", "_key": "s1x", "marks": ["l1w"], "text": "[8]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b20",
-        "style": "h3",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1z",
-            "marks": [],
-            "text": "신뢰성은 누수 여부만의 문제가 아니다"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b24",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l22",
-            "_type": "link",
-            "href": "https://www.ashrae.org/file%20library/technical%20resources/bookstore/emergence-and-expansion-of-liquid-cooling-in-mainstream-data-centers_wp.pdf",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s21",
-            "marks": [],
-            "text": "배관이 들어오면 누수 위험만 떠올리기 쉽지만, 실제 운영의 핵심은 물질 호환성, 수질, 유량·압력, 연결부, 정비 절차, 응결 방지입니다. ASHRAE는 장기 신뢰성을 위해 냉각수와 접하는 재질의 호환성, 설계·설치 단계의 청결, 세척 계획을 검토해야 한다고 설명합니다."
-          },
-          { "_type": "span", "_key": "s23", "marks": ["l22"], "text": "[9]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b26",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s25",
-            "marks": [],
-            "text": "공랭에도 팬 고장, 필터·공기 흐름, 온습도, 핫스폿 문제가 있습니다. 어느 방식이든 단일 부품이 아닌 센서, 경보, 우회 경로, 예비 용량, 정비 방식까지 포함한 운영 설계가 필요합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b28",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s27",
-            "marks": [],
-            "text": "무엇을 확인하면 비교가 공정할까?"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2a",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s29",
-            "marks": [],
-            "text": "냉각 방식을 고를 때는 제품 이름이나 ‘AI용’이라는 문구보다 같은 업무·같은 장소에서 열을 어떻게 처리하는지 비교해야 합니다. 다음 표는 제안서나 운영 자료에서 확인할 질문입니다."
-          }
-        ]
-      },
-      {
-        "_type": "table",
-        "_key": "t2i",
-        "rows": [
-          {
-            "_type": "tableRow",
-            "_key": "r2b",
-            "cells": ["확인 항목", "물어볼 질문", "확인할 근거"]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r2c",
-            "cells": [
-              "열밀도",
-              "랙과 칩이 최대 부하에서 얼마나 많은 열을 내는가?",
-              "제조사의 열·유량·공급 온도 허용 범위, 부하 시험"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r2d",
-            "cells": [
-              "열의 경로",
-              "칩·팬·냉각판·CDU·시설 루프 중 어디까지 액체가 맡는가?",
-              "P&ID 또는 계통도, 랙 구성도"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r2e",
-            "cells": [
-              "전력",
-              "냉각계가 같은 열부하를 처리하는 데 쓴 전력은 얼마인가?",
-              "냉각 kW/ton, 펌프·팬·냉동기 계측값"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r2f",
-            "cells": [
-              "물",
-              "보충수는 어느 설비에서, 어떤 계절에 얼마나 쓰이는가?",
-              "WUE와 열방출 방식, 수원·수처리 기록"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r2g",
-            "cells": [
-              "신뢰성",
-              "고장·정비 때 어느 경로가 남고, 누수·유량 이상은 어떻게 감지하는가?",
-              "이중화 설계, 경보·정비 절차, 시운전 기록"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r2h",
-            "cells": [
-              "현장 조건",
-              "가장 더운 날에도 목표 온도를 지키는가?",
-              "지역 기후 데이터와 계절별 설계·운전 검증"
-            ]
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2k",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2j",
-            "marks": [],
-            "text": "특히 PUE가 낮다는 사실만으로 공랭 또는 액체 냉각의 우열을 증명할 수는 없습니다. PUE는 냉각뿐 아니라 전력 분배 등 시설 전반의 전력 사용을 함께 반영합니다. 물도 마찬가지입니다. 랙의 액체 루프와 냉각탑의 보충수, 지역의 물 사정은 한 숫자로 단순화하기 어렵습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2o",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2l",
-            "marks": [],
-            "text": "결국 AI 데이터센터 냉각의 질문은 “공기냐 액체냐”에서 끝나지 않습니다. "
-          },
-          {
-            "_type": "span",
-            "_key": "s2m",
-            "marks": ["strong"],
-            "text": "열이 어디서 생기고, 어떤 운반체를 타며, 어디서 방출되고, 그 경로를 얼마나 안정적이고 적은 자원으로 운영할 수 있는가"
-          },
-          {
-            "_type": "span",
-            "_key": "s2n",
-            "marks": [],
-            "text": "가 핵심입니다. 공랭은 공기로, 직접 액체 냉각은 냉각판과 액체로 첫 구간의 열을 옮깁니다. 높은 열밀도와 시설 조건이 그 선택의 비중을 바꾸지만, 좋은 설계는 언제나 랙과 건물을 하나의 열 경로로 검증합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2q",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          { "_type": "span", "_key": "s2p", "marks": [], "text": "확인한 자료" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2t",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l2r",
-            "_type": "link",
-            "href": "https://www.energy.gov/hgeo/geothermal/geothermal-and-data-centers",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2s",
-            "marks": ["l2r"],
-            "text": "U.S. Department of Energy — Geothermal and Data Centers"
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2w",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l2u",
-            "_type": "link",
-            "href": "https://handbook.ashrae.org/handbooks/A23/IP/a23_ch20/a23_ch20_ip.aspx",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2v",
-            "marks": ["l2u"],
-            "text": "ASHRAE Handbook — Data Centers and Telecommunication Facilities"
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2z",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l2x",
-            "_type": "link",
-            "href": "https://docs.nvidia.com/reference-architectures/vera-rubin-nvl72-ai-factory/data-center-design",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2y",
-            "marks": ["l2x"],
-            "text": "NVIDIA Reference Architectures — Data Center Design"
+            "text": "Data Center Design"
           }
         ],
         "listItem": "number",
@@ -49082,39 +49246,17 @@
           {
             "_key": "l30",
             "_type": "link",
-            "href": "https://www.opencompute.org/documents/ocp-acs-immersion-requirements-rev-2-1-pdf",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s31",
-            "marks": ["l30"],
-            "text": "Open Compute Project — Immersion Requirements"
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b35",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l33",
-            "_type": "link",
             "href": "https://docs.nvidia.com/dgx-superpod/reference-architecture-scalable-infrastructure-gb200/latest/dgx-superpod-architecture.html",
             "openInNewTab": true
           }
         ],
         "children": [
+          { "_type": "span", "_key": "s2z", "marks": [], "text": "NVIDIA, " },
           {
             "_type": "span",
-            "_key": "s34",
-            "marks": ["l33"],
-            "text": "NVIDIA DGX SuperPOD — Architecture"
+            "_key": "s31",
+            "marks": ["l30"],
+            "text": "DGX SuperPOD architecture with GB200"
           }
         ],
         "listItem": "number",
@@ -49122,22 +49264,34 @@
       },
       {
         "_type": "block",
-        "_key": "b38",
+        "_key": "b37",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l36",
+            "_key": "l34",
             "_type": "link",
-            "href": "https://news.samsung.com/kr/%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90-ai%EB%8D%B0%EC%9D%B4%ED%84%B0%EC%84%BC%ED%84%B0-%EB%83%89%EA%B0%81-%EC%84%A0%EB%8F%84%EA%B8%B0%EC%97%85-%E7%BE%8E-%EB%AA%A8%EB%8D%B1%EC%84%9C%EC%8A%A4-%EC%9D%B8",
+            "href": "https://www.microsoft.com/en-us/microsoft-cloud/blog/2024/12/09/sustainable-by-design-next-generation-datacenters-consume-zero-water-for-cooling/",
             "openInNewTab": true
           }
         ],
         "children": [
           {
             "_type": "span",
-            "_key": "s37",
-            "marks": ["l36"],
-            "text": "삼성전자 뉴스룸 — 모덱서스 솔루션스 인수 발표"
+            "_key": "s33",
+            "marks": [],
+            "text": "Microsoft, "
+          },
+          {
+            "_type": "span",
+            "_key": "s35",
+            "marks": ["l34"],
+            "text": "Datacenters that consume zero water for cooling"
+          },
+          {
+            "_type": "span",
+            "_key": "s36",
+            "marks": [],
+            "text": " (December 9, 2024)"
           }
         ],
         "listItem": "number",
@@ -49156,11 +49310,12 @@
           }
         ],
         "children": [
+          { "_type": "span", "_key": "s38", "marks": [], "text": "NVIDIA, " },
           {
             "_type": "span",
             "_key": "s3a",
             "marks": ["l39"],
-            "text": "NVIDIA DSX — MaxLPS Overview"
+            "text": "DSX MaxLPS overview"
           }
         ],
         "listItem": "number",
@@ -49168,22 +49323,23 @@
       },
       {
         "_type": "block",
-        "_key": "b3e",
+        "_key": "b3f",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l3c",
+            "_key": "l3d",
             "_type": "link",
-            "href": "https://www.energy.gov/sites/default/files/2024-07/best-practice-guide-data-center-design_0.pdf",
+            "href": "https://handbook.ashrae.org/handbooks/A23/IP/a23_ch20/a23_ch20_ip.aspx",
             "openInNewTab": true
           }
         ],
         "children": [
+          { "_type": "span", "_key": "s3c", "marks": [], "text": "ASHRAE, " },
           {
             "_type": "span",
-            "_key": "s3d",
-            "marks": ["l3c"],
-            "text": "U.S. Department of Energy — Best Practices Guide for Energy-Efficient Data Center Design"
+            "_key": "s3e",
+            "marks": ["l3d"],
+            "text": "Data Centers and Telecommunication Facilities"
           }
         ],
         "listItem": "number",
@@ -49193,24 +49349,15 @@
         "_type": "block",
         "_key": "b3h",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l3f",
-            "_type": "link",
-            "href": "https://www.ashrae.org/file%20library/technical%20resources/bookstore/emergence-and-expansion-of-liquid-cooling-in-mainstream-data-centers_wp.pdf",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s3g",
-            "marks": ["l3f"],
-            "text": "ASHRAE — Emergence and Expansion of Liquid Cooling in Mainstream Data Centers"
+            "marks": [],
+            "text": "All sources were checked on December 22, 2026."
           }
-        ],
-        "listItem": "number",
-        "level": 1
+        ]
       }
     ]
   },
