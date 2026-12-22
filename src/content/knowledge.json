@@ -15198,32 +15198,32 @@
   },
   {
     "_id": "knowledge-what-are-ai-model-parameters",
-    "title": "AI 모델의 매개변수란 무엇일까 — 파라미터가 많으면 더 똑똑할까",
-    "summary": "AI 모델의 매개변수는 훈련을 통해 조정되는 숫자입니다. 가중치와 편향이 어떻게 예측을 바꾸는지, 하이퍼파라미터와의 차이, 큰 숫자를 성능으로 읽을 때의 한계와 검증 기준을 살펴봅니다.",
+    "title": "What are AI model parameters — and does more mean smarter?",
+    "summary": "Parameters are the numbers an AI model adjusts during training. Learn how weights and biases shape an answer, how they differ from hyperparameters, and why a bigger parameter count does not prove that a model is better.",
     "slug": "what-are-ai-model-parameters",
     "publishedAt": "2026-12-14T05:26:57.990Z",
-    "updatedAt": "2026-12-14T05:26:58Z",
+    "updatedAt": "2026-12-22T00:00:00Z",
     "category": "How AI Works",
     "categorySlug": "how-ai-works",
     "layer": "topics",
     "tags": ["training", "model-types"],
     "keywords": [
-      "AI 모델",
-      "매개변수",
-      "파라미터",
-      "가중치",
-      "편향",
-      "하이퍼파라미터",
-      "모델 평가",
+      "AI model",
+      "parameters",
+      "weights",
+      "bias",
+      "hyperparameters",
+      "mixture of experts",
+      "model evaluation",
       "LLM"
     ],
     "thumbnail": {
       "_type": "image",
-      "alt": "어두운 남색 서재의 오른쪽 책상 위에 황동 스탠드와 빈 카드, 작은 조절 손잡이가 놓인 모습",
-      "caption": "매개변수는 모델이 학습 과정에서 조정해 두는 수많은 숫자입니다. · DECHIVE",
+      "alt": "A brass desk lamp, blank cards and small brass dials on a wooden desk on the right of a dark navy study",
+      "caption": "Parameters are the many numbers that a model adjusts as it learns. · DECHIVE",
       "asset": {
-        "_id": "7e51d79975c6e0c24e0e55ee433ef0f42710659c-1672x941",
-        "url": "/media/7e51d79975c6e0c24e0e55ee433ef0f42710659c-1672x941",
+        "_id": "cbc5eef82655de81765ff5f3b835f5fcd9629f54-1672x941",
+        "url": "/media/cbc5eef82655de81765ff5f3b835f5fcd9629f54-1672x941",
         "metadata": {
           "dimensions": {
             "width": 1672,
@@ -15233,7 +15233,7 @@
         }
       }
     },
-    "bodyText": "AI 모델의 매개변수(parameter)는 훈련을 거치며 모델이 스스로 조정한 숫자입니다. 가장 흔한 형태는 가중치(weight)와 편향(bias)입니다.[1] 입력의 어느 부분을 얼마나 반영할지, 여러 계산을 거친 뒤 어떤 답에 더 높은 점수를 줄지를 이 숫자들이 함께 정합니다.\n\n‘7B 모델’, ‘1조 파라미터 모델’ 같은 표현의 숫자는 이 학습된 숫자의 개수입니다. 숫자가 크다고 해서 모델 안에 그만큼 많은 문장이나 사실이 서랍처럼 저장되어 있다는 뜻은 아닙니다. 매개변수는 데이터에서 반복적으로 나타난 관계를 계산에 쓰기 좋은 형태로 압축해 둔 값입니다. 그래서 같은 수의 매개변수라도 구조, 학습 데이터, 학습 방법, 평가 과제에 따라 결과가 달라집니다.\n\n먼저, 숫자 하나가 하는 일을 보자\n\n아주 단순한 선형 모델은 입력 x에 가중치 w를 곱하고 편향 b를 더해 예측값을 만듭니다. 예측 = w × x + b처럼 쓸 수 있습니다. 여기서 w와 b가 매개변수입니다. 예를 들어 w가 커지면 입력 x의 영향도 커지고, b는 입력이 0일 때도 결과를 위아래로 옮깁니다.\n\n신경망은 이 계산을 한 번이 아니라 많은 층에서 반복합니다. 한 층의 수많은 가중치가 입력값을 섞고, 다음 층이 그 결과를 다시 변환합니다. 언어 모델에서는 앞의 토큰들이 들어오고, 매개변수를 가진 여러 층의 계산을 거쳐 다음 토큰마다 확률이 나옵니다. 언어 모델은 긴 토큰 열에서 다음 토큰 또는 토큰 열이 나올 확률을 추정하는 모델입니다.[2]\n\n여기서 중요한 점은 숫자 하나가 ‘여름’이나 ‘서울’처럼 사람이 읽을 수 있는 한 가지 의미를 맡는다고 기대하면 안 된다는 것입니다. 의미와 규칙은 대개 수많은 매개변수의 조합과 계산 경로에 걸쳐 나타납니다.\n\n학습할 때 숫자가 바뀐다\n\n처음의 매개변수는 보통 아직 좋은 답을 내지 못합니다. 모델에 학습 예시와 정답을 주면, 모델은 현재 숫자로 예측을 만들고 정답과 얼마나 다른지 손실(loss)로 계산합니다. 그 차이를 줄이는 방향을 구해 매개변수를 조금 조정합니다. 이 조정을 반복하는 과정이 훈련입니다. Google의 설명도 한 번의 학습 반복을 예측을 계산하는 순전파와, 손실·학습률을 바탕으로 매개변수를 조정하는 역전파로 나눕니다.[3]\n\n아래는 “봄 뒤에는”이라는 입력에서 단순화한 흐름입니다. 실제 언어 모델은 한 번의 예시만 보지 않고 아주 많은 토큰과 훨씬 복잡한 계산을 사용하지만, 핵심은 같습니다. 정답에 더 가까워지도록 숫자를 아주 조금씩 바꾸고, 바뀐 숫자를 새 입력에 사용합니다.\n\n매개변수와 하이퍼파라미터는 다르다\n\n둘 다 숫자라서 자주 섞이지만, 누가 언제 정하느냐가 다릅니다. 매개변수는 데이터로부터 훈련 중에 학습되는 값입니다. 반대로 학습률, 배치 크기, 층 수, 훈련 횟수처럼 사람이 설계하거나 실험으로 고르는 값은 보통 하이퍼파라미터(hyperparameter)라고 부릅니다. 예를 들어 학습률은 매개변수를 한 번에 얼마나 크게 바꿀지 정하는 하이퍼파라미터입니다.[1]\n\n프롬프트도 매개변수는 아닙니다. 프롬프트는 실행할 때 모델에 넣는 입력이고, 이미 학습된 매개변수는 그 입력을 처리하는 데 쓰입니다. 미세 조정(fine-tuning)은 기존 매개변수 전부 또는 일부를 새 과제에 맞춰 다시 바꾸는 과정입니다.[4]\n\n파라미터가 많으면 왜 관심을 받을까\n\n매개변수가 늘어나면 모델은 더 복잡한 관계를 표현할 수 있는 여지를 얻습니다. 같은 조건에서 더 큰 모델이 더 좋은 결과를 보인 실험도 있습니다. 다만 원래 Transformer 논문도 큰 모델의 성능 향상과 함께 과적합을 피하기 위한 dropout의 중요성을 함께 보고했습니다.[5]\n\n최근 ‘10조 파라미터’라는 말이 다시 들리는 것도 이 맥락입니다. 화웨이는 2026년 9월 자사 행사 발표에서 기반 모델의 매개변수가 10조에 빠르게 가까워지고 있다는 전망을 제시했고, 10조 규모 모델의 학습·추론에는 더 복잡한 컴퓨팅 시스템이 필요하다고 주장했습니다.[6] 이는 기업이 제시한 규모 전망과 인프라 요구에 관한 발언이지, 매개변수만으로 어떤 모델이 더 낫다고 입증한 성적표는 아닙니다.\n\n특히 ‘파라미터 수’는 다음 정보를 말해 주지 않습니다.\n\n어떤 데이터로 얼마나 신중하게 학습했는지\n\n특정 과제에서 얼마나 정확하고 일관되게 답하는지\n\n사실 오류, 편향, 안전 문제를 얼마나 줄였는지\n\n응답 속도, 메모리 사용량, 운영 비용이 어떤지\n\n모든 매개변수가 매 입력마다 실제 계산에 쓰이는지\n\n총 파라미터와 활성 파라미터\n\n마지막 항목은 희소 전문가 모델(MoE)을 볼 때 특히 중요합니다. 총 매개변수는 매우 커도, 입력 하나를 처리할 때는 그중 일부 전문가만 선택해 계산할 수 있습니다. 그러므로 총 파라미터 수와 한 번의 응답에 쓰는 계산량을 같은 숫자로 취급하면 안 됩니다.\n\n많아도 더 똑똑하다고 단정할 수 없는 이유\n\n매개변수가 많은 모델은 훈련 데이터를 외우기에도 더 유리할 수 있습니다. 낯선 데이터에서 잘 작동하는 일반화가 목표라면, 훈련 점수만 높고 새 사례에서 낮은 성능을 보이는 과적합을 경계해야 합니다. 규제화는 큰 가중치에 벌점을 주어 모델 복잡도를 낮추고 과적합을 줄이는 방법 중 하나입니다.[7]\n\n또한 모델의 실력은 목적에 따라 다릅니다. 짧은 문서를 분류하는 서비스는 더 작은 모델이 충분히 정확하고 빠르며 싸게 운영될 수 있습니다. 반대로 긴 문맥을 다루거나 다양한 언어·작업을 하나의 기반 모델로 처리하려면 더 큰 모델, 더 넓은 데이터, 더 많은 연산이 도움이 될 수 있습니다. ‘더 똑똑하다’는 말은 먼저 어떤 과제, 어떤 오류, 어떤 비용을 뜻하는지 정해야 비교할 수 있습니다.\n\n숫자 대신 이렇게 확인한다\n\n모델 소개에서 파라미터 수를 봤다면, 그 숫자를 결론이 아니라 확인할 질문의 출발점으로 쓰는 편이 좋습니다.\n\n비교 대상의 구조와 학습·추론 조건이 같은지 확인합니다. 파라미터 수만 다른 비교인지부터 봅니다.\n\n내 용도와 가까운 독립 평가 자료에서 점수를 봅니다. 훈련 자료나 개발 과정에 쓰지 않은 자료여야 합니다.\n\n평균 점수와 함께 중요한 실패 사례를 직접 확인합니다. 수치가 높아도 드문 요청, 긴 입력, 사실성처럼 중요한 조건에서 약할 수 있습니다.\n\n정확도 외에 지연 시간, 비용, 메모리, 처리량을 함께 비교합니다. 언어 모델의 지연 시간은 입·출력 토큰 길이, 모델 복잡도, 실행 인프라의 영향을 받습니다.[8]\n\n발표자가 공개한 평가뿐 아니라, 과제와 방법이 분명한 독립 재현·평가가 있는지 확인합니다.\n\n매개변수는 모델의 ‘뇌세포 수’ 같은 직관을 주지만, 더 정확한 비유는 학습으로 조정된 수많은 조절값입니다. 값이 많으면 더 복잡한 함수를 표현할 가능성은 커집니다. 그러나 좋은 데이터, 적절한 구조와 학습, 과적합 방지, 과제에 맞는 평가가 함께 갖춰져야 그 가능성이 실제 성능으로 이어집니다. 그러니 파라미터 수는 모델을 이해하는 중요한 사양이되, 지능의 단독 점수는 아닙니다.\n\n확인한 자료\n\nGoogle for Developers, Machine Learning Glossary\n\nGoogle for Developers, Machine Learning Glossary — language model\n\nGoogle for Developers, Machine Learning Glossary — iteration\n\nGoogle for Developers, Machine Learning Glossary — fine-tuning\n\nVaswani et al., Attention Is All You Need\n\nHuawei, Advancing the Agentic World, Building a Solid Silicon Foundation\n\nGoogle for Developers, Overfitting: L2 regularization\n\nGoogle for Developers, Machine Learning Glossary — latency 구분 매개변수 하이퍼파라미터 누가 정하나 훈련 알고리즘이 데이터에 맞춰 조정 개발자가 설계·실험에서 선택 예 가중치, 편향 학습률, 층 수, 배치 크기 언제 바뀌나 학습 단계마다 조금씩 바뀔 수 있음 보통 한 번의 학습 실행 동안 고정 왜 중요한가 실제 예측 계산에 직접 들어감 학습의 속도·안정성·모델의 크기에 영향",
+    "bodyText": "The parameters of an AI model are the numbers that the model adjusts for itself during training. The main kinds are weights and biases.[1] Together they decide how much each part of the input counts, and which answer gets a higher score.\n\nWhen people say \"a 7B model\" or \"a one-trillion-parameter model\", they mean how many of these numbers it has. It does not mean that the model stores that many sentences or facts, like files in a drawer. Parameters hold patterns found in the training data in a form that is useful for calculation. Two models with the same number of parameters can perform very differently.\n\nWhat does one parameter do?\n\nTake a very simple model: prediction = w × x + b. Here x is the input, w is a weight and b is a bias. Both w and b are parameters.\n\nA larger w gives the input more influence.\n\nb moves the result up or down, even when the input is zero.\n\nIf w is 2 and b is 1, an input of 3 gives 7. Change w to 3 and the same input gives 10.\n\nA neural network repeats this kind of calculation across many layers. In a language model, the text so far passes through the layers, and the result is a probability for each possible next token, a word or part of a word.\n\nDo not expect a single number to stand for \"summer\" or \"London\". Meaning usually comes from many parameters working together.\n\nHow do parameters change during training?\n\nAt first the parameters give poor answers. The model makes a prediction from a training example, and the difference from the right answer is measured as a loss. The parameters are then changed slightly to reduce it. Google's glossary describes each update as two passes: a forward pass that measures the loss, and a backward pass that adjusts the parameters.[2]\n\nA real language model learns from a huge number of tokens, not one sentence. The idea is the same: small changes, repeated many times.\n\nWhat is the difference between parameters and hyperparameters?\n\nThe difference is who sets them, and when. The model learns parameters from data. People, or a tuning tool, choose hyperparameters.[3]\n\nA prompt is not a parameter. It is the input you give when you use the model. Normally, chatting with a model does not change its parameters. Fine-tuning does: it is a second round of training that adjusts them for a particular task.\n\nDoes a model with more parameters give better answers?\n\nNot always. More parameters give a model more room to represent complex patterns, and larger models have often done better in experiments under similar conditions. But room is not the same as skill.\n\nA parameter count does not tell you:\n\nwhat data the model learned from, and how carefully\n\nhow accurate and consistent it is at your task\n\nhow well errors, bias and safety problems were reduced\n\nhow fast it is, how much memory it needs and what it costs\n\nwhether all the parameters are used for each input\n\nA larger model can also find it easier to memorise its training data. This is overfitting: high scores on familiar examples, poor results on new ones. Developers use methods such as regularisation, which discourages very large weights, to reduce it.[4]\n\nSize also has to fit the job. For sorting short documents, a small model may be accurate enough, faster and cheaper. For long texts and many languages, a larger one may help.\n\nTotal and active parameters\n\nThe fifth point matters most for mixture-of-experts (MoE) models. These use only a subset of their parameters, called an expert, for a given token.[5] A model can therefore have a very large total and still do much less work for each token. Do not compare the total of one model with the active number of another.\n\nWhy do companies talk about trillions?\n\nParameter counts are an easy way to talk about scale. In September 2026, for example, Huawei said that the parameters of foundation models were rapidly approaching 10 trillion and projected that they would exceed 100 trillion by 2030.[6] This is a forecast from a company that sells computing equipment. It says something about the machines that may be needed. It does not show that one model is better than another.\n\nWhat should you check instead?\n\nUse the number as the start of your questions, not the end.\n\nIs it a fair comparison? Check whether the design, training and test conditions are similar.\n\nIs there a test close to your use? The test data should not have been used in training.\n\nWhere does it fail? Look at rare requests, long inputs and factual errors, not only the average.\n\nWhat does it cost to run? Compare speed, price and memory as well as accuracy.\n\nWho did the testing? Look for independent results as well as the maker's own.\n\nParameters are sometimes compared to brain cells. A better picture is a huge set of dials tuned by training. More dials allow more complex behaviour, but only good data, good training and honest testing turn that into useful results. The count is an important specification. It is not an intelligence score.\n\nSources checked\n\nGoogle, Machine Learning Glossary: parameter\n\nGoogle, Machine Learning Glossary: iteration\n\nGoogle, Machine Learning Glossary: hyperparameter\n\nGoogle, Overfitting: L2 regularization\n\nGoogle, Machine Learning Glossary: mixture of experts\n\nHuawei, HUAWEI CONNECT 2026 keynote (September 2026)\n\nAll sources were checked again on December 22, 2026. | Parameters Hyperparameters Who sets them The training process, from data Developers, by design or experiment Examples Weights, biases Learning rate, number of layers, batch size When they change Repeatedly during training Usually chosen before a training run What they affect The prediction itself The speed and stability of training, and the model's size",
     "body": [
       {
         "_type": "block",
@@ -15243,7 +15243,7 @@
           {
             "_key": "l3",
             "_type": "link",
-            "href": "https://developers.google.com/machine-learning/glossary/",
+            "href": "https://developers.google.com/machine-learning/glossary/#parameter",
             "openInNewTab": true
           }
         ],
@@ -15252,26 +15252,26 @@
             "_type": "span",
             "_key": "s0",
             "marks": [],
-            "text": "AI 모델의 매개변수(parameter)는 "
+            "text": "The parameters of an AI model are "
           },
           {
             "_type": "span",
             "_key": "s1",
             "marks": ["strong"],
-            "text": "훈련을 거치며 모델이 스스로 조정한 숫자"
+            "text": "the numbers that the model adjusts for itself during training"
           },
           {
             "_type": "span",
             "_key": "s2",
             "marks": [],
-            "text": "입니다. 가장 흔한 형태는 가중치(weight)와 편향(bias)입니다."
+            "text": ". The main kinds are weights and biases."
           },
           { "_type": "span", "_key": "s4", "marks": ["l3"], "text": "[1]" },
           {
             "_type": "span",
             "_key": "s5",
             "marks": [],
-            "text": " 입력의 어느 부분을 얼마나 반영할지, 여러 계산을 거친 뒤 어떤 답에 더 높은 점수를 줄지를 이 숫자들이 함께 정합니다."
+            "text": " Together they decide how much each part of the input counts, and which answer gets a higher score."
           }
         ]
       },
@@ -15285,7 +15285,7 @@
             "_type": "span",
             "_key": "s7",
             "marks": [],
-            "text": "‘7B 모델’, ‘1조 파라미터 모델’ 같은 표현의 숫자는 이 학습된 숫자의 개수입니다. 숫자가 크다고 해서 모델 안에 그만큼 많은 문장이나 사실이 서랍처럼 저장되어 있다는 뜻은 아닙니다. 매개변수는 데이터에서 반복적으로 나타난 관계를 계산에 쓰기 좋은 형태로 압축해 둔 값입니다. 그래서 같은 수의 매개변수라도 구조, 학습 데이터, 학습 방법, 평가 과제에 따라 결과가 달라집니다."
+            "text": "When people say \"a 7B model\" or \"a one-trillion-parameter model\", they mean how many of these numbers it has. It does not mean that the model stores that many sentences or facts, like files in a drawer. Parameters hold patterns found in the training data in a form that is useful for calculation. Two models with the same number of parameters can perform very differently."
           }
         ]
       },
@@ -15299,13 +15299,13 @@
             "_type": "span",
             "_key": "s9",
             "marks": [],
-            "text": "먼저, 숫자 하나가 하는 일을 보자"
+            "text": "What does one parameter do?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "bu",
+        "_key": "bo",
         "style": "normal",
         "markDefs": [],
         "children": [
@@ -15313,182 +15313,146 @@
             "_type": "span",
             "_key": "sb",
             "marks": [],
-            "text": "아주 단순한 선형 모델은 입력 "
+            "text": "Take a very simple model: "
           },
-          { "_type": "span", "_key": "sc", "marks": ["code"], "text": "x" },
-          { "_type": "span", "_key": "sd", "marks": [], "text": "에 가중치 " },
-          { "_type": "span", "_key": "se", "marks": ["code"], "text": "w" },
+          {
+            "_type": "span",
+            "_key": "sc",
+            "marks": ["code"],
+            "text": "prediction = w × x + b"
+          },
+          { "_type": "span", "_key": "sd", "marks": [], "text": ". Here " },
+          { "_type": "span", "_key": "se", "marks": ["code"], "text": "x" },
           {
             "_type": "span",
             "_key": "sf",
             "marks": [],
-            "text": "를 곱하고 편향 "
+            "text": " is the input, "
           },
-          { "_type": "span", "_key": "sg", "marks": ["code"], "text": "b" },
+          { "_type": "span", "_key": "sg", "marks": ["code"], "text": "w" },
           {
             "_type": "span",
             "_key": "sh",
             "marks": [],
-            "text": "를 더해 예측값을 만듭니다. "
+            "text": " is a weight and "
           },
-          {
-            "_type": "span",
-            "_key": "si",
-            "marks": ["code"],
-            "text": "예측 = w × x + b"
-          },
+          { "_type": "span", "_key": "si", "marks": ["code"], "text": "b" },
           {
             "_type": "span",
             "_key": "sj",
             "marks": [],
-            "text": "처럼 쓸 수 있습니다. 여기서 "
+            "text": " is a bias. Both "
           },
           { "_type": "span", "_key": "sk", "marks": ["code"], "text": "w" },
-          { "_type": "span", "_key": "sl", "marks": [], "text": "와 " },
+          { "_type": "span", "_key": "sl", "marks": [], "text": " and " },
           { "_type": "span", "_key": "sm", "marks": ["code"], "text": "b" },
           {
             "_type": "span",
             "_key": "sn",
             "marks": [],
-            "text": "가 매개변수입니다. 예를 들어 "
-          },
-          { "_type": "span", "_key": "so", "marks": ["code"], "text": "w" },
-          {
-            "_type": "span",
-            "_key": "sp",
-            "marks": [],
-            "text": "가 커지면 입력 "
-          },
-          { "_type": "span", "_key": "sq", "marks": ["code"], "text": "x" },
+            "text": " are parameters."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bs",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "sp", "marks": [], "text": "A larger " },
+          { "_type": "span", "_key": "sq", "marks": ["code"], "text": "w" },
           {
             "_type": "span",
             "_key": "sr",
             "marks": [],
-            "text": "의 영향도 커지고, "
-          },
-          { "_type": "span", "_key": "ss", "marks": ["code"], "text": "b" },
-          {
-            "_type": "span",
-            "_key": "st",
-            "marks": [],
-            "text": "는 입력이 0일 때도 결과를 위아래로 옮깁니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "by",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "lw",
-            "_type": "link",
-            "href": "https://developers.google.com/machine-learning/glossary/",
-            "openInNewTab": true
+            "text": " gives the input more influence."
           }
         ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bv",
+        "style": "normal",
+        "markDefs": [],
         "children": [
+          { "_type": "span", "_key": "st", "marks": ["code"], "text": "b" },
           {
             "_type": "span",
-            "_key": "sv",
+            "_key": "su",
             "marks": [],
-            "text": "신경망은 이 계산을 한 번이 아니라 많은 층에서 반복합니다. 한 층의 수많은 가중치가 입력값을 섞고, 다음 층이 그 결과를 다시 변환합니다. 언어 모델에서는 앞의 토큰들이 들어오고, 매개변수를 가진 여러 층의 계산을 거쳐 다음 토큰마다 확률이 나옵니다. 언어 모델은 긴 토큰 열에서 다음 토큰 또는 토큰 열이 나올 확률을 추정하는 모델입니다."
+            "text": " moves the result up or down, even when the input is zero."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b13",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "sw", "marks": [], "text": "If " },
+          { "_type": "span", "_key": "sx", "marks": ["code"], "text": "w" },
+          { "_type": "span", "_key": "sy", "marks": [], "text": " is 2 and " },
+          { "_type": "span", "_key": "sz", "marks": ["code"], "text": "b" },
+          {
+            "_type": "span",
+            "_key": "s10",
+            "marks": [],
+            "text": " is 1, an input of 3 gives 7. Change "
           },
-          { "_type": "span", "_key": "sx", "marks": ["lw"], "text": "[2]" }
+          { "_type": "span", "_key": "s11", "marks": ["code"], "text": "w" },
+          {
+            "_type": "span",
+            "_key": "s12",
+            "marks": [],
+            "text": " to 3 and the same input gives 10."
+          }
         ]
       },
       {
         "_type": "block",
-        "_key": "b10",
+        "_key": "b15",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "sz",
+            "_key": "s14",
             "marks": [],
-            "text": "여기서 중요한 점은 숫자 하나가 ‘여름’이나 ‘서울’처럼 사람이 읽을 수 있는 한 가지 의미를 맡는다고 기대하면 안 된다는 것입니다. 의미와 규칙은 대개 수많은 매개변수의 조합과 계산 경로에 걸쳐 나타납니다."
+            "text": "A neural network repeats this kind of calculation across many layers. In a language model, the text so far passes through the layers, and the result is a probability for each possible next token, a word or part of a word."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b12",
+        "_key": "b17",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s16",
+            "marks": [],
+            "text": "Do not expect a single number to stand for \"summer\" or \"London\". Meaning usually comes from many parameters working together."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b19",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s11",
+            "_key": "s18",
             "marks": [],
-            "text": "학습할 때 숫자가 바뀐다"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b16",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l14",
-            "_type": "link",
-            "href": "https://developers.google.com/machine-learning/glossary/",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s13",
-            "marks": [],
-            "text": "처음의 매개변수는 보통 아직 좋은 답을 내지 못합니다. 모델에 학습 예시와 정답을 주면, 모델은 현재 숫자로 예측을 만들고 정답과 얼마나 다른지 손실(loss)로 계산합니다. 그 차이를 줄이는 방향을 구해 매개변수를 조금 조정합니다. 이 조정을 반복하는 과정이 훈련입니다. Google의 설명도 한 번의 학습 반복을 예측을 계산하는 순전파와, 손실·학습률을 바탕으로 매개변수를 조정하는 역전파로 나눕니다."
-          },
-          { "_type": "span", "_key": "s15", "marks": ["l14"], "text": "[3]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b18",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s17",
-            "marks": [],
-            "text": "아래는 “봄 뒤에는”이라는 입력에서 단순화한 흐름입니다. 실제 언어 모델은 한 번의 예시만 보지 않고 아주 많은 토큰과 훨씬 복잡한 계산을 사용하지만, 핵심은 같습니다. 정답에 더 가까워지도록 숫자를 아주 조금씩 바꾸고, 바뀐 숫자를 새 입력에 사용합니다."
-          }
-        ]
-      },
-      {
-        "_type": "bodyImage",
-        "_key": "i19",
-        "alt": "학습 예시의 정답과 현재 예측을 비교해 가중치와 편향을 조정하고, 학습된 파라미터로 새 입력의 다음 토큰 확률을 계산하는 흐름도",
-        "caption": "매개변수는 정답 문장 자체가 아니라, 입력과 출력 사이의 연결 강도를 학습해 둔 숫자입니다. · DECHIVE",
-        "asset": {
-          "_id": "8267e03e4e6d14ae5394c0ac41ad0a96a7e0a6f9-1672x941",
-          "url": "/media/8267e03e4e6d14ae5394c0ac41ad0a96a7e0a6f9-1672x941",
-          "metadata": {
-            "dimensions": {
-              "width": 1672,
-              "height": 941,
-              "aspectRatio": 1.7768331562167907
-            }
-          }
-        }
-      },
-      {
-        "_type": "block",
-        "_key": "b1b",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1a",
-            "marks": [],
-            "text": "매개변수와 하이퍼파라미터는 다르다"
+            "text": "How do parameters change during training?"
           }
         ]
       },
@@ -15500,292 +15464,307 @@
           {
             "_key": "l1d",
             "_type": "link",
-            "href": "https://developers.google.com/machine-learning/glossary/",
+            "href": "https://developers.google.com/machine-learning/glossary/#iteration",
             "openInNewTab": true
           }
         ],
         "children": [
+          {
+            "_type": "span",
+            "_key": "s1a",
+            "marks": [],
+            "text": "At first the parameters give poor answers. The model makes a prediction from a training example, and the difference from the right answer is measured as a "
+          },
+          {
+            "_type": "span",
+            "_key": "s1b",
+            "marks": ["strong"],
+            "text": "loss"
+          },
           {
             "_type": "span",
             "_key": "s1c",
             "marks": [],
-            "text": "둘 다 숫자라서 자주 섞이지만, 누가 언제 정하느냐가 다릅니다. 매개변수는 데이터로부터 훈련 중에 학습되는 값입니다. 반대로 학습률, 배치 크기, 층 수, 훈련 횟수처럼 사람이 설계하거나 실험으로 고르는 값은 보통 하이퍼파라미터(hyperparameter)라고 부릅니다. 예를 들어 학습률은 매개변수를 한 번에 얼마나 크게 바꿀지 정하는 하이퍼파라미터입니다."
+            "text": ". The parameters are then changed slightly to reduce it. Google's glossary describes each update as two passes: a forward pass that measures the loss, and a backward pass that adjusts the parameters."
           },
-          { "_type": "span", "_key": "s1e", "marks": ["l1d"], "text": "[1]" }
+          { "_type": "span", "_key": "s1e", "marks": ["l1d"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "bodyImage",
+        "_key": "i1g",
+        "alt": "Diagram: in training, a model predicts, compares and adjusts its weights many times, which leaves the trained parameters. In use, new input passes through the same parameters to give the next word",
+        "caption": "Parameters are not stored sentences. They are numbers that link input to output. · DECHIVE",
+        "asset": {
+          "_id": "29beb451b87745f50dff5481fe2d67d1310e166a-1672x941",
+          "url": "/media/29beb451b87745f50dff5481fe2d67d1310e166a-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
+        "_type": "block",
+        "_key": "b1i",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1h",
+            "marks": [],
+            "text": "A real language model learns from a huge number of tokens, not one sentence. The idea is the same: small changes, repeated many times."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1k",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1j",
+            "marks": [],
+            "text": "What is the difference between parameters and hyperparameters?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1o",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1m",
+            "_type": "link",
+            "href": "https://developers.google.com/machine-learning/glossary/#hyperparameter",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1l",
+            "marks": [],
+            "text": "The difference is who sets them, and when. The model learns parameters from data. People, or a tuning tool, choose hyperparameters."
+          },
+          { "_type": "span", "_key": "s1n", "marks": ["l1m"], "text": "[3]" }
         ]
       },
       {
         "_type": "table",
-        "_key": "t1l",
+        "_key": "t1u",
         "rows": [
           {
             "_type": "tableRow",
-            "_key": "r1g",
-            "cells": ["구분", "매개변수", "하이퍼파라미터"]
+            "_key": "r1p",
+            "cells": ["| Parameters", "Hyperparameters"]
           },
           {
             "_type": "tableRow",
-            "_key": "r1h",
+            "_key": "r1q",
             "cells": [
-              "누가 정하나",
-              "훈련 알고리즘이 데이터에 맞춰 조정",
-              "개발자가 설계·실험에서 선택"
+              "Who sets them",
+              "The training process, from data",
+              "Developers, by design or experiment"
             ]
           },
           {
             "_type": "tableRow",
-            "_key": "r1i",
-            "cells": ["예", "가중치, 편향", "학습률, 층 수, 배치 크기"]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r1j",
+            "_key": "r1r",
             "cells": [
-              "언제 바뀌나",
-              "학습 단계마다 조금씩 바뀔 수 있음",
-              "보통 한 번의 학습 실행 동안 고정"
+              "Examples",
+              "Weights, biases",
+              "Learning rate, number of layers, batch size"
             ]
           },
           {
             "_type": "tableRow",
-            "_key": "r1k",
+            "_key": "r1s",
             "cells": [
-              "왜 중요한가",
-              "실제 예측 계산에 직접 들어감",
-              "학습의 속도·안정성·모델의 크기에 영향"
+              "When they change",
+              "Repeatedly during training",
+              "Usually chosen before a training run"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1t",
+            "cells": [
+              "What they affect",
+              "The prediction itself",
+              "The speed and stability of training, and the model's size"
             ]
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1p",
+        "_key": "b1z",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l1n",
-            "_type": "link",
-            "href": "https://developers.google.com/machine-learning/glossary/",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1m",
-            "marks": [],
-            "text": "프롬프트도 매개변수는 아닙니다. 프롬프트는 실행할 때 모델에 넣는 입력이고, 이미 학습된 매개변수는 그 입력을 처리하는 데 쓰입니다. 미세 조정(fine-tuning)은 기존 매개변수 전부 또는 일부를 새 과제에 맞춰 다시 바꾸는 과정입니다."
-          },
-          { "_type": "span", "_key": "s1o", "marks": ["l1n"], "text": "[4]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1r",
-        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s1q",
-            "marks": [],
-            "text": "파라미터가 많으면 왜 관심을 받을까"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b1v",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l1t",
-            "_type": "link",
-            "href": "https://arxiv.org/abs/1706.03762",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s1s",
-            "marks": [],
-            "text": "매개변수가 늘어나면 모델은 더 복잡한 관계를 표현할 수 있는 여지를 얻습니다. 같은 조건에서 더 큰 모델이 더 좋은 결과를 보인 실험도 있습니다. 다만 원래 Transformer 논문도 큰 모델의 성능 향상과 함께 과적합을 피하기 위한 dropout의 중요성을 함께 보고했습니다."
+            "_key": "s1v",
+            "marks": ["strong"],
+            "text": "A prompt is not a parameter."
           },
-          { "_type": "span", "_key": "s1u", "marks": ["l1t"], "text": "[5]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b20",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l1x",
-            "_type": "link",
-            "href": "https://www.huawei.com/en/news/2026/9/hc-wang-keynote",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
           {
             "_type": "span",
             "_key": "s1w",
             "marks": [],
-            "text": "최근 ‘10조 파라미터’라는 말이 다시 들리는 것도 이 맥락입니다. 화웨이는 2026년 9월 자사 행사 발표에서 기반 모델의 매개변수가 10조에 빠르게 가까워지고 있다는 전망을 제시했고, 10조 규모 모델의 학습·추론에는 더 복잡한 컴퓨팅 시스템이 필요하다고 주장했습니다."
+            "text": " It is the input you give when you use the model. Normally, chatting with a model does not change its parameters. "
           },
-          { "_type": "span", "_key": "s1y", "marks": ["l1x"], "text": "[6]" },
           {
             "_type": "span",
-            "_key": "s1z",
+            "_key": "s1x",
+            "marks": ["strong"],
+            "text": "Fine-tuning"
+          },
+          {
+            "_type": "span",
+            "_key": "s1y",
             "marks": [],
-            "text": " 이는 기업이 제시한 규모 전망과 인프라 요구에 관한 발언이지, 매개변수만으로 어떤 모델이 더 낫다고 입증한 성적표는 아닙니다."
+            "text": " does: it is a second round of training that adjusts them for a particular task."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b22",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s21",
-            "marks": [],
-            "text": "특히 ‘파라미터 수’는 다음 정보를 말해 주지 않습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b24",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s23",
-            "marks": [],
-            "text": "어떤 데이터로 얼마나 신중하게 학습했는지"
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b26",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s25",
-            "marks": [],
-            "text": "특정 과제에서 얼마나 정확하고 일관되게 답하는지"
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b28",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s27",
-            "marks": [],
-            "text": "사실 오류, 편향, 안전 문제를 얼마나 줄였는지"
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2a",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s29",
-            "marks": [],
-            "text": "응답 속도, 메모리 사용량, 운영 비용이 어떤지"
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2c",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2b",
-            "marks": [],
-            "text": "모든 매개변수가 매 입력마다 실제 계산에 쓰이는지"
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2e",
-        "style": "h3",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2d",
-            "marks": [],
-            "text": "총 파라미터와 활성 파라미터"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2g",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2f",
-            "marks": [],
-            "text": "마지막 항목은 희소 전문가 모델(MoE)을 볼 때 특히 중요합니다. 총 매개변수는 매우 커도, 입력 하나를 처리할 때는 그중 일부 전문가만 선택해 계산할 수 있습니다. 그러므로 총 파라미터 수와 한 번의 응답에 쓰는 계산량을 같은 숫자로 취급하면 안 됩니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2i",
+        "_key": "b21",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s2h",
+            "_key": "s20",
             "marks": [],
-            "text": "많아도 더 똑똑하다고 단정할 수 없는 이유"
+            "text": "Does a model with more parameters give better answers?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b2m",
+        "_key": "b23",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s22",
+            "marks": [],
+            "text": "Not always. More parameters give a model more room to represent complex patterns, and larger models have often done better in experiments under similar conditions. But room is not the same as skill."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b25",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s24",
+            "marks": [],
+            "text": "A parameter count does not tell you:"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b27",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s26",
+            "marks": [],
+            "text": "what data the model learned from, and how carefully"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b29",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s28",
+            "marks": [],
+            "text": "how accurate and consistent it is at your task"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2b",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2a",
+            "marks": [],
+            "text": "how well errors, bias and safety problems were reduced"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2d",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2c",
+            "marks": [],
+            "text": "how fast it is, how much memory it needs and what it costs"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2f",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2e",
+            "marks": [],
+            "text": "whether all the parameters are used for each input"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2l",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l2k",
+            "_key": "l2j",
             "_type": "link",
             "href": "https://developers.google.com/machine-learning/crash-course/overfitting/regularization",
             "openInNewTab": true
@@ -15794,112 +15773,116 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s2j",
+            "_key": "s2g",
             "marks": [],
-            "text": "매개변수가 많은 모델은 훈련 데이터를 외우기에도 더 유리할 수 있습니다. 낯선 데이터에서 잘 작동하는 일반화가 목표라면, 훈련 점수만 높고 새 사례에서 낮은 성능을 보이는 과적합을 경계해야 합니다. 규제화는 큰 가중치에 벌점을 주어 모델 복잡도를 낮추고 과적합을 줄이는 방법 중 하나입니다."
+            "text": "A larger model can also find it easier to memorise its training data. This is "
           },
-          { "_type": "span", "_key": "s2l", "marks": ["l2k"], "text": "[7]" }
+          {
+            "_type": "span",
+            "_key": "s2h",
+            "marks": ["strong"],
+            "text": "overfitting"
+          },
+          {
+            "_type": "span",
+            "_key": "s2i",
+            "marks": [],
+            "text": ": high scores on familiar examples, poor results on new ones. Developers use methods such as regularisation, which discourages very large weights, to reduce it."
+          },
+          { "_type": "span", "_key": "s2k", "marks": ["l2j"], "text": "[4]" }
         ]
       },
       {
         "_type": "block",
-        "_key": "b2o",
+        "_key": "b2n",
         "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s2n",
+            "_key": "s2m",
             "marks": [],
-            "text": "또한 모델의 실력은 목적에 따라 다릅니다. 짧은 문서를 분류하는 서비스는 더 작은 모델이 충분히 정확하고 빠르며 싸게 운영될 수 있습니다. 반대로 긴 문맥을 다루거나 다양한 언어·작업을 하나의 기반 모델로 처리하려면 더 큰 모델, 더 넓은 데이터, 더 많은 연산이 도움이 될 수 있습니다. ‘더 똑똑하다’는 말은 먼저 어떤 과제, 어떤 오류, 어떤 비용을 뜻하는지 정해야 비교할 수 있습니다."
+            "text": "Size also has to fit the job. For sorting short documents, a small model may be accurate enough, faster and cheaper. For long texts and many languages, a larger one may help."
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b2q",
-        "style": "h2",
+        "_key": "b2p",
+        "style": "h3",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s2p",
+            "_key": "s2o",
             "marks": [],
-            "text": "숫자 대신 이렇게 확인한다"
+            "text": "Total and active parameters"
           }
         ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2s",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2r",
-            "marks": [],
-            "text": "모델 소개에서 파라미터 수를 봤다면, 그 숫자를 결론이 아니라 확인할 질문의 출발점으로 쓰는 편이 좋습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b2u",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2t",
-            "marks": [],
-            "text": "비교 대상의 구조와 학습·추론 조건이 같은지 확인합니다. 파라미터 수만 다른 비교인지부터 봅니다."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
       },
       {
         "_type": "block",
         "_key": "b2w",
         "style": "normal",
-        "markDefs": [],
+        "markDefs": [
+          {
+            "_key": "l2t",
+            "_type": "link",
+            "href": "https://developers.google.com/machine-learning/glossary/#mixture-of-experts",
+            "openInNewTab": true
+          }
+        ],
         "children": [
+          {
+            "_type": "span",
+            "_key": "s2q",
+            "marks": [],
+            "text": "The fifth point matters most for "
+          },
+          {
+            "_type": "span",
+            "_key": "s2r",
+            "marks": ["strong"],
+            "text": "mixture-of-experts (MoE)"
+          },
+          {
+            "_type": "span",
+            "_key": "s2s",
+            "marks": [],
+            "text": " models. These use only a subset of their parameters, called an expert, for a given token."
+          },
+          { "_type": "span", "_key": "s2u", "marks": ["l2t"], "text": "[5]" },
           {
             "_type": "span",
             "_key": "s2v",
             "marks": [],
-            "text": "내 용도와 가까운 독립 평가 자료에서 점수를 봅니다. 훈련 자료나 개발 과정에 쓰지 않은 자료여야 합니다."
+            "text": " A model can therefore have a very large total and still do much less work for each token. Do not compare the total of one model with the active number of another."
           }
-        ],
-        "listItem": "number",
-        "level": 1
+        ]
       },
       {
         "_type": "block",
         "_key": "b2y",
-        "style": "normal",
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s2x",
             "marks": [],
-            "text": "평균 점수와 함께 중요한 실패 사례를 직접 확인합니다. 수치가 높아도 드문 요청, 긴 입력, 사실성처럼 중요한 조건에서 약할 수 있습니다."
+            "text": "Why do companies talk about trillions?"
           }
-        ],
-        "listItem": "number",
-        "level": 1
+        ]
       },
       {
         "_type": "block",
-        "_key": "b32",
+        "_key": "b33",
         "style": "normal",
         "markDefs": [
           {
             "_key": "l30",
             "_type": "link",
-            "href": "https://developers.google.com/machine-learning/glossary/",
+            "href": "https://www.huawei.com/en/news/2026/9/hc-wang-keynote",
             "openInNewTab": true
           }
         ],
@@ -15908,82 +15891,84 @@
             "_type": "span",
             "_key": "s2z",
             "marks": [],
-            "text": "정확도 외에 지연 시간, 비용, 메모리, 처리량을 함께 비교합니다. 언어 모델의 지연 시간은 입·출력 토큰 길이, 모델 복잡도, 실행 인프라의 영향을 받습니다."
+            "text": "Parameter counts are an easy way to talk about scale. In September 2026, for example, Huawei said that the parameters of foundation models were rapidly approaching 10 trillion and projected that they would exceed 100 trillion by 2030."
           },
-          { "_type": "span", "_key": "s31", "marks": ["l30"], "text": "[8]" }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b34",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
+          { "_type": "span", "_key": "s31", "marks": ["l30"], "text": "[6]" },
           {
             "_type": "span",
-            "_key": "s33",
+            "_key": "s32",
             "marks": [],
-            "text": "발표자가 공개한 평가뿐 아니라, 과제와 방법이 분명한 독립 재현·평가가 있는지 확인합니다."
+            "text": " This is a forecast from a company that sells computing equipment. It says something about the machines that may be needed. It does not show that one model is better than another."
           }
-        ],
-        "listItem": "number",
-        "level": 1
+        ]
       },
       {
         "_type": "block",
-        "_key": "b38",
-        "style": "normal",
+        "_key": "b35",
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s35",
+            "_key": "s34",
             "marks": [],
-            "text": "매개변수는 모델의 ‘뇌세포 수’ 같은 직관을 주지만, 더 정확한 비유는 "
-          },
+            "text": "What should you check instead?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b37",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
           {
             "_type": "span",
             "_key": "s36",
-            "marks": ["strong"],
-            "text": "학습으로 조정된 수많은 조절값"
-          },
-          {
-            "_type": "span",
-            "_key": "s37",
             "marks": [],
-            "text": "입니다. 값이 많으면 더 복잡한 함수를 표현할 가능성은 커집니다. 그러나 좋은 데이터, 적절한 구조와 학습, 과적합 방지, 과제에 맞는 평가가 함께 갖춰져야 그 가능성이 실제 성능으로 이어집니다. 그러니 파라미터 수는 모델을 이해하는 중요한 사양이되, 지능의 단독 점수는 아닙니다."
+            "text": "Use the number as the start of your questions, not the end."
           }
         ]
       },
       {
         "_type": "block",
         "_key": "b3a",
-        "style": "h2",
+        "style": "normal",
         "markDefs": [],
         "children": [
-          { "_type": "span", "_key": "s39", "marks": [], "text": "확인한 자료" }
-        ]
+          {
+            "_type": "span",
+            "_key": "s38",
+            "marks": ["strong"],
+            "text": "Is it a fair comparison?"
+          },
+          {
+            "_type": "span",
+            "_key": "s39",
+            "marks": [],
+            "text": " Check whether the design, training and test conditions are similar."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
       },
       {
         "_type": "block",
         "_key": "b3d",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l3b",
-            "_type": "link",
-            "href": "https://developers.google.com/machine-learning/glossary/",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
+            "_key": "s3b",
+            "marks": ["strong"],
+            "text": "Is there a test close to your use?"
+          },
+          {
+            "_type": "span",
             "_key": "s3c",
-            "marks": ["l3b"],
-            "text": "Google for Developers, Machine Learning Glossary"
+            "marks": [],
+            "text": " The test data should not have been used in training."
           }
         ],
         "listItem": "number",
@@ -15993,20 +15978,19 @@
         "_type": "block",
         "_key": "b3g",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l3e",
-            "_type": "link",
-            "href": "https://developers.google.com/machine-learning/glossary/",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
+            "_key": "s3e",
+            "marks": ["strong"],
+            "text": "Where does it fail?"
+          },
+          {
+            "_type": "span",
             "_key": "s3f",
-            "marks": ["l3e"],
-            "text": "Google for Developers, Machine Learning Glossary — language model"
+            "marks": [],
+            "text": " Look at rare requests, long inputs and factual errors, not only the average."
           }
         ],
         "listItem": "number",
@@ -16016,20 +16000,19 @@
         "_type": "block",
         "_key": "b3j",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l3h",
-            "_type": "link",
-            "href": "https://developers.google.com/machine-learning/glossary/",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
+            "_key": "s3h",
+            "marks": ["strong"],
+            "text": "What does it cost to run?"
+          },
+          {
+            "_type": "span",
             "_key": "s3i",
-            "marks": ["l3h"],
-            "text": "Google for Developers, Machine Learning Glossary — iteration"
+            "marks": [],
+            "text": " Compare speed, price and memory as well as accuracy."
           }
         ],
         "listItem": "number",
@@ -16039,20 +16022,19 @@
         "_type": "block",
         "_key": "b3m",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l3k",
-            "_type": "link",
-            "href": "https://developers.google.com/machine-learning/glossary/",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
+            "_key": "s3k",
+            "marks": ["strong"],
+            "text": "Who did the testing?"
+          },
+          {
+            "_type": "span",
             "_key": "s3l",
-            "marks": ["l3k"],
-            "text": "Google for Developers, Machine Learning Glossary — fine-tuning"
+            "marks": [],
+            "text": " Look for independent results as well as the maker's own."
           }
         ],
         "listItem": "number",
@@ -16060,45 +16042,63 @@
       },
       {
         "_type": "block",
-        "_key": "b3p",
+        "_key": "b3q",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l3n",
-            "_type": "link",
-            "href": "https://arxiv.org/abs/1706.03762",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
+            "_key": "s3n",
+            "marks": [],
+            "text": "Parameters are sometimes compared to brain cells. A better picture is "
+          },
+          {
+            "_type": "span",
             "_key": "s3o",
-            "marks": ["l3n"],
-            "text": "Vaswani et al., Attention Is All You Need"
+            "marks": ["strong"],
+            "text": "a huge set of dials tuned by training"
+          },
+          {
+            "_type": "span",
+            "_key": "s3p",
+            "marks": [],
+            "text": ". More dials allow more complex behaviour, but only good data, good training and honest testing turn that into useful results. The count is an important specification. It is not an intelligence score."
           }
-        ],
-        "listItem": "number",
-        "level": 1
+        ]
       },
       {
         "_type": "block",
         "_key": "b3s",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l3q",
-            "_type": "link",
-            "href": "https://www.huawei.com/en/news/2026/9/hc-wang-keynote",
-            "openInNewTab": true
-          }
-        ],
+        "style": "h2",
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s3r",
-            "marks": ["l3q"],
-            "text": "Huawei, Advancing the Agentic World, Building a Solid Silicon Foundation"
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3w",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3u",
+            "_type": "link",
+            "href": "https://developers.google.com/machine-learning/glossary/#parameter",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s3t", "marks": [], "text": "Google, " },
+          {
+            "_type": "span",
+            "_key": "s3v",
+            "marks": ["l3u"],
+            "text": "Machine Learning Glossary: parameter"
           }
         ],
         "listItem": "number",
@@ -16106,22 +16106,71 @@
       },
       {
         "_type": "block",
-        "_key": "b3v",
+        "_key": "b40",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l3t",
+            "_key": "l3y",
+            "_type": "link",
+            "href": "https://developers.google.com/machine-learning/glossary/#iteration",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s3x", "marks": [], "text": "Google, " },
+          {
+            "_type": "span",
+            "_key": "s3z",
+            "marks": ["l3y"],
+            "text": "Machine Learning Glossary: iteration"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b44",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l42",
+            "_type": "link",
+            "href": "https://developers.google.com/machine-learning/glossary/#hyperparameter",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s41", "marks": [], "text": "Google, " },
+          {
+            "_type": "span",
+            "_key": "s43",
+            "marks": ["l42"],
+            "text": "Machine Learning Glossary: hyperparameter"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b48",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l46",
             "_type": "link",
             "href": "https://developers.google.com/machine-learning/crash-course/overfitting/regularization",
             "openInNewTab": true
           }
         ],
         "children": [
+          { "_type": "span", "_key": "s45", "marks": [], "text": "Google, " },
           {
             "_type": "span",
-            "_key": "s3u",
-            "marks": ["l3t"],
-            "text": "Google for Developers, Overfitting: L2 regularization"
+            "_key": "s47",
+            "marks": ["l46"],
+            "text": "Overfitting: L2 regularization"
           }
         ],
         "listItem": "number",
@@ -16129,26 +16178,71 @@
       },
       {
         "_type": "block",
-        "_key": "b3y",
+        "_key": "b4c",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l3w",
+            "_key": "l4a",
             "_type": "link",
-            "href": "https://developers.google.com/machine-learning/glossary/",
+            "href": "https://developers.google.com/machine-learning/glossary/#mixture-of-experts",
             "openInNewTab": true
           }
         ],
         "children": [
+          { "_type": "span", "_key": "s49", "marks": [], "text": "Google, " },
           {
             "_type": "span",
-            "_key": "s3x",
-            "marks": ["l3w"],
-            "text": "Google for Developers, Machine Learning Glossary — latency"
+            "_key": "s4b",
+            "marks": ["l4a"],
+            "text": "Machine Learning Glossary: mixture of experts"
           }
         ],
         "listItem": "number",
         "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4h",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4e",
+            "_type": "link",
+            "href": "https://www.huawei.com/en/news/2026/9/hc-wang-keynote",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s4d", "marks": [], "text": "Huawei, " },
+          {
+            "_type": "span",
+            "_key": "s4f",
+            "marks": ["l4e"],
+            "text": "HUAWEI CONNECT 2026 keynote"
+          },
+          {
+            "_type": "span",
+            "_key": "s4g",
+            "marks": [],
+            "text": " (September 2026)"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4j",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4i",
+            "marks": [],
+            "text": "All sources were checked again on December 22, 2026."
+          }
+        ]
       }
     ]
   },
