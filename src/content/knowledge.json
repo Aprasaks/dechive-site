@@ -44895,31 +44895,31 @@
   },
   {
     "_id": "knowledge-what-is-a-token-in-ai",
-    "title": "AI의 토큰이란 무엇일까 — 글자 수와 다른 AI의 처리 단위",
-    "summary": "토큰은 AI가 텍스트를 읽고 만들어 내는 처리 단위입니다. 글자·단어 수와 왜 다른지, 입력·출력 토큰은 무엇인지, 실제 사용량은 어떻게 확인하는지 차근차근 설명합니다.",
+    "title": "What is a token in AI — and how many words is it?",
+    "summary": "A token is a small piece of text that an AI reads or writes. In English, 100 tokens are about 75 words. See how text is cut, why tokens decide the price and the limits, and how to count them for your own text.",
     "slug": "what-is-a-token-in-ai",
     "publishedAt": "2026-12-09T23:44:30.826Z",
-    "updatedAt": "2026-12-09T23:44:31Z",
+    "updatedAt": "2026-12-22T00:00:00Z",
     "category": "How AI Works",
     "categorySlug": "how-ai-works",
     "layer": "topics",
     "tags": ["tokens"],
     "keywords": [
-      "AI 토큰",
-      "토큰화",
+      "AI token",
+      "what is a token",
+      "tokens to words",
       "tokenizer",
-      "컨텍스트 윈도우",
-      "입력 토큰",
-      "출력 토큰",
-      "tiktoken"
+      "input and output tokens",
+      "context window",
+      "token cost"
     ],
     "thumbnail": {
       "_type": "image",
-      "alt": "어두운 남색 서재의 오른쪽 책상 위에 작은 종이 조각과 황동 블록이 놓인 장면",
-      "caption": "AI는 사람이 쓴 텍스트를 바로 읽기보다, 처리할 수 있는 작은 단위로 나눕니다. · DECHIVE",
+      "alt": "Strips of paper and small brass blocks lie in pieces on a wooden desk in a dark navy study",
+      "caption": "You write sentences. The AI sees small pieces. · DECHIVE",
       "asset": {
-        "_id": "628de999ebd21cd78e1cea0e3dba6eba35f9ca56-1672x941",
-        "url": "/media/628de999ebd21cd78e1cea0e3dba6eba35f9ca56-1672x941",
+        "_id": "7d2aac8f97405bd7df45f29058d491e581689782-1672x941",
+        "url": "/media/7d2aac8f97405bd7df45f29058d491e581689782-1672x941",
         "metadata": {
           "dimensions": {
             "width": 1672,
@@ -44929,40 +44929,27 @@
         }
       }
     },
-    "bodyText": "AI에서 말하는 토큰(token)은 모델이 텍스트를 처리하기 위해 쓰는 단위입니다. 사람이 보는 글자나 단어를 그대로 하나씩 세는 단위는 아닙니다. 문장을 보내면 먼저 토크나이저(tokenizer)가 텍스트를 토큰으로 나누고, 모델은 그 토큰들의 순서를 바탕으로 다음 토큰을 예측합니다.[1]\n\n그래서 “이 문장은 몇 글자일까?”와 “이 문장은 몇 토큰일까?”는 다른 질문입니다. 토큰은 글자 하나, 단어의 일부, 온전한 단어, 문장 부호가 될 수 있고 공백도 나누는 방식에 영향을 줍니다.[1] 최근 토큰 사용량을 다룬 소식이 낯설게 느껴지는 이유도 여기에 있습니다. 먼저 이 단위를 알면 모델의 입력 한도, 응답 길이, API 사용량을 더 정확히 읽을 수 있습니다.\n\n토큰은 AI가 읽는 텍스트의 조각이다\n\n텍스트 생성 모델은 문자 자체를 이해하는 방식으로 문장을 다루지 않습니다. 텍스트를 숫자로 표현된 토큰의 순서로 바꾼 뒤, 앞에 놓인 토큰들을 참고해 다음에 올 토큰의 가능성을 계산합니다. OpenAI가 공개한 tiktoken도 이를 “텍스트를 토큰으로 바꾸는 BPE 토크나이저”로 설명합니다.[2]\n\n여기서 중요한 점은 토큰이 고정된 언어학 단위가 아니라는 것입니다. 같은 단어라도 앞의 공백, 대문자 여부, 주변 문장 부호에 따라 다르게 나뉠 수 있습니다. 또 어떤 토큰 ID가 무엇을 뜻하는지는 해당 인코딩에만 해당합니다.[1] 즉, 토큰은 ‘의미가 완성된 낱말 목록’이라기보다 모델이 다룰 수 있도록 텍스트를 압축해 나눈 조각에 가깝습니다.\n\n글자 수와 왜 다를까?\n\n사람은 보통 글자 수나 어절 수로 문장 길이를 가늠합니다. 반면 토큰화는 자주 함께 등장하는 문자 조합을 하나의 조각으로 잡을 수도, 드문 표현을 여러 조각으로 나눌 수도 있습니다. 그래서 같은 글자 수라도 토큰 수는 달라질 수 있습니다.\n\n영어의 경우 1토큰을 대략 4글자, 또는 단어의 약 4분의 3으로 볼 수 있다는 안내가 있지만 이는 빠른 감을 위한 근사치일 뿐입니다.[1] 한국어·코드·URL·이모지처럼 문자의 구성과 반복 패턴이 다른 텍스트에는 이 비율을 그대로 적용할 수 없습니다.\n\n같은 문장도 모델마다 다를 수 있다\n\n모델마다 사용하는 인코딩이 다를 수 있으므로, 한 토크나이저에서 본 결과를 다른 모델의 정확한 결과라고 단정하면 안 됩니다. OpenAI도 같은 텍스트의 토큰 수가 모델·인코딩·언어에 따라 달라진다고 안내합니다.[1] 비용이나 길이 제한을 판단해야 한다면 “대략 몇 글자”가 아니라 실제 사용할 모델을 기준으로 확인해야 합니다.\n\n입력 토큰과 출력 토큰\n\n대화형 AI에 질문을 보낼 때, 질문과 함께 전달한 지시문·대화 기록·첨부 정보는 입력 토큰이 됩니다. 모델이 답을 만들며 생성한 글은 출력 토큰입니다. 어떤 서비스에서는 이전 입력을 다시 활용한 캐시 입력 토큰이나, 추론 모델이 내부적으로 쓰는 reasoning token도 별도로 사용량에 포함될 수 있습니다.[1]\n\n짧게 보이는 답변이 늘 적은 토큰을 쓴다는 뜻은 아닙니다. 특히 추론 모델에서는 화면에 나타난 답보다 더 많은 내부 토큰이 사용될 수 있습니다.[1] 반대로 긴 프롬프트를 반복해 보내면, 답이 짧아도 입력 토큰이 커질 수 있습니다.\n\n컨텍스트 윈도우는 ‘이번에 함께 볼 수 있는 양’이다\n\n토큰은 길이 제한을 이해하는 데도 쓰입니다. 컨텍스트 윈도우(context window)는 모델이 한 요청에서 함께 다룰 수 있는 토큰의 범위입니다. 입력 토큰만의 한도가 아니라, 모델과 API의 규칙에 따라 출력 및 추론에 쓸 여유도 고려해야 합니다.[1]\n\n컨텍스트 윈도우가 크다고 해서 모델이 긴 문서의 모든 부분을 똑같이 잘 활용한다는 보장은 아닙니다. 또한 요청 전체의 토큰 수에는 메시지 역할, 도구 정의, 이미지, 파일, 구조화된 형식처럼 화면의 본문 글자만으로 알 수 없는 요소도 포함될 수 있습니다.[1] ‘붙여 넣은 글자 수’만으로 API 요청 크기를 확정하기 어려운 이유입니다.\n\n실제로 확인하는 방법\n\n정확한 토큰 수가 필요할 때는 추측 대신 모델에 맞는 계수 도구를 씁니다. OpenAI는 일반 텍스트를 살펴보는 Tokenizer와, 특정 모델 인코딩을 선택하는 tiktoken 사용을 안내합니다.[1] 메시지·이미지·도구 등이 포함된 완전한 Responses API 입력은 별도의 입력 토큰 계수 API로 확인할 수 있으며, 이 수에는 메시지 구조에 쓰인 토큰도 포함됩니다.[1]\n\n확인할 때는 다음 순서가 실용적입니다.\n\n실제로 사용할 모델과 API 형식을 정합니다.\n\n대표적인 한국어 문장, 긴 문서, 코드처럼 서비스에서 자주 쓰일 입력을 준비합니다.\n\n평문만 보면 토크나이저로, 메시지·도구·파일까지 포함하면 전체 입력 계수 기능으로 확인합니다.\n\n요청 뒤에는 응답의 usage 필드에서 실제 입력·출력·전체 사용량을 기록합니다.[1]\n\n비용은 토큰당 단가만 보지 말고, 같은 작업을 끝내는 데 든 전체 토큰과 결과 품질을 함께 비교합니다.[1]\n\n토큰은 AI가 문장을 ‘몇 글자’로 세는 방식이 아니라, 특정 모델이 텍스트를 받아들이고 만들어 내기 위해 사용하는 처리 단위입니다. 글자 수는 빠른 짐작에 도움이 될 수 있지만, 한도·비용·성능을 판단할 근거가 되지는 않습니다. 필요한 순간에는 반드시 대상 모델과 실제 요청 형태로 토큰을 재어 보는 것이 가장 확실합니다.\n\n확인한 자료\n\nOpenAI Help Center — Understanding and counting tokens\n\nOpenAI — tiktoken 비교 글자 수 토큰 수 무엇을 세나 사람이 보이는 문자 특정 모델이 나눈 처리 조각 공백의 영향 보통 한 글자로 셀 수 있음 앞뒤 단어와 함께 나뉘는 방식에 영향 언어·모델 차이 셈 규칙이 비교적 단순함 인코딩과 언어에 따라 크게 달라질 수 있음 정확한 확인 문자 수 세기 대상 모델의 토크나이저 또는 계수 도구 사용 구분 뜻 사용자가 보게 되는가 입력 토큰 요청으로 모델에 넣은 내용 보통 프롬프트·대화 기록으로 확인 가능 출력 토큰 모델이 생성한 내용 답변으로 보임 캐시 입력 토큰 앞선 입력 중 다시 활용된 부분 서비스의 사용량 정보에서 확인 추론 토큰 일부 추론 모델이 답변 전 내부적으로 쓴 토큰 답변 본문에는 보이지 않을 수 있음",
+    "bodyText": "A token is a small piece of text that an AI reads or writes. It can be a whole word, a part of a word, a single letter or a punctuation mark.\n\nIn English, 100 tokens are about 75 words.[1] This is a rough guide, not an exact rule.\n\nHow does AI cut a sentence into tokens?\n\nA small program, the tokenizer, cuts the text first. Then every piece becomes a number. The AI works with these numbers.\n\nCommon words often stay in one piece. Rare or long words are cut into several.\n\nSmall changes matter too. \"red\", \"Red\" and \"red\" with a space in front can be different tokens.\n\nHow many tokens is my text?\n\nFor other languages, code or emojis, this table does not work. The same text can also give different numbers in two different models.\n\nWhy do tokens matter to me?\n\nBecause two things are counted in tokens.\n\n1. The price. When a developer uses an AI through its API, the bill counts tokens. There are two kinds:\n\nInput tokens: everything you send, also the earlier conversation and files\n\nOutput tokens: what the AI writes\n\nOutput usually costs more. An example with prices of $2 for 1 million input tokens and $10 for 1 million output tokens:\n\n1,000 tokens in: 1,000 ÷ 1,000,000 × $2 = $0.002\n\n1,000 tokens out: 1,000 ÷ 1,000,000 × $10 = $0.01\n\nTogether that is $0.012, a little more than one cent.\n\n2. The limit. A model can look at only a certain number of tokens at once. This is the context window. If a chat becomes too long, the AI may lose the beginning.\n\nWhy can a short answer use many tokens?\n\nSome models think before they answer. These reasoning tokens are not shown as answer text, but they are counted as usage.\n\nSo a short \"yes\" can cost more than it looks.\n\nHow can I count tokens exactly?\n\nFor one text, use the tokenizer page of OpenAI, or the tool of your own AI company.\n\nFor a program, use a library such as tiktoken.\n\nAfter a real request, read the usage numbers in the reply. Only these show the full amount.\n\nHow can I use fewer tokens?\n\nStart a new chat for a new topic. An old, long chat is sent again and again.\n\nSend only the pages you need, not the whole file.\n\nSay how long the answer should be, for example \"in three sentences\".\n\nDo I need to think about tokens in a normal chat app?\n\nMostly not. With a monthly plan you do not pay for each token. But if the AI forgets the start of a long chat, now you know the reason.\n\nSources checked\n\nOpenAI Help Center, Understanding and counting tokens\n\nOpenAI, tiktoken\n\nAll sources were checked on December 22, 2026. English text Tokens (about) 1 word 1 to 2 75 words 100 750 words, a longer blog post 1,000 75,000 words, a novel 100,000",
     "body": [
       {
         "_type": "block",
-        "_key": "b5",
+        "_key": "b3",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l3",
-            "_type": "link",
-            "href": "https://help.openai.com/en/articles/4936856-understanding-and-counting-tokens",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
-          {
-            "_type": "span",
-            "_key": "s0",
-            "marks": [],
-            "text": "AI에서 말하는 "
-          },
+          { "_type": "span", "_key": "s0", "marks": [], "text": "A " },
           {
             "_type": "span",
             "_key": "s1",
             "marks": ["strong"],
-            "text": "토큰(token)은 모델이 텍스트를 처리하기 위해 쓰는 단위"
+            "text": "token"
           },
           {
             "_type": "span",
             "_key": "s2",
             "marks": [],
-            "text": "입니다. 사람이 보는 글자나 단어를 그대로 하나씩 세는 단위는 아닙니다. 문장을 보내면 먼저 토크나이저(tokenizer)가 텍스트를 토큰으로 나누고, 모델은 그 토큰들의 순서를 바탕으로 다음 토큰을 예측합니다."
-          },
-          { "_type": "span", "_key": "s4", "marks": ["l3"], "text": "[1]" }
+            "text": " is a small piece of text that an AI reads or writes. It can be a whole word, a part of a word, a single letter or a punctuation mark."
+          }
         ]
       },
       {
@@ -44980,16 +44967,23 @@
         "children": [
           {
             "_type": "span",
-            "_key": "s6",
+            "_key": "s4",
             "marks": [],
-            "text": "그래서 “이 문장은 몇 글자일까?”와 “이 문장은 몇 토큰일까?”는 다른 질문입니다. 토큰은 글자 하나, 단어의 일부, 온전한 단어, 문장 부호가 될 수 있고 공백도 나누는 방식에 영향을 줍니다."
+            "text": "In English, "
           },
+          {
+            "_type": "span",
+            "_key": "s5",
+            "marks": ["strong"],
+            "text": "100 tokens are about 75 words"
+          },
+          { "_type": "span", "_key": "s6", "marks": [], "text": "." },
           { "_type": "span", "_key": "s8", "marks": ["l7"], "text": "[1]" },
           {
             "_type": "span",
             "_key": "s9",
             "marks": [],
-            "text": " 최근 토큰 사용량을 다룬 소식이 낯설게 느껴지는 이유도 여기에 있습니다. 먼저 이 단위를 알면 모델의 입력 한도, 응답 길이, API 사용량을 더 정확히 읽을 수 있습니다."
+            "text": " This is a rough guide, not an exact rule."
           }
         ]
       },
@@ -45003,108 +44997,44 @@
             "_type": "span",
             "_key": "sb",
             "marks": [],
-            "text": "토큰은 AI가 읽는 텍스트의 조각이다"
+            "text": "How does AI cut a sentence into tokens?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "bi",
+        "_key": "bg",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "lg",
-            "_type": "link",
-            "href": "https://github.com/openai/tiktoken",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "sd",
             "marks": [],
-            "text": "텍스트 생성 모델은 문자 자체를 이해하는 방식으로 문장을 다루지 않습니다. 텍스트를 숫자로 표현된 토큰의 순서로 바꾼 뒤, 앞에 놓인 토큰들을 참고해 다음에 올 토큰의 가능성을 계산합니다. OpenAI가 공개한 "
+            "text": "A small program, the "
           },
           {
             "_type": "span",
             "_key": "se",
-            "marks": ["code"],
-            "text": "tiktoken"
+            "marks": ["em"],
+            "text": "tokenizer"
           },
           {
             "_type": "span",
             "_key": "sf",
             "marks": [],
-            "text": "도 이를 “텍스트를 토큰으로 바꾸는 BPE 토크나이저”로 설명합니다."
-          },
-          { "_type": "span", "_key": "sh", "marks": ["lg"], "text": "[2]" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bn",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "lk",
-            "_type": "link",
-            "href": "https://help.openai.com/en/articles/4936856-understanding-and-counting-tokens",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sj",
-            "marks": [],
-            "text": "여기서 중요한 점은 토큰이 고정된 언어학 단위가 아니라는 것입니다. 같은 단어라도 앞의 공백, 대문자 여부, 주변 문장 부호에 따라 다르게 나뉠 수 있습니다. 또 어떤 토큰 ID가 무엇을 뜻하는지는 해당 인코딩에만 해당합니다."
-          },
-          { "_type": "span", "_key": "sl", "marks": ["lk"], "text": "[1]" },
-          {
-            "_type": "span",
-            "_key": "sm",
-            "marks": [],
-            "text": " 즉, 토큰은 ‘의미가 완성된 낱말 목록’이라기보다 모델이 다룰 수 있도록 텍스트를 압축해 나눈 조각에 가깝습니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "bp",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "so",
-            "marks": [],
-            "text": "글자 수와 왜 다를까?"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "br",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "sq",
-            "marks": [],
-            "text": "사람은 보통 글자 수나 어절 수로 문장 길이를 가늠합니다. 반면 토큰화는 자주 함께 등장하는 문자 조합을 하나의 조각으로 잡을 수도, 드문 표현을 여러 조각으로 나눌 수도 있습니다. 그래서 같은 글자 수라도 토큰 수는 달라질 수 있습니다."
+            "text": ", cuts the text first. Then every piece becomes a number. The AI works with these numbers."
           }
         ]
       },
       {
         "_type": "bodyImage",
-        "_key": "is",
-        "alt": "사람이 쓴 텍스트가 토크나이저를 거쳐 여러 토큰 조각과 모델이 다루는 토큰 ID 순서로 바뀌는 흐름도",
-        "caption": "텍스트를 어떤 조각으로 나누는지는 모델의 인코딩에 따라 달라집니다. · DECHIVE",
+        "_key": "ih",
+        "alt": "Diagram: a sentence is cut into tokens, and each token becomes a number for the AI",
+        "caption": "A simplified example. The real cut depends on the model. · DECHIVE",
         "asset": {
-          "_id": "120f4a5eef454f2e8eba02954720cf64d1156c0a-1672x941",
-          "url": "/media/120f4a5eef454f2e8eba02954720cf64d1156c0a-1672x941",
+          "_id": "3a46bba957f2261067243ca0d363657004e508fc-1672x941",
+          "url": "/media/3a46bba957f2261067243ca0d363657004e508fc-1672x941",
           "metadata": {
             "dimensions": {
               "width": 1672,
@@ -45116,387 +45046,502 @@
       },
       {
         "_type": "block",
-        "_key": "bx",
+        "_key": "bj",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "lu",
-            "_type": "link",
-            "href": "https://help.openai.com/en/articles/4936856-understanding-and-counting-tokens",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "st",
+            "_key": "si",
             "marks": [],
-            "text": "영어의 경우 1토큰을 대략 4글자, 또는 단어의 약 4분의 3으로 볼 수 있다는 안내가 있지만 이는 빠른 감을 위한 근사치일 뿐입니다."
-          },
-          { "_type": "span", "_key": "sv", "marks": ["lu"], "text": "[1]" },
+            "text": "Common words often stay in one piece. Rare or long words are cut into several."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bl",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
           {
             "_type": "span",
-            "_key": "sw",
+            "_key": "sk",
             "marks": [],
-            "text": " 한국어·코드·URL·이모지처럼 문자의 구성과 반복 패턴이 다른 텍스트에는 이 비율을 그대로 적용할 수 없습니다."
+            "text": "Small changes matter too. \"red\", \"Red\" and \"red\" with a space in front can be different tokens."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bn",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sm",
+            "marks": [],
+            "text": "How many tokens is my text?"
           }
         ]
       },
       {
         "_type": "table",
-        "_key": "t13",
+        "_key": "tt",
         "rows": [
           {
             "_type": "tableRow",
-            "_key": "ry",
-            "cells": ["비교", "글자 수", "토큰 수"]
+            "_key": "ro",
+            "cells": ["English text", "Tokens (about)"]
+          },
+          { "_type": "tableRow", "_key": "rp", "cells": ["1 word", "1 to 2"] },
+          { "_type": "tableRow", "_key": "rq", "cells": ["75 words", "100"] },
+          {
+            "_type": "tableRow",
+            "_key": "rr",
+            "cells": ["750 words, a longer blog post", "1,000"]
           },
           {
             "_type": "tableRow",
-            "_key": "rz",
-            "cells": [
-              "무엇을 세나",
-              "사람이 보이는 문자",
-              "특정 모델이 나눈 처리 조각"
-            ]
+            "_key": "rs",
+            "cells": ["75,000 words, a novel", "100,000"]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bv",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "su",
+            "marks": [],
+            "text": "For other languages, code or emojis, this table does not work. The same text can also give different numbers in two different models."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bx",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sw",
+            "marks": [],
+            "text": "Why do tokens matter to me?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bz",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sy",
+            "marks": [],
+            "text": "Because two things are counted in tokens."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b12",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s10",
+            "marks": ["strong"],
+            "text": "1. The price."
           },
           {
-            "_type": "tableRow",
-            "_key": "r10",
-            "cells": [
-              "공백의 영향",
-              "보통 한 글자로 셀 수 있음",
-              "앞뒤 단어와 함께 나뉘는 방식에 영향"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r11",
-            "cells": [
-              "언어·모델 차이",
-              "셈 규칙이 비교적 단순함",
-              "인코딩과 언어에 따라 크게 달라질 수 있음"
-            ]
-          },
-          {
-            "_type": "tableRow",
-            "_key": "r12",
-            "cells": [
-              "정확한 확인",
-              "문자 수 세기",
-              "대상 모델의 토크나이저 또는 계수 도구 사용"
-            ]
+            "_type": "span",
+            "_key": "s11",
+            "marks": [],
+            "text": " When a developer uses an AI through its API, the bill counts tokens. There are two kinds:"
           }
         ]
       },
       {
         "_type": "block",
         "_key": "b15",
-        "style": "h3",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
+            "_key": "s13",
+            "marks": ["strong"],
+            "text": "Input tokens:"
+          },
+          {
+            "_type": "span",
             "_key": "s14",
             "marks": [],
-            "text": "같은 문장도 모델마다 다를 수 있다"
+            "text": " everything you send, also the earlier conversation and files"
           }
-        ]
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b18",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s16",
+            "marks": ["strong"],
+            "text": "Output tokens:"
+          },
+          {
+            "_type": "span",
+            "_key": "s17",
+            "marks": [],
+            "text": " what the AI writes"
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
         "_key": "b1a",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l17",
-            "_type": "link",
-            "href": "https://help.openai.com/en/articles/4936856-understanding-and-counting-tokens",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
-          {
-            "_type": "span",
-            "_key": "s16",
-            "marks": [],
-            "text": "모델마다 사용하는 인코딩이 다를 수 있으므로, 한 토크나이저에서 본 결과를 다른 모델의 정확한 결과라고 단정하면 안 됩니다. OpenAI도 같은 텍스트의 토큰 수가 모델·인코딩·언어에 따라 달라진다고 안내합니다."
-          },
-          { "_type": "span", "_key": "s18", "marks": ["l17"], "text": "[1]" },
           {
             "_type": "span",
             "_key": "s19",
             "marks": [],
-            "text": " 비용이나 길이 제한을 판단해야 한다면 “대략 몇 글자”가 아니라 실제 사용할 모델을 기준으로 확인해야 합니다."
+            "text": "Output usually costs more. An example with prices of $2 for 1 million input tokens and $10 for 1 million output tokens:"
           }
         ]
       },
       {
         "_type": "block",
         "_key": "b1c",
-        "style": "h2",
+        "style": "normal",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s1b",
             "marks": [],
-            "text": "입력 토큰과 출력 토큰"
+            "text": "1,000 tokens in: 1,000 ÷ 1,000,000 × $2 = $0.002"
           }
-        ]
+        ],
+        "listItem": "bullet",
+        "level": 1
       },
       {
         "_type": "block",
-        "_key": "b1k",
+        "_key": "b1e",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l1i",
-            "_type": "link",
-            "href": "https://help.openai.com/en/articles/4936856-understanding-and-counting-tokens",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s1d",
             "marks": [],
-            "text": "대화형 AI에 질문을 보낼 때, 질문과 함께 전달한 지시문·대화 기록·첨부 정보는 "
-          },
-          {
-            "_type": "span",
-            "_key": "s1e",
-            "marks": ["strong"],
-            "text": "입력 토큰"
-          },
+            "text": "1,000 tokens out: 1,000 ÷ 1,000,000 × $10 = $0.01"
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1g",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
           {
             "_type": "span",
             "_key": "s1f",
             "marks": [],
-            "text": "이 됩니다. 모델이 답을 만들며 생성한 글은 "
-          },
-          {
-            "_type": "span",
-            "_key": "s1g",
-            "marks": ["strong"],
-            "text": "출력 토큰"
-          },
-          {
-            "_type": "span",
-            "_key": "s1h",
-            "marks": [],
-            "text": "입니다. 어떤 서비스에서는 이전 입력을 다시 활용한 캐시 입력 토큰이나, 추론 모델이 내부적으로 쓰는 reasoning token도 별도로 사용량에 포함될 수 있습니다."
-          },
-          { "_type": "span", "_key": "s1j", "marks": ["l1i"], "text": "[1]" }
+            "text": "Together that is $0.012, a little more than one cent."
+          }
         ]
       },
       {
-        "_type": "table",
-        "_key": "t1q",
-        "rows": [
+        "_type": "block",
+        "_key": "b1l",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
           {
-            "_type": "tableRow",
-            "_key": "r1l",
-            "cells": ["구분", "뜻", "사용자가 보게 되는가"]
+            "_type": "span",
+            "_key": "s1h",
+            "marks": ["strong"],
+            "text": "2. The limit."
           },
           {
-            "_type": "tableRow",
-            "_key": "r1m",
-            "cells": [
-              "입력 토큰",
-              "요청으로 모델에 넣은 내용",
-              "보통 프롬프트·대화 기록으로 확인 가능"
-            ]
+            "_type": "span",
+            "_key": "s1i",
+            "marks": [],
+            "text": " A model can look at only a certain number of tokens at once. This is the "
           },
           {
-            "_type": "tableRow",
-            "_key": "r1n",
-            "cells": ["출력 토큰", "모델이 생성한 내용", "답변으로 보임"]
+            "_type": "span",
+            "_key": "s1j",
+            "marks": ["strong"],
+            "text": "context window"
           },
           {
-            "_type": "tableRow",
-            "_key": "r1o",
-            "cells": [
-              "캐시 입력 토큰",
-              "앞선 입력 중 다시 활용된 부분",
-              "서비스의 사용량 정보에서 확인"
-            ]
+            "_type": "span",
+            "_key": "s1k",
+            "marks": [],
+            "text": ". If a chat becomes too long, the AI may lose the beginning."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1n",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1m",
+            "marks": [],
+            "text": "Why can a short answer use many tokens?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1r",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1o",
+            "marks": [],
+            "text": "Some models think before they answer. These "
           },
           {
-            "_type": "tableRow",
-            "_key": "r1p",
-            "cells": [
-              "추론 토큰",
-              "일부 추론 모델이 답변 전 내부적으로 쓴 토큰",
-              "답변 본문에는 보이지 않을 수 있음"
-            ]
+            "_type": "span",
+            "_key": "s1p",
+            "marks": ["em"],
+            "text": "reasoning tokens"
+          },
+          {
+            "_type": "span",
+            "_key": "s1q",
+            "marks": [],
+            "text": " are not shown as answer text, but they are counted as usage."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1t",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1s",
+            "marks": [],
+            "text": "So a short \"yes\" can cost more than it looks."
           }
         ]
       },
       {
         "_type": "block",
         "_key": "b1v",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l1s",
-            "_type": "link",
-            "href": "https://help.openai.com/en/articles/4936856-understanding-and-counting-tokens",
-            "openInNewTab": true
-          }
-        ],
+        "style": "h2",
+        "markDefs": [],
         "children": [
-          {
-            "_type": "span",
-            "_key": "s1r",
-            "marks": [],
-            "text": "짧게 보이는 답변이 늘 적은 토큰을 쓴다는 뜻은 아닙니다. 특히 추론 모델에서는 화면에 나타난 답보다 더 많은 내부 토큰이 사용될 수 있습니다."
-          },
-          { "_type": "span", "_key": "s1t", "marks": ["l1s"], "text": "[1]" },
           {
             "_type": "span",
             "_key": "s1u",
             "marks": [],
-            "text": " 반대로 긴 프롬프트를 반복해 보내면, 답이 짧아도 입력 토큰이 커질 수 있습니다."
+            "text": "How can I count tokens exactly?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b1x",
-        "style": "h2",
-        "markDefs": [],
+        "_key": "b20",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1x",
+            "_type": "link",
+            "href": "https://platform.openai.com/tokenizer",
+            "openInNewTab": true
+          }
+        ],
         "children": [
           {
             "_type": "span",
             "_key": "s1w",
             "marks": [],
-            "text": "컨텍스트 윈도우는 ‘이번에 함께 볼 수 있는 양’이다"
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b23",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l21",
-            "_type": "link",
-            "href": "https://help.openai.com/en/articles/4936856-understanding-and-counting-tokens",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
+            "text": "For one text, use the "
+          },
           {
             "_type": "span",
             "_key": "s1y",
-            "marks": [],
-            "text": "토큰은 길이 제한을 이해하는 데도 쓰입니다. "
+            "marks": ["l1x"],
+            "text": "tokenizer page"
           },
           {
             "_type": "span",
             "_key": "s1z",
-            "marks": ["strong"],
-            "text": "컨텍스트 윈도우(context window)"
-          },
-          {
-            "_type": "span",
-            "_key": "s20",
             "marks": [],
-            "text": "는 모델이 한 요청에서 함께 다룰 수 있는 토큰의 범위입니다. 입력 토큰만의 한도가 아니라, 모델과 API의 규칙에 따라 출력 및 추론에 쓸 여유도 고려해야 합니다."
-          },
-          { "_type": "span", "_key": "s22", "marks": ["l21"], "text": "[1]" }
-        ]
+            "text": " of OpenAI, or the tool of your own AI company."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
       },
       {
         "_type": "block",
-        "_key": "b28",
+        "_key": "b25",
         "style": "normal",
         "markDefs": [
           {
-            "_key": "l25",
+            "_key": "l22",
             "_type": "link",
-            "href": "https://help.openai.com/en/articles/4936856-understanding-and-counting-tokens",
+            "href": "https://github.com/openai/tiktoken",
             "openInNewTab": true
           }
         ],
         "children": [
           {
             "_type": "span",
-            "_key": "s24",
+            "_key": "s21",
             "marks": [],
-            "text": "컨텍스트 윈도우가 크다고 해서 모델이 긴 문서의 모든 부분을 똑같이 잘 활용한다는 보장은 아닙니다. 또한 요청 전체의 토큰 수에는 메시지 역할, 도구 정의, 이미지, 파일, 구조화된 형식처럼 화면의 본문 글자만으로 알 수 없는 요소도 포함될 수 있습니다."
+            "text": "For a program, use a library such as "
           },
-          { "_type": "span", "_key": "s26", "marks": ["l25"], "text": "[1]" },
           {
             "_type": "span",
-            "_key": "s27",
-            "marks": [],
-            "text": " ‘붙여 넣은 글자 수’만으로 API 요청 크기를 확정하기 어려운 이유입니다."
-          }
-        ]
+            "_key": "s23",
+            "marks": ["l22"],
+            "text": "tiktoken"
+          },
+          { "_type": "span", "_key": "s24", "marks": [], "text": "." }
+        ],
+        "listItem": "number",
+        "level": 1
       },
       {
         "_type": "block",
-        "_key": "b2a",
+        "_key": "b29",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s26",
+            "marks": [],
+            "text": "After a real request, read the "
+          },
+          {
+            "_type": "span",
+            "_key": "s27",
+            "marks": ["strong"],
+            "text": "usage"
+          },
+          {
+            "_type": "span",
+            "_key": "s28",
+            "marks": [],
+            "text": " numbers in the reply. Only these show the full amount."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2b",
         "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s29",
+            "_key": "s2a",
             "marks": [],
-            "text": "실제로 확인하는 방법"
+            "text": "How can I use fewer tokens?"
           }
         ]
       },
       {
         "_type": "block",
-        "_key": "b2j",
+        "_key": "b2d",
         "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l2e",
-            "_type": "link",
-            "href": "https://help.openai.com/en/articles/4936856-understanding-and-counting-tokens",
-            "openInNewTab": true
-          },
-          {
-            "_key": "l2h",
-            "_type": "link",
-            "href": "https://help.openai.com/en/articles/4936856-understanding-and-counting-tokens",
-            "openInNewTab": true
-          }
-        ],
+        "markDefs": [],
         "children": [
           {
             "_type": "span",
-            "_key": "s2b",
-            "marks": [],
-            "text": "정확한 토큰 수가 필요할 때는 추측 대신 모델에 맞는 계수 도구를 씁니다. OpenAI는 일반 텍스트를 살펴보는 Tokenizer와, 특정 모델 인코딩을 선택하는 "
-          },
-          {
-            "_type": "span",
             "_key": "s2c",
-            "marks": ["code"],
-            "text": "tiktoken"
-          },
+            "marks": [],
+            "text": "Start a new chat for a new topic. An old, long chat is sent again and again."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2f",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
           {
             "_type": "span",
-            "_key": "s2d",
+            "_key": "s2e",
             "marks": [],
-            "text": " 사용을 안내합니다."
-          },
-          { "_type": "span", "_key": "s2f", "marks": ["l2e"], "text": "[1]" },
+            "text": "Send only the pages you need, not the whole file."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2h",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
           {
             "_type": "span",
             "_key": "s2g",
             "marks": [],
-            "text": " 메시지·이미지·도구 등이 포함된 완전한 Responses API 입력은 별도의 입력 토큰 계수 API로 확인할 수 있으며, 이 수에는 메시지 구조에 쓰인 토큰도 포함됩니다."
-          },
-          { "_type": "span", "_key": "s2i", "marks": ["l2h"], "text": "[1]" }
+            "text": "Say how long the answer should be, for example \"in three sentences\"."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2j",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2i",
+            "marks": [],
+            "text": "Do I need to think about tokens in a normal chat app?"
+          }
         ]
       },
       {
@@ -45509,53 +45554,48 @@
             "_type": "span",
             "_key": "s2k",
             "marks": [],
-            "text": "확인할 때는 다음 순서가 실용적입니다."
+            "text": "Mostly not. With a monthly plan you do not pay for each token. But if the AI forgets the start of a long chat, now you know the reason."
           }
         ]
       },
       {
         "_type": "block",
         "_key": "b2n",
-        "style": "normal",
+        "style": "h2",
         "markDefs": [],
         "children": [
           {
             "_type": "span",
             "_key": "s2m",
             "marks": [],
-            "text": "실제로 사용할 모델과 API 형식을 정합니다."
+            "text": "Sources checked"
           }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2p",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2o",
-            "marks": [],
-            "text": "대표적인 한국어 문장, 긴 문서, 코드처럼 서비스에서 자주 쓰일 입력을 준비합니다."
-          }
-        ],
-        "listItem": "number",
-        "level": 1
+        ]
       },
       {
         "_type": "block",
         "_key": "b2r",
         "style": "normal",
-        "markDefs": [],
+        "markDefs": [
+          {
+            "_key": "l2p",
+            "_type": "link",
+            "href": "https://help.openai.com/en/articles/4936856-understanding-and-counting-tokens",
+            "openInNewTab": true
+          }
+        ],
         "children": [
           {
             "_type": "span",
-            "_key": "s2q",
+            "_key": "s2o",
             "marks": [],
-            "text": "평문만 보면 토크나이저로, 메시지·도구·파일까지 포함하면 전체 입력 계수 기능으로 확인합니다."
+            "text": "OpenAI Help Center, "
+          },
+          {
+            "_type": "span",
+            "_key": "s2q",
+            "marks": ["l2p"],
+            "text": "Understanding and counting tokens"
           }
         ],
         "listItem": "number",
@@ -45569,126 +45609,35 @@
           {
             "_key": "l2t",
             "_type": "link",
-            "href": "https://help.openai.com/en/articles/4936856-understanding-and-counting-tokens",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2s",
-            "marks": [],
-            "text": "요청 뒤에는 응답의 usage 필드에서 실제 입력·출력·전체 사용량을 기록합니다."
-          },
-          { "_type": "span", "_key": "s2u", "marks": ["l2t"], "text": "[1]" }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b2z",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l2x",
-            "_type": "link",
-            "href": "https://help.openai.com/en/articles/4936856-understanding-and-counting-tokens",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s2w",
-            "marks": [],
-            "text": "비용은 토큰당 단가만 보지 말고, 같은 작업을 끝내는 데 든 전체 토큰과 결과 품질을 함께 비교합니다."
-          },
-          { "_type": "span", "_key": "s2y", "marks": ["l2x"], "text": "[1]" }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b33",
-        "style": "normal",
-        "markDefs": [],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s30",
-            "marks": [],
-            "text": "토큰은 AI가 문장을 ‘몇 글자’로 세는 방식이 아니라, "
-          },
-          {
-            "_type": "span",
-            "_key": "s31",
-            "marks": ["strong"],
-            "text": "특정 모델이 텍스트를 받아들이고 만들어 내기 위해 사용하는 처리 단위"
-          },
-          {
-            "_type": "span",
-            "_key": "s32",
-            "marks": [],
-            "text": "입니다. 글자 수는 빠른 짐작에 도움이 될 수 있지만, 한도·비용·성능을 판단할 근거가 되지는 않습니다. 필요한 순간에는 반드시 대상 모델과 실제 요청 형태로 토큰을 재어 보는 것이 가장 확실합니다."
-          }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b35",
-        "style": "h2",
-        "markDefs": [],
-        "children": [
-          { "_type": "span", "_key": "s34", "marks": [], "text": "확인한 자료" }
-        ]
-      },
-      {
-        "_type": "block",
-        "_key": "b38",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l36",
-            "_type": "link",
-            "href": "https://help.openai.com/en/articles/4936856-understanding-and-counting-tokens",
-            "openInNewTab": true
-          }
-        ],
-        "children": [
-          {
-            "_type": "span",
-            "_key": "s37",
-            "marks": ["l36"],
-            "text": "OpenAI Help Center — Understanding and counting tokens"
-          }
-        ],
-        "listItem": "number",
-        "level": 1
-      },
-      {
-        "_type": "block",
-        "_key": "b3b",
-        "style": "normal",
-        "markDefs": [
-          {
-            "_key": "l39",
-            "_type": "link",
             "href": "https://github.com/openai/tiktoken",
             "openInNewTab": true
           }
         ],
         "children": [
+          { "_type": "span", "_key": "s2s", "marks": [], "text": "OpenAI, " },
           {
             "_type": "span",
-            "_key": "s3a",
-            "marks": ["l39"],
-            "text": "OpenAI — tiktoken"
+            "_key": "s2u",
+            "marks": ["l2t"],
+            "text": "tiktoken"
           }
         ],
         "listItem": "number",
         "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2x",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2w",
+            "marks": [],
+            "text": "All sources were checked on December 22, 2026."
+          }
+        ]
       }
     ]
   },
