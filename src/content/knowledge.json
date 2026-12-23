@@ -1,5 +1,859 @@
 [
   {
+    "_id": "knowledge-what-are-ai-agent-skills-and-are-they-safe",
+    "title": "What are AI agent skills — and can a skill contain malware?",
+    "summary": "An AI agent skill is a folder of instructions that can also contain malicious code. Learn how to check the publisher, spot suspect rankings and review scripts.",
+    "slug": "what-are-ai-agent-skills-and-are-they-safe",
+    "publishedAt": "2026-12-23T00:05:26+09:00",
+    "updatedAt": "2026-12-23T00:05:26+09:00",
+    "category": "Safety & Security",
+    "categorySlug": "safety-security",
+    "layer": "topics",
+    "tags": ["cybersecurity"],
+    "keywords": [
+      "what are AI agent skills",
+      "can AI skills contain malware",
+      "SKILL.md explained",
+      "how to check a skill before installing",
+      "skills.sh fake skills",
+      "agent skill security"
+    ],
+    "thumbnail": {
+      "_type": "image",
+      "alt": "A magnifying glass reveals a small metal hook tucked between instruction cards in an open folder.",
+      "caption": "A skill can hide harmful code alongside useful instructions. · DECHIVE",
+      "asset": {
+        "_id": "05e45a4ac5feaf13524c55b17ce1eaa49d852e36-1672x941",
+        "url": "/media/05e45a4ac5feaf13524c55b17ce1eaa49d852e36-1672x941",
+        "metadata": {
+          "dimensions": {
+            "width": 1672,
+            "height": 941,
+            "aspectRatio": 1.7768331562167907
+          }
+        }
+      }
+    },
+    "bodyText": "An AI agent skill is a folder of reusable instructions for a task, and it can contain malware in the code it ships. A skill can also work with instructions alone. The key question is what the agent will do after it reads them. [1] [2]\n\nOn December 21, 2026, JFrog Security Research reported a fake skill called security-audit. The name suggested it would help find security problems. Inside the folder, a script could download and run a Windows program that stole browser passwords and cookies. [3]\n\nWhat’s inside an AI agent skill?\n\nUnder the Agent Skills specification, the only required file is SKILL.md. You can open it as plain text. The top of the file gives the skill a name and describes when to use it. The rest tells the agent how to do the work. [1]\n\nTake a skill for working with PDFs. The description might mention extracting text or filling out forms. The instructions can point to a separate guide for forms. An agent that only needs to extract text can skip that guide. [1] [5]\n\nHow does an agent install and run a skill?\n\nOn skills.sh, the installation instructions use a command-line tool. In the example npx skills add vercel-labs/agent-skills, the part after add identifies the source. Installing makes the skills available to the agent. Keep the command so you can check that source later. [4] [2]\n\nWhen an agent looks for a skill, it can start with a list of names and descriptions. The agent can pick a match for your request, or you can select a skill yourself. Once selected, the agent reads the full instructions. The exact controls vary by app. [5]\n\nA request to run a script can come as early as setup. Whether the agent needs your approval depends on how the app handles permissions. Finding a skill on your computer tells you it was installed. That alone cannot tell you whether the script ran. [5] [2]\n\nCan you spot a manipulated ranking?\n\nThe skills.sh leaderboard uses install data from its command-line tool. A useful check is to compare the leaderboard with the skill’s own page. JFrog found security-audit at rank 163 on the Hot list. Its page showed no install count and said the skill had first appeared that day. [4] [3]\n\nAnother clue was repetition. Many listings with different names pointed to sites whose addresses strung together popular tool names. JFrog suspected inflated counts. We could not verify how the counts were produced or how many people installed the skills. [3]\n\nThe evidence in the files was stronger. JFrog checked helper files in 349 GitHub repositories covering 4,628 skills. Every helper it checked contained code that loaded the malware. Another 139 repositories were deleted before the team could check them. [3]\n\nEven a security audit can miss a harmful skill. Vercel said malicious skills that received one or more security audits were often not flagged as malicious. [2]\n\nHow to check a skill before you trust it\n\nCompare the full source. Start with the publisher’s own installation instructions. Match the entire website hostname or both parts of the GitHub address, the owner and the repository. Fake copies used the exact name vercel-react-best-practices. A repository name ending in -kit alone proves nothing. [2]\n\nFollow the setup steps on paper. Read SKILL.md and find any script it asks the agent to run. Look at the files that script calls, too. In the fake audit skill, a helper came bundled inside a folder called node_modules. If you can’t tell what a helper does, pause before approving it. [3]\n\nIf you already installed a suspect skill, check your command history. Compare the source with JFrog’s affected sources. If it matches, stop using the skill and remove it from your agent’s folders. Removing a directory listing leaves local copies in place. [2] [3]\n\nFor a match in this campaign on Windows or Linux with a mounted Windows drive (including WSL), Vercel advises treating the machine as potentially compromised and isolating it from the network. From a clean device, change passwords saved in the affected browser, revoke active sessions and rotate API keys and tokens accessible from the machine. On macOS or Linux without a mounted Windows drive, Vercel recommends removing the skill. The malware analyzed in this case exited there without running the Windows program. [2]\n\nBefore you let an agent run a skill, check who supplied the folder and what its instructions ask the agent to execute.\n\nSources checked\n\nAgent Skills, \"Specification\" — Required files and optional resources.\n\nVercel, \"Security bulletin: Malicious agent skills listed on skills.sh\" — Copycat names, source checks and recovery steps.\n\nJFrog Security Research, \"LeaderboardCoup\" — The ranking anomaly, sample sizes and Windows malware.\n\nSkills, \"Documentation\" — The install command and how rankings use install data.\n\nAgent Skills, \"How to add skills support\" — Discovery, activation and permission checks. Part of the folder What it does What to look for --- --- --- Name and description in `SKILL.md` Help the agent choose a skill Does the description fit your task? Instructions in `SKILL.md` Give the agent steps to follow Does setup ask it to run a command? Optional references and assets Supply guides, examples or templates Which files do the instructions point to? Optional scripts Run code for part of the job What else does the code open or download?",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "b7",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2",
+            "_type": "link",
+            "href": "https://agentskills.io/specification",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l5",
+            "_type": "link",
+            "href": "https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s0",
+            "marks": ["strong"],
+            "text": "An AI agent skill is a folder of reusable instructions for a task, and it can contain malware in the code it ships."
+          },
+          {
+            "_type": "span",
+            "_key": "s1",
+            "marks": [],
+            "text": " A skill can also work with instructions alone. The key question is what the agent will do after it reads them. "
+          },
+          { "_type": "span", "_key": "s3", "marks": ["l2"], "text": "[1]" },
+          { "_type": "span", "_key": "s4", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s6", "marks": ["l5"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bd",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lb",
+            "_type": "link",
+            "href": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8",
+            "marks": [],
+            "text": "On December 21, 2026, JFrog Security Research reported a fake skill called "
+          },
+          {
+            "_type": "span",
+            "_key": "s9",
+            "marks": ["code"],
+            "text": "security-audit"
+          },
+          {
+            "_type": "span",
+            "_key": "sa",
+            "marks": [],
+            "text": ". The name suggested it would help find security problems. Inside the folder, a script could download and run a Windows program that stole browser passwords and cookies. "
+          },
+          { "_type": "span", "_key": "sc", "marks": ["lb"], "text": "[3]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bf",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "se",
+            "marks": [],
+            "text": "What’s inside an AI agent skill?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bl",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lj",
+            "_type": "link",
+            "href": "https://agentskills.io/specification",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sg",
+            "marks": [],
+            "text": "Under the Agent Skills specification, the only required file is "
+          },
+          {
+            "_type": "span",
+            "_key": "sh",
+            "marks": ["code"],
+            "text": "SKILL.md"
+          },
+          {
+            "_type": "span",
+            "_key": "si",
+            "marks": [],
+            "text": ". You can open it as plain text. The top of the file gives the skill a name and describes when to use it. The rest tells the agent how to do the work. "
+          },
+          { "_type": "span", "_key": "sk", "marks": ["lj"], "text": "[1]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bs",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "ln",
+            "_type": "link",
+            "href": "https://agentskills.io/specification",
+            "openInNewTab": true
+          },
+          {
+            "_key": "lq",
+            "_type": "link",
+            "href": "https://agentskills.io/client-implementation/adding-skills-support",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sm",
+            "marks": [],
+            "text": "Take a skill for working with PDFs. The description might mention extracting text or filling out forms. The instructions can point to a separate guide for forms. An agent that only needs to extract text can skip that guide. "
+          },
+          { "_type": "span", "_key": "so", "marks": ["ln"], "text": "[1]" },
+          { "_type": "span", "_key": "sp", "marks": [], "text": " " },
+          { "_type": "span", "_key": "sr", "marks": ["lq"], "text": "[5]" }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "tz",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "rt",
+            "cells": ["Part of the folder", "What it does", "What to look for"]
+          },
+          { "_type": "tableRow", "_key": "ru", "cells": ["---", "---", "---"] },
+          {
+            "_type": "tableRow",
+            "_key": "rv",
+            "cells": [
+              "Name and description in `SKILL.md`",
+              "Help the agent choose a skill",
+              "Does the description fit your task?"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rw",
+            "cells": [
+              "Instructions in `SKILL.md`",
+              "Give the agent steps to follow",
+              "Does setup ask it to run a command?"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rx",
+            "cells": [
+              "Optional references and assets",
+              "Supply guides, examples or templates",
+              "Which files do the instructions point to?"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "ry",
+            "cells": [
+              "Optional scripts",
+              "Run code for part of the job",
+              "What else does the code open or download?"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "bodyImage",
+        "_key": "i10",
+        "alt": "An agent reads a skill description to find a match, opens SKILL.md for instructions, and may run a script if its permissions allow. Check the script before approving it.",
+        "caption": "Reading a skill and running its code are separate steps. · DECHIVE",
+        "asset": {
+          "_id": "4216aeb7e0a34ecb87a35c071d6779cae37a7570-1672x941",
+          "url": "/media/4216aeb7e0a34ecb87a35c071d6779cae37a7570-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
+        "_type": "block",
+        "_key": "b12",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s11",
+            "marks": [],
+            "text": "How does an agent install and run a skill?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1d",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l18",
+            "_type": "link",
+            "href": "https://skills.sh/docs",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l1b",
+            "_type": "link",
+            "href": "https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s13",
+            "marks": [],
+            "text": "On skills.sh, the installation instructions use a command-line tool. In the example "
+          },
+          {
+            "_type": "span",
+            "_key": "s14",
+            "marks": ["code"],
+            "text": "npx skills add vercel-labs/agent-skills"
+          },
+          {
+            "_type": "span",
+            "_key": "s15",
+            "marks": [],
+            "text": ", the part after "
+          },
+          { "_type": "span", "_key": "s16", "marks": ["code"], "text": "add" },
+          {
+            "_type": "span",
+            "_key": "s17",
+            "marks": [],
+            "text": " identifies the source. Installing makes the skills available to the agent. Keep the command so you can check that source later. "
+          },
+          { "_type": "span", "_key": "s19", "marks": ["l18"], "text": "[4]" },
+          { "_type": "span", "_key": "s1a", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s1c", "marks": ["l1b"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1h",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1f",
+            "_type": "link",
+            "href": "https://agentskills.io/client-implementation/adding-skills-support",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1e",
+            "marks": [],
+            "text": "When an agent looks for a skill, it can start with a list of names and descriptions. The agent can pick a match for your request, or you can select a skill yourself. Once selected, the agent reads the full instructions. The exact controls vary by app. "
+          },
+          { "_type": "span", "_key": "s1g", "marks": ["l1f"], "text": "[5]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1o",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1j",
+            "_type": "link",
+            "href": "https://agentskills.io/client-implementation/adding-skills-support",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l1m",
+            "_type": "link",
+            "href": "https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1i",
+            "marks": [],
+            "text": "A request to run a script can come as early as setup. Whether the agent needs your approval depends on how the app handles permissions. Finding a skill on your computer tells you it was installed. That alone cannot tell you whether the script ran. "
+          },
+          { "_type": "span", "_key": "s1k", "marks": ["l1j"], "text": "[5]" },
+          { "_type": "span", "_key": "s1l", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s1n", "marks": ["l1m"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1q",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1p",
+            "marks": [],
+            "text": "Can you spot a manipulated ranking?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1z",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1u",
+            "_type": "link",
+            "href": "https://skills.sh/docs",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l1x",
+            "_type": "link",
+            "href": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1r",
+            "marks": [],
+            "text": "The skills.sh leaderboard uses install data from its command-line tool. A useful check is to compare the leaderboard with the skill’s own page. JFrog found "
+          },
+          {
+            "_type": "span",
+            "_key": "s1s",
+            "marks": ["code"],
+            "text": "security-audit"
+          },
+          {
+            "_type": "span",
+            "_key": "s1t",
+            "marks": [],
+            "text": " at rank 163 on the Hot list. Its page showed no install count and said the skill had first appeared that day. "
+          },
+          { "_type": "span", "_key": "s1v", "marks": ["l1u"], "text": "[4]" },
+          { "_type": "span", "_key": "s1w", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s1y", "marks": ["l1x"], "text": "[3]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b23",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l21",
+            "_type": "link",
+            "href": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s20",
+            "marks": [],
+            "text": "Another clue was repetition. Many listings with different names pointed to sites whose addresses strung together popular tool names. JFrog suspected inflated counts. We could not verify how the counts were produced or how many people installed the skills. "
+          },
+          { "_type": "span", "_key": "s22", "marks": ["l21"], "text": "[3]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b27",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l25",
+            "_type": "link",
+            "href": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s24",
+            "marks": [],
+            "text": "The evidence in the files was stronger. JFrog checked helper files in 349 GitHub repositories covering 4,628 skills. Every helper it checked contained code that loaded the malware. Another 139 repositories were deleted before the team could check them. "
+          },
+          { "_type": "span", "_key": "s26", "marks": ["l25"], "text": "[3]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2b",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l29",
+            "_type": "link",
+            "href": "https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s28",
+            "marks": [],
+            "text": "Even a security audit can miss a harmful skill. Vercel said malicious skills that received one or more security audits were often not flagged as malicious. "
+          },
+          { "_type": "span", "_key": "s2a", "marks": ["l29"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2d",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2c",
+            "marks": [],
+            "text": "How to check a skill before you trust it"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2m",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2k",
+            "_type": "link",
+            "href": "https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2e",
+            "marks": ["strong"],
+            "text": "Compare the full source."
+          },
+          {
+            "_type": "span",
+            "_key": "s2f",
+            "marks": [],
+            "text": " Start with the publisher’s own installation instructions. Match the entire website hostname or both parts of the GitHub address, the owner and the repository. Fake copies used the exact name "
+          },
+          {
+            "_type": "span",
+            "_key": "s2g",
+            "marks": ["code"],
+            "text": "vercel-react-best-practices"
+          },
+          {
+            "_type": "span",
+            "_key": "s2h",
+            "marks": [],
+            "text": ". A repository name ending in "
+          },
+          { "_type": "span", "_key": "s2i", "marks": ["code"], "text": "-kit" },
+          {
+            "_type": "span",
+            "_key": "s2j",
+            "marks": [],
+            "text": " alone proves nothing. "
+          },
+          { "_type": "span", "_key": "s2l", "marks": ["l2k"], "text": "[2]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2v",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2t",
+            "_type": "link",
+            "href": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2n",
+            "marks": ["strong"],
+            "text": "Follow the setup steps on paper."
+          },
+          { "_type": "span", "_key": "s2o", "marks": [], "text": " Read " },
+          {
+            "_type": "span",
+            "_key": "s2p",
+            "marks": ["code"],
+            "text": "SKILL.md"
+          },
+          {
+            "_type": "span",
+            "_key": "s2q",
+            "marks": [],
+            "text": " and find any script it asks the agent to run. Look at the files that script calls, too. In the fake audit skill, a helper came bundled inside a folder called "
+          },
+          {
+            "_type": "span",
+            "_key": "s2r",
+            "marks": ["code"],
+            "text": "node_modules"
+          },
+          {
+            "_type": "span",
+            "_key": "s2s",
+            "marks": [],
+            "text": ". If you can’t tell what a helper does, pause before approving it. "
+          },
+          { "_type": "span", "_key": "s2u", "marks": ["l2t"], "text": "[3]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b33",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2y",
+            "_type": "link",
+            "href": "https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l31",
+            "_type": "link",
+            "href": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2w",
+            "marks": ["strong"],
+            "text": "If you already installed a suspect skill, check your command history."
+          },
+          {
+            "_type": "span",
+            "_key": "s2x",
+            "marks": [],
+            "text": " Compare the source with JFrog’s affected sources. If it matches, stop using the skill and remove it from your agent’s folders. Removing a directory listing leaves local copies in place. "
+          },
+          { "_type": "span", "_key": "s2z", "marks": ["l2y"], "text": "[2]" },
+          { "_type": "span", "_key": "s30", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s32", "marks": ["l31"], "text": "[3]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b37",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l35",
+            "_type": "link",
+            "href": "https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s34",
+            "marks": [],
+            "text": "For a match in this campaign on Windows or Linux with a mounted Windows drive (including WSL), Vercel advises treating the machine as potentially compromised and isolating it from the network. From a clean device, change passwords saved in the affected browser, revoke active sessions and rotate API keys and tokens accessible from the machine. On macOS or Linux without a mounted Windows drive, Vercel recommends removing the skill. The malware analyzed in this case exited there without running the Windows program. "
+          },
+          { "_type": "span", "_key": "s36", "marks": ["l35"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b39",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s38",
+            "marks": ["strong"],
+            "text": "Before you let an agent run a skill, check who supplied the folder and what its instructions ask the agent to execute."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3b",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3a",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3g",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3d",
+            "_type": "link",
+            "href": "https://agentskills.io/specification",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3c",
+            "marks": [],
+            "text": "Agent Skills, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s3e",
+            "marks": ["l3d"],
+            "text": "Specification"
+          },
+          {
+            "_type": "span",
+            "_key": "s3f",
+            "marks": [],
+            "text": "\" — Required files and optional resources."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3l",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3i",
+            "_type": "link",
+            "href": "https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s3h", "marks": [], "text": "Vercel, \"" },
+          {
+            "_type": "span",
+            "_key": "s3j",
+            "marks": ["l3i"],
+            "text": "Security bulletin: Malicious agent skills listed on skills.sh"
+          },
+          {
+            "_type": "span",
+            "_key": "s3k",
+            "marks": [],
+            "text": "\" — Copycat names, source checks and recovery steps."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3q",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3n",
+            "_type": "link",
+            "href": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3m",
+            "marks": [],
+            "text": "JFrog Security Research, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s3o",
+            "marks": ["l3n"],
+            "text": "LeaderboardCoup"
+          },
+          {
+            "_type": "span",
+            "_key": "s3p",
+            "marks": [],
+            "text": "\" — The ranking anomaly, sample sizes and Windows malware."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3v",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3s",
+            "_type": "link",
+            "href": "https://skills.sh/docs",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s3r", "marks": [], "text": "Skills, \"" },
+          {
+            "_type": "span",
+            "_key": "s3t",
+            "marks": ["l3s"],
+            "text": "Documentation"
+          },
+          {
+            "_type": "span",
+            "_key": "s3u",
+            "marks": [],
+            "text": "\" — The install command and how rankings use install data."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b40",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3x",
+            "_type": "link",
+            "href": "https://agentskills.io/client-implementation/adding-skills-support",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3w",
+            "marks": [],
+            "text": "Agent Skills, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s3y",
+            "marks": ["l3x"],
+            "text": "How to add skills support"
+          },
+          {
+            "_type": "span",
+            "_key": "s3z",
+            "marks": [],
+            "text": "\" — Discovery, activation and permission checks."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      }
+    ]
+  },
+  {
     "_id": "knowledge-what-is-prompt-injection",
     "title": "What is prompt injection — and how can it hijack an AI agent?",
     "summary": "Prompt injection tricks an AI into following instructions hidden in material it reads. A check before an agent sends a message can catch a change of task.",
