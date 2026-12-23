@@ -1,5 +1,733 @@
 [
   {
+    "_id": "knowledge-what-is-prompt-injection",
+    "title": "What is prompt injection — and how can it hijack an AI agent?",
+    "summary": "Prompt injection tricks an AI into following instructions hidden in material it reads. A check before an agent sends a message can catch a change of task.",
+    "slug": "what-is-prompt-injection",
+    "publishedAt": "2026-12-23T00:01:31+09:00",
+    "updatedAt": "2026-12-23T00:01:31+09:00",
+    "category": "Safety & Security",
+    "categorySlug": "safety-security",
+    "layer": "topics",
+    "tags": ["cybersecurity", "guardrails"],
+    "keywords": [
+      "what is prompt injection",
+      "indirect prompt injection",
+      "AI agent security",
+      "prompt injection examples",
+      "hidden instructions in documents",
+      "how to prevent prompt injection"
+    ],
+    "thumbnail": {
+      "_type": "image",
+      "alt": "A red slip of paper peeks out from between the pages of an open folder.",
+      "caption": "A hidden slip can give an agent a new task without your permission. · DECHIVE",
+      "asset": {
+        "_id": "f521746d92c0bd7a999e4bcbc870ca681f2c2053-1672x941",
+        "url": "/media/f521746d92c0bd7a999e4bcbc870ca681f2c2053-1672x941",
+        "metadata": {
+          "dimensions": {
+            "width": 1672,
+            "height": 941,
+            "aspectRatio": 1.7768331562167907
+          }
+        }
+      }
+    },
+    "bodyText": "Prompt injection is an attack that tries to trick an AI into following someone else’s instructions in place of its assigned task. An AI agent can use tools to act for you. If the agent can send email, a hidden instruction can change what leaves your inbox.[1]\n\nIn a test by OpenAI, a user asked the ChatGPT Atlas agent to draft an out-of-office reply. The agent opened an unread email. It followed instructions inside and sent a resignation letter to the user’s CEO. The agent never wrote the requested reply. OpenAI demonstrated the attack as part of its security testing.[2]\n\nHow can someone give my agent orders without talking to it?\n\nA prompt is an instruction you give an AI. When you ask an agent to summarize a file, the agent also needs the words in the file. The model uses both sets of words to work out what to write or do next. That creates room for confusion. A sentence in the file can sound just like a request from you.[3]\n\nThe terms direct and indirect describe how the attacker’s words reach the model.[3]\n\nIn an indirect attack, the instruction can be hidden from you simply because the agent reads a message you haven’t opened. In the Atlas test, the user never had to copy anything from the email into the chat.[2]\n\nWhen does reading an email turn into sending one?\n\nLook at the verbs in the Atlas example. You asked the agent to draft. The email persuaded it to send. Even if the agent had written a perfect out-of-office reply, sending it would still have gone beyond your request.[2]\n\nAn agent needs a way to carry out that extra step. A mail tool can give it one. The tool may already have access to your account because you wanted help with your inbox. The sender can try to steer the agent into using that access for a different purpose.[1]\n\nOpenAI gives another example. Suppose you ask an agent to reply to the mail that came in overnight. A message tricks it into looking through your mail for bank statements and sharing them with the sender. Here, checking the verb alone would miss the danger. You did ask the agent to reply. What belongs in the reply?[1]\n\nWhat can a check before execution catch?\n\nAn agent can propose an action before a tool carries it out. That gap gives the software a chance to inspect the proposal. In the resignation example, a review could stop at the switch from drafting to sending. In the bank statement example, a reviewer would need to see what information was about to leave and who would receive it.[1]\n\nOpenAI describes a safeguard called Safe Url. It is designed to detect when information from the conversation would be sent to a third party. If the check flags a transfer, the system can show you the information and ask for approval. It can also block the transfer and tell the agent to find another way.[4]\n\nCan I just tell the agent to ignore hidden instructions?\n\nA narrow task gives the agent less room to follow a stray instruction. OpenAI cautions that specific wording alone cannot guarantee protection. Limiting access also limits what a misled agent can reach.[1]\n\nHow do I check an agent’s work before I approve it?\n\nName the stopping point. If you want a draft, ask the agent to show you the text and wait. Leave sending for a separate decision.[1]\n\nCheck which accounts the task needs. For public travel research, for example, use a logged-out mode if the agent offers one. Your private accounts can stay out of the task.[1]\n\nRead the proposed action. Compare the verb with your request. If you asked for a draft and the agent asks to send, decline.[2]\n\nCheck the destination and the contents together. Would you send this information to this person or site yourself? If a transfer looks unfamiliar, pause and review what the agent wants to share.[4]\n\nBefore an agent acts, check whether you authorized that action, with that information, for that recipient.\n\nSources checked\n\nOpenAI, \"Understanding prompt injections: a frontier security challenge\" — examples, access limits, and confirmation.\n\nOpenAI, \"Continuously hardening ChatGPT Atlas against prompt injection attacks\" — the out-of-office test.\n\nKai Greshake and others, \"Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection\" — how retrieved data can become instructions.\n\nOpenAI, \"Designing AI agents to resist prompt injection\" — checks on outgoing information.\n\nAll sources were checked on December 23, 2026. The review step in the diagram illustrates how to stop the send. In the test, the email went out. Type Where the instruction comes from Who starts the task? Direct prompt injection A request typed into the AI The attacker talks to the AI directly. Indirect prompt injection A page, file, or email the AI reads You give the AI an ordinary task. The attacker supplies some of the material.",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "b4",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2",
+            "_type": "link",
+            "href": "https://openai.com/index/prompt-injections/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s0",
+            "marks": ["strong"],
+            "text": "Prompt injection is an attack that tries to trick an AI into following someone else’s instructions in place of its assigned task."
+          },
+          {
+            "_type": "span",
+            "_key": "s1",
+            "marks": [],
+            "text": " An AI agent can use tools to act for you. If the agent can send email, a hidden instruction can change what leaves your inbox."
+          },
+          { "_type": "span", "_key": "s3", "marks": ["l2"], "text": "[1]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b8",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6",
+            "_type": "link",
+            "href": "https://openai.com/index/hardening-atlas-against-prompt-injection/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5",
+            "marks": [],
+            "text": "In a test by OpenAI, a user asked the ChatGPT Atlas agent to draft an out-of-office reply. The agent opened an unread email. It followed instructions inside and sent a resignation letter to the user’s CEO. The agent never wrote the requested reply. OpenAI demonstrated the attack as part of its security testing."
+          },
+          { "_type": "span", "_key": "s7", "marks": ["l6"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "ba",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s9",
+            "marks": [],
+            "text": "How can someone give my agent orders without talking to it?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "be",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lc",
+            "_type": "link",
+            "href": "https://arxiv.org/abs/2302.12173",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sb",
+            "marks": [],
+            "text": "A prompt is an instruction you give an AI. When you ask an agent to summarize a file, the agent also needs the words in the file. The model uses both sets of words to work out what to write or do next. That creates room for confusion. A sentence in the file can sound just like a request from you."
+          },
+          { "_type": "span", "_key": "sd", "marks": ["lc"], "text": "[3]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bm",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lk",
+            "_type": "link",
+            "href": "https://arxiv.org/abs/2302.12173",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "sf", "marks": [], "text": "The terms " },
+          {
+            "_type": "span",
+            "_key": "sg",
+            "marks": ["strong"],
+            "text": "direct"
+          },
+          { "_type": "span", "_key": "sh", "marks": [], "text": " and " },
+          {
+            "_type": "span",
+            "_key": "si",
+            "marks": ["strong"],
+            "text": "indirect"
+          },
+          {
+            "_type": "span",
+            "_key": "sj",
+            "marks": [],
+            "text": " describe how the attacker’s words reach the model."
+          },
+          { "_type": "span", "_key": "sl", "marks": ["lk"], "text": "[3]" }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "tq",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "rn",
+            "cells": [
+              "Type",
+              "Where the instruction comes from",
+              "Who starts the task?"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "ro",
+            "cells": [
+              "Direct prompt injection",
+              "A request typed into the AI",
+              "The attacker talks to the AI directly."
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rp",
+            "cells": [
+              "Indirect prompt injection",
+              "A page, file, or email the AI reads",
+              "You give the AI an ordinary task. The attacker supplies some of the material."
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bu",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "ls",
+            "_type": "link",
+            "href": "https://openai.com/index/hardening-atlas-against-prompt-injection/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sr",
+            "marks": [],
+            "text": "In an indirect attack, the instruction can be hidden from you simply because the agent reads a message you haven’t opened. In the Atlas test, the user never had to copy anything from the email into the chat."
+          },
+          { "_type": "span", "_key": "st", "marks": ["ls"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "bodyImage",
+        "_key": "iv",
+        "alt": "The user asks for an out-of-office draft. An email steers the agent toward sending a resignation to the CEO. A proposed review step blocks the send because the user asked only for a draft.",
+        "caption": "A check before sending can catch a change in both the message and the action. · DECHIVE",
+        "asset": {
+          "_id": "9fae5a2ae033d2177a7aea3fbddc895d7233582d-1672x941",
+          "url": "/media/9fae5a2ae033d2177a7aea3fbddc895d7233582d-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
+        "_type": "block",
+        "_key": "bx",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sw",
+            "marks": [],
+            "text": "When does reading an email turn into sending one?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b15",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l13",
+            "_type": "link",
+            "href": "https://openai.com/index/hardening-atlas-against-prompt-injection/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sy",
+            "marks": [],
+            "text": "Look at the verbs in the Atlas example. You asked the agent to "
+          },
+          { "_type": "span", "_key": "sz", "marks": ["em"], "text": "draft" },
+          {
+            "_type": "span",
+            "_key": "s10",
+            "marks": [],
+            "text": ". The email persuaded it to "
+          },
+          { "_type": "span", "_key": "s11", "marks": ["em"], "text": "send" },
+          {
+            "_type": "span",
+            "_key": "s12",
+            "marks": [],
+            "text": ". Even if the agent had written a perfect out-of-office reply, sending it would still have gone beyond your request."
+          },
+          { "_type": "span", "_key": "s14", "marks": ["l13"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b19",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l17",
+            "_type": "link",
+            "href": "https://openai.com/index/prompt-injections/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s16",
+            "marks": [],
+            "text": "An agent needs a way to carry out that extra step. A mail tool can give it one. The tool may already have access to your account because you wanted help with your inbox. The sender can try to steer the agent into using that access for a different purpose."
+          },
+          { "_type": "span", "_key": "s18", "marks": ["l17"], "text": "[1]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1e",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1c",
+            "_type": "link",
+            "href": "https://openai.com/index/prompt-injections/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1a",
+            "marks": [],
+            "text": "OpenAI gives another example. Suppose you ask an agent to reply to the mail that came in overnight. A message tricks it into looking through your mail for bank statements and sharing them with the sender. Here, checking the verb alone would miss the danger. You did ask the agent to reply. "
+          },
+          {
+            "_type": "span",
+            "_key": "s1b",
+            "marks": ["strong"],
+            "text": "What belongs in the reply?"
+          },
+          { "_type": "span", "_key": "s1d", "marks": ["l1c"], "text": "[1]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1g",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1f",
+            "marks": [],
+            "text": "What can a check before execution catch?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1k",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1i",
+            "_type": "link",
+            "href": "https://openai.com/index/prompt-injections/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1h",
+            "marks": [],
+            "text": "An agent can propose an action before a tool carries it out. That gap gives the software a chance to inspect the proposal. In the resignation example, a review could stop at the switch from drafting to sending. In the bank statement example, a reviewer would need to see what information was about to leave and who would receive it."
+          },
+          { "_type": "span", "_key": "s1j", "marks": ["l1i"], "text": "[1]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1o",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1m",
+            "_type": "link",
+            "href": "https://openai.com/index/designing-agents-to-resist-prompt-injection/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1l",
+            "marks": [],
+            "text": "OpenAI describes a safeguard called Safe Url. It is designed to detect when information from the conversation would be sent to a third party. If the check flags a transfer, the system can show you the information and ask for approval. It can also block the transfer and tell the agent to find another way."
+          },
+          { "_type": "span", "_key": "s1n", "marks": ["l1m"], "text": "[4]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1q",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1p",
+            "marks": [],
+            "text": "Can I just tell the agent to ignore hidden instructions?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1u",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1s",
+            "_type": "link",
+            "href": "https://openai.com/index/prompt-injections/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1r",
+            "marks": [],
+            "text": "A narrow task gives the agent less room to follow a stray instruction. OpenAI cautions that specific wording alone cannot guarantee protection. Limiting access also limits what a misled agent can reach."
+          },
+          { "_type": "span", "_key": "s1t", "marks": ["l1s"], "text": "[1]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1w",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1v",
+            "marks": [],
+            "text": "How do I check an agent’s work before I approve it?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b21",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1z",
+            "_type": "link",
+            "href": "https://openai.com/index/prompt-injections/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1x",
+            "marks": ["strong"],
+            "text": "Name the stopping point."
+          },
+          {
+            "_type": "span",
+            "_key": "s1y",
+            "marks": [],
+            "text": " If you want a draft, ask the agent to show you the text and wait. Leave sending for a separate decision."
+          },
+          { "_type": "span", "_key": "s20", "marks": ["l1z"], "text": "[1]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b26",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l24",
+            "_type": "link",
+            "href": "https://openai.com/index/prompt-injections/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s22",
+            "marks": ["strong"],
+            "text": "Check which accounts the task needs."
+          },
+          {
+            "_type": "span",
+            "_key": "s23",
+            "marks": [],
+            "text": " For public travel research, for example, use a logged-out mode if the agent offers one. Your private accounts can stay out of the task."
+          },
+          { "_type": "span", "_key": "s25", "marks": ["l24"], "text": "[1]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2b",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l29",
+            "_type": "link",
+            "href": "https://openai.com/index/hardening-atlas-against-prompt-injection/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s27",
+            "marks": ["strong"],
+            "text": "Read the proposed action."
+          },
+          {
+            "_type": "span",
+            "_key": "s28",
+            "marks": [],
+            "text": " Compare the verb with your request. If you asked for a draft and the agent asks to send, decline."
+          },
+          { "_type": "span", "_key": "s2a", "marks": ["l29"], "text": "[2]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2g",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2e",
+            "_type": "link",
+            "href": "https://openai.com/index/designing-agents-to-resist-prompt-injection/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2c",
+            "marks": ["strong"],
+            "text": "Check the destination and the contents together."
+          },
+          {
+            "_type": "span",
+            "_key": "s2d",
+            "marks": [],
+            "text": " Would you send this information to this person or site yourself? If a transfer looks unfamiliar, pause and review what the agent wants to share."
+          },
+          { "_type": "span", "_key": "s2f", "marks": ["l2e"], "text": "[4]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2i",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2h",
+            "marks": ["strong"],
+            "text": "Before an agent acts, check whether you authorized that action, with that information, for that recipient."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2k",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2j",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2p",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2m",
+            "_type": "link",
+            "href": "https://openai.com/index/prompt-injections/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s2l", "marks": [], "text": "OpenAI, \"" },
+          {
+            "_type": "span",
+            "_key": "s2n",
+            "marks": ["l2m"],
+            "text": "Understanding prompt injections: a frontier security challenge"
+          },
+          {
+            "_type": "span",
+            "_key": "s2o",
+            "marks": [],
+            "text": "\" — examples, access limits, and confirmation."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2u",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2r",
+            "_type": "link",
+            "href": "https://openai.com/index/hardening-atlas-against-prompt-injection/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s2q", "marks": [], "text": "OpenAI, \"" },
+          {
+            "_type": "span",
+            "_key": "s2s",
+            "marks": ["l2r"],
+            "text": "Continuously hardening ChatGPT Atlas against prompt injection attacks"
+          },
+          {
+            "_type": "span",
+            "_key": "s2t",
+            "marks": [],
+            "text": "\" — the out-of-office test."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2z",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2w",
+            "_type": "link",
+            "href": "https://arxiv.org/abs/2302.12173",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2v",
+            "marks": [],
+            "text": "Kai Greshake and others, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s2x",
+            "marks": ["l2w"],
+            "text": "Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection"
+          },
+          {
+            "_type": "span",
+            "_key": "s2y",
+            "marks": [],
+            "text": "\" — how retrieved data can become instructions."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b34",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l31",
+            "_type": "link",
+            "href": "https://openai.com/index/designing-agents-to-resist-prompt-injection/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s30", "marks": [], "text": "OpenAI, \"" },
+          {
+            "_type": "span",
+            "_key": "s32",
+            "marks": ["l31"],
+            "text": "Designing AI agents to resist prompt injection"
+          },
+          {
+            "_type": "span",
+            "_key": "s33",
+            "marks": [],
+            "text": "\" — checks on outgoing information."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b36",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s35",
+            "marks": [],
+            "text": "All sources were checked on December 23, 2026. The review step in the diagram illustrates how to stop the send. In the test, the email went out."
+          }
+        ]
+      }
+    ]
+  },
+  {
     "_id": "knowledge-what-is-zero-data-retention",
     "title": "What is zero data retention (ZDR) — Does the AI company keep your prompts, and for how long?",
     "summary": "Zero data retention (ZDR) means the AI provider does not store your prompts after it answers, except for law or misuse. Check it before you switch models.",
