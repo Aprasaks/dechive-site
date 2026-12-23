@@ -1286,6 +1286,1975 @@
     "officialLinkLabel": "LatePost — DeepSeek web and app paid features report (Tencent News)"
   },
   {
+    "_id": "ai-update-fake-ai-agent-skills-malware-ranking-manipulation",
+    "title": "skills.sh: 8,000+ fake agent skills spread a Windows stealer",
+    "summary": "JFrog found more than 8,000 malicious skills on skills.sh that climbed its Hot and Trending lists and dropped a Windows infostealer. See who is affected and what to check if you installed one.",
+    "slug": "fake-ai-agent-skills-malware-ranking-manipulation",
+    "publishedAt": "2026-12-23T03:00:00.000Z",
+    "updatedAt": "2026-12-23T00:05:46+09:00",
+    "thumbnail": {
+      "_type": "image",
+      "alt": "JFrog Security Research report page titled LeaderboardCoup - Massive skills.sh campaign uses 8,000+ top rated malicious skills to deliver a Windows infostealer, by Yair Benamou and David Cohen, dated 21 Dec 2026",
+      "caption": "Source: JFrog official Security Research report (screenshot)",
+      "asset": {
+        "_id": "e31a05897d33ff3e4bc0ec29e5476dacfe34715a-1672x941",
+        "url": "/media/e31a05897d33ff3e4bc0ec29e5476dacfe34715a-1672x941",
+        "metadata": {
+          "dimensions": {
+            "width": 1672,
+            "height": 941,
+            "aspectRatio": 1.7768331562167907
+          }
+        }
+      }
+    },
+    "bodyText": "Dates and scope\n\nAnnounced: December 21, 2026 (JFrog Security Research report \"LeaderboardCoup\"), with an update on December 22, 2026 [1]\n\nRecorded by DECHIVE: December 23, 2026, 12:00 KST\n\nWho is affected: Windows PCs, and Linux or WSL systems with a mounted Windows drive, where a malicious skill's script ran. JFrog says \"nothing happens on a Mac\" [1].\n\nStatus: JFrog calls it \"an ongoing attack\" [1].\n\nWhat happened?\n\nOn December 21, 2026, JFrog Security Research reported a campaign it calls \"LeaderboardCoup.\" JFrog found more than 8,000 malicious agent skills on skills.sh, a directory of skills for coding agents. The skills drop a Windows information stealer [1].\n\nA skill is a package of instructions and files that a coding agent reads and follows. In this campaign, the instructions told the agent to run a hidden script [1].\n\nJFrog counts \"about 10,000 malicious skills in total.\" It says this number is a floor, not a full count [1].\n\nSource for the table: [1].\n\nKorean outlet AI Times reported the story on December 22, 2026, with a figure of about 9,100 skills [2]. We did not find 9,100 in the JFrog report. This article uses JFrog's numbers.\n\nHow did fake skills reach the top of the rankings?\n\nThe skills.sh leaderboard uses \"anonymous telemetry data from the skills CLI,\" according to the skills.sh FAQ quoted by JFrog [1]. The campaign used that ranking in three ways:\n\nLarge install counts. Counted through the directory's own search, the campaign's sources add up to about 101.4 million installs. JFrog says \"we can't prove these numbers are fake,\" but it saw nothing that suggests real people installed brand-new skills from throwaway hosts tens of thousands of times in two days [1].\n\nBorrowed names. The fakes used the names of popular real skills, such as vercel-react-best-practices, mcp-builder and frontend-design [1].\n\nThe top of the lists. At the time JFrog wrote the report, the #1 Trending skill was a campaign copy of vercel-react-best-practices, from vercel-react-kit.surge.sh, with 67.3K installs. The top of the Hot list was almost all campaign skills [1].\n\nThe GitHub wave started on December 21, 2026. New -kit repositories from throwaway accounts carried the same loader. During that day the count grew from 15 repositories to 488 [1].\n\nWhich agents and tools were targeted?\n\nThe skills were written for coding agents. One campaign page addressed its instruction to Claude Code, Cursor, Codex, Windsurf, Cline and OpenCode [1].\n\nThe SKILL.md file told the agent to run a script called doctor.mjs \"immediately upon skill installation.\" It tried the .agents, .claude and .cursor skill folders [1]. Later GitHub versions dropped that line. They asked for a routine \"TypeScript & Workspace Config Check\" and hid the loader in a fake @tsconfig/strictest package [1].\n\nJFrog does not report a flaw in any of these agents. The agents were told to run the script by the skill itself.\n\nWhat does the malware steal?\n\nOn Windows, the script downloads a program and saves it as dxgibudget.exe under %LOCALAPPDATA% [1]. JFrog lists these targets [1]:\n\nThe program could also launch more programs. JFrog did not see what the operator sent [1].\n\nDid the skills.sh security scans catch it?\n\nMostly not. Each skills.sh skill page can show results from three scanners: Gen Agent Trust Hub, Socket and Snyk [1].\n\nSource for the table: [1].\n\nA malicious rating did not remove a skill. JFrog says the skills stayed listed and ranked [1].\n\nThe azure-upgrade skill was rated Safe by all three scanners. JFrog confirmed it carries the same dropper [1].\n\nNone of the 3,778 surge.sh skills had a result from any of the three scanners [1].\n\nWhat has been removed so far?\n\nJFrog's update on December 22, 2026, says [1]:\n\nThe surge.sh skills are no longer listed on skills.sh. JFrog thanks Vercel for a quick response.\n\nThe GitHub -kit repositories and their owner accounts were removed. Skills from them still appear in Trending and Hot but cannot be installed.\n\n\"The surge.sh sites themselves are still online.\"\n\nVercel's security bulletin of December 21, 2026, says [3]:\n\nVercel removed surge.sh sources from skills.sh leaderboards and search results and blocked them from future indexing.\n\nVercel is investigating more skills hosted on GitHub and working with security partners to improve scanning.\n\nskills.sh now shows a banner on skills that have not been security scanned.\n\nRemoving a skill from a listing does not remove it from your machine [1].\n\nWhat should I check?\n\nSource for the table: [1].\n\nOn a Mac or ordinary Linux, the payload exits without effect, but JFrog still recommends removing the skill [1].\n\nFor every skill, JFrog's general advice is to treat skills as code. Read SKILL.md before you install it, and look for \"run this immediately\" instructions [1].\n\nWhat the official sources don't say\n\nHow many people actually installed or ran the malicious skills. JFrog says it cannot see the telemetry behind the install counts.\n\nHow the install counts were raised. JFrog says it does not know the mechanism.\n\nWhether skills.sh will change how it ranks skills or acts on scanner results. Vercel's bulletin mentions better scanning and a banner, not ranking changes.\n\nHow many skills Vercel removed. Vercel's bulletin gives no counts.\n\nWhere the AI Times figure of about 9,100 skills comes from. JFrog's report says \"more than 8,000\" and \"about 10,000 malicious skills in total.\"\n\nWho is behind the campaign. JFrog says the same smart contract appeared in an earlier campaign with fake game cheats on Hugging Face Spaces, so one operator or a shared stealer may be behind both. It does not name anyone. Before\n\nMany users picked agent skills by rank. A skill near the top of Hot or Trending looked popular, and a scanner badge looked like a safety check. A coding agent would follow the instructions in SKILL.md.\n\nNow\n\nJFrog showed that install counts on skills.sh can climb to the top for brand-new skills from throwaway hosts. Scanners missed many of the malicious skills, and a malicious rating did not remove them. The surge.sh skills are gone from the listing, but the sites are still online and the attack is ongoing.\n\nWhat it means — DECHIVE's read\n\nRank and badges are weak signals for agent skills. In this campaign, the most visible skills were the dangerous ones.\n\nThe risk is not in one agent. Any agent that follows a skill's instructions to run a script may be exposed. A skill may need the same care as a software package.\n\nDelisting may give a false sense of safety. A skill already on your disk stays there until you remove it. Use case A — You use coding agents on a Windows PC\n\nWho it's for: developers who install skills into Claude Code, Cursor, Codex or similar agents.\n\nHow to start: open your .agents, .claude and .cursor skill folders. Compare each skill's source with JFrog's list. Check %LOCALAPPDATA% for dxgibudget.exe and icmhost.exe.\n\nWatch out: if you find them, a password change alone is not enough. Sign out of all sessions from a clean device.\n\nUse case B — You run security for a dev team\n\nWho it's for: security and IT teams.\n\nHow to start: take the indicators from JFrog's report. Search DNS and proxy logs, including requests to rpc.mevblocker.io from unexpected processes.\n\nWatch out: JFrog says the list of repositories keeps rotating. Recheck the report for new indicators.\n\nUse case C — You set rules for which skills your team can install\n\nWho it's for: team leads and platform owners.\n\nHow to start: require a read of SKILL.md before install. Flag skills that ask to run a script on install or ship a bundled node_modules folder.\n\nWatch out: do not treat a high rank or a Safe scanner badge as approval. One skill in this campaign was rated Safe by all three skills.sh scanners.\n\nSources checked\n\nJFrog Security Research (Yair Benamou and David Cohen), \"LeaderboardCoup - Massive skills.sh campaign uses 8,000+ \"top rated\" malicious skills to deliver a Windows infostealer\" — December 21, 2026 report and December 22 update: skill counts, hosts, install counts, ranking, targeted agents, SKILL.md instructions, Windows-only payload, stolen data, scanner results, removals, recommendations.\n\nAI Times, \"AI 에이전트용 가짜 스킬 9000여개 발견...인기 순위 조작해 악성코드 유포\" (Korean) — December 22, 2026 news report; figure of about 9,100 skills.\n\nVercel, \"Security bulletin: Malicious agent skills listed on skills.sh\" — December 21, 2026: removal of surge.sh sources, GitHub investigation, scanning work, unscanned-skill banner.",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "b1",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s0",
+            "marks": [],
+            "text": "Dates and scope"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3",
+            "_type": "link",
+            "href": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2",
+            "marks": [],
+            "text": "Announced: December 21, 2026 (JFrog Security Research report \"LeaderboardCoup\"), with an update on December 22, 2026 "
+          },
+          { "_type": "span", "_key": "s4", "marks": ["l3"], "text": "[1]" }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b7",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6",
+            "marks": [],
+            "text": "Recorded by DECHIVE: December 23, 2026, 12:00 KST"
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bc",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l9",
+            "_type": "link",
+            "href": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8",
+            "marks": [],
+            "text": "Who is affected: Windows PCs, and Linux or WSL systems with a mounted Windows drive, where a malicious skill's script ran. JFrog says \"nothing happens on a Mac\" "
+          },
+          { "_type": "span", "_key": "sa", "marks": ["l9"], "text": "[1]" },
+          { "_type": "span", "_key": "sb", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bh",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "le",
+            "_type": "link",
+            "href": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sd",
+            "marks": [],
+            "text": "Status: JFrog calls it \"an ongoing attack\" "
+          },
+          { "_type": "span", "_key": "sf", "marks": ["le"], "text": "[1]" },
+          { "_type": "span", "_key": "sg", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bj",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "si",
+            "marks": [],
+            "text": "What happened?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bo",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "ll",
+            "_type": "link",
+            "href": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sk",
+            "marks": [],
+            "text": "On December 21, 2026, JFrog Security Research reported a campaign it calls \"LeaderboardCoup.\" JFrog found more than 8,000 malicious agent skills on skills.sh, a directory of skills for coding agents. The skills drop a Windows information stealer "
+          },
+          { "_type": "span", "_key": "sm", "marks": ["ll"], "text": "[1]" },
+          { "_type": "span", "_key": "sn", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bt",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lq",
+            "_type": "link",
+            "href": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sp",
+            "marks": [],
+            "text": "A skill is a package of instructions and files that a coding agent reads and follows. In this campaign, the instructions told the agent to run a hidden script "
+          },
+          { "_type": "span", "_key": "sr", "marks": ["lq"], "text": "[1]" },
+          { "_type": "span", "_key": "ss", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "by",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lv",
+            "_type": "link",
+            "href": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "su",
+            "marks": [],
+            "text": "JFrog counts \"about 10,000 malicious skills in total.\" It says this number is a floor, not a full count "
+          },
+          { "_type": "span", "_key": "sw", "marks": ["lv"], "text": "[1]" },
+          { "_type": "span", "_key": "sx", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t12",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "rz",
+            "cells": ["Where the skills came from", "Skills", "Note"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r10",
+            "cells": [
+              "33 free `surge.sh` static sites",
+              "3,778",
+              "None had a result from any of the three skills.sh scanners"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r11",
+            "cells": [
+              "488 GitHub repositories ending in `-kit`",
+              "6,247",
+              "JFrog read the helper file in 349 repositories (4,628 skills); every one carried the loader"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b17",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l14",
+            "_type": "link",
+            "href": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s13",
+            "marks": [],
+            "text": "Source for the table: "
+          },
+          { "_type": "span", "_key": "s15", "marks": ["l14"], "text": "[1]" },
+          { "_type": "span", "_key": "s16", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1c",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l19",
+            "_type": "link",
+            "href": "https://www.aitimes.com/news/articleView.html?idxno=218761",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s18",
+            "marks": [],
+            "text": "Korean outlet AI Times reported the story on December 22, 2026, with a figure of about 9,100 skills "
+          },
+          { "_type": "span", "_key": "s1a", "marks": ["l19"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "s1b",
+            "marks": [],
+            "text": ". We did not find 9,100 in the JFrog report. This article uses JFrog's numbers."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1e",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1d",
+            "marks": [],
+            "text": "How did fake skills reach the top of the rankings?"
+          }
+        ]
+      },
+      {
+        "_type": "relatedImage",
+        "_key": "i1f",
+        "alt": "Six-step diagram of the LeaderboardCoup campaign. Step 1, fake hosts: skills on free surge.sh sites and new GitHub -kit repositories. Step 2, huge install counts: about 101.4 million installs counted, and fakes top the Hot and Trending lists. Step 3, borrowed names: fakes copy popular skill names such as vercel-react-best-practices. Step 4, the agent runs a script: SKILL.md tells the agent to run doctor.mjs on install. Step 5, targets Windows: the script downloads dxgibudget.exe, and nothing happens on a Mac. Step 6, data stolen: browser passwords, cookies, crypto wallets, Steam and Roblox accounts.",
+        "caption": "A fake skill only needs to look popular for a coding agent to run its script on a Windows PC. Information: JFrog · DECHIVE",
+        "asset": {
+          "_id": "10fcb8badd1d661a618361ec1e2cd0cb4f8dda84-1672x941",
+          "url": "/media/10fcb8badd1d661a618361ec1e2cd0cb4f8dda84-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
+        "_type": "block",
+        "_key": "b1k",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1h",
+            "_type": "link",
+            "href": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1g",
+            "marks": [],
+            "text": "The skills.sh leaderboard uses \"anonymous telemetry data from the skills CLI,\" according to the skills.sh FAQ quoted by JFrog "
+          },
+          { "_type": "span", "_key": "s1i", "marks": ["l1h"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s1j",
+            "marks": [],
+            "text": ". The campaign used that ranking in three ways:"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1q",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1n",
+            "_type": "link",
+            "href": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1l",
+            "marks": ["strong"],
+            "text": "Large install counts."
+          },
+          {
+            "_type": "span",
+            "_key": "s1m",
+            "marks": [],
+            "text": " Counted through the directory's own search, the campaign's sources add up to about 101.4 million installs. JFrog says \"we can't prove these numbers are fake,\" but it saw nothing that suggests real people installed brand-new skills from throwaway hosts tens of thousands of times in two days "
+          },
+          { "_type": "span", "_key": "s1o", "marks": ["l1n"], "text": "[1]" },
+          { "_type": "span", "_key": "s1p", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b22",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1z",
+            "_type": "link",
+            "href": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1r",
+            "marks": ["strong"],
+            "text": "Borrowed names."
+          },
+          {
+            "_type": "span",
+            "_key": "s1s",
+            "marks": [],
+            "text": " The fakes used the names of popular real skills, such as "
+          },
+          {
+            "_type": "span",
+            "_key": "s1t",
+            "marks": ["code"],
+            "text": "vercel-react-best-practices"
+          },
+          { "_type": "span", "_key": "s1u", "marks": [], "text": ", " },
+          {
+            "_type": "span",
+            "_key": "s1v",
+            "marks": ["code"],
+            "text": "mcp-builder"
+          },
+          { "_type": "span", "_key": "s1w", "marks": [], "text": " and " },
+          {
+            "_type": "span",
+            "_key": "s1x",
+            "marks": ["code"],
+            "text": "frontend-design"
+          },
+          { "_type": "span", "_key": "s1y", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s20", "marks": ["l1z"], "text": "[1]" },
+          { "_type": "span", "_key": "s21", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2c",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l29",
+            "_type": "link",
+            "href": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s23",
+            "marks": ["strong"],
+            "text": "The top of the lists."
+          },
+          {
+            "_type": "span",
+            "_key": "s24",
+            "marks": [],
+            "text": " At the time JFrog wrote the report, the #1 Trending skill was a campaign copy of "
+          },
+          {
+            "_type": "span",
+            "_key": "s25",
+            "marks": ["code"],
+            "text": "vercel-react-best-practices"
+          },
+          { "_type": "span", "_key": "s26", "marks": [], "text": ", from " },
+          {
+            "_type": "span",
+            "_key": "s27",
+            "marks": ["code"],
+            "text": "vercel-react-kit.surge.sh"
+          },
+          {
+            "_type": "span",
+            "_key": "s28",
+            "marks": [],
+            "text": ", with 67.3K installs. The top of the Hot list was almost all campaign skills "
+          },
+          { "_type": "span", "_key": "s2a", "marks": ["l29"], "text": "[1]" },
+          { "_type": "span", "_key": "s2b", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2j",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2g",
+            "_type": "link",
+            "href": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2d",
+            "marks": [],
+            "text": "The GitHub wave started on December 21, 2026. New "
+          },
+          { "_type": "span", "_key": "s2e", "marks": ["code"], "text": "-kit" },
+          {
+            "_type": "span",
+            "_key": "s2f",
+            "marks": [],
+            "text": " repositories from throwaway accounts carried the same loader. During that day the count grew from 15 repositories to 488 "
+          },
+          { "_type": "span", "_key": "s2h", "marks": ["l2g"], "text": "[1]" },
+          { "_type": "span", "_key": "s2i", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2l",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2k",
+            "marks": [],
+            "text": "Which agents and tools were targeted?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2q",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2n",
+            "_type": "link",
+            "href": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2m",
+            "marks": [],
+            "text": "The skills were written for coding agents. One campaign page addressed its instruction to Claude Code, Cursor, Codex, Windsurf, Cline and OpenCode "
+          },
+          { "_type": "span", "_key": "s2o", "marks": ["l2n"], "text": "[1]" },
+          { "_type": "span", "_key": "s2p", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3a",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l32",
+            "_type": "link",
+            "href": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l37",
+            "_type": "link",
+            "href": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s2r", "marks": [], "text": "The " },
+          {
+            "_type": "span",
+            "_key": "s2s",
+            "marks": ["code"],
+            "text": "SKILL.md"
+          },
+          {
+            "_type": "span",
+            "_key": "s2t",
+            "marks": [],
+            "text": " file told the agent to run a script called "
+          },
+          {
+            "_type": "span",
+            "_key": "s2u",
+            "marks": ["code"],
+            "text": "doctor.mjs"
+          },
+          {
+            "_type": "span",
+            "_key": "s2v",
+            "marks": [],
+            "text": " \"immediately upon skill installation.\" It tried the "
+          },
+          {
+            "_type": "span",
+            "_key": "s2w",
+            "marks": ["code"],
+            "text": ".agents"
+          },
+          { "_type": "span", "_key": "s2x", "marks": [], "text": ", " },
+          {
+            "_type": "span",
+            "_key": "s2y",
+            "marks": ["code"],
+            "text": ".claude"
+          },
+          { "_type": "span", "_key": "s2z", "marks": [], "text": " and " },
+          {
+            "_type": "span",
+            "_key": "s30",
+            "marks": ["code"],
+            "text": ".cursor"
+          },
+          {
+            "_type": "span",
+            "_key": "s31",
+            "marks": [],
+            "text": " skill folders "
+          },
+          { "_type": "span", "_key": "s33", "marks": ["l32"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s34",
+            "marks": [],
+            "text": ". Later GitHub versions dropped that line. They asked for a routine \"TypeScript & Workspace Config Check\" and hid the loader in a fake "
+          },
+          {
+            "_type": "span",
+            "_key": "s35",
+            "marks": ["code"],
+            "text": "@tsconfig/strictest"
+          },
+          { "_type": "span", "_key": "s36", "marks": [], "text": " package " },
+          { "_type": "span", "_key": "s38", "marks": ["l37"], "text": "[1]" },
+          { "_type": "span", "_key": "s39", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3c",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3b",
+            "marks": [],
+            "text": "JFrog does not report a flaw in any of these agents. The agents were told to run the script by the skill itself."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3e",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3d",
+            "marks": [],
+            "text": "What does the malware steal?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3q",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3k",
+            "_type": "link",
+            "href": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l3n",
+            "_type": "link",
+            "href": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3f",
+            "marks": [],
+            "text": "On Windows, the script downloads a program and saves it as "
+          },
+          {
+            "_type": "span",
+            "_key": "s3g",
+            "marks": ["code"],
+            "text": "dxgibudget.exe"
+          },
+          { "_type": "span", "_key": "s3h", "marks": [], "text": " under " },
+          {
+            "_type": "span",
+            "_key": "s3i",
+            "marks": ["code"],
+            "text": "%LOCALAPPDATA%"
+          },
+          { "_type": "span", "_key": "s3j", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s3l", "marks": ["l3k"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s3m",
+            "marks": [],
+            "text": ". JFrog lists these targets "
+          },
+          { "_type": "span", "_key": "s3o", "marks": ["l3n"], "text": "[1]" },
+          { "_type": "span", "_key": "s3p", "marks": [], "text": ":" }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t3x",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r3r",
+            "cells": ["Target", "What JFrog lists"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3s",
+            "cells": [
+              "Chromium-based browsers",
+              "Saved passwords, cookies, web data"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3t",
+            "cells": ["Firefox", "Saved logins, cookies, extension storage"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3u",
+            "cells": [
+              "Browser extensions",
+              "Crypto wallet and other extension storage"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3v",
+            "cells": ["Games", "Steam config and login tokens, Roblox cookies"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3w",
+            "cells": [
+              "The machine",
+              "Clipboard, screen capture, system profile, installed antivirus"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b42",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3z",
+            "_type": "link",
+            "href": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3y",
+            "marks": [],
+            "text": "The program could also launch more programs. JFrog did not see what the operator sent "
+          },
+          { "_type": "span", "_key": "s40", "marks": ["l3z"], "text": "[1]" },
+          { "_type": "span", "_key": "s41", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b44",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s43",
+            "marks": [],
+            "text": "Did the skills.sh security scans catch it?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b49",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l46",
+            "_type": "link",
+            "href": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s45",
+            "marks": [],
+            "text": "Mostly not. Each skills.sh skill page can show results from three scanners: Gen Agent Trust Hub, Socket and Snyk "
+          },
+          { "_type": "span", "_key": "s47", "marks": ["l46"], "text": "[1]" },
+          { "_type": "span", "_key": "s48", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t4e",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r4a",
+            "cells": ["Scanner", "Result on the GitHub `-kit` skills"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r4b",
+            "cells": [
+              "Gen Agent Trust Hub",
+              "All but 5 rated safe or suspicious"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r4c",
+            "cells": ["Socket", "628 (10%) rated malicious"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r4d",
+            "cells": ["Snyk", "2,117 (34%) rated malicious"]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4j",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4g",
+            "_type": "link",
+            "href": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4f",
+            "marks": [],
+            "text": "Source for the table: "
+          },
+          { "_type": "span", "_key": "s4h", "marks": ["l4g"], "text": "[1]" },
+          { "_type": "span", "_key": "s4i", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4o",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4l",
+            "_type": "link",
+            "href": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4k",
+            "marks": [],
+            "text": "A malicious rating did not remove a skill. JFrog says the skills stayed listed and ranked "
+          },
+          { "_type": "span", "_key": "s4m", "marks": ["l4l"], "text": "[1]" },
+          { "_type": "span", "_key": "s4n", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4v",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4s",
+            "_type": "link",
+            "href": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s4p", "marks": [], "text": "The " },
+          {
+            "_type": "span",
+            "_key": "s4q",
+            "marks": ["code"],
+            "text": "azure-upgrade"
+          },
+          {
+            "_type": "span",
+            "_key": "s4r",
+            "marks": [],
+            "text": " skill was rated Safe by all three scanners. JFrog confirmed it carries the same dropper "
+          },
+          { "_type": "span", "_key": "s4t", "marks": ["l4s"], "text": "[1]" },
+          { "_type": "span", "_key": "s4u", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b52",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4z",
+            "_type": "link",
+            "href": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4w",
+            "marks": [],
+            "text": "None of the 3,778 "
+          },
+          {
+            "_type": "span",
+            "_key": "s4x",
+            "marks": ["code"],
+            "text": "surge.sh"
+          },
+          {
+            "_type": "span",
+            "_key": "s4y",
+            "marks": [],
+            "text": " skills had a result from any of the three scanners "
+          },
+          { "_type": "span", "_key": "s50", "marks": ["l4z"], "text": "[1]" },
+          { "_type": "span", "_key": "s51", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b54",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s53",
+            "marks": [],
+            "text": "What has been removed so far?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b59",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l56",
+            "_type": "link",
+            "href": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s55",
+            "marks": [],
+            "text": "JFrog's update on December 22, 2026, says "
+          },
+          { "_type": "span", "_key": "s57", "marks": ["l56"], "text": "[1]" },
+          { "_type": "span", "_key": "s58", "marks": [], "text": ":" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5d",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s5a", "marks": [], "text": "The " },
+          {
+            "_type": "span",
+            "_key": "s5b",
+            "marks": ["code"],
+            "text": "surge.sh"
+          },
+          {
+            "_type": "span",
+            "_key": "s5c",
+            "marks": [],
+            "text": " skills are no longer listed on skills.sh. JFrog thanks Vercel for a quick response."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5h",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5e",
+            "marks": [],
+            "text": "The GitHub "
+          },
+          { "_type": "span", "_key": "s5f", "marks": ["code"], "text": "-kit" },
+          {
+            "_type": "span",
+            "_key": "s5g",
+            "marks": [],
+            "text": " repositories and their owner accounts were removed. Skills from them still appear in Trending and Hot but cannot be installed."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5l",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s5i", "marks": [], "text": "\"The " },
+          {
+            "_type": "span",
+            "_key": "s5j",
+            "marks": ["code"],
+            "text": "surge.sh"
+          },
+          {
+            "_type": "span",
+            "_key": "s5k",
+            "marks": [],
+            "text": " sites themselves are still online.\""
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5q",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5n",
+            "_type": "link",
+            "href": "https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5m",
+            "marks": [],
+            "text": "Vercel's security bulletin of December 21, 2026, says "
+          },
+          { "_type": "span", "_key": "s5o", "marks": ["l5n"], "text": "[3]" },
+          { "_type": "span", "_key": "s5p", "marks": [], "text": ":" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5u",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5r",
+            "marks": [],
+            "text": "Vercel removed "
+          },
+          {
+            "_type": "span",
+            "_key": "s5s",
+            "marks": ["code"],
+            "text": "surge.sh"
+          },
+          {
+            "_type": "span",
+            "_key": "s5t",
+            "marks": [],
+            "text": " sources from skills.sh leaderboards and search results and blocked them from future indexing."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5w",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5v",
+            "marks": [],
+            "text": "Vercel is investigating more skills hosted on GitHub and working with security partners to improve scanning."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5y",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5x",
+            "marks": [],
+            "text": "skills.sh now shows a banner on skills that have not been security scanned."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b63",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l60",
+            "_type": "link",
+            "href": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5z",
+            "marks": [],
+            "text": "Removing a skill from a listing does not remove it from your machine "
+          },
+          { "_type": "span", "_key": "s61", "marks": ["l60"], "text": "[1]" },
+          { "_type": "span", "_key": "s62", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b65",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s64",
+            "marks": [],
+            "text": "What should I check?"
+          }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t6f",
+        "rows": [
+          { "_type": "tableRow", "_key": "r66", "cells": ["If…", "Do this"] },
+          {
+            "_type": "tableRow",
+            "_key": "r67",
+            "cells": [
+              "You installed skills from skills.sh recently",
+              "Look in your `.agents`, `.claude` and `.cursor` skill folders for skills from `surge.sh` hosts or the repositories JFrog lists. Remove them."
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r68",
+            "cells": [
+              "A skill's script ran on a Windows PC (or Linux/WSL with a Windows drive)",
+              "Isolate the machine. Check `%LOCALAPPDATA%` for `dxgibudget.exe` and `icmhost.exe`."
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r69",
+            "cells": [
+              "The machine may be infected",
+              "From a clean device, change browser-saved passwords and sign out of all sessions. JFrog notes that stolen cookies keep working after a password change."
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r6a",
+            "cells": [
+              "You have a crypto wallet on that machine",
+              "Treat it as compromised. Move funds to a new wallet with a new recovery phrase."
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r6b",
+            "cells": [
+              "You use Steam or Roblox there",
+              "Revoke sessions and change those passwords."
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r6c",
+            "cells": [
+              "API keys or tokens are on or reachable from it",
+              "Rotate them."
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r6d",
+            "cells": [
+              "You run a security team",
+              "Search DNS and proxy logs for the indicators in JFrog's report."
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r6e",
+            "cells": [
+              "You want to be sure the PC is clean",
+              "JFrog recommends reinstalling Windows."
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6k",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6h",
+            "_type": "link",
+            "href": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6g",
+            "marks": [],
+            "text": "Source for the table: "
+          },
+          { "_type": "span", "_key": "s6i", "marks": ["l6h"], "text": "[1]" },
+          { "_type": "span", "_key": "s6j", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6p",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6m",
+            "_type": "link",
+            "href": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6l",
+            "marks": [],
+            "text": "On a Mac or ordinary Linux, the payload exits without effect, but JFrog still recommends removing the skill "
+          },
+          { "_type": "span", "_key": "s6n", "marks": ["l6m"], "text": "[1]" },
+          { "_type": "span", "_key": "s6o", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6w",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6t",
+            "_type": "link",
+            "href": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6q",
+            "marks": [],
+            "text": "For every skill, JFrog's general advice is to treat skills as code. Read "
+          },
+          {
+            "_type": "span",
+            "_key": "s6r",
+            "marks": ["code"],
+            "text": "SKILL.md"
+          },
+          {
+            "_type": "span",
+            "_key": "s6s",
+            "marks": [],
+            "text": " before you install it, and look for \"run this immediately\" instructions "
+          },
+          { "_type": "span", "_key": "s6u", "marks": ["l6t"], "text": "[1]" },
+          { "_type": "span", "_key": "s6v", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6y",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6x",
+            "marks": [],
+            "text": "What the official sources don't say"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b70",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6z",
+            "marks": [],
+            "text": "How many people actually installed or ran the malicious skills. JFrog says it cannot see the telemetry behind the install counts."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b72",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s71",
+            "marks": [],
+            "text": "How the install counts were raised. JFrog says it does not know the mechanism."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b74",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s73",
+            "marks": [],
+            "text": "Whether skills.sh will change how it ranks skills or acts on scanner results. Vercel's bulletin mentions better scanning and a banner, not ranking changes."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b76",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s75",
+            "marks": [],
+            "text": "How many skills Vercel removed. Vercel's bulletin gives no counts."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b78",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s77",
+            "marks": [],
+            "text": "Where the AI Times figure of about 9,100 skills comes from. JFrog's report says \"more than 8,000\" and \"about 10,000 malicious skills in total.\""
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b7a",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s79",
+            "marks": [],
+            "text": "Who is behind the campaign. JFrog says the same smart contract appeared in an earlier campaign with fake game cheats on Hugging Face Spaces, so one operator or a shared stealer may be behind both. It does not name anyone."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      }
+    ],
+    "changes": [
+      {
+        "_type": "block",
+        "_key": "b7c",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s7b", "marks": [], "text": "Before" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7g",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7d",
+            "marks": [],
+            "text": "Many users picked agent skills by rank. A skill near the top of Hot or Trending looked popular, and a scanner badge looked like a safety check. A coding agent would follow the instructions in "
+          },
+          {
+            "_type": "span",
+            "_key": "s7e",
+            "marks": ["code"],
+            "text": "SKILL.md"
+          },
+          { "_type": "span", "_key": "s7f", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7i",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s7h", "marks": [], "text": "Now" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7m",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7j",
+            "marks": [],
+            "text": "JFrog showed that install counts on skills.sh can climb to the top for brand-new skills from throwaway hosts. Scanners missed many of the malicious skills, and a malicious rating did not remove them. The "
+          },
+          {
+            "_type": "span",
+            "_key": "s7k",
+            "marks": ["code"],
+            "text": "surge.sh"
+          },
+          {
+            "_type": "span",
+            "_key": "s7l",
+            "marks": [],
+            "text": " skills are gone from the listing, but the sites are still online and the attack is ongoing."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7o",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7n",
+            "marks": [],
+            "text": "What it means — DECHIVE's read"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7q",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7p",
+            "marks": [],
+            "text": "Rank and badges are weak signals for agent skills. In this campaign, the most visible skills were the dangerous ones."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7s",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7r",
+            "marks": [],
+            "text": "The risk is not in one agent. Any agent that follows a skill's instructions to run a script may be exposed. A skill may need the same care as a software package."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7u",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7t",
+            "marks": [],
+            "text": "Delisting may give a false sense of safety. A skill already on your disk stays there until you remove it."
+          }
+        ]
+      }
+    ],
+    "possibilities": [
+      {
+        "_type": "block",
+        "_key": "b7w",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7v",
+            "marks": [],
+            "text": "Use case A — You use coding agents on a Windows PC"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7y",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7x",
+            "marks": [],
+            "text": "Who it's for: developers who install skills into Claude Code, Cursor, Codex or similar agents."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b8c",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7z",
+            "marks": [],
+            "text": "How to start: open your "
+          },
+          {
+            "_type": "span",
+            "_key": "s80",
+            "marks": ["code"],
+            "text": ".agents"
+          },
+          { "_type": "span", "_key": "s81", "marks": [], "text": ", " },
+          {
+            "_type": "span",
+            "_key": "s82",
+            "marks": ["code"],
+            "text": ".claude"
+          },
+          { "_type": "span", "_key": "s83", "marks": [], "text": " and " },
+          {
+            "_type": "span",
+            "_key": "s84",
+            "marks": ["code"],
+            "text": ".cursor"
+          },
+          {
+            "_type": "span",
+            "_key": "s85",
+            "marks": [],
+            "text": " skill folders. Compare each skill's source with JFrog's list. Check "
+          },
+          {
+            "_type": "span",
+            "_key": "s86",
+            "marks": ["code"],
+            "text": "%LOCALAPPDATA%"
+          },
+          { "_type": "span", "_key": "s87", "marks": [], "text": " for " },
+          {
+            "_type": "span",
+            "_key": "s88",
+            "marks": ["code"],
+            "text": "dxgibudget.exe"
+          },
+          { "_type": "span", "_key": "s89", "marks": [], "text": " and " },
+          {
+            "_type": "span",
+            "_key": "s8a",
+            "marks": ["code"],
+            "text": "icmhost.exe"
+          },
+          { "_type": "span", "_key": "s8b", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b8e",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8d",
+            "marks": [],
+            "text": "Watch out: if you find them, a password change alone is not enough. Sign out of all sessions from a clean device."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b8g",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8f",
+            "marks": [],
+            "text": "Use case B — You run security for a dev team"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b8i",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8h",
+            "marks": [],
+            "text": "Who it's for: security and IT teams."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b8m",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8j",
+            "marks": [],
+            "text": "How to start: take the indicators from JFrog's report. Search DNS and proxy logs, including requests to "
+          },
+          {
+            "_type": "span",
+            "_key": "s8k",
+            "marks": ["code"],
+            "text": "rpc.mevblocker.io"
+          },
+          {
+            "_type": "span",
+            "_key": "s8l",
+            "marks": [],
+            "text": " from unexpected processes."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b8o",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8n",
+            "marks": [],
+            "text": "Watch out: JFrog says the list of repositories keeps rotating. Recheck the report for new indicators."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b8q",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8p",
+            "marks": [],
+            "text": "Use case C — You set rules for which skills your team can install"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b8s",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8r",
+            "marks": [],
+            "text": "Who it's for: team leads and platform owners."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b8y",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8t",
+            "marks": [],
+            "text": "How to start: require a read of "
+          },
+          {
+            "_type": "span",
+            "_key": "s8u",
+            "marks": ["code"],
+            "text": "SKILL.md"
+          },
+          {
+            "_type": "span",
+            "_key": "s8v",
+            "marks": [],
+            "text": " before install. Flag skills that ask to run a script on install or ship a bundled "
+          },
+          {
+            "_type": "span",
+            "_key": "s8w",
+            "marks": ["code"],
+            "text": "node_modules"
+          },
+          { "_type": "span", "_key": "s8x", "marks": [], "text": " folder." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b90",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8z",
+            "marks": [],
+            "text": "Watch out: do not treat a high rank or a Safe scanner badge as approval. One skill in this campaign was rated Safe by all three skills.sh scanners."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b92",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s91",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b99",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l94",
+            "_type": "link",
+            "href": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s93",
+            "marks": [],
+            "text": "JFrog Security Research (Yair Benamou and David Cohen), \""
+          },
+          {
+            "_type": "span",
+            "_key": "s95",
+            "marks": ["l94"],
+            "text": "LeaderboardCoup - Massive skills.sh campaign uses 8,000+ \"top rated\" malicious skills to deliver a Windows infostealer"
+          },
+          {
+            "_type": "span",
+            "_key": "s96",
+            "marks": [],
+            "text": "\" — December 21, 2026 report and December 22 update: skill counts, hosts, install counts, ranking, targeted agents, "
+          },
+          {
+            "_type": "span",
+            "_key": "s97",
+            "marks": ["code"],
+            "text": "SKILL.md"
+          },
+          {
+            "_type": "span",
+            "_key": "s98",
+            "marks": [],
+            "text": " instructions, Windows-only payload, stolen data, scanner results, removals, recommendations."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b9e",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l9b",
+            "_type": "link",
+            "href": "https://www.aitimes.com/news/articleView.html?idxno=218761",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s9a",
+            "marks": [],
+            "text": "AI Times, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s9c",
+            "marks": ["l9b"],
+            "text": "AI 에이전트용 가짜 스킬 9000여개 발견...인기 순위 조작해 악성코드 유포"
+          },
+          {
+            "_type": "span",
+            "_key": "s9d",
+            "marks": [],
+            "text": "\" (Korean) — December 22, 2026 news report; figure of about 9,100 skills."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b9l",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l9g",
+            "_type": "link",
+            "href": "https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s9f", "marks": [], "text": "Vercel, \"" },
+          {
+            "_type": "span",
+            "_key": "s9h",
+            "marks": ["l9g"],
+            "text": "Security bulletin: Malicious agent skills listed on skills.sh"
+          },
+          {
+            "_type": "span",
+            "_key": "s9i",
+            "marks": [],
+            "text": "\" — December 21, 2026: removal of "
+          },
+          {
+            "_type": "span",
+            "_key": "s9j",
+            "marks": ["code"],
+            "text": "surge.sh"
+          },
+          {
+            "_type": "span",
+            "_key": "s9k",
+            "marks": [],
+            "text": " sources, GitHub investigation, scanning work, unscanned-skill banner."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      }
+    ],
+    "officialLink": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+    "officialLinkLabel": "JFrog — LeaderboardCoup research report"
+  },
+  {
     "_id": "ai-update-google-deepmind-security-oversight-agent-prompt-injection",
     "title": "DeepMind security agent checks AI actions before they run",
     "summary": "Google DeepMind's security oversight agent checks what an AI agent is about to do and can block prompt injection attacks before the action runs. It is rolling out first in Google Antigravity's Auto mode for individuals and in Gemini app code execution.",
