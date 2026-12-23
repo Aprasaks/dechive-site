@@ -1,5 +1,1303 @@
 [
   {
+    "_id": "ai-update-google-deepmind-security-oversight-agent-prompt-injection",
+    "title": "DeepMind security agent checks AI actions before they run",
+    "summary": "Google DeepMind's security oversight agent checks what an AI agent is about to do and can block prompt injection attacks before the action runs. It is rolling out first in Google Antigravity's Auto mode for individuals and in Gemini app code execution.",
+    "slug": "google-deepmind-security-oversight-agent-prompt-injection",
+    "publishedAt": "2026-12-23T03:00:00.000Z",
+    "updatedAt": "2026-12-23T00:01:31+09:00",
+    "thumbnail": {
+      "_type": "image",
+      "alt": "Google DeepMind blog page titled Bringing real-time security oversight to AI agents, dated December 21, 2026",
+      "caption": "Source: Google DeepMind official blog post (screenshot)",
+      "asset": {
+        "_id": "6944d38c86a3c0d92e9e74f96087fbdbbd7ba745-1672x941",
+        "url": "/media/6944d38c86a3c0d92e9e74f96087fbdbbd7ba745-1672x941",
+        "metadata": {
+          "dimensions": {
+            "width": 1672,
+            "height": 941,
+            "aspectRatio": 1.7768331562167907
+          }
+        }
+      }
+    },
+    "bodyText": "Dates and scope\n\nAnnounced: December 21, 2026 (Google DeepMind blog post \"Bringing real-time security oversight to AI agents\") [1]\n\nRecorded by DECHIVE: December 23, 2026, 12:00 KST\n\nAvailability: an \"initial rollout for individuals in Google Antigravity's Auto mode\", and code execution in the Gemini app [1]. Antigravity's Auto mode needs a personal account and is not available for business or enterprise accounts [2]. Countries and plans: not stated in official sources.\n\nWhat was announced?\n\nOn December 21, 2026, Google DeepMind shared \"an early assessment\" of its built-in security oversight agent [1]. Google DeepMind also published a white paper with the architecture and benchmark results [1].\n\nThe security oversight agent checks an AI agent's actions before they run [1]. The goal is to stop prompt injection: hidden instructions in a web page, document or code repository that push an agent to misuse its permissions [1].\n\nThe post is by Pushmeet Kohli and Raluca Ada Popa of Google DeepMind [1].\n\nWhere does the security oversight agent run first?\n\nGoogle DeepMind says it will \"continue expanding security oversight gradually across Google Antigravity and the Gemini app\" [1].\n\nHow does the security oversight agent decide?\n\nThe security oversight agent makes most decisions in code and calls on AI only for targeted tasks [1]. A proposed action goes through deterministic checks, an LLM-as-judge and additional checks, with continuous state tracking, \"to reach a verdict of Allow, Ask, or Deny\" [1].\n\nRoutine actions pass [1].\n\nDetected threats are designed to be blocked automatically [1].\n\nHigh-stakes actions, such as sending data to an unfamiliar site or deleting unsaved work, \"are designed to pause for approval or stop outright\" [1].\n\nThe post names three more checks [1]:\n\nIt can query Open Source Insights to block known malicious code before it runs.\n\nIt tracks where files and data come from within a session, to catch attacks that take several steps.\n\nIt guards against mistakes like accidentally deleting project files or running a hard-to-reverse command.\n\nHow well did it stop attacks?\n\nAll rows: [1]. These are Google DeepMind's own numbers from an early assessment. DECHIVE did not check them against the white paper.\n\nGoogle DeepMind also says that no single safeguard stops every attack [1]. The security oversight agent is one layer. Others include model-level safeguards, AI-based monitoring, isolation and sandboxing, data loss prevention policies, and identity and access controls [1].\n\nWhat does Auto mode in Antigravity do?\n\nThe Antigravity documentation says Auto mode extends accept-edits to terminal commands [2].\n\nAny command that needs to run outside the terminal sandbox \"is automatically evaluated before execution\" [2].\n\nSafe, reversible commands such as build, test, lint and format run without approval. Irreversible or high-risk actions still ask you [2].\n\nAuto mode needs the terminal sandbox and a personal account [2].\n\nAuto mode needs Antigravity CLI v1.3.5 or later on macOS and Linux, or v1.4.4 or later on Windows [2].\n\nThe Antigravity page does not name the security oversight agent. The link between the two comes from the Google DeepMind post [1].\n\nWhat the official sources don't say\n\nWhich countries get the rollout, and when every individual user will have it.\n\nWhen the security oversight agent will reach business or enterprise accounts.\n\nWhether Gemini app code execution protection depends on plan or country.\n\nExact attack success rates behind \"4x\", \"nearly 3x\" and \"in half\". DECHIVE could not read the white paper for this article.\n\nHow often the \"Ask\" verdict interrupts users outside Google's internal workflows.\n\nWhether developers outside Google can use the security oversight agent in their own agents. Before\n\nGoogle DeepMind describes the usual options as static rules, which struggle with open-ended actions, and standalone AI monitors, which can themselves be fooled [1]. The official sources do not say what checked Antigravity and Gemini app actions before this rollout.\n\nNow\n\nGoogle DeepMind has added a security oversight agent that checks each action before it runs and returns Allow, Ask or Deny. The rollout starts with individuals in Antigravity's Auto mode and with code execution in the Gemini app.\n\nWhat it means — DECHIVE's read\n\nThe main idea is a hybrid design: rules in code first, AI judgment only where needed. Google DeepMind says a purely AI-based monitor can itself be fooled. This design may be harder to trick with clever text.\n\nThe numbers are early and come from Google DeepMind's own tests and a third-party test it chose. Real results may differ by task. Google DeepMind itself says no single layer stops every attack.\n\nFor users, the visible change may be fewer approval prompts for routine commands, and a pause before risky ones. Use case A — You use Antigravity with a personal account\n\nWho it's for: individual developers who let the agent run terminal commands.\n\nHow to start: check your Antigravity CLI version, then turn on Auto mode as described in the Antigravity docs.\n\nWatch out: Auto mode is not available for business or enterprise accounts. Without it, the agent runs in default mode.\n\nUse case B — You run code in the Gemini app\n\nWho it's for: people who ask Gemini to run code on files or links.\n\nHow to start: no setup is described. Google DeepMind says the rollout covers code execution in the Gemini app.\n\nWatch out: be careful with files and web pages you do not trust. The oversight agent is one layer, not a full guarantee.\n\nUse case C — You build AI agents at your own company\n\nWho it's for: security and platform teams.\n\nHow to start: read the white paper and compare its layers (code checks, AI judge, state tracking) with your own setup.\n\nWatch out: Google DeepMind has not said that the security oversight agent is available to outside developers.\n\nSources checked\n\nGoogle DeepMind, \"Bringing real-time security oversight to AI agents\" (December 21, 2026) — early assessment, how it works, Allow/Ask/Deny, rollout to Antigravity Auto mode and Gemini app code execution, 4x / nearly 3x / half / nearly 99% results, other defense layers, gradual expansion.\n\nGoogle Antigravity, \"Modes — Auto mode\" — commands outside the sandbox evaluated before execution, personal account only, not for business or enterprise accounts, CLI versions.",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "b1",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s0",
+            "marks": [],
+            "text": "Dates and scope"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3",
+            "_type": "link",
+            "href": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2",
+            "marks": [],
+            "text": "Announced: December 21, 2026 (Google DeepMind blog post \"Bringing real-time security oversight to AI agents\") "
+          },
+          { "_type": "span", "_key": "s4", "marks": ["l3"], "text": "[1]" }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b7",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6",
+            "marks": [],
+            "text": "Recorded by DECHIVE: December 23, 2026, 12:00 KST"
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bf",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l9",
+            "_type": "link",
+            "href": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+            "openInNewTab": true
+          },
+          {
+            "_key": "lc",
+            "_type": "link",
+            "href": "https://antigravity.google/docs/cli/modes/#automatically-evaluate-commands-with-auto-mode",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8",
+            "marks": [],
+            "text": "Availability: an \"initial rollout for individuals in Google Antigravity's Auto mode\", and code execution in the Gemini app "
+          },
+          { "_type": "span", "_key": "sa", "marks": ["l9"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "sb",
+            "marks": [],
+            "text": ". Antigravity's Auto mode needs a personal account and is not available for business or enterprise accounts "
+          },
+          { "_type": "span", "_key": "sd", "marks": ["lc"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "se",
+            "marks": [],
+            "text": ". Countries and plans: not stated in official sources."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bh",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sg",
+            "marks": [],
+            "text": "What was announced?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bp",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lj",
+            "_type": "link",
+            "href": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+            "openInNewTab": true
+          },
+          {
+            "_key": "lm",
+            "_type": "link",
+            "href": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "si",
+            "marks": [],
+            "text": "On December 21, 2026, Google DeepMind shared \"an early assessment\" of its built-in security oversight agent "
+          },
+          { "_type": "span", "_key": "sk", "marks": ["lj"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "sl",
+            "marks": [],
+            "text": ". Google DeepMind also published a white paper with the architecture and benchmark results "
+          },
+          { "_type": "span", "_key": "sn", "marks": ["lm"], "text": "[1]" },
+          { "_type": "span", "_key": "so", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bx",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lr",
+            "_type": "link",
+            "href": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+            "openInNewTab": true
+          },
+          {
+            "_key": "lu",
+            "_type": "link",
+            "href": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sq",
+            "marks": [],
+            "text": "The security oversight agent checks an AI agent's actions before they run "
+          },
+          { "_type": "span", "_key": "ss", "marks": ["lr"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "st",
+            "marks": [],
+            "text": ". The goal is to stop prompt injection: hidden instructions in a web page, document or code repository that push an agent to misuse its permissions "
+          },
+          { "_type": "span", "_key": "sv", "marks": ["lu"], "text": "[1]" },
+          { "_type": "span", "_key": "sw", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b12",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lz",
+            "_type": "link",
+            "href": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sy",
+            "marks": [],
+            "text": "The post is by Pushmeet Kohli and Raluca Ada Popa of Google DeepMind "
+          },
+          { "_type": "span", "_key": "s10", "marks": ["lz"], "text": "[1]" },
+          { "_type": "span", "_key": "s11", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b14",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s13",
+            "marks": [],
+            "text": "Where does the security oversight agent run first?"
+          }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t19",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r15",
+            "cells": ["Place", "What is covered", "Source"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r16",
+            "cells": [
+              "Google's internal developer work",
+              "\"tens of millions of live internal developer actions\" (already protected)",
+              "[[1]](https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r17",
+            "cells": [
+              "Google Antigravity Auto mode",
+              "Initial rollout for individuals, starting with running commands and accessing web links",
+              "[[1]](https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r18",
+            "cells": [
+              "Gemini app",
+              "Code execution",
+              "[[1]](https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/)"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1e",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1b",
+            "_type": "link",
+            "href": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1a",
+            "marks": [],
+            "text": "Google DeepMind says it will \"continue expanding security oversight gradually across Google Antigravity and the Gemini app\" "
+          },
+          { "_type": "span", "_key": "s1c", "marks": ["l1b"], "text": "[1]" },
+          { "_type": "span", "_key": "s1d", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1g",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1f",
+            "marks": [],
+            "text": "How does the security oversight agent decide?"
+          }
+        ]
+      },
+      {
+        "_type": "relatedImage",
+        "_key": "i1h",
+        "alt": "Flow diagram. A proposed action from an AI agent goes through three steps in order: deterministic checks, an LLM-as-judge, and additional checks. A bar under all three steps reads continuous state tracking. The flow ends in one of three verdicts: Allow, Ask, or Deny.",
+        "caption": "Each proposed action goes through code checks, an AI judge and more checks, then gets Allow, Ask or Deny. Information: Google DeepMind · DECHIVE",
+        "asset": {
+          "_id": "36d4518d9ff18656dcecf115e8940e3076503627-1672x941",
+          "url": "/media/36d4518d9ff18656dcecf115e8940e3076503627-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
+        "_type": "block",
+        "_key": "b1p",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1j",
+            "_type": "link",
+            "href": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l1m",
+            "_type": "link",
+            "href": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1i",
+            "marks": [],
+            "text": "The security oversight agent makes most decisions in code and calls on AI only for targeted tasks "
+          },
+          { "_type": "span", "_key": "s1k", "marks": ["l1j"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s1l",
+            "marks": [],
+            "text": ". A proposed action goes through deterministic checks, an LLM-as-judge and additional checks, with continuous state tracking, \"to reach a verdict of Allow, Ask, or Deny\" "
+          },
+          { "_type": "span", "_key": "s1n", "marks": ["l1m"], "text": "[1]" },
+          { "_type": "span", "_key": "s1o", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1v",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1s",
+            "_type": "link",
+            "href": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1q",
+            "marks": ["strong"],
+            "text": "Routine actions"
+          },
+          { "_type": "span", "_key": "s1r", "marks": [], "text": " pass " },
+          { "_type": "span", "_key": "s1t", "marks": ["l1s"], "text": "[1]" },
+          { "_type": "span", "_key": "s1u", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b21",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1y",
+            "_type": "link",
+            "href": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1w",
+            "marks": ["strong"],
+            "text": "Detected threats"
+          },
+          {
+            "_type": "span",
+            "_key": "s1x",
+            "marks": [],
+            "text": " are designed to be blocked automatically "
+          },
+          { "_type": "span", "_key": "s1z", "marks": ["l1y"], "text": "[1]" },
+          { "_type": "span", "_key": "s20", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b27",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l24",
+            "_type": "link",
+            "href": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s22",
+            "marks": ["strong"],
+            "text": "High-stakes actions"
+          },
+          {
+            "_type": "span",
+            "_key": "s23",
+            "marks": [],
+            "text": ", such as sending data to an unfamiliar site or deleting unsaved work, \"are designed to pause for approval or stop outright\" "
+          },
+          { "_type": "span", "_key": "s25", "marks": ["l24"], "text": "[1]" },
+          { "_type": "span", "_key": "s26", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2c",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l29",
+            "_type": "link",
+            "href": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s28",
+            "marks": [],
+            "text": "The post names three more checks "
+          },
+          { "_type": "span", "_key": "s2a", "marks": ["l29"], "text": "[1]" },
+          { "_type": "span", "_key": "s2b", "marks": [], "text": ":" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2e",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2d",
+            "marks": [],
+            "text": "It can query Open Source Insights to block known malicious code before it runs."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2g",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2f",
+            "marks": [],
+            "text": "It tracks where files and data come from within a session, to catch attacks that take several steps."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2i",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2h",
+            "marks": [],
+            "text": "It guards against mistakes like accidentally deleting project files or running a hard-to-reverse command."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2k",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2j",
+            "marks": [],
+            "text": "How well did it stop attacks?"
+          }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t2q",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r2l",
+            "cells": ["Test", "Result Google DeepMind reports", "Compared with"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2m",
+            "cells": [
+              "An adversarial agent attacked the system with an external open-source attack framework",
+              "Attacks \"went through 4x less often\"",
+              "A purely AI-based monitor"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2n",
+            "cells": [
+              "Gray Swan AI third-party evaluation, agent on Gemini 3.8 Flash",
+              "Successful prompt injection attacks cut \"by nearly 3x\"",
+              "Existing safeguards alone (the oversight agent was added on top)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2o",
+            "cells": [
+              "Tests based on Google DeepMind's automated red-teaming research",
+              "Successful attacks against an agent cut \"in half\"",
+              "Not stated in the post's summary"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2p",
+            "cells": [
+              "Google's live internal workflows",
+              "\"nearly 99% of actions\" pass without interruption",
+              "—"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2v",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2s",
+            "_type": "link",
+            "href": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s2r", "marks": [], "text": "All rows: " },
+          { "_type": "span", "_key": "s2t", "marks": ["l2s"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s2u",
+            "marks": [],
+            "text": ". These are Google DeepMind's own numbers from an early assessment. DECHIVE did not check them against the white paper."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b33",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2x",
+            "_type": "link",
+            "href": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l30",
+            "_type": "link",
+            "href": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2w",
+            "marks": [],
+            "text": "Google DeepMind also says that no single safeguard stops every attack "
+          },
+          { "_type": "span", "_key": "s2y", "marks": ["l2x"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s2z",
+            "marks": [],
+            "text": ". The security oversight agent is one layer. Others include model-level safeguards, AI-based monitoring, isolation and sandboxing, data loss prevention policies, and identity and access controls "
+          },
+          { "_type": "span", "_key": "s31", "marks": ["l30"], "text": "[1]" },
+          { "_type": "span", "_key": "s32", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b35",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s34",
+            "marks": [],
+            "text": "What does Auto mode in Antigravity do?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3a",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l37",
+            "_type": "link",
+            "href": "https://antigravity.google/docs/cli/modes/#automatically-evaluate-commands-with-auto-mode",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s36",
+            "marks": [],
+            "text": "The Antigravity documentation says Auto mode extends accept-edits to terminal commands "
+          },
+          { "_type": "span", "_key": "s38", "marks": ["l37"], "text": "[2]" },
+          { "_type": "span", "_key": "s39", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3f",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3c",
+            "_type": "link",
+            "href": "https://antigravity.google/docs/cli/modes/#automatically-evaluate-commands-with-auto-mode",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3b",
+            "marks": [],
+            "text": "Any command that needs to run outside the terminal sandbox \"is automatically evaluated before execution\" "
+          },
+          { "_type": "span", "_key": "s3d", "marks": ["l3c"], "text": "[2]" },
+          { "_type": "span", "_key": "s3e", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3k",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3h",
+            "_type": "link",
+            "href": "https://antigravity.google/docs/cli/modes/#automatically-evaluate-commands-with-auto-mode",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3g",
+            "marks": [],
+            "text": "Safe, reversible commands such as build, test, lint and format run without approval. Irreversible or high-risk actions still ask you "
+          },
+          { "_type": "span", "_key": "s3i", "marks": ["l3h"], "text": "[2]" },
+          { "_type": "span", "_key": "s3j", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3p",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3m",
+            "_type": "link",
+            "href": "https://antigravity.google/docs/cli/modes/#automatically-evaluate-commands-with-auto-mode",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3l",
+            "marks": [],
+            "text": "Auto mode needs the terminal sandbox and a personal account "
+          },
+          { "_type": "span", "_key": "s3n", "marks": ["l3m"], "text": "[2]" },
+          { "_type": "span", "_key": "s3o", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3u",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3r",
+            "_type": "link",
+            "href": "https://antigravity.google/docs/cli/modes/#automatically-evaluate-commands-with-auto-mode",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3q",
+            "marks": [],
+            "text": "Auto mode needs Antigravity CLI v1.3.5 or later on macOS and Linux, or v1.4.4 or later on Windows "
+          },
+          { "_type": "span", "_key": "s3s", "marks": ["l3r"], "text": "[2]" },
+          { "_type": "span", "_key": "s3t", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3z",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3w",
+            "_type": "link",
+            "href": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3v",
+            "marks": [],
+            "text": "The Antigravity page does not name the security oversight agent. The link between the two comes from the Google DeepMind post "
+          },
+          { "_type": "span", "_key": "s3x", "marks": ["l3w"], "text": "[1]" },
+          { "_type": "span", "_key": "s3y", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b41",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s40",
+            "marks": [],
+            "text": "What the official sources don't say"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b43",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s42",
+            "marks": [],
+            "text": "Which countries get the rollout, and when every individual user will have it."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b45",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s44",
+            "marks": [],
+            "text": "When the security oversight agent will reach business or enterprise accounts."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b47",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s46",
+            "marks": [],
+            "text": "Whether Gemini app code execution protection depends on plan or country."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b49",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s48",
+            "marks": [],
+            "text": "Exact attack success rates behind \"4x\", \"nearly 3x\" and \"in half\". DECHIVE could not read the white paper for this article."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4b",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4a",
+            "marks": [],
+            "text": "How often the \"Ask\" verdict interrupts users outside Google's internal workflows."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4d",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4c",
+            "marks": [],
+            "text": "Whether developers outside Google can use the security oversight agent in their own agents."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      }
+    ],
+    "changes": [
+      {
+        "_type": "block",
+        "_key": "b4f",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s4e", "marks": [], "text": "Before" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4k",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4h",
+            "_type": "link",
+            "href": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4g",
+            "marks": [],
+            "text": "Google DeepMind describes the usual options as static rules, which struggle with open-ended actions, and standalone AI monitors, which can themselves be fooled "
+          },
+          { "_type": "span", "_key": "s4i", "marks": ["l4h"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s4j",
+            "marks": [],
+            "text": ". The official sources do not say what checked Antigravity and Gemini app actions before this rollout."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4m",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s4l", "marks": [], "text": "Now" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4o",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4n",
+            "marks": [],
+            "text": "Google DeepMind has added a security oversight agent that checks each action before it runs and returns Allow, Ask or Deny. The rollout starts with individuals in Antigravity's Auto mode and with code execution in the Gemini app."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4q",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4p",
+            "marks": [],
+            "text": "What it means — DECHIVE's read"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4s",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4r",
+            "marks": [],
+            "text": "The main idea is a hybrid design: rules in code first, AI judgment only where needed. Google DeepMind says a purely AI-based monitor can itself be fooled. This design may be harder to trick with clever text."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4u",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4t",
+            "marks": [],
+            "text": "The numbers are early and come from Google DeepMind's own tests and a third-party test it chose. Real results may differ by task. Google DeepMind itself says no single layer stops every attack."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4w",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4v",
+            "marks": [],
+            "text": "For users, the visible change may be fewer approval prompts for routine commands, and a pause before risky ones."
+          }
+        ]
+      }
+    ],
+    "possibilities": [
+      {
+        "_type": "block",
+        "_key": "b4y",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4x",
+            "marks": [],
+            "text": "Use case A — You use Antigravity with a personal account"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b50",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4z",
+            "marks": [],
+            "text": "Who it's for: individual developers who let the agent run terminal commands."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b52",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s51",
+            "marks": [],
+            "text": "How to start: check your Antigravity CLI version, then turn on Auto mode as described in the Antigravity docs."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b54",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s53",
+            "marks": [],
+            "text": "Watch out: Auto mode is not available for business or enterprise accounts. Without it, the agent runs in default mode."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b56",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s55",
+            "marks": [],
+            "text": "Use case B — You run code in the Gemini app"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b58",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s57",
+            "marks": [],
+            "text": "Who it's for: people who ask Gemini to run code on files or links."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5a",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s59",
+            "marks": [],
+            "text": "How to start: no setup is described. Google DeepMind says the rollout covers code execution in the Gemini app."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5c",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5b",
+            "marks": [],
+            "text": "Watch out: be careful with files and web pages you do not trust. The oversight agent is one layer, not a full guarantee."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5e",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5d",
+            "marks": [],
+            "text": "Use case C — You build AI agents at your own company"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5g",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5f",
+            "marks": [],
+            "text": "Who it's for: security and platform teams."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5i",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5h",
+            "marks": [],
+            "text": "How to start: read the white paper and compare its layers (code checks, AI judge, state tracking) with your own setup."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5k",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5j",
+            "marks": [],
+            "text": "Watch out: Google DeepMind has not said that the security oversight agent is available to outside developers."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5m",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5l",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5r",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5o",
+            "_type": "link",
+            "href": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5n",
+            "marks": [],
+            "text": "Google DeepMind, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s5p",
+            "marks": ["l5o"],
+            "text": "Bringing real-time security oversight to AI agents"
+          },
+          {
+            "_type": "span",
+            "_key": "s5q",
+            "marks": [],
+            "text": "\" (December 21, 2026) — early assessment, how it works, Allow/Ask/Deny, rollout to Antigravity Auto mode and Gemini app code execution, 4x / nearly 3x / half / nearly 99% results, other defense layers, gradual expansion."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5w",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5t",
+            "_type": "link",
+            "href": "https://antigravity.google/docs/cli/modes/#automatically-evaluate-commands-with-auto-mode",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5s",
+            "marks": [],
+            "text": "Google Antigravity, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s5u",
+            "marks": ["l5t"],
+            "text": "Modes — Auto mode"
+          },
+          {
+            "_type": "span",
+            "_key": "s5v",
+            "marks": [],
+            "text": "\" — commands outside the sandbox evaluated before execution, personal account only, not for business or enterprise accounts, CLI versions."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      }
+    ],
+    "officialLink": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+    "officialLinkLabel": "Google DeepMind — Bringing real-time security oversight to AI agents"
+  },
+  {
     "_id": "ai-update-claude-opus-sonnet-5-6-api-breaking-changes",
     "title": "Claude Opus 5.6 and Sonnet 5.6 launch; code for 5.5 can break",
     "summary": "Anthropic's Claude Opus 5.6 ($4/$20 per million tokens) and Sonnet 5.6 ($2/$10) are out, and code written for the 5.5 models can break. See who is affected and what to fix before you switch.",
