@@ -1,5 +1,2043 @@
 [
   {
+    "_id": "ai-update-claude-api-analytics-null-fields-resumable-messages",
+    "title": "Claude Enterprise cost reports get nulls; Resumable Messages beta",
+    "summary": "Claude Enterprise cost and usage reports can return null for model, product and context_window in data from November 1, 2026 (UTC). The December 22, 2026 release notes also add in-month costs and Resumable Messages in beta.",
+    "slug": "claude-api-analytics-null-fields-resumable-messages",
+    "publishedAt": "2026-12-24T03:00:00.000Z",
+    "updatedAt": "2026-12-24T00:02:21+09:00",
+    "thumbnail": {
+      "_type": "image",
+      "alt": "Screenshot of Anthropic's Claude Platform release notes page, with the December 22, 2026 entry about null model, product and context_window values in Claude Enterprise cost and usage reports",
+      "caption": "Source: Anthropic official Claude Platform release notes (screenshot)",
+      "asset": {
+        "_id": "e1b34f1c75ed31d2fdafb8ec84c9cd36ac883a8b-1672x941",
+        "url": "/media/e1b34f1c75ed31d2fdafb8ec84c9cd36ac883a8b-1672x941",
+        "metadata": {
+          "dimensions": {
+            "width": 1672,
+            "height": 941,
+            "aspectRatio": 1.7768331562167907
+          }
+        }
+      }
+    },
+    "bodyText": "Dates and scope\n\nAnnounced: December 22, 2026 (Anthropic, Claude Platform release notes) [1]\n\nRecorded by DECHIVE: December 24, 2026, 12:00 KST. Official pages checked on December 24, 2026\n\nAvailability: the null values and the in-month costs apply to Claude Enterprise cost and usage reports. Resumable Messages is in beta on the Claude API and several cloud platforms. The new Claude Tag API endpoints are in beta for Claude Enterprise organizations only\n\nWhat was announced\n\nOn December 22, 2026, Anthropic posted four changes in its Claude Platform release notes [1].\n\nWhy can model, product and context_window be null?\n\nThe release note says Claude Enterprise cost and usage reports \"can now have null\" in model, product and context_window [1]. This applies to data from November 1, 2026 (UTC), in two APIs:\n\nthe Usage and Cost Analytics API\n\nthe Claude Enterprise Analytics API\n\nAnthropic's Analytics APIs page explains when the values are empty [2]:\n\nNo model. Some cost or usage is not linked to a model. Examples are code execution and some flat fees. These rows have model: null, and they can also have context_window: null.\n\nNo product. Some cost or usage is not linked to a known product. Some usage and cost from the most recent hours can be in these rows. A later data refresh fills in the product, and the user if there is one.\n\nOlder data. Before November 1, 2026 (UTC), some of the no-model rows have model: \"no-model\" instead. Anthropic says to treat null and \"no-model\" the same.\n\nThe same page also says that recent no-product usage has no user, so user_usage_report and user_cost_report leave it out [2].\n\nWhy are November and December totals higher?\n\nThe release note says these reports now show some costs during the month, instead of after the month closes [1]. Anthropic says they are not new charges.\n\nNovember and December 2026 totals can be higher than in reports that you saved earlier. Anthropic's advice: request both months again and replace your saved rows [1].\n\nThe Analytics APIs page gives the same rule for recent days: replace stored rows instead of merging them, so you don't count the same cost twice [2]. Cost and usage data typically arrives within 4 hours and can take up to 24 hours. Values can change later, and there is no fixed date after which a month's values are final [3].\n\nWhat is Resumable Messages?\n\nResumable Messages is a beta feature that lets one Claude answer continue across several requests [4]. A long answer can pause and finish in a later request, instead of starting again.\n\nHow it works [4]:\n\nSend the resumption-2026-10-08 beta header and \"resumption\": {\"type\": \"enabled\"}.\n\nIf the answer stops at max_tokens, at the server timeout, or with pause_turn, the API can return a resumption token.\n\nSend the complete blocks back with the token. Claude continues from where it stopped.\n\nPoints to know:\n\nShort answers might not get a token. The feature is meant for long answers [4].\n\nThe token expires after 24 hours [4].\n\nEach request is billed, retries included. On a resuming request, the earlier output that the model sees is billed as input [5].\n\nSet your own limit. max_tokens limits only one request, so a turn that pauses many times can keep adding cost [5].\n\nModels. On the Claude API, Claude Opus 4.8 and Claude 5 and later models support it. Earlier models accept the request but can pause only directly after a server tool call or result [4].\n\nPlatforms. It is in beta on the Claude API, Amazon Bedrock (not in AWS GovCloud), Claude Platform on AWS, Claude Models on Google Cloud and Microsoft Foundry. Cloud platforms might support fewer models [4].\n\nThe SDKs can resume automatically, with a limit on resuming requests per turn [4].\n\nWhat changed in the Claude Tag API?\n\nThe Claude Tag API can now manage a Claude Tag Bundle's service credentials and its allowed or blocked domains [1]. A Bundle can hold credentials for outside services, so Claude can work with those services from Slack [6].\n\nSources: [6], [7].\n\nThings Anthropic's pages point out:\n\nClaude Tag does not give Claude the secret, and no API response holds it. But Claude reads the service's responses, so it sees the secret if the service repeats it [6].\n\nAnyone who can work with Claude where the Bundle is attached can have Claude use the credential [6].\n\nA block entry does not stop every way of reaching a host. Anthropic's example is opening a page with Claude's fetch tool [7].\n\nSome organizations can't add or update credentials or domain entries, including ones that store data outside the US [6], [7].\n\nWhat the official sources don't say\n\nWhich costs now show during the month. The release note says only \"some costs\".\n\nHow much higher November and December 2026 totals can be.\n\nWhether the in-month cost change also applies to Claude Console organizations. The release note describes Claude Enterprise cost and usage reports.\n\nWhether product: null rows existed under another value before November 1, 2026. The docs mention \"no-model\" only for model.\n\nWhen Resumable Messages or the Claude Tag credential and domain endpoints will leave beta.\n\nAny extra fee for Resumable Messages beyond normal model rates. The pricing page lists none, and DECHIVE did not find one. Before\n\nRows with no model could carry the text value \"no-model\". Some costs appeared in Claude Enterprise reports only after the month closed. Resumable Messages was not available. Anthropic's docs describe it as a way to continue a long answer instead of starting again. The release note says the Claude Tag API \"can now\" manage Bundle credentials and domains, which suggests it could not do so before.\n\nNow\n\nFrom November 1, 2026 (UTC) data, model, product and context_window can be null. Some costs show during the month, so saved November and December 2026 totals can be out of date. A long answer can pause with a token and continue. Claude Enterprise admins can manage Bundle credentials and domains through the API, in beta.\n\nWhat it means — DECHIVE's read\n\nThe analytics change is the one that can quietly break things. Code that expects a string in model may crash, drop rows or group null apart from \"no-model\". A dashboard can show two different totals for the same month if old rows are kept.\n\nResumable Messages may help with very long outputs. But it can also cost more than it looks, because earlier output is billed again as input. A per-turn budget seems wise.\n\nThe Claude Tag endpoints make secret rotation easier to automate. They also give any key with write:claude_tag a lot of power over what Claude can reach. Use case A — Fixing a cost dashboard\n\nWho it's for: finance and IT teams that store Claude Enterprise cost data.\n\nHow to start: make every parser accept null in model, product and context_window. Treat null and \"no-model\" as one group. Then request November and December 2026 again and replace the saved rows.\n\nWatch out: do not merge new rows with old ones. The same cost can be counted twice.\n\nUse case B — Long reports that hit the output limit\n\nWho it's for: developers who generate long documents or long agent runs with the Messages API.\n\nHow to start: turn on the SDK's automatic resume with a small limit, such as a few resumes per turn. Log the usage of each request.\n\nWatch out: the token expires after 24 hours, and each resuming request bills earlier output as input.\n\nUse case C — Rotating secrets for Claude in Slack\n\nWho it's for: Claude Enterprise admins who use Claude Tag.\n\nHow to start: give a pipeline a key with write:claude_tag. Read the credential first, then send the new secret. Revoke the old secret at the service a few minutes later.\n\nWatch out: limit who holds a write:claude_tag key. It can change credentials and domain entries that other people added, unless they are read-only.\n\nSources checked\n\nAnthropic, \"Release notes\" — the December 22, 2026 entry: null values from November 1, 2026 (UTC), in-month costs, the Claude Tag API endpoints and their beta header, and Resumable Messages and its beta header.\n\nAnthropic, \"Analytics APIs — Working with the API\" — when model, context_window and product are null, the \"no-model\" value before November 1, 2026, and the advice to replace stored rows.\n\nAnthropic, \"Usage and Cost Analytics API — Data freshness\" — data typically refreshes within 4 hours, up to 24 hours, and no fixed date when a month is final.\n\nAnthropic, \"Resumable Messages\" — how the feature works, the stop reasons, the 24-hour token, supported models and platforms.\n\nAnthropic, \"Resumable Messages pricing\" — each request is billed, earlier output billed as input, and how to limit spend.\n\nAnthropic, \"Manage a Claude Tag Bundle's credentials\" — credential types, scopes, how secrets are handled, timing and limits.\n\nAnthropic, \"Manage a Claude Tag Bundle's domains\" — allow and block defaults, limits of block entries, timing and restricted organizations.",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "b1",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s0",
+            "marks": [],
+            "text": "Dates and scope"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/release-notes/overview",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2",
+            "marks": [],
+            "text": "Announced: December 22, 2026 (Anthropic, Claude Platform release notes) "
+          },
+          { "_type": "span", "_key": "s4", "marks": ["l3"], "text": "[1]" }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b7",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6",
+            "marks": [],
+            "text": "Recorded by DECHIVE: December 24, 2026, 12:00 KST. Official pages checked on December 24, 2026"
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b9",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8",
+            "marks": [],
+            "text": "Availability: the null values and the in-month costs apply to Claude Enterprise cost and usage reports. Resumable Messages is in beta on the Claude API and several cloud platforms. The new Claude Tag API endpoints are in beta for Claude Enterprise organizations only"
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bb",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sa",
+            "marks": [],
+            "text": "What was announced"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bg",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "ld",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/release-notes/overview",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sc",
+            "marks": [],
+            "text": "On December 22, 2026, Anthropic posted four changes in its Claude Platform release notes "
+          },
+          { "_type": "span", "_key": "se", "marks": ["ld"], "text": "[1]" },
+          { "_type": "span", "_key": "sf", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "tm",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "rh",
+            "cells": ["Change", "Who it affects", "What to do"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "ri",
+            "cells": [
+              "`model`, `product` and `context_window` can be `null`",
+              "Claude Enterprise cost and usage reports, data from November 1, 2026 (UTC)",
+              "Update your integration to accept `null`"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rj",
+            "cells": [
+              "Some costs show during the month",
+              "The same reports",
+              "Request November and December 2026 again and replace saved rows"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rk",
+            "cells": [
+              "Resumable Messages (beta)",
+              "Developers using the Messages API",
+              "Send the `resumption-2026-10-08` beta header"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rl",
+            "cells": [
+              "Claude Tag API: credentials and domains (beta)",
+              "Claude Enterprise organizations",
+              "Send the `experimental-claude-tag-2026-10-21` beta header"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "relatedImage",
+        "_key": "in",
+        "alt": "Table with four rows. Row 1: null values in model, product and context_window, for Claude Enterprise cost and usage reports from November 1, 2026 (UTC); action: accept null. Row 2: some costs show during the month; action: request November and December 2026 again and replace saved rows. Row 3: Resumable Messages in beta; action: send the resumption-2026-10-08 beta header. Row 4: Claude Tag API credential and domain endpoints in beta for Claude Enterprise; action: send the experimental-claude-tag-2026-10-21 beta header.",
+        "caption": "The first two changes need action from anyone who stores Claude Enterprise cost data; the last two are optional betas · DECHIVE",
+        "asset": {
+          "_id": "98cee9d5708e99203c0d03ddb99d5546311e9ed7-1672x941",
+          "url": "/media/98cee9d5708e99203c0d03ddb99d5546311e9ed7-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
+        "_type": "block",
+        "_key": "bp",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "so",
+            "marks": [],
+            "text": "Why can model, product and context_window be null?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b12",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lz",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/release-notes/overview",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sq",
+            "marks": [],
+            "text": "The release note says Claude Enterprise cost and usage reports \"can now have "
+          },
+          { "_type": "span", "_key": "sr", "marks": ["code"], "text": "null" },
+          { "_type": "span", "_key": "ss", "marks": [], "text": "\" in " },
+          { "_type": "span", "_key": "st", "marks": ["code"], "text": "model" },
+          { "_type": "span", "_key": "su", "marks": [], "text": ", " },
+          {
+            "_type": "span",
+            "_key": "sv",
+            "marks": ["code"],
+            "text": "product"
+          },
+          { "_type": "span", "_key": "sw", "marks": [], "text": " and " },
+          {
+            "_type": "span",
+            "_key": "sx",
+            "marks": ["code"],
+            "text": "context_window"
+          },
+          { "_type": "span", "_key": "sy", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s10", "marks": ["lz"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s11",
+            "marks": [],
+            "text": ". This applies to data from November 1, 2026 (UTC), in two APIs:"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b14",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s13",
+            "marks": [],
+            "text": "the Usage and Cost Analytics API"
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b16",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s15",
+            "marks": [],
+            "text": "the Claude Enterprise Analytics API"
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1b",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l18",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/manage-claude/analytics-api#working-with-the-api",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s17",
+            "marks": [],
+            "text": "Anthropic's Analytics APIs page explains when the values are empty "
+          },
+          { "_type": "span", "_key": "s19", "marks": ["l18"], "text": "[2]" },
+          { "_type": "span", "_key": "s1a", "marks": [], "text": ":" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1i",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1c",
+            "marks": ["strong"],
+            "text": "No model."
+          },
+          {
+            "_type": "span",
+            "_key": "s1d",
+            "marks": [],
+            "text": " Some cost or usage is not linked to a model. Examples are code execution and some flat fees. These rows have "
+          },
+          {
+            "_type": "span",
+            "_key": "s1e",
+            "marks": ["code"],
+            "text": "model: null"
+          },
+          {
+            "_type": "span",
+            "_key": "s1f",
+            "marks": [],
+            "text": ", and they can also have "
+          },
+          {
+            "_type": "span",
+            "_key": "s1g",
+            "marks": ["code"],
+            "text": "context_window: null"
+          },
+          { "_type": "span", "_key": "s1h", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1l",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1j",
+            "marks": ["strong"],
+            "text": "No product."
+          },
+          {
+            "_type": "span",
+            "_key": "s1k",
+            "marks": [],
+            "text": " Some cost or usage is not linked to a known product. Some usage and cost from the most recent hours can be in these rows. A later data refresh fills in the product, and the user if there is one."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1u",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1m",
+            "marks": ["strong"],
+            "text": "Older data."
+          },
+          {
+            "_type": "span",
+            "_key": "s1n",
+            "marks": [],
+            "text": " Before November 1, 2026 (UTC), some of the no-model rows have "
+          },
+          {
+            "_type": "span",
+            "_key": "s1o",
+            "marks": ["code"],
+            "text": "model: \"no-model\""
+          },
+          {
+            "_type": "span",
+            "_key": "s1p",
+            "marks": [],
+            "text": " instead. Anthropic says to treat "
+          },
+          { "_type": "span", "_key": "s1q", "marks": ["code"], "text": "null" },
+          { "_type": "span", "_key": "s1r", "marks": [], "text": " and " },
+          {
+            "_type": "span",
+            "_key": "s1s",
+            "marks": ["code"],
+            "text": "\"no-model\""
+          },
+          { "_type": "span", "_key": "s1t", "marks": [], "text": " the same." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b23",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l20",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/manage-claude/analytics-api#working-with-the-api",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1v",
+            "marks": [],
+            "text": "The same page also says that recent no-product usage has no user, so "
+          },
+          {
+            "_type": "span",
+            "_key": "s1w",
+            "marks": ["code"],
+            "text": "user_usage_report"
+          },
+          { "_type": "span", "_key": "s1x", "marks": [], "text": " and " },
+          {
+            "_type": "span",
+            "_key": "s1y",
+            "marks": ["code"],
+            "text": "user_cost_report"
+          },
+          {
+            "_type": "span",
+            "_key": "s1z",
+            "marks": [],
+            "text": " leave it out "
+          },
+          { "_type": "span", "_key": "s21", "marks": ["l20"], "text": "[2]" },
+          { "_type": "span", "_key": "s22", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b25",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s24",
+            "marks": [],
+            "text": "Why are November and December totals higher?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2a",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l27",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/release-notes/overview",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s26",
+            "marks": [],
+            "text": "The release note says these reports now show some costs during the month, instead of after the month closes "
+          },
+          { "_type": "span", "_key": "s28", "marks": ["l27"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s29",
+            "marks": [],
+            "text": ". Anthropic says they are not new charges."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2f",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2c",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/release-notes/overview",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2b",
+            "marks": [],
+            "text": "November and December 2026 totals can be higher than in reports that you saved earlier. Anthropic's advice: request both months again and replace your saved rows "
+          },
+          { "_type": "span", "_key": "s2d", "marks": ["l2c"], "text": "[1]" },
+          { "_type": "span", "_key": "s2e", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2n",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2h",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/manage-claude/analytics-api#working-with-the-api",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l2k",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api#data-freshness",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2g",
+            "marks": [],
+            "text": "The Analytics APIs page gives the same rule for recent days: replace stored rows instead of merging them, so you don't count the same cost twice "
+          },
+          { "_type": "span", "_key": "s2i", "marks": ["l2h"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "s2j",
+            "marks": [],
+            "text": ". Cost and usage data typically arrives within 4 hours and can take up to 24 hours. Values can change later, and there is no fixed date after which a month's values are final "
+          },
+          { "_type": "span", "_key": "s2l", "marks": ["l2k"], "text": "[3]" },
+          { "_type": "span", "_key": "s2m", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2p",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2o",
+            "marks": [],
+            "text": "What is Resumable Messages?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2u",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2r",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/build-with-claude/resumption",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2q",
+            "marks": [],
+            "text": "Resumable Messages is a beta feature that lets one Claude answer continue across several requests "
+          },
+          { "_type": "span", "_key": "s2s", "marks": ["l2r"], "text": "[4]" },
+          {
+            "_type": "span",
+            "_key": "s2t",
+            "marks": [],
+            "text": ". A long answer can pause and finish in a later request, instead of starting again."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2z",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2w",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/build-with-claude/resumption",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2v",
+            "marks": [],
+            "text": "How it works "
+          },
+          { "_type": "span", "_key": "s2x", "marks": ["l2w"], "text": "[4]" },
+          { "_type": "span", "_key": "s2y", "marks": [], "text": ":" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b35",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s30", "marks": [], "text": "Send the " },
+          {
+            "_type": "span",
+            "_key": "s31",
+            "marks": ["code"],
+            "text": "resumption-2026-10-08"
+          },
+          {
+            "_type": "span",
+            "_key": "s32",
+            "marks": [],
+            "text": " beta header and "
+          },
+          {
+            "_type": "span",
+            "_key": "s33",
+            "marks": ["code"],
+            "text": "\"resumption\": {\"type\": \"enabled\"}"
+          },
+          { "_type": "span", "_key": "s34", "marks": [], "text": "." }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3b",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s36",
+            "marks": [],
+            "text": "If the answer stops at "
+          },
+          {
+            "_type": "span",
+            "_key": "s37",
+            "marks": ["code"],
+            "text": "max_tokens"
+          },
+          {
+            "_type": "span",
+            "_key": "s38",
+            "marks": [],
+            "text": ", at the server timeout, or with "
+          },
+          {
+            "_type": "span",
+            "_key": "s39",
+            "marks": ["code"],
+            "text": "pause_turn"
+          },
+          {
+            "_type": "span",
+            "_key": "s3a",
+            "marks": [],
+            "text": ", the API can return a resumption token."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3d",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3c",
+            "marks": [],
+            "text": "Send the complete blocks back with the token. Claude continues from where it stopped."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3f",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3e",
+            "marks": [],
+            "text": "Points to know:"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3l",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3i",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/build-with-claude/resumption",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3g",
+            "marks": ["strong"],
+            "text": "Short answers might not get a token."
+          },
+          {
+            "_type": "span",
+            "_key": "s3h",
+            "marks": [],
+            "text": " The feature is meant for long answers "
+          },
+          { "_type": "span", "_key": "s3j", "marks": ["l3i"], "text": "[4]" },
+          { "_type": "span", "_key": "s3k", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3r",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3o",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/build-with-claude/resumption",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3m",
+            "marks": ["strong"],
+            "text": "The token expires after 24 hours"
+          },
+          { "_type": "span", "_key": "s3n", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s3p", "marks": ["l3o"], "text": "[4]" },
+          { "_type": "span", "_key": "s3q", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3x",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3u",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/build-with-claude/resumption-pricing",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3s",
+            "marks": ["strong"],
+            "text": "Each request is billed"
+          },
+          {
+            "_type": "span",
+            "_key": "s3t",
+            "marks": [],
+            "text": ", retries included. On a resuming request, the earlier output that the model sees is billed as input "
+          },
+          { "_type": "span", "_key": "s3v", "marks": ["l3u"], "text": "[5]" },
+          { "_type": "span", "_key": "s3w", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b45",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l42",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/build-with-claude/resumption-pricing",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3y",
+            "marks": ["strong"],
+            "text": "Set your own limit."
+          },
+          { "_type": "span", "_key": "s3z", "marks": [], "text": " " },
+          {
+            "_type": "span",
+            "_key": "s40",
+            "marks": ["code"],
+            "text": "max_tokens"
+          },
+          {
+            "_type": "span",
+            "_key": "s41",
+            "marks": [],
+            "text": " limits only one request, so a turn that pauses many times can keep adding cost "
+          },
+          { "_type": "span", "_key": "s43", "marks": ["l42"], "text": "[5]" },
+          { "_type": "span", "_key": "s44", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4b",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l48",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/build-with-claude/resumption",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s46",
+            "marks": ["strong"],
+            "text": "Models."
+          },
+          {
+            "_type": "span",
+            "_key": "s47",
+            "marks": [],
+            "text": " On the Claude API, Claude Opus 4.8 and Claude 5 and later models support it. Earlier models accept the request but can pause only directly after a server tool call or result "
+          },
+          { "_type": "span", "_key": "s49", "marks": ["l48"], "text": "[4]" },
+          { "_type": "span", "_key": "s4a", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4h",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4e",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/build-with-claude/resumption",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4c",
+            "marks": ["strong"],
+            "text": "Platforms."
+          },
+          {
+            "_type": "span",
+            "_key": "s4d",
+            "marks": [],
+            "text": " It is in beta on the Claude API, Amazon Bedrock (not in AWS GovCloud), Claude Platform on AWS, Claude Models on Google Cloud and Microsoft Foundry. Cloud platforms might support fewer models "
+          },
+          { "_type": "span", "_key": "s4f", "marks": ["l4e"], "text": "[4]" },
+          { "_type": "span", "_key": "s4g", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4m",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4j",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/build-with-claude/resumption",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4i",
+            "marks": [],
+            "text": "The SDKs can resume automatically, with a limit on resuming requests per turn "
+          },
+          { "_type": "span", "_key": "s4k", "marks": ["l4j"], "text": "[4]" },
+          { "_type": "span", "_key": "s4l", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4o",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4n",
+            "marks": [],
+            "text": "What changed in the Claude Tag API?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4w",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4q",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/release-notes/overview",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l4t",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/manage-claude/claude-tag-api/credentials",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4p",
+            "marks": [],
+            "text": "The Claude Tag API can now manage a Claude Tag Bundle's service credentials and its allowed or blocked domains "
+          },
+          { "_type": "span", "_key": "s4r", "marks": ["l4q"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s4s",
+            "marks": [],
+            "text": ". A Bundle can hold credentials for outside services, so Claude can work with those services from Slack "
+          },
+          { "_type": "span", "_key": "s4u", "marks": ["l4t"], "text": "[6]" },
+          { "_type": "span", "_key": "s4v", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t52",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r4x",
+            "cells": ["| Credentials", "Domains"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r4y",
+            "cells": [
+              "What it does",
+              "Lets Claude call a service that needs an API key, a password or a private key",
+              "Allows or blocks Claude's network requests to named hosts"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r4z",
+            "cells": [
+              "Types or actions",
+              "`bearer`, `basic`, `gcp_service_account_key`, `oauth2_jwt_bearer`",
+              "`allow` (by default only `GET`, `HEAD`, `OPTIONS` on port 443) or `block` (by default every port, method and path)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r50",
+            "cells": [
+              "Scope to read / write",
+              "`read:claude_tag` / `write:claude_tag`",
+              "`read:claude_tag` / `write:claude_tag`"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r51",
+            "cells": [
+              "When changes apply",
+              "New secret used within about a minute",
+              "Changes reach Slack threads within about a minute"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5a",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l54",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/manage-claude/claude-tag-api/credentials",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l57",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/manage-claude/claude-tag-api/domains",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s53", "marks": [], "text": "Sources: " },
+          { "_type": "span", "_key": "s55", "marks": ["l54"], "text": "[6]" },
+          { "_type": "span", "_key": "s56", "marks": [], "text": ", " },
+          { "_type": "span", "_key": "s58", "marks": ["l57"], "text": "[7]" },
+          { "_type": "span", "_key": "s59", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5c",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5b",
+            "marks": [],
+            "text": "Things Anthropic's pages point out:"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5h",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5e",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/manage-claude/claude-tag-api/credentials",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5d",
+            "marks": [],
+            "text": "Claude Tag does not give Claude the secret, and no API response holds it. But Claude reads the service's responses, so it sees the secret if the service repeats it "
+          },
+          { "_type": "span", "_key": "s5f", "marks": ["l5e"], "text": "[6]" },
+          { "_type": "span", "_key": "s5g", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5m",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5j",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/manage-claude/claude-tag-api/credentials",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5i",
+            "marks": [],
+            "text": "Anyone who can work with Claude where the Bundle is attached can have Claude use the credential "
+          },
+          { "_type": "span", "_key": "s5k", "marks": ["l5j"], "text": "[6]" },
+          { "_type": "span", "_key": "s5l", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5r",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5o",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/manage-claude/claude-tag-api/domains",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5n",
+            "marks": [],
+            "text": "A block entry does not stop every way of reaching a host. Anthropic's example is opening a page with Claude's fetch tool "
+          },
+          { "_type": "span", "_key": "s5p", "marks": ["l5o"], "text": "[7]" },
+          { "_type": "span", "_key": "s5q", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5z",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5t",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/manage-claude/claude-tag-api/credentials",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l5w",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/manage-claude/claude-tag-api/domains",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5s",
+            "marks": [],
+            "text": "Some organizations can't add or update credentials or domain entries, including ones that store data outside the US "
+          },
+          { "_type": "span", "_key": "s5u", "marks": ["l5t"], "text": "[6]" },
+          { "_type": "span", "_key": "s5v", "marks": [], "text": ", " },
+          { "_type": "span", "_key": "s5x", "marks": ["l5w"], "text": "[7]" },
+          { "_type": "span", "_key": "s5y", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b61",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s60",
+            "marks": [],
+            "text": "What the official sources don't say"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b63",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s62",
+            "marks": [],
+            "text": "Which costs now show during the month. The release note says only \"some costs\"."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b65",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s64",
+            "marks": [],
+            "text": "How much higher November and December 2026 totals can be."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b67",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s66",
+            "marks": [],
+            "text": "Whether the in-month cost change also applies to Claude Console organizations. The release note describes Claude Enterprise cost and usage reports."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b6f",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s68", "marks": [], "text": "Whether " },
+          {
+            "_type": "span",
+            "_key": "s69",
+            "marks": ["code"],
+            "text": "product: null"
+          },
+          {
+            "_type": "span",
+            "_key": "s6a",
+            "marks": [],
+            "text": " rows existed under another value before November 1, 2026. The docs mention "
+          },
+          {
+            "_type": "span",
+            "_key": "s6b",
+            "marks": ["code"],
+            "text": "\"no-model\""
+          },
+          { "_type": "span", "_key": "s6c", "marks": [], "text": " only for " },
+          {
+            "_type": "span",
+            "_key": "s6d",
+            "marks": ["code"],
+            "text": "model"
+          },
+          { "_type": "span", "_key": "s6e", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b6h",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6g",
+            "marks": [],
+            "text": "When Resumable Messages or the Claude Tag credential and domain endpoints will leave beta."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b6j",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6i",
+            "marks": [],
+            "text": "Any extra fee for Resumable Messages beyond normal model rates. The pricing page lists none, and DECHIVE did not find one."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      }
+    ],
+    "changes": [
+      {
+        "_type": "block",
+        "_key": "b6l",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s6k", "marks": [], "text": "Before" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6p",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6m",
+            "marks": [],
+            "text": "Rows with no model could carry the text value "
+          },
+          {
+            "_type": "span",
+            "_key": "s6n",
+            "marks": ["code"],
+            "text": "\"no-model\""
+          },
+          {
+            "_type": "span",
+            "_key": "s6o",
+            "marks": [],
+            "text": ". Some costs appeared in Claude Enterprise reports only after the month closed. Resumable Messages was not available. Anthropic's docs describe it as a way to continue a long answer instead of starting again. The release note says the Claude Tag API \"can now\" manage Bundle credentials and domains, which suggests it could not do so before."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6r",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s6q", "marks": [], "text": "Now" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b71",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6s",
+            "marks": [],
+            "text": "From November 1, 2026 (UTC) data, "
+          },
+          {
+            "_type": "span",
+            "_key": "s6t",
+            "marks": ["code"],
+            "text": "model"
+          },
+          { "_type": "span", "_key": "s6u", "marks": [], "text": ", " },
+          {
+            "_type": "span",
+            "_key": "s6v",
+            "marks": ["code"],
+            "text": "product"
+          },
+          { "_type": "span", "_key": "s6w", "marks": [], "text": " and " },
+          {
+            "_type": "span",
+            "_key": "s6x",
+            "marks": ["code"],
+            "text": "context_window"
+          },
+          { "_type": "span", "_key": "s6y", "marks": [], "text": " can be " },
+          { "_type": "span", "_key": "s6z", "marks": ["code"], "text": "null" },
+          {
+            "_type": "span",
+            "_key": "s70",
+            "marks": [],
+            "text": ". Some costs show during the month, so saved November and December 2026 totals can be out of date. A long answer can pause with a token and continue. Claude Enterprise admins can manage Bundle credentials and domains through the API, in beta."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b73",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s72",
+            "marks": [],
+            "text": "What it means — DECHIVE's read"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7b",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s74",
+            "marks": [],
+            "text": "The analytics change is the one that can quietly break things. Code that expects a string in "
+          },
+          {
+            "_type": "span",
+            "_key": "s75",
+            "marks": ["code"],
+            "text": "model"
+          },
+          {
+            "_type": "span",
+            "_key": "s76",
+            "marks": [],
+            "text": " may crash, drop rows or group "
+          },
+          { "_type": "span", "_key": "s77", "marks": ["code"], "text": "null" },
+          {
+            "_type": "span",
+            "_key": "s78",
+            "marks": [],
+            "text": " apart from "
+          },
+          {
+            "_type": "span",
+            "_key": "s79",
+            "marks": ["code"],
+            "text": "\"no-model\""
+          },
+          {
+            "_type": "span",
+            "_key": "s7a",
+            "marks": [],
+            "text": ". A dashboard can show two different totals for the same month if old rows are kept."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7d",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7c",
+            "marks": [],
+            "text": "Resumable Messages may help with very long outputs. But it can also cost more than it looks, because earlier output is billed again as input. A per-turn budget seems wise."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7h",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7e",
+            "marks": [],
+            "text": "The Claude Tag endpoints make secret rotation easier to automate. They also give any key with "
+          },
+          {
+            "_type": "span",
+            "_key": "s7f",
+            "marks": ["code"],
+            "text": "write:claude_tag"
+          },
+          {
+            "_type": "span",
+            "_key": "s7g",
+            "marks": [],
+            "text": " a lot of power over what Claude can reach."
+          }
+        ]
+      }
+    ],
+    "possibilities": [
+      {
+        "_type": "block",
+        "_key": "b7j",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7i",
+            "marks": [],
+            "text": "Use case A — Fixing a cost dashboard"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7l",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7k",
+            "marks": [],
+            "text": "Who it's for: finance and IT teams that store Claude Enterprise cost data."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7z",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7m",
+            "marks": [],
+            "text": "How to start: make every parser accept "
+          },
+          { "_type": "span", "_key": "s7n", "marks": ["code"], "text": "null" },
+          { "_type": "span", "_key": "s7o", "marks": [], "text": " in " },
+          {
+            "_type": "span",
+            "_key": "s7p",
+            "marks": ["code"],
+            "text": "model"
+          },
+          { "_type": "span", "_key": "s7q", "marks": [], "text": ", " },
+          {
+            "_type": "span",
+            "_key": "s7r",
+            "marks": ["code"],
+            "text": "product"
+          },
+          { "_type": "span", "_key": "s7s", "marks": [], "text": " and " },
+          {
+            "_type": "span",
+            "_key": "s7t",
+            "marks": ["code"],
+            "text": "context_window"
+          },
+          { "_type": "span", "_key": "s7u", "marks": [], "text": ". Treat " },
+          { "_type": "span", "_key": "s7v", "marks": ["code"], "text": "null" },
+          { "_type": "span", "_key": "s7w", "marks": [], "text": " and " },
+          {
+            "_type": "span",
+            "_key": "s7x",
+            "marks": ["code"],
+            "text": "\"no-model\""
+          },
+          {
+            "_type": "span",
+            "_key": "s7y",
+            "marks": [],
+            "text": " as one group. Then request November and December 2026 again and replace the saved rows."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b81",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s80",
+            "marks": [],
+            "text": "Watch out: do not merge new rows with old ones. The same cost can be counted twice."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b83",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s82",
+            "marks": [],
+            "text": "Use case B — Long reports that hit the output limit"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b85",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s84",
+            "marks": [],
+            "text": "Who it's for: developers who generate long documents or long agent runs with the Messages API."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b89",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s86",
+            "marks": [],
+            "text": "How to start: turn on the SDK's automatic resume with a small limit, such as a few resumes per turn. Log the "
+          },
+          {
+            "_type": "span",
+            "_key": "s87",
+            "marks": ["code"],
+            "text": "usage"
+          },
+          {
+            "_type": "span",
+            "_key": "s88",
+            "marks": [],
+            "text": " of each request."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b8b",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8a",
+            "marks": [],
+            "text": "Watch out: the token expires after 24 hours, and each resuming request bills earlier output as input."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b8d",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8c",
+            "marks": [],
+            "text": "Use case C — Rotating secrets for Claude in Slack"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b8f",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8e",
+            "marks": [],
+            "text": "Who it's for: Claude Enterprise admins who use Claude Tag."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b8j",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8g",
+            "marks": [],
+            "text": "How to start: give a pipeline a key with "
+          },
+          {
+            "_type": "span",
+            "_key": "s8h",
+            "marks": ["code"],
+            "text": "write:claude_tag"
+          },
+          {
+            "_type": "span",
+            "_key": "s8i",
+            "marks": [],
+            "text": ". Read the credential first, then send the new secret. Revoke the old secret at the service a few minutes later."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b8n",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8k",
+            "marks": [],
+            "text": "Watch out: limit who holds a "
+          },
+          {
+            "_type": "span",
+            "_key": "s8l",
+            "marks": ["code"],
+            "text": "write:claude_tag"
+          },
+          {
+            "_type": "span",
+            "_key": "s8m",
+            "marks": [],
+            "text": " key. It can change credentials and domain entries that other people added, unless they are read-only."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b8p",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8o",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b8u",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l8r",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/release-notes/overview",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8q",
+            "marks": [],
+            "text": "Anthropic, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s8s",
+            "marks": ["l8r"],
+            "text": "Release notes"
+          },
+          {
+            "_type": "span",
+            "_key": "s8t",
+            "marks": [],
+            "text": "\" — the December 22, 2026 entry: null values from November 1, 2026 (UTC), in-month costs, the Claude Tag API endpoints and their beta header, and Resumable Messages and its beta header."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b97",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l8w",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/manage-claude/analytics-api#working-with-the-api",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8v",
+            "marks": [],
+            "text": "Anthropic, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s8x",
+            "marks": ["l8w"],
+            "text": "Analytics APIs — Working with the API"
+          },
+          { "_type": "span", "_key": "s8y", "marks": [], "text": "\" — when " },
+          {
+            "_type": "span",
+            "_key": "s8z",
+            "marks": ["code"],
+            "text": "model"
+          },
+          { "_type": "span", "_key": "s90", "marks": [], "text": ", " },
+          {
+            "_type": "span",
+            "_key": "s91",
+            "marks": ["code"],
+            "text": "context_window"
+          },
+          { "_type": "span", "_key": "s92", "marks": [], "text": " and " },
+          {
+            "_type": "span",
+            "_key": "s93",
+            "marks": ["code"],
+            "text": "product"
+          },
+          {
+            "_type": "span",
+            "_key": "s94",
+            "marks": [],
+            "text": " are null, the "
+          },
+          {
+            "_type": "span",
+            "_key": "s95",
+            "marks": ["code"],
+            "text": "\"no-model\""
+          },
+          {
+            "_type": "span",
+            "_key": "s96",
+            "marks": [],
+            "text": " value before November 1, 2026, and the advice to replace stored rows."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b9c",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l99",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api#data-freshness",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s98",
+            "marks": [],
+            "text": "Anthropic, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s9a",
+            "marks": ["l99"],
+            "text": "Usage and Cost Analytics API — Data freshness"
+          },
+          {
+            "_type": "span",
+            "_key": "s9b",
+            "marks": [],
+            "text": "\" — data typically refreshes within 4 hours, up to 24 hours, and no fixed date when a month is final."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b9h",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l9e",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/build-with-claude/resumption",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s9d",
+            "marks": [],
+            "text": "Anthropic, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s9f",
+            "marks": ["l9e"],
+            "text": "Resumable Messages"
+          },
+          {
+            "_type": "span",
+            "_key": "s9g",
+            "marks": [],
+            "text": "\" — how the feature works, the stop reasons, the 24-hour token, supported models and platforms."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b9m",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l9j",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/build-with-claude/resumption-pricing",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s9i",
+            "marks": [],
+            "text": "Anthropic, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s9k",
+            "marks": ["l9j"],
+            "text": "Resumable Messages pricing"
+          },
+          {
+            "_type": "span",
+            "_key": "s9l",
+            "marks": [],
+            "text": "\" — each request is billed, earlier output billed as input, and how to limit spend."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b9r",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l9o",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/manage-claude/claude-tag-api/credentials",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s9n",
+            "marks": [],
+            "text": "Anthropic, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s9p",
+            "marks": ["l9o"],
+            "text": "Manage a Claude Tag Bundle's credentials"
+          },
+          {
+            "_type": "span",
+            "_key": "s9q",
+            "marks": [],
+            "text": "\" — credential types, scopes, how secrets are handled, timing and limits."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b9w",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l9t",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/manage-claude/claude-tag-api/domains",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s9s",
+            "marks": [],
+            "text": "Anthropic, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s9u",
+            "marks": ["l9t"],
+            "text": "Manage a Claude Tag Bundle's domains"
+          },
+          {
+            "_type": "span",
+            "_key": "s9v",
+            "marks": [],
+            "text": "\" — allow and block defaults, limits of block entries, timing and restricted organizations."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      }
+    ],
+    "officialLink": "https://platform.claude.com/docs/en/release-notes/overview",
+    "officialLinkLabel": "Anthropic — Claude Platform release notes"
+  },
+  {
     "_id": "ai-update-amazon-lets-outside-ai-agents-search-products",
     "title": "Amazon opens product picks to Instinct; checkout stays on Amazon",
     "summary": "Amazon's Alexa for Shopping now gives product picks inside Instinct, an AI assistant, for U.S. Instinct users on iMessage and RCS. To buy, users go to Amazon.",
