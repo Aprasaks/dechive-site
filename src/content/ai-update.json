@@ -4326,6 +4326,2281 @@
     "officialLinkLabel": "Anthropic — Claude release notes: The experimental advisor in Claude Code turns off in January"
   },
   {
+    "_id": "ai-update-perplexity-gemini-helium-engineering-office-editing",
+    "title": "Perplexity adds Gemini Helium, coding agent and Office editing",
+    "summary": "Perplexity's December 22, 2026 changelog adds Gemini Helium and a coding agent, Perplexity for Engineering. Computer files open in Google Workspace and Office.",
+    "slug": "perplexity-gemini-helium-engineering-office-editing",
+    "publishedAt": "2026-12-24T03:00:00.000Z",
+    "updatedAt": "2026-12-24T00:10:34+09:00",
+    "thumbnail": {
+      "_type": "image",
+      "alt": "Screenshot of the Perplexity changelog entry dated 12/22/26, titled \"Perplexity for Engineering, Gemini Helium, and editing in Google Workspace and Microsoft Office\"",
+      "caption": "Source: Perplexity official changelog (screenshot)",
+      "asset": {
+        "_id": "c20ca3b8b291b4b8e5bdbd92930c8bf5631cc809-1672x941",
+        "url": "/media/c20ca3b8b291b4b8e5bdbd92930c8bf5631cc809-1672x941",
+        "metadata": {
+          "dimensions": {
+            "width": 1672,
+            "height": 941,
+            "aspectRatio": 1.7768331562167907
+          }
+        }
+      }
+    },
+    "bodyText": "Dates and scope\n\nAnnounced: December 22, 2026 (Perplexity changelog). Some parts had their own blog posts a few days earlier: Hydra 1 Flash and Guardian 1 Decider on December 16, 2026, and Perplexity for Engineering on December 17, 2026.\n\nRecorded by DECHIVE: December 24, 2026, 12:00 KST\n\nAvailability: it depends on the feature. See the table below. Regions are not stated in official sources.\n\nWhat was announced\n\nOn December 22, 2026, Perplexity published one changelog entry with several new features [1]. This article covers four of them:\n\nGemini Helium can be chosen as the model in Perplexity Search and Perplexity Computer.\n\nPerplexity for Engineering is a coding agent that works across your own machines and the cloud.\n\nFiles made in Perplexity Computer can be edited in Google Docs, Sheets and Slides, or in Word, Excel and PowerPoint.\n\nTwo new models: Hydra 1 Flash, an open-weight research model, and Guardian 1 Decider, a model that screens security logs.\n\nThe same entry also lists 12 pre-built engineering Teammates, an Excel viewer in Computer, and image and video generation in the Orchestrator API [1]. This article does not cover those in detail.\n\nWho can use each feature?\n\nWhat is Gemini Helium in Perplexity?\n\nGemini Helium is a Google Gemini model. Its Perplexity API model ID is google/gemini-helium [3]. Pro and Max users can now pick Gemini Helium in Search and Computer for research, analysis and long-running agent tasks [1].\n\nPerplexity reports a score from its own test, the Frontier Knowledge Work benchmark. Gemini Helium at Extra High reasoning scored 23.3%, against 16.3% for Claude Opus 5.5. Perplexity says that is 43% higher, at 32% lower cost [1]. DECHIVE has not repeated this test.\n\nFor developers, the Perplexity API price for Gemini Helium is the same as for Gemini 4 Hydrogen [1]. The model page lists these prices per million tokens [3]:\n\nThe same page says Google models bill reasoning tokens at the output rate [3]. The changelog gives a context window of 1M tokens [1]. The model page does not list one for Gemini Helium.\n\nWhat is Perplexity for Engineering?\n\nPerplexity for Engineering is a coding agent. You give it coding tasks from the Mac app or the Perplexity CLI [2].\n\nWhere tasks run: a laptop, a workstation, a remote Linux or GPU server, or the cloud [1].\n\nWhich model: you can choose a different model for each step. For example, one model writes the code and another reviews the changes [1].\n\nSwitching models: the blog post says you can switch providers in the middle of a task and keep its history [2].\n\nChecking progress: after you close your laptop, you can follow the work from the web, Slack, iOS or Android [1].\n\nMoving from other tools: chats, skills and remote MCP servers can be moved over from Claude Code or Codex [2].\n\nThe blog post also reports test results. On the Artificial Analysis Coding Agent Index (v2.1), the Perplexity CLI scored 60.2 [2]. Perplexity describes that index as independent. Its other cost and pass-rate comparisons are Perplexity's own numbers.\n\nHow does editing in Google Workspace and Microsoft Office work?\n\nPerplexity Computer makes files, which Perplexity calls artifacts. A document, spreadsheet or presentation can now open in Google Docs, Sheets or Slides, or in Word, Excel or PowerPoint [1].\n\nThe help article describes the steps [4]:\n\nOpen the file in Computer and click the editor button, for example \"Edit in Google Slides\".\n\nPerplexity opens a temporary copy in your Google Drive or OneDrive. The original file in Perplexity does not change.\n\nMake your edits.\n\nClick Finish editing to save your changes as a new version. Or click Discard to delete the temporary copy.\n\nEach round of edits stays in version history, so you can switch between drafts [1]. Markdown files and research reports can also open in Google Docs or Notion [1].\n\nSource: Perplexity help article [4]. The same article says Computer is on paid plans, and some free accounts get a limited number of Computer turns.\n\nWhat are Hydra 1 Flash and Guardian 1 Decider?\n\nHydra 1 Flash: an open-weight research model\n\nHydra 1 Flash is an open-weight model trained to research the live web. It can work alone or as a team of agents that split the work and check each other's sources [1].\n\nLicense: MIT [1] [6]\n\nBase model: GLM-5.3-Flash. The Hugging Face page lists 321B total parameters [6].\n\nTraining: reinforcement learning only, with the base model frozen and small LoRA adapters trained on top [5].\n\nWhere: perplexity/hydra-1-flash in the Agent API and Orchestrator API, or weights on Hugging Face [1]\n\nAPI price per million tokens: $0.15 input, $0.50 output [3]\n\nContext window: 1,048,576 tokens [3]\n\nIn tests run by Vals AI, Hydra 1 Flash ranked first among open-weight models on Legal Research Bench v2 [1]. The blog post does not give the exact score in its text [5].\n\nGuardian 1 Decider: a yes-or-no model for security logs\n\nGuardian 1 Decider is a decision model for cybersecurity [7]. You ask it a plain-English yes-or-no question about a log, an agent session or untrusted content. Guardian 1 Decider returns a probability, not a written answer [1].\n\nChanging a rule: you edit the question. No separate classifier needs training [1].\n\nAlert level: you set your own threshold [1].\n\nPrice: $0.02 per million input tokens. Output is free [8].\n\nInput limit: 262,144 tokens per request [8].\n\nModel ID: guardian-1-decider in the Decisions API [8].\n\nGuardian 1 Decider is offered through the Decisions API, Batch API and OpenRouter [1]. Neither the blog post nor the API page says that its weights can be downloaded [7] [8].\n\nPerplexity's blog post lists its own limits. In its coding-agent test, every model's scores fell as the context grew, and Guardian 1 Decider does not lead on every test [7]. Its main test, SecDetect, is internal to Perplexity, so the post also reports external benchmarks [7].\n\nWhat the official sources don't say\n\nWhich regions or countries get each feature.\n\nWhat Gemini Helium costs inside Perplexity subscriptions, or whether usage limits apply in Search and Computer.\n\nWhether Gemini Helium is available on free plans.\n\nThe context window for Gemini Helium on the API model page. Only the changelog says 1M tokens.\n\nWhich Enterprise plans beyond self-serve ones get Perplexity for Engineering. The changelog and the blog post word this differently.\n\nWhether Office and Google Workspace editing works in the Perplexity mobile or desktop apps. The help article says web only.\n\nWhether Guardian 1 Decider weights will be released.\n\nThe exact Vals AI scores for Hydra 1 Flash.\n\nDECHIVE did not find Google's own announcement for Gemini Helium in this check. Before\n\nIn Perplexity Search and Computer, Pro and Max users could not choose Gemini Helium. Files made in Computer had no way to open in Google Workspace or Microsoft Office for editing. Perplexity for Engineering had not launched yet. Perplexity's blog post announced it on December 17, 2026.\n\nNow\n\nPro and Max users can pick Gemini Helium. Computer files open in Google or Microsoft editors on the web, and each round of edits comes back as a new version. Perplexity for Engineering runs coding tasks on a laptop, a server or the cloud. Developers get two new models: Hydra 1 Flash for research, with downloadable weights, and Guardian 1 Decider for security checks.\n\nWhat it means — DECHIVE's read\n\nPerplexity seems to be building one place where you can pick a model for each job, whether the model comes from Google, from another lab or from Perplexity itself.\n\nThe office editing feature may matter most to everyday users. A report from an AI is rarely final. Being able to fix it in Word or Google Docs, and keep each version, could make Computer easier to use for real work.\n\nMost of the test numbers here come from Perplexity. Read them as the company's claims until others repeat the tests. Use case A — Fix an AI-made report in the editor you already use\n\nWho it's for: office workers who use Perplexity Computer.\n\nHow to start: connect Google Drive or Microsoft 365. Open a Computer document in Google Docs or Word, edit it, then click Finish editing.\n\nWatch out: you edit a temporary copy in your Drive or OneDrive. Remember to finish or discard, so changes do not get lost.\n\nUse case B — Let one model write code and another review it\n\nWho it's for: developers on a Pro or Max plan.\n\nHow to start: install the Mac app or the Perplexity CLI. Give it one small task, such as a failing test, and choose a different model for the review step.\n\nWatch out: read every change yourself before you merge it.\n\nUse case C — Screen your own logs with a yes-or-no question\n\nWho it's for: security teams with a large number of logs.\n\nHow to start: write one clear yes-or-no question, such as whether a log shows a leaked password. Test it on logs where you already know the answer, then set your threshold.\n\nWatch out: a probability is not proof. Send borderline cases to a person, and use it only on systems you are allowed to monitor.\n\nSources checked\n\nPerplexity, \"Perplexity for Engineering, Gemini Helium, and editing in Google Workspace and Microsoft Office\" (changelog, 12/22/26) — the feature list, plans, Gemini Helium benchmark claim, Hydra 1 Flash license and Vals AI ranking, Guardian 1 Decider basics.\n\nPerplexity, \"Perplexity for Engineering blog post\" (December 17, 2026) — Mac app and CLI, macOS and Linux, model switching, moving from Claude Code or Codex, Coding Agent Index score.\n\nPerplexity, \"Agent API models page\" — model IDs, prices and the Hydra 1 Flash context window.\n\nPerplexity Help Center, \"Artifacts help article\" — editing steps, Finish editing, temporary copies, required accounts, web only.\n\nPerplexity, \"Hydra research blog post\" (December 16, 2026) — training method and evaluations.\n\nHugging Face, \"perplexity-ai/hydra-1-flash\" — MIT license, base model, 321B total parameters.\n\nPerplexity, \"Guardian 1 Decider blog post\" (December 16, 2026) — what the model does and its stated limits.\n\nPerplexity, \"Guardian 1 Decider API docs\" — model ID, price, input limit, output format.",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "b1",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s0",
+            "marks": [],
+            "text": "Dates and scope"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2",
+            "marks": [],
+            "text": "Announced: December 22, 2026 (Perplexity changelog). Some parts had their own blog posts a few days earlier: Hydra 1 Flash and Guardian 1 Decider on December 16, 2026, and Perplexity for Engineering on December 17, 2026."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4",
+            "marks": [],
+            "text": "Recorded by DECHIVE: December 24, 2026, 12:00 KST"
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b7",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6",
+            "marks": [],
+            "text": "Availability: it depends on the feature. See the table below. Regions are not stated in official sources."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b9",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8",
+            "marks": [],
+            "text": "What was announced"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "be",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lb",
+            "_type": "link",
+            "href": "https://www.perplexity.ai/changelog/perplexity-for-engineering-gemini-helium-and-editing-in-google-workspace-and-office",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sa",
+            "marks": [],
+            "text": "On December 22, 2026, Perplexity published one changelog entry with several new features "
+          },
+          { "_type": "span", "_key": "sc", "marks": ["lb"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "sd",
+            "marks": [],
+            "text": ". This article covers four of them:"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bh",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sf",
+            "marks": ["strong"],
+            "text": "Gemini Helium"
+          },
+          {
+            "_type": "span",
+            "_key": "sg",
+            "marks": [],
+            "text": " can be chosen as the model in Perplexity Search and Perplexity Computer."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bk",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "si",
+            "marks": ["strong"],
+            "text": "Perplexity for Engineering"
+          },
+          {
+            "_type": "span",
+            "_key": "sj",
+            "marks": [],
+            "text": " is a coding agent that works across your own machines and the cloud."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bn",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sl",
+            "marks": ["strong"],
+            "text": "Files made in Perplexity Computer"
+          },
+          {
+            "_type": "span",
+            "_key": "sm",
+            "marks": [],
+            "text": " can be edited in Google Docs, Sheets and Slides, or in Word, Excel and PowerPoint."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bq",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "so",
+            "marks": ["strong"],
+            "text": "Two new models:"
+          },
+          {
+            "_type": "span",
+            "_key": "sp",
+            "marks": [],
+            "text": " Hydra 1 Flash, an open-weight research model, and Guardian 1 Decider, a model that screens security logs."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bv",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "ls",
+            "_type": "link",
+            "href": "https://www.perplexity.ai/changelog/perplexity-for-engineering-gemini-helium-and-editing-in-google-workspace-and-office",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sr",
+            "marks": [],
+            "text": "The same entry also lists 12 pre-built engineering Teammates, an Excel viewer in Computer, and image and video generation in the Orchestrator API "
+          },
+          { "_type": "span", "_key": "st", "marks": ["ls"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "su",
+            "marks": [],
+            "text": ". This article does not cover those in detail."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bx",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sw",
+            "marks": [],
+            "text": "Who can use each feature?"
+          }
+        ]
+      },
+      {
+        "_type": "relatedImage",
+        "_key": "iy",
+        "alt": "A table with five rows. Gemini Helium: Pro and Max, in Search and Computer. Perplexity for Engineering: Pro and Max, on the Mac app or CLI for macOS and Linux. Office and Workspace editing: Computer on the web, with a connected account. Hydra 1 Flash: API, or download the MIT-licensed weights. Guardian 1 Decider: Decisions API, Batch API, OpenRouter.",
+        "caption": "Each new feature has a different audience, from Pro and Max users to API developers. · DECHIVE",
+        "asset": {
+          "_id": "ccf36346e08ab37441c6aff447d789a9ed00faf9-1672x941",
+          "url": "/media/ccf36346e08ab37441c6aff447d789a9ed00faf9-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
+        "_type": "table",
+        "_key": "t15",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "rz",
+            "cells": ["Feature", "Who can use it", "Where"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r10",
+            "cells": [
+              "Gemini Helium",
+              "Pro and Max users [[1]](https://www.perplexity.ai/changelog/perplexity-for-engineering-gemini-helium-and-editing-in-google-workspace-and-office)",
+              "Model selector in Search and Computer; also the Agent API and Orchestrator API"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r11",
+            "cells": [
+              "Perplexity for Engineering",
+              "Pro and Max, including self-serve Enterprise plans, per the changelog [[1]](https://www.perplexity.ai/changelog/perplexity-for-engineering-gemini-helium-and-editing-in-google-workspace-and-office). The blog post says all Pro and Max plans and asks enterprise customers to contact its enterprise team [[2]](https://www.perplexity.ai/hub/blog/introducing-perplexity-for-engineering)",
+              "Mac app or Perplexity CLI, on macOS and Linux [[2]](https://www.perplexity.ai/hub/blog/introducing-perplexity-for-engineering)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r12",
+            "cells": [
+              "Editing in Google Workspace and Microsoft Office",
+              "Computer users with a connected Google Drive, Microsoft 365 or Notion account [[1]](https://www.perplexity.ai/changelog/perplexity-for-engineering-gemini-helium-and-editing-in-google-workspace-and-office)",
+              "Web only [[4]](https://www.perplexity.ai/help-center/en/articles/2026102801-what-are-artifacts)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r13",
+            "cells": [
+              "Hydra 1 Flash",
+              "Developers",
+              "Agent API, Orchestrator API, or downloaded weights [[1]](https://www.perplexity.ai/changelog/perplexity-for-engineering-gemini-helium-and-editing-in-google-workspace-and-office)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r14",
+            "cells": [
+              "Guardian 1 Decider",
+              "Developers",
+              "Decisions API, Batch API and OpenRouter [[1]](https://www.perplexity.ai/changelog/perplexity-for-engineering-gemini-helium-and-editing-in-google-workspace-and-office)"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b17",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s16",
+            "marks": [],
+            "text": "What is Gemini Helium in Perplexity?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1h",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1b",
+            "_type": "link",
+            "href": "https://docs.perplexity.ai/docs/agent-api/models",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l1e",
+            "_type": "link",
+            "href": "https://www.perplexity.ai/changelog/perplexity-for-engineering-gemini-helium-and-editing-in-google-workspace-and-office",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s18",
+            "marks": [],
+            "text": "Gemini Helium is a Google Gemini model. Its Perplexity API model ID is "
+          },
+          {
+            "_type": "span",
+            "_key": "s19",
+            "marks": ["code"],
+            "text": "google/gemini-helium"
+          },
+          { "_type": "span", "_key": "s1a", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s1c", "marks": ["l1b"], "text": "[3]" },
+          {
+            "_type": "span",
+            "_key": "s1d",
+            "marks": [],
+            "text": ". Pro and Max users can now pick Gemini Helium in Search and Computer for research, analysis and long-running agent tasks "
+          },
+          { "_type": "span", "_key": "s1f", "marks": ["l1e"], "text": "[1]" },
+          { "_type": "span", "_key": "s1g", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1m",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1j",
+            "_type": "link",
+            "href": "https://www.perplexity.ai/changelog/perplexity-for-engineering-gemini-helium-and-editing-in-google-workspace-and-office",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1i",
+            "marks": [],
+            "text": "Perplexity reports a score from its own test, the Frontier Knowledge Work benchmark. Gemini Helium at Extra High reasoning scored 23.3%, against 16.3% for Claude Opus 5.5. Perplexity says that is 43% higher, at 32% lower cost "
+          },
+          { "_type": "span", "_key": "s1k", "marks": ["l1j"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s1l",
+            "marks": [],
+            "text": ". DECHIVE has not repeated this test."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1u",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1o",
+            "_type": "link",
+            "href": "https://www.perplexity.ai/changelog/perplexity-for-engineering-gemini-helium-and-editing-in-google-workspace-and-office",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l1r",
+            "_type": "link",
+            "href": "https://docs.perplexity.ai/docs/agent-api/models",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1n",
+            "marks": [],
+            "text": "For developers, the Perplexity API price for Gemini Helium is the same as for Gemini 4 Hydrogen "
+          },
+          { "_type": "span", "_key": "s1p", "marks": ["l1o"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s1q",
+            "marks": [],
+            "text": ". The model page lists these prices per million tokens "
+          },
+          { "_type": "span", "_key": "s1s", "marks": ["l1r"], "text": "[3]" },
+          { "_type": "span", "_key": "s1t", "marks": [], "text": ":" }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t1z",
+        "rows": [
+          { "_type": "tableRow", "_key": "r1v", "cells": ["| Gemini Helium"] },
+          { "_type": "tableRow", "_key": "r1w", "cells": ["Input", "$1.50"] },
+          { "_type": "tableRow", "_key": "r1x", "cells": ["Output", "$7.50"] },
+          {
+            "_type": "tableRow",
+            "_key": "r1y",
+            "cells": ["Cache read", "$0.075"]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b27",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l21",
+            "_type": "link",
+            "href": "https://docs.perplexity.ai/docs/agent-api/models",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l24",
+            "_type": "link",
+            "href": "https://www.perplexity.ai/changelog/perplexity-for-engineering-gemini-helium-and-editing-in-google-workspace-and-office",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s20",
+            "marks": [],
+            "text": "The same page says Google models bill reasoning tokens at the output rate "
+          },
+          { "_type": "span", "_key": "s22", "marks": ["l21"], "text": "[3]" },
+          {
+            "_type": "span",
+            "_key": "s23",
+            "marks": [],
+            "text": ". The changelog gives a context window of 1M tokens "
+          },
+          { "_type": "span", "_key": "s25", "marks": ["l24"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s26",
+            "marks": [],
+            "text": ". The model page does not list one for Gemini Helium."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b29",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s28",
+            "marks": [],
+            "text": "What is Perplexity for Engineering?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2e",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2b",
+            "_type": "link",
+            "href": "https://www.perplexity.ai/hub/blog/introducing-perplexity-for-engineering",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2a",
+            "marks": [],
+            "text": "Perplexity for Engineering is a coding agent. You give it coding tasks from the Mac app or the Perplexity CLI "
+          },
+          { "_type": "span", "_key": "s2c", "marks": ["l2b"], "text": "[2]" },
+          { "_type": "span", "_key": "s2d", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2k",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2h",
+            "_type": "link",
+            "href": "https://www.perplexity.ai/changelog/perplexity-for-engineering-gemini-helium-and-editing-in-google-workspace-and-office",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2f",
+            "marks": ["strong"],
+            "text": "Where tasks run:"
+          },
+          {
+            "_type": "span",
+            "_key": "s2g",
+            "marks": [],
+            "text": " a laptop, a workstation, a remote Linux or GPU server, or the cloud "
+          },
+          { "_type": "span", "_key": "s2i", "marks": ["l2h"], "text": "[1]" },
+          { "_type": "span", "_key": "s2j", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2q",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2n",
+            "_type": "link",
+            "href": "https://www.perplexity.ai/changelog/perplexity-for-engineering-gemini-helium-and-editing-in-google-workspace-and-office",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2l",
+            "marks": ["strong"],
+            "text": "Which model:"
+          },
+          {
+            "_type": "span",
+            "_key": "s2m",
+            "marks": [],
+            "text": " you can choose a different model for each step. For example, one model writes the code and another reviews the changes "
+          },
+          { "_type": "span", "_key": "s2o", "marks": ["l2n"], "text": "[1]" },
+          { "_type": "span", "_key": "s2p", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2w",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2t",
+            "_type": "link",
+            "href": "https://www.perplexity.ai/hub/blog/introducing-perplexity-for-engineering",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2r",
+            "marks": ["strong"],
+            "text": "Switching models:"
+          },
+          {
+            "_type": "span",
+            "_key": "s2s",
+            "marks": [],
+            "text": " the blog post says you can switch providers in the middle of a task and keep its history "
+          },
+          { "_type": "span", "_key": "s2u", "marks": ["l2t"], "text": "[2]" },
+          { "_type": "span", "_key": "s2v", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b32",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2z",
+            "_type": "link",
+            "href": "https://www.perplexity.ai/changelog/perplexity-for-engineering-gemini-helium-and-editing-in-google-workspace-and-office",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2x",
+            "marks": ["strong"],
+            "text": "Checking progress:"
+          },
+          {
+            "_type": "span",
+            "_key": "s2y",
+            "marks": [],
+            "text": " after you close your laptop, you can follow the work from the web, Slack, iOS or Android "
+          },
+          { "_type": "span", "_key": "s30", "marks": ["l2z"], "text": "[1]" },
+          { "_type": "span", "_key": "s31", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b38",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l35",
+            "_type": "link",
+            "href": "https://www.perplexity.ai/hub/blog/introducing-perplexity-for-engineering",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s33",
+            "marks": ["strong"],
+            "text": "Moving from other tools:"
+          },
+          {
+            "_type": "span",
+            "_key": "s34",
+            "marks": [],
+            "text": " chats, skills and remote MCP servers can be moved over from Claude Code or Codex "
+          },
+          { "_type": "span", "_key": "s36", "marks": ["l35"], "text": "[2]" },
+          { "_type": "span", "_key": "s37", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3d",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3a",
+            "_type": "link",
+            "href": "https://www.perplexity.ai/hub/blog/introducing-perplexity-for-engineering",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s39",
+            "marks": [],
+            "text": "The blog post also reports test results. On the Artificial Analysis Coding Agent Index (v2.1), the Perplexity CLI scored 60.2 "
+          },
+          { "_type": "span", "_key": "s3b", "marks": ["l3a"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "s3c",
+            "marks": [],
+            "text": ". Perplexity describes that index as independent. Its other cost and pass-rate comparisons are Perplexity's own numbers."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3f",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3e",
+            "marks": [],
+            "text": "How does editing in Google Workspace and Microsoft Office work?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3k",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3h",
+            "_type": "link",
+            "href": "https://www.perplexity.ai/changelog/perplexity-for-engineering-gemini-helium-and-editing-in-google-workspace-and-office",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3g",
+            "marks": [],
+            "text": "Perplexity Computer makes files, which Perplexity calls artifacts. A document, spreadsheet or presentation can now open in Google Docs, Sheets or Slides, or in Word, Excel or PowerPoint "
+          },
+          { "_type": "span", "_key": "s3i", "marks": ["l3h"], "text": "[1]" },
+          { "_type": "span", "_key": "s3j", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3p",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3m",
+            "_type": "link",
+            "href": "https://www.perplexity.ai/help-center/en/articles/2026102801-what-are-artifacts",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3l",
+            "marks": [],
+            "text": "The help article describes the steps "
+          },
+          { "_type": "span", "_key": "s3n", "marks": ["l3m"], "text": "[4]" },
+          { "_type": "span", "_key": "s3o", "marks": [], "text": ":" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3r",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3q",
+            "marks": [],
+            "text": "Open the file in Computer and click the editor button, for example \"Edit in Google Slides\"."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3t",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3s",
+            "marks": [],
+            "text": "Perplexity opens a temporary copy in your Google Drive or OneDrive. The original file in Perplexity does not change."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3v",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3u",
+            "marks": [],
+            "text": "Make your edits."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b41",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s3w", "marks": [], "text": "Click " },
+          {
+            "_type": "span",
+            "_key": "s3x",
+            "marks": ["strong"],
+            "text": "Finish editing"
+          },
+          {
+            "_type": "span",
+            "_key": "s3y",
+            "marks": [],
+            "text": " to save your changes as a new version. Or click "
+          },
+          {
+            "_type": "span",
+            "_key": "s3z",
+            "marks": ["strong"],
+            "text": "Discard"
+          },
+          {
+            "_type": "span",
+            "_key": "s40",
+            "marks": [],
+            "text": " to delete the temporary copy."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b49",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l43",
+            "_type": "link",
+            "href": "https://www.perplexity.ai/changelog/perplexity-for-engineering-gemini-helium-and-editing-in-google-workspace-and-office",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l46",
+            "_type": "link",
+            "href": "https://www.perplexity.ai/changelog/perplexity-for-engineering-gemini-helium-and-editing-in-google-workspace-and-office",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s42",
+            "marks": [],
+            "text": "Each round of edits stays in version history, so you can switch between drafts "
+          },
+          { "_type": "span", "_key": "s44", "marks": ["l43"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s45",
+            "marks": [],
+            "text": ". Markdown files and research reports can also open in Google Docs or Notion "
+          },
+          { "_type": "span", "_key": "s47", "marks": ["l46"], "text": "[1]" },
+          { "_type": "span", "_key": "s48", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t4e",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r4a",
+            "cells": ["To edit in…", "You need"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r4b",
+            "cells": [
+              "Google Docs, Sheets, Slides",
+              "A connected Google Drive account"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r4c",
+            "cells": [
+              "Word, Excel, PowerPoint",
+              "A connected Microsoft 365 account"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r4d",
+            "cells": ["Notion", "A connected Notion account"]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4j",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4g",
+            "_type": "link",
+            "href": "https://www.perplexity.ai/help-center/en/articles/2026102801-what-are-artifacts",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4f",
+            "marks": [],
+            "text": "Source: Perplexity help article "
+          },
+          { "_type": "span", "_key": "s4h", "marks": ["l4g"], "text": "[4]" },
+          {
+            "_type": "span",
+            "_key": "s4i",
+            "marks": [],
+            "text": ". The same article says Computer is on paid plans, and some free accounts get a limited number of Computer turns."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4l",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4k",
+            "marks": [],
+            "text": "What are Hydra 1 Flash and Guardian 1 Decider?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4n",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4m",
+            "marks": [],
+            "text": "Hydra 1 Flash: an open-weight research model"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4s",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4p",
+            "_type": "link",
+            "href": "https://www.perplexity.ai/changelog/perplexity-for-engineering-gemini-helium-and-editing-in-google-workspace-and-office",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4o",
+            "marks": [],
+            "text": "Hydra 1 Flash is an open-weight model trained to research the live web. It can work alone or as a team of agents that split the work and check each other's sources "
+          },
+          { "_type": "span", "_key": "s4q", "marks": ["l4p"], "text": "[1]" },
+          { "_type": "span", "_key": "s4r", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b50",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4v",
+            "_type": "link",
+            "href": "https://www.perplexity.ai/changelog/perplexity-for-engineering-gemini-helium-and-editing-in-google-workspace-and-office",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l4y",
+            "_type": "link",
+            "href": "https://huggingface.co/perplexity-ai/hydra-1-flash",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4t",
+            "marks": ["strong"],
+            "text": "License:"
+          },
+          { "_type": "span", "_key": "s4u", "marks": [], "text": " MIT " },
+          { "_type": "span", "_key": "s4w", "marks": ["l4v"], "text": "[1]" },
+          { "_type": "span", "_key": "s4x", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s4z", "marks": ["l4y"], "text": "[6]" }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b56",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l53",
+            "_type": "link",
+            "href": "https://huggingface.co/perplexity-ai/hydra-1-flash",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s51",
+            "marks": ["strong"],
+            "text": "Base model:"
+          },
+          {
+            "_type": "span",
+            "_key": "s52",
+            "marks": [],
+            "text": " GLM-5.3-Flash. The Hugging Face page lists 321B total parameters "
+          },
+          { "_type": "span", "_key": "s54", "marks": ["l53"], "text": "[6]" },
+          { "_type": "span", "_key": "s55", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5c",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l59",
+            "_type": "link",
+            "href": "https://www.perplexity.ai/hub/blog/hydra-multi-agent-rl-for-research",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s57",
+            "marks": ["strong"],
+            "text": "Training:"
+          },
+          {
+            "_type": "span",
+            "_key": "s58",
+            "marks": [],
+            "text": " reinforcement learning only, with the base model frozen and small LoRA adapters trained on top "
+          },
+          { "_type": "span", "_key": "s5a", "marks": ["l59"], "text": "[5]" },
+          { "_type": "span", "_key": "s5b", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5j",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5h",
+            "_type": "link",
+            "href": "https://www.perplexity.ai/changelog/perplexity-for-engineering-gemini-helium-and-editing-in-google-workspace-and-office",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5d",
+            "marks": ["strong"],
+            "text": "Where:"
+          },
+          { "_type": "span", "_key": "s5e", "marks": [], "text": " " },
+          {
+            "_type": "span",
+            "_key": "s5f",
+            "marks": ["code"],
+            "text": "perplexity/hydra-1-flash"
+          },
+          {
+            "_type": "span",
+            "_key": "s5g",
+            "marks": [],
+            "text": " in the Agent API and Orchestrator API, or weights on Hugging Face "
+          },
+          { "_type": "span", "_key": "s5i", "marks": ["l5h"], "text": "[1]" }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5o",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5m",
+            "_type": "link",
+            "href": "https://docs.perplexity.ai/docs/agent-api/models",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5k",
+            "marks": ["strong"],
+            "text": "API price per million tokens:"
+          },
+          {
+            "_type": "span",
+            "_key": "s5l",
+            "marks": [],
+            "text": " $0.15 input, $0.50 output "
+          },
+          { "_type": "span", "_key": "s5n", "marks": ["l5m"], "text": "[3]" }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5t",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5r",
+            "_type": "link",
+            "href": "https://docs.perplexity.ai/docs/agent-api/models",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5p",
+            "marks": ["strong"],
+            "text": "Context window:"
+          },
+          {
+            "_type": "span",
+            "_key": "s5q",
+            "marks": [],
+            "text": " 1,048,576 tokens "
+          },
+          { "_type": "span", "_key": "s5s", "marks": ["l5r"], "text": "[3]" }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b61",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5v",
+            "_type": "link",
+            "href": "https://www.perplexity.ai/changelog/perplexity-for-engineering-gemini-helium-and-editing-in-google-workspace-and-office",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l5y",
+            "_type": "link",
+            "href": "https://www.perplexity.ai/hub/blog/hydra-multi-agent-rl-for-research",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5u",
+            "marks": [],
+            "text": "In tests run by Vals AI, Hydra 1 Flash ranked first among open-weight models on Legal Research Bench v2 "
+          },
+          { "_type": "span", "_key": "s5w", "marks": ["l5v"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s5x",
+            "marks": [],
+            "text": ". The blog post does not give the exact score in its text "
+          },
+          { "_type": "span", "_key": "s5z", "marks": ["l5y"], "text": "[5]" },
+          { "_type": "span", "_key": "s60", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b63",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s62",
+            "marks": [],
+            "text": "Guardian 1 Decider: a yes-or-no model for security logs"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6b",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l65",
+            "_type": "link",
+            "href": "https://www.perplexity.ai/hub/blog/perplexity-guardian-1-decider-for-cybersecurity",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l68",
+            "_type": "link",
+            "href": "https://www.perplexity.ai/changelog/perplexity-for-engineering-gemini-helium-and-editing-in-google-workspace-and-office",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s64",
+            "marks": [],
+            "text": "Guardian 1 Decider is a decision model for cybersecurity "
+          },
+          { "_type": "span", "_key": "s66", "marks": ["l65"], "text": "[7]" },
+          {
+            "_type": "span",
+            "_key": "s67",
+            "marks": [],
+            "text": ". You ask it a plain-English yes-or-no question about a log, an agent session or untrusted content. Guardian 1 Decider returns a probability, not a written answer "
+          },
+          { "_type": "span", "_key": "s69", "marks": ["l68"], "text": "[1]" },
+          { "_type": "span", "_key": "s6a", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6h",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6e",
+            "_type": "link",
+            "href": "https://www.perplexity.ai/changelog/perplexity-for-engineering-gemini-helium-and-editing-in-google-workspace-and-office",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6c",
+            "marks": ["strong"],
+            "text": "Changing a rule:"
+          },
+          {
+            "_type": "span",
+            "_key": "s6d",
+            "marks": [],
+            "text": " you edit the question. No separate classifier needs training "
+          },
+          { "_type": "span", "_key": "s6f", "marks": ["l6e"], "text": "[1]" },
+          { "_type": "span", "_key": "s6g", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b6n",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6k",
+            "_type": "link",
+            "href": "https://www.perplexity.ai/changelog/perplexity-for-engineering-gemini-helium-and-editing-in-google-workspace-and-office",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6i",
+            "marks": ["strong"],
+            "text": "Alert level:"
+          },
+          {
+            "_type": "span",
+            "_key": "s6j",
+            "marks": [],
+            "text": " you set your own threshold "
+          },
+          { "_type": "span", "_key": "s6l", "marks": ["l6k"], "text": "[1]" },
+          { "_type": "span", "_key": "s6m", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b6t",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6q",
+            "_type": "link",
+            "href": "https://docs.perplexity.ai/docs/decisions/guardian",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6o",
+            "marks": ["strong"],
+            "text": "Price:"
+          },
+          {
+            "_type": "span",
+            "_key": "s6p",
+            "marks": [],
+            "text": " $0.02 per million input tokens. Output is free "
+          },
+          { "_type": "span", "_key": "s6r", "marks": ["l6q"], "text": "[8]" },
+          { "_type": "span", "_key": "s6s", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b6z",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6w",
+            "_type": "link",
+            "href": "https://docs.perplexity.ai/docs/decisions/guardian",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6u",
+            "marks": ["strong"],
+            "text": "Input limit:"
+          },
+          {
+            "_type": "span",
+            "_key": "s6v",
+            "marks": [],
+            "text": " 262,144 tokens per request "
+          },
+          { "_type": "span", "_key": "s6x", "marks": ["l6w"], "text": "[8]" },
+          { "_type": "span", "_key": "s6y", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b77",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l74",
+            "_type": "link",
+            "href": "https://docs.perplexity.ai/docs/decisions/guardian",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s70",
+            "marks": ["strong"],
+            "text": "Model ID:"
+          },
+          { "_type": "span", "_key": "s71", "marks": [], "text": " " },
+          {
+            "_type": "span",
+            "_key": "s72",
+            "marks": ["code"],
+            "text": "guardian-1-decider"
+          },
+          {
+            "_type": "span",
+            "_key": "s73",
+            "marks": [],
+            "text": " in the Decisions API "
+          },
+          { "_type": "span", "_key": "s75", "marks": ["l74"], "text": "[8]" },
+          { "_type": "span", "_key": "s76", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b7i",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l79",
+            "_type": "link",
+            "href": "https://www.perplexity.ai/changelog/perplexity-for-engineering-gemini-helium-and-editing-in-google-workspace-and-office",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l7c",
+            "_type": "link",
+            "href": "https://www.perplexity.ai/hub/blog/perplexity-guardian-1-decider-for-cybersecurity",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l7f",
+            "_type": "link",
+            "href": "https://docs.perplexity.ai/docs/decisions/guardian",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s78",
+            "marks": [],
+            "text": "Guardian 1 Decider is offered through the Decisions API, Batch API and OpenRouter "
+          },
+          { "_type": "span", "_key": "s7a", "marks": ["l79"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s7b",
+            "marks": [],
+            "text": ". Neither the blog post nor the API page says that its weights can be downloaded "
+          },
+          { "_type": "span", "_key": "s7d", "marks": ["l7c"], "text": "[7]" },
+          { "_type": "span", "_key": "s7e", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s7g", "marks": ["l7f"], "text": "[8]" },
+          { "_type": "span", "_key": "s7h", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7q",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l7k",
+            "_type": "link",
+            "href": "https://www.perplexity.ai/hub/blog/perplexity-guardian-1-decider-for-cybersecurity",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l7n",
+            "_type": "link",
+            "href": "https://www.perplexity.ai/hub/blog/perplexity-guardian-1-decider-for-cybersecurity",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7j",
+            "marks": [],
+            "text": "Perplexity's blog post lists its own limits. In its coding-agent test, every model's scores fell as the context grew, and Guardian 1 Decider does not lead on every test "
+          },
+          { "_type": "span", "_key": "s7l", "marks": ["l7k"], "text": "[7]" },
+          {
+            "_type": "span",
+            "_key": "s7m",
+            "marks": [],
+            "text": ". Its main test, SecDetect, is internal to Perplexity, so the post also reports external benchmarks "
+          },
+          { "_type": "span", "_key": "s7o", "marks": ["l7n"], "text": "[7]" },
+          { "_type": "span", "_key": "s7p", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7s",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7r",
+            "marks": [],
+            "text": "What the official sources don't say"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7u",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7t",
+            "marks": [],
+            "text": "Which regions or countries get each feature."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b7w",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7v",
+            "marks": [],
+            "text": "What Gemini Helium costs inside Perplexity subscriptions, or whether usage limits apply in Search and Computer."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b7y",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7x",
+            "marks": [],
+            "text": "Whether Gemini Helium is available on free plans."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b80",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7z",
+            "marks": [],
+            "text": "The context window for Gemini Helium on the API model page. Only the changelog says 1M tokens."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b82",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s81",
+            "marks": [],
+            "text": "Which Enterprise plans beyond self-serve ones get Perplexity for Engineering. The changelog and the blog post word this differently."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b84",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s83",
+            "marks": [],
+            "text": "Whether Office and Google Workspace editing works in the Perplexity mobile or desktop apps. The help article says web only."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b86",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s85",
+            "marks": [],
+            "text": "Whether Guardian 1 Decider weights will be released."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b88",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s87",
+            "marks": [],
+            "text": "The exact Vals AI scores for Hydra 1 Flash."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b8a",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s89",
+            "marks": [],
+            "text": "DECHIVE did not find Google's own announcement for Gemini Helium in this check."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      }
+    ],
+    "changes": [
+      {
+        "_type": "block",
+        "_key": "b8c",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s8b", "marks": [], "text": "Before" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b8e",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8d",
+            "marks": [],
+            "text": "In Perplexity Search and Computer, Pro and Max users could not choose Gemini Helium. Files made in Computer had no way to open in Google Workspace or Microsoft Office for editing. Perplexity for Engineering had not launched yet. Perplexity's blog post announced it on December 17, 2026."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b8g",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s8f", "marks": [], "text": "Now" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b8i",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8h",
+            "marks": [],
+            "text": "Pro and Max users can pick Gemini Helium. Computer files open in Google or Microsoft editors on the web, and each round of edits comes back as a new version. Perplexity for Engineering runs coding tasks on a laptop, a server or the cloud. Developers get two new models: Hydra 1 Flash for research, with downloadable weights, and Guardian 1 Decider for security checks."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b8k",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8j",
+            "marks": [],
+            "text": "What it means — DECHIVE's read"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b8m",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8l",
+            "marks": [],
+            "text": "Perplexity seems to be building one place where you can pick a model for each job, whether the model comes from Google, from another lab or from Perplexity itself."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b8o",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8n",
+            "marks": [],
+            "text": "The office editing feature may matter most to everyday users. A report from an AI is rarely final. Being able to fix it in Word or Google Docs, and keep each version, could make Computer easier to use for real work."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b8q",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8p",
+            "marks": [],
+            "text": "Most of the test numbers here come from Perplexity. Read them as the company's claims until others repeat the tests."
+          }
+        ]
+      }
+    ],
+    "possibilities": [
+      {
+        "_type": "block",
+        "_key": "b8s",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8r",
+            "marks": [],
+            "text": "Use case A — Fix an AI-made report in the editor you already use"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b8u",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8t",
+            "marks": [],
+            "text": "Who it's for: office workers who use Perplexity Computer."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b8y",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8v",
+            "marks": [],
+            "text": "How to start: connect Google Drive or Microsoft 365. Open a Computer document in Google Docs or Word, edit it, then click "
+          },
+          {
+            "_type": "span",
+            "_key": "s8w",
+            "marks": ["strong"],
+            "text": "Finish editing"
+          },
+          { "_type": "span", "_key": "s8x", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b90",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8z",
+            "marks": [],
+            "text": "Watch out: you edit a temporary copy in your Drive or OneDrive. Remember to finish or discard, so changes do not get lost."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b92",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s91",
+            "marks": [],
+            "text": "Use case B — Let one model write code and another review it"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b94",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s93",
+            "marks": [],
+            "text": "Who it's for: developers on a Pro or Max plan."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b96",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s95",
+            "marks": [],
+            "text": "How to start: install the Mac app or the Perplexity CLI. Give it one small task, such as a failing test, and choose a different model for the review step."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b98",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s97",
+            "marks": [],
+            "text": "Watch out: read every change yourself before you merge it."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b9a",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s99",
+            "marks": [],
+            "text": "Use case C — Screen your own logs with a yes-or-no question"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b9c",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s9b",
+            "marks": [],
+            "text": "Who it's for: security teams with a large number of logs."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b9e",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s9d",
+            "marks": [],
+            "text": "How to start: write one clear yes-or-no question, such as whether a log shows a leaked password. Test it on logs where you already know the answer, then set your threshold."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b9g",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s9f",
+            "marks": [],
+            "text": "Watch out: a probability is not proof. Send borderline cases to a person, and use it only on systems you are allowed to monitor."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b9i",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s9h",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b9n",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l9k",
+            "_type": "link",
+            "href": "https://www.perplexity.ai/changelog/perplexity-for-engineering-gemini-helium-and-editing-in-google-workspace-and-office",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s9j",
+            "marks": [],
+            "text": "Perplexity, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s9l",
+            "marks": ["l9k"],
+            "text": "Perplexity for Engineering, Gemini Helium, and editing in Google Workspace and Microsoft Office"
+          },
+          {
+            "_type": "span",
+            "_key": "s9m",
+            "marks": [],
+            "text": "\" (changelog, 12/22/26) — the feature list, plans, Gemini Helium benchmark claim, Hydra 1 Flash license and Vals AI ranking, Guardian 1 Decider basics."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b9s",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l9p",
+            "_type": "link",
+            "href": "https://www.perplexity.ai/hub/blog/introducing-perplexity-for-engineering",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s9o",
+            "marks": [],
+            "text": "Perplexity, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s9q",
+            "marks": ["l9p"],
+            "text": "Perplexity for Engineering blog post"
+          },
+          {
+            "_type": "span",
+            "_key": "s9r",
+            "marks": [],
+            "text": "\" (December 17, 2026) — Mac app and CLI, macOS and Linux, model switching, moving from Claude Code or Codex, Coding Agent Index score."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b9x",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l9u",
+            "_type": "link",
+            "href": "https://docs.perplexity.ai/docs/agent-api/models",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s9t",
+            "marks": [],
+            "text": "Perplexity, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s9v",
+            "marks": ["l9u"],
+            "text": "Agent API models page"
+          },
+          {
+            "_type": "span",
+            "_key": "s9w",
+            "marks": [],
+            "text": "\" — model IDs, prices and the Hydra 1 Flash context window."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "ba2",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l9z",
+            "_type": "link",
+            "href": "https://www.perplexity.ai/help-center/en/articles/2026102801-what-are-artifacts",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s9y",
+            "marks": [],
+            "text": "Perplexity Help Center, \""
+          },
+          {
+            "_type": "span",
+            "_key": "sa0",
+            "marks": ["l9z"],
+            "text": "Artifacts help article"
+          },
+          {
+            "_type": "span",
+            "_key": "sa1",
+            "marks": [],
+            "text": "\" — editing steps, Finish editing, temporary copies, required accounts, web only."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "ba7",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "la4",
+            "_type": "link",
+            "href": "https://www.perplexity.ai/hub/blog/hydra-multi-agent-rl-for-research",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sa3",
+            "marks": [],
+            "text": "Perplexity, \""
+          },
+          {
+            "_type": "span",
+            "_key": "sa5",
+            "marks": ["la4"],
+            "text": "Hydra research blog post"
+          },
+          {
+            "_type": "span",
+            "_key": "sa6",
+            "marks": [],
+            "text": "\" (December 16, 2026) — training method and evaluations."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bac",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "la9",
+            "_type": "link",
+            "href": "https://huggingface.co/perplexity-ai/hydra-1-flash",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sa8",
+            "marks": [],
+            "text": "Hugging Face, \""
+          },
+          {
+            "_type": "span",
+            "_key": "saa",
+            "marks": ["la9"],
+            "text": "perplexity-ai/hydra-1-flash"
+          },
+          {
+            "_type": "span",
+            "_key": "sab",
+            "marks": [],
+            "text": "\" — MIT license, base model, 321B total parameters."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bah",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lae",
+            "_type": "link",
+            "href": "https://www.perplexity.ai/hub/blog/perplexity-guardian-1-decider-for-cybersecurity",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sad",
+            "marks": [],
+            "text": "Perplexity, \""
+          },
+          {
+            "_type": "span",
+            "_key": "saf",
+            "marks": ["lae"],
+            "text": "Guardian 1 Decider blog post"
+          },
+          {
+            "_type": "span",
+            "_key": "sag",
+            "marks": [],
+            "text": "\" (December 16, 2026) — what the model does and its stated limits."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bam",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "laj",
+            "_type": "link",
+            "href": "https://docs.perplexity.ai/docs/decisions/guardian",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sai",
+            "marks": [],
+            "text": "Perplexity, \""
+          },
+          {
+            "_type": "span",
+            "_key": "sak",
+            "marks": ["laj"],
+            "text": "Guardian 1 Decider API docs"
+          },
+          {
+            "_type": "span",
+            "_key": "sal",
+            "marks": [],
+            "text": "\" — model ID, price, input limit, output format."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      }
+    ],
+    "officialLink": "https://www.perplexity.ai/changelog/perplexity-for-engineering-gemini-helium-and-editing-in-google-workspace-and-office",
+    "officialLinkLabel": "Perplexity — Changelog: Perplexity for Engineering, Gemini Helium, and editing in Google Workspace and Microsoft Office"
+  },
+  {
     "_id": "ai-update-amazon-lets-outside-ai-agents-search-products",
     "title": "Amazon opens product picks to Instinct; checkout stays on Amazon",
     "summary": "Amazon's Alexa for Shopping now gives product picks inside Instinct, an AI assistant, for U.S. Instinct users on iMessage and RCS. To buy, users go to Amazon.",
