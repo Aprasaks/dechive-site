@@ -1,5 +1,741 @@
 [
   {
+    "_id": "knowledge-what-is-a-batch-api",
+    "title": "What is a batch API — and why is it cheaper than normal AI requests?",
+    "summary": "A batch API lets you submit AI requests together for a lower price when the answers can wait. The key is knowing who needs each result and when.",
+    "slug": "what-is-a-batch-api",
+    "publishedAt": "2026-12-24T00:06:41+09:00",
+    "updatedAt": "2026-12-24T00:06:41+09:00",
+    "category": "How AI Works",
+    "categorySlug": "how-ai-works",
+    "layer": "topics",
+    "tags": ["efficiency"],
+    "keywords": [
+      "what is a batch API",
+      "why is batch inference cheaper",
+      "batch vs real-time AI requests",
+      "OpenAI Batch API pricing",
+      "when to use batch processing",
+      "asynchronous AI requests"
+    ],
+    "thumbnail": {
+      "_type": "image",
+      "alt": "A brass clip holds a stack of cream envelopes beside a single loose envelope.",
+      "caption": "The loose letter needs an answer now, while the stack can wait. · DECHIVE",
+      "asset": {
+        "_id": "f7c63a94007e155694366bba930c96c269dbf1eb-1672x941",
+        "url": "/media/f7c63a94007e155694366bba930c96c269dbf1eb-1672x941",
+        "metadata": {
+          "dimensions": {
+            "width": 1672,
+            "height": 941,
+            "aspectRatio": 1.7768331562167907
+          }
+        }
+      }
+    },
+    "bodyText": "A batch API lets an app send a group of AI requests as one job and collect the individual answers later. [1] That delay can give the service more freedom to choose when to run the work, such as during low-traffic hours. [4] OpenAI offers a 50% discount compared with its synchronous APIs, where the app waits for a reply. [2]\n\nConsider a customer asking where a package is. The customer wants an answer now. A support manager may also want to know how often people ask about delivery. Labeling past conversations by topic can wait. Classification like this is one of the uses Vercel listed when it announced batch processing in beta on AI Gateway on December 22, 2026. [3]\n\nHow does a batch differ from a normal AI request?\n\nAn API is the way an app asks a service to do something. In a normal, synchronous call, the app sends a request and waits for the answer on that call. In an asynchronous batch, the app can check the job’s progress and come back for the answers later. [2]\n\nThe support manager still wants a separate label for each conversation. With Anthropic’s Message Batches API, each request runs independently. A batch can hold the same question about many conversations without putting all the conversations into a single prompt. [1]\n\nWhy does waiting make AI cheaper?\n\nImagine a service handling live chats. When lots of customers arrive together, their questions all need attention at once. Later, some of the processors that run the model may sit idle. A report with a flexible deadline gives the service work it can move into that quiet period.\n\nAlibaba Cloud describes this approach in its guide to running AI models on groups of inputs, a process called batch inference. Scheduling heavy jobs when traffic is low puts otherwise idle graphics processing units (GPUs) to work. That can lower the cost of processing each request. [4]\n\nThe distinction matters when estimating savings. The manager can ask exactly the same question about each chat. The question takes up just as much space in the prompt. The saving comes from the rate the provider charges for work that can wait. [2]\n\nThe provider sets that rate. The published discount alone tells us neither how much the provider saves nor when a particular job will run. We could not verify the exact scheduling rules OpenAI uses for individual batches.\n\nWhen is a batch a poor fit?\n\nTry asking what stops while the job runs. If a customer cannot continue until the answer appears, even a cheap batch is a poor fit. If the manager can work on something else until the labels arrive, a batch may work well.\n\nThere is another test. Can you write every request before you see any answers? Suppose the manager wants a summary of the chats labeled as delivery questions. The app can submit all the labeling requests together. It needs the labels back before it can select the chats for that summary. Plan for a separate step. [1]\n\nEven a report can be urgent. Google describes 24 hours as the target turnaround for the Gemini Batch API. OpenAI gives batches a 24-hour window and cancels unfinished requests when a batch expires. A report due at a fixed time needs room for missing results. [5] [2]\n\nHow to check whether a batch will work for you\n\nWork backward from the deadline. Leave time to collect the answers, check for gaps and finish the report. Include any step that depends on earlier answers.\n\nCompare prices for the same task. Check that your model supports batches. Compare its standard and batch prices using the same sample of conversations and the same instructions. [3]\n\nGive each request a unique ID. OpenAI calls this field custom_id. Use it to match each label to the right chat, since results can arrive in a different order. [2]\n\nCheck what finished before trying again. OpenAI makes completed answers available even if the batch expires. You still pay for the tokens used by completed requests. Keep those answers and retry only the requests that need another attempt. [2]\n\nUse a batch when the requests are ready together and the answers can wait long enough for you to check what came back.\n\nSources checked\n\nAnthropic, \"Batch processing\" — Independent requests, job status and result collection.\n\nOpenAI, \"Batch API\" — Discount, completion window, request IDs and billing after expiration.\n\nVercel, \"Batch processing now available in beta on AI Gateway\" — Beta announcement, classification and provider pricing.\n\nAlibaba Cloud, \"EAS LLM batch inference deployment and task workflow\" — How off-peak scheduling can lower processing costs.\n\nGoogle, \"Batch API\" — Target turnaround for Gemini batch jobs. What changes? Normal request Batch job What does the app send? A question to answer now A set of independent requests What does the app get back first? The model’s reply Job details it can use to check progress When can the app use the answer? As the reply arrives After it retrieves the results Where does it fit in support? Helping a customer in chat Sorting past chats by topic",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "ba",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l5",
+            "_type": "link",
+            "href": "https://www.alibabacloud.com/help/en/pai/llm-batch-reasoning",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l8",
+            "_type": "link",
+            "href": "https://developers.openai.com/api/docs/guides/batch",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s0",
+            "marks": ["strong"],
+            "text": "A batch API lets an app send a group of AI requests as one job and collect the individual answers later."
+          },
+          { "_type": "span", "_key": "s1", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s3", "marks": ["l2"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s4",
+            "marks": [],
+            "text": " That delay can give the service more freedom to choose when to run the work, such as during low-traffic hours. "
+          },
+          { "_type": "span", "_key": "s6", "marks": ["l5"], "text": "[4]" },
+          {
+            "_type": "span",
+            "_key": "s7",
+            "marks": [],
+            "text": " OpenAI offers a 50% discount compared with its synchronous APIs, where the app waits for a reply. "
+          },
+          { "_type": "span", "_key": "s9", "marks": ["l8"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "be",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lc",
+            "_type": "link",
+            "href": "https://vercel.com/changelog/batch-processing-now-available-on-ai-gateway",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sb",
+            "marks": [],
+            "text": "Consider a customer asking where a package is. The customer wants an answer now. A support manager may also want to know how often people ask about delivery. Labeling past conversations by topic can wait. Classification like this is one of the uses Vercel listed when it announced batch processing in beta on AI Gateway on December 22, 2026. "
+          },
+          { "_type": "span", "_key": "sd", "marks": ["lc"], "text": "[3]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bg",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sf",
+            "marks": [],
+            "text": "How does a batch differ from a normal AI request?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bk",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "li",
+            "_type": "link",
+            "href": "https://developers.openai.com/api/docs/guides/batch",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sh",
+            "marks": [],
+            "text": "An API is the way an app asks a service to do something. In a normal, synchronous call, the app sends a request and waits for the answer on that call. In an asynchronous batch, the app can check the job’s progress and come back for the answers later. "
+          },
+          { "_type": "span", "_key": "sj", "marks": ["li"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "tq",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "rl",
+            "cells": ["What changes?", "Normal request", "Batch job"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rm",
+            "cells": [
+              "What does the app send?",
+              "A question to answer now",
+              "A set of independent requests"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rn",
+            "cells": [
+              "What does the app get back first?",
+              "The model’s reply",
+              "Job details it can use to check progress"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "ro",
+            "cells": [
+              "When can the app use the answer?",
+              "As the reply arrives",
+              "After it retrieves the results"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rp",
+            "cells": [
+              "Where does it fit in support?",
+              "Helping a customer in chat",
+              "Sorting past chats by topic"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "bodyImage",
+        "_key": "ir",
+        "alt": "Diagram titled \"When is the answer needed?\" Live chat: a customer waits, so the question needs a reply now. Batch job: a report can wait, so after the chats are submitted, they can be labeled anytime in a window that ends at review.",
+        "caption": "A flexible deadline gives the service room to schedule the work. · DECHIVE",
+        "asset": {
+          "_id": "7346243a3a481daa4d70af2a49dc9d612eb923a5-1672x941",
+          "url": "/media/7346243a3a481daa4d70af2a49dc9d612eb923a5-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
+        "_type": "block",
+        "_key": "bv",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lt",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "ss",
+            "marks": [],
+            "text": "The support manager still wants a separate label for each conversation. With Anthropic’s Message Batches API, each request runs independently. A batch can hold the same question about many conversations without putting all the conversations into a single prompt. "
+          },
+          { "_type": "span", "_key": "su", "marks": ["lt"], "text": "[1]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bx",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sw",
+            "marks": [],
+            "text": "Why does waiting make AI cheaper?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bz",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sy",
+            "marks": [],
+            "text": "Imagine a service handling live chats. When lots of customers arrive together, their questions all need attention at once. Later, some of the processors that run the model may sit idle. A report with a flexible deadline gives the service work it can move into that quiet period."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b13",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l11",
+            "_type": "link",
+            "href": "https://www.alibabacloud.com/help/en/pai/llm-batch-reasoning",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s10",
+            "marks": [],
+            "text": "Alibaba Cloud describes this approach in its guide to running AI models on groups of inputs, a process called batch inference. Scheduling heavy jobs when traffic is low puts otherwise idle graphics processing units (GPUs) to work. That can lower the cost of processing each request. "
+          },
+          { "_type": "span", "_key": "s12", "marks": ["l11"], "text": "[4]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b17",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l15",
+            "_type": "link",
+            "href": "https://developers.openai.com/api/docs/guides/batch",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s14",
+            "marks": [],
+            "text": "The distinction matters when estimating savings. The manager can ask exactly the same question about each chat. The question takes up just as much space in the prompt. The saving comes from the rate the provider charges for work that can wait. "
+          },
+          { "_type": "span", "_key": "s16", "marks": ["l15"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b19",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s18",
+            "marks": [],
+            "text": "The provider sets that rate. The published discount alone tells us neither how much the provider saves nor when a particular job will run. We could not verify the exact scheduling rules OpenAI uses for individual batches."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1b",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1a",
+            "marks": [],
+            "text": "When is a batch a poor fit?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1d",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1c",
+            "marks": [],
+            "text": "Try asking what stops while the job runs. If a customer cannot continue until the answer appears, even a cheap batch is a poor fit. If the manager can work on something else until the labels arrive, a batch may work well."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1h",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1f",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1e",
+            "marks": [],
+            "text": "There is another test. Can you write every request before you see any answers? Suppose the manager wants a summary of the chats labeled as delivery questions. The app can submit all the labeling requests together. It needs the labels back before it can select the chats for that summary. Plan for a separate step. "
+          },
+          { "_type": "span", "_key": "s1g", "marks": ["l1f"], "text": "[1]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1q",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1l",
+            "_type": "link",
+            "href": "https://aistudio.google.com/docs/batch-api",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l1o",
+            "_type": "link",
+            "href": "https://developers.openai.com/api/docs/guides/batch",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1i",
+            "marks": [],
+            "text": "Even a report can be urgent. Google describes 24 hours as the "
+          },
+          {
+            "_type": "span",
+            "_key": "s1j",
+            "marks": ["strong"],
+            "text": "target"
+          },
+          {
+            "_type": "span",
+            "_key": "s1k",
+            "marks": [],
+            "text": " turnaround for the Gemini Batch API. OpenAI gives batches a 24-hour window and cancels unfinished requests when a batch expires. A report due at a fixed time needs room for missing results. "
+          },
+          { "_type": "span", "_key": "s1m", "marks": ["l1l"], "text": "[5]" },
+          { "_type": "span", "_key": "s1n", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s1p", "marks": ["l1o"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1s",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1r",
+            "marks": [],
+            "text": "How to check whether a batch will work for you"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1v",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1t",
+            "marks": ["strong"],
+            "text": "Work backward from the deadline."
+          },
+          {
+            "_type": "span",
+            "_key": "s1u",
+            "marks": [],
+            "text": " Leave time to collect the answers, check for gaps and finish the report. Include any step that depends on earlier answers."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b20",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1y",
+            "_type": "link",
+            "href": "https://vercel.com/changelog/batch-processing-now-available-on-ai-gateway",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1w",
+            "marks": ["strong"],
+            "text": "Compare prices for the same task."
+          },
+          {
+            "_type": "span",
+            "_key": "s1x",
+            "marks": [],
+            "text": " Check that your model supports batches. Compare its standard and batch prices using the same sample of conversations and the same instructions. "
+          },
+          { "_type": "span", "_key": "s1z", "marks": ["l1y"], "text": "[3]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b27",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l25",
+            "_type": "link",
+            "href": "https://developers.openai.com/api/docs/guides/batch",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s21",
+            "marks": ["strong"],
+            "text": "Give each request a unique ID."
+          },
+          {
+            "_type": "span",
+            "_key": "s22",
+            "marks": [],
+            "text": " OpenAI calls this field "
+          },
+          {
+            "_type": "span",
+            "_key": "s23",
+            "marks": ["code"],
+            "text": "custom_id"
+          },
+          {
+            "_type": "span",
+            "_key": "s24",
+            "marks": [],
+            "text": ". Use it to match each label to the right chat, since results can arrive in a different order. "
+          },
+          { "_type": "span", "_key": "s26", "marks": ["l25"], "text": "[2]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2c",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2a",
+            "_type": "link",
+            "href": "https://developers.openai.com/api/docs/guides/batch",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s28",
+            "marks": ["strong"],
+            "text": "Check what finished before trying again."
+          },
+          {
+            "_type": "span",
+            "_key": "s29",
+            "marks": [],
+            "text": " OpenAI makes completed answers available even if the batch expires. You still pay for the tokens used by completed requests. Keep those answers and retry only the requests that need another attempt. "
+          },
+          { "_type": "span", "_key": "s2b", "marks": ["l2a"], "text": "[2]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2e",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2d",
+            "marks": ["strong"],
+            "text": "Use a batch when the requests are ready together and the answers can wait long enough for you to check what came back."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2g",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2f",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2l",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2i",
+            "_type": "link",
+            "href": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2h",
+            "marks": [],
+            "text": "Anthropic, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s2j",
+            "marks": ["l2i"],
+            "text": "Batch processing"
+          },
+          {
+            "_type": "span",
+            "_key": "s2k",
+            "marks": [],
+            "text": "\" — Independent requests, job status and result collection."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2q",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2n",
+            "_type": "link",
+            "href": "https://developers.openai.com/api/docs/guides/batch",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s2m", "marks": [], "text": "OpenAI, \"" },
+          {
+            "_type": "span",
+            "_key": "s2o",
+            "marks": ["l2n"],
+            "text": "Batch API"
+          },
+          {
+            "_type": "span",
+            "_key": "s2p",
+            "marks": [],
+            "text": "\" — Discount, completion window, request IDs and billing after expiration."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2v",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2s",
+            "_type": "link",
+            "href": "https://vercel.com/changelog/batch-processing-now-available-on-ai-gateway",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s2r", "marks": [], "text": "Vercel, \"" },
+          {
+            "_type": "span",
+            "_key": "s2t",
+            "marks": ["l2s"],
+            "text": "Batch processing now available in beta on AI Gateway"
+          },
+          {
+            "_type": "span",
+            "_key": "s2u",
+            "marks": [],
+            "text": "\" — Beta announcement, classification and provider pricing."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b30",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2x",
+            "_type": "link",
+            "href": "https://www.alibabacloud.com/help/en/pai/llm-batch-reasoning",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2w",
+            "marks": [],
+            "text": "Alibaba Cloud, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s2y",
+            "marks": ["l2x"],
+            "text": "EAS LLM batch inference deployment and task workflow"
+          },
+          {
+            "_type": "span",
+            "_key": "s2z",
+            "marks": [],
+            "text": "\" — How off-peak scheduling can lower processing costs."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b35",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l32",
+            "_type": "link",
+            "href": "https://aistudio.google.com/docs/batch-api",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s31", "marks": [], "text": "Google, \"" },
+          {
+            "_type": "span",
+            "_key": "s33",
+            "marks": ["l32"],
+            "text": "Batch API"
+          },
+          {
+            "_type": "span",
+            "_key": "s34",
+            "marks": [],
+            "text": "\" — Target turnaround for Gemini batch jobs."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      }
+    ]
+  },
+  {
     "_id": "knowledge-what-is-ai-dubbing-and-lip-sync",
     "title": "How does AI dubbing work — and how does lip sync match the mouth to new audio?",
     "summary": "AI dubbing creates speech in another language, and lip sync changes the mouth movements in a video to fit that speech. Learn how to spot where a dub goes wrong.",
