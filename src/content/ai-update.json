@@ -10253,6 +10253,1429 @@
     "officialLinkLabel": "Perplexity — Changelog: Perplexity for Engineering, Gemini Helium, and editing in Google Workspace and Microsoft Office"
   },
   {
+    "_id": "ai-update-vercel-ai-gateway-batch-processing-beta",
+    "title": "Vercel AI Gateway adds batch processing in beta at batch prices",
+    "summary": "Vercel AI Gateway now runs batch jobs in beta, sending them to each provider's batch API at batch prices without storing prompts or responses. Existing OpenAI and Anthropic batch code can switch by changing baseURL, but batches fail at submission when ZDR is on.",
+    "slug": "vercel-ai-gateway-batch-processing-beta",
+    "publishedAt": "2026-12-24T03:00:00.000Z",
+    "updatedAt": "2026-12-24T00:18:16+09:00",
+    "thumbnail": {
+      "_type": "image",
+      "alt": "Vercel changelog page titled \"Batch processing now available in beta on AI Gateway\", dated December 22, 2026",
+      "caption": "Source: Vercel official changelog (screenshot)",
+      "asset": {
+        "_id": "b21664a8c876e0d87d9180f55567e9706300336d-1672x941",
+        "url": "/media/b21664a8c876e0d87d9180f55567e9706300336d-1672x941",
+        "metadata": {
+          "dimensions": {
+            "width": 1672,
+            "height": 941,
+            "aspectRatio": 1.7768331562167907
+          }
+        }
+      }
+    },
+    "bodyText": "Dates and scope\n\nAnnounced: December 22, 2026 (Vercel changelog, \"Batch processing now available in beta on AI Gateway\") [1]\n\nRecorded by DECHIVE: December 24, 2026, 12:00 KST\n\nAvailability: beta. Vercel's documentation lists language models from Anthropic, Google, OpenAI and SpaceXAI [2]. Plans and countries: not stated in official sources.\n\nWhat was announced\n\nOn December 22, 2026, Vercel put batch processing on Vercel AI Gateway into beta [1]. A batch is a group of text generation requests that runs as one job in the background. You do not wait for each answer. You collect the results when the job ends.\n\nVercel names four main points [1]:\n\nNo stored prompts or responses on Vercel. Vercel AI Gateway sends each job to the provider's own batch API.\n\nBatch prices with no extra fee. Batches are charged at each provider's discounted batch prices, \"at zero markup\".\n\nExisting code keeps working. OpenAI Batch (for OpenAI models) and Anthropic Message Batches code can point at Vercel AI Gateway by changing baseURL.\n\nOne place for spend. Batch usage is tracked next to normal (synchronous) traffic, with the same API key budgets.\n\nVercel suggests batches for work that does not need an instant answer, such as evaluations, classification and bulk data extraction [1].\n\nHow much does a batch cost?\n\nVercel's documentation gives these rates [2]:\n\nMore details from the same page:\n\nYou pay only for requests that succeed. Requests that fail, are cancelled or expire are not billed.\n\nPrompt caching discounts can stack with batch prices, where the provider supports caching in batches.\n\nWith your own provider keys (BYOK) set at the team level, the provider bills you directly at its batch rates.\n\nHow do you switch existing batch code?\n\nThe changelog says to change baseURL [1]. The documentation gives the addresses and a few extra rules [2]:\n\nThe AI SDK format needs ai version 7.0.108 or later. The AI SDK batch functions carry the experimental_ prefix and \"may change in minor releases\" [2].\n\nSome features do not work in batches. Examples are web search, other provider-run tools and MCP servers. Embeddings and image generation also need normal requests [2].\n\nWhat are the limits?\n\nFrom Vercel's documentation [2]:\n\nResults can come back out of order. Match them by id or custom_id [1].\n\nWhy does ZDR make a batch fail?\n\nZDR means zero data retention: a setting that asks that your prompts and answers are not kept. Batches on Vercel AI Gateway do not qualify for ZDR or Audited ZDR [2].\n\nThe reason is the provider, not Vercel. Vercel AI Gateway does not store batch prompts or responses. But the upstream provider stores batch inputs and results for the lifetime of the batch [2]. The changelog adds that retention windows vary by provider [1].\n\nVercel AI Gateway rejects a batch at submission in two cases [2]:\n\nthe request sets zeroDataRetention: true, or\n\nthe request comes from a team that enforces ZDR or Audited ZDR.\n\nIf you need ZDR, Vercel says to send normal (synchronous) requests instead.\n\nWhat the official sources don't say\n\nWhen the beta ends, or what may change before it ends.\n\nWhich Vercel plans can use batches.\n\nThe exact retention window for each provider. The changelog only says that it varies.\n\nAny guarantee on how fast a batch finishes inside the 24-hour window. The documentation says \"Most batches finish sooner\", with no number.\n\nA full model list in the changelog. The changelog points to the models page, which DECHIVE did not open for this article. Before\n\nVercel AI Gateway had no batch processing before this beta [1]. Batch jobs written for OpenAI Batch or Anthropic Message Batches did not run through Vercel AI Gateway. How teams handled batches outside the gateway is not described in official sources.\n\nNow\n\nOne Vercel AI Gateway endpoint can send batches to Anthropic, Google, OpenAI and SpaceXAI models, at the providers' batch prices, with spend tracked next to normal traffic [1] [2].\n\nWhat it means — DECHIVE's read\n\nFor teams already on Vercel AI Gateway, large offline jobs may now cost about half as much on most models, without a new vendor.\n\n\"Zero payload storage\" is about Vercel only. Your data still sits with the model provider while the batch lives. Teams with strict data rules should read the ZDR section before they move any job.\n\nThis is a beta. The AI SDK functions are marked experimental, so it may be wise to keep the batch code in one small, easy-to-change part of your app. Use case A — A nightly model evaluation\n\nWho it's for: teams that test prompts or models against a fixed set of questions.\n\nHow to start: put up to 1,000 test prompts for one model into one batch. Read the results when the batch ends and match them by custom_id. Vercel promises only that a batch ends within 24 hours, not by a set time [2].\n\nWatch out: one batch can use only one model. To compare two models, start two batches.\n\nUse case B — Sorting a backlog of support tickets or reviews\n\nWho it's for: product and support teams with many short texts to classify.\n\nHow to start: if you already use OpenAI Batch, change the base URL to https://ai-gateway.vercel.sh/v1 and run a small test batch first.\n\nWatch out: if the texts contain personal data and your team enforces ZDR, the batch will be rejected. Check your data rules first.\n\nUse case C — Bulk summaries in a background workflow\n\nWho it's for: developers who use the AI SDK and Vercel Workflows.\n\nHow to start: start the batch with webhookUrl so the workflow wakes when the batch ends, instead of polling [1].\n\nWatch out: webhooks work only for batches started with the AI SDK. The OpenAI and Anthropic formats need polling [2].\n\nSources checked\n\nVercel, \"Batch processing now available in beta on AI Gateway\" — announcement date (December 22, 2026), beta status, no prompt or response storage on Vercel, zero markup on batch prices, baseURL switch, out-of-order results, provider retention varies, ZDR failure at submission, Workflows webhook pattern.\n\nVercel, \"AI Gateway Batch Processing\" (documentation) — supported providers, prices (50% and 80%), base URLs, SDK version, limits, results availability, ZDR rejection conditions, webhooks only in the AI SDK format.",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "b1",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s0",
+            "marks": [],
+            "text": "Dates and scope"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3",
+            "_type": "link",
+            "href": "https://vercel.com/changelog/batch-processing-now-available-on-ai-gateway",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2",
+            "marks": [],
+            "text": "Announced: December 22, 2026 (Vercel changelog, \"Batch processing now available in beta on AI Gateway\") "
+          },
+          { "_type": "span", "_key": "s4", "marks": ["l3"], "text": "[1]" }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b7",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6",
+            "marks": [],
+            "text": "Recorded by DECHIVE: December 24, 2026, 12:00 KST"
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bc",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l9",
+            "_type": "link",
+            "href": "https://vercel.com/docs/ai-gateway/models-and-providers/batch-processing",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8",
+            "marks": [],
+            "text": "Availability: beta. Vercel's documentation lists language models from Anthropic, Google, OpenAI and SpaceXAI "
+          },
+          { "_type": "span", "_key": "sa", "marks": ["l9"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "sb",
+            "marks": [],
+            "text": ". Plans and countries: not stated in official sources."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "be",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sd",
+            "marks": [],
+            "text": "What was announced"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bl",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "li",
+            "_type": "link",
+            "href": "https://vercel.com/changelog/batch-processing-now-available-on-ai-gateway",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sf",
+            "marks": [],
+            "text": "On December 22, 2026, Vercel put "
+          },
+          {
+            "_type": "span",
+            "_key": "sg",
+            "marks": ["strong"],
+            "text": "batch processing on Vercel AI Gateway"
+          },
+          { "_type": "span", "_key": "sh", "marks": [], "text": " into beta " },
+          { "_type": "span", "_key": "sj", "marks": ["li"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "sk",
+            "marks": [],
+            "text": ". A batch is a group of text generation requests that runs as one job in the background. You do not wait for each answer. You collect the results when the job ends."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bq",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "ln",
+            "_type": "link",
+            "href": "https://vercel.com/changelog/batch-processing-now-available-on-ai-gateway",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sm",
+            "marks": [],
+            "text": "Vercel names four main points "
+          },
+          { "_type": "span", "_key": "so", "marks": ["ln"], "text": "[1]" },
+          { "_type": "span", "_key": "sp", "marks": [], "text": ":" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bt",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sr",
+            "marks": ["strong"],
+            "text": "No stored prompts or responses on Vercel."
+          },
+          {
+            "_type": "span",
+            "_key": "ss",
+            "marks": [],
+            "text": " Vercel AI Gateway sends each job to the provider's own batch API."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bw",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "su",
+            "marks": ["strong"],
+            "text": "Batch prices with no extra fee."
+          },
+          {
+            "_type": "span",
+            "_key": "sv",
+            "marks": [],
+            "text": " Batches are charged at each provider's discounted batch prices, \"at zero markup\"."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b11",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sx",
+            "marks": ["strong"],
+            "text": "Existing code keeps working."
+          },
+          {
+            "_type": "span",
+            "_key": "sy",
+            "marks": [],
+            "text": " OpenAI Batch (for OpenAI models) and Anthropic Message Batches code can point at Vercel AI Gateway by changing "
+          },
+          {
+            "_type": "span",
+            "_key": "sz",
+            "marks": ["code"],
+            "text": "baseURL"
+          },
+          { "_type": "span", "_key": "s10", "marks": [], "text": "." }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b14",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s12",
+            "marks": ["strong"],
+            "text": "One place for spend."
+          },
+          {
+            "_type": "span",
+            "_key": "s13",
+            "marks": [],
+            "text": " Batch usage is tracked next to normal (synchronous) traffic, with the same API key budgets."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b19",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l16",
+            "_type": "link",
+            "href": "https://vercel.com/changelog/batch-processing-now-available-on-ai-gateway",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s15",
+            "marks": [],
+            "text": "Vercel suggests batches for work that does not need an instant answer, such as evaluations, classification and bulk data extraction "
+          },
+          { "_type": "span", "_key": "s17", "marks": ["l16"], "text": "[1]" },
+          { "_type": "span", "_key": "s18", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1b",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1a",
+            "marks": [],
+            "text": "How much does a batch cost?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1g",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1d",
+            "_type": "link",
+            "href": "https://vercel.com/docs/ai-gateway/models-and-providers/batch-processing#pricing",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1c",
+            "marks": [],
+            "text": "Vercel's documentation gives these rates "
+          },
+          { "_type": "span", "_key": "s1e", "marks": ["l1d"], "text": "[2]" },
+          { "_type": "span", "_key": "s1f", "marks": [], "text": ":" }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t1k",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r1h",
+            "cells": ["Provider", "Batch price"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1i",
+            "cells": [
+              "Anthropic, Google, OpenAI",
+              "50% of the model's standard token prices"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1j",
+            "cells": [
+              "SpaceXAI (batch-capable models)",
+              "80% of standard prices, a 20% discount"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1m",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1l",
+            "marks": [],
+            "text": "More details from the same page:"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1o",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1n",
+            "marks": [],
+            "text": "You pay only for requests that succeed. Requests that fail, are cancelled or expire are not billed."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1q",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1p",
+            "marks": [],
+            "text": "Prompt caching discounts can stack with batch prices, where the provider supports caching in batches."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1s",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1r",
+            "marks": [],
+            "text": "With your own provider keys (BYOK) set at the team level, the provider bills you directly at its batch rates."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1u",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1t",
+            "marks": [],
+            "text": "How do you switch existing batch code?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b24",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1y",
+            "_type": "link",
+            "href": "https://vercel.com/changelog/batch-processing-now-available-on-ai-gateway",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l21",
+            "_type": "link",
+            "href": "https://vercel.com/docs/ai-gateway/models-and-providers/batch-processing#requirements",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1v",
+            "marks": [],
+            "text": "The changelog says to change "
+          },
+          {
+            "_type": "span",
+            "_key": "s1w",
+            "marks": ["code"],
+            "text": "baseURL"
+          },
+          { "_type": "span", "_key": "s1x", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s1z", "marks": ["l1y"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s20",
+            "marks": [],
+            "text": ". The documentation gives the addresses and a few extra rules "
+          },
+          { "_type": "span", "_key": "s22", "marks": ["l21"], "text": "[2]" },
+          { "_type": "span", "_key": "s23", "marks": [], "text": ":" }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t29",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r25",
+            "cells": ["Format", "Base URL", "Models", "Idempotency key"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r26",
+            "cells": [
+              "AI SDK (`experimental_startBatch`)",
+              "Set by the AI Gateway provider",
+              "All batch-capable models",
+              "Optional"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r27",
+            "cells": [
+              "OpenAI Chat Completions and Responses",
+              "`https://ai-gateway.vercel.sh/v1`",
+              "Batch-capable OpenAI models only",
+              "Required"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r28",
+            "cells": [
+              "Anthropic Message Batches",
+              "`https://ai-gateway.vercel.sh` (without `/v1`)",
+              "All batch-capable models",
+              "Required"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2i",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2f",
+            "_type": "link",
+            "href": "https://vercel.com/docs/ai-gateway/models-and-providers/batch-processing",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2a",
+            "marks": [],
+            "text": "The AI SDK format needs "
+          },
+          { "_type": "span", "_key": "s2b", "marks": ["code"], "text": "ai" },
+          {
+            "_type": "span",
+            "_key": "s2c",
+            "marks": [],
+            "text": " version 7.0.108 or later. The AI SDK batch functions carry the "
+          },
+          {
+            "_type": "span",
+            "_key": "s2d",
+            "marks": ["code"],
+            "text": "experimental_"
+          },
+          {
+            "_type": "span",
+            "_key": "s2e",
+            "marks": [],
+            "text": " prefix and \"may change in minor releases\" "
+          },
+          { "_type": "span", "_key": "s2g", "marks": ["l2f"], "text": "[2]" },
+          { "_type": "span", "_key": "s2h", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2n",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2k",
+            "_type": "link",
+            "href": "https://vercel.com/docs/ai-gateway/models-and-providers/batch-processing#when-to-use-synchronous-requests-instead",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2j",
+            "marks": [],
+            "text": "Some features do not work in batches. Examples are web search, other provider-run tools and MCP servers. Embeddings and image generation also need normal requests "
+          },
+          { "_type": "span", "_key": "s2l", "marks": ["l2k"], "text": "[2]" },
+          { "_type": "span", "_key": "s2m", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2p",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2o",
+            "marks": [],
+            "text": "What are the limits?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2u",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2r",
+            "_type": "link",
+            "href": "https://vercel.com/docs/ai-gateway/models-and-providers/batch-processing#batch-size-and-timing",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2q",
+            "marks": [],
+            "text": "From Vercel's documentation "
+          },
+          { "_type": "span", "_key": "s2s", "marks": ["l2r"], "text": "[2]" },
+          { "_type": "span", "_key": "s2t", "marks": [], "text": ":" }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t31",
+        "rows": [
+          { "_type": "tableRow", "_key": "r2v", "cells": ["Limit", "Value"] },
+          {
+            "_type": "tableRow",
+            "_key": "r2w",
+            "cells": ["Requests per batch", "Up to 1,000"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2x",
+            "cells": ["Models per batch", "1"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2y",
+            "cells": [
+              "Request size",
+              "AI SDK and Anthropic Messages: up to 4.5 MB total body. Chat Completions and Responses: up to 4 MiB per uploaded file"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2z",
+            "cells": [
+              "Completion window",
+              "24 hours. Unprocessed requests expire without being billed"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r30",
+            "cells": [
+              "Results available",
+              "AI SDK and Anthropic Messages: at least 29 days after the batch completes. Chat Completions and Responses: until the output file's `expires_at` time"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3a",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l37",
+            "_type": "link",
+            "href": "https://vercel.com/changelog/batch-processing-now-available-on-ai-gateway",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s32",
+            "marks": [],
+            "text": "Results can come back out of order. Match them by "
+          },
+          { "_type": "span", "_key": "s33", "marks": ["code"], "text": "id" },
+          { "_type": "span", "_key": "s34", "marks": [], "text": " or " },
+          {
+            "_type": "span",
+            "_key": "s35",
+            "marks": ["code"],
+            "text": "custom_id"
+          },
+          { "_type": "span", "_key": "s36", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s38", "marks": ["l37"], "text": "[1]" },
+          { "_type": "span", "_key": "s39", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3c",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3b",
+            "marks": [],
+            "text": "Why does ZDR make a batch fail?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3j",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3g",
+            "_type": "link",
+            "href": "https://vercel.com/docs/ai-gateway/models-and-providers/batch-processing#zero-data-retention",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3d",
+            "marks": [],
+            "text": "ZDR means zero data retention: a setting that asks that your prompts and answers are not kept. "
+          },
+          {
+            "_type": "span",
+            "_key": "s3e",
+            "marks": ["strong"],
+            "text": "Batches on Vercel AI Gateway do not qualify for ZDR or Audited ZDR"
+          },
+          { "_type": "span", "_key": "s3f", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s3h", "marks": ["l3g"], "text": "[2]" },
+          { "_type": "span", "_key": "s3i", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3r",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3l",
+            "_type": "link",
+            "href": "https://vercel.com/docs/ai-gateway/models-and-providers/batch-processing#zero-data-retention",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l3o",
+            "_type": "link",
+            "href": "https://vercel.com/changelog/batch-processing-now-available-on-ai-gateway",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3k",
+            "marks": [],
+            "text": "The reason is the provider, not Vercel. Vercel AI Gateway does not store batch prompts or responses. But the upstream provider stores batch inputs and results for the lifetime of the batch "
+          },
+          { "_type": "span", "_key": "s3m", "marks": ["l3l"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "s3n",
+            "marks": [],
+            "text": ". The changelog adds that retention windows vary by provider "
+          },
+          { "_type": "span", "_key": "s3p", "marks": ["l3o"], "text": "[1]" },
+          { "_type": "span", "_key": "s3q", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "relatedImage",
+        "_key": "i3s",
+        "alt": "Diagram with three boxes joined by arrows. Box 1, Your app: sends a batch with the AI SDK, OpenAI Batch or Anthropic Message Batches code. Box 2, Vercel AI Gateway: forwards the job, tracks status and billing data, and does not store prompts or responses. Box 3, Provider's batch API: stores batch inputs and results for the lifetime of the batch. A note below says that because the provider stores the data, batches do not qualify for ZDR or Audited ZDR, and batches with ZDR turned on are rejected at submission.",
+        "caption": "Vercel does not keep batch prompts or responses, but the model provider does while the batch lives · DECHIVE",
+        "asset": {
+          "_id": "9eb086ef46e759f6b63194ff7699bdd2b7fe4aaa-1672x941",
+          "url": "/media/9eb086ef46e759f6b63194ff7699bdd2b7fe4aaa-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
+        "_type": "block",
+        "_key": "b3x",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3u",
+            "_type": "link",
+            "href": "https://vercel.com/docs/ai-gateway/models-and-providers/batch-processing#zero-data-retention",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3t",
+            "marks": [],
+            "text": "Vercel AI Gateway rejects a batch at submission in two cases "
+          },
+          { "_type": "span", "_key": "s3v", "marks": ["l3u"], "text": "[2]" },
+          { "_type": "span", "_key": "s3w", "marks": [], "text": ":" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b41",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3y",
+            "marks": [],
+            "text": "the request sets "
+          },
+          {
+            "_type": "span",
+            "_key": "s3z",
+            "marks": ["code"],
+            "text": "zeroDataRetention: true"
+          },
+          { "_type": "span", "_key": "s40", "marks": [], "text": ", or" }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b43",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s42",
+            "marks": [],
+            "text": "the request comes from a team that enforces ZDR or Audited ZDR."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b45",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s44",
+            "marks": [],
+            "text": "If you need ZDR, Vercel says to send normal (synchronous) requests instead."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b47",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s46",
+            "marks": [],
+            "text": "What the official sources don't say"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b49",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s48",
+            "marks": [],
+            "text": "When the beta ends, or what may change before it ends."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4b",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4a",
+            "marks": [],
+            "text": "Which Vercel plans can use batches."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4d",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4c",
+            "marks": [],
+            "text": "The exact retention window for each provider. The changelog only says that it varies."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4f",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4e",
+            "marks": [],
+            "text": "Any guarantee on how fast a batch finishes inside the 24-hour window. The documentation says \"Most batches finish sooner\", with no number."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4h",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4g",
+            "marks": [],
+            "text": "A full model list in the changelog. The changelog points to the models page, which DECHIVE did not open for this article."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      }
+    ],
+    "changes": [
+      {
+        "_type": "block",
+        "_key": "b4j",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s4i", "marks": [], "text": "Before" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4o",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4l",
+            "_type": "link",
+            "href": "https://vercel.com/changelog/batch-processing-now-available-on-ai-gateway",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4k",
+            "marks": [],
+            "text": "Vercel AI Gateway had no batch processing before this beta "
+          },
+          { "_type": "span", "_key": "s4m", "marks": ["l4l"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s4n",
+            "marks": [],
+            "text": ". Batch jobs written for OpenAI Batch or Anthropic Message Batches did not run through Vercel AI Gateway. How teams handled batches outside the gateway is not described in official sources."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4q",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s4p", "marks": [], "text": "Now" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4y",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4s",
+            "_type": "link",
+            "href": "https://vercel.com/changelog/batch-processing-now-available-on-ai-gateway",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l4v",
+            "_type": "link",
+            "href": "https://vercel.com/docs/ai-gateway/models-and-providers/batch-processing",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4r",
+            "marks": [],
+            "text": "One Vercel AI Gateway endpoint can send batches to Anthropic, Google, OpenAI and SpaceXAI models, at the providers' batch prices, with spend tracked next to normal traffic "
+          },
+          { "_type": "span", "_key": "s4t", "marks": ["l4s"], "text": "[1]" },
+          { "_type": "span", "_key": "s4u", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s4w", "marks": ["l4v"], "text": "[2]" },
+          { "_type": "span", "_key": "s4x", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b50",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4z",
+            "marks": [],
+            "text": "What it means — DECHIVE's read"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b52",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s51",
+            "marks": [],
+            "text": "For teams already on Vercel AI Gateway, large offline jobs may now cost about half as much on most models, without a new vendor."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b54",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s53",
+            "marks": [],
+            "text": "\"Zero payload storage\" is about Vercel only. Your data still sits with the model provider while the batch lives. Teams with strict data rules should read the ZDR section before they move any job."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b56",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s55",
+            "marks": [],
+            "text": "This is a beta. The AI SDK functions are marked experimental, so it may be wise to keep the batch code in one small, easy-to-change part of your app."
+          }
+        ]
+      }
+    ],
+    "possibilities": [
+      {
+        "_type": "block",
+        "_key": "b58",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s57",
+            "marks": [],
+            "text": "Use case A — A nightly model evaluation"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5a",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s59",
+            "marks": [],
+            "text": "Who it's for: teams that test prompts or models against a fixed set of questions."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5h",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5e",
+            "_type": "link",
+            "href": "https://vercel.com/docs/ai-gateway/models-and-providers/batch-processing#batch-size-and-timing",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5b",
+            "marks": [],
+            "text": "How to start: put up to 1,000 test prompts for one model into one batch. Read the results when the batch ends and match them by "
+          },
+          {
+            "_type": "span",
+            "_key": "s5c",
+            "marks": ["code"],
+            "text": "custom_id"
+          },
+          {
+            "_type": "span",
+            "_key": "s5d",
+            "marks": [],
+            "text": ". Vercel promises only that a batch ends within 24 hours, not by a set time "
+          },
+          { "_type": "span", "_key": "s5f", "marks": ["l5e"], "text": "[2]" },
+          { "_type": "span", "_key": "s5g", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5j",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5i",
+            "marks": [],
+            "text": "Watch out: one batch can use only one model. To compare two models, start two batches."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5l",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5k",
+            "marks": [],
+            "text": "Use case B — Sorting a backlog of support tickets or reviews"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5n",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5m",
+            "marks": [],
+            "text": "Who it's for: product and support teams with many short texts to classify."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5r",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5o",
+            "marks": [],
+            "text": "How to start: if you already use OpenAI Batch, change the base URL to "
+          },
+          {
+            "_type": "span",
+            "_key": "s5p",
+            "marks": ["code"],
+            "text": "https://ai-gateway.vercel.sh/v1"
+          },
+          {
+            "_type": "span",
+            "_key": "s5q",
+            "marks": [],
+            "text": " and run a small test batch first."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5t",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5s",
+            "marks": [],
+            "text": "Watch out: if the texts contain personal data and your team enforces ZDR, the batch will be rejected. Check your data rules first."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5v",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5u",
+            "marks": [],
+            "text": "Use case C — Bulk summaries in a background workflow"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5x",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5w",
+            "marks": [],
+            "text": "Who it's for: developers who use the AI SDK and Vercel Workflows."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b64",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l61",
+            "_type": "link",
+            "href": "https://vercel.com/changelog/batch-processing-now-available-on-ai-gateway",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5y",
+            "marks": [],
+            "text": "How to start: start the batch with "
+          },
+          {
+            "_type": "span",
+            "_key": "s5z",
+            "marks": ["code"],
+            "text": "webhookUrl"
+          },
+          {
+            "_type": "span",
+            "_key": "s60",
+            "marks": [],
+            "text": " so the workflow wakes when the batch ends, instead of polling "
+          },
+          { "_type": "span", "_key": "s62", "marks": ["l61"], "text": "[1]" },
+          { "_type": "span", "_key": "s63", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b69",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l66",
+            "_type": "link",
+            "href": "https://vercel.com/docs/ai-gateway/models-and-providers/batch-processing#webhooks",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s65",
+            "marks": [],
+            "text": "Watch out: webhooks work only for batches started with the AI SDK. The OpenAI and Anthropic formats need polling "
+          },
+          { "_type": "span", "_key": "s67", "marks": ["l66"], "text": "[2]" },
+          { "_type": "span", "_key": "s68", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6b",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6a",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6i",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6d",
+            "_type": "link",
+            "href": "https://vercel.com/changelog/batch-processing-now-available-on-ai-gateway",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s6c", "marks": [], "text": "Vercel, \"" },
+          {
+            "_type": "span",
+            "_key": "s6e",
+            "marks": ["l6d"],
+            "text": "Batch processing now available in beta on AI Gateway"
+          },
+          {
+            "_type": "span",
+            "_key": "s6f",
+            "marks": [],
+            "text": "\" — announcement date (December 22, 2026), beta status, no prompt or response storage on Vercel, zero markup on batch prices, "
+          },
+          {
+            "_type": "span",
+            "_key": "s6g",
+            "marks": ["code"],
+            "text": "baseURL"
+          },
+          {
+            "_type": "span",
+            "_key": "s6h",
+            "marks": [],
+            "text": " switch, out-of-order results, provider retention varies, ZDR failure at submission, Workflows webhook pattern."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b6n",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6k",
+            "_type": "link",
+            "href": "https://vercel.com/docs/ai-gateway/models-and-providers/batch-processing",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s6j", "marks": [], "text": "Vercel, \"" },
+          {
+            "_type": "span",
+            "_key": "s6l",
+            "marks": ["l6k"],
+            "text": "AI Gateway Batch Processing"
+          },
+          {
+            "_type": "span",
+            "_key": "s6m",
+            "marks": [],
+            "text": "\" (documentation) — supported providers, prices (50% and 80%), base URLs, SDK version, limits, results availability, ZDR rejection conditions, webhooks only in the AI SDK format."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      }
+    ],
+    "officialLink": "https://vercel.com/changelog/batch-processing-now-available-on-ai-gateway",
+    "officialLinkLabel": "Vercel — Batch processing now available in beta on AI Gateway"
+  },
+  {
     "_id": "ai-update-amazon-lets-outside-ai-agents-search-products",
     "title": "Amazon opens product picks to Instinct; checkout stays on Amazon",
     "summary": "Amazon's Alexa for Shopping now gives product picks inside Instinct, an AI assistant, for U.S. Instinct users on iMessage and RCS. To buy, users go to Amazon.",
