@@ -4326,6 +4326,1773 @@
     "officialLinkLabel": "Anthropic — Claude release notes: The experimental advisor in Claude Code turns off in January"
   },
   {
+    "_id": "ai-update-elevenlabs-eleven-lipsync-api",
+    "title": "ElevenLabs opens Lipsync API; videos up to 60 minutes at 1080p",
+    "summary": "On December 21, 2026, ElevenLabs put Eleven Lipsync in its API to sync mouths in video to its own or new audio. Videos: 60 minutes up to 1080p, 15 up to 4K.",
+    "slug": "elevenlabs-eleven-lipsync-api",
+    "publishedAt": "2026-12-24T03:00:00.000Z",
+    "updatedAt": "2026-12-24T00:13:25+09:00",
+    "thumbnail": {
+      "_type": "image",
+      "alt": "Screenshot of the ElevenLabs developer changelog, with the December 21, 2026 entry titled Eleven Lipsync",
+      "caption": "Source: ElevenLabs official changelog (screenshot)",
+      "asset": {
+        "_id": "ecb12fea0f3e275850e3bef2b6e87ee0ec37707e-1672x941",
+        "url": "/media/ecb12fea0f3e275850e3bef2b6e87ee0ec37707e-1672x941",
+        "metadata": {
+          "dimensions": {
+            "width": 1672,
+            "height": 941,
+            "aspectRatio": 1.7768331562167907
+          }
+        }
+      }
+    },
+    "bodyText": "Dates and scope\n\nAnnounced: December 21, 2026 (ElevenLabs developer changelog) [1]\n\nRecorded by DECHIVE: December 24, 2026, 12:00 KST\n\nAvailability: through the ElevenLabs API. The changelog says the Lipsync API is not available to zero retention mode workspaces, and does not support HIPAA or EU and India data residency [1]. In the ElevenLabs apps, it is on paid plans in Image and Video and in Flows, and is an option for paid video projects in Dubbing [1].\n\nWhat was announced\n\nOn December 21, 2026, ElevenLabs wrote: \"Eleven Lipsync (eleven_lipsync_v1) is now available through the API.\" [1]\n\nEleven Lipsync changes the mouth movements of people speaking in a pre-recorded video so that they match the audio [2]. The audio can be the video's own sound or a replacement track. The changelog gives examples: \"a dub, a re-voiced ad hook or a replaced line of dialogue.\" [1]\n\nOnly the mouth and lower face change [2]. The result is an MP4 with the same length as the source video, at the source resolution up to 4K [2].\n\nHow long can a video be?\n\nThe length limit depends on the resolution [1] [2]:\n\nOther limits from the official docs:\n\nEach file, video or separate audio, can be up to 3 GiB. It can be uploaded or fetched from a URL [2].\n\nSeparate audio must not be longer than the video. Up to 1 second of extra audio is trimmed. Longer audio makes the job fail [2].\n\nBy default, a workspace can process 2 jobs at once, or 5 on an Enterprise plan [2]. Going over returns a 429 error [6].\n\nLipsync is billed by the length of the source video. Failed jobs are not charged [2]. The 1.5 times rate for 4K comes from the ElevenLabs Lipsync guide [6].\n\nIn Dubbing, lipsync is not offered on videos over 60 minutes [1].\n\nWhat are the three new endpoints?\n\nLipsync works as a job. You create a job, check it until it is done, and delete it if you want the files gone early.\n\nWhat does a job look like while it runs?\n\nA job has one of six states: preparing, queued, processing, completed, failed or rejected [4]. The rejected state covers sources that cannot be lipsynced and cases with not enough credits [4].\n\nWhen the status is completed, outputs.synced_video holds a signed link to the MP4. The link is valid for at least one hour. Fetching the job again gives a fresh link [4].\n\nElevenLabs says processing \"typically takes several times the video's duration,\" and suggests checking every 10 to 30 seconds [6].\n\nWhen do the files disappear?\n\nA finished job can be fetched until expires_at. By default, that is 48 hours after the job finishes. After that, requests return a 404 [1].\n\nWhat else do developers need?\n\nAPI keys need the new lipsync_read and lipsync_write permissions [1].\n\nSDK support: Python and JavaScript SDKs v2.85.0; Go, Java, C#, Ruby, PHP and Rust SDKs v1.5.0; CLI v1.20.0. The Go SDK cannot upload local files to Lipsync yet [1].\n\nAn optional reference field takes up to 500 characters. ElevenLabs stores it and sends it back, and it does not change the result [3].\n\nWhat can't it do?\n\nThe ElevenLabs capability page lists these limits [2]:\n\nPre-recorded video only. Realtime lip sync is not available.\n\nExisting footage only. The model does not make video from an image, animate avatars or create new footage.\n\nNo way to choose one speaker in a scene with several people.\n\nWhat the official sources don't say\n\nThe rate for output above 1080p but below 4K, such as 1440p. The changelog says only that output above 1080p costs more; the guide and the API pricing page give a rate only for 4K.\n\nWhich languages work best, or whether language matters at all.\n\nWhich video and audio file formats are accepted. The capability page does not list them.\n\nAny quality scores or tests for how well the lips match.\n\nWhether the output is marked as AI-edited, and what consent ElevenLabs asks for when changing a real person's face. DECHIVE did not find this in the pages it checked. Before\n\nWhen a video was dubbed, the new voice said new words, but the speaker's mouth still moved for the old ones. On December 17, 2026, ElevenLabs introduced Eleven Lipsync as \"our first lip sync model\" [7]. Inside ElevenLabs, the changelog now lists lipsync as an option for paid video dubs [1].\n\nNow\n\nDevelopers can send a recorded video, with or without new audio, to one ElevenLabs endpoint and get back an MP4 with matching mouth movements. Videos can be up to 60 minutes at 1080p or below, or 15 minutes up to 4K [1].\n\nWhat it means — DECHIVE's read\n\nElevenLabs already offers voices and dubbing. Adding lipsync to the API may let a team run the whole job, from new audio to finished video, with one provider. That is DECHIVE's reading, not an ElevenLabs claim.\n\nThe 48-hour default expiry means apps should download the output soon after it is ready, not keep links for later.\n\nChanging a real person's mouth to say new words is powerful. It is worth having clear consent from the people on screen, even where the docs do not ask for it. Use these ideas only with video that you own or have permission to edit, and with consent from the people in it.\n\nUse case A — Dubbed course videos that look natural\n\nWho it's for: teams that translate training or course videos.\n\nHow to start: dub one short video, then send the video and the dubbed audio to POST /v1/lipsync. Compare the result with the plain dub.\n\nWatch out: keep 1080p videos under 60 minutes and 4K videos under 15 minutes. If several people are in a scene, you cannot pick which one is synced.\n\nUse case B — Fixing one line in an ad\n\nWho it's for: marketing teams that change a product name, price or hook after filming.\n\nHow to start: record the new line, build the full audio track, and send it with the original video.\n\nWatch out: the audio must not be more than 1 second longer than the video, or the job fails.\n\nUse case C — A batch pipeline for many clips\n\nWho it's for: developers who process video for clients.\n\nHow to start: create jobs, check each one every 10 to 30 seconds, and save the MP4 as soon as the status is completed.\n\nWatch out: only 2 jobs run at once by default (5 on Enterprise), and output expires 48 hours after a job finishes by default.\n\nSources checked\n\nElevenLabs, \"Changelog\" — December 21, 2026 entry: API availability, model ID, length limits, endpoints, 48-hour expires_at, permissions, SDK versions, plans, data residency limits, Dubbing notes.\n\nElevenLabs, \"Lipsync capability page\" — what the model does, limits, output format, concurrency, billing basis, what it cannot do.\n\nElevenLabs, \"Create lipsync (API reference)\" — POST /v1/lipsync request fields and reference.\n\nElevenLabs, \"Get lipsync (API reference)\" — GET /v1/lipsync/{lipsync_id}, status values, outputs.synced_video, link validity.\n\nElevenLabs, \"Delete lipsync (API reference)\" — DELETE /v1/lipsync/{lipsync_id} removes the job and its media.\n\nElevenLabs, \"Lipsync guide\" — 1.5 times rate for 4K, polling advice, 429 when over the job limit.\n\nElevenLabs, \"Eleven Lipsync (blog)\" — published December 17, 2026; calls Eleven Lipsync \"our first lip sync model.\"\n\nElevenLabs, \"API pricing\" — checked December 24, 2026: $3.30 per minute up to 1080p, $4.95 per minute for 4K; no 1440p rate.",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "b1",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s0",
+            "marks": [],
+            "text": "Dates and scope"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/changelog",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2",
+            "marks": [],
+            "text": "Announced: December 21, 2026 (ElevenLabs developer changelog) "
+          },
+          { "_type": "span", "_key": "s4", "marks": ["l3"], "text": "[1]" }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b7",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6",
+            "marks": [],
+            "text": "Recorded by DECHIVE: December 24, 2026, 12:00 KST"
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bf",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l9",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/changelog",
+            "openInNewTab": true
+          },
+          {
+            "_key": "lc",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/changelog",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8",
+            "marks": [],
+            "text": "Availability: through the ElevenLabs API. The changelog says the Lipsync API is not available to zero retention mode workspaces, and does not support HIPAA or EU and India data residency "
+          },
+          { "_type": "span", "_key": "sa", "marks": ["l9"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "sb",
+            "marks": [],
+            "text": ". In the ElevenLabs apps, it is on paid plans in Image and Video and in Flows, and is an option for paid video projects in Dubbing "
+          },
+          { "_type": "span", "_key": "sd", "marks": ["lc"], "text": "[1]" },
+          { "_type": "span", "_key": "se", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bh",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sg",
+            "marks": [],
+            "text": "What was announced"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bn",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "ll",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/changelog",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "si",
+            "marks": [],
+            "text": "On December 21, 2026, ElevenLabs wrote: \"Eleven Lipsync ("
+          },
+          {
+            "_type": "span",
+            "_key": "sj",
+            "marks": ["code"],
+            "text": "eleven_lipsync_v1"
+          },
+          {
+            "_type": "span",
+            "_key": "sk",
+            "marks": [],
+            "text": ") is now available through the API.\" "
+          },
+          { "_type": "span", "_key": "sm", "marks": ["ll"], "text": "[1]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bu",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lp",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/overview/capabilities/lipsync",
+            "openInNewTab": true
+          },
+          {
+            "_key": "ls",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/changelog",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "so",
+            "marks": [],
+            "text": "Eleven Lipsync changes the mouth movements of people speaking in a pre-recorded video so that they match the audio "
+          },
+          { "_type": "span", "_key": "sq", "marks": ["lp"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "sr",
+            "marks": [],
+            "text": ". The audio can be the video's own sound or a replacement track. The changelog gives examples: \"a dub, a re-voiced ad hook or a replaced line of dialogue.\" "
+          },
+          { "_type": "span", "_key": "st", "marks": ["ls"], "text": "[1]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b12",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lw",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/overview/capabilities/lipsync",
+            "openInNewTab": true
+          },
+          {
+            "_key": "lz",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/overview/capabilities/lipsync",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sv",
+            "marks": [],
+            "text": "Only the mouth and lower face change "
+          },
+          { "_type": "span", "_key": "sx", "marks": ["lw"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "sy",
+            "marks": [],
+            "text": ". The result is an MP4 with the same length as the source video, at the source resolution up to 4K "
+          },
+          { "_type": "span", "_key": "s10", "marks": ["lz"], "text": "[2]" },
+          { "_type": "span", "_key": "s11", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b14",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s13",
+            "marks": [],
+            "text": "How long can a video be?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1c",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l16",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/changelog",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l19",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/overview/capabilities/lipsync",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s15",
+            "marks": [],
+            "text": "The length limit depends on the resolution "
+          },
+          { "_type": "span", "_key": "s17", "marks": ["l16"], "text": "[1]" },
+          { "_type": "span", "_key": "s18", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s1a", "marks": ["l19"], "text": "[2]" },
+          { "_type": "span", "_key": "s1b", "marks": [], "text": ":" }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t1g",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r1d",
+            "cells": ["Video", "Maximum length", "Billing"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1e",
+            "cells": [
+              "1080p or below",
+              "60 minutes",
+              "Standard rate; $3.30 per minute on the API pricing page [[8]](https://elevenlabs.io/pricing/api)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1f",
+            "cells": [
+              "Higher resolutions, up to 4K",
+              "15 minutes",
+              "Higher rate above 1080p [[1]](https://elevenlabs.io/docs/changelog); 1.5 times the standard rate for 4K output [[6]](https://elevenlabs.io/docs/eleven-api/guides/cookbooks/lipsync), listed as $4.95 per minute [[8]](https://elevenlabs.io/pricing/api). The rate between 1080p and 4K (such as 1440p) is not stated."
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1i",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1h",
+            "marks": [],
+            "text": "Other limits from the official docs:"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1n",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1k",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/overview/capabilities/lipsync",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1j",
+            "marks": [],
+            "text": "Each file, video or separate audio, can be up to 3 GiB. It can be uploaded or fetched from a URL "
+          },
+          { "_type": "span", "_key": "s1l", "marks": ["l1k"], "text": "[2]" },
+          { "_type": "span", "_key": "s1m", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1s",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1p",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/overview/capabilities/lipsync",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1o",
+            "marks": [],
+            "text": "Separate audio must not be longer than the video. Up to 1 second of extra audio is trimmed. Longer audio makes the job fail "
+          },
+          { "_type": "span", "_key": "s1q", "marks": ["l1p"], "text": "[2]" },
+          { "_type": "span", "_key": "s1r", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b22",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1u",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/overview/capabilities/lipsync",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l1z",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/eleven-api/guides/cookbooks/lipsync",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1t",
+            "marks": [],
+            "text": "By default, a workspace can process 2 jobs at once, or 5 on an Enterprise plan "
+          },
+          { "_type": "span", "_key": "s1v", "marks": ["l1u"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "s1w",
+            "marks": [],
+            "text": ". Going over returns a "
+          },
+          { "_type": "span", "_key": "s1x", "marks": ["code"], "text": "429" },
+          { "_type": "span", "_key": "s1y", "marks": [], "text": " error " },
+          { "_type": "span", "_key": "s20", "marks": ["l1z"], "text": "[6]" },
+          { "_type": "span", "_key": "s21", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2a",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l24",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/overview/capabilities/lipsync",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l27",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/eleven-api/guides/cookbooks/lipsync",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s23",
+            "marks": [],
+            "text": "Lipsync is billed by the length of the source video. Failed jobs are not charged "
+          },
+          { "_type": "span", "_key": "s25", "marks": ["l24"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "s26",
+            "marks": [],
+            "text": ". The 1.5 times rate for 4K comes from the ElevenLabs Lipsync guide "
+          },
+          { "_type": "span", "_key": "s28", "marks": ["l27"], "text": "[6]" },
+          { "_type": "span", "_key": "s29", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2f",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2c",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/changelog",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2b",
+            "marks": [],
+            "text": "In Dubbing, lipsync is not offered on videos over 60 minutes "
+          },
+          { "_type": "span", "_key": "s2d", "marks": ["l2c"], "text": "[1]" },
+          { "_type": "span", "_key": "s2e", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2h",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2g",
+            "marks": [],
+            "text": "What are the three new endpoints?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2j",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2i",
+            "marks": [],
+            "text": "Lipsync works as a job. You create a job, check it until it is done, and delete it if you want the files gone early."
+          }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t2o",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r2k",
+            "cells": ["Action", "Endpoint", "What it does"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2l",
+            "cells": [
+              "Create",
+              "`POST /v1/lipsync` [[3]](https://elevenlabs.io/docs/api-reference/lipsync/create)",
+              "Starts a job. You send a video (`video_file` or `video_url`) and, if you want, replacement audio (`audio_file` or `audio_url`)."
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2m",
+            "cells": [
+              "Get",
+              "`GET /v1/lipsync/{lipsync_id}` [[4]](https://elevenlabs.io/docs/api-reference/lipsync/get)",
+              "Returns the job's `status`, `outputs` and `expires_at`, among other fields."
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2n",
+            "cells": [
+              "Delete",
+              "`DELETE /v1/lipsync/{lipsync_id}` [[5]](https://elevenlabs.io/docs/api-reference/lipsync/delete)",
+              "Deletes the job and all of its media, including the lipsynced video."
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "relatedImage",
+        "_key": "i2p",
+        "alt": "Flow of an Eleven Lipsync API job. Step 1: POST /v1/lipsync with a video and optional replacement audio creates a job. Step 2: the job status moves through preparing, queued and processing. Step 3: GET /v1/lipsync/{lipsync_id} returns the status; it ends as completed, failed or rejected, and completed gives a signed MP4 link. Step 4: by default the job expires 48 hours after it finishes, or it can be removed earlier with DELETE /v1/lipsync/{lipsync_id}.",
+        "caption": "An Eleven Lipsync job is created, checked until it finishes, then expires after 48 hours by default or is deleted · DECHIVE",
+        "asset": {
+          "_id": "a1c4e5a9a2ec4c2b39616a439e235eaa4f9597c2-1672x941",
+          "url": "/media/a1c4e5a9a2ec4c2b39616a439e235eaa4f9597c2-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
+        "_type": "block",
+        "_key": "b2r",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2q",
+            "marks": [],
+            "text": "What does a job look like while it runs?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3d",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l35",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/api-reference/lipsync/get",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l3a",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/api-reference/lipsync/get",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2s",
+            "marks": [],
+            "text": "A job has one of six states: "
+          },
+          {
+            "_type": "span",
+            "_key": "s2t",
+            "marks": ["code"],
+            "text": "preparing"
+          },
+          { "_type": "span", "_key": "s2u", "marks": [], "text": ", " },
+          {
+            "_type": "span",
+            "_key": "s2v",
+            "marks": ["code"],
+            "text": "queued"
+          },
+          { "_type": "span", "_key": "s2w", "marks": [], "text": ", " },
+          {
+            "_type": "span",
+            "_key": "s2x",
+            "marks": ["code"],
+            "text": "processing"
+          },
+          { "_type": "span", "_key": "s2y", "marks": [], "text": ", " },
+          {
+            "_type": "span",
+            "_key": "s2z",
+            "marks": ["code"],
+            "text": "completed"
+          },
+          { "_type": "span", "_key": "s30", "marks": [], "text": ", " },
+          {
+            "_type": "span",
+            "_key": "s31",
+            "marks": ["code"],
+            "text": "failed"
+          },
+          { "_type": "span", "_key": "s32", "marks": [], "text": " or " },
+          {
+            "_type": "span",
+            "_key": "s33",
+            "marks": ["code"],
+            "text": "rejected"
+          },
+          { "_type": "span", "_key": "s34", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s36", "marks": ["l35"], "text": "[4]" },
+          { "_type": "span", "_key": "s37", "marks": [], "text": ". The " },
+          {
+            "_type": "span",
+            "_key": "s38",
+            "marks": ["code"],
+            "text": "rejected"
+          },
+          {
+            "_type": "span",
+            "_key": "s39",
+            "marks": [],
+            "text": " state covers sources that cannot be lipsynced and cases with not enough credits "
+          },
+          { "_type": "span", "_key": "s3b", "marks": ["l3a"], "text": "[4]" },
+          { "_type": "span", "_key": "s3c", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3m",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3j",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/api-reference/lipsync/get",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3e",
+            "marks": [],
+            "text": "When the status is "
+          },
+          {
+            "_type": "span",
+            "_key": "s3f",
+            "marks": ["code"],
+            "text": "completed"
+          },
+          { "_type": "span", "_key": "s3g", "marks": [], "text": ", " },
+          {
+            "_type": "span",
+            "_key": "s3h",
+            "marks": ["code"],
+            "text": "outputs.synced_video"
+          },
+          {
+            "_type": "span",
+            "_key": "s3i",
+            "marks": [],
+            "text": " holds a signed link to the MP4. The link is valid for at least one hour. Fetching the job again gives a fresh link "
+          },
+          { "_type": "span", "_key": "s3k", "marks": ["l3j"], "text": "[4]" },
+          { "_type": "span", "_key": "s3l", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3r",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3o",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/eleven-api/guides/cookbooks/lipsync",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3n",
+            "marks": [],
+            "text": "ElevenLabs says processing \"typically takes several times the video's duration,\" and suggests checking every 10 to 30 seconds "
+          },
+          { "_type": "span", "_key": "s3p", "marks": ["l3o"], "text": "[6]" },
+          { "_type": "span", "_key": "s3q", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3t",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3s",
+            "marks": [],
+            "text": "When do the files disappear?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b40",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3x",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/changelog",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3u",
+            "marks": [],
+            "text": "A finished job can be fetched until "
+          },
+          {
+            "_type": "span",
+            "_key": "s3v",
+            "marks": ["code"],
+            "text": "expires_at"
+          },
+          {
+            "_type": "span",
+            "_key": "s3w",
+            "marks": [],
+            "text": ". By default, that is 48 hours after the job finishes. After that, requests return a 404 "
+          },
+          { "_type": "span", "_key": "s3y", "marks": ["l3x"], "text": "[1]" },
+          { "_type": "span", "_key": "s3z", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b42",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s41",
+            "marks": [],
+            "text": "What else do developers need?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4b",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l48",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/changelog",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s43",
+            "marks": [],
+            "text": "API keys need the new "
+          },
+          {
+            "_type": "span",
+            "_key": "s44",
+            "marks": ["code"],
+            "text": "lipsync_read"
+          },
+          { "_type": "span", "_key": "s45", "marks": [], "text": " and " },
+          {
+            "_type": "span",
+            "_key": "s46",
+            "marks": ["code"],
+            "text": "lipsync_write"
+          },
+          {
+            "_type": "span",
+            "_key": "s47",
+            "marks": [],
+            "text": " permissions "
+          },
+          { "_type": "span", "_key": "s49", "marks": ["l48"], "text": "[1]" },
+          { "_type": "span", "_key": "s4a", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4g",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4d",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/changelog",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4c",
+            "marks": [],
+            "text": "SDK support: Python and JavaScript SDKs v2.85.0; Go, Java, C#, Ruby, PHP and Rust SDKs v1.5.0; CLI v1.20.0. The Go SDK cannot upload local files to Lipsync yet "
+          },
+          { "_type": "span", "_key": "s4e", "marks": ["l4d"], "text": "[1]" },
+          { "_type": "span", "_key": "s4f", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4n",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4k",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/api-reference/lipsync/create",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4h",
+            "marks": [],
+            "text": "An optional "
+          },
+          {
+            "_type": "span",
+            "_key": "s4i",
+            "marks": ["code"],
+            "text": "reference"
+          },
+          {
+            "_type": "span",
+            "_key": "s4j",
+            "marks": [],
+            "text": " field takes up to 500 characters. ElevenLabs stores it and sends it back, and it does not change the result "
+          },
+          { "_type": "span", "_key": "s4l", "marks": ["l4k"], "text": "[3]" },
+          { "_type": "span", "_key": "s4m", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4p",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4o",
+            "marks": [],
+            "text": "What can't it do?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4u",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4r",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/overview/capabilities/lipsync",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4q",
+            "marks": [],
+            "text": "The ElevenLabs capability page lists these limits "
+          },
+          { "_type": "span", "_key": "s4s", "marks": ["l4r"], "text": "[2]" },
+          { "_type": "span", "_key": "s4t", "marks": [], "text": ":" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4w",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4v",
+            "marks": [],
+            "text": "Pre-recorded video only. Realtime lip sync is not available."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4y",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4x",
+            "marks": [],
+            "text": "Existing footage only. The model does not make video from an image, animate avatars or create new footage."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b50",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4z",
+            "marks": [],
+            "text": "No way to choose one speaker in a scene with several people."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b52",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s51",
+            "marks": [],
+            "text": "What the official sources don't say"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b54",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s53",
+            "marks": [],
+            "text": "The rate for output above 1080p but below 4K, such as 1440p. The changelog says only that output above 1080p costs more; the guide and the API pricing page give a rate only for 4K."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b56",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s55",
+            "marks": [],
+            "text": "Which languages work best, or whether language matters at all."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b58",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s57",
+            "marks": [],
+            "text": "Which video and audio file formats are accepted. The capability page does not list them."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5a",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s59",
+            "marks": [],
+            "text": "Any quality scores or tests for how well the lips match."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5c",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5b",
+            "marks": [],
+            "text": "Whether the output is marked as AI-edited, and what consent ElevenLabs asks for when changing a real person's face. DECHIVE did not find this in the pages it checked."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      }
+    ],
+    "changes": [
+      {
+        "_type": "block",
+        "_key": "b5e",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s5d", "marks": [], "text": "Before" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5m",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5g",
+            "_type": "link",
+            "href": "https://elevenlabs.io/blog/eleven-lipsync",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l5j",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/changelog",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5f",
+            "marks": [],
+            "text": "When a video was dubbed, the new voice said new words, but the speaker's mouth still moved for the old ones. On December 17, 2026, ElevenLabs introduced Eleven Lipsync as \"our first lip sync model\" "
+          },
+          { "_type": "span", "_key": "s5h", "marks": ["l5g"], "text": "[7]" },
+          {
+            "_type": "span",
+            "_key": "s5i",
+            "marks": [],
+            "text": ". Inside ElevenLabs, the changelog now lists lipsync as an option for paid video dubs "
+          },
+          { "_type": "span", "_key": "s5k", "marks": ["l5j"], "text": "[1]" },
+          { "_type": "span", "_key": "s5l", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5o",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s5n", "marks": [], "text": "Now" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5t",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5q",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/changelog",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5p",
+            "marks": [],
+            "text": "Developers can send a recorded video, with or without new audio, to one ElevenLabs endpoint and get back an MP4 with matching mouth movements. Videos can be up to 60 minutes at 1080p or below, or 15 minutes up to 4K "
+          },
+          { "_type": "span", "_key": "s5r", "marks": ["l5q"], "text": "[1]" },
+          { "_type": "span", "_key": "s5s", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5v",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5u",
+            "marks": [],
+            "text": "What it means — DECHIVE's read"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5x",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5w",
+            "marks": [],
+            "text": "ElevenLabs already offers voices and dubbing. Adding lipsync to the API may let a team run the whole job, from new audio to finished video, with one provider. That is DECHIVE's reading, not an ElevenLabs claim."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5z",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5y",
+            "marks": [],
+            "text": "The 48-hour default expiry means apps should download the output soon after it is ready, not keep links for later."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b61",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s60",
+            "marks": [],
+            "text": "Changing a real person's mouth to say new words is powerful. It is worth having clear consent from the people on screen, even where the docs do not ask for it."
+          }
+        ]
+      }
+    ],
+    "possibilities": [
+      {
+        "_type": "block",
+        "_key": "b63",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s62",
+            "marks": [],
+            "text": "Use these ideas only with video that you own or have permission to edit, and with consent from the people in it."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b65",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s64",
+            "marks": [],
+            "text": "Use case A — Dubbed course videos that look natural"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b67",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s66",
+            "marks": [],
+            "text": "Who it's for: teams that translate training or course videos."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6b",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s68",
+            "marks": [],
+            "text": "How to start: dub one short video, then send the video and the dubbed audio to "
+          },
+          {
+            "_type": "span",
+            "_key": "s69",
+            "marks": ["code"],
+            "text": "POST /v1/lipsync"
+          },
+          {
+            "_type": "span",
+            "_key": "s6a",
+            "marks": [],
+            "text": ". Compare the result with the plain dub."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6d",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6c",
+            "marks": [],
+            "text": "Watch out: keep 1080p videos under 60 minutes and 4K videos under 15 minutes. If several people are in a scene, you cannot pick which one is synced."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6f",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6e",
+            "marks": [],
+            "text": "Use case B — Fixing one line in an ad"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6h",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6g",
+            "marks": [],
+            "text": "Who it's for: marketing teams that change a product name, price or hook after filming."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6j",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6i",
+            "marks": [],
+            "text": "How to start: record the new line, build the full audio track, and send it with the original video."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6l",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6k",
+            "marks": [],
+            "text": "Watch out: the audio must not be more than 1 second longer than the video, or the job fails."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6n",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6m",
+            "marks": [],
+            "text": "Use case C — A batch pipeline for many clips"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6p",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6o",
+            "marks": [],
+            "text": "Who it's for: developers who process video for clients."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6t",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6q",
+            "marks": [],
+            "text": "How to start: create jobs, check each one every 10 to 30 seconds, and save the MP4 as soon as the status is "
+          },
+          {
+            "_type": "span",
+            "_key": "s6r",
+            "marks": ["code"],
+            "text": "completed"
+          },
+          { "_type": "span", "_key": "s6s", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6v",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6u",
+            "marks": [],
+            "text": "Watch out: only 2 jobs run at once by default (5 on Enterprise), and output expires 48 hours after a job finishes by default."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6x",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6w",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b74",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6z",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/changelog",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6y",
+            "marks": [],
+            "text": "ElevenLabs, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s70",
+            "marks": ["l6z"],
+            "text": "Changelog"
+          },
+          {
+            "_type": "span",
+            "_key": "s71",
+            "marks": [],
+            "text": "\" — December 21, 2026 entry: API availability, model ID, length limits, endpoints, 48-hour "
+          },
+          {
+            "_type": "span",
+            "_key": "s72",
+            "marks": ["code"],
+            "text": "expires_at"
+          },
+          {
+            "_type": "span",
+            "_key": "s73",
+            "marks": [],
+            "text": ", permissions, SDK versions, plans, data residency limits, Dubbing notes."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b79",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l76",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/overview/capabilities/lipsync",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s75",
+            "marks": [],
+            "text": "ElevenLabs, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s77",
+            "marks": ["l76"],
+            "text": "Lipsync capability page"
+          },
+          {
+            "_type": "span",
+            "_key": "s78",
+            "marks": [],
+            "text": "\" — what the model does, limits, output format, concurrency, billing basis, what it cannot do."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b7i",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l7b",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/api-reference/lipsync/create",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7a",
+            "marks": [],
+            "text": "ElevenLabs, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s7c",
+            "marks": ["l7b"],
+            "text": "Create lipsync (API reference)"
+          },
+          { "_type": "span", "_key": "s7d", "marks": [], "text": "\" — " },
+          {
+            "_type": "span",
+            "_key": "s7e",
+            "marks": ["code"],
+            "text": "POST /v1/lipsync"
+          },
+          {
+            "_type": "span",
+            "_key": "s7f",
+            "marks": [],
+            "text": " request fields and "
+          },
+          {
+            "_type": "span",
+            "_key": "s7g",
+            "marks": ["code"],
+            "text": "reference"
+          },
+          { "_type": "span", "_key": "s7h", "marks": [], "text": "." }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b7r",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l7k",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/api-reference/lipsync/get",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7j",
+            "marks": [],
+            "text": "ElevenLabs, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s7l",
+            "marks": ["l7k"],
+            "text": "Get lipsync (API reference)"
+          },
+          { "_type": "span", "_key": "s7m", "marks": [], "text": "\" — " },
+          {
+            "_type": "span",
+            "_key": "s7n",
+            "marks": ["code"],
+            "text": "GET /v1/lipsync/{lipsync_id}"
+          },
+          {
+            "_type": "span",
+            "_key": "s7o",
+            "marks": [],
+            "text": ", status values, "
+          },
+          {
+            "_type": "span",
+            "_key": "s7p",
+            "marks": ["code"],
+            "text": "outputs.synced_video"
+          },
+          {
+            "_type": "span",
+            "_key": "s7q",
+            "marks": [],
+            "text": ", link validity."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b7y",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l7t",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/api-reference/lipsync/delete",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7s",
+            "marks": [],
+            "text": "ElevenLabs, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s7u",
+            "marks": ["l7t"],
+            "text": "Delete lipsync (API reference)"
+          },
+          { "_type": "span", "_key": "s7v", "marks": [], "text": "\" — " },
+          {
+            "_type": "span",
+            "_key": "s7w",
+            "marks": ["code"],
+            "text": "DELETE /v1/lipsync/{lipsync_id}"
+          },
+          {
+            "_type": "span",
+            "_key": "s7x",
+            "marks": [],
+            "text": " removes the job and its media."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b85",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l80",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/eleven-api/guides/cookbooks/lipsync",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7z",
+            "marks": [],
+            "text": "ElevenLabs, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s81",
+            "marks": ["l80"],
+            "text": "Lipsync guide"
+          },
+          {
+            "_type": "span",
+            "_key": "s82",
+            "marks": [],
+            "text": "\" — 1.5 times rate for 4K, polling advice, "
+          },
+          { "_type": "span", "_key": "s83", "marks": ["code"], "text": "429" },
+          {
+            "_type": "span",
+            "_key": "s84",
+            "marks": [],
+            "text": " when over the job limit."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b8a",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l87",
+            "_type": "link",
+            "href": "https://elevenlabs.io/blog/eleven-lipsync",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s86",
+            "marks": [],
+            "text": "ElevenLabs, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s88",
+            "marks": ["l87"],
+            "text": "Eleven Lipsync (blog)"
+          },
+          {
+            "_type": "span",
+            "_key": "s89",
+            "marks": [],
+            "text": "\" — published December 17, 2026; calls Eleven Lipsync \"our first lip sync model.\""
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b8f",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l8c",
+            "_type": "link",
+            "href": "https://elevenlabs.io/pricing/api",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8b",
+            "marks": [],
+            "text": "ElevenLabs, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s8d",
+            "marks": ["l8c"],
+            "text": "API pricing"
+          },
+          {
+            "_type": "span",
+            "_key": "s8e",
+            "marks": [],
+            "text": "\" — checked December 24, 2026: $3.30 per minute up to 1080p, $4.95 per minute for 4K; no 1440p rate."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      }
+    ],
+    "officialLink": "https://elevenlabs.io/docs/changelog",
+    "officialLinkLabel": "ElevenLabs — Changelog"
+  },
+  {
     "_id": "ai-update-perplexity-gemini-helium-engineering-office-editing",
     "title": "Perplexity adds Gemini Helium, coding agent and Office editing",
     "summary": "Perplexity's December 22, 2026 changelog adds Gemini Helium and a coding agent, Perplexity for Engineering. Computer files open in Google Workspace and Office.",
