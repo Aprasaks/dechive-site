@@ -1,5 +1,726 @@
 [
   {
+    "_id": "knowledge-what-is-an-ai-safety-case",
+    "title": "What is an AI safety case — and how does it show a model is safe to run?",
+    "summary": "An AI safety case is a document that explains why the evidence supports running a model under specific conditions. Those conditions can include when to stop.",
+    "slug": "what-is-an-ai-safety-case",
+    "publishedAt": "2026-12-24T00:10:21+09:00",
+    "updatedAt": "2026-12-24T00:10:21+09:00",
+    "category": "Safety & Security",
+    "categorySlug": "safety-security",
+    "layer": "topics",
+    "tags": ["risk-evaluation", "red-teaming", "guardrails"],
+    "keywords": [
+      "what is an AI safety case",
+      "AI safety case example",
+      "AI risk assessment",
+      "AI red teaming vs safety case",
+      "OpenAI safety cases",
+      "AI model safety testing"
+    ],
+    "thumbnail": {
+      "_type": "image",
+      "alt": "A brass balance holds a small model bridge on one side and a stack of papers on the other.",
+      "caption": "The papers stand for the evidence needed to support a safety claim. · DECHIVE",
+      "asset": {
+        "_id": "e2c4d1b1ae96a66e9d175a46af3146f0a1ae955b-1672x941",
+        "url": "/media/e2c4d1b1ae96a66e9d175a46af3146f0a1ae955b-1672x941",
+        "metadata": {
+          "dimensions": {
+            "width": 1672,
+            "height": 941,
+            "aspectRatio": 1.7768331562167907
+          }
+        }
+      }
+    },
+    "bodyText": "An AI safety case is a document that uses evidence to argue that a model is safe enough to run for a particular task under stated conditions. The conditions matter. A team may have good reason to let a model run inside a restricted research environment. Would the same evidence justify letting anyone use it? [1]\n\nOn December 22, 2026, OpenAI published part of the answer. It shared a safety case for an unreleased model it called Internal Model 2 (IM2). OpenAI said every research job involving inference, the step where a model produces an output, needed an approved case before it could run. A system called Control Room checked that requirement automatically. [1]\n\nHow does a safety case differ from risk assessment and red teaming?\n\nImagine reviewing a plan to let a large group of AI agents work together. The agents can post ideas on a shared message board. You want to know whether a monitoring system can spot trouble as the agents exchange messages. OpenAI faced that question in its own research. [1]\n\nHere is how the same question looks at different stages of a review.\n\nFinding a failure tells you something can go wrong. To judge a proposed run, you still need to know whether the safeguards in that run address the failure. Look at how narrowly OpenAI drew the line when it resumed its experiments. [1]\n\nHow does evidence support a decision to run?\n\nOpenAI paused further research with large teams of agents using one of its models. During the pause, researchers tested how well monitors could detect concerning behavior across agents using shared message boards. Work resumed on October 20 with a limit of 64 agents running at once. On October 28, OpenAI raised the limit to 2,048 with stricter monitoring. [1]\n\nWhy test the group? Imagine reading a single message in a long discussion. Would you know what the group had agreed to do? A reviewer would want evidence that the monitor could follow the discussion across messages. A test of isolated replies would leave that question open.\n\nFor a closer look at the reasoning, take the separate IM2 training case. One question it raises is containment: could a model escape its sandbox, the restricted space where it runs? In the containment part of its update, OpenAI describes asking teams of agents to try to break out of their sandboxes. [1]\n\nOpenAI describes several ways to interrupt that chain of events. Training can make the model less likely to try. Restrictions on the environment can make an attempt harder to carry out. If those defenses fail, a monitor may still spot the attempt in time to prevent further harm. [5]\n\nEach part needs its own evidence. A monitor might catch an obvious attempt. Would it catch one the model tried to hide? During IM2 training, researchers had to test whether the model could complete security tasks while avoiding detection. The case set out which results would require a pause in training. [1]\n\nWhat if the monitor itself stops working?\n\nA quiet monitor leaves a puzzle. Did nothing happen, or did the monitor stop looking?\n\nThe IM2 case required model output to stop if the monitoring system could no longer confirm it was working properly. A separate rule covered alerts of the highest severity. Unless an authorized reviewer cleared the run to continue, an unresolved alert had to trigger an automatic pause in output within 30 minutes. [1]\n\nThat rule gives a reviewer something concrete to check. There is also a limit to what an outside reader can check. OpenAI removed links to supporting evidence and sensitive technical details. DECHIVE could not independently verify the underlying test results from the public version. [1]\n\nHow to check an AI safety case\n\nWhat does the claim cover? Find the task and the environment. The IM2 case covers a frontier reinforcement learning training run, a stage of model training. Giving employees access to the model in Codex required a separate safety case. [1]\n\nWhat would count as failure? Look for a specific event. In the IM2 case, model output had to stop if the monitoring system could no longer confirm it was working properly. [1]\n\nDoes the test match the use? If agents share information, look for a test that lets them share information. Check whether the same limits apply. [1]\n\nWhat would change the decision? Find the stop rule. Then ask whether a more capable model might defeat a safeguard that worked for its predecessor. OpenAI flags that uncertainty in its December 22, 2026 update. [1]\n\nA safety case earns trust when you can trace a decision to run back to the evidence and see where that evidence stops applying.\n\nSources checked\n\nOpenAI, \"An update on OpenAI’s approach to safety cases\" — Research approvals, agent limits and pause rules.\n\nOpenAI, \"Internal Model 2 Reinforcement Learning Safety Case\" — The published IM2 case. DECHIVE could not open its text, so IM2 details here come from source 1.\n\nNIST, \"AI RMF Core\" — Likelihood and impact in Map 5.1.\n\nOpenAI, \"Advancing red teaming with people and AI\" — How people and AI explore potential failures.\n\nOpenAI, \"Towards safety cases for frontier AI training\" — Training, containment and monitoring. Activity Question for the team What the reviewer gets --- --- --- Risk assessment What could happen if the monitor misses something? How likely and how serious is the harm? A description of the risks and their likely impact. [[3]](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/) Red teaming Can people or AI agents deliberately produce behavior the monitor misses? Examples of failures found in testing. [[4]](https://openai.com/index/advancing-red-teaming-with-people-and-ai/) Safety case Given what the tests found, how many agents can work together, and under what rules? A reasoned claim about the proposed run, with evidence and limits. [[1]](https://openai.com/index/openai-safety-cases-update/)",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "b4",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2",
+            "_type": "link",
+            "href": "https://openai.com/index/openai-safety-cases-update/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s0",
+            "marks": ["strong"],
+            "text": "An AI safety case is a document that uses evidence to argue that a model is safe enough to run for a particular task under stated conditions."
+          },
+          {
+            "_type": "span",
+            "_key": "s1",
+            "marks": [],
+            "text": " The conditions matter. A team may have good reason to let a model run inside a restricted research environment. Would the same evidence justify letting anyone use it? "
+          },
+          { "_type": "span", "_key": "s3", "marks": ["l2"], "text": "[1]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b8",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6",
+            "_type": "link",
+            "href": "https://openai.com/index/openai-safety-cases-update/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5",
+            "marks": [],
+            "text": "On December 22, 2026, OpenAI published part of the answer. It shared a safety case for an unreleased model it called Internal Model 2 (IM2). OpenAI said every research job involving inference, the step where a model produces an output, needed an approved case before it could run. A system called Control Room checked that requirement automatically. "
+          },
+          { "_type": "span", "_key": "s7", "marks": ["l6"], "text": "[1]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "ba",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s9",
+            "marks": [],
+            "text": "How does a safety case differ from risk assessment and red teaming?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "be",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lc",
+            "_type": "link",
+            "href": "https://openai.com/index/openai-safety-cases-update/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sb",
+            "marks": [],
+            "text": "Imagine reviewing a plan to let a large group of AI agents work together. The agents can post ideas on a shared message board. You want to know whether a monitoring system can spot trouble as the agents exchange messages. OpenAI faced that question in its own research. "
+          },
+          { "_type": "span", "_key": "sd", "marks": ["lc"], "text": "[1]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bg",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sf",
+            "marks": [],
+            "text": "Here is how the same question looks at different stages of a review."
+          }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "tm",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "rh",
+            "cells": [
+              "Activity",
+              "Question for the team",
+              "What the reviewer gets"
+            ]
+          },
+          { "_type": "tableRow", "_key": "ri", "cells": ["---", "---", "---"] },
+          {
+            "_type": "tableRow",
+            "_key": "rj",
+            "cells": [
+              "Risk assessment",
+              "What could happen if the monitor misses something? How likely and how serious is the harm?",
+              "A description of the risks and their likely impact. [[3]](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rk",
+            "cells": [
+              "Red teaming",
+              "Can people or AI agents deliberately produce behavior the monitor misses?",
+              "Examples of failures found in testing. [[4]](https://openai.com/index/advancing-red-teaming-with-people-and-ai/)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rl",
+            "cells": [
+              "Safety case",
+              "Given what the tests found, how many agents can work together, and under what rules?",
+              "A reasoned claim about the proposed run, with evidence and limits. [[1]](https://openai.com/index/openai-safety-cases-update/)"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bq",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lo",
+            "_type": "link",
+            "href": "https://openai.com/index/openai-safety-cases-update/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sn",
+            "marks": [],
+            "text": "Finding a failure tells you something can go wrong. To judge a proposed run, you still need to know whether the safeguards in that run address the failure. Look at how narrowly OpenAI drew the line when it resumed its experiments. "
+          },
+          { "_type": "span", "_key": "sp", "marks": ["lo"], "text": "[1]" }
+        ]
+      },
+      {
+        "_type": "bodyImage",
+        "_key": "ir",
+        "alt": "OpenAI tested monitoring across agents sharing a message board. On October 20, work resumed with up to 64 concurrent agents. On October 28, the limit rose to 2,048 under stricter monitoring.",
+        "caption": "OpenAI changed the monitoring rules when it raised the limit on agents working together. · DECHIVE",
+        "asset": {
+          "_id": "765859594c6103934dbdb30943e8f270e5f35bbd-1672x941",
+          "url": "/media/765859594c6103934dbdb30943e8f270e5f35bbd-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
+        "_type": "block",
+        "_key": "bt",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "ss",
+            "marks": [],
+            "text": "How does evidence support a decision to run?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bx",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lv",
+            "_type": "link",
+            "href": "https://openai.com/index/openai-safety-cases-update/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "su",
+            "marks": [],
+            "text": "OpenAI paused further research with large teams of agents using one of its models. During the pause, researchers tested how well monitors could detect concerning behavior across agents using shared message boards. Work resumed on October 20 with a limit of 64 agents running at once. On October 28, OpenAI raised the limit to 2,048 with stricter monitoring. "
+          },
+          { "_type": "span", "_key": "sw", "marks": ["lv"], "text": "[1]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bz",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sy",
+            "marks": [],
+            "text": "Why test the group? Imagine reading a single message in a long discussion. Would you know what the group had agreed to do? A reviewer would want evidence that the monitor could follow the discussion across messages. A test of isolated replies would leave that question open."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b13",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l11",
+            "_type": "link",
+            "href": "https://openai.com/index/openai-safety-cases-update/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s10",
+            "marks": [],
+            "text": "For a closer look at the reasoning, take the separate IM2 training case. One question it raises is containment: could a model escape its sandbox, the restricted space where it runs? In the containment part of its update, OpenAI describes asking teams of agents to try to break out of their sandboxes. "
+          },
+          { "_type": "span", "_key": "s12", "marks": ["l11"], "text": "[1]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b17",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l15",
+            "_type": "link",
+            "href": "https://openai.com/index/towards-safety-cases-for-frontier-ai-training/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s14",
+            "marks": [],
+            "text": "OpenAI describes several ways to interrupt that chain of events. Training can make the model less likely to try. Restrictions on the environment can make an attempt harder to carry out. If those defenses fail, a monitor may still spot the attempt in time to prevent further harm. "
+          },
+          { "_type": "span", "_key": "s16", "marks": ["l15"], "text": "[5]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1b",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l19",
+            "_type": "link",
+            "href": "https://openai.com/index/openai-safety-cases-update/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s18",
+            "marks": [],
+            "text": "Each part needs its own evidence. A monitor might catch an obvious attempt. Would it catch one the model tried to hide? During IM2 training, researchers had to test whether the model could complete security tasks while avoiding detection. The case set out which results would require a pause in training. "
+          },
+          { "_type": "span", "_key": "s1a", "marks": ["l19"], "text": "[1]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1d",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1c",
+            "marks": [],
+            "text": "What if the monitor itself stops working?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1f",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1e",
+            "marks": [],
+            "text": "A quiet monitor leaves a puzzle. Did nothing happen, or did the monitor stop looking?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1j",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1h",
+            "_type": "link",
+            "href": "https://openai.com/index/openai-safety-cases-update/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1g",
+            "marks": [],
+            "text": "The IM2 case required model output to stop if the monitoring system could no longer confirm it was working properly. A separate rule covered alerts of the highest severity. Unless an authorized reviewer cleared the run to continue, an unresolved alert had to trigger an automatic pause in output within 30 minutes. "
+          },
+          { "_type": "span", "_key": "s1i", "marks": ["l1h"], "text": "[1]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1n",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1l",
+            "_type": "link",
+            "href": "https://openai.com/index/openai-safety-cases-update/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1k",
+            "marks": [],
+            "text": "That rule gives a reviewer something concrete to check. There is also a limit to what an outside reader can check. OpenAI removed links to supporting evidence and sensitive technical details. DECHIVE could not independently verify the underlying test results from the public version. "
+          },
+          { "_type": "span", "_key": "s1m", "marks": ["l1l"], "text": "[1]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1p",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1o",
+            "marks": [],
+            "text": "How to check an AI safety case"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1u",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1s",
+            "_type": "link",
+            "href": "https://openai.com/index/openai-safety-cases-update/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1q",
+            "marks": ["strong"],
+            "text": "What does the claim cover?"
+          },
+          {
+            "_type": "span",
+            "_key": "s1r",
+            "marks": [],
+            "text": " Find the task and the environment. The IM2 case covers a frontier reinforcement learning training run, a stage of model training. Giving employees access to the model in Codex required a separate safety case. "
+          },
+          { "_type": "span", "_key": "s1t", "marks": ["l1s"], "text": "[1]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1z",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1x",
+            "_type": "link",
+            "href": "https://openai.com/index/openai-safety-cases-update/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1v",
+            "marks": ["strong"],
+            "text": "What would count as failure?"
+          },
+          {
+            "_type": "span",
+            "_key": "s1w",
+            "marks": [],
+            "text": " Look for a specific event. In the IM2 case, model output had to stop if the monitoring system could no longer confirm it was working properly. "
+          },
+          { "_type": "span", "_key": "s1y", "marks": ["l1x"], "text": "[1]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b24",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l22",
+            "_type": "link",
+            "href": "https://openai.com/index/openai-safety-cases-update/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s20",
+            "marks": ["strong"],
+            "text": "Does the test match the use?"
+          },
+          {
+            "_type": "span",
+            "_key": "s21",
+            "marks": [],
+            "text": " If agents share information, look for a test that lets them share information. Check whether the same limits apply. "
+          },
+          { "_type": "span", "_key": "s23", "marks": ["l22"], "text": "[1]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b29",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l27",
+            "_type": "link",
+            "href": "https://openai.com/index/openai-safety-cases-update/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s25",
+            "marks": ["strong"],
+            "text": "What would change the decision?"
+          },
+          {
+            "_type": "span",
+            "_key": "s26",
+            "marks": [],
+            "text": " Find the stop rule. Then ask whether a more capable model might defeat a safeguard that worked for its predecessor. OpenAI flags that uncertainty in its December 22, 2026 update. "
+          },
+          { "_type": "span", "_key": "s28", "marks": ["l27"], "text": "[1]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2b",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2a",
+            "marks": ["strong"],
+            "text": "A safety case earns trust when you can trace a decision to run back to the evidence and see where that evidence stops applying."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2d",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2c",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2i",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2f",
+            "_type": "link",
+            "href": "https://openai.com/index/openai-safety-cases-update/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s2e", "marks": [], "text": "OpenAI, \"" },
+          {
+            "_type": "span",
+            "_key": "s2g",
+            "marks": ["l2f"],
+            "text": "An update on OpenAI’s approach to safety cases"
+          },
+          {
+            "_type": "span",
+            "_key": "s2h",
+            "marks": [],
+            "text": "\" — Research approvals, agent limits and pause rules."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2n",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2k",
+            "_type": "link",
+            "href": "https://cdn.openai.com/pdf/b3c67671-2ae4-4106-bb8d-2ede5fc5b389/im2-reinforcement-learning-safety-case.pdf",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s2j", "marks": [], "text": "OpenAI, \"" },
+          {
+            "_type": "span",
+            "_key": "s2l",
+            "marks": ["l2k"],
+            "text": "Internal Model 2 Reinforcement Learning Safety Case"
+          },
+          {
+            "_type": "span",
+            "_key": "s2m",
+            "marks": [],
+            "text": "\" — The published IM2 case. DECHIVE could not open its text, so IM2 details here come from source 1."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2s",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2p",
+            "_type": "link",
+            "href": "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s2o", "marks": [], "text": "NIST, \"" },
+          {
+            "_type": "span",
+            "_key": "s2q",
+            "marks": ["l2p"],
+            "text": "AI RMF Core"
+          },
+          {
+            "_type": "span",
+            "_key": "s2r",
+            "marks": [],
+            "text": "\" — Likelihood and impact in Map 5.1."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2x",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2u",
+            "_type": "link",
+            "href": "https://openai.com/index/advancing-red-teaming-with-people-and-ai/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s2t", "marks": [], "text": "OpenAI, \"" },
+          {
+            "_type": "span",
+            "_key": "s2v",
+            "marks": ["l2u"],
+            "text": "Advancing red teaming with people and AI"
+          },
+          {
+            "_type": "span",
+            "_key": "s2w",
+            "marks": [],
+            "text": "\" — How people and AI explore potential failures."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b32",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2z",
+            "_type": "link",
+            "href": "https://openai.com/index/towards-safety-cases-for-frontier-ai-training/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s2y", "marks": [], "text": "OpenAI, \"" },
+          {
+            "_type": "span",
+            "_key": "s30",
+            "marks": ["l2z"],
+            "text": "Towards safety cases for frontier AI training"
+          },
+          {
+            "_type": "span",
+            "_key": "s31",
+            "marks": [],
+            "text": "\" — Training, containment and monitoring."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      }
+    ]
+  },
+  {
     "_id": "knowledge-what-is-a-batch-api",
     "title": "What is a batch API — and why is it cheaper than normal AI requests?",
     "summary": "A batch API lets you submit AI requests together for a lower price when the answers can wait. The key is knowing who needs each result and when.",
