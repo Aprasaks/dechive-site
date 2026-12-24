@@ -2038,6 +2038,1312 @@
     "officialLinkLabel": "Anthropic — Claude Platform release notes"
   },
   {
+    "_id": "ai-update-claude-code-experimental-advisor-turns-off-january",
+    "title": "Claude Code advisor turns off January 5 for most accounts",
+    "summary": "Anthropic will turn off the experimental Claude Code advisor on January 5, 2027 UTC for most accounts. Some AWS and Google Cloud setups follow on January 20.",
+    "slug": "claude-code-experimental-advisor-turns-off-january",
+    "publishedAt": "2026-12-24T03:00:00.000Z",
+    "updatedAt": "2026-12-24T00:06:14+09:00",
+    "thumbnail": {
+      "_type": "image",
+      "alt": "Screenshot of the Claude release notes entry dated Dec 21, 2026, titled 'The experimental advisor in Claude Code turns off in January', tagged Deprecated and Claude Code",
+      "caption": "Source: Anthropic official Claude release notes (screenshot)",
+      "asset": {
+        "_id": "8872f6420e03e1ebff9173264865d9ed13795d89-1672x941",
+        "url": "/media/8872f6420e03e1ebff9173264865d9ed13795d89-1672x941",
+        "metadata": {
+          "dimensions": {
+            "width": 1672,
+            "height": 941,
+            "aspectRatio": 1.7768331562167907
+          }
+        }
+      }
+    },
+    "bodyText": "Dates and scope\n\nAnnounced: December 21, 2026 (Claude release notes [1])\n\nRecorded by DECHIVE: December 24, 2026, 12:00 KST\n\nAvailability: the change applies to Claude Code. The release note tags it for Individual, Team, Enterprise and API accounts [1]. The turn-off dates differ by account type and provider [2]\n\nWhat was announced\n\nOn December 21, 2026, Anthropic said that the experimental advisor in Claude Code turns off in January [1].\n\nThe advisor is a Claude Code tool that lets Claude ask a second, usually stronger model for guidance during a task. Claude decides when to ask. Typical moments are before choosing an approach, when an error keeps coming back, and before saying a task is done [2].\n\nThe release note says the change covers the Claude Code CLI, Claude Desktop and VS Code [1]. Anthropic's reason: models have become much more capable, so most tasks no longer need input from a second model [1].\n\nThe Claude Code advisor page now marks the advisor as deprecated [2].\n\nWhen does the advisor turn off?\n\nThe Claude Code documentation lists these dates [2]:\n\nOn Claude Platform on AWS and Claude Models on Google Cloud, the January 20 date is tied to Claude Code v2.1.353 or later. To stop using the advisor on an earlier version, the documentation says to turn it off yourself [2].\n\nThe advisor is not available on Amazon Bedrock, Google Cloud's Agent Platform or Microsoft Foundry [2].\n\nCan you keep using it?\n\nYes, for now. The release note says you can turn the advisor back on with an environment variable \"for now\" [1].\n\nThe documentation names the variable [2]:\n\nSet CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR to 1.\n\nRestart Claude Code.\n\nThe variable needs Claude Code v2.1.353 or later.\n\nIf you turn the advisor back on, advisor calls still cost something. They count toward your plan's usage limits or are billed, depending on your plan and the advisor model [1]. With API billing, advisor tokens are billed at the advisor model's rates [2].\n\nWhat should you use instead?\n\nAnthropic gives two answers in two places:\n\nThe documentation also says Claude Code \"has been optimized to run without Advisor\" [2].\n\nTo stop using the advisor now, run /advisor off. To block the tool fully, set CLAUDE_CODE_DISABLE_ADVISOR_TOOL=1 [2].\n\nWhat the official sources don't say\n\nA date when the environment variable stops working. The release note only says \"for now\".\n\nA date when the advisor is removed from Claude Code completely.\n\nWhether the advisor tool in the Claude API (Messages API) changes too. The sources DECHIVE checked talk about Claude Code only.\n\nWhat happens to a saved advisorModel setting after January 5, beyond the advisor turning off.\n\nWhether the change reaches every user at the same moment on the turn-off date. Before\n\nIn Claude Code, you could pair a main model with a stronger advisor model. Claude asked the advisor at key moments, and you set it with /advisor, the advisorModel setting or the --advisor flag [2].\n\nNow\n\nThe advisor is deprecated. It turns off on January 5, 2027 UTC for most accounts and on January 20, 2027 UTC for some AWS and Google Cloud setups. You can turn it back on for now with CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR=1 [2].\n\nWhat it means — DECHIVE's read\n\nAnthropic seems to be moving Claude Code from \"two models talk during a task\" to \"one strong model, plus subagents when you ask\". The stated reason is that newer models need a second opinion less often.\n\nThe words \"for now\" matter. DECHIVE would not build a long-term workflow on the environment variable. It looks like a bridge, not a promise.\n\nThe two suggested replacements are not the same. A subagent runs a whole delegated subtask. /model changes the main model for every request. Which one fits depends on how you used the advisor. Use case A — A developer who set an advisor in settings\n\nWho it's for: people with advisorModel in their Claude Code settings or --advisor in a launch script.\n\nHow to start: before January 5, 2027, try a session with /advisor off. Compare the result with your usual sessions.\n\nWatch out: if your scripts pass --advisor, check what they do after the turn-off date.\n\nUse case B — A team that needs more time\n\nWho it's for: teams whose review steps depend on advisor calls.\n\nHow to start: update Claude Code to v2.1.353 or later. Set CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR=1 and restart.\n\nWatch out: the release note says this works \"for now\". Plan a move to subagents or a single model anyway.\n\nUse case C — Someone who still wants a second opinion\n\nWho it's for: developers who liked a stronger model checking big decisions.\n\nHow to start: ask Claude to use a subagent set to a stronger model for the check, as the release note suggests.\n\nWatch out: a subagent runs the whole delegated subtask on its model, not only a short check [2]. Check /usage after a few runs to see what it costs you.\n\nSources checked\n\nAnthropic, \"The experimental advisor in Claude Code turns off in January\" (Claude release notes, December 21, 2026) — announcement, January 5, 2027 date, surfaces, reason, \"for now\" environment variable, billing, subagent suggestion, account tags.\n\nAnthropic, \"Escalate hard decisions with the advisor tool\" (Claude Code docs) — what the advisor is, turn-off dates by account and provider, CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR, v2.1.353, /model suggestion, /advisor off, CLAUDE_CODE_DISABLE_ADVISOR_TOOL, providers where it was never available.",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "b1",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s0",
+            "marks": [],
+            "text": "Dates and scope"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3",
+            "_type": "link",
+            "href": "https://claude.com/changelog/claude-code-advisor-turns-off-by-default",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2",
+            "marks": [],
+            "text": "Announced: December 21, 2026 (Claude release notes "
+          },
+          { "_type": "span", "_key": "s4", "marks": ["l3"], "text": "[1]" },
+          { "_type": "span", "_key": "s5", "marks": [], "text": ")" }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b8",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7",
+            "marks": [],
+            "text": "Recorded by DECHIVE: December 24, 2026, 12:00 KST"
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bf",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "la",
+            "_type": "link",
+            "href": "https://claude.com/changelog/claude-code-advisor-turns-off-by-default",
+            "openInNewTab": true
+          },
+          {
+            "_key": "ld",
+            "_type": "link",
+            "href": "https://code.claude.com/docs/en/advisor",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s9",
+            "marks": [],
+            "text": "Availability: the change applies to Claude Code. The release note tags it for Individual, Team, Enterprise and API accounts "
+          },
+          { "_type": "span", "_key": "sb", "marks": ["la"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "sc",
+            "marks": [],
+            "text": ". The turn-off dates differ by account type and provider "
+          },
+          { "_type": "span", "_key": "se", "marks": ["ld"], "text": "[2]" }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bh",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sg",
+            "marks": [],
+            "text": "What was announced"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bm",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lj",
+            "_type": "link",
+            "href": "https://claude.com/changelog/claude-code-advisor-turns-off-by-default",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "si",
+            "marks": [],
+            "text": "On December 21, 2026, Anthropic said that the experimental advisor in Claude Code turns off in January "
+          },
+          { "_type": "span", "_key": "sk", "marks": ["lj"], "text": "[1]" },
+          { "_type": "span", "_key": "sl", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "br",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lo",
+            "_type": "link",
+            "href": "https://code.claude.com/docs/en/advisor",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sn",
+            "marks": [],
+            "text": "The advisor is a Claude Code tool that lets Claude ask a second, usually stronger model for guidance during a task. Claude decides when to ask. Typical moments are before choosing an approach, when an error keeps coming back, and before saying a task is done "
+          },
+          { "_type": "span", "_key": "sp", "marks": ["lo"], "text": "[2]" },
+          { "_type": "span", "_key": "sq", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bz",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lt",
+            "_type": "link",
+            "href": "https://claude.com/changelog/claude-code-advisor-turns-off-by-default",
+            "openInNewTab": true
+          },
+          {
+            "_key": "lw",
+            "_type": "link",
+            "href": "https://claude.com/changelog/claude-code-advisor-turns-off-by-default",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "ss",
+            "marks": [],
+            "text": "The release note says the change covers the Claude Code CLI, Claude Desktop and VS Code "
+          },
+          { "_type": "span", "_key": "su", "marks": ["lt"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "sv",
+            "marks": [],
+            "text": ". Anthropic's reason: models have become much more capable, so most tasks no longer need input from a second model "
+          },
+          { "_type": "span", "_key": "sx", "marks": ["lw"], "text": "[1]" },
+          { "_type": "span", "_key": "sy", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b14",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l11",
+            "_type": "link",
+            "href": "https://code.claude.com/docs/en/advisor",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s10",
+            "marks": [],
+            "text": "The Claude Code advisor page now marks the advisor as deprecated "
+          },
+          { "_type": "span", "_key": "s12", "marks": ["l11"], "text": "[2]" },
+          { "_type": "span", "_key": "s13", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b16",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s15",
+            "marks": [],
+            "text": "When does the advisor turn off?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1b",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l18",
+            "_type": "link",
+            "href": "https://code.claude.com/docs/en/advisor",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s17",
+            "marks": [],
+            "text": "The Claude Code documentation lists these dates "
+          },
+          { "_type": "span", "_key": "s19", "marks": ["l18"], "text": "[2]" },
+          { "_type": "span", "_key": "s1a", "marks": [], "text": ":" }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t1h",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r1c",
+            "cells": ["Account or provider", "Turn-off date", "Note"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1d",
+            "cells": [
+              "Claude subscriptions and Anthropic Console accounts",
+              "January 5, 2027 UTC",
+              "—"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1e",
+            "cells": [
+              "Enterprise organizations billed through AWS Marketplace",
+              "January 20, 2027 UTC",
+              "—"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1f",
+            "cells": [
+              "Claude Platform on AWS",
+              "January 20, 2027 UTC",
+              "With Claude Code v2.1.353 or later"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1g",
+            "cells": [
+              "Claude Models on Google Cloud (Anthropic managed)",
+              "January 20, 2027 UTC",
+              "With Claude Code v2.1.353 or later"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1m",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1j",
+            "_type": "link",
+            "href": "https://code.claude.com/docs/en/advisor",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1i",
+            "marks": [],
+            "text": "On Claude Platform on AWS and Claude Models on Google Cloud, the January 20 date is tied to Claude Code v2.1.353 or later. To stop using the advisor on an earlier version, the documentation says to turn it off yourself "
+          },
+          { "_type": "span", "_key": "s1k", "marks": ["l1j"], "text": "[2]" },
+          { "_type": "span", "_key": "s1l", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1r",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1o",
+            "_type": "link",
+            "href": "https://code.claude.com/docs/en/advisor",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1n",
+            "marks": [],
+            "text": "The advisor is not available on Amazon Bedrock, Google Cloud's Agent Platform or Microsoft Foundry "
+          },
+          { "_type": "span", "_key": "s1p", "marks": ["l1o"], "text": "[2]" },
+          { "_type": "span", "_key": "s1q", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "relatedImage",
+        "_key": "i1s",
+        "alt": "A chart of three rows and a note box. Claude subscriptions and Anthropic Console accounts: advisor turns off January 5, 2027 UTC. Enterprise organizations billed through AWS Marketplace: January 20, 2027 UTC. Claude Platform on AWS and Claude Models on Google Cloud (Anthropic managed): January 20, 2027 UTC, with Claude Code v2.1.353 or later. To keep it on: set CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR=1 and restart Claude Code.",
+        "caption": "Most accounts lose the Claude Code advisor on January 5, 2027; some AWS and Google Cloud setups follow on January 20 · DECHIVE",
+        "asset": {
+          "_id": "c92a861b3987071afa983c848c49096eb456ebc1-1672x941",
+          "url": "/media/c92a861b3987071afa983c848c49096eb456ebc1-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
+        "_type": "block",
+        "_key": "b1u",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1t",
+            "marks": [],
+            "text": "Can you keep using it?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1z",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1w",
+            "_type": "link",
+            "href": "https://claude.com/changelog/claude-code-advisor-turns-off-by-default",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1v",
+            "marks": [],
+            "text": "Yes, for now. The release note says you can turn the advisor back on with an environment variable \"for now\" "
+          },
+          { "_type": "span", "_key": "s1x", "marks": ["l1w"], "text": "[1]" },
+          { "_type": "span", "_key": "s1y", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b24",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l21",
+            "_type": "link",
+            "href": "https://code.claude.com/docs/en/advisor",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s20",
+            "marks": [],
+            "text": "The documentation names the variable "
+          },
+          { "_type": "span", "_key": "s22", "marks": ["l21"], "text": "[2]" },
+          { "_type": "span", "_key": "s23", "marks": [], "text": ":" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2a",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s25", "marks": [], "text": "Set " },
+          {
+            "_type": "span",
+            "_key": "s26",
+            "marks": ["code"],
+            "text": "CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR"
+          },
+          { "_type": "span", "_key": "s27", "marks": [], "text": " to " },
+          { "_type": "span", "_key": "s28", "marks": ["code"], "text": "1" },
+          { "_type": "span", "_key": "s29", "marks": [], "text": "." }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2c",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2b",
+            "marks": [],
+            "text": "Restart Claude Code."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2e",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2d",
+            "marks": [],
+            "text": "The variable needs Claude Code v2.1.353 or later."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2m",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2g",
+            "_type": "link",
+            "href": "https://claude.com/changelog/claude-code-advisor-turns-off-by-default",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l2j",
+            "_type": "link",
+            "href": "https://code.claude.com/docs/en/advisor",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2f",
+            "marks": [],
+            "text": "If you turn the advisor back on, advisor calls still cost something. They count toward your plan's usage limits or are billed, depending on your plan and the advisor model "
+          },
+          { "_type": "span", "_key": "s2h", "marks": ["l2g"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s2i",
+            "marks": [],
+            "text": ". With API billing, advisor tokens are billed at the advisor model's rates "
+          },
+          { "_type": "span", "_key": "s2k", "marks": ["l2j"], "text": "[2]" },
+          { "_type": "span", "_key": "s2l", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2o",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2n",
+            "marks": [],
+            "text": "What should you use instead?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2q",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2p",
+            "marks": [],
+            "text": "Anthropic gives two answers in two places:"
+          }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t2u",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r2r",
+            "cells": ["Where", "What it suggests"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2s",
+            "cells": [
+              "Release note [[1]](https://claude.com/changelog/claude-code-advisor-turns-off-by-default)",
+              "For a second opinion from a stronger model, ask Claude to use a subagent with that model"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2t",
+            "cells": [
+              "Claude Code documentation [[2]](https://code.claude.com/docs/en/advisor)",
+              "Choose a single strong model with `/model`"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2z",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2w",
+            "_type": "link",
+            "href": "https://code.claude.com/docs/en/advisor",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2v",
+            "marks": [],
+            "text": "The documentation also says Claude Code \"has been optimized to run without Advisor\" "
+          },
+          { "_type": "span", "_key": "s2x", "marks": ["l2w"], "text": "[2]" },
+          { "_type": "span", "_key": "s2y", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b38",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l35",
+            "_type": "link",
+            "href": "https://code.claude.com/docs/en/advisor",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s30",
+            "marks": [],
+            "text": "To stop using the advisor now, run "
+          },
+          {
+            "_type": "span",
+            "_key": "s31",
+            "marks": ["code"],
+            "text": "/advisor off"
+          },
+          {
+            "_type": "span",
+            "_key": "s32",
+            "marks": [],
+            "text": ". To block the tool fully, set "
+          },
+          {
+            "_type": "span",
+            "_key": "s33",
+            "marks": ["code"],
+            "text": "CLAUDE_CODE_DISABLE_ADVISOR_TOOL=1"
+          },
+          { "_type": "span", "_key": "s34", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s36", "marks": ["l35"], "text": "[2]" },
+          { "_type": "span", "_key": "s37", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3a",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s39",
+            "marks": [],
+            "text": "What the official sources don't say"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3c",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3b",
+            "marks": [],
+            "text": "A date when the environment variable stops working. The release note only says \"for now\"."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3e",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3d",
+            "marks": [],
+            "text": "A date when the advisor is removed from Claude Code completely."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3g",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3f",
+            "marks": [],
+            "text": "Whether the advisor tool in the Claude API (Messages API) changes too. The sources DECHIVE checked talk about Claude Code only."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3k",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3h",
+            "marks": [],
+            "text": "What happens to a saved "
+          },
+          {
+            "_type": "span",
+            "_key": "s3i",
+            "marks": ["code"],
+            "text": "advisorModel"
+          },
+          {
+            "_type": "span",
+            "_key": "s3j",
+            "marks": [],
+            "text": " setting after January 5, beyond the advisor turning off."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3m",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3l",
+            "marks": [],
+            "text": "Whether the change reaches every user at the same moment on the turn-off date."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      }
+    ],
+    "changes": [
+      {
+        "_type": "block",
+        "_key": "b3o",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s3n", "marks": [], "text": "Before" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3z",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3w",
+            "_type": "link",
+            "href": "https://code.claude.com/docs/en/advisor",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3p",
+            "marks": [],
+            "text": "In Claude Code, you could pair a main model with a stronger advisor model. Claude asked the advisor at key moments, and you set it with "
+          },
+          {
+            "_type": "span",
+            "_key": "s3q",
+            "marks": ["code"],
+            "text": "/advisor"
+          },
+          { "_type": "span", "_key": "s3r", "marks": [], "text": ", the " },
+          {
+            "_type": "span",
+            "_key": "s3s",
+            "marks": ["code"],
+            "text": "advisorModel"
+          },
+          {
+            "_type": "span",
+            "_key": "s3t",
+            "marks": [],
+            "text": " setting or the "
+          },
+          {
+            "_type": "span",
+            "_key": "s3u",
+            "marks": ["code"],
+            "text": "--advisor"
+          },
+          { "_type": "span", "_key": "s3v", "marks": [], "text": " flag " },
+          { "_type": "span", "_key": "s3x", "marks": ["l3w"], "text": "[2]" },
+          { "_type": "span", "_key": "s3y", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b41",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s40", "marks": [], "text": "Now" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b48",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l45",
+            "_type": "link",
+            "href": "https://code.claude.com/docs/en/advisor",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s42",
+            "marks": [],
+            "text": "The advisor is deprecated. It turns off on January 5, 2027 UTC for most accounts and on January 20, 2027 UTC for some AWS and Google Cloud setups. You can turn it back on for now with "
+          },
+          {
+            "_type": "span",
+            "_key": "s43",
+            "marks": ["code"],
+            "text": "CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR=1"
+          },
+          { "_type": "span", "_key": "s44", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s46", "marks": ["l45"], "text": "[2]" },
+          { "_type": "span", "_key": "s47", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4a",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s49",
+            "marks": [],
+            "text": "What it means — DECHIVE's read"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4c",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4b",
+            "marks": [],
+            "text": "Anthropic seems to be moving Claude Code from \"two models talk during a task\" to \"one strong model, plus subagents when you ask\". The stated reason is that newer models need a second opinion less often."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4e",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4d",
+            "marks": [],
+            "text": "The words \"for now\" matter. DECHIVE would not build a long-term workflow on the environment variable. It looks like a bridge, not a promise."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4i",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4f",
+            "marks": [],
+            "text": "The two suggested replacements are not the same. A subagent runs a whole delegated subtask. "
+          },
+          {
+            "_type": "span",
+            "_key": "s4g",
+            "marks": ["code"],
+            "text": "/model"
+          },
+          {
+            "_type": "span",
+            "_key": "s4h",
+            "marks": [],
+            "text": " changes the main model for every request. Which one fits depends on how you used the advisor."
+          }
+        ]
+      }
+    ],
+    "possibilities": [
+      {
+        "_type": "block",
+        "_key": "b4k",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4j",
+            "marks": [],
+            "text": "Use case A — A developer who set an advisor in settings"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4q",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4l",
+            "marks": [],
+            "text": "Who it's for: people with "
+          },
+          {
+            "_type": "span",
+            "_key": "s4m",
+            "marks": ["code"],
+            "text": "advisorModel"
+          },
+          {
+            "_type": "span",
+            "_key": "s4n",
+            "marks": [],
+            "text": " in their Claude Code settings or "
+          },
+          {
+            "_type": "span",
+            "_key": "s4o",
+            "marks": ["code"],
+            "text": "--advisor"
+          },
+          {
+            "_type": "span",
+            "_key": "s4p",
+            "marks": [],
+            "text": " in a launch script."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4u",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4r",
+            "marks": [],
+            "text": "How to start: before January 5, 2027, try a session with "
+          },
+          {
+            "_type": "span",
+            "_key": "s4s",
+            "marks": ["code"],
+            "text": "/advisor off"
+          },
+          {
+            "_type": "span",
+            "_key": "s4t",
+            "marks": [],
+            "text": ". Compare the result with your usual sessions."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4y",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4v",
+            "marks": [],
+            "text": "Watch out: if your scripts pass "
+          },
+          {
+            "_type": "span",
+            "_key": "s4w",
+            "marks": ["code"],
+            "text": "--advisor"
+          },
+          {
+            "_type": "span",
+            "_key": "s4x",
+            "marks": [],
+            "text": ", check what they do after the turn-off date."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b50",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4z",
+            "marks": [],
+            "text": "Use case B — A team that needs more time"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b52",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s51",
+            "marks": [],
+            "text": "Who it's for: teams whose review steps depend on advisor calls."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b56",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s53",
+            "marks": [],
+            "text": "How to start: update Claude Code to v2.1.353 or later. Set "
+          },
+          {
+            "_type": "span",
+            "_key": "s54",
+            "marks": ["code"],
+            "text": "CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR=1"
+          },
+          {
+            "_type": "span",
+            "_key": "s55",
+            "marks": [],
+            "text": " and restart."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b58",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s57",
+            "marks": [],
+            "text": "Watch out: the release note says this works \"for now\". Plan a move to subagents or a single model anyway."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5a",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s59",
+            "marks": [],
+            "text": "Use case C — Someone who still wants a second opinion"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5c",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5b",
+            "marks": [],
+            "text": "Who it's for: developers who liked a stronger model checking big decisions."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5e",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5d",
+            "marks": [],
+            "text": "How to start: ask Claude to use a subagent set to a stronger model for the check, as the release note suggests."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5l",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5g",
+            "_type": "link",
+            "href": "https://code.claude.com/docs/en/advisor",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5f",
+            "marks": [],
+            "text": "Watch out: a subagent runs the whole delegated subtask on its model, not only a short check "
+          },
+          { "_type": "span", "_key": "s5h", "marks": ["l5g"], "text": "[2]" },
+          { "_type": "span", "_key": "s5i", "marks": [], "text": ". Check " },
+          {
+            "_type": "span",
+            "_key": "s5j",
+            "marks": ["code"],
+            "text": "/usage"
+          },
+          {
+            "_type": "span",
+            "_key": "s5k",
+            "marks": [],
+            "text": " after a few runs to see what it costs you."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5n",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5m",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5s",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5p",
+            "_type": "link",
+            "href": "https://claude.com/changelog/claude-code-advisor-turns-off-by-default",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5o",
+            "marks": [],
+            "text": "Anthropic, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s5q",
+            "marks": ["l5p"],
+            "text": "The experimental advisor in Claude Code turns off in January"
+          },
+          {
+            "_type": "span",
+            "_key": "s5r",
+            "marks": [],
+            "text": "\" (Claude release notes, December 21, 2026) — announcement, January 5, 2027 date, surfaces, reason, \"for now\" environment variable, billing, subagent suggestion, account tags."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b65",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5u",
+            "_type": "link",
+            "href": "https://code.claude.com/docs/en/advisor",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5t",
+            "marks": [],
+            "text": "Anthropic, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s5v",
+            "marks": ["l5u"],
+            "text": "Escalate hard decisions with the advisor tool"
+          },
+          {
+            "_type": "span",
+            "_key": "s5w",
+            "marks": [],
+            "text": "\" (Claude Code docs) — what the advisor is, turn-off dates by account and provider, "
+          },
+          {
+            "_type": "span",
+            "_key": "s5x",
+            "marks": ["code"],
+            "text": "CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR"
+          },
+          {
+            "_type": "span",
+            "_key": "s5y",
+            "marks": [],
+            "text": ", v2.1.353, "
+          },
+          {
+            "_type": "span",
+            "_key": "s5z",
+            "marks": ["code"],
+            "text": "/model"
+          },
+          {
+            "_type": "span",
+            "_key": "s60",
+            "marks": [],
+            "text": " suggestion, "
+          },
+          {
+            "_type": "span",
+            "_key": "s61",
+            "marks": ["code"],
+            "text": "/advisor off"
+          },
+          { "_type": "span", "_key": "s62", "marks": [], "text": ", " },
+          {
+            "_type": "span",
+            "_key": "s63",
+            "marks": ["code"],
+            "text": "CLAUDE_CODE_DISABLE_ADVISOR_TOOL"
+          },
+          {
+            "_type": "span",
+            "_key": "s64",
+            "marks": [],
+            "text": ", providers where it was never available."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      }
+    ],
+    "officialLink": "https://claude.com/changelog/claude-code-advisor-turns-off-by-default",
+    "officialLinkLabel": "Anthropic — Claude release notes: The experimental advisor in Claude Code turns off in January"
+  },
+  {
     "_id": "ai-update-amazon-lets-outside-ai-agents-search-products",
     "title": "Amazon opens product picks to Instinct; checkout stays on Amazon",
     "summary": "Amazon's Alexa for Shopping now gives product picks inside Instinct, an AI assistant, for U.S. Instinct users on iMessage and RCS. To buy, users go to Amazon.",
