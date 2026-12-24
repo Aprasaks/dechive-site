@@ -4326,6 +4326,1891 @@
     "officialLinkLabel": "Anthropic — Claude release notes: The experimental advisor in Claude Code turns off in January"
   },
   {
+    "_id": "ai-update-elevenlabs-dubbing-v2-5-default-voice-design-v4-api",
+    "title": "ElevenLabs Dubbing v2.5 becomes default; Voice Design v4 in API",
+    "summary": "ElevenLabs made Dubbing v2.5 its default dubbing model on December 21, 2026. Voice Design v4 also reached the API, but only if you set model_id.",
+    "slug": "elevenlabs-dubbing-v2-5-default-voice-design-v4-api",
+    "publishedAt": "2026-12-24T03:00:00.000Z",
+    "updatedAt": "2026-12-24T00:15:57+09:00",
+    "thumbnail": {
+      "_type": "image",
+      "alt": "Screenshot of the ElevenLabs changelog page showing the Dubbing v2.5 entry from December 21, 2026",
+      "caption": "Source: ElevenLabs official changelog (screenshot)",
+      "asset": {
+        "_id": "7863c072e81d352118d00abe2a45b71efcfd2a40-1672x941",
+        "url": "/media/7863c072e81d352118d00abe2a45b71efcfd2a40-1672x941",
+        "metadata": {
+          "dimensions": {
+            "width": 1672,
+            "height": 941,
+            "aspectRatio": 1.7768331562167907
+          }
+        }
+      }
+    },
+    "bodyText": "Dates and scope\n\nAnnounced: December 21, 2026 (ElevenLabs changelog) [1]\n\nRecorded by DECHIVE: December 24, 2026, 12:00 KST\n\nAvailability: Dubbing v2.5 is available to every workspace, in the API and the app [1]. For Voice Design v4 in the API, plans and regions are not stated in official sources.\n\nWhat was announced\n\nOn December 21, 2026, ElevenLabs posted two changes for voice and dubbing users [1].\n\nDubbing v2.5 (dubbing_v2.5) replaces Dubbing v2 as the default dubbing model in the ElevenLabs API and app [1].\n\nDubbing v2.5 dubs sung vocals in the same pass as dialogue and narration [1].\n\nElevenLabs says Dubbing v2.5 carries \"a song's melody, rhythm and pitch\" into the target language [1].\n\nYou upload the full mix, with no stem separation. You get a full mix back, with the instrumental and other tracks unchanged [1].\n\nDubbing v2.5 supports the same languages as Dubbing v2. Dubbing v2 can still be chosen in the app and the API [1].\n\nThe ElevenLabs dubbing page says Dubbing v2.5 \"is priced the same as Dubbing v2\" [2].\n\nVoice Design v4 (eleven_ttv_v4) is now available through the ElevenLabs API for designing and remixing voices [1].\n\nVoice Design v4 became the default model for designing and remixing voices in the ElevenLabs app first. The December 14, 2026 changelog entry records that change [1].\n\nElevenLabs says voices from Voice Design v4 are made for Eleven v4 and also work with every other text to speech model [1].\n\nFor remixes, a new prompt_strength setting runs from 0 to 1 and defaults to 0.6 [1].\n\nWhose default changes?\n\nThe two changes work differently. Dubbing v2.5 changes what you get when you do nothing. Voice Design v4 in the API changes nothing until you ask for it.\n\nSo the people whose output changes on their own are:\n\nApp users who dub video. New dubbing jobs use Dubbing v2.5 [2].\n\nDevelopers who create dubbing projects without model_id. Those requests now use Dubbing v2.5 [1].\n\nDevelopers who use voice design or remix in the API keep their old default. To use Voice Design v4, they must set model_id to eleven_ttv_v4 [1].\n\nWhat do API users need to change?\n\nThe ElevenLabs Dubbing page tells API users to \"create the project with the dubbing_v2.5 model ID\" [2]. The changelog links to an older reference page for POST /v1/dubbing. That page says \"This endpoint is deprecated\" and shows no model_id field [5]. A separate reference page for POST /v1/dubbing/project lists model_id values dubbing_v1, dubbing_v2 and dubbing_v2.5, with dubbing_v2.5 as the default [6]. The deprecated page does not name a replacement, so DECHIVE could not confirm that POST /v1/dubbing/project is the official successor. Check the current reference before you pin a model.\n\nWhat the official sources don't say\n\nWhich endpoint officially replaces the deprecated POST /v1/dubbing, or when it will stop working.\n\nWhether or when Dubbing v2 will be retired.\n\nThe price or credit cost of Voice Design v4 in the API.\n\nWhich plans can use Voice Design v4 in the API. The \"every workspace\" line is about Dubbing v2.5 only.\n\nWhether the API default for voice design or remix will move to Voice Design v4 later.\n\nAny quality score or test result for Dubbing v2.5 or Voice Design v4.\n\nHow well Dubbing v2.5 handles songs in each language. DECHIVE has not tested it. Before\n\nElevenLabs' own dubbing page says Dubbing v2 \"was not built for sung vocals\" [2]. Dubbing v2 was the default in the API and app [1]. Voice Design v4 was the default in the app, but not available in the API [1].\n\nNow\n\nDubbing v2.5 is the default in both the API and the app, and it handles speech and song in one pass [1]. Voice Design v4 can be called from the API, but only when the request names it [1].\n\nWhat it means — DECHIVE's read\n\nThe dubbing change is the one that may surprise people. A request that did not name a model gets a new model from December 21, 2026. If a team compares new dubs with old ones, the model may be the reason for the difference.\n\nThe Voice Design v4 change is quieter. API users keep their old default, so nothing breaks. But the app and the API now give different results for the same task, unless the request sets model_id.\n\nPinning the model in every request seems the safer habit, for both dubbing and voice design. Use these ideas only with audio and video that you own or have the rights to dub.\n\nUse case A — Dubbing a music video or ad with singing\n\nWho it's for: video teams and creators whose videos mix speech and song.\n\nHow to start: upload the full mix to Automatic Dubbing in the app. No stem separation is needed [1].\n\nWatch out: listen to every sung part in the target language. A song can also have lyric rights of its own, apart from the recording.\n\nUse case B — Checking an existing dubbing pipeline\n\nWho it's for: developers who call the ElevenLabs dubbing API.\n\nHow to start: find requests that send no model_id. Those now use Dubbing v2.5 [1]. Run one known file through both models and compare.\n\nWatch out: if you need the old output, set model_id to dubbing_v2 [6]. If you still call POST /v1/dubbing, note that its reference page is marked deprecated [5].\n\nUse case C — Moving voice design in the API to v4\n\nWho it's for: developers who make custom voices for apps or agents.\n\nHow to start: set model_id to eleven_ttv_v4 on the design or remix request [1]. For remixes, try prompt_strength below and above 0.6.\n\nWatch out: drop the loudness setting. Voice Design v4 does not support it, so put loudness in the description instead [3].\n\nSources checked\n\nElevenLabs, \"Changelog\" — the December 21, 2026 entries for Dubbing v2.5 and Voice Design v4, and the December 14, 2026 note that Voice Design v4 is the app default. Checked December 24, 2026.\n\nElevenLabs, \"Dubbing\" — Dubbing v2.5 is the Automatic Dubbing default, is priced the same as Dubbing v2, Dubbing v2 was not built for sung vocals, and API users should create projects with dubbing_v2.5. Checked December 24, 2026.\n\nElevenLabs, \"Design a voice — API reference\" — endpoint, model_id default eleven_multilingual_ttv_v2, and loudness not supported with eleven_ttv_v4. Checked December 24, 2026.\n\nElevenLabs, \"Remix a voice — API reference\" — endpoint, model_id default eleven_ttv_v3, prompt_strength default 0.6 with eleven_ttv_v4. Checked December 24, 2026.\n\nElevenLabs, \"Create dubbing project — API reference\" — POST /v1/dubbing, marked \"This endpoint is deprecated\", no replacement named, no model_id field. Checked December 24, 2026.\n\nElevenLabs, \"Create project — API reference\" — POST /v1/dubbing/project, model_id values dubbing_v1, dubbing_v2, dubbing_v2.5, default dubbing_v2.5. Checked December 24, 2026.",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "b1",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s0",
+            "marks": [],
+            "text": "Dates and scope"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/changelog",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2",
+            "marks": [],
+            "text": "Announced: December 21, 2026 (ElevenLabs changelog) "
+          },
+          { "_type": "span", "_key": "s4", "marks": ["l3"], "text": "[1]" }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b7",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6",
+            "marks": [],
+            "text": "Recorded by DECHIVE: December 24, 2026, 12:00 KST"
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bc",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l9",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/changelog",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8",
+            "marks": [],
+            "text": "Availability: Dubbing v2.5 is available to every workspace, in the API and the app "
+          },
+          { "_type": "span", "_key": "sa", "marks": ["l9"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "sb",
+            "marks": [],
+            "text": ". For Voice Design v4 in the API, plans and regions are not stated in official sources."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "be",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sd",
+            "marks": [],
+            "text": "What was announced"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bj",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lg",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/changelog",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sf",
+            "marks": [],
+            "text": "On December 21, 2026, ElevenLabs posted two changes for voice and dubbing users "
+          },
+          { "_type": "span", "_key": "sh", "marks": ["lg"], "text": "[1]" },
+          { "_type": "span", "_key": "si", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "br",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lo",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/changelog",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sk",
+            "marks": ["strong"],
+            "text": "Dubbing v2.5"
+          },
+          { "_type": "span", "_key": "sl", "marks": [], "text": " (" },
+          {
+            "_type": "span",
+            "_key": "sm",
+            "marks": ["code"],
+            "text": "dubbing_v2.5"
+          },
+          {
+            "_type": "span",
+            "_key": "sn",
+            "marks": [],
+            "text": ") replaces Dubbing v2 as the default dubbing model in the ElevenLabs API and app "
+          },
+          { "_type": "span", "_key": "sp", "marks": ["lo"], "text": "[1]" },
+          { "_type": "span", "_key": "sq", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bw",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lt",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/changelog",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "ss",
+            "marks": [],
+            "text": "Dubbing v2.5 dubs sung vocals in the same pass as dialogue and narration "
+          },
+          { "_type": "span", "_key": "su", "marks": ["lt"], "text": "[1]" },
+          { "_type": "span", "_key": "sv", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b11",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "ly",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/changelog",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sx",
+            "marks": [],
+            "text": "ElevenLabs says Dubbing v2.5 carries \"a song's melody, rhythm and pitch\" into the target language "
+          },
+          { "_type": "span", "_key": "sz", "marks": ["ly"], "text": "[1]" },
+          { "_type": "span", "_key": "s10", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b16",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l13",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/changelog",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s12",
+            "marks": [],
+            "text": "You upload the full mix, with no stem separation. You get a full mix back, with the instrumental and other tracks unchanged "
+          },
+          { "_type": "span", "_key": "s14", "marks": ["l13"], "text": "[1]" },
+          { "_type": "span", "_key": "s15", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1b",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l18",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/changelog",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s17",
+            "marks": [],
+            "text": "Dubbing v2.5 supports the same languages as Dubbing v2. Dubbing v2 can still be chosen in the app and the API "
+          },
+          { "_type": "span", "_key": "s19", "marks": ["l18"], "text": "[1]" },
+          { "_type": "span", "_key": "s1a", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1g",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1d",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/overview/capabilities/dubbing",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1c",
+            "marks": [],
+            "text": "The ElevenLabs dubbing page says Dubbing v2.5 \"is priced the same as Dubbing v2\" "
+          },
+          { "_type": "span", "_key": "s1e", "marks": ["l1d"], "text": "[2]" },
+          { "_type": "span", "_key": "s1f", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1o",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1l",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/changelog",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1h",
+            "marks": ["strong"],
+            "text": "Voice Design v4"
+          },
+          { "_type": "span", "_key": "s1i", "marks": [], "text": " (" },
+          {
+            "_type": "span",
+            "_key": "s1j",
+            "marks": ["code"],
+            "text": "eleven_ttv_v4"
+          },
+          {
+            "_type": "span",
+            "_key": "s1k",
+            "marks": [],
+            "text": ") is now available through the ElevenLabs API for designing and remixing voices "
+          },
+          { "_type": "span", "_key": "s1m", "marks": ["l1l"], "text": "[1]" },
+          { "_type": "span", "_key": "s1n", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1t",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1q",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/changelog",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1p",
+            "marks": [],
+            "text": "Voice Design v4 became the default model for designing and remixing voices in the ElevenLabs app first. The December 14, 2026 changelog entry records that change "
+          },
+          { "_type": "span", "_key": "s1r", "marks": ["l1q"], "text": "[1]" },
+          { "_type": "span", "_key": "s1s", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1y",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1v",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/changelog",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1u",
+            "marks": [],
+            "text": "ElevenLabs says voices from Voice Design v4 are made for Eleven v4 and also work with every other text to speech model "
+          },
+          { "_type": "span", "_key": "s1w", "marks": ["l1v"], "text": "[1]" },
+          { "_type": "span", "_key": "s1x", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b25",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l22",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/changelog",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1z",
+            "marks": [],
+            "text": "For remixes, a new "
+          },
+          {
+            "_type": "span",
+            "_key": "s20",
+            "marks": ["code"],
+            "text": "prompt_strength"
+          },
+          {
+            "_type": "span",
+            "_key": "s21",
+            "marks": [],
+            "text": " setting runs from 0 to 1 and defaults to 0.6 "
+          },
+          { "_type": "span", "_key": "s23", "marks": ["l22"], "text": "[1]" },
+          { "_type": "span", "_key": "s24", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b27",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s26",
+            "marks": [],
+            "text": "Whose default changes?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b29",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s28",
+            "marks": [],
+            "text": "The two changes work differently. Dubbing v2.5 changes what you get when you do nothing. Voice Design v4 in the API changes nothing until you ask for it."
+          }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t2g",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r2a",
+            "cells": [
+              "Where you work",
+              "What you get if you change nothing",
+              "Source"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2b",
+            "cells": [
+              "Dubbing in the app",
+              "Dubbing v2.5",
+              "[[1]](https://elevenlabs.io/docs/changelog)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2c",
+            "cells": [
+              "Dubbing in the API, with no `model_id`",
+              "Dubbing v2.5 (before: Dubbing v2)",
+              "[[1]](https://elevenlabs.io/docs/changelog)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2d",
+            "cells": [
+              "Voice design and remix in the app",
+              "Voice Design v4 (since December 14, 2026)",
+              "[[1]](https://elevenlabs.io/docs/changelog)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2e",
+            "cells": [
+              "Voice design in the API",
+              "`eleven_multilingual_ttv_v2`",
+              "[[3]](https://elevenlabs.io/docs/api-reference/text-to-voice/design)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2f",
+            "cells": [
+              "Voice remix in the API",
+              "`eleven_ttv_v3`",
+              "[[4]](https://elevenlabs.io/docs/api-reference/text-to-voice/remix)"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "relatedImage",
+        "_key": "i2h",
+        "alt": "Table of ElevenLabs defaults as of December 24, 2026. Dubbing in the app: Dubbing v2.5. Dubbing in the API with no model_id: Dubbing v2.5, before Dubbing v2. Voice design and remix in the app: Voice Design v4, since December 14, 2026. Voice design in the API: eleven_multilingual_ttv_v2 unless you set eleven_ttv_v4. Voice remix in the API: eleven_ttv_v3 unless you set eleven_ttv_v4.",
+        "caption": "Dubbing defaults moved to v2.5 everywhere; in the API, Voice Design v4 is opt-in · DECHIVE",
+        "asset": {
+          "_id": "9679ba2b7e3f4395edfe6baf71a1e33189adf894-1672x941",
+          "url": "/media/9679ba2b7e3f4395edfe6baf71a1e33189adf894-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
+        "_type": "block",
+        "_key": "b2j",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2i",
+            "marks": [],
+            "text": "So the people whose output changes on their own are:"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2p",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2m",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/overview/capabilities/dubbing",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2k",
+            "marks": ["strong"],
+            "text": "App users who dub video."
+          },
+          {
+            "_type": "span",
+            "_key": "s2l",
+            "marks": [],
+            "text": " New dubbing jobs use Dubbing v2.5 "
+          },
+          { "_type": "span", "_key": "s2n", "marks": ["l2m"], "text": "[2]" },
+          { "_type": "span", "_key": "s2o", "marks": [], "text": "." }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2x",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2u",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/changelog",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2q",
+            "marks": ["strong"],
+            "text": "Developers who create dubbing projects without "
+          },
+          {
+            "_type": "span",
+            "_key": "s2r",
+            "marks": ["strong", "code"],
+            "text": "model_id"
+          },
+          { "_type": "span", "_key": "s2s", "marks": ["strong"], "text": "." },
+          {
+            "_type": "span",
+            "_key": "s2t",
+            "marks": [],
+            "text": " Those requests now use Dubbing v2.5 "
+          },
+          { "_type": "span", "_key": "s2v", "marks": ["l2u"], "text": "[1]" },
+          { "_type": "span", "_key": "s2w", "marks": [], "text": "." }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b36",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l33",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/changelog",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2y",
+            "marks": [],
+            "text": "Developers who use voice design or remix in the API keep their old default. To use Voice Design v4, they must set "
+          },
+          {
+            "_type": "span",
+            "_key": "s2z",
+            "marks": ["code"],
+            "text": "model_id"
+          },
+          { "_type": "span", "_key": "s30", "marks": [], "text": " to " },
+          {
+            "_type": "span",
+            "_key": "s31",
+            "marks": ["code"],
+            "text": "eleven_ttv_v4"
+          },
+          { "_type": "span", "_key": "s32", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s34", "marks": ["l33"], "text": "[1]" },
+          { "_type": "span", "_key": "s35", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b38",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s37",
+            "marks": [],
+            "text": "What do API users need to change?"
+          }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t3f",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r39",
+            "cells": ["You want", "What to do", "Source"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3a",
+            "cells": [
+              "Keep Dubbing v2",
+              "`POST /v1/dubbing/project` with `model_id` set to `dubbing_v2`",
+              "[[6]](https://elevenlabs.io/docs/api-reference/dubbing/create-project)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3b",
+            "cells": [
+              "Use Dubbing v2.5",
+              "Set `model_id` to `dubbing_v2.5`, as the Dubbing page advises. Requests with no `model_id` also get Dubbing v2.5",
+              "[[1]](https://elevenlabs.io/docs/changelog) [[2]](https://elevenlabs.io/docs/overview/capabilities/dubbing) [[6]](https://elevenlabs.io/docs/api-reference/dubbing/create-project)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3c",
+            "cells": [
+              "Design a voice with v4",
+              "`POST /v1/text-to-voice/design` with `model_id` set to `eleven_ttv_v4`",
+              "[[3]](https://elevenlabs.io/docs/api-reference/text-to-voice/design)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3d",
+            "cells": [
+              "Remix a voice with v4",
+              "`POST /v1/text-to-voice/{voice_id}/remix` with `model_id` set to `eleven_ttv_v4`. `prompt_strength` defaults to 0.6",
+              "[[4]](https://elevenlabs.io/docs/api-reference/text-to-voice/remix)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3e",
+            "cells": [
+              "Control loudness with v4",
+              "`loudness` is not supported with `eleven_ttv_v4`. Describe the loudness in the voice description instead",
+              "[[3]](https://elevenlabs.io/docs/api-reference/text-to-voice/design) [[4]](https://elevenlabs.io/docs/api-reference/text-to-voice/remix)"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4a",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3j",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/overview/capabilities/dubbing",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l3q",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/api-reference/dubbing/projects/create",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l45",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/api-reference/dubbing/create-project",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3g",
+            "marks": [],
+            "text": "The ElevenLabs Dubbing page tells API users to \"create the project with the "
+          },
+          {
+            "_type": "span",
+            "_key": "s3h",
+            "marks": ["code"],
+            "text": "dubbing_v2.5"
+          },
+          {
+            "_type": "span",
+            "_key": "s3i",
+            "marks": [],
+            "text": " model ID\" "
+          },
+          { "_type": "span", "_key": "s3k", "marks": ["l3j"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "s3l",
+            "marks": [],
+            "text": ". The changelog links to an older reference page for "
+          },
+          {
+            "_type": "span",
+            "_key": "s3m",
+            "marks": ["code"],
+            "text": "POST /v1/dubbing"
+          },
+          {
+            "_type": "span",
+            "_key": "s3n",
+            "marks": [],
+            "text": ". That page says \"This endpoint is deprecated\" and shows no "
+          },
+          {
+            "_type": "span",
+            "_key": "s3o",
+            "marks": ["code"],
+            "text": "model_id"
+          },
+          { "_type": "span", "_key": "s3p", "marks": [], "text": " field " },
+          { "_type": "span", "_key": "s3r", "marks": ["l3q"], "text": "[5]" },
+          {
+            "_type": "span",
+            "_key": "s3s",
+            "marks": [],
+            "text": ". A separate reference page for "
+          },
+          {
+            "_type": "span",
+            "_key": "s3t",
+            "marks": ["code"],
+            "text": "POST /v1/dubbing/project"
+          },
+          { "_type": "span", "_key": "s3u", "marks": [], "text": " lists " },
+          {
+            "_type": "span",
+            "_key": "s3v",
+            "marks": ["code"],
+            "text": "model_id"
+          },
+          { "_type": "span", "_key": "s3w", "marks": [], "text": " values " },
+          {
+            "_type": "span",
+            "_key": "s3x",
+            "marks": ["code"],
+            "text": "dubbing_v1"
+          },
+          { "_type": "span", "_key": "s3y", "marks": [], "text": ", " },
+          {
+            "_type": "span",
+            "_key": "s3z",
+            "marks": ["code"],
+            "text": "dubbing_v2"
+          },
+          { "_type": "span", "_key": "s40", "marks": [], "text": " and " },
+          {
+            "_type": "span",
+            "_key": "s41",
+            "marks": ["code"],
+            "text": "dubbing_v2.5"
+          },
+          { "_type": "span", "_key": "s42", "marks": [], "text": ", with " },
+          {
+            "_type": "span",
+            "_key": "s43",
+            "marks": ["code"],
+            "text": "dubbing_v2.5"
+          },
+          {
+            "_type": "span",
+            "_key": "s44",
+            "marks": [],
+            "text": " as the default "
+          },
+          { "_type": "span", "_key": "s46", "marks": ["l45"], "text": "[6]" },
+          {
+            "_type": "span",
+            "_key": "s47",
+            "marks": [],
+            "text": ". The deprecated page does not name a replacement, so DECHIVE could not confirm that "
+          },
+          {
+            "_type": "span",
+            "_key": "s48",
+            "marks": ["code"],
+            "text": "POST /v1/dubbing/project"
+          },
+          {
+            "_type": "span",
+            "_key": "s49",
+            "marks": [],
+            "text": " is the official successor. Check the current reference before you pin a model."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4c",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4b",
+            "marks": [],
+            "text": "What the official sources don't say"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4g",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4d",
+            "marks": [],
+            "text": "Which endpoint officially replaces the deprecated "
+          },
+          {
+            "_type": "span",
+            "_key": "s4e",
+            "marks": ["code"],
+            "text": "POST /v1/dubbing"
+          },
+          {
+            "_type": "span",
+            "_key": "s4f",
+            "marks": [],
+            "text": ", or when it will stop working."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4i",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4h",
+            "marks": [],
+            "text": "Whether or when Dubbing v2 will be retired."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4k",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4j",
+            "marks": [],
+            "text": "The price or credit cost of Voice Design v4 in the API."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4m",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4l",
+            "marks": [],
+            "text": "Which plans can use Voice Design v4 in the API. The \"every workspace\" line is about Dubbing v2.5 only."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4o",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4n",
+            "marks": [],
+            "text": "Whether the API default for voice design or remix will move to Voice Design v4 later."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4q",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4p",
+            "marks": [],
+            "text": "Any quality score or test result for Dubbing v2.5 or Voice Design v4."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4s",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4r",
+            "marks": [],
+            "text": "How well Dubbing v2.5 handles songs in each language. DECHIVE has not tested it."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      }
+    ],
+    "changes": [
+      {
+        "_type": "block",
+        "_key": "b4u",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s4t", "marks": [], "text": "Before" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b55",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4w",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/overview/capabilities/dubbing",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l4z",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/changelog",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l52",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/changelog",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4v",
+            "marks": [],
+            "text": "ElevenLabs' own dubbing page says Dubbing v2 \"was not built for sung vocals\" "
+          },
+          { "_type": "span", "_key": "s4x", "marks": ["l4w"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "s4y",
+            "marks": [],
+            "text": ". Dubbing v2 was the default in the API and app "
+          },
+          { "_type": "span", "_key": "s50", "marks": ["l4z"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s51",
+            "marks": [],
+            "text": ". Voice Design v4 was the default in the app, but not available in the API "
+          },
+          { "_type": "span", "_key": "s53", "marks": ["l52"], "text": "[1]" },
+          { "_type": "span", "_key": "s54", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b57",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s56", "marks": [], "text": "Now" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5f",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l59",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/changelog",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l5c",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/changelog",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s58",
+            "marks": [],
+            "text": "Dubbing v2.5 is the default in both the API and the app, and it handles speech and song in one pass "
+          },
+          { "_type": "span", "_key": "s5a", "marks": ["l59"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s5b",
+            "marks": [],
+            "text": ". Voice Design v4 can be called from the API, but only when the request names it "
+          },
+          { "_type": "span", "_key": "s5d", "marks": ["l5c"], "text": "[1]" },
+          { "_type": "span", "_key": "s5e", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5h",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5g",
+            "marks": [],
+            "text": "What it means — DECHIVE's read"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5j",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5i",
+            "marks": [],
+            "text": "The dubbing change is the one that may surprise people. A request that did not name a model gets a new model from December 21, 2026. If a team compares new dubs with old ones, the model may be the reason for the difference."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5n",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5k",
+            "marks": [],
+            "text": "The Voice Design v4 change is quieter. API users keep their old default, so nothing breaks. But the app and the API now give different results for the same task, unless the request sets "
+          },
+          {
+            "_type": "span",
+            "_key": "s5l",
+            "marks": ["code"],
+            "text": "model_id"
+          },
+          { "_type": "span", "_key": "s5m", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5p",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5o",
+            "marks": [],
+            "text": "Pinning the model in every request seems the safer habit, for both dubbing and voice design."
+          }
+        ]
+      }
+    ],
+    "possibilities": [
+      {
+        "_type": "block",
+        "_key": "b5r",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5q",
+            "marks": [],
+            "text": "Use these ideas only with audio and video that you own or have the rights to dub."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5t",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5s",
+            "marks": [],
+            "text": "Use case A — Dubbing a music video or ad with singing"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5v",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5u",
+            "marks": [],
+            "text": "Who it's for: video teams and creators whose videos mix speech and song."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b60",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5x",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/changelog",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5w",
+            "marks": [],
+            "text": "How to start: upload the full mix to Automatic Dubbing in the app. No stem separation is needed "
+          },
+          { "_type": "span", "_key": "s5y", "marks": ["l5x"], "text": "[1]" },
+          { "_type": "span", "_key": "s5z", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b62",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s61",
+            "marks": [],
+            "text": "Watch out: listen to every sung part in the target language. A song can also have lyric rights of its own, apart from the recording."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b64",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s63",
+            "marks": [],
+            "text": "Use case B — Checking an existing dubbing pipeline"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b66",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s65",
+            "marks": [],
+            "text": "Who it's for: developers who call the ElevenLabs dubbing API."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6d",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6a",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/changelog",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s67",
+            "marks": [],
+            "text": "How to start: find requests that send no "
+          },
+          {
+            "_type": "span",
+            "_key": "s68",
+            "marks": ["code"],
+            "text": "model_id"
+          },
+          {
+            "_type": "span",
+            "_key": "s69",
+            "marks": [],
+            "text": ". Those now use Dubbing v2.5 "
+          },
+          { "_type": "span", "_key": "s6b", "marks": ["l6a"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s6c",
+            "marks": [],
+            "text": ". Run one known file through both models and compare."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6r",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6j",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/api-reference/dubbing/create-project",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l6o",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/api-reference/dubbing/projects/create",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6e",
+            "marks": [],
+            "text": "Watch out: if you need the old output, set "
+          },
+          {
+            "_type": "span",
+            "_key": "s6f",
+            "marks": ["code"],
+            "text": "model_id"
+          },
+          { "_type": "span", "_key": "s6g", "marks": [], "text": " to " },
+          {
+            "_type": "span",
+            "_key": "s6h",
+            "marks": ["code"],
+            "text": "dubbing_v2"
+          },
+          { "_type": "span", "_key": "s6i", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s6k", "marks": ["l6j"], "text": "[6]" },
+          {
+            "_type": "span",
+            "_key": "s6l",
+            "marks": [],
+            "text": ". If you still call "
+          },
+          {
+            "_type": "span",
+            "_key": "s6m",
+            "marks": ["code"],
+            "text": "POST /v1/dubbing"
+          },
+          {
+            "_type": "span",
+            "_key": "s6n",
+            "marks": [],
+            "text": ", note that its reference page is marked deprecated "
+          },
+          { "_type": "span", "_key": "s6p", "marks": ["l6o"], "text": "[5]" },
+          { "_type": "span", "_key": "s6q", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6t",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6s",
+            "marks": [],
+            "text": "Use case C — Moving voice design in the API to v4"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6v",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6u",
+            "marks": [],
+            "text": "Who it's for: developers who make custom voices for apps or agents."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b76",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l71",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/changelog",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6w",
+            "marks": [],
+            "text": "How to start: set "
+          },
+          {
+            "_type": "span",
+            "_key": "s6x",
+            "marks": ["code"],
+            "text": "model_id"
+          },
+          { "_type": "span", "_key": "s6y", "marks": [], "text": " to " },
+          {
+            "_type": "span",
+            "_key": "s6z",
+            "marks": ["code"],
+            "text": "eleven_ttv_v4"
+          },
+          {
+            "_type": "span",
+            "_key": "s70",
+            "marks": [],
+            "text": " on the design or remix request "
+          },
+          { "_type": "span", "_key": "s72", "marks": ["l71"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s73",
+            "marks": [],
+            "text": ". For remixes, try "
+          },
+          {
+            "_type": "span",
+            "_key": "s74",
+            "marks": ["code"],
+            "text": "prompt_strength"
+          },
+          {
+            "_type": "span",
+            "_key": "s75",
+            "marks": [],
+            "text": " below and above 0.6."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7d",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l7a",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/api-reference/text-to-voice/design",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s77",
+            "marks": [],
+            "text": "Watch out: drop the "
+          },
+          {
+            "_type": "span",
+            "_key": "s78",
+            "marks": ["code"],
+            "text": "loudness"
+          },
+          {
+            "_type": "span",
+            "_key": "s79",
+            "marks": [],
+            "text": " setting. Voice Design v4 does not support it, so put loudness in the description instead "
+          },
+          { "_type": "span", "_key": "s7b", "marks": ["l7a"], "text": "[3]" },
+          { "_type": "span", "_key": "s7c", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7f",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7e",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7k",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l7h",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/changelog",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7g",
+            "marks": [],
+            "text": "ElevenLabs, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s7i",
+            "marks": ["l7h"],
+            "text": "Changelog"
+          },
+          {
+            "_type": "span",
+            "_key": "s7j",
+            "marks": [],
+            "text": "\" — the December 21, 2026 entries for Dubbing v2.5 and Voice Design v4, and the December 14, 2026 note that Voice Design v4 is the app default. Checked December 24, 2026."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b7r",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l7m",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/overview/capabilities/dubbing",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7l",
+            "marks": [],
+            "text": "ElevenLabs, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s7n",
+            "marks": ["l7m"],
+            "text": "Dubbing"
+          },
+          {
+            "_type": "span",
+            "_key": "s7o",
+            "marks": [],
+            "text": "\" — Dubbing v2.5 is the Automatic Dubbing default, is priced the same as Dubbing v2, Dubbing v2 was not built for sung vocals, and API users should create projects with "
+          },
+          {
+            "_type": "span",
+            "_key": "s7p",
+            "marks": ["code"],
+            "text": "dubbing_v2.5"
+          },
+          {
+            "_type": "span",
+            "_key": "s7q",
+            "marks": [],
+            "text": ". Checked December 24, 2026."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b84",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l7t",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/api-reference/text-to-voice/design",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7s",
+            "marks": [],
+            "text": "ElevenLabs, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s7u",
+            "marks": ["l7t"],
+            "text": "Design a voice — API reference"
+          },
+          {
+            "_type": "span",
+            "_key": "s7v",
+            "marks": [],
+            "text": "\" — endpoint, "
+          },
+          {
+            "_type": "span",
+            "_key": "s7w",
+            "marks": ["code"],
+            "text": "model_id"
+          },
+          { "_type": "span", "_key": "s7x", "marks": [], "text": " default " },
+          {
+            "_type": "span",
+            "_key": "s7y",
+            "marks": ["code"],
+            "text": "eleven_multilingual_ttv_v2"
+          },
+          { "_type": "span", "_key": "s7z", "marks": [], "text": ", and " },
+          {
+            "_type": "span",
+            "_key": "s80",
+            "marks": ["code"],
+            "text": "loudness"
+          },
+          {
+            "_type": "span",
+            "_key": "s81",
+            "marks": [],
+            "text": " not supported with "
+          },
+          {
+            "_type": "span",
+            "_key": "s82",
+            "marks": ["code"],
+            "text": "eleven_ttv_v4"
+          },
+          {
+            "_type": "span",
+            "_key": "s83",
+            "marks": [],
+            "text": ". Checked December 24, 2026."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b8h",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l86",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/api-reference/text-to-voice/remix",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s85",
+            "marks": [],
+            "text": "ElevenLabs, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s87",
+            "marks": ["l86"],
+            "text": "Remix a voice — API reference"
+          },
+          {
+            "_type": "span",
+            "_key": "s88",
+            "marks": [],
+            "text": "\" — endpoint, "
+          },
+          {
+            "_type": "span",
+            "_key": "s89",
+            "marks": ["code"],
+            "text": "model_id"
+          },
+          { "_type": "span", "_key": "s8a", "marks": [], "text": " default " },
+          {
+            "_type": "span",
+            "_key": "s8b",
+            "marks": ["code"],
+            "text": "eleven_ttv_v3"
+          },
+          { "_type": "span", "_key": "s8c", "marks": [], "text": ", " },
+          {
+            "_type": "span",
+            "_key": "s8d",
+            "marks": ["code"],
+            "text": "prompt_strength"
+          },
+          {
+            "_type": "span",
+            "_key": "s8e",
+            "marks": [],
+            "text": " default 0.6 with "
+          },
+          {
+            "_type": "span",
+            "_key": "s8f",
+            "marks": ["code"],
+            "text": "eleven_ttv_v4"
+          },
+          {
+            "_type": "span",
+            "_key": "s8g",
+            "marks": [],
+            "text": ". Checked December 24, 2026."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b8q",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l8j",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/api-reference/dubbing/projects/create",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8i",
+            "marks": [],
+            "text": "ElevenLabs, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s8k",
+            "marks": ["l8j"],
+            "text": "Create dubbing project — API reference"
+          },
+          { "_type": "span", "_key": "s8l", "marks": [], "text": "\" — " },
+          {
+            "_type": "span",
+            "_key": "s8m",
+            "marks": ["code"],
+            "text": "POST /v1/dubbing"
+          },
+          {
+            "_type": "span",
+            "_key": "s8n",
+            "marks": [],
+            "text": ", marked \"This endpoint is deprecated\", no replacement named, no "
+          },
+          {
+            "_type": "span",
+            "_key": "s8o",
+            "marks": ["code"],
+            "text": "model_id"
+          },
+          {
+            "_type": "span",
+            "_key": "s8p",
+            "marks": [],
+            "text": " field. Checked December 24, 2026."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b97",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l8s",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/api-reference/dubbing/create-project",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8r",
+            "marks": [],
+            "text": "ElevenLabs, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s8t",
+            "marks": ["l8s"],
+            "text": "Create project — API reference"
+          },
+          { "_type": "span", "_key": "s8u", "marks": [], "text": "\" — " },
+          {
+            "_type": "span",
+            "_key": "s8v",
+            "marks": ["code"],
+            "text": "POST /v1/dubbing/project"
+          },
+          { "_type": "span", "_key": "s8w", "marks": [], "text": ", " },
+          {
+            "_type": "span",
+            "_key": "s8x",
+            "marks": ["code"],
+            "text": "model_id"
+          },
+          { "_type": "span", "_key": "s8y", "marks": [], "text": " values " },
+          {
+            "_type": "span",
+            "_key": "s8z",
+            "marks": ["code"],
+            "text": "dubbing_v1"
+          },
+          { "_type": "span", "_key": "s90", "marks": [], "text": ", " },
+          {
+            "_type": "span",
+            "_key": "s91",
+            "marks": ["code"],
+            "text": "dubbing_v2"
+          },
+          { "_type": "span", "_key": "s92", "marks": [], "text": ", " },
+          {
+            "_type": "span",
+            "_key": "s93",
+            "marks": ["code"],
+            "text": "dubbing_v2.5"
+          },
+          { "_type": "span", "_key": "s94", "marks": [], "text": ", default " },
+          {
+            "_type": "span",
+            "_key": "s95",
+            "marks": ["code"],
+            "text": "dubbing_v2.5"
+          },
+          {
+            "_type": "span",
+            "_key": "s96",
+            "marks": [],
+            "text": ". Checked December 24, 2026."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      }
+    ],
+    "officialLink": "https://elevenlabs.io/docs/changelog",
+    "officialLinkLabel": "ElevenLabs — Changelog"
+  },
+  {
     "_id": "ai-update-elevenlabs-eleven-lipsync-api",
     "title": "ElevenLabs opens Lipsync API; videos up to 60 minutes at 1080p",
     "summary": "On December 21, 2026, ElevenLabs put Eleven Lipsync in its API to sync mouths in video to its own or new audio. Videos: 60 minutes up to 1080p, 15 up to 4K.",
