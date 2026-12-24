@@ -4326,6 +4326,1707 @@
     "officialLinkLabel": "Anthropic — Claude release notes: The experimental advisor in Claude Code turns off in January"
   },
   {
+    "_id": "ai-update-codex-cli-0-180-effort-flag-auto-review",
+    "title": "Codex CLI 0.180.0 adds --effort flag and default auto review",
+    "summary": "OpenAI's Codex CLI 0.180.0 adds --effort to codex exec and codex review. Eligible workspace-write sessions now default to automatic approval review.",
+    "slug": "codex-cli-0-180-effort-flag-auto-review",
+    "publishedAt": "2026-12-24T03:00:00.000Z",
+    "updatedAt": "2026-12-24T00:19:37+09:00",
+    "thumbnail": {
+      "_type": "image",
+      "alt": "Screenshot of the GitHub release page for openai/codex 0.180.0, marked Latest, with the New Features list that starts with the --effort flag for codex exec and codex review",
+      "caption": "Source: OpenAI official Codex GitHub release page (screenshot)",
+      "asset": {
+        "_id": "bf9865858b8a85c41f1581e19d8b1a051d1fe8fd-1672x941",
+        "url": "/media/bf9865858b8a85c41f1581e19d8b1a051d1fe8fd-1672x941",
+        "metadata": {
+          "dimensions": {
+            "width": 1672,
+            "height": 941,
+            "aspectRatio": 1.7768331562167907
+          }
+        }
+      }
+    },
+    "bodyText": "Dates and scope\n\nAnnounced: December 23, 2026, 01:47 UTC, per the GitHub API's published_at field for the release (GitHub API — release rust-v0.180.0). The release page itself shows only \"23 Dec\" (OpenAI Codex release 0.180.0).\n\nRecorded by DECHIVE: December 24, 2026, 12:00 KST\n\nAvailability: Codex CLI version 0.180.0, marked \"Latest\" on GitHub when DECHIVE checked. Plans and regions: not stated in official sources.\n\nWhat was announced\n\nOpenAI released Codex CLI 0.180.0, an update to its coding agent for the terminal [1]. The release notes list four changes that matter for most users:\n\nA new --effort flag. The release notes say: \"Set reasoning effort with --effort in codex exec and codex review.\" [1]\n\nAutomatic approval review by default. The release notes say: \"Eligible workspace-write sessions now default to automatic approval review, while respecting explicit reviewer choices and managed policies.\" [1]\n\nLive progress for long MCP tasks. Codex can now follow long-running MCP tasks to the end and show live progress in the TUI (the full-screen terminal app) and in codex exec [1].\n\nBug fixes. These include a fix for /export leaving out messages, and a fix for Linux sandbox permissions across symlinks and bind mounts [1].\n\nWhat does the --effort flag do?\n\nThe --effort flag sets the reasoning effort for one codex exec or codex review run [1].\n\nThe pull request behind the flag gives the reason. Cloud exec rejected -c model_reasoning_effort=..., so --effort gives callers another way to set it [2]. The same pull request says --effort should take precedence over -c model_reasoning_effort [2]. For cloud runs, unsupported effort levels are rejected before the request is sent [2].\n\nCodex CLI 0.180.0 also adds --verbosity and --reasoning-summary for local codex exec and codex review runs [1]. Local codex exec also gets controls for service tier, approval reviewer, web search and memory reads [1].\n\nSources for the table: the release notes [1] and pull request #68370 [2].\n\nWhich sessions get automatic approval review?\n\nCodex now uses automatic review for eligible sessions when no reviewer is set [3]. For sessions that are not eligible, pull request #68884 says: \"Otherwise, default to manual review.\" [3] The pull request does not say directly what the default was before Codex CLI 0.180.0.\n\nPull request #68884 says a session is eligible only when all four of these are true [3]:\n\nThe same pull request says Codex will \"continue to respect explicit reviewer choices and managed requirements\" [3]. So a reviewer that you set yourself, or one set by a managed policy, still wins.\n\nWhat else was fixed?\n\nThe release notes list these bug fixes [1]:\n\n/export no longer silently leaves out messages when the conversation history is only partly loaded.\n\nThe Linux sandbox now enforces permissions across symlinks and bind mounts. Runs that happen at the same time no longer remove mount points that another run is using.\n\nOther fixes cover Cloud thread reconnects, auto-compaction before a turn, external editors on Windows, and right-to-left text.\n\nCodex CLI 0.180.0 also lets you start a new session, resume a thread or open settings while a turn is running [1].\n\nWhat the official sources don't say\n\nWhat the default reviewer was before Codex CLI 0.180.0. Pull request #68884 only says that sessions that are not eligible default to manual review.\n\nWhich values --effort accepts. Pull request #68370 does not list them.\n\nWhat \"automatic approval review\" checks, in plain words, or how strict it is.\n\nA named setting to turn automatic review off. The sources only say that explicit reviewer choices are respected.\n\nWhether the change applies to every ChatGPT plan or every region.\n\nHow to install or update. The release page has no install steps. Before\n\nUsers who wanted to set reasoning effort in cloud codex exec could not use -c model_reasoning_effort=..., because cloud exec rejected it [2]. The sources DECHIVE read do not state the earlier default reviewer for sessions with no reviewer set.\n\nNow\n\nOne --effort flag works in codex exec and codex review. Eligible workspace-write sessions use automatic approval review by default. Long MCP tasks show live progress in the TUI and in codex exec [1].\n\nWhat it means — DECHIVE's read\n\nThe --effort flag looks most useful for scripts and CI jobs. A script can now ask for more or less reasoning on each run, without changing the config file.\n\nThe bigger change may be the review default. Some approval steps that a person used to answer may now be handled automatically. That can save time. It also means that people who want to approve each step themselves may need to set a reviewer on purpose. DECHIVE has not tested how the automatic review behaves. Use case A — Lighter quick checks in a script\n\nWho it's for: developers who run codex exec or codex review in scripts or CI.\n\nHow to start: update to 0.180.0 and add --effort to the command. Use a lower setting for small jobs and a higher one for hard reviews.\n\nWatch out: the accepted values are not listed in the sources DECHIVE read. Check codex exec --help on your own machine first.\n\nUse case B — Keeping a person in the approval loop\n\nWho it's for: teams that want a person to approve every risky step.\n\nHow to start: check whether your sessions meet the four conditions above. If they do, set an explicit approval reviewer, because explicit choices are respected.\n\nWatch out: the release notes do not name the exact setting for turning automatic review off. Test it in a safe project first.\n\nUse case C — Watching long MCP jobs\n\nWho it's for: people who connect Codex to MCP servers that run long tasks.\n\nHow to start: run the task in the TUI or with codex exec and watch the live progress.\n\nWatch out: the changelog describes live progress for \"MCP tool calls backed by tasks\" [4]. A server that does not return tasks may look the same as before.\n\nSources checked\n\nOpenAI, \"Release 0.180.0 · openai/codex\" — the date \"23 Dec\", the \"Latest\" label, the --effort flag, the other new flags, default automatic approval review, MCP progress, and the bug fixes.\n\nOpenAI, \"Add --effort to codex exec and codex review (#68370)\" — why the flag was added, its precedence over -c model_reasoning_effort, and cloud checks.\n\nOpenAI, \"Default to auto review for eligible workspace-write sessions (#68884)\" — the four eligibility conditions, manual review for sessions that are not eligible, and respect for explicit reviewer choices.\n\nOpenAI, \"Full Changelog on Release 0.180.0\" — the changelog entries \"Support MCP tool calls that return tasks\" (#68372) and \"Show live progress for MCP tool calls backed by tasks\" (#68972).\n\nGitHub, \"Release rust-v0.180.0 (GitHub REST API)\" — the full release date: published_at \"2026-12-23T01:47:07Z\".",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "b1",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s0",
+            "marks": [],
+            "text": "Dates and scope"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bb",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5",
+            "_type": "link",
+            "href": "https://api.github.com/repos/openai/codex/releases/tags/rust-v0.180.0",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l8",
+            "_type": "link",
+            "href": "https://github.com/openai/codex/releases/tag/rust-v0.180.0",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2",
+            "marks": [],
+            "text": "Announced: December 23, 2026, 01:47 UTC, per the GitHub API's "
+          },
+          {
+            "_type": "span",
+            "_key": "s3",
+            "marks": ["code"],
+            "text": "published_at"
+          },
+          {
+            "_type": "span",
+            "_key": "s4",
+            "marks": [],
+            "text": " field for the release ("
+          },
+          {
+            "_type": "span",
+            "_key": "s6",
+            "marks": ["l5"],
+            "text": "GitHub API — release rust-v0.180.0"
+          },
+          {
+            "_type": "span",
+            "_key": "s7",
+            "marks": [],
+            "text": "). The release page itself shows only \"23 Dec\" ("
+          },
+          {
+            "_type": "span",
+            "_key": "s9",
+            "marks": ["l8"],
+            "text": "OpenAI Codex release 0.180.0"
+          },
+          { "_type": "span", "_key": "sa", "marks": [], "text": ")." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bd",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sc",
+            "marks": [],
+            "text": "Recorded by DECHIVE: December 24, 2026, 12:00 KST"
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bf",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "se",
+            "marks": [],
+            "text": "Availability: Codex CLI version 0.180.0, marked \"Latest\" on GitHub when DECHIVE checked. Plans and regions: not stated in official sources."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bh",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sg",
+            "marks": [],
+            "text": "What was announced"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bm",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lj",
+            "_type": "link",
+            "href": "https://github.com/openai/codex/releases/tag/rust-v0.180.0",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "si",
+            "marks": [],
+            "text": "OpenAI released Codex CLI 0.180.0, an update to its coding agent for the terminal "
+          },
+          { "_type": "span", "_key": "sk", "marks": ["lj"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "sl",
+            "marks": [],
+            "text": ". The release notes list four changes that matter for most users:"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bz",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lx",
+            "_type": "link",
+            "href": "https://github.com/openai/codex/releases/tag/rust-v0.180.0",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sn",
+            "marks": ["strong"],
+            "text": "A new "
+          },
+          {
+            "_type": "span",
+            "_key": "so",
+            "marks": ["strong", "code"],
+            "text": "--effort"
+          },
+          {
+            "_type": "span",
+            "_key": "sp",
+            "marks": ["strong"],
+            "text": " flag."
+          },
+          {
+            "_type": "span",
+            "_key": "sq",
+            "marks": [],
+            "text": " The release notes say: \"Set reasoning effort with "
+          },
+          {
+            "_type": "span",
+            "_key": "sr",
+            "marks": ["code"],
+            "text": "--effort"
+          },
+          { "_type": "span", "_key": "ss", "marks": [], "text": " in " },
+          {
+            "_type": "span",
+            "_key": "st",
+            "marks": ["code"],
+            "text": "codex exec"
+          },
+          { "_type": "span", "_key": "su", "marks": [], "text": " and " },
+          {
+            "_type": "span",
+            "_key": "sv",
+            "marks": ["code"],
+            "text": "codex review"
+          },
+          { "_type": "span", "_key": "sw", "marks": [], "text": ".\" " },
+          { "_type": "span", "_key": "sy", "marks": ["lx"], "text": "[1]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b16",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l14",
+            "_type": "link",
+            "href": "https://github.com/openai/codex/releases/tag/rust-v0.180.0",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s10",
+            "marks": ["strong"],
+            "text": "Automatic approval review by default."
+          },
+          {
+            "_type": "span",
+            "_key": "s11",
+            "marks": [],
+            "text": " The release notes say: \"Eligible "
+          },
+          {
+            "_type": "span",
+            "_key": "s12",
+            "marks": ["code"],
+            "text": "workspace-write"
+          },
+          {
+            "_type": "span",
+            "_key": "s13",
+            "marks": [],
+            "text": " sessions now default to automatic approval review, while respecting explicit reviewer choices and managed policies.\" "
+          },
+          { "_type": "span", "_key": "s15", "marks": ["l14"], "text": "[1]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1e",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1b",
+            "_type": "link",
+            "href": "https://github.com/openai/codex/releases/tag/rust-v0.180.0",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s17",
+            "marks": ["strong"],
+            "text": "Live progress for long MCP tasks."
+          },
+          {
+            "_type": "span",
+            "_key": "s18",
+            "marks": [],
+            "text": " Codex can now follow long-running MCP tasks to the end and show live progress in the TUI (the full-screen terminal app) and in "
+          },
+          {
+            "_type": "span",
+            "_key": "s19",
+            "marks": ["code"],
+            "text": "codex exec"
+          },
+          { "_type": "span", "_key": "s1a", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s1c", "marks": ["l1b"], "text": "[1]" },
+          { "_type": "span", "_key": "s1d", "marks": [], "text": "." }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1m",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1j",
+            "_type": "link",
+            "href": "https://github.com/openai/codex/releases/tag/rust-v0.180.0",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1f",
+            "marks": ["strong"],
+            "text": "Bug fixes."
+          },
+          {
+            "_type": "span",
+            "_key": "s1g",
+            "marks": [],
+            "text": " These include a fix for "
+          },
+          {
+            "_type": "span",
+            "_key": "s1h",
+            "marks": ["code"],
+            "text": "/export"
+          },
+          {
+            "_type": "span",
+            "_key": "s1i",
+            "marks": [],
+            "text": " leaving out messages, and a fix for Linux sandbox permissions across symlinks and bind mounts "
+          },
+          { "_type": "span", "_key": "s1k", "marks": ["l1j"], "text": "[1]" },
+          { "_type": "span", "_key": "s1l", "marks": [], "text": "." }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1o",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1n",
+            "marks": [],
+            "text": "What does the --effort flag do?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1z",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1w",
+            "_type": "link",
+            "href": "https://github.com/openai/codex/releases/tag/rust-v0.180.0",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s1p", "marks": [], "text": "The " },
+          {
+            "_type": "span",
+            "_key": "s1q",
+            "marks": ["code"],
+            "text": "--effort"
+          },
+          {
+            "_type": "span",
+            "_key": "s1r",
+            "marks": [],
+            "text": " flag sets the reasoning effort for one "
+          },
+          {
+            "_type": "span",
+            "_key": "s1s",
+            "marks": ["code"],
+            "text": "codex exec"
+          },
+          { "_type": "span", "_key": "s1t", "marks": [], "text": " or " },
+          {
+            "_type": "span",
+            "_key": "s1u",
+            "marks": ["code"],
+            "text": "codex review"
+          },
+          { "_type": "span", "_key": "s1v", "marks": [], "text": " run " },
+          { "_type": "span", "_key": "s1x", "marks": ["l1w"], "text": "[1]" },
+          { "_type": "span", "_key": "s1y", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2i",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l25",
+            "_type": "link",
+            "href": "https://github.com/openai/codex/pull/68370",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l2c",
+            "_type": "link",
+            "href": "https://github.com/openai/codex/pull/68370",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l2f",
+            "_type": "link",
+            "href": "https://github.com/openai/codex/pull/68370",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s20",
+            "marks": [],
+            "text": "The pull request behind the flag gives the reason. Cloud exec rejected "
+          },
+          {
+            "_type": "span",
+            "_key": "s21",
+            "marks": ["code"],
+            "text": "-c model_reasoning_effort=..."
+          },
+          { "_type": "span", "_key": "s22", "marks": [], "text": ", so " },
+          {
+            "_type": "span",
+            "_key": "s23",
+            "marks": ["code"],
+            "text": "--effort"
+          },
+          {
+            "_type": "span",
+            "_key": "s24",
+            "marks": [],
+            "text": " gives callers another way to set it "
+          },
+          { "_type": "span", "_key": "s26", "marks": ["l25"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "s27",
+            "marks": [],
+            "text": ". The same pull request says "
+          },
+          {
+            "_type": "span",
+            "_key": "s28",
+            "marks": ["code"],
+            "text": "--effort"
+          },
+          {
+            "_type": "span",
+            "_key": "s29",
+            "marks": [],
+            "text": " should take precedence over "
+          },
+          {
+            "_type": "span",
+            "_key": "s2a",
+            "marks": ["code"],
+            "text": "-c model_reasoning_effort"
+          },
+          { "_type": "span", "_key": "s2b", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s2d", "marks": ["l2c"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "s2e",
+            "marks": [],
+            "text": ". For cloud runs, unsupported effort levels are rejected before the request is sent "
+          },
+          { "_type": "span", "_key": "s2g", "marks": ["l2f"], "text": "[2]" },
+          { "_type": "span", "_key": "s2h", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b30",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2s",
+            "_type": "link",
+            "href": "https://github.com/openai/codex/releases/tag/rust-v0.180.0",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l2x",
+            "_type": "link",
+            "href": "https://github.com/openai/codex/releases/tag/rust-v0.180.0",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2j",
+            "marks": [],
+            "text": "Codex CLI 0.180.0 also adds "
+          },
+          {
+            "_type": "span",
+            "_key": "s2k",
+            "marks": ["code"],
+            "text": "--verbosity"
+          },
+          { "_type": "span", "_key": "s2l", "marks": [], "text": " and " },
+          {
+            "_type": "span",
+            "_key": "s2m",
+            "marks": ["code"],
+            "text": "--reasoning-summary"
+          },
+          {
+            "_type": "span",
+            "_key": "s2n",
+            "marks": [],
+            "text": " for local "
+          },
+          {
+            "_type": "span",
+            "_key": "s2o",
+            "marks": ["code"],
+            "text": "codex exec"
+          },
+          { "_type": "span", "_key": "s2p", "marks": [], "text": " and " },
+          {
+            "_type": "span",
+            "_key": "s2q",
+            "marks": ["code"],
+            "text": "codex review"
+          },
+          { "_type": "span", "_key": "s2r", "marks": [], "text": " runs " },
+          { "_type": "span", "_key": "s2t", "marks": ["l2s"], "text": "[1]" },
+          { "_type": "span", "_key": "s2u", "marks": [], "text": ". Local " },
+          {
+            "_type": "span",
+            "_key": "s2v",
+            "marks": ["code"],
+            "text": "codex exec"
+          },
+          {
+            "_type": "span",
+            "_key": "s2w",
+            "marks": [],
+            "text": " also gets controls for service tier, approval reviewer, web search and memory reads "
+          },
+          { "_type": "span", "_key": "s2y", "marks": ["l2x"], "text": "[1]" },
+          { "_type": "span", "_key": "s2z", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t36",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r31",
+            "cells": ["Flag", "Works in", "Where it works"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r32",
+            "cells": [
+              "`--effort`",
+              "`codex exec`, `codex review`",
+              "Local and cloud"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r33",
+            "cells": ["`--verbosity`", "`codex exec`, `codex review`", "Local"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r34",
+            "cells": [
+              "`--reasoning-summary`",
+              "`codex exec`, `codex review`",
+              "Local"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r35",
+            "cells": ["`--approvals-reviewer`", "`codex exec`", "Local"]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3e",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l38",
+            "_type": "link",
+            "href": "https://github.com/openai/codex/releases/tag/rust-v0.180.0",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l3b",
+            "_type": "link",
+            "href": "https://github.com/openai/codex/pull/68370",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s37",
+            "marks": [],
+            "text": "Sources for the table: the release notes "
+          },
+          { "_type": "span", "_key": "s39", "marks": ["l38"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s3a",
+            "marks": [],
+            "text": " and pull request #68370 "
+          },
+          { "_type": "span", "_key": "s3c", "marks": ["l3b"], "text": "[2]" },
+          { "_type": "span", "_key": "s3d", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3g",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3f",
+            "marks": [],
+            "text": "Which sessions get automatic approval review?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3o",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3i",
+            "_type": "link",
+            "href": "https://github.com/openai/codex/pull/68884",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l3l",
+            "_type": "link",
+            "href": "https://github.com/openai/codex/pull/68884",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3h",
+            "marks": [],
+            "text": "Codex now uses automatic review for eligible sessions when no reviewer is set "
+          },
+          { "_type": "span", "_key": "s3j", "marks": ["l3i"], "text": "[3]" },
+          {
+            "_type": "span",
+            "_key": "s3k",
+            "marks": [],
+            "text": ". For sessions that are not eligible, pull request #68884 says: \"Otherwise, default to manual review.\" "
+          },
+          { "_type": "span", "_key": "s3m", "marks": ["l3l"], "text": "[3]" },
+          {
+            "_type": "span",
+            "_key": "s3n",
+            "marks": [],
+            "text": " The pull request does not say directly what the default was before Codex CLI 0.180.0."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3t",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3q",
+            "_type": "link",
+            "href": "https://github.com/openai/codex/pull/68884",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3p",
+            "marks": [],
+            "text": "Pull request #68884 says a session is eligible only when all four of these are true "
+          },
+          { "_type": "span", "_key": "s3r", "marks": ["l3q"], "text": "[3]" },
+          { "_type": "span", "_key": "s3s", "marks": [], "text": ":" }
+        ]
+      },
+      {
+        "_type": "relatedImage",
+        "_key": "i3u",
+        "alt": "A checklist with four conditions that must all be true. One: the OpenAI provider uses the default endpoint or a recognized OpenAI API URL. Two: Guardian approval is enabled. Three: the approval policy supports Guardian. Four: the session's permissions resolve to workspace-write. If all four are true and no reviewer is set, the default becomes automatic approval review.",
+        "caption": "All four conditions must be true before automatic review becomes the default · DECHIVE",
+        "asset": {
+          "_id": "89e003494367e50692f051f52e1e87463f0b495e-1672x941",
+          "url": "/media/89e003494367e50692f051f52e1e87463f0b495e-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
+        "_type": "table",
+        "_key": "t40",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r3v",
+            "cells": ["Condition", "What it means"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3w",
+            "cells": [
+              "OpenAI provider",
+              "The default endpoint or a recognized OpenAI API URL"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3x",
+            "cells": ["Guardian approval", "Turned on"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3y",
+            "cells": ["Approval policy", "One that supports Guardian"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3z",
+            "cells": ["Permissions", "Resolve to `workspace-write`"]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b45",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l42",
+            "_type": "link",
+            "href": "https://github.com/openai/codex/pull/68884",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s41",
+            "marks": [],
+            "text": "The same pull request says Codex will \"continue to respect explicit reviewer choices and managed requirements\" "
+          },
+          { "_type": "span", "_key": "s43", "marks": ["l42"], "text": "[3]" },
+          {
+            "_type": "span",
+            "_key": "s44",
+            "marks": [],
+            "text": ". So a reviewer that you set yourself, or one set by a managed policy, still wins."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b47",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s46",
+            "marks": [],
+            "text": "What else was fixed?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4c",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l49",
+            "_type": "link",
+            "href": "https://github.com/openai/codex/releases/tag/rust-v0.180.0",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s48",
+            "marks": [],
+            "text": "The release notes list these bug fixes "
+          },
+          { "_type": "span", "_key": "s4a", "marks": ["l49"], "text": "[1]" },
+          { "_type": "span", "_key": "s4b", "marks": [], "text": ":" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4f",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4d",
+            "marks": ["code"],
+            "text": "/export"
+          },
+          {
+            "_type": "span",
+            "_key": "s4e",
+            "marks": [],
+            "text": " no longer silently leaves out messages when the conversation history is only partly loaded."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4h",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4g",
+            "marks": [],
+            "text": "The Linux sandbox now enforces permissions across symlinks and bind mounts. Runs that happen at the same time no longer remove mount points that another run is using."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4j",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4i",
+            "marks": [],
+            "text": "Other fixes cover Cloud thread reconnects, auto-compaction before a turn, external editors on Windows, and right-to-left text."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4o",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4l",
+            "_type": "link",
+            "href": "https://github.com/openai/codex/releases/tag/rust-v0.180.0",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4k",
+            "marks": [],
+            "text": "Codex CLI 0.180.0 also lets you start a new session, resume a thread or open settings while a turn is running "
+          },
+          { "_type": "span", "_key": "s4m", "marks": ["l4l"], "text": "[1]" },
+          { "_type": "span", "_key": "s4n", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4q",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4p",
+            "marks": [],
+            "text": "What the official sources don't say"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4s",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4r",
+            "marks": [],
+            "text": "What the default reviewer was before Codex CLI 0.180.0. Pull request #68884 only says that sessions that are not eligible default to manual review."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4w",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4t",
+            "marks": [],
+            "text": "Which values "
+          },
+          {
+            "_type": "span",
+            "_key": "s4u",
+            "marks": ["code"],
+            "text": "--effort"
+          },
+          {
+            "_type": "span",
+            "_key": "s4v",
+            "marks": [],
+            "text": " accepts. Pull request #68370 does not list them."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4y",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4x",
+            "marks": [],
+            "text": "What \"automatic approval review\" checks, in plain words, or how strict it is."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b50",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4z",
+            "marks": [],
+            "text": "A named setting to turn automatic review off. The sources only say that explicit reviewer choices are respected."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b52",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s51",
+            "marks": [],
+            "text": "Whether the change applies to every ChatGPT plan or every region."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b54",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s53",
+            "marks": [],
+            "text": "How to install or update. The release page has no install steps."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      }
+    ],
+    "changes": [
+      {
+        "_type": "block",
+        "_key": "b56",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s55", "marks": [], "text": "Before" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5f",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5c",
+            "_type": "link",
+            "href": "https://github.com/openai/codex/pull/68370",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s57",
+            "marks": [],
+            "text": "Users who wanted to set reasoning effort in cloud "
+          },
+          {
+            "_type": "span",
+            "_key": "s58",
+            "marks": ["code"],
+            "text": "codex exec"
+          },
+          {
+            "_type": "span",
+            "_key": "s59",
+            "marks": [],
+            "text": " could not use "
+          },
+          {
+            "_type": "span",
+            "_key": "s5a",
+            "marks": ["code"],
+            "text": "-c model_reasoning_effort=..."
+          },
+          {
+            "_type": "span",
+            "_key": "s5b",
+            "marks": [],
+            "text": ", because cloud exec rejected it "
+          },
+          { "_type": "span", "_key": "s5d", "marks": ["l5c"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "s5e",
+            "marks": [],
+            "text": ". The sources DECHIVE read do not state the earlier default reviewer for sessions with no reviewer set."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5h",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s5g", "marks": [], "text": "Now" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5w",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5t",
+            "_type": "link",
+            "href": "https://github.com/openai/codex/releases/tag/rust-v0.180.0",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s5i", "marks": [], "text": "One " },
+          {
+            "_type": "span",
+            "_key": "s5j",
+            "marks": ["code"],
+            "text": "--effort"
+          },
+          {
+            "_type": "span",
+            "_key": "s5k",
+            "marks": [],
+            "text": " flag works in "
+          },
+          {
+            "_type": "span",
+            "_key": "s5l",
+            "marks": ["code"],
+            "text": "codex exec"
+          },
+          { "_type": "span", "_key": "s5m", "marks": [], "text": " and " },
+          {
+            "_type": "span",
+            "_key": "s5n",
+            "marks": ["code"],
+            "text": "codex review"
+          },
+          {
+            "_type": "span",
+            "_key": "s5o",
+            "marks": [],
+            "text": ". Eligible "
+          },
+          {
+            "_type": "span",
+            "_key": "s5p",
+            "marks": ["code"],
+            "text": "workspace-write"
+          },
+          {
+            "_type": "span",
+            "_key": "s5q",
+            "marks": [],
+            "text": " sessions use automatic approval review by default. Long MCP tasks show live progress in the TUI and in "
+          },
+          {
+            "_type": "span",
+            "_key": "s5r",
+            "marks": ["code"],
+            "text": "codex exec"
+          },
+          { "_type": "span", "_key": "s5s", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s5u", "marks": ["l5t"], "text": "[1]" },
+          { "_type": "span", "_key": "s5v", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5y",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5x",
+            "marks": [],
+            "text": "What it means — DECHIVE's read"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b62",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s5z", "marks": [], "text": "The " },
+          {
+            "_type": "span",
+            "_key": "s60",
+            "marks": ["code"],
+            "text": "--effort"
+          },
+          {
+            "_type": "span",
+            "_key": "s61",
+            "marks": [],
+            "text": " flag looks most useful for scripts and CI jobs. A script can now ask for more or less reasoning on each run, without changing the config file."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b64",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s63",
+            "marks": [],
+            "text": "The bigger change may be the review default. Some approval steps that a person used to answer may now be handled automatically. That can save time. It also means that people who want to approve each step themselves may need to set a reviewer on purpose. DECHIVE has not tested how the automatic review behaves."
+          }
+        ]
+      }
+    ],
+    "possibilities": [
+      {
+        "_type": "block",
+        "_key": "b66",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s65",
+            "marks": [],
+            "text": "Use case A — Lighter quick checks in a script"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6c",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s67",
+            "marks": [],
+            "text": "Who it's for: developers who run "
+          },
+          {
+            "_type": "span",
+            "_key": "s68",
+            "marks": ["code"],
+            "text": "codex exec"
+          },
+          { "_type": "span", "_key": "s69", "marks": [], "text": " or " },
+          {
+            "_type": "span",
+            "_key": "s6a",
+            "marks": ["code"],
+            "text": "codex review"
+          },
+          {
+            "_type": "span",
+            "_key": "s6b",
+            "marks": [],
+            "text": " in scripts or CI."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6g",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6d",
+            "marks": [],
+            "text": "How to start: update to 0.180.0 and add "
+          },
+          {
+            "_type": "span",
+            "_key": "s6e",
+            "marks": ["code"],
+            "text": "--effort"
+          },
+          {
+            "_type": "span",
+            "_key": "s6f",
+            "marks": [],
+            "text": " to the command. Use a lower setting for small jobs and a higher one for hard reviews."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6k",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6h",
+            "marks": [],
+            "text": "Watch out: the accepted values are not listed in the sources DECHIVE read. Check "
+          },
+          {
+            "_type": "span",
+            "_key": "s6i",
+            "marks": ["code"],
+            "text": "codex exec --help"
+          },
+          {
+            "_type": "span",
+            "_key": "s6j",
+            "marks": [],
+            "text": " on your own machine first."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6m",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6l",
+            "marks": [],
+            "text": "Use case B — Keeping a person in the approval loop"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6o",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6n",
+            "marks": [],
+            "text": "Who it's for: teams that want a person to approve every risky step."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6q",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6p",
+            "marks": [],
+            "text": "How to start: check whether your sessions meet the four conditions above. If they do, set an explicit approval reviewer, because explicit choices are respected."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6s",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6r",
+            "marks": [],
+            "text": "Watch out: the release notes do not name the exact setting for turning automatic review off. Test it in a safe project first."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6u",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6t",
+            "marks": [],
+            "text": "Use case C — Watching long MCP jobs"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6w",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6v",
+            "marks": [],
+            "text": "Who it's for: people who connect Codex to MCP servers that run long tasks."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b70",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6x",
+            "marks": [],
+            "text": "How to start: run the task in the TUI or with "
+          },
+          {
+            "_type": "span",
+            "_key": "s6y",
+            "marks": ["code"],
+            "text": "codex exec"
+          },
+          {
+            "_type": "span",
+            "_key": "s6z",
+            "marks": [],
+            "text": " and watch the live progress."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b75",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l72",
+            "_type": "link",
+            "href": "https://github.com/openai/codex/releases/tag/rust-v0.180.0",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s71",
+            "marks": [],
+            "text": "Watch out: the changelog describes live progress for \"MCP tool calls backed by tasks\" "
+          },
+          { "_type": "span", "_key": "s73", "marks": ["l72"], "text": "[4]" },
+          {
+            "_type": "span",
+            "_key": "s74",
+            "marks": [],
+            "text": ". A server that does not return tasks may look the same as before."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b77",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s76",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7e",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l79",
+            "_type": "link",
+            "href": "https://github.com/openai/codex/releases/tag/rust-v0.180.0",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s78", "marks": [], "text": "OpenAI, \"" },
+          {
+            "_type": "span",
+            "_key": "s7a",
+            "marks": ["l79"],
+            "text": "Release 0.180.0 · openai/codex"
+          },
+          {
+            "_type": "span",
+            "_key": "s7b",
+            "marks": [],
+            "text": "\" — the date \"23 Dec\", the \"Latest\" label, the "
+          },
+          {
+            "_type": "span",
+            "_key": "s7c",
+            "marks": ["code"],
+            "text": "--effort"
+          },
+          {
+            "_type": "span",
+            "_key": "s7d",
+            "marks": [],
+            "text": " flag, the other new flags, default automatic approval review, MCP progress, and the bug fixes."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b7r",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l7g",
+            "_type": "link",
+            "href": "https://github.com/openai/codex/pull/68370",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s7f", "marks": [], "text": "OpenAI, \"" },
+          { "_type": "span", "_key": "s7h", "marks": ["l7g"], "text": "Add " },
+          {
+            "_type": "span",
+            "_key": "s7i",
+            "marks": ["code", "l7g"],
+            "text": "--effort"
+          },
+          { "_type": "span", "_key": "s7j", "marks": ["l7g"], "text": " to " },
+          {
+            "_type": "span",
+            "_key": "s7k",
+            "marks": ["code", "l7g"],
+            "text": "codex exec"
+          },
+          { "_type": "span", "_key": "s7l", "marks": ["l7g"], "text": " and " },
+          {
+            "_type": "span",
+            "_key": "s7m",
+            "marks": ["code", "l7g"],
+            "text": "codex review"
+          },
+          {
+            "_type": "span",
+            "_key": "s7n",
+            "marks": ["l7g"],
+            "text": " (#68370)"
+          },
+          {
+            "_type": "span",
+            "_key": "s7o",
+            "marks": [],
+            "text": "\" — why the flag was added, its precedence over "
+          },
+          {
+            "_type": "span",
+            "_key": "s7p",
+            "marks": ["code"],
+            "text": "-c model_reasoning_effort"
+          },
+          {
+            "_type": "span",
+            "_key": "s7q",
+            "marks": [],
+            "text": ", and cloud checks."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b7w",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l7t",
+            "_type": "link",
+            "href": "https://github.com/openai/codex/pull/68884",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s7s", "marks": [], "text": "OpenAI, \"" },
+          {
+            "_type": "span",
+            "_key": "s7u",
+            "marks": ["l7t"],
+            "text": "Default to auto review for eligible workspace-write sessions (#68884)"
+          },
+          {
+            "_type": "span",
+            "_key": "s7v",
+            "marks": [],
+            "text": "\" — the four eligibility conditions, manual review for sessions that are not eligible, and respect for explicit reviewer choices."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b81",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l7y",
+            "_type": "link",
+            "href": "https://github.com/openai/codex/releases/tag/rust-v0.180.0",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s7x", "marks": [], "text": "OpenAI, \"" },
+          {
+            "_type": "span",
+            "_key": "s7z",
+            "marks": ["l7y"],
+            "text": "Full Changelog on Release 0.180.0"
+          },
+          {
+            "_type": "span",
+            "_key": "s80",
+            "marks": [],
+            "text": "\" — the changelog entries \"Support MCP tool calls that return tasks\" (#68372) and \"Show live progress for MCP tool calls backed by tasks\" (#68972)."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b88",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l83",
+            "_type": "link",
+            "href": "https://api.github.com/repos/openai/codex/releases/tags/rust-v0.180.0",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s82", "marks": [], "text": "GitHub, \"" },
+          {
+            "_type": "span",
+            "_key": "s84",
+            "marks": ["l83"],
+            "text": "Release rust-v0.180.0 (GitHub REST API)"
+          },
+          {
+            "_type": "span",
+            "_key": "s85",
+            "marks": [],
+            "text": "\" — the full release date: "
+          },
+          {
+            "_type": "span",
+            "_key": "s86",
+            "marks": ["code"],
+            "text": "published_at"
+          },
+          {
+            "_type": "span",
+            "_key": "s87",
+            "marks": [],
+            "text": " \"2026-12-23T01:47:07Z\"."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      }
+    ],
+    "officialLink": "https://github.com/openai/codex/releases/tag/rust-v0.180.0",
+    "officialLinkLabel": "OpenAI — Codex release 0.180.0 (GitHub)"
+  },
+  {
     "_id": "ai-update-elevenlabs-dubbing-v2-5-default-voice-design-v4-api",
     "title": "ElevenLabs Dubbing v2.5 becomes default; Voice Design v4 in API",
     "summary": "ElevenLabs made Dubbing v2.5 its default dubbing model on December 21, 2026. Voice Design v4 also reached the API, but only if you set model_id.",
