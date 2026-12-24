@@ -1,5 +1,794 @@
 [
   {
+    "_id": "knowledge-what-is-ai-dubbing-and-lip-sync",
+    "title": "How does AI dubbing work — and how does lip sync match the mouth to new audio?",
+    "summary": "AI dubbing creates speech in another language, and lip sync changes the mouth movements in a video to fit that speech. Learn how to spot where a dub goes wrong.",
+    "slug": "what-is-ai-dubbing-and-lip-sync",
+    "publishedAt": "2026-12-24T00:02:21+09:00",
+    "updatedAt": "2026-12-24T00:02:21+09:00",
+    "category": "How AI Works",
+    "categorySlug": "how-ai-works",
+    "layer": "topics",
+    "tags": ["voice", "generation"],
+    "keywords": [
+      "how AI dubbing works",
+      "AI lip sync",
+      "video translation",
+      "dubbing vs lip sync",
+      "dubbed audio out of sync",
+      "Wav2Lip"
+    ],
+    "thumbnail": {
+      "_type": "image",
+      "alt": "A silver microphone stands beside a wooden puppet with a hinged jaw.",
+      "caption": "The microphone represents the new voice, and the puppet’s jaw represents the movement that follows it. · DECHIVE",
+      "asset": {
+        "_id": "680fcedb7507acc9511757a5b258d5a35c316e59-1672x941",
+        "url": "/media/680fcedb7507acc9511757a5b258d5a35c316e59-1672x941",
+        "metadata": {
+          "dimensions": {
+            "width": 1672,
+            "height": 941,
+            "aspectRatio": 1.7768331562167907
+          }
+        }
+      }
+    },
+    "bodyText": "AI dubbing creates a new voice track in another language, and AI lip sync changes how the mouth moves on screen to match the new sounds. [1] A line can start and end right on cue and still look strange. Watch what happens in the middle of the line.\n\nOn December 21, 2026, ElevenLabs announced Eleven Lipsync alongside Dubbing v2.5. One example in the announcement makes the distinction clear. You can replace a line of dialogue and have the mouth follow the recording, even if you keep the same language. [1] [5]\n\nWhat changes when you switch languages?\n\nOn YouTube, you can switch between the original audio and an automatic dub. Try it during a conversation. Listen for the moment a guest finishes an answer and the host comes back in. That gives you a way to judge the timing of a whole line. [3]\n\nNow watch the guest’s lips. Imagine the translation puts a pause in a different place. The guest might appear to keep talking through the silence, then close their mouth just as the voice picks up again. Both versions could still end before the host speaks.\n\nHow does a dub keep the speakers apart?\n\nThink of an interview recorded with music playing underneath. A dub has to keep track of who says what. The host should still sound like the host after the guest interrupts. ElevenLabs says its dubbing system can detect different speakers even when their voices overlap. [2]\n\nThe words need a separate check. A transcript records what the system heard in the original language. The translation gives the speaker a new line to say. If a name sounds wrong, compare the name in the recording with the transcript, then look at the translation. YouTube flags background noise as a possible source of errors and names and idioms as translation challenges. [3]\n\nThe next question is how to say the line. A familiar voice can carry an unfamiliar accent into the new language. ElevenLabs lets you adjust how closely a generated voice resembles the original. The company says a closer match can sound less natural when the languages have very different speech sounds. [2]\n\nThe voice also has to fit back into the scene. Dubbing v2.5 accepts a recording with the voices and music already mixed together. ElevenLabs says the system returns a complete soundtrack and follows the original balance between speech and background sound. [2]\n\nHow does the model know when to close the mouth?\n\nTry saying “map” and “am” slowly. Notice where your lips meet for the m. Now imagine moving the entire recording forward or back. You can shift when the word starts, but the m stays in the same place within that word.\n\nThe researchers behind Wav2Lip showed one way to generate new movements inside a word. Their model gets a reference image of the face and a video frame with the lower half of the face hidden. The visible part gives the model a clue about the angle of the head. The model combines those visual clues with a short stretch of audio to draw a new face frame. [4]\n\nHow does the model learn whether the timing is right? During training, a separate model checks a run of lower-face images against the speech. It has learned to tell matching sound and movement from mismatched pairs. A poor match gives the image generator a signal to improve. The researchers found that a check based on a single frame works less well than one that looks at several frames in a row. [4]\n\nThat describes Wav2Lip. The ElevenLabs documentation does not establish whether Eleven Lipsync uses the same method. [5]\n\nWhen can a good dub still look awkward?\n\nWatch for a guest turning sideways or raising a microphone to their lips. ElevenLabs lists both as difficult shots. Fast cuts and scenes where the speaker is hard to identify can also reduce quality. [5]\n\nA rushed voice calls for a different fix. YouTube says a video may not get an automatic dub if the original speech is too fast, because the result would be an unlistenable, sped-up dub. Changing the mouth leaves that pace intact. [3] [5]\n\nHow to check a dubbed video before publishing\n\nListen with your eyes closed. Can you follow the exchange? Mark rushed replies and any point where you lose track of who is speaking.\n\nCompare the words. Ask someone who knows both languages to check names, jokes and phrases that sound odd against the original.\n\nWatch the pauses. Replay a close-up. Look for lips that keep moving through a break in the new speech.\n\nCheck the listener. Replay the same exchange across a camera cut. When the guest speaks off screen, does the host appear to say the guest’s words?\n\nDubbing decides what you hear, and lip sync makes the visible speaker follow that recording.\n\nSources checked\n\nElevenLabs, \"Changelog\" — The December 21, 2026 announcement and replacement audio.\n\nElevenLabs, \"Dubbing\" — Speaker detection, voice similarity and background sound.\n\nYouTube Help, \"Use automatic dubbing\" — Audio selection, translation errors and speech speed.\n\nK R Prajwal et al., \"A Lip Sync Expert Is All You Need for Speech to Lip Generation In The Wild\" — How Wav2Lip generates frames and checks timing during training.\n\nElevenLabs, \"Eleven Lipsync\" — What changes in a shot and which shots are difficult. Question AI dubbing [[2]](https://elevenlabs.io/docs/overview/capabilities/dubbing) AI lip sync [[5]](https://elevenlabs.io/docs/overview/capabilities/lipsync) --- --- --- What does it need? Speech to translate and a target language Video and the audio the mouth should follow What changes? The words and the sound of the performance The visible movements of the speaking face What should you check? Meaning, voice and pace Which mouth moves and when",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "b5",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/changelog",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s0",
+            "marks": ["strong"],
+            "text": "AI dubbing creates a new voice track in another language, and AI lip sync changes how the mouth moves on screen to match the new sounds."
+          },
+          { "_type": "span", "_key": "s1", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s3", "marks": ["l2"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s4",
+            "marks": [],
+            "text": " A line can start and end right on cue and still look strange. Watch what happens in the middle of the line."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bc",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l7",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/changelog",
+            "openInNewTab": true
+          },
+          {
+            "_key": "la",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/overview/capabilities/lipsync",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6",
+            "marks": [],
+            "text": "On December 21, 2026, ElevenLabs announced Eleven Lipsync alongside Dubbing v2.5. One example in the announcement makes the distinction clear. You can replace a line of dialogue and have the mouth follow the recording, even if you keep the same language. "
+          },
+          { "_type": "span", "_key": "s8", "marks": ["l7"], "text": "[1]" },
+          { "_type": "span", "_key": "s9", "marks": [], "text": " " },
+          { "_type": "span", "_key": "sb", "marks": ["la"], "text": "[5]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "be",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sd",
+            "marks": [],
+            "text": "What changes when you switch languages?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bi",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lg",
+            "_type": "link",
+            "href": "https://support.google.com/youtube/answer/15569972?hl=en",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sf",
+            "marks": [],
+            "text": "On YouTube, you can switch between the original audio and an automatic dub. Try it during a conversation. Listen for the moment a guest finishes an answer and the host comes back in. That gives you a way to judge the timing of a whole line. "
+          },
+          { "_type": "span", "_key": "sh", "marks": ["lg"], "text": "[3]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bk",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sj",
+            "marks": [],
+            "text": "Now watch the guest’s lips. Imagine the translation puts a pause in a different place. The guest might appear to keep talking through the silence, then close their mouth just as the voice picks up again. Both versions could still end before the host speaks."
+          }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "tq",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "rl",
+            "cells": [
+              "Question",
+              "AI dubbing [[2]](https://elevenlabs.io/docs/overview/capabilities/dubbing)",
+              "AI lip sync [[5]](https://elevenlabs.io/docs/overview/capabilities/lipsync)"
+            ]
+          },
+          { "_type": "tableRow", "_key": "rm", "cells": ["---", "---", "---"] },
+          {
+            "_type": "tableRow",
+            "_key": "rn",
+            "cells": [
+              "What does it need?",
+              "Speech to translate and a target language",
+              "Video and the audio the mouth should follow"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "ro",
+            "cells": [
+              "What changes?",
+              "The words and the sound of the performance",
+              "The visible movements of the speaking face"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rp",
+            "cells": [
+              "What should you check?",
+              "Meaning, voice and pace",
+              "Which mouth moves and when"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "bodyImage",
+        "_key": "ir",
+        "alt": "Dubbing turns original speech into translated speech. Lip sync takes that same translated speech and the original video and changes the speaker’s mouth movements.",
+        "caption": "The voice that comes out of dubbing guides the mouth in lip sync. · DECHIVE",
+        "asset": {
+          "_id": "9be15a82821ced6ac77a31db548d476be18564ce-1672x941",
+          "url": "/media/9be15a82821ced6ac77a31db548d476be18564ce-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
+        "_type": "block",
+        "_key": "bt",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "ss",
+            "marks": [],
+            "text": "How does a dub keep the speakers apart?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bx",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lv",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/overview/capabilities/dubbing",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "su",
+            "marks": [],
+            "text": "Think of an interview recorded with music playing underneath. A dub has to keep track of who says what. The host should still sound like the host after the guest interrupts. ElevenLabs says its dubbing system can detect different speakers even when their voices overlap. "
+          },
+          { "_type": "span", "_key": "sw", "marks": ["lv"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b11",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lz",
+            "_type": "link",
+            "href": "https://support.google.com/youtube/answer/15569972?hl=en",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sy",
+            "marks": [],
+            "text": "The words need a separate check. A transcript records what the system heard in the original language. The translation gives the speaker a new line to say. If a name sounds wrong, compare the name in the recording with the transcript, then look at the translation. YouTube flags background noise as a possible source of errors and names and idioms as translation challenges. "
+          },
+          { "_type": "span", "_key": "s10", "marks": ["lz"], "text": "[3]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b15",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l13",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/overview/capabilities/dubbing",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s12",
+            "marks": [],
+            "text": "The next question is how to say the line. A familiar voice can carry an unfamiliar accent into the new language. ElevenLabs lets you adjust how closely a generated voice resembles the original. The company says a closer match can sound less natural when the languages have very different speech sounds. "
+          },
+          { "_type": "span", "_key": "s14", "marks": ["l13"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b19",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l17",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/overview/capabilities/dubbing",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s16",
+            "marks": [],
+            "text": "The voice also has to fit back into the scene. Dubbing v2.5 accepts a recording with the voices and music already mixed together. ElevenLabs says the system returns a complete soundtrack and follows the original balance between speech and background sound. "
+          },
+          { "_type": "span", "_key": "s18", "marks": ["l17"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1b",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1a",
+            "marks": [],
+            "text": "How does the model know when to close the mouth?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1h",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1c",
+            "marks": [],
+            "text": "Try saying “map” and “am” slowly. Notice where your lips meet for the "
+          },
+          { "_type": "span", "_key": "s1d", "marks": ["em"], "text": "m" },
+          {
+            "_type": "span",
+            "_key": "s1e",
+            "marks": [],
+            "text": ". Now imagine moving the entire recording forward or back. You can shift when the word starts, but the "
+          },
+          { "_type": "span", "_key": "s1f", "marks": ["em"], "text": "m" },
+          {
+            "_type": "span",
+            "_key": "s1g",
+            "marks": [],
+            "text": " stays in the same place within that word."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1l",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1j",
+            "_type": "link",
+            "href": "https://arxiv.org/pdf/2008.10010",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1i",
+            "marks": [],
+            "text": "The researchers behind Wav2Lip showed one way to generate new movements inside a word. Their model gets a reference image of the face and a video frame with the lower half of the face hidden. The visible part gives the model a clue about the angle of the head. The model combines those visual clues with a short stretch of audio to draw a new face frame. "
+          },
+          { "_type": "span", "_key": "s1k", "marks": ["l1j"], "text": "[4]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1p",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1n",
+            "_type": "link",
+            "href": "https://arxiv.org/pdf/2008.10010",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1m",
+            "marks": [],
+            "text": "How does the model learn whether the timing is right? During training, a separate model checks a run of lower-face images against the speech. It has learned to tell matching sound and movement from mismatched pairs. A poor match gives the image generator a signal to improve. The researchers found that a check based on a single frame works less well than one that looks at several frames in a row. "
+          },
+          { "_type": "span", "_key": "s1o", "marks": ["l1n"], "text": "[4]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1t",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1r",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/overview/capabilities/lipsync",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1q",
+            "marks": [],
+            "text": "That describes Wav2Lip. The ElevenLabs documentation does not establish whether Eleven Lipsync uses the same method. "
+          },
+          { "_type": "span", "_key": "s1s", "marks": ["l1r"], "text": "[5]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1v",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1u",
+            "marks": [],
+            "text": "When can a good dub still look awkward?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1z",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1x",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/overview/capabilities/lipsync",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1w",
+            "marks": [],
+            "text": "Watch for a guest turning sideways or raising a microphone to their lips. ElevenLabs lists both as difficult shots. Fast cuts and scenes where the speaker is hard to identify can also reduce quality. "
+          },
+          { "_type": "span", "_key": "s1y", "marks": ["l1x"], "text": "[5]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b26",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l21",
+            "_type": "link",
+            "href": "https://support.google.com/youtube/answer/15569972?hl=en",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l24",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/overview/capabilities/lipsync",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s20",
+            "marks": [],
+            "text": "A rushed voice calls for a different fix. YouTube says a video may not get an automatic dub if the original speech is too fast, because the result would be an unlistenable, sped-up dub. Changing the mouth leaves that pace intact. "
+          },
+          { "_type": "span", "_key": "s22", "marks": ["l21"], "text": "[3]" },
+          { "_type": "span", "_key": "s23", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s25", "marks": ["l24"], "text": "[5]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b28",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s27",
+            "marks": [],
+            "text": "How to check a dubbed video before publishing"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2b",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s29",
+            "marks": ["strong"],
+            "text": "Listen with your eyes closed."
+          },
+          {
+            "_type": "span",
+            "_key": "s2a",
+            "marks": [],
+            "text": " Can you follow the exchange? Mark rushed replies and any point where you lose track of who is speaking."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2e",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2c",
+            "marks": ["strong"],
+            "text": "Compare the words."
+          },
+          {
+            "_type": "span",
+            "_key": "s2d",
+            "marks": [],
+            "text": " Ask someone who knows both languages to check names, jokes and phrases that sound odd against the original."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2h",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2f",
+            "marks": ["strong"],
+            "text": "Watch the pauses."
+          },
+          {
+            "_type": "span",
+            "_key": "s2g",
+            "marks": [],
+            "text": " Replay a close-up. Look for lips that keep moving through a break in the new speech."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2k",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2i",
+            "marks": ["strong"],
+            "text": "Check the listener."
+          },
+          {
+            "_type": "span",
+            "_key": "s2j",
+            "marks": [],
+            "text": " Replay the same exchange across a camera cut. When the guest speaks off screen, does the host appear to say the guest’s words?"
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2m",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2l",
+            "marks": ["strong"],
+            "text": "Dubbing decides what you hear, and lip sync makes the visible speaker follow that recording."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2o",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2n",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2t",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2q",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/changelog",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2p",
+            "marks": [],
+            "text": "ElevenLabs, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s2r",
+            "marks": ["l2q"],
+            "text": "Changelog"
+          },
+          {
+            "_type": "span",
+            "_key": "s2s",
+            "marks": [],
+            "text": "\" — The December 21, 2026 announcement and replacement audio."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2y",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2v",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/overview/capabilities/dubbing",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2u",
+            "marks": [],
+            "text": "ElevenLabs, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s2w",
+            "marks": ["l2v"],
+            "text": "Dubbing"
+          },
+          {
+            "_type": "span",
+            "_key": "s2x",
+            "marks": [],
+            "text": "\" — Speaker detection, voice similarity and background sound."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b33",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l30",
+            "_type": "link",
+            "href": "https://support.google.com/youtube/answer/15569972?hl=en",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2z",
+            "marks": [],
+            "text": "YouTube Help, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s31",
+            "marks": ["l30"],
+            "text": "Use automatic dubbing"
+          },
+          {
+            "_type": "span",
+            "_key": "s32",
+            "marks": [],
+            "text": "\" — Audio selection, translation errors and speech speed."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b38",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l35",
+            "_type": "link",
+            "href": "https://arxiv.org/pdf/2008.10010",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s34",
+            "marks": [],
+            "text": "K R Prajwal et al., \""
+          },
+          {
+            "_type": "span",
+            "_key": "s36",
+            "marks": ["l35"],
+            "text": "A Lip Sync Expert Is All You Need for Speech to Lip Generation In The Wild"
+          },
+          {
+            "_type": "span",
+            "_key": "s37",
+            "marks": [],
+            "text": "\" — How Wav2Lip generates frames and checks timing during training."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3d",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3a",
+            "_type": "link",
+            "href": "https://elevenlabs.io/docs/overview/capabilities/lipsync",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s39",
+            "marks": [],
+            "text": "ElevenLabs, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s3b",
+            "marks": ["l3a"],
+            "text": "Eleven Lipsync"
+          },
+          {
+            "_type": "span",
+            "_key": "s3c",
+            "marks": [],
+            "text": "\" — What changes in a shot and which shots are difficult."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      }
+    ]
+  },
+  {
     "_id": "knowledge-what-is-usage-based-pricing-for-ai",
     "title": "AI chatbot subscription or pay-as-you-go? — How to compare costs for the work you do",
     "summary": "Pay as you go if occasional chats cost less than a monthly fee. A subscription can save money on regular work if the plan covers your busiest days.",
