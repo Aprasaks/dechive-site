@@ -13377,6 +13377,1355 @@
     "officialLinkLabel": "Vercel — Batch processing now available in beta on AI Gateway"
   },
   {
+    "_id": "ai-update-vercel-observability-plus-drops-free-agent-investigations",
+    "title": "Vercel drops 10 included Agent Investigations for new teams",
+    "summary": "Vercel teams created on or after December 22, 2026, no longer get 10 Vercel Agent Investigations per billing cycle with Observability Plus. Existing teams keep their allowance, and with Vercel Agent on, High or above alerts are investigated by default.",
+    "slug": "vercel-observability-plus-drops-free-agent-investigations",
+    "publishedAt": "2026-12-24T03:00:00.000Z",
+    "updatedAt": "2026-12-24T00:21:25+09:00",
+    "thumbnail": {
+      "_type": "image",
+      "alt": "Screenshot of the Vercel changelog post titled 'Updates to Vercel Agent Investigations in Observability Plus', dated December 22, 2026",
+      "caption": "Source: Vercel official changelog (screenshot)",
+      "asset": {
+        "_id": "6fcbd6191451cf645d4a5fb003fd61492de80c67-1672x941",
+        "url": "/media/6fcbd6191451cf645d4a5fb003fd61492de80c67-1672x941",
+        "metadata": {
+          "dimensions": {
+            "width": 1672,
+            "height": 941,
+            "aspectRatio": 1.7768331562167907
+          }
+        }
+      }
+    },
+    "bodyText": "Dates and scope\n\nAnnounced: December 22, 2026 (Vercel changelog, \"Updates to Vercel Agent Investigations in Observability Plus\") [1]\n\nRecorded by DECHIVE: December 24, 2026, 12:00 KST\n\nAvailability: Vercel Agent Investigation is in Public Beta on Pro and Enterprise plans with Observability Plus [2]\n\nWhat was announced\n\nOn December 22, 2026, Vercel changed what Observability Plus includes for new teams [1].\n\nTeams created on or after December 22 no longer get 10 Vercel Agent Investigations per billing cycle with Observability Plus.\n\nFor those new teams, \"standard Vercel Agent pricing applies from the first investigation.\" This applies to automatic and manual investigations.\n\n\"Existing teams keep their current allowance and pricing.\"\n\nWhen Observability Plus and Vercel Agent are on, Vercel Agent investigates alerts with an initial severity of High or above by default.\n\nA Vercel Agent Investigation is a look into an anomaly alert, run automatically or on demand. Vercel Agent checks logs and metrics around the time of the alert, looks for related errors, and shows a summary next to the alert in the dashboard [2].\n\nWho is affected?\n\nSource: Vercel changelog [1].\n\nHow much does an investigation cost?\n\nVercel's pricing page does not give a fixed price per investigation. Each full investigation uses provider inference at the underlying token rate with no markup, plus the Vercel Token Rate of $0.25 per million tokens [3].\n\nThe Vercel Token Rate applies to input, output and cached tokens [3]. The cost changes with how much log and metric data Vercel Agent analyzes [3].\n\nObservability Plus itself is billed separately, at $1.2 per 1 million events [4].\n\nWhich alerts start an investigation automatically?\n\nSource: Vercel Agent Investigation docs [2]. The docs say these defaults apply when Vercel Agent billing is enabled. Monitor severity settings control notifications only. They do not change which alerts are investigated [2].\n\nHow to control or turn off automatic investigations\n\nIn the team's Agent settings, a team can pick which projects and which alert severities start investigations, or turn off \"Investigate Anomalies\" completely [1].\n\nThe docs give these steps [2]:\n\nOpen the team's Settings in the dashboard.\n\nSelect Agent in the sidebar.\n\nUnder Investigations, turn off Investigate anomalies automatically, or change Projects to Investigate and Automatically Investigate.\n\nSelect Save.\n\nManual investigations still work after automatic ones are off. Open Observability → Alerts, choose an alert, and select Investigate [2]. Manual investigations and reruns can still create paid usage [3].\n\nWhat the official sources don't say\n\nHow large the allowance that existing teams keep is. The changelog says only that new teams no longer get 10 per billing cycle and that existing teams keep their \"current allowance.\" It does not give a number for existing teams.\n\nWhether existing teams will keep their current allowance forever. The changelog gives no end date.\n\nWhether the 10 investigations were counted per team. The changelog says only \"per billing cycle.\"\n\nWhether a new team made by an existing customer, or a team that moves to another plan, counts as \"new\". Not stated in official sources.\n\nA typical cost for one investigation in dollars. The docs give only the token-based rate.\n\nThe Agent Investigation and pricing docs (both last updated December 9, 2026) say investigations have \"no included usage\". The pricing doc still said this when DECHIVE checked it on December 24, 2026. The docs do not mention the allowance that existing teams keep. DECHIVE has not confirmed how these two sources fit together. Before\n\nObservability Plus included 10 Vercel Agent Investigations per billing cycle [1]. A team could try some automatic alert investigations before it started paying for them.\n\nNow\n\nTeams created on or after December 22, 2026, pay standard Vercel Agent pricing from the first investigation. Automatic investigations for High and Critical alerts are on by default when Vercel Agent is enabled. Existing teams keep their current allowance and pricing [1].\n\nWhat it means — DECHIVE's read\n\nFor a new team, the default setting can now create charges with no free buffer. An alert storm on a busy day could mean many paid investigations. It may be worth checking the Agent settings on the first day.\n\nThe price is based on tokens, not on a fixed fee per investigation. So the cost of one investigation is hard to know in advance. The Usage page under Agent shows real numbers after a few alerts [3].\n\nFor existing teams, nothing changes today. Vercel has not said how long that will last. Use case A — A new team that wants to control cost\n\nWho it's for: teams created on or after December 22, 2026.\n\nHow to start: open Agent settings. Under Projects to Investigate, choose only production projects. Keep High and Above (Default).\n\nWatch out: manual investigations and reruns can still cost money.\n\nUse case B — An existing team that uses its included investigations\n\nWho it's for: teams created before December 22, 2026.\n\nHow to start: open the Agent Usage page and see how many investigations you use in one billing cycle.\n\nWatch out: the docs and the changelog do not say the same thing about included usage. Check your bill, not only the docs.\n\nUse case C — Only investigate when a person decides\n\nWho it's for: teams that want alerts, but not automatic AI work.\n\nHow to start: turn off Investigate anomalies automatically. When an alert needs a closer look, open it and select Investigate.\n\nWatch out: an on-call person has to remember to start the investigation.\n\nSources checked\n\nVercel, \"Updates to Vercel Agent Investigations in Observability Plus\" — the change for teams created on or after December 22, existing teams, High or above default, settings.\n\nVercel Docs, \"Investigate Anomaly Alerts with Vercel Agent\" — what an investigation does, Public Beta on Pro and Enterprise with Observability Plus, severity options, how to turn off and run manually.\n\nVercel Docs, \"Vercel Agent Pricing\" — token-based pricing, $0.25 per million tokens, manual runs can create paid usage, Usage page.\n\nVercel Docs, \"Observability Plus\" — Observability Plus price of $1.2 per 1 million events.",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "b1",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s0",
+            "marks": [],
+            "text": "Dates and scope"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3",
+            "_type": "link",
+            "href": "https://vercel.com/changelog/updates-to-vercel-agent-investigations-in-observability-plus",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2",
+            "marks": [],
+            "text": "Announced: December 22, 2026 (Vercel changelog, \"Updates to Vercel Agent Investigations in Observability Plus\") "
+          },
+          { "_type": "span", "_key": "s4", "marks": ["l3"], "text": "[1]" }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b7",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6",
+            "marks": [],
+            "text": "Recorded by DECHIVE: December 24, 2026, 12:00 KST"
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bb",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l9",
+            "_type": "link",
+            "href": "https://vercel.com/docs/agent/investigation",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8",
+            "marks": [],
+            "text": "Availability: Vercel Agent Investigation is in Public Beta on Pro and Enterprise plans with Observability Plus "
+          },
+          { "_type": "span", "_key": "sa", "marks": ["l9"], "text": "[2]" }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bd",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sc",
+            "marks": [],
+            "text": "What was announced"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bi",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lf",
+            "_type": "link",
+            "href": "https://vercel.com/changelog/updates-to-vercel-agent-investigations-in-observability-plus",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "se",
+            "marks": [],
+            "text": "On December 22, 2026, Vercel changed what Observability Plus includes for new teams "
+          },
+          { "_type": "span", "_key": "sg", "marks": ["lf"], "text": "[1]" },
+          { "_type": "span", "_key": "sh", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bk",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sj",
+            "marks": [],
+            "text": "Teams created on or after December 22 no longer get 10 Vercel Agent Investigations per billing cycle with Observability Plus."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bm",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sl",
+            "marks": [],
+            "text": "For those new teams, \"standard Vercel Agent pricing applies from the first investigation.\" This applies to automatic and manual investigations."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bo",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sn",
+            "marks": [],
+            "text": "\"Existing teams keep their current allowance and pricing.\""
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bq",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sp",
+            "marks": [],
+            "text": "When Observability Plus and Vercel Agent are on, Vercel Agent investigates alerts with an initial severity of High or above by default."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bv",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "ls",
+            "_type": "link",
+            "href": "https://vercel.com/docs/agent/investigation",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sr",
+            "marks": [],
+            "text": "A Vercel Agent Investigation is a look into an anomaly alert, run automatically or on demand. Vercel Agent checks logs and metrics around the time of the alert, looks for related errors, and shows a summary next to the alert in the dashboard "
+          },
+          { "_type": "span", "_key": "st", "marks": ["ls"], "text": "[2]" },
+          { "_type": "span", "_key": "su", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "relatedImage",
+        "_key": "iw",
+        "alt": "Comparison table. Teams created before December 22, 2026: keep their current allowance of Vercel Agent Investigations with Observability Plus (size not stated), and keep their current pricing. Teams created on or after December 22, 2026: no included investigations, and standard Vercel Agent pricing from the first investigation. Both: alerts with an initial severity of High or above are investigated automatically by default.",
+        "caption": "New teams pay from the first investigation; existing teams keep their allowance · DECHIVE",
+        "asset": {
+          "_id": "6f145f00dad6b39d82b83ef20c9bcc388f7dbfff-1672x941",
+          "url": "/media/6f145f00dad6b39d82b83ef20c9bcc388f7dbfff-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
+        "_type": "block",
+        "_key": "by",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sx",
+            "marks": [],
+            "text": "Who is affected?"
+          }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t13",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "rz",
+            "cells": [
+              "| Teams created before December 22, 2026",
+              "Teams created on or after December 22, 2026"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r10",
+            "cells": [
+              "Included investigations",
+              "Keep their current allowance (size not stated)",
+              "None"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r11",
+            "cells": [
+              "Price",
+              "Current pricing stays",
+              "Standard Vercel Agent pricing from the first investigation"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r12",
+            "cells": [
+              "Automatic investigations",
+              "High or above by default",
+              "High or above by default"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b18",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l15",
+            "_type": "link",
+            "href": "https://vercel.com/changelog/updates-to-vercel-agent-investigations-in-observability-plus",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s14",
+            "marks": [],
+            "text": "Source: Vercel changelog "
+          },
+          { "_type": "span", "_key": "s16", "marks": ["l15"], "text": "[1]" },
+          { "_type": "span", "_key": "s17", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1a",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s19",
+            "marks": [],
+            "text": "How much does an investigation cost?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1f",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1c",
+            "_type": "link",
+            "href": "https://vercel.com/docs/agent/pricing",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1b",
+            "marks": [],
+            "text": "Vercel's pricing page does not give a fixed price per investigation. Each full investigation uses provider inference at the underlying token rate with no markup, plus the Vercel Token Rate of $0.25 per million tokens "
+          },
+          { "_type": "span", "_key": "s1d", "marks": ["l1c"], "text": "[3]" },
+          { "_type": "span", "_key": "s1e", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1n",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1h",
+            "_type": "link",
+            "href": "https://vercel.com/docs/agent/pricing",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l1k",
+            "_type": "link",
+            "href": "https://vercel.com/docs/agent/pricing",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1g",
+            "marks": [],
+            "text": "The Vercel Token Rate applies to input, output and cached tokens "
+          },
+          { "_type": "span", "_key": "s1i", "marks": ["l1h"], "text": "[3]" },
+          {
+            "_type": "span",
+            "_key": "s1j",
+            "marks": [],
+            "text": ". The cost changes with how much log and metric data Vercel Agent analyzes "
+          },
+          { "_type": "span", "_key": "s1l", "marks": ["l1k"], "text": "[3]" },
+          { "_type": "span", "_key": "s1m", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1s",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1p",
+            "_type": "link",
+            "href": "https://vercel.com/docs/observability/observability-plus",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1o",
+            "marks": [],
+            "text": "Observability Plus itself is billed separately, at $1.2 per 1 million events "
+          },
+          { "_type": "span", "_key": "s1q", "marks": ["l1p"], "text": "[4]" },
+          { "_type": "span", "_key": "s1r", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1u",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1t",
+            "marks": [],
+            "text": "Which alerts start an investigation automatically?"
+          }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t1z",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r1v",
+            "cells": [
+              "Setting under \"Automatically Investigate\"",
+              "Alert severities that start an investigation"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1w",
+            "cells": ["High and Above (Default)", "High, Critical"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1x",
+            "cells": ["Medium and Above", "Medium, High, Critical"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1y",
+            "cells": ["All Severities", "Low, Medium, High, Critical"]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b27",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l21",
+            "_type": "link",
+            "href": "https://vercel.com/docs/agent/investigation",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l24",
+            "_type": "link",
+            "href": "https://vercel.com/docs/agent/investigation",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s20",
+            "marks": [],
+            "text": "Source: Vercel Agent Investigation docs "
+          },
+          { "_type": "span", "_key": "s22", "marks": ["l21"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "s23",
+            "marks": [],
+            "text": ". The docs say these defaults apply when Vercel Agent billing is enabled. Monitor severity settings control notifications only. They do not change which alerts are investigated "
+          },
+          { "_type": "span", "_key": "s25", "marks": ["l24"], "text": "[2]" },
+          { "_type": "span", "_key": "s26", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b29",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s28",
+            "marks": [],
+            "text": "How to control or turn off automatic investigations"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2e",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2b",
+            "_type": "link",
+            "href": "https://vercel.com/changelog/updates-to-vercel-agent-investigations-in-observability-plus",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2a",
+            "marks": [],
+            "text": "In the team's Agent settings, a team can pick which projects and which alert severities start investigations, or turn off \"Investigate Anomalies\" completely "
+          },
+          { "_type": "span", "_key": "s2c", "marks": ["l2b"], "text": "[1]" },
+          { "_type": "span", "_key": "s2d", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2j",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2g",
+            "_type": "link",
+            "href": "https://vercel.com/docs/agent/investigation",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2f",
+            "marks": [],
+            "text": "The docs give these steps "
+          },
+          { "_type": "span", "_key": "s2h", "marks": ["l2g"], "text": "[2]" },
+          { "_type": "span", "_key": "s2i", "marks": [], "text": ":" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2n",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2k",
+            "marks": [],
+            "text": "Open the team's "
+          },
+          {
+            "_type": "span",
+            "_key": "s2l",
+            "marks": ["strong"],
+            "text": "Settings"
+          },
+          {
+            "_type": "span",
+            "_key": "s2m",
+            "marks": [],
+            "text": " in the dashboard."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2r",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s2o", "marks": [], "text": "Select " },
+          {
+            "_type": "span",
+            "_key": "s2p",
+            "marks": ["strong"],
+            "text": "Agent"
+          },
+          {
+            "_type": "span",
+            "_key": "s2q",
+            "marks": [],
+            "text": " in the sidebar."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b31",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s2s", "marks": [], "text": "Under " },
+          {
+            "_type": "span",
+            "_key": "s2t",
+            "marks": ["strong"],
+            "text": "Investigations"
+          },
+          {
+            "_type": "span",
+            "_key": "s2u",
+            "marks": [],
+            "text": ", turn off "
+          },
+          {
+            "_type": "span",
+            "_key": "s2v",
+            "marks": ["strong"],
+            "text": "Investigate anomalies automatically"
+          },
+          {
+            "_type": "span",
+            "_key": "s2w",
+            "marks": [],
+            "text": ", or change "
+          },
+          {
+            "_type": "span",
+            "_key": "s2x",
+            "marks": ["strong"],
+            "text": "Projects to Investigate"
+          },
+          { "_type": "span", "_key": "s2y", "marks": [], "text": " and " },
+          {
+            "_type": "span",
+            "_key": "s2z",
+            "marks": ["strong"],
+            "text": "Automatically Investigate"
+          },
+          { "_type": "span", "_key": "s30", "marks": [], "text": "." }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b35",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s32", "marks": [], "text": "Select " },
+          {
+            "_type": "span",
+            "_key": "s33",
+            "marks": ["strong"],
+            "text": "Save"
+          },
+          { "_type": "span", "_key": "s34", "marks": [], "text": "." }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3h",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3b",
+            "_type": "link",
+            "href": "https://vercel.com/docs/agent/investigation",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l3e",
+            "_type": "link",
+            "href": "https://vercel.com/docs/agent/pricing",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s36",
+            "marks": [],
+            "text": "Manual investigations still work after automatic ones are off. Open "
+          },
+          {
+            "_type": "span",
+            "_key": "s37",
+            "marks": ["strong"],
+            "text": "Observability → Alerts"
+          },
+          {
+            "_type": "span",
+            "_key": "s38",
+            "marks": [],
+            "text": ", choose an alert, and select "
+          },
+          {
+            "_type": "span",
+            "_key": "s39",
+            "marks": ["strong"],
+            "text": "Investigate"
+          },
+          { "_type": "span", "_key": "s3a", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s3c", "marks": ["l3b"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "s3d",
+            "marks": [],
+            "text": ". Manual investigations and reruns can still create paid usage "
+          },
+          { "_type": "span", "_key": "s3f", "marks": ["l3e"], "text": "[3]" },
+          { "_type": "span", "_key": "s3g", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3j",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3i",
+            "marks": [],
+            "text": "What the official sources don't say"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3l",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3k",
+            "marks": [],
+            "text": "How large the allowance that existing teams keep is. The changelog says only that new teams no longer get 10 per billing cycle and that existing teams keep their \"current allowance.\" It does not give a number for existing teams."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3n",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3m",
+            "marks": [],
+            "text": "Whether existing teams will keep their current allowance forever. The changelog gives no end date."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3p",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3o",
+            "marks": [],
+            "text": "Whether the 10 investigations were counted per team. The changelog says only \"per billing cycle.\""
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3r",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3q",
+            "marks": [],
+            "text": "Whether a new team made by an existing customer, or a team that moves to another plan, counts as \"new\". Not stated in official sources."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3t",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3s",
+            "marks": [],
+            "text": "A typical cost for one investigation in dollars. The docs give only the token-based rate."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3v",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3u",
+            "marks": [],
+            "text": "The Agent Investigation and pricing docs (both last updated December 9, 2026) say investigations have \"no included usage\". The pricing doc still said this when DECHIVE checked it on December 24, 2026. The docs do not mention the allowance that existing teams keep. DECHIVE has not confirmed how these two sources fit together."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      }
+    ],
+    "changes": [
+      {
+        "_type": "block",
+        "_key": "b3x",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s3w", "marks": [], "text": "Before" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b42",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3z",
+            "_type": "link",
+            "href": "https://vercel.com/changelog/updates-to-vercel-agent-investigations-in-observability-plus",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3y",
+            "marks": [],
+            "text": "Observability Plus included 10 Vercel Agent Investigations per billing cycle "
+          },
+          { "_type": "span", "_key": "s40", "marks": ["l3z"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s41",
+            "marks": [],
+            "text": ". A team could try some automatic alert investigations before it started paying for them."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b44",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s43", "marks": [], "text": "Now" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b49",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l46",
+            "_type": "link",
+            "href": "https://vercel.com/changelog/updates-to-vercel-agent-investigations-in-observability-plus",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s45",
+            "marks": [],
+            "text": "Teams created on or after December 22, 2026, pay standard Vercel Agent pricing from the first investigation. Automatic investigations for High and Critical alerts are on by default when Vercel Agent is enabled. Existing teams keep their current allowance and pricing "
+          },
+          { "_type": "span", "_key": "s47", "marks": ["l46"], "text": "[1]" },
+          { "_type": "span", "_key": "s48", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4b",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4a",
+            "marks": [],
+            "text": "What it means — DECHIVE's read"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4d",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4c",
+            "marks": [],
+            "text": "For a new team, the default setting can now create charges with no free buffer. An alert storm on a busy day could mean many paid investigations. It may be worth checking the Agent settings on the first day."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4i",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4f",
+            "_type": "link",
+            "href": "https://vercel.com/docs/agent/pricing",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4e",
+            "marks": [],
+            "text": "The price is based on tokens, not on a fixed fee per investigation. So the cost of one investigation is hard to know in advance. The Usage page under Agent shows real numbers after a few alerts "
+          },
+          { "_type": "span", "_key": "s4g", "marks": ["l4f"], "text": "[3]" },
+          { "_type": "span", "_key": "s4h", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4k",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4j",
+            "marks": [],
+            "text": "For existing teams, nothing changes today. Vercel has not said how long that will last."
+          }
+        ]
+      }
+    ],
+    "possibilities": [
+      {
+        "_type": "block",
+        "_key": "b4m",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4l",
+            "marks": [],
+            "text": "Use case A — A new team that wants to control cost"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4o",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4n",
+            "marks": [],
+            "text": "Who it's for: teams created on or after December 22, 2026."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4u",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4p",
+            "marks": [],
+            "text": "How to start: open Agent settings. Under "
+          },
+          {
+            "_type": "span",
+            "_key": "s4q",
+            "marks": ["strong"],
+            "text": "Projects to Investigate"
+          },
+          {
+            "_type": "span",
+            "_key": "s4r",
+            "marks": [],
+            "text": ", choose only production projects. Keep "
+          },
+          {
+            "_type": "span",
+            "_key": "s4s",
+            "marks": ["strong"],
+            "text": "High and Above (Default)"
+          },
+          { "_type": "span", "_key": "s4t", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4w",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4v",
+            "marks": [],
+            "text": "Watch out: manual investigations and reruns can still cost money."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4y",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4x",
+            "marks": [],
+            "text": "Use case B — An existing team that uses its included investigations"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b50",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4z",
+            "marks": [],
+            "text": "Who it's for: teams created before December 22, 2026."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b54",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s51",
+            "marks": [],
+            "text": "How to start: open the Agent "
+          },
+          {
+            "_type": "span",
+            "_key": "s52",
+            "marks": ["strong"],
+            "text": "Usage"
+          },
+          {
+            "_type": "span",
+            "_key": "s53",
+            "marks": [],
+            "text": " page and see how many investigations you use in one billing cycle."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b56",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s55",
+            "marks": [],
+            "text": "Watch out: the docs and the changelog do not say the same thing about included usage. Check your bill, not only the docs."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b58",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s57",
+            "marks": [],
+            "text": "Use case C — Only investigate when a person decides"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5a",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s59",
+            "marks": [],
+            "text": "Who it's for: teams that want alerts, but not automatic AI work."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5g",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5b",
+            "marks": [],
+            "text": "How to start: turn off "
+          },
+          {
+            "_type": "span",
+            "_key": "s5c",
+            "marks": ["strong"],
+            "text": "Investigate anomalies automatically"
+          },
+          {
+            "_type": "span",
+            "_key": "s5d",
+            "marks": [],
+            "text": ". When an alert needs a closer look, open it and select "
+          },
+          {
+            "_type": "span",
+            "_key": "s5e",
+            "marks": ["strong"],
+            "text": "Investigate"
+          },
+          { "_type": "span", "_key": "s5f", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5i",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5h",
+            "marks": [],
+            "text": "Watch out: an on-call person has to remember to start the investigation."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5k",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5j",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5p",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5m",
+            "_type": "link",
+            "href": "https://vercel.com/changelog/updates-to-vercel-agent-investigations-in-observability-plus",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s5l", "marks": [], "text": "Vercel, \"" },
+          {
+            "_type": "span",
+            "_key": "s5n",
+            "marks": ["l5m"],
+            "text": "Updates to Vercel Agent Investigations in Observability Plus"
+          },
+          {
+            "_type": "span",
+            "_key": "s5o",
+            "marks": [],
+            "text": "\" — the change for teams created on or after December 22, existing teams, High or above default, settings."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5u",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5r",
+            "_type": "link",
+            "href": "https://vercel.com/docs/agent/investigation",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5q",
+            "marks": [],
+            "text": "Vercel Docs, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s5s",
+            "marks": ["l5r"],
+            "text": "Investigate Anomaly Alerts with Vercel Agent"
+          },
+          {
+            "_type": "span",
+            "_key": "s5t",
+            "marks": [],
+            "text": "\" — what an investigation does, Public Beta on Pro and Enterprise with Observability Plus, severity options, how to turn off and run manually."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5z",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5w",
+            "_type": "link",
+            "href": "https://vercel.com/docs/agent/pricing",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5v",
+            "marks": [],
+            "text": "Vercel Docs, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s5x",
+            "marks": ["l5w"],
+            "text": "Vercel Agent Pricing"
+          },
+          {
+            "_type": "span",
+            "_key": "s5y",
+            "marks": [],
+            "text": "\" — token-based pricing, $0.25 per million tokens, manual runs can create paid usage, Usage page."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b64",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l61",
+            "_type": "link",
+            "href": "https://vercel.com/docs/observability/observability-plus",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s60",
+            "marks": [],
+            "text": "Vercel Docs, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s62",
+            "marks": ["l61"],
+            "text": "Observability Plus"
+          },
+          {
+            "_type": "span",
+            "_key": "s63",
+            "marks": [],
+            "text": "\" — Observability Plus price of $1.2 per 1 million events."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      }
+    ],
+    "officialLink": "https://vercel.com/changelog/updates-to-vercel-agent-investigations-in-observability-plus",
+    "officialLinkLabel": "Vercel — Updates to Vercel Agent Investigations in Observability Plus"
+  },
+  {
     "_id": "ai-update-amazon-lets-outside-ai-agents-search-products",
     "title": "Amazon opens product picks to Instinct; checkout stays on Amazon",
     "summary": "Amazon's Alexa for Shopping now gives product picks inside Instinct, an AI assistant, for U.S. Instinct users on iMessage and RCS. To buy, users go to Amazon.",
