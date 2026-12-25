@@ -8121,6 +8121,1541 @@
     "officialLinkLabel": "OpenAI — Model Release Notes"
   },
   {
+    "_id": "ai-update-zai-glm-5-4-loop-transformer-open-weights",
+    "title": "Z.ai opens GLM-5.4 loop transformer weights on Hugging Face",
+    "summary": "Z.ai has put the weights of GLM-5.4, a 754B loop transformer, on Hugging Face. Model-as-a-service firms over $1B in revenue must pass Z.ai's security review.",
+    "slug": "zai-glm-5-4-loop-transformer-open-weights",
+    "publishedAt": "2026-12-25T03:00:00.000Z",
+    "updatedAt": "2026-12-25T00:14:12+09:00",
+    "thumbnail": {
+      "_type": "image",
+      "alt": "Top of the Hugging Face model page for zai-org/GLM-5.4, Z.ai's official model card, with tags such as Text Generation, Transformers, Safetensors, glm_loop, mxfp8 and License: other, a 754B params model size, and the intro line \"GLM-5.4 is our first flagship model built on the Loop Transformer architecture\"",
+      "caption": "Source: Z.ai official GLM-5.4 model card on Hugging Face (screenshot)",
+      "asset": {
+        "_id": "e27eb5c0db0064cc8e6503a3bd83f55f5b8202a1-1672x941",
+        "url": "/media/e27eb5c0db0064cc8e6503a3bd83f55f5b8202a1-1672x941",
+        "metadata": {
+          "dimensions": {
+            "width": 1672,
+            "height": 941,
+            "aspectRatio": 1.7768331562167907
+          }
+        }
+      }
+    },
+    "bodyText": "Dates and scope\n\nAnnounced: The weights were released on Hugging Face on December 23, 2026, as reported by aitimes [7]. The Hugging Face API shows the GLM-5.4 repository was last changed on December 23, 2026, at 15:32 UTC [3]. aitimes reports that Z.ai first announced the model on November 23, 2026 [7].\n\nRecorded by DECHIVE: December 25, 2026, 12:00 KST\n\nAvailability: Free download from three Hugging Face repositories run by Z.ai (zai-org) [3] [4] [5]. The Hugging Face API marks all three as not gated, so no access request is needed. Use is under the \"GLM-5.4 License\" [2].\n\nWhat was announced\n\nZ.ai, the company behind the GLM models, published the weights of GLM-5.4 on Hugging Face [1]. Weights are the trained numbers of a model. With them, you can run the model on your own hardware.\n\nZ.ai's model card calls GLM-5.4 its first flagship model built on a \"Loop Transformer architecture\" [1]. Z.ai's API guide explains the idea: GLM-5.4 \"loops 28 layers of the GLM-5 base model for two iterations\" [6]. In plain words, part of the model runs twice.\n\nZ.ai claims GLM-5.4 reaches \"intelligence levels comparable to 2T-3T parameter models\" [1] [6]. This is Z.ai's own claim. The model card shows no benchmark scores, and DECHIVE has not tested the model.\n\nThe linked technical report is about GLM-5, not GLM-5.4 [1]. DECHIVE did not find a separate GLM-5.4 report.\n\nWhere can you download it, and how big is it?\n\nZ.ai's Hugging Face account has three GLM-5.4 repositories. Each one holds the same 753,985,860,610 parameters [3] [4] [5].\n\nDECHIVE rounded these sizes from the byte counts in the Hugging Face API (\"usedStorage\") [3] [4] [5]. This storage number may not equal the exact download size. aitimes reports about 780GB for FP8 and 1.5TB for BF16 [7].\n\nThe model card does not explain how the main GLM-5.4 repository (tagged mxfp8) differs from GLM-5.4-FP8 [1]. Check the files and serving recipes before you pick one.\n\nWhat does the license allow?\n\nThe license file is titled \"GLM-5.4 License\" [2]. It is not a standard open-source license. The Hugging Face page lists the license only as \"other\" [1].\n\nThe GLM-5.3 license on Hugging Face set this line at \"10 billion US dollars\" [8], so the GLM-5.4 line is one-tenth of that.\n\nWhat the official sources don't say\n\nA release date for the weights. The Hugging Face page shows no date in its text. The December 23, 2026 date comes from aitimes and from the Hugging Face API's last-changed time.\n\nA first announcement date. The November 23, 2026 date comes from aitimes. DECHIVE could not read Z.ai's blog post (z.ai/blog/glm-5.4) as text, and Z.ai's API guide shows no date.\n\nBenchmark scores. The model card shows none. The \"2T-3T\" claim has no test details on the pages DECHIVE read.\n\nWhich 28 layers loop. Z.ai's API guide says 28 layers of the GLM-5 base model loop twice. It does not say where they sit in the model. aitimes calls them the middle layers.\n\nActive parameters. The model card gives only the total size.\n\nContext length for the open weights. Z.ai's API guide lists a 1M-token context and 128K max output for the API model [6]. The model card does not say whether the downloaded weights support the same.\n\nHardware needs. No GPU count or memory figure is given.\n\nThe difference between the mxfp8 and fp8 repositories.\n\nWhat Z.AI's security review checks, how long it takes and what it costs.\n\nAPI pricing. Z.ai's API guide gives no per-token price. Before\n\nBefore December 23, 2026, Z.ai had announced GLM-5.4, but its weights were not public, according to aitimes [7]. Outsiders could not check Z.ai's claims about the loop design on their own hardware.\n\nNow\n\nAnyone can download the GLM-5.4 weights from Hugging Face in BF16 or 8-bit formats. The weights take about 757 GB to 1,508 GB of storage. Use, changes and resale are allowed under the GLM-5.4 License. Firms with over $1 billion in yearly revenue that sell the model as a service must pass Z.AI's security review first.\n\nWhat it means — DECHIVE's read\n\nOpen weights let outside teams test the \"comparable to 2T-3T parameter models\" claim for themselves. Until those tests appear, the claim is Z.ai's alone.\n\nThe loop idea trades storage for compute. The model is the size of a 754B model on disk, but part of it runs twice. That may mean slower answers than a normal model of the same size. Z.ai has not published numbers on this for the open weights.\n\nThe license is open for most users. Large providers should read it closely. The $1 billion line counts affiliates, and Z.AI decides how the review works. Use case A — Self-hosting a large open model\n\nWho it's for: teams with a multi-GPU server that want a large model on their own hardware.\n\nHow to start: pick the GLM-5.4-FP8 or GLM-5.4 repository to save storage. Follow the SGLang or vLLM recipe linked on the model card.\n\nWatch out: even the 8-bit copies take about 757 GB to 780 GB. Z.ai gives no hardware guide.\n\nUse case B — Studying loop transformers\n\nWho it's for: researchers who want to see how running layers twice changes a model.\n\nHow to start: load the model with Hugging Face Transformers, which lists the glm_loop model type. Compare it on your own tests with the GLM-5 family.\n\nWatch out: the linked technical report covers GLM-5, not GLM-5.4. Loop details are thin in the official text.\n\nUse case C — Checking the license before a product launch\n\nWho it's for: companies that want to offer GLM-5.4 to their own customers.\n\nHow to start: add up the revenue of your company and its affiliates over the last 12 months. If it is over $1 billion and you sell the model as a service, contact Z.AI about the security review.\n\nWatch out: the license does not say what the review checks or how long it takes. Leave time for it.\n\nSources checked\n\nZ.ai, \"GLM-5.4 model card\" (Hugging Face) — \"Loop Transformer architecture\", \"2T-3T\" claim, \"Generalized Coding\", serving tools, glm_loop type, language tags, license tag \"other\", linked GLM-5 technical report, no benchmark scores.\n\nZ.ai, \"GLM-5.4 License\" (Hugging Face) — License name, rights granted, notice rule, $1 billion revenue line, Model as a Service security review.\n\nHugging Face, \"API record for zai-org/GLM-5.4\" — 753,985,860,610 parameters, mostly F8_E4M3, mxfp8 tag, 780,272,037,940 bytes storage, not gated, last changed December 23, 2026, 15:32 UTC.\n\nHugging Face, \"API record for zai-org/GLM-5.4-FP8\" — Same parameter count, fp8 tag, 756,979,094,460 bytes storage, not gated.\n\nHugging Face, \"API record for zai-org/GLM-5.4-BF16\" — Same parameter count in BF16, 1,508,000,378,526 bytes storage, not gated.\n\nZ.ai, \"GLM-5.4 API guide\" — 28 layers of the GLM-5 base model loop for two iterations, \"2T-3T\" claim, 1M context and 128K max output for the API model, no price or date.\n\naitimes, \"Z.ai, 루프 트랜스포머 'GLM-5.4' 가중치 공개...엔비디아도 가세\" (December 24, 2026) — Weights released December 23, first announced November 23, FP8 about 780GB and BF16 about 1.5TB, GLM-5.3 license line of $10 billion, \"middle layers\". Press report, used for background only.\n\nZ.ai, \"GLM-5.3 License\" (Hugging Face) — $10 billion revenue line for the Model as a Service security review.",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "b1",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s0",
+            "marks": [],
+            "text": "Dates and scope"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bc",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3",
+            "_type": "link",
+            "href": "https://www.aitimes.com/news/articleView.html?idxno=218835",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l6",
+            "_type": "link",
+            "href": "https://huggingface.co/api/models/zai-org/GLM-5.4",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l9",
+            "_type": "link",
+            "href": "https://www.aitimes.com/news/articleView.html?idxno=218835",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2",
+            "marks": [],
+            "text": "Announced: The weights were released on Hugging Face on December 23, 2026, as reported by aitimes "
+          },
+          { "_type": "span", "_key": "s4", "marks": ["l3"], "text": "[7]" },
+          {
+            "_type": "span",
+            "_key": "s5",
+            "marks": [],
+            "text": ". The Hugging Face API shows the GLM-5.4 repository was last changed on December 23, 2026, at 15:32 UTC "
+          },
+          { "_type": "span", "_key": "s7", "marks": ["l6"], "text": "[3]" },
+          {
+            "_type": "span",
+            "_key": "s8",
+            "marks": [],
+            "text": ". aitimes reports that Z.ai first announced the model on November 23, 2026 "
+          },
+          { "_type": "span", "_key": "sa", "marks": ["l9"], "text": "[7]" },
+          { "_type": "span", "_key": "sb", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "be",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sd",
+            "marks": [],
+            "text": "Recorded by DECHIVE: December 25, 2026, 12:00 KST"
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bs",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lg",
+            "_type": "link",
+            "href": "https://huggingface.co/api/models/zai-org/GLM-5.4",
+            "openInNewTab": true
+          },
+          {
+            "_key": "lj",
+            "_type": "link",
+            "href": "https://huggingface.co/api/models/zai-org/GLM-5.4-FP8",
+            "openInNewTab": true
+          },
+          {
+            "_key": "lm",
+            "_type": "link",
+            "href": "https://huggingface.co/api/models/zai-org/GLM-5.4-BF16",
+            "openInNewTab": true
+          },
+          {
+            "_key": "lp",
+            "_type": "link",
+            "href": "https://huggingface.co/zai-org/GLM-5.4/blob/main/LICENSE",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sf",
+            "marks": [],
+            "text": "Availability: Free download from three Hugging Face repositories run by Z.ai (zai-org) "
+          },
+          { "_type": "span", "_key": "sh", "marks": ["lg"], "text": "[3]" },
+          { "_type": "span", "_key": "si", "marks": [], "text": " " },
+          { "_type": "span", "_key": "sk", "marks": ["lj"], "text": "[4]" },
+          { "_type": "span", "_key": "sl", "marks": [], "text": " " },
+          { "_type": "span", "_key": "sn", "marks": ["lm"], "text": "[5]" },
+          {
+            "_type": "span",
+            "_key": "so",
+            "marks": [],
+            "text": ". The Hugging Face API marks all three as not gated, so no access request is needed. Use is under the \"GLM-5.4 License\" "
+          },
+          { "_type": "span", "_key": "sq", "marks": ["lp"], "text": "[2]" },
+          { "_type": "span", "_key": "sr", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bu",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "st",
+            "marks": [],
+            "text": "What was announced"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b11",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "ly",
+            "_type": "link",
+            "href": "https://huggingface.co/zai-org/GLM-5.4",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sv",
+            "marks": [],
+            "text": "Z.ai, the company behind the GLM models, published the weights of "
+          },
+          {
+            "_type": "span",
+            "_key": "sw",
+            "marks": ["strong"],
+            "text": "GLM-5.4"
+          },
+          {
+            "_type": "span",
+            "_key": "sx",
+            "marks": [],
+            "text": " on Hugging Face "
+          },
+          { "_type": "span", "_key": "sz", "marks": ["ly"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s10",
+            "marks": [],
+            "text": ". Weights are the trained numbers of a model. With them, you can run the model on your own hardware."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b19",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l13",
+            "_type": "link",
+            "href": "https://huggingface.co/zai-org/GLM-5.4",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l16",
+            "_type": "link",
+            "href": "https://docs.z.ai/guides/llm/glm-5.4",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s12",
+            "marks": [],
+            "text": "Z.ai's model card calls GLM-5.4 its first flagship model built on a \"Loop Transformer architecture\" "
+          },
+          { "_type": "span", "_key": "s14", "marks": ["l13"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s15",
+            "marks": [],
+            "text": ". Z.ai's API guide explains the idea: GLM-5.4 \"loops 28 layers of the GLM-5 base model for two iterations\" "
+          },
+          { "_type": "span", "_key": "s17", "marks": ["l16"], "text": "[6]" },
+          {
+            "_type": "span",
+            "_key": "s18",
+            "marks": [],
+            "text": ". In plain words, part of the model runs twice."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1h",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1b",
+            "_type": "link",
+            "href": "https://huggingface.co/zai-org/GLM-5.4",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l1e",
+            "_type": "link",
+            "href": "https://docs.z.ai/guides/llm/glm-5.4",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1a",
+            "marks": [],
+            "text": "Z.ai claims GLM-5.4 reaches \"intelligence levels comparable to 2T-3T parameter models\" "
+          },
+          { "_type": "span", "_key": "s1c", "marks": ["l1b"], "text": "[1]" },
+          { "_type": "span", "_key": "s1d", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s1f", "marks": ["l1e"], "text": "[6]" },
+          {
+            "_type": "span",
+            "_key": "s1g",
+            "marks": [],
+            "text": ". This is Z.ai's own claim. The model card shows no benchmark scores, and DECHIVE has not tested the model."
+          }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t1q",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r1i",
+            "cells": ["Item", "What the official sources say"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1j",
+            "cells": [
+              "Parameters",
+              "753,985,860,610 (shown as 754B) [[3]](https://huggingface.co/api/models/zai-org/GLM-5.4)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1k",
+            "cells": [
+              "Architecture",
+              "Loop Transformer; 28 layers of the GLM-5 base model run twice [[6]](https://docs.z.ai/guides/llm/glm-5.4)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1l",
+            "cells": [
+              "Model type on Hugging Face",
+              "`glm_loop` [[1]](https://huggingface.co/zai-org/GLM-5.4)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1m",
+            "cells": [
+              "Languages tagged",
+              "English, Chinese [[1]](https://huggingface.co/zai-org/GLM-5.4)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1n",
+            "cells": [
+              "Serving tools named",
+              "SGLang, vLLM, TokenSpeed, Hugging Face Transformers [[1]](https://huggingface.co/zai-org/GLM-5.4)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1o",
+            "cells": [
+              "License",
+              "\"GLM-5.4 License\", a custom license by Z.AI [[2]](https://huggingface.co/zai-org/GLM-5.4/blob/main/LICENSE)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1p",
+            "cells": [
+              "Technical report linked",
+              "\"GLM-5: from Vibe Coding to Agentic Engineering\" (arXiv 2602.15763) [[1]](https://huggingface.co/zai-org/GLM-5.4)"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1v",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1s",
+            "_type": "link",
+            "href": "https://huggingface.co/zai-org/GLM-5.4",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1r",
+            "marks": [],
+            "text": "The linked technical report is about GLM-5, not GLM-5.4 "
+          },
+          { "_type": "span", "_key": "s1t", "marks": ["l1s"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s1u",
+            "marks": [],
+            "text": ". DECHIVE did not find a separate GLM-5.4 report."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1x",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1w",
+            "marks": [],
+            "text": "Where can you download it, and how big is it?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b28",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1z",
+            "_type": "link",
+            "href": "https://huggingface.co/api/models/zai-org/GLM-5.4",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l22",
+            "_type": "link",
+            "href": "https://huggingface.co/api/models/zai-org/GLM-5.4-FP8",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l25",
+            "_type": "link",
+            "href": "https://huggingface.co/api/models/zai-org/GLM-5.4-BF16",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1y",
+            "marks": [],
+            "text": "Z.ai's Hugging Face account has three GLM-5.4 repositories. Each one holds the same 753,985,860,610 parameters "
+          },
+          { "_type": "span", "_key": "s20", "marks": ["l1z"], "text": "[3]" },
+          { "_type": "span", "_key": "s21", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s23", "marks": ["l22"], "text": "[4]" },
+          { "_type": "span", "_key": "s24", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s26", "marks": ["l25"], "text": "[5]" },
+          { "_type": "span", "_key": "s27", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t2d",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r29",
+            "cells": [
+              "Repository",
+              "Format (Hugging Face tags)",
+              "Storage on Hugging Face"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2a",
+            "cells": [
+              "[zai-org/GLM-5.4](https://huggingface.co/zai-org/GLM-5.4)",
+              "mxfp8; mostly F8_E4M3 weights",
+              "about 780 GB"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2b",
+            "cells": [
+              "[zai-org/GLM-5.4-FP8](https://huggingface.co/zai-org/GLM-5.4-FP8)",
+              "fp8; mostly F8_E4M3 weights",
+              "about 757 GB"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2c",
+            "cells": ["zai-org/GLM-5.4-BF16", "BF16 weights", "about 1,508 GB"]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2r",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2f",
+            "_type": "link",
+            "href": "https://huggingface.co/api/models/zai-org/GLM-5.4",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l2i",
+            "_type": "link",
+            "href": "https://huggingface.co/api/models/zai-org/GLM-5.4-FP8",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l2l",
+            "_type": "link",
+            "href": "https://huggingface.co/api/models/zai-org/GLM-5.4-BF16",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l2o",
+            "_type": "link",
+            "href": "https://www.aitimes.com/news/articleView.html?idxno=218835",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2e",
+            "marks": [],
+            "text": "DECHIVE rounded these sizes from the byte counts in the Hugging Face API (\"usedStorage\") "
+          },
+          { "_type": "span", "_key": "s2g", "marks": ["l2f"], "text": "[3]" },
+          { "_type": "span", "_key": "s2h", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s2j", "marks": ["l2i"], "text": "[4]" },
+          { "_type": "span", "_key": "s2k", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s2m", "marks": ["l2l"], "text": "[5]" },
+          {
+            "_type": "span",
+            "_key": "s2n",
+            "marks": [],
+            "text": ". This storage number may not equal the exact download size. aitimes reports about 780GB for FP8 and 1.5TB for BF16 "
+          },
+          { "_type": "span", "_key": "s2p", "marks": ["l2o"], "text": "[7]" },
+          { "_type": "span", "_key": "s2q", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "relatedImage",
+        "_key": "i2s",
+        "alt": "Bar chart titled GLM-5.4 on Hugging Face: three download options. All three repositories hold the same 754B parameters. GLM-5.4-BF16, in BF16, takes about 1,508 GB. GLM-5.4, tagged mxfp8, takes about 780 GB. GLM-5.4-FP8, tagged fp8, takes about 757 GB. Figures are Hugging Face API storage sizes checked on December 25, 2026, rounded to GB.",
+        "caption": "The BF16 copy of GLM-5.4 needs about twice the storage of the 8-bit copies · DECHIVE",
+        "asset": {
+          "_id": "9e2a66eb672edf4d891b78c58f346b340445d7ff-1672x941",
+          "url": "/media/9e2a66eb672edf4d891b78c58f346b340445d7ff-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
+        "_type": "block",
+        "_key": "b2x",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2u",
+            "_type": "link",
+            "href": "https://huggingface.co/zai-org/GLM-5.4",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2t",
+            "marks": [],
+            "text": "The model card does not explain how the main GLM-5.4 repository (tagged mxfp8) differs from GLM-5.4-FP8 "
+          },
+          { "_type": "span", "_key": "s2v", "marks": ["l2u"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s2w",
+            "marks": [],
+            "text": ". Check the files and serving recipes before you pick one."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2z",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2y",
+            "marks": [],
+            "text": "What does the license allow?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b37",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l31",
+            "_type": "link",
+            "href": "https://huggingface.co/zai-org/GLM-5.4/blob/main/LICENSE",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l34",
+            "_type": "link",
+            "href": "https://huggingface.co/zai-org/GLM-5.4",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s30",
+            "marks": [],
+            "text": "The license file is titled \"GLM-5.4 License\" "
+          },
+          { "_type": "span", "_key": "s32", "marks": ["l31"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "s33",
+            "marks": [],
+            "text": ". It is not a standard open-source license. The Hugging Face page lists the license only as \"other\" "
+          },
+          { "_type": "span", "_key": "s35", "marks": ["l34"], "text": "[1]" },
+          { "_type": "span", "_key": "s36", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t3e",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r38",
+            "cells": ["Question", "What the GLM-5.4 License says"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r39",
+            "cells": [
+              "Use, copy, publish, sell?",
+              "Yes. The grant covers rights \"to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies\" [[2]](https://huggingface.co/zai-org/GLM-5.4/blob/main/LICENSE)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3a",
+            "cells": [
+              "Fine-tune or modify?",
+              "Yes. You may \"fine-tune, or otherwise modify\" the model and make derivative works [[2]](https://huggingface.co/zai-org/GLM-5.4/blob/main/LICENSE)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3b",
+            "cells": [
+              "Keep the notice?",
+              "Yes. The copyright and permission notice must stay in all copies or substantial portions [[2]](https://huggingface.co/zai-org/GLM-5.4/blob/main/LICENSE)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3c",
+            "cells": [
+              "Big company limit?",
+              "Licensees that run a Model as a Service business \"must pass Z.AI's security review\" before commercial use, if the revenue of the licensee and its affiliates \"exceeds 1 billion US dollars\" in any consecutive 12 months [[2]](https://huggingface.co/zai-org/GLM-5.4/blob/main/LICENSE)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3d",
+            "cells": [
+              "Who sets the review?",
+              "Z.AI. The scope and method are \"reasonably determined by Z.AI\" [[2]](https://huggingface.co/zai-org/GLM-5.4/blob/main/LICENSE)"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3j",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3g",
+            "_type": "link",
+            "href": "https://huggingface.co/zai-org/GLM-5.3/blob/main/LICENSE",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3f",
+            "marks": [],
+            "text": "The GLM-5.3 license on Hugging Face set this line at \"10 billion US dollars\" "
+          },
+          { "_type": "span", "_key": "s3h", "marks": ["l3g"], "text": "[8]" },
+          {
+            "_type": "span",
+            "_key": "s3i",
+            "marks": [],
+            "text": ", so the GLM-5.4 line is one-tenth of that."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3l",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3k",
+            "marks": [],
+            "text": "What the official sources don't say"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3o",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3m",
+            "marks": ["strong"],
+            "text": "A release date for the weights."
+          },
+          {
+            "_type": "span",
+            "_key": "s3n",
+            "marks": [],
+            "text": " The Hugging Face page shows no date in its text. The December 23, 2026 date comes from aitimes and from the Hugging Face API's last-changed time."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3r",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3p",
+            "marks": ["strong"],
+            "text": "A first announcement date."
+          },
+          {
+            "_type": "span",
+            "_key": "s3q",
+            "marks": [],
+            "text": " The November 23, 2026 date comes from aitimes. DECHIVE could not read Z.ai's blog post (z.ai/blog/glm-5.4) as text, and Z.ai's API guide shows no date."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3u",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3s",
+            "marks": ["strong"],
+            "text": "Benchmark scores."
+          },
+          {
+            "_type": "span",
+            "_key": "s3t",
+            "marks": [],
+            "text": " The model card shows none. The \"2T-3T\" claim has no test details on the pages DECHIVE read."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3x",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3v",
+            "marks": ["strong"],
+            "text": "Which 28 layers loop."
+          },
+          {
+            "_type": "span",
+            "_key": "s3w",
+            "marks": [],
+            "text": " Z.ai's API guide says 28 layers of the GLM-5 base model loop twice. It does not say where they sit in the model. aitimes calls them the middle layers."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b40",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3y",
+            "marks": ["strong"],
+            "text": "Active parameters."
+          },
+          {
+            "_type": "span",
+            "_key": "s3z",
+            "marks": [],
+            "text": " The model card gives only the total size."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b46",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l43",
+            "_type": "link",
+            "href": "https://docs.z.ai/guides/llm/glm-5.4",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s41",
+            "marks": ["strong"],
+            "text": "Context length for the open weights."
+          },
+          {
+            "_type": "span",
+            "_key": "s42",
+            "marks": [],
+            "text": " Z.ai's API guide lists a 1M-token context and 128K max output for the API model "
+          },
+          { "_type": "span", "_key": "s44", "marks": ["l43"], "text": "[6]" },
+          {
+            "_type": "span",
+            "_key": "s45",
+            "marks": [],
+            "text": ". The model card does not say whether the downloaded weights support the same."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b49",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s47",
+            "marks": ["strong"],
+            "text": "Hardware needs."
+          },
+          {
+            "_type": "span",
+            "_key": "s48",
+            "marks": [],
+            "text": " No GPU count or memory figure is given."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4b",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4a",
+            "marks": ["strong"],
+            "text": "The difference between the mxfp8 and fp8 repositories."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4e",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4c",
+            "marks": ["strong"],
+            "text": "What Z.AI's security review checks"
+          },
+          {
+            "_type": "span",
+            "_key": "s4d",
+            "marks": [],
+            "text": ", how long it takes and what it costs."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4h",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4f",
+            "marks": ["strong"],
+            "text": "API pricing."
+          },
+          {
+            "_type": "span",
+            "_key": "s4g",
+            "marks": [],
+            "text": " Z.ai's API guide gives no per-token price."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      }
+    ],
+    "changes": [
+      {
+        "_type": "block",
+        "_key": "b4j",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s4i", "marks": [], "text": "Before" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4o",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4l",
+            "_type": "link",
+            "href": "https://www.aitimes.com/news/articleView.html?idxno=218835",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4k",
+            "marks": [],
+            "text": "Before December 23, 2026, Z.ai had announced GLM-5.4, but its weights were not public, according to aitimes "
+          },
+          { "_type": "span", "_key": "s4m", "marks": ["l4l"], "text": "[7]" },
+          {
+            "_type": "span",
+            "_key": "s4n",
+            "marks": [],
+            "text": ". Outsiders could not check Z.ai's claims about the loop design on their own hardware."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4q",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s4p", "marks": [], "text": "Now" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4s",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4r",
+            "marks": [],
+            "text": "Anyone can download the GLM-5.4 weights from Hugging Face in BF16 or 8-bit formats. The weights take about 757 GB to 1,508 GB of storage. Use, changes and resale are allowed under the GLM-5.4 License. Firms with over $1 billion in yearly revenue that sell the model as a service must pass Z.AI's security review first."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4u",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4t",
+            "marks": [],
+            "text": "What it means — DECHIVE's read"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4w",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4v",
+            "marks": [],
+            "text": "Open weights let outside teams test the \"comparable to 2T-3T parameter models\" claim for themselves. Until those tests appear, the claim is Z.ai's alone."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4y",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4x",
+            "marks": [],
+            "text": "The loop idea trades storage for compute. The model is the size of a 754B model on disk, but part of it runs twice. That may mean slower answers than a normal model of the same size. Z.ai has not published numbers on this for the open weights."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b50",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4z",
+            "marks": [],
+            "text": "The license is open for most users. Large providers should read it closely. The $1 billion line counts affiliates, and Z.AI decides how the review works."
+          }
+        ]
+      }
+    ],
+    "possibilities": [
+      {
+        "_type": "block",
+        "_key": "b52",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s51",
+            "marks": [],
+            "text": "Use case A — Self-hosting a large open model"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b54",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s53",
+            "marks": [],
+            "text": "Who it's for: teams with a multi-GPU server that want a large model on their own hardware."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b56",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s55",
+            "marks": [],
+            "text": "How to start: pick the GLM-5.4-FP8 or GLM-5.4 repository to save storage. Follow the SGLang or vLLM recipe linked on the model card."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b58",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s57",
+            "marks": [],
+            "text": "Watch out: even the 8-bit copies take about 757 GB to 780 GB. Z.ai gives no hardware guide."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5a",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s59",
+            "marks": [],
+            "text": "Use case B — Studying loop transformers"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5c",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5b",
+            "marks": [],
+            "text": "Who it's for: researchers who want to see how running layers twice changes a model."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5g",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5d",
+            "marks": [],
+            "text": "How to start: load the model with Hugging Face Transformers, which lists the "
+          },
+          {
+            "_type": "span",
+            "_key": "s5e",
+            "marks": ["code"],
+            "text": "glm_loop"
+          },
+          {
+            "_type": "span",
+            "_key": "s5f",
+            "marks": [],
+            "text": " model type. Compare it on your own tests with the GLM-5 family."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5i",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5h",
+            "marks": [],
+            "text": "Watch out: the linked technical report covers GLM-5, not GLM-5.4. Loop details are thin in the official text."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5k",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5j",
+            "marks": [],
+            "text": "Use case C — Checking the license before a product launch"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5m",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5l",
+            "marks": [],
+            "text": "Who it's for: companies that want to offer GLM-5.4 to their own customers."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5o",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5n",
+            "marks": [],
+            "text": "How to start: add up the revenue of your company and its affiliates over the last 12 months. If it is over $1 billion and you sell the model as a service, contact Z.AI about the security review."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5q",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5p",
+            "marks": [],
+            "text": "Watch out: the license does not say what the review checks or how long it takes. Leave time for it."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5s",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5r",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5z",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5u",
+            "_type": "link",
+            "href": "https://huggingface.co/zai-org/GLM-5.4",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s5t", "marks": [], "text": "Z.ai, \"" },
+          {
+            "_type": "span",
+            "_key": "s5v",
+            "marks": ["l5u"],
+            "text": "GLM-5.4 model card"
+          },
+          {
+            "_type": "span",
+            "_key": "s5w",
+            "marks": [],
+            "text": "\" (Hugging Face) — \"Loop Transformer architecture\", \"2T-3T\" claim, \"Generalized Coding\", serving tools, "
+          },
+          {
+            "_type": "span",
+            "_key": "s5x",
+            "marks": ["code"],
+            "text": "glm_loop"
+          },
+          {
+            "_type": "span",
+            "_key": "s5y",
+            "marks": [],
+            "text": " type, language tags, license tag \"other\", linked GLM-5 technical report, no benchmark scores."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b64",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l61",
+            "_type": "link",
+            "href": "https://huggingface.co/zai-org/GLM-5.4/blob/main/LICENSE",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s60", "marks": [], "text": "Z.ai, \"" },
+          {
+            "_type": "span",
+            "_key": "s62",
+            "marks": ["l61"],
+            "text": "GLM-5.4 License"
+          },
+          {
+            "_type": "span",
+            "_key": "s63",
+            "marks": [],
+            "text": "\" (Hugging Face) — License name, rights granted, notice rule, $1 billion revenue line, Model as a Service security review."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b69",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l66",
+            "_type": "link",
+            "href": "https://huggingface.co/api/models/zai-org/GLM-5.4",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s65",
+            "marks": [],
+            "text": "Hugging Face, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s67",
+            "marks": ["l66"],
+            "text": "API record for zai-org/GLM-5.4"
+          },
+          {
+            "_type": "span",
+            "_key": "s68",
+            "marks": [],
+            "text": "\" — 753,985,860,610 parameters, mostly F8_E4M3, mxfp8 tag, 780,272,037,940 bytes storage, not gated, last changed December 23, 2026, 15:32 UTC."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b6e",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6b",
+            "_type": "link",
+            "href": "https://huggingface.co/api/models/zai-org/GLM-5.4-FP8",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6a",
+            "marks": [],
+            "text": "Hugging Face, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s6c",
+            "marks": ["l6b"],
+            "text": "API record for zai-org/GLM-5.4-FP8"
+          },
+          {
+            "_type": "span",
+            "_key": "s6d",
+            "marks": [],
+            "text": "\" — Same parameter count, fp8 tag, 756,979,094,460 bytes storage, not gated."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b6j",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6g",
+            "_type": "link",
+            "href": "https://huggingface.co/api/models/zai-org/GLM-5.4-BF16",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6f",
+            "marks": [],
+            "text": "Hugging Face, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s6h",
+            "marks": ["l6g"],
+            "text": "API record for zai-org/GLM-5.4-BF16"
+          },
+          {
+            "_type": "span",
+            "_key": "s6i",
+            "marks": [],
+            "text": "\" — Same parameter count in BF16, 1,508,000,378,526 bytes storage, not gated."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b6o",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6l",
+            "_type": "link",
+            "href": "https://docs.z.ai/guides/llm/glm-5.4",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s6k", "marks": [], "text": "Z.ai, \"" },
+          {
+            "_type": "span",
+            "_key": "s6m",
+            "marks": ["l6l"],
+            "text": "GLM-5.4 API guide"
+          },
+          {
+            "_type": "span",
+            "_key": "s6n",
+            "marks": [],
+            "text": "\" — 28 layers of the GLM-5 base model loop for two iterations, \"2T-3T\" claim, 1M context and 128K max output for the API model, no price or date."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b6t",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6q",
+            "_type": "link",
+            "href": "https://www.aitimes.com/news/articleView.html?idxno=218835",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6p",
+            "marks": [],
+            "text": "aitimes, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s6r",
+            "marks": ["l6q"],
+            "text": "Z.ai, 루프 트랜스포머 'GLM-5.4' 가중치 공개...엔비디아도 가세"
+          },
+          {
+            "_type": "span",
+            "_key": "s6s",
+            "marks": [],
+            "text": "\" (December 24, 2026) — Weights released December 23, first announced November 23, FP8 about 780GB and BF16 about 1.5TB, GLM-5.3 license line of $10 billion, \"middle layers\". Press report, used for background only."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b6y",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6v",
+            "_type": "link",
+            "href": "https://huggingface.co/zai-org/GLM-5.3/blob/main/LICENSE",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s6u", "marks": [], "text": "Z.ai, \"" },
+          {
+            "_type": "span",
+            "_key": "s6w",
+            "marks": ["l6v"],
+            "text": "GLM-5.3 License"
+          },
+          {
+            "_type": "span",
+            "_key": "s6x",
+            "marks": [],
+            "text": "\" (Hugging Face) — $10 billion revenue line for the Model as a Service security review."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      }
+    ],
+    "officialLink": "https://huggingface.co/zai-org/GLM-5.4",
+    "officialLinkLabel": "Z.ai — GLM-5.4 model card on Hugging Face"
+  },
+  {
     "_id": "ai-update-chatgpt-dot-follows-meetings-business-enterprise-mac",
     "title": "ChatGPT dot now follows meetings; Business and Enterprise on Mac",
     "summary": "With everyone's permission, a ChatGPT dot can now transcribe a meeting through your computer's audio and leave notes and action items in ChatGPT Space. OpenAI listed it on December 22, 2026, for eligible Business and Enterprise users in the macOS app.",
