@@ -1,5 +1,1566 @@
 [
   {
+    "_id": "ai-update-anthropic-lean-golden-library-quantum-topology",
+    "title": "Anthropic posts Lean quantum topology library with 421 pinnacles",
+    "summary": "A public Lean library, built by Claude agents with mathematician David Jordan, formalizes quantum topology in about 77 million lines. The post also describes the agent roles behind it and a prototype wiki.",
+    "slug": "anthropic-lean-golden-library-quantum-topology",
+    "publishedAt": "2026-12-25T03:00:00.000Z",
+    "updatedAt": "2026-12-25T00:10:08+09:00",
+    "thumbnail": {
+      "_type": "image",
+      "alt": "Top of Anthropic's research page titled \"Tools for building a golden library for all of mathematics\", a guest post by David Jordan dated Dec 23, 2026",
+      "caption": "Source: Anthropic official research post (screenshot)",
+      "asset": {
+        "_id": "e486b80b0c9b09524f6b8e9fe812ca4538697140-1672x941",
+        "url": "/media/e486b80b0c9b09524f6b8e9fe812ca4538697140-1672x941",
+        "metadata": {
+          "dimensions": {
+            "width": 1672,
+            "height": 941,
+            "aspectRatio": 1.7768331562167907
+          }
+        }
+      }
+    },
+    "bodyText": "Dates and scope\n\nAnnounced: December 23, 2026 (Anthropic research post, \"Tools for building a golden library for all of mathematics\") [1]\n\nRecorded by DECHIVE: December 25, 2026, 12:00 KST\n\nAvailability: The Lean library is a public GitHub repository, formal-math-library/quantum-topology [2]. Code is under Apache-2.0. Non-code text, including the wiki, is under CC BY 4.0 [2]. The README says it is \"Not an officially supported Anthropic product\" [2].\n\nWhat was announced\n\nOn December 23, 2026, Anthropic published a guest post by David Jordan, a math professor and quantum topologist [1]. David Jordan worked with Anthropic engineers to formalize the current state of quantum topology in Lean, a language in which a computer checks every step of a proof. The post calls the result a \"golden library\": a shared, machine-checked library that mathematicians can use and extend [1].\n\nThe post names three Claude models used in the work: Claude Opus 5.5, Claude Opus 5.6 and Claude Fable 5.2 [1]. The GitHub README says Claude wrote the Lean, \"working as teams of agents\" [2].\n\nHow big is the library?\n\nThe post gives these numbers [1]:\n\nThe post links to a fixed version of the repository (commit 4934c65) [1]. The current README on GitHub gives slightly different counts: 356,343 Lean files, and 421 pinnacles of which 380 are fully proved and 34 contain conjectures stated without proof [2]. DECHIVE did not check why the numbers differ.\n\nThe post says the final build, covering what it calls essentially all of quantum topology, \"happened over the course of two weeks, on a relatively constrained compute budget\" [1].\n\nWhat agent tools built and checked it?\n\nThe post describes \"a toolkit for building, testing, and auditing high-quality formal mathematics at scale\" [1]. It has four main roles:\n\nThe post also names helper roles: a conductor that runs the agents and scores how faithful each definition is, a tribunal of three judges for disputed definitions, an engineer, a balloonist and a bridger [1].\n\nThe post says each tool is \"instantiated by brief and intuitive .md and .py files outlining its role\" [1]. DECHIVE did not find a direct link to these tool files in the post. See \"What the official sources don't say\" below.\n\nWhy check definitions, not just proofs?\n\nLean's kernel checks proofs, so a false proof gets caught [1]. David Jordan argues the bigger risk is in definitions and statements. A model can quietly weaken a hypothesis or make a statement say something different from the source [1]. The README says the same: \"Lean cannot tell whether a definition means what its source means\" [2].\n\nThe post reports audit numbers on other AI-made libraries [1]:\n\nSpot checks of six outside libraries: \"about 1% of the 13,605 sampled theorems and definitions had a critical or major error.\"\n\nDeeper audits of 11 libraries: 3,916 theorems and definitions \"with a critical or major error.\"\n\nThe post adds that these were \"suspected discrepancies\" flagged by the tools, which \"have not yet been confirmed by human inspection\" [1].\n\nHow can I look at it?\n\nWiki prototype. The post says \"we've prototyped a wiki,\" kept in the repository's wiki folder [1]. It can be viewed as a single dictionary, as 421 articles or as 888 papers [1]. The README says to clone the repository and open wiki/index.html [2].\n\nBuild it yourself. The README says the library uses Lean 4.33.1, with Mathlib pinned to v4.33.1. It warns that \"Checking all results takes many hours on a large machine\" [2].\n\nContributing. \"Pull requests from outside are not accepted for now.\" Issues are welcome [2].\n\nWhat the official sources don't say\n\nWhether the agent toolkit itself is published. The post describes the roles and says they are made of .md and .py files, but DECHIVE did not find a link to those files. The repository's tools/ folder is described in the README as holding a private-material checker script, not the agents [2].\n\nHuman review of the proofs. The README says no mathematician has refereed the proofs, and most audits were done by AI [2].\n\nCompute cost. The post says \"relatively constrained compute budget\" but gives no amount.\n\nWhy the post and the current README give different counts (files, fully proved pinnacles).\n\nPlans for other fields. The title says \"all of mathematics,\" but the library covers quantum topology only. No plan or date for other fields is given.\n\nA hosted wiki. DECHIVE did not find a public web address for the wiki outside GitHub.\n\nDisclosure in the post: David Jordan \"worked as a paid consultant to Anthropic from July to December 2026\" [1]. Before\n\nEarlier Anthropic Lean results, such as the Fermat's Last Theorem formalization, had short statements. The post says Anthropic announced that work \"in September\" without giving a year; the related post in its reading list is dated September 4, 2026 [1]. The post says the statement of Fermat's Last Theorem takes 4 lines of Lean, and all needed definitions were already in Mathlib, Lean's main math library [1]. Quantum topology had no such ready base. The post says one result, the cobordism hypothesis, needed 15,661 lines in 83 modules before its 10-line statement could be written [1].\n\nNow\n\nA whole research field has a public, machine-checked Lean library, with 421 pinnacles and about 77 million lines [1]. The post explains the agent roles used to build and check it, and the repository includes a wiki prototype for browsing [2].\n\nWhat it means — DECHIVE's read\n\nThe most useful part may be the method, not the size. The post puts the hard problem where many readers would not look: whether a Lean definition really means what the paper means. The cataloger, referee and auditor roles are all aimed at that problem.\n\nThe numbers deserve care. Lean checks the proofs, but the faithfulness of definitions is checked mostly by AI, and the error rates for other libraries are not yet human-confirmed. \"Golden\" is the project's goal, not an outside verdict.\n\nFor people building AI agents outside math, the split of roles may be the main takeaway. One agent writes, another checks against the source, and the checker hides its own tests from the writer. Use case A — Mathematicians exploring quantum topology\n\nWho it's for: researchers and students in knots, 3- and 4-manifolds, quantum groups or TFTs.\n\nHow to start: clone the repository and open wiki/index.html. Look up a result you know and read its English readback in the english/ folder.\n\nWatch out: the README says no mathematician has refereed the proofs. Check definitions against the paper you trust.\n\nUse case B — Lean users and Mathlib contributors\n\nWho it's for: people who write formal math in Lean.\n\nHow to start: follow the README to install Lean 4.33.1 and run lake exe cache get, then build a single result with lake build Check.R0001 before trying more.\n\nWatch out: a full check \"takes many hours on a large machine.\" Outside pull requests are not accepted for now.\n\nUse case C — Teams designing writer-checker agent setups\n\nWho it's for: developers building multi-agent systems where accuracy matters.\n\nHow to start: read the role descriptions in the post. Try one idea on a small task: the checker plants deliberate errors to see whether your tests catch them.\n\nWatch out: DECHIVE did not find the actual tool files. The post itself only offers its informal description.\n\nSources checked\n\nAnthropic, \"Tools for building a golden library for all of mathematics\" (December 23, 2026, guest post by David Jordan) — Date, goal, models used, library counts, commit 4934c65, agent roles, .md and .py files, audit numbers and caveat, wiki views, two-week build, FLT announced \"in September\" (reading-list post dated September 4, 2026), Fermat's Last Theorem and cobordism hypothesis line counts, disclosure.\n\nGitHub, \"formal-math-library/quantum-topology\" — Licenses, \"Not an officially supported Anthropic product,\" current counts, folders, Lean and Mathlib versions, build steps, no outside pull requests, no human referee of proofs.",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "b1",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s0",
+            "marks": [],
+            "text": "Dates and scope"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3",
+            "_type": "link",
+            "href": "https://www.anthropic.com/research/tools-for-a-golden-library",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2",
+            "marks": [],
+            "text": "Announced: December 23, 2026 (Anthropic research post, \"Tools for building a golden library for all of mathematics\") "
+          },
+          { "_type": "span", "_key": "s4", "marks": ["l3"], "text": "[1]" }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b7",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6",
+            "marks": [],
+            "text": "Recorded by DECHIVE: December 25, 2026, 12:00 KST"
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bk",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lb",
+            "_type": "link",
+            "href": "https://github.com/formal-math-library/quantum-topology",
+            "openInNewTab": true
+          },
+          {
+            "_key": "le",
+            "_type": "link",
+            "href": "https://github.com/formal-math-library/quantum-topology",
+            "openInNewTab": true
+          },
+          {
+            "_key": "lh",
+            "_type": "link",
+            "href": "https://github.com/formal-math-library/quantum-topology",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8",
+            "marks": [],
+            "text": "Availability: The Lean library is a public GitHub repository, "
+          },
+          {
+            "_type": "span",
+            "_key": "s9",
+            "marks": ["code"],
+            "text": "formal-math-library/quantum-topology"
+          },
+          { "_type": "span", "_key": "sa", "marks": [], "text": " " },
+          { "_type": "span", "_key": "sc", "marks": ["lb"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "sd",
+            "marks": [],
+            "text": ". Code is under Apache-2.0. Non-code text, including the wiki, is under CC BY 4.0 "
+          },
+          { "_type": "span", "_key": "sf", "marks": ["le"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "sg",
+            "marks": [],
+            "text": ". The README says it is \"Not an officially supported Anthropic product\" "
+          },
+          { "_type": "span", "_key": "si", "marks": ["lh"], "text": "[2]" },
+          { "_type": "span", "_key": "sj", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bm",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sl",
+            "marks": [],
+            "text": "What was announced"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "by",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lq",
+            "_type": "link",
+            "href": "https://www.anthropic.com/research/tools-for-a-golden-library",
+            "openInNewTab": true
+          },
+          {
+            "_key": "lv",
+            "_type": "link",
+            "href": "https://www.anthropic.com/research/tools-for-a-golden-library",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sn",
+            "marks": [],
+            "text": "On December 23, 2026, Anthropic published a guest post by "
+          },
+          {
+            "_type": "span",
+            "_key": "so",
+            "marks": ["strong"],
+            "text": "David Jordan"
+          },
+          {
+            "_type": "span",
+            "_key": "sp",
+            "marks": [],
+            "text": ", a math professor and quantum topologist "
+          },
+          { "_type": "span", "_key": "sr", "marks": ["lq"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "ss",
+            "marks": [],
+            "text": ". David Jordan worked with Anthropic engineers to formalize the current state of quantum topology in "
+          },
+          {
+            "_type": "span",
+            "_key": "st",
+            "marks": ["strong"],
+            "text": "Lean"
+          },
+          {
+            "_type": "span",
+            "_key": "su",
+            "marks": [],
+            "text": ", a language in which a computer checks every step of a proof. The post calls the result a \"golden library\": a shared, machine-checked library that mathematicians can use and extend "
+          },
+          { "_type": "span", "_key": "sw", "marks": ["lv"], "text": "[1]" },
+          { "_type": "span", "_key": "sx", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b16",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l10",
+            "_type": "link",
+            "href": "https://www.anthropic.com/research/tools-for-a-golden-library",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l13",
+            "_type": "link",
+            "href": "https://github.com/formal-math-library/quantum-topology",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sz",
+            "marks": [],
+            "text": "The post names three Claude models used in the work: Claude Opus 5.5, Claude Opus 5.6 and Claude Fable 5.2 "
+          },
+          { "_type": "span", "_key": "s11", "marks": ["l10"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s12",
+            "marks": [],
+            "text": ". The GitHub README says Claude wrote the Lean, \"working as teams of agents\" "
+          },
+          { "_type": "span", "_key": "s14", "marks": ["l13"], "text": "[2]" },
+          { "_type": "span", "_key": "s15", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b18",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s17",
+            "marks": [],
+            "text": "How big is the library?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1d",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1a",
+            "_type": "link",
+            "href": "https://www.anthropic.com/research/tools-for-a-golden-library",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s19",
+            "marks": [],
+            "text": "The post gives these numbers "
+          },
+          { "_type": "span", "_key": "s1b", "marks": ["l1a"], "text": "[1]" },
+          { "_type": "span", "_key": "s1c", "marks": [], "text": ":" }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t1n",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r1e",
+            "cells": ["Item", "Number in Anthropic's post"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1f",
+            "cells": ["Pinnacles (key results)", "421"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1g",
+            "cells": ["Landmark theorems among the pinnacles", "385"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1h",
+            "cells": ["High-profile conjectures stated (not proved)", "36"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1i",
+            "cells": ["Supporting proven theorems", "1,819"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1j",
+            "cells": ["Related conjectures", "58"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1k",
+            "cells": ["Definitions", "24,957"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1l",
+            "cells": ["Lean files", "356,248"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1m",
+            "cells": ["Lines of Lean", "about 77 million"]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1x",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1r",
+            "_type": "link",
+            "href": "https://www.anthropic.com/research/tools-for-a-golden-library",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l1u",
+            "_type": "link",
+            "href": "https://github.com/formal-math-library/quantum-topology",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1o",
+            "marks": [],
+            "text": "The post links to a fixed version of the repository (commit "
+          },
+          {
+            "_type": "span",
+            "_key": "s1p",
+            "marks": ["code"],
+            "text": "4934c65"
+          },
+          { "_type": "span", "_key": "s1q", "marks": [], "text": ") " },
+          { "_type": "span", "_key": "s1s", "marks": ["l1r"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s1t",
+            "marks": [],
+            "text": ". The current README on GitHub gives slightly different counts: 356,343 Lean files, and 421 pinnacles of which 380 are fully proved and 34 contain conjectures stated without proof "
+          },
+          { "_type": "span", "_key": "s1v", "marks": ["l1u"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "s1w",
+            "marks": [],
+            "text": ". DECHIVE did not check why the numbers differ."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b22",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1z",
+            "_type": "link",
+            "href": "https://www.anthropic.com/research/tools-for-a-golden-library",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1y",
+            "marks": [],
+            "text": "The post says the final build, covering what it calls essentially all of quantum topology, \"happened over the course of two weeks, on a relatively constrained compute budget\" "
+          },
+          { "_type": "span", "_key": "s20", "marks": ["l1z"], "text": "[1]" },
+          { "_type": "span", "_key": "s21", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b24",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s23",
+            "marks": [],
+            "text": "What agent tools built and checked it?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b29",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l26",
+            "_type": "link",
+            "href": "https://www.anthropic.com/research/tools-for-a-golden-library",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s25",
+            "marks": [],
+            "text": "The post describes \"a toolkit for building, testing, and auditing high-quality formal mathematics at scale\" "
+          },
+          { "_type": "span", "_key": "s27", "marks": ["l26"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s28",
+            "marks": [],
+            "text": ". It has four main roles:"
+          }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t2f",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r2a",
+            "cells": ["Role", "What the post says it does"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2b",
+            "cells": [
+              "Cataloger",
+              "\"crawls the mathematics literature, recording the source passage\", plus examples and tests. It never sees the author's Lean definitions."
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2c",
+            "cells": [
+              "Author",
+              "\"writes the mathematics in Lean\": definitions and statements first, then proofs. Statements are locked once proof work starts."
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2d",
+            "cells": [
+              "Referee",
+              "\"decides whether each definition and theorem statement matches the source.\" It plants deliberate errors to test the tests."
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2e",
+            "cells": [
+              "Auditor",
+              "\"inspects all finished modules searching for any failed tests\", missed planted errors and known Lean pitfalls."
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "relatedImage",
+        "_key": "i2g",
+        "alt": "Diagram of four boxes joined by arrows from left to right. Cataloger: reads papers, records source passages and writes tests. Author: writes the definitions, statements and proofs in Lean. Referee: checks each definition and statement matches the source. Auditor: inspects finished modules for failed tests. Each role is played by Claude agents. Based on David Jordan's post on Anthropic's site, December 23, 2026.",
+        "caption": "Four Claude agent roles turn papers into checked Lean code · DECHIVE",
+        "asset": {
+          "_id": "9e0efa74d35bcaf42e24fd59eeb4ddbbd9d9ee2c-1672x941",
+          "url": "/media/9e0efa74d35bcaf42e24fd59eeb4ddbbd9d9ee2c-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
+        "_type": "block",
+        "_key": "b2v",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2s",
+            "_type": "link",
+            "href": "https://www.anthropic.com/research/tools-for-a-golden-library",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2h",
+            "marks": [],
+            "text": "The post also names helper roles: a "
+          },
+          {
+            "_type": "span",
+            "_key": "s2i",
+            "marks": ["strong"],
+            "text": "conductor"
+          },
+          {
+            "_type": "span",
+            "_key": "s2j",
+            "marks": [],
+            "text": " that runs the agents and scores how faithful each definition is, a "
+          },
+          {
+            "_type": "span",
+            "_key": "s2k",
+            "marks": ["strong"],
+            "text": "tribunal"
+          },
+          {
+            "_type": "span",
+            "_key": "s2l",
+            "marks": [],
+            "text": " of three judges for disputed definitions, an "
+          },
+          {
+            "_type": "span",
+            "_key": "s2m",
+            "marks": ["strong"],
+            "text": "engineer"
+          },
+          { "_type": "span", "_key": "s2n", "marks": [], "text": ", a " },
+          {
+            "_type": "span",
+            "_key": "s2o",
+            "marks": ["strong"],
+            "text": "balloonist"
+          },
+          { "_type": "span", "_key": "s2p", "marks": [], "text": " and a " },
+          {
+            "_type": "span",
+            "_key": "s2q",
+            "marks": ["strong"],
+            "text": "bridger"
+          },
+          { "_type": "span", "_key": "s2r", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s2t", "marks": ["l2s"], "text": "[1]" },
+          { "_type": "span", "_key": "s2u", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b30",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2x",
+            "_type": "link",
+            "href": "https://www.anthropic.com/research/tools-for-a-golden-library",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2w",
+            "marks": [],
+            "text": "The post says each tool is \"instantiated by brief and intuitive .md and .py files outlining its role\" "
+          },
+          { "_type": "span", "_key": "s2y", "marks": ["l2x"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s2z",
+            "marks": [],
+            "text": ". DECHIVE did not find a direct link to these tool files in the post. See \"What the official sources don't say\" below."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b32",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s31",
+            "marks": [],
+            "text": "Why check definitions, not just proofs?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3d",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l34",
+            "_type": "link",
+            "href": "https://www.anthropic.com/research/tools-for-a-golden-library",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l37",
+            "_type": "link",
+            "href": "https://www.anthropic.com/research/tools-for-a-golden-library",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l3a",
+            "_type": "link",
+            "href": "https://github.com/formal-math-library/quantum-topology",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s33",
+            "marks": [],
+            "text": "Lean's kernel checks proofs, so a false proof gets caught "
+          },
+          { "_type": "span", "_key": "s35", "marks": ["l34"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s36",
+            "marks": [],
+            "text": ". David Jordan argues the bigger risk is in definitions and statements. A model can quietly weaken a hypothesis or make a statement say something different from the source "
+          },
+          { "_type": "span", "_key": "s38", "marks": ["l37"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s39",
+            "marks": [],
+            "text": ". The README says the same: \"Lean cannot tell whether a definition means what its source means\" "
+          },
+          { "_type": "span", "_key": "s3b", "marks": ["l3a"], "text": "[2]" },
+          { "_type": "span", "_key": "s3c", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3i",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3f",
+            "_type": "link",
+            "href": "https://www.anthropic.com/research/tools-for-a-golden-library",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3e",
+            "marks": [],
+            "text": "The post reports audit numbers on other AI-made libraries "
+          },
+          { "_type": "span", "_key": "s3g", "marks": ["l3f"], "text": "[1]" },
+          { "_type": "span", "_key": "s3h", "marks": [], "text": ":" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3k",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3j",
+            "marks": [],
+            "text": "Spot checks of six outside libraries: \"about 1% of the 13,605 sampled theorems and definitions had a critical or major error.\""
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3m",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3l",
+            "marks": [],
+            "text": "Deeper audits of 11 libraries: 3,916 theorems and definitions \"with a critical or major error.\""
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3r",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3o",
+            "_type": "link",
+            "href": "https://www.anthropic.com/research/tools-for-a-golden-library",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3n",
+            "marks": [],
+            "text": "The post adds that these were \"suspected discrepancies\" flagged by the tools, which \"have not yet been confirmed by human inspection\" "
+          },
+          { "_type": "span", "_key": "s3p", "marks": ["l3o"], "text": "[1]" },
+          { "_type": "span", "_key": "s3q", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3t",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3s",
+            "marks": [],
+            "text": "How can I look at it?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b49",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3y",
+            "_type": "link",
+            "href": "https://www.anthropic.com/research/tools-for-a-golden-library",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l41",
+            "_type": "link",
+            "href": "https://www.anthropic.com/research/tools-for-a-golden-library",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l46",
+            "_type": "link",
+            "href": "https://github.com/formal-math-library/quantum-topology",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3u",
+            "marks": ["strong"],
+            "text": "Wiki prototype."
+          },
+          {
+            "_type": "span",
+            "_key": "s3v",
+            "marks": [],
+            "text": " The post says \"we've prototyped a wiki,\" kept in the repository's "
+          },
+          { "_type": "span", "_key": "s3w", "marks": ["code"], "text": "wiki" },
+          { "_type": "span", "_key": "s3x", "marks": [], "text": " folder " },
+          { "_type": "span", "_key": "s3z", "marks": ["l3y"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s40",
+            "marks": [],
+            "text": ". It can be viewed as a single dictionary, as 421 articles or as 888 papers "
+          },
+          { "_type": "span", "_key": "s42", "marks": ["l41"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s43",
+            "marks": [],
+            "text": ". The README says to clone the repository and open "
+          },
+          {
+            "_type": "span",
+            "_key": "s44",
+            "marks": ["code"],
+            "text": "wiki/index.html"
+          },
+          { "_type": "span", "_key": "s45", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s47", "marks": ["l46"], "text": "[2]" },
+          { "_type": "span", "_key": "s48", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4f",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4c",
+            "_type": "link",
+            "href": "https://github.com/formal-math-library/quantum-topology",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4a",
+            "marks": ["strong"],
+            "text": "Build it yourself."
+          },
+          {
+            "_type": "span",
+            "_key": "s4b",
+            "marks": [],
+            "text": " The README says the library uses Lean 4.33.1, with Mathlib pinned to v4.33.1. It warns that \"Checking all results takes many hours on a large machine\" "
+          },
+          { "_type": "span", "_key": "s4d", "marks": ["l4c"], "text": "[2]" },
+          { "_type": "span", "_key": "s4e", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4l",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4i",
+            "_type": "link",
+            "href": "https://github.com/formal-math-library/quantum-topology",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4g",
+            "marks": ["strong"],
+            "text": "Contributing."
+          },
+          {
+            "_type": "span",
+            "_key": "s4h",
+            "marks": [],
+            "text": " \"Pull requests from outside are not accepted for now.\" Issues are welcome "
+          },
+          { "_type": "span", "_key": "s4j", "marks": ["l4i"], "text": "[2]" },
+          { "_type": "span", "_key": "s4k", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4n",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4m",
+            "marks": [],
+            "text": "What the official sources don't say"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4v",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4s",
+            "_type": "link",
+            "href": "https://github.com/formal-math-library/quantum-topology",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4o",
+            "marks": ["strong"],
+            "text": "Whether the agent toolkit itself is published."
+          },
+          {
+            "_type": "span",
+            "_key": "s4p",
+            "marks": [],
+            "text": " The post describes the roles and says they are made of .md and .py files, but DECHIVE did not find a link to those files. The repository's "
+          },
+          {
+            "_type": "span",
+            "_key": "s4q",
+            "marks": ["code"],
+            "text": "tools/"
+          },
+          {
+            "_type": "span",
+            "_key": "s4r",
+            "marks": [],
+            "text": " folder is described in the README as holding a private-material checker script, not the agents "
+          },
+          { "_type": "span", "_key": "s4t", "marks": ["l4s"], "text": "[2]" },
+          { "_type": "span", "_key": "s4u", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b51",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4y",
+            "_type": "link",
+            "href": "https://github.com/formal-math-library/quantum-topology",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4w",
+            "marks": ["strong"],
+            "text": "Human review of the proofs."
+          },
+          {
+            "_type": "span",
+            "_key": "s4x",
+            "marks": [],
+            "text": " The README says no mathematician has refereed the proofs, and most audits were done by AI "
+          },
+          { "_type": "span", "_key": "s4z", "marks": ["l4y"], "text": "[2]" },
+          { "_type": "span", "_key": "s50", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b54",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s52",
+            "marks": ["strong"],
+            "text": "Compute cost."
+          },
+          {
+            "_type": "span",
+            "_key": "s53",
+            "marks": [],
+            "text": " The post says \"relatively constrained compute budget\" but gives no amount."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b57",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s55",
+            "marks": ["strong"],
+            "text": "Why the post and the current README give different counts"
+          },
+          {
+            "_type": "span",
+            "_key": "s56",
+            "marks": [],
+            "text": " (files, fully proved pinnacles)."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5a",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s58",
+            "marks": ["strong"],
+            "text": "Plans for other fields."
+          },
+          {
+            "_type": "span",
+            "_key": "s59",
+            "marks": [],
+            "text": " The title says \"all of mathematics,\" but the library covers quantum topology only. No plan or date for other fields is given."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5d",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5b",
+            "marks": ["strong"],
+            "text": "A hosted wiki."
+          },
+          {
+            "_type": "span",
+            "_key": "s5c",
+            "marks": [],
+            "text": " DECHIVE did not find a public web address for the wiki outside GitHub."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5j",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5g",
+            "_type": "link",
+            "href": "https://www.anthropic.com/research/tools-for-a-golden-library",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5e",
+            "marks": ["strong"],
+            "text": "Disclosure in the post:"
+          },
+          {
+            "_type": "span",
+            "_key": "s5f",
+            "marks": [],
+            "text": " David Jordan \"worked as a paid consultant to Anthropic from July to December 2026\" "
+          },
+          { "_type": "span", "_key": "s5h", "marks": ["l5g"], "text": "[1]" },
+          { "_type": "span", "_key": "s5i", "marks": [], "text": "." }
+        ]
+      }
+    ],
+    "changes": [
+      {
+        "_type": "block",
+        "_key": "b5l",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s5k", "marks": [], "text": "Before" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5w",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5n",
+            "_type": "link",
+            "href": "https://www.anthropic.com/research/tools-for-a-golden-library",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l5q",
+            "_type": "link",
+            "href": "https://www.anthropic.com/research/tools-for-a-golden-library",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l5t",
+            "_type": "link",
+            "href": "https://www.anthropic.com/research/tools-for-a-golden-library",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5m",
+            "marks": [],
+            "text": "Earlier Anthropic Lean results, such as the Fermat's Last Theorem formalization, had short statements. The post says Anthropic announced that work \"in September\" without giving a year; the related post in its reading list is dated September 4, 2026 "
+          },
+          { "_type": "span", "_key": "s5o", "marks": ["l5n"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s5p",
+            "marks": [],
+            "text": ". The post says the statement of Fermat's Last Theorem takes 4 lines of Lean, and all needed definitions were already in Mathlib, Lean's main math library "
+          },
+          { "_type": "span", "_key": "s5r", "marks": ["l5q"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s5s",
+            "marks": [],
+            "text": ". Quantum topology had no such ready base. The post says one result, the cobordism hypothesis, needed 15,661 lines in 83 modules before its 10-line statement could be written "
+          },
+          { "_type": "span", "_key": "s5u", "marks": ["l5t"], "text": "[1]" },
+          { "_type": "span", "_key": "s5v", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5y",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s5x", "marks": [], "text": "Now" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b66",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l60",
+            "_type": "link",
+            "href": "https://www.anthropic.com/research/tools-for-a-golden-library",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l63",
+            "_type": "link",
+            "href": "https://github.com/formal-math-library/quantum-topology",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5z",
+            "marks": [],
+            "text": "A whole research field has a public, machine-checked Lean library, with 421 pinnacles and about 77 million lines "
+          },
+          { "_type": "span", "_key": "s61", "marks": ["l60"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s62",
+            "marks": [],
+            "text": ". The post explains the agent roles used to build and check it, and the repository includes a wiki prototype for browsing "
+          },
+          { "_type": "span", "_key": "s64", "marks": ["l63"], "text": "[2]" },
+          { "_type": "span", "_key": "s65", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b68",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s67",
+            "marks": [],
+            "text": "What it means — DECHIVE's read"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6a",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s69",
+            "marks": [],
+            "text": "The most useful part may be the method, not the size. The post puts the hard problem where many readers would not look: whether a Lean definition really means what the paper means. The cataloger, referee and auditor roles are all aimed at that problem."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6c",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6b",
+            "marks": [],
+            "text": "The numbers deserve care. Lean checks the proofs, but the faithfulness of definitions is checked mostly by AI, and the error rates for other libraries are not yet human-confirmed. \"Golden\" is the project's goal, not an outside verdict."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6e",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6d",
+            "marks": [],
+            "text": "For people building AI agents outside math, the split of roles may be the main takeaway. One agent writes, another checks against the source, and the checker hides its own tests from the writer."
+          }
+        ]
+      }
+    ],
+    "possibilities": [
+      {
+        "_type": "block",
+        "_key": "b6g",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6f",
+            "marks": [],
+            "text": "Use case A — Mathematicians exploring quantum topology"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6i",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6h",
+            "marks": [],
+            "text": "Who it's for: researchers and students in knots, 3- and 4-manifolds, quantum groups or TFTs."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6o",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6j",
+            "marks": [],
+            "text": "How to start: clone the repository and open "
+          },
+          {
+            "_type": "span",
+            "_key": "s6k",
+            "marks": ["code"],
+            "text": "wiki/index.html"
+          },
+          {
+            "_type": "span",
+            "_key": "s6l",
+            "marks": [],
+            "text": ". Look up a result you know and read its English readback in the "
+          },
+          {
+            "_type": "span",
+            "_key": "s6m",
+            "marks": ["code"],
+            "text": "english/"
+          },
+          { "_type": "span", "_key": "s6n", "marks": [], "text": " folder." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6q",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6p",
+            "marks": [],
+            "text": "Watch out: the README says no mathematician has refereed the proofs. Check definitions against the paper you trust."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6s",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6r",
+            "marks": [],
+            "text": "Use case B — Lean users and Mathlib contributors"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6u",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6t",
+            "marks": [],
+            "text": "Who it's for: people who write formal math in Lean."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b70",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6v",
+            "marks": [],
+            "text": "How to start: follow the README to install Lean 4.33.1 and run "
+          },
+          {
+            "_type": "span",
+            "_key": "s6w",
+            "marks": ["code"],
+            "text": "lake exe cache get"
+          },
+          {
+            "_type": "span",
+            "_key": "s6x",
+            "marks": [],
+            "text": ", then build a single result with "
+          },
+          {
+            "_type": "span",
+            "_key": "s6y",
+            "marks": ["code"],
+            "text": "lake build Check.R0001"
+          },
+          {
+            "_type": "span",
+            "_key": "s6z",
+            "marks": [],
+            "text": " before trying more."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b72",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s71",
+            "marks": [],
+            "text": "Watch out: a full check \"takes many hours on a large machine.\" Outside pull requests are not accepted for now."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b74",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s73",
+            "marks": [],
+            "text": "Use case C — Teams designing writer-checker agent setups"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b76",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s75",
+            "marks": [],
+            "text": "Who it's for: developers building multi-agent systems where accuracy matters."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b78",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s77",
+            "marks": [],
+            "text": "How to start: read the role descriptions in the post. Try one idea on a small task: the checker plants deliberate errors to see whether your tests catch them."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7a",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s79",
+            "marks": [],
+            "text": "Watch out: DECHIVE did not find the actual tool files. The post itself only offers its informal description."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7c",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7b",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7j",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l7e",
+            "_type": "link",
+            "href": "https://www.anthropic.com/research/tools-for-a-golden-library",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7d",
+            "marks": [],
+            "text": "Anthropic, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s7f",
+            "marks": ["l7e"],
+            "text": "Tools for building a golden library for all of mathematics"
+          },
+          {
+            "_type": "span",
+            "_key": "s7g",
+            "marks": [],
+            "text": "\" (December 23, 2026, guest post by David Jordan) — Date, goal, models used, library counts, commit "
+          },
+          {
+            "_type": "span",
+            "_key": "s7h",
+            "marks": ["code"],
+            "text": "4934c65"
+          },
+          {
+            "_type": "span",
+            "_key": "s7i",
+            "marks": [],
+            "text": ", agent roles, .md and .py files, audit numbers and caveat, wiki views, two-week build, FLT announced \"in September\" (reading-list post dated September 4, 2026), Fermat's Last Theorem and cobordism hypothesis line counts, disclosure."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b7o",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l7l",
+            "_type": "link",
+            "href": "https://github.com/formal-math-library/quantum-topology",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s7k", "marks": [], "text": "GitHub, \"" },
+          {
+            "_type": "span",
+            "_key": "s7m",
+            "marks": ["l7l"],
+            "text": "formal-math-library/quantum-topology"
+          },
+          {
+            "_type": "span",
+            "_key": "s7n",
+            "marks": [],
+            "text": "\" — Licenses, \"Not an officially supported Anthropic product,\" current counts, folders, Lean and Mathlib versions, build steps, no outside pull requests, no human referee of proofs."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      }
+    ],
+    "officialLink": "https://www.anthropic.com/research/tools-for-a-golden-library",
+    "officialLinkLabel": "Anthropic — Tools for building a golden library for all of mathematics"
+  },
+  {
     "_id": "ai-update-chatgpt-codex-add-sound-effects-music-voice",
     "title": "ChatGPT and Codex add sound effects, music, speech; no API yet",
     "summary": "Codex and Work in ChatGPT can now make and layer sound effects, ambience, instrumental music and speech from text. It is rolling out to paid plans; no API yet.",
