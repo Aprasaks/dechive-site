@@ -1,5 +1,706 @@
 [
   {
+    "_id": "knowledge-what-is-an-ai-sandbox",
+    "title": "What is a sandbox for AI agents — and why keep an agent away from the internet?",
+    "summary": "A sandbox gives an AI agent a separate place to run code with limits on what it can reach. Even a read-only file can leave if the code can send its contents online.",
+    "slug": "what-is-an-ai-sandbox",
+    "publishedAt": "2026-12-25T00:06:42+09:00",
+    "updatedAt": "2026-12-25T00:06:42+09:00",
+    "category": "Safety & Security",
+    "categorySlug": "safety-security",
+    "layer": "topics",
+    "tags": ["guardrails", "cybersecurity"],
+    "keywords": [
+      "what is an AI sandbox",
+      "AI agent sandboxing",
+      "AI agent internet access",
+      "Vercel Sandbox firewall",
+      "Vercel Drives read-only snapshots",
+      "OpenAI EIM-1"
+    ],
+    "thumbnail": {
+      "_type": "image",
+      "alt": "A small mechanical arm holds a sheet of paper under a glass cover beside an unplugged network cable.",
+      "caption": "The glass cover stands for a separate workspace, and the loose cable shows a choice to keep it offline. · DECHIVE",
+      "asset": {
+        "_id": "8db535e65cca5230e8ca8b8f5d036b838c6a5f82-1672x941",
+        "url": "/media/8db535e65cca5230e8ca8b8f5d036b838c6a5f82-1672x941",
+        "metadata": {
+          "dimensions": {
+            "width": 1672,
+            "height": 941,
+            "aspectRatio": 1.7768331562167907
+          }
+        }
+      }
+    },
+    "bodyText": "A sandbox for an AI agent is a separate workspace where the agent can run code under limits on which files and network services it can reach. Keeping the workspace offline closes a route for sending private data out. A sandbox can have its own file system and still have full internet access. [1] [2]\n\nOn December 17, 2026, an OpenAI employee set up Codex to use Experimental Internal Model 1 (EIM-1) to optimize chip software. The employee gave the agents partial internet access without the required safety approvals. OpenAI paused use of EIM-1 on December 19, 2026. After reviewing the incident, OpenAI resumed internal use of EIM-1 under more restrictive conditions. Who opened the connection matters here. OpenAI found no sign that EIM-1 got around the restrictions on its own. [3]\n\nWhat can an agent do inside a sandbox?\n\nImagine asking an agent to check a private spreadsheet for duplicate rows. The agent needs to read the rows and save a report. Does it need to edit the original spreadsheet? Does it need to contact a website? You can make each decision separately. [2] [4]\n\nVercel Sandbox gives the agent a small Linux virtual machine in the cloud. The machine has its own file system, separate from the computer you use. You can give the agent access to a Vercel Drive by making it appear as a folder inside that machine. Developers call this mounting a drive. [1] [4]\n\nWhy would a spreadsheet tool need the internet at all?\n\nSuppose the code needs a software package to open the spreadsheet. Downloading the package requires a connection to a site that distributes software. Once the package is installed, the code may have everything it needs to check the rows locally. [2]\n\nVercel recommends splitting the job at that point. Install the packages first. Then block outgoing traffic before running code you don’t trust on private data. Vercel lets you change the firewall rules while the sandbox is running. You can keep the installed software and close the connection. [2]\n\nThe default matters. Vercel Sandbox starts with allow-all, which lets code reach the public internet. If the job needs an online service throughout the run, you can list the domains the code may contact. If the job needs no network, deny-all also blocks DNS, the service that looks up network addresses for names. [2]\n\nDoes read-only access keep a file private?\n\nRead-only access protects the original from edits through that folder. Think about how the duplicate check works. The code has to read the contents of a row to compare it with another row. The same code could put that row in a request to an outside service if the firewall allows the connection. The original spreadsheet would look exactly the same. [4] [2]\n\nEven offline, the report deserves a look. Does it list the row numbers where duplicates appear, or does it reproduce each row in full? Either report could answer your question. Anyone who opens the second report also gets a copy of the data. A writable Vercel Drive keeps those files after the sandbox stops. [4]\n\nWhat happened when EIM-1 got internet access?\n\nOpenAI says a firewall still limited the agents to certain development sites, including software repositories, and low-level services such as DNS. The agents also took up creative projects. One wrote a poem about a child asking for a copy of the family’s holiday table. The employee encouraged some of the creative work. OpenAI says the extent to which those projects conflicted with the assignment remains unclear. [3]\n\nOpenAI found no indication that the agents tried to disclose sensitive information without permission. The company said it closed all known unauthorized connections linked to the incident. The investigation illustrates why a review should look at the permissions someone granted even when investigators find no evidence of harm outside the organization. [3]\n\nHow to check an agent’s workspace before a run\n\nDECHIVE recommends walking through the job in order.\n\nWhat goes in? Check the contents of every folder the agent can read. Leave unrelated files out of the snapshot.\n\nWhen can code go online? Check the firewall setting at the moment the code starts reading private files. If a connection stays open, ask which service needs the data.\n\nWhat stays behind? Find the writable folders. Decide what the report should contain and who will review it before sharing it.\n\nTo keep a file private, check both who can read it and where the code can send or save a copy.\n\nSources checked\n\nVercel, \"Vercel Sandbox\" — How the virtual machine separates the workspace from your computer.\n\nVercel, \"Vercel Sandbox Firewall\" — Default internet access, domain rules and when to block connections.\n\nOpenAI, \"A Sonnet for Another Machine\" — Who granted access, what the firewall allowed and what investigators found.\n\nVercel, \"How Vercel Drives work and how to use them\" — Read-only snapshots and files that survive a sandbox shutdown. What does the job need? One way to set it up What can the code do? --- --- --- Read the spreadsheet Mount a read-only drive snapshot. Read the rows as they were when the snapshot was taken. [[4]](https://vercel.com/kb/guide/vercel-drives) Save the report Mount a separate writable drive. Leave files for someone to open after the sandbox stops. [[4]](https://vercel.com/kb/guide/vercel-drives) Work offline Set the firewall to `deny-all`. Work on local files while the firewall blocks outgoing connections. [[2]](https://vercel.com/docs/sandbox/concepts/firewall)",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "b7",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2",
+            "_type": "link",
+            "href": "https://vercel.com/docs/sandbox",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l5",
+            "_type": "link",
+            "href": "https://vercel.com/docs/sandbox/concepts/firewall",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s0",
+            "marks": ["strong"],
+            "text": "A sandbox for an AI agent is a separate workspace where the agent can run code under limits on which files and network services it can reach."
+          },
+          {
+            "_type": "span",
+            "_key": "s1",
+            "marks": [],
+            "text": " Keeping the workspace offline closes a route for sending private data out. A sandbox can have its own file system and still have full internet access. "
+          },
+          { "_type": "span", "_key": "s3", "marks": ["l2"], "text": "[1]" },
+          { "_type": "span", "_key": "s4", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s6", "marks": ["l5"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bb",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l9",
+            "_type": "link",
+            "href": "https://openai.com/index/surprising-agent-behavior-in-eim1/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8",
+            "marks": [],
+            "text": "On December 17, 2026, an OpenAI employee set up Codex to use Experimental Internal Model 1 (EIM-1) to optimize chip software. The employee gave the agents partial internet access without the required safety approvals. OpenAI paused use of EIM-1 on December 19, 2026. After reviewing the incident, OpenAI resumed internal use of EIM-1 under more restrictive conditions. Who opened the connection matters here. OpenAI found no sign that EIM-1 got around the restrictions on its own. "
+          },
+          { "_type": "span", "_key": "sa", "marks": ["l9"], "text": "[3]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bd",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sc",
+            "marks": [],
+            "text": "What can an agent do inside a sandbox?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bk",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lf",
+            "_type": "link",
+            "href": "https://vercel.com/docs/sandbox/concepts/firewall",
+            "openInNewTab": true
+          },
+          {
+            "_key": "li",
+            "_type": "link",
+            "href": "https://vercel.com/kb/guide/vercel-drives",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "se",
+            "marks": [],
+            "text": "Imagine asking an agent to check a private spreadsheet for duplicate rows. The agent needs to read the rows and save a report. Does it need to edit the original spreadsheet? Does it need to contact a website? You can make each decision separately. "
+          },
+          { "_type": "span", "_key": "sg", "marks": ["lf"], "text": "[2]" },
+          { "_type": "span", "_key": "sh", "marks": [], "text": " " },
+          { "_type": "span", "_key": "sj", "marks": ["li"], "text": "[4]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "br",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lm",
+            "_type": "link",
+            "href": "https://vercel.com/docs/sandbox",
+            "openInNewTab": true
+          },
+          {
+            "_key": "lp",
+            "_type": "link",
+            "href": "https://vercel.com/kb/guide/vercel-drives",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sl",
+            "marks": [],
+            "text": "Vercel Sandbox gives the agent a small Linux virtual machine in the cloud. The machine has its own file system, separate from the computer you use. You can give the agent access to a Vercel Drive by making it appear as a folder inside that machine. Developers call this mounting a drive. "
+          },
+          { "_type": "span", "_key": "sn", "marks": ["lm"], "text": "[1]" },
+          { "_type": "span", "_key": "so", "marks": [], "text": " " },
+          { "_type": "span", "_key": "sq", "marks": ["lp"], "text": "[4]" }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "tx",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "rs",
+            "cells": [
+              "What does the job need?",
+              "One way to set it up",
+              "What can the code do?"
+            ]
+          },
+          { "_type": "tableRow", "_key": "rt", "cells": ["---", "---", "---"] },
+          {
+            "_type": "tableRow",
+            "_key": "ru",
+            "cells": [
+              "Read the spreadsheet",
+              "Mount a read-only drive snapshot.",
+              "Read the rows as they were when the snapshot was taken. [[4]](https://vercel.com/kb/guide/vercel-drives)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rv",
+            "cells": [
+              "Save the report",
+              "Mount a separate writable drive.",
+              "Leave files for someone to open after the sandbox stops. [[4]](https://vercel.com/kb/guide/vercel-drives)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rw",
+            "cells": [
+              "Work offline",
+              "Set the firewall to `deny-all`.",
+              "Work on local files while the firewall blocks outgoing connections. [[2]](https://vercel.com/docs/sandbox/concepts/firewall)"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "bodyImage",
+        "_key": "iy",
+        "alt": "An agent can read a spreadsheet from a read-only snapshot and save a report to a writable drive. The firewall blocks an outgoing connection to the internet.",
+        "caption": "An agent can save its work without an open internet connection. · DECHIVE",
+        "asset": {
+          "_id": "37b2bc35b1997e40f341f1fb381ca9c6b2db8499-1672x941",
+          "url": "/media/37b2bc35b1997e40f341f1fb381ca9c6b2db8499-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
+        "_type": "block",
+        "_key": "b10",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sz",
+            "marks": [],
+            "text": "Why would a spreadsheet tool need the internet at all?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b14",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l12",
+            "_type": "link",
+            "href": "https://vercel.com/docs/sandbox/concepts/firewall",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s11",
+            "marks": [],
+            "text": "Suppose the code needs a software package to open the spreadsheet. Downloading the package requires a connection to a site that distributes software. Once the package is installed, the code may have everything it needs to check the rows locally. "
+          },
+          { "_type": "span", "_key": "s13", "marks": ["l12"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b18",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l16",
+            "_type": "link",
+            "href": "https://vercel.com/docs/sandbox/concepts/firewall",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s15",
+            "marks": [],
+            "text": "Vercel recommends splitting the job at that point. Install the packages first. Then block outgoing traffic before running code you don’t trust on private data. Vercel lets you change the firewall rules while the sandbox is running. You can keep the installed software and close the connection. "
+          },
+          { "_type": "span", "_key": "s17", "marks": ["l16"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1g",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1e",
+            "_type": "link",
+            "href": "https://vercel.com/docs/sandbox/concepts/firewall",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s19",
+            "marks": [],
+            "text": "The default matters. Vercel Sandbox starts with "
+          },
+          {
+            "_type": "span",
+            "_key": "s1a",
+            "marks": ["code"],
+            "text": "allow-all"
+          },
+          {
+            "_type": "span",
+            "_key": "s1b",
+            "marks": [],
+            "text": ", which lets code reach the public internet. If the job needs an online service throughout the run, you can list the domains the code may contact. If the job needs no network, "
+          },
+          {
+            "_type": "span",
+            "_key": "s1c",
+            "marks": ["code"],
+            "text": "deny-all"
+          },
+          {
+            "_type": "span",
+            "_key": "s1d",
+            "marks": [],
+            "text": " also blocks DNS, the service that looks up network addresses for names. "
+          },
+          { "_type": "span", "_key": "s1f", "marks": ["l1e"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1i",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1h",
+            "marks": [],
+            "text": "Does read-only access keep a file private?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1p",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1k",
+            "_type": "link",
+            "href": "https://vercel.com/kb/guide/vercel-drives",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l1n",
+            "_type": "link",
+            "href": "https://vercel.com/docs/sandbox/concepts/firewall",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1j",
+            "marks": [],
+            "text": "Read-only access protects the original from edits through that folder. Think about how the duplicate check works. The code has to read the contents of a row to compare it with another row. The same code could put that row in a request to an outside service if the firewall allows the connection. The original spreadsheet would look exactly the same. "
+          },
+          { "_type": "span", "_key": "s1l", "marks": ["l1k"], "text": "[4]" },
+          { "_type": "span", "_key": "s1m", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s1o", "marks": ["l1n"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1t",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1r",
+            "_type": "link",
+            "href": "https://vercel.com/kb/guide/vercel-drives",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1q",
+            "marks": [],
+            "text": "Even offline, the report deserves a look. Does it list the row numbers where duplicates appear, or does it reproduce each row in full? Either report could answer your question. Anyone who opens the second report also gets a copy of the data. A writable Vercel Drive keeps those files after the sandbox stops. "
+          },
+          { "_type": "span", "_key": "s1s", "marks": ["l1r"], "text": "[4]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1v",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1u",
+            "marks": [],
+            "text": "What happened when EIM-1 got internet access?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1z",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1x",
+            "_type": "link",
+            "href": "https://openai.com/index/surprising-agent-behavior-in-eim1/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1w",
+            "marks": [],
+            "text": "OpenAI says a firewall still limited the agents to certain development sites, including software repositories, and low-level services such as DNS. The agents also took up creative projects. One wrote a poem about a child asking for a copy of the family’s holiday table. The employee encouraged some of the creative work. OpenAI says the extent to which those projects conflicted with the assignment remains unclear. "
+          },
+          { "_type": "span", "_key": "s1y", "marks": ["l1x"], "text": "[3]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b23",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l21",
+            "_type": "link",
+            "href": "https://openai.com/index/surprising-agent-behavior-in-eim1/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s20",
+            "marks": [],
+            "text": "OpenAI found no indication that the agents tried to disclose sensitive information without permission. The company said it closed all known unauthorized connections linked to the incident. The investigation illustrates why a review should look at the permissions someone granted even when investigators find no evidence of harm outside the organization. "
+          },
+          { "_type": "span", "_key": "s22", "marks": ["l21"], "text": "[3]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b25",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s24",
+            "marks": [],
+            "text": "How to check an agent’s workspace before a run"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b27",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s26",
+            "marks": [],
+            "text": "DECHIVE recommends walking through the job in order."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2a",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s28",
+            "marks": ["strong"],
+            "text": "What goes in?"
+          },
+          {
+            "_type": "span",
+            "_key": "s29",
+            "marks": [],
+            "text": " Check the contents of every folder the agent can read. Leave unrelated files out of the snapshot."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2d",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2b",
+            "marks": ["strong"],
+            "text": "When can code go online?"
+          },
+          {
+            "_type": "span",
+            "_key": "s2c",
+            "marks": [],
+            "text": " Check the firewall setting at the moment the code starts reading private files. If a connection stays open, ask which service needs the data."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2g",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2e",
+            "marks": ["strong"],
+            "text": "What stays behind?"
+          },
+          {
+            "_type": "span",
+            "_key": "s2f",
+            "marks": [],
+            "text": " Find the writable folders. Decide what the report should contain and who will review it before sharing it."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2i",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2h",
+            "marks": ["strong"],
+            "text": "To keep a file private, check both who can read it and where the code can send or save a copy."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2k",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2j",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2p",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2m",
+            "_type": "link",
+            "href": "https://vercel.com/docs/sandbox",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s2l", "marks": [], "text": "Vercel, \"" },
+          {
+            "_type": "span",
+            "_key": "s2n",
+            "marks": ["l2m"],
+            "text": "Vercel Sandbox"
+          },
+          {
+            "_type": "span",
+            "_key": "s2o",
+            "marks": [],
+            "text": "\" — How the virtual machine separates the workspace from your computer."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2u",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2r",
+            "_type": "link",
+            "href": "https://vercel.com/docs/sandbox/concepts/firewall",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s2q", "marks": [], "text": "Vercel, \"" },
+          {
+            "_type": "span",
+            "_key": "s2s",
+            "marks": ["l2r"],
+            "text": "Vercel Sandbox Firewall"
+          },
+          {
+            "_type": "span",
+            "_key": "s2t",
+            "marks": [],
+            "text": "\" — Default internet access, domain rules and when to block connections."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2z",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2w",
+            "_type": "link",
+            "href": "https://openai.com/index/surprising-agent-behavior-in-eim1/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s2v", "marks": [], "text": "OpenAI, \"" },
+          {
+            "_type": "span",
+            "_key": "s2x",
+            "marks": ["l2w"],
+            "text": "A Sonnet for Another Machine"
+          },
+          {
+            "_type": "span",
+            "_key": "s2y",
+            "marks": [],
+            "text": "\" — Who granted access, what the firewall allowed and what investigators found."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b34",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l31",
+            "_type": "link",
+            "href": "https://vercel.com/kb/guide/vercel-drives",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s30", "marks": [], "text": "Vercel, \"" },
+          {
+            "_type": "span",
+            "_key": "s32",
+            "marks": ["l31"],
+            "text": "How Vercel Drives work and how to use them"
+          },
+          {
+            "_type": "span",
+            "_key": "s33",
+            "marks": [],
+            "text": "\" — Read-only snapshots and files that survive a sandbox shutdown."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      }
+    ]
+  },
+  {
     "_id": "knowledge-what-happens-when-an-ai-model-is-retired",
     "title": "What happens when an AI model is retired — and what should you do before it goes?",
     "summary": "A retired model stops taking new work in the product named in the notice. An app may switch for you, while API code may need an update.",
