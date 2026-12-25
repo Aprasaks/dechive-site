@@ -1,5 +1,720 @@
 [
   {
+    "_id": "knowledge-what-happens-when-an-ai-model-is-retired",
+    "title": "What happens when an AI model is retired — and what should you do before it goes?",
+    "summary": "A retired model stops taking new work in the product named in the notice. An app may switch for you, while API code may need an update.",
+    "slug": "what-happens-when-an-ai-model-is-retired",
+    "publishedAt": "2026-12-25T00:02:12+09:00",
+    "updatedAt": "2026-12-25T00:02:12+09:00",
+    "category": "Using AI",
+    "categorySlug": "using-ai",
+    "layer": "topics",
+    "tags": ["coding", "automation"],
+    "keywords": [
+      "AI model retirement",
+      "what happens to old ChatGPT chats",
+      "Codex replacement models",
+      "API model deprecation",
+      "how to switch AI models",
+      "model shutdown date"
+    ],
+    "thumbnail": {
+      "_type": "image",
+      "alt": "A brass fountain pen rests on an open notebook beside a worn navy pen.",
+      "caption": "A new pen can continue the same notebook in a different stroke. · DECHIVE",
+      "asset": {
+        "_id": "af570317f3cbeb81cc8333537cfa63d717c561c0-1672x941",
+        "url": "/media/af570317f3cbeb81cc8333537cfa63d717c561c0-1672x941",
+        "metadata": {
+          "dimensions": {
+            "width": 1672,
+            "height": 941,
+            "aspectRatio": 1.7768331562167907
+          }
+        }
+      }
+    },
+    "bodyText": "An AI model is retired when a provider stops offering it for new work in a particular product. An existing chat may continue with a different model. A program that keeps asking for the old model through an API, the interface software uses to send requests, may stop getting answers. [3] [4]\n\nOn December 23, 2026, OpenAI announced that it had retired GPT-5.6 Sol in Chat and both GPT-5.6 Sol and GPT-5.6 Terra in Work for eligible paid users. The same notice explained how Codex would switch models. The change left the OpenAI API untouched. [1]\n\nHow does an app retirement differ from an API shutdown?\n\nStart with the place where you choose the model. In a chat app, you might pick a name from a menu. In code, your program can send a specific model identifier, or ID, with each request. Look for what the provider says will happen to that choice. [2] [4]\n\nEven within an app, losing a menu choice and switching an open conversation can happen on different dates. Codex removed GPT-5.6 Sol and GPT-5.6 Terra from the picker for most users on December 2, 2026. The automatic switch for affected threads began on December 23, 2026. Sending a message triggers the switch. [1] [2]\n\nWhat changes when you keep the same conversation?\n\nImagine you use a long chat to turn meeting notes into a list of decisions. You open the thread and paste in the next set of notes. The conversation looks familiar. Will the reply still separate a firm decision from a suggestion?\n\nThat is worth testing even if the replacement has a familiar name. OpenAI says different versions of a model in the same family can produce different results. Different types of models may also need different instructions. [5]\n\nFor the meeting notes, try a passage where someone proposes a deadline but nobody agrees to it. Check whether the replacement lists the deadline as settled. If the distinction gets lost, ask the model to quote the line that confirms each decision. Then try the passage again.\n\nDoes everyone get the same replacement?\n\nOpenAI paired GPT-5.6 Sol with GPT-6.2 Sol in Codex and GPT-5.6 Terra with GPT-6.1 Terra. GPT-5.6 Luna remained available in Work and Codex. Neither the notice nor the Models page said what happens to an affected thread when the user lacks access to the replacement. [2] [1]\n\nDaybreak Blue users and workspaces kept their existing access to both retiring models. Workspaces with UAE inference residency kept GPT-5.6 Terra for the time being. OpenAI gave no end date for that exception in the notice. [1]\n\nCheck the feature, too. When OpenAI retired the GPT-4o text model in ChatGPT, custom GPTs using retired models moved automatically to replacements. ChatGPT Voice and ChatGPT Images used different models and stayed unchanged under that announcement. [3]\n\nHow can you check your work before a model goes?\n\nRead the notice for your product. Match the feature, plan and workspace to the announcement. If you also run a script, look up the API schedule separately. A ChatGPT or Codex notice alone gives you no API deadline. [1] [4]\n\nKeep a sample you can judge. Save a typical prompt, its input and a useful answer. Write down what the answer got right. Try the replacement while you can still compare results. Judge whether it preserves the decisions in your notes, for example, even if the wording changes. [5]\n\nFind the exact ID your code sends. Check the model name in the outgoing request against the OpenAI table’s “Affected model” column. For a fine-tuned model, look up the base model ID. Read the shutdown date in the matching row. A deprecated model still works until shutdown. [4]\n\nTest the full request before switching. Check whether the replacement works at the same API address, called an endpoint. For example, OpenAI lists a speech replacement that requires the Realtime API and cannot run at /v1/audio/speech. Changing the model name alone would leave the program calling the wrong endpoint. [4]\n\nBefore retirement, find out who will switch the model and test whether the next reply still does the job.\n\nSources checked\n\nOpenAI, \"Model Release Notes\" — Products, sign-in requirements and exceptions.\n\nOpenAI, \"Models\" — Codex dates and replacement models.\n\nOpenAI, \"Retiring GPT-4o and other ChatGPT models\" — How existing chats, projects and GPTs moved.\n\nOpenAI, \"Deprecations\" — API shutdown dates, model IDs and speech compatibility.\n\nOpenAI, \"Prompt engineering\" — Why model versions can give different answers. Where you use the model What happens in these OpenAI examples? What should you check? --- --- --- An existing ChatGPT conversation After the GPT-4o retirement, conversations and projects defaulted to replacement models. [[3]](https://help.openai.com/en/articles/20001051-retiring-gpt-4o-and-other-chatgpt-models) Which model will write the next reply? An affected Codex thread Codex switches on the next message if you signed in with ChatGPT and have access to the replacement. [[1]](https://help.openai.com/en/articles/9624314-model-release-notes) Does your account meet both conditions? A program using the standard OpenAI API Once the model shuts down, it stops accepting requests. [[4]](https://developers.openai.com/api/docs/deprecations) Which model ID does the program send?",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "b7",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2",
+            "_type": "link",
+            "href": "https://help.openai.com/en/articles/20001051-retiring-gpt-4o-and-other-chatgpt-models",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l5",
+            "_type": "link",
+            "href": "https://developers.openai.com/api/docs/deprecations",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s0",
+            "marks": ["strong"],
+            "text": "An AI model is retired when a provider stops offering it for new work in a particular product."
+          },
+          {
+            "_type": "span",
+            "_key": "s1",
+            "marks": [],
+            "text": " An existing chat may continue with a different model. A program that keeps asking for the old model through an API, the interface software uses to send requests, may stop getting answers. "
+          },
+          { "_type": "span", "_key": "s3", "marks": ["l2"], "text": "[3]" },
+          { "_type": "span", "_key": "s4", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s6", "marks": ["l5"], "text": "[4]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bb",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l9",
+            "_type": "link",
+            "href": "https://help.openai.com/en/articles/9624314-model-release-notes",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8",
+            "marks": [],
+            "text": "On December 23, 2026, OpenAI announced that it had retired GPT-5.6 Sol in Chat and both GPT-5.6 Sol and GPT-5.6 Terra in Work for eligible paid users. The same notice explained how Codex would switch models. The change left the OpenAI API untouched. "
+          },
+          { "_type": "span", "_key": "sa", "marks": ["l9"], "text": "[1]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bd",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sc",
+            "marks": [],
+            "text": "How does an app retirement differ from an API shutdown?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bk",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lf",
+            "_type": "link",
+            "href": "https://learn.chatgpt.com/docs/models",
+            "openInNewTab": true
+          },
+          {
+            "_key": "li",
+            "_type": "link",
+            "href": "https://developers.openai.com/api/docs/deprecations",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "se",
+            "marks": [],
+            "text": "Start with the place where you choose the model. In a chat app, you might pick a name from a menu. In code, your program can send a specific model identifier, or ID, with each request. Look for what the provider says will happen to that choice. "
+          },
+          { "_type": "span", "_key": "sg", "marks": ["lf"], "text": "[2]" },
+          { "_type": "span", "_key": "sh", "marks": [], "text": " " },
+          { "_type": "span", "_key": "sj", "marks": ["li"], "text": "[4]" }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "tq",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "rl",
+            "cells": [
+              "Where you use the model",
+              "What happens in these OpenAI examples?",
+              "What should you check?"
+            ]
+          },
+          { "_type": "tableRow", "_key": "rm", "cells": ["---", "---", "---"] },
+          {
+            "_type": "tableRow",
+            "_key": "rn",
+            "cells": [
+              "An existing ChatGPT conversation",
+              "After the GPT-4o retirement, conversations and projects defaulted to replacement models. [[3]](https://help.openai.com/en/articles/20001051-retiring-gpt-4o-and-other-chatgpt-models)",
+              "Which model will write the next reply?"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "ro",
+            "cells": [
+              "An affected Codex thread",
+              "Codex switches on the next message if you signed in with ChatGPT and have access to the replacement. [[1]](https://help.openai.com/en/articles/9624314-model-release-notes)",
+              "Does your account meet both conditions?"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rp",
+            "cells": [
+              "A program using the standard OpenAI API",
+              "Once the model shuts down, it stops accepting requests. [[4]](https://developers.openai.com/api/docs/deprecations)",
+              "Which model ID does the program send?"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bx",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "ls",
+            "_type": "link",
+            "href": "https://help.openai.com/en/articles/9624314-model-release-notes",
+            "openInNewTab": true
+          },
+          {
+            "_key": "lv",
+            "_type": "link",
+            "href": "https://learn.chatgpt.com/docs/models",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sr",
+            "marks": [],
+            "text": "Even within an app, losing a menu choice and switching an open conversation can happen on different dates. Codex removed GPT-5.6 Sol and GPT-5.6 Terra from the picker for most users on December 2, 2026. The automatic switch for affected threads began on December 23, 2026. Sending a message triggers the switch. "
+          },
+          { "_type": "span", "_key": "st", "marks": ["ls"], "text": "[1]" },
+          { "_type": "span", "_key": "su", "marks": [], "text": " " },
+          { "_type": "span", "_key": "sw", "marks": ["lv"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "bodyImage",
+        "_key": "iy",
+        "alt": "Codex removed GPT-5.6 Sol and GPT-5.6 Terra from the picker for most users on December 2, 2026. Starting December 23, 2026, the next message in an affected thread switches Sol to GPT-6.2 Sol and Terra to GPT-6.1 Terra for users signed in with ChatGPT who have access to the replacement.",
+        "caption": "A model can leave the picker before an existing thread switches models. · DECHIVE",
+        "asset": {
+          "_id": "bb1c73abbc480e8c43162332881380baf51d2c08-1672x941",
+          "url": "/media/bb1c73abbc480e8c43162332881380baf51d2c08-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
+        "_type": "block",
+        "_key": "b10",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sz",
+            "marks": [],
+            "text": "What changes when you keep the same conversation?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b12",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s11",
+            "marks": [],
+            "text": "Imagine you use a long chat to turn meeting notes into a list of decisions. You open the thread and paste in the next set of notes. The conversation looks familiar. Will the reply still separate a firm decision from a suggestion?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b16",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l14",
+            "_type": "link",
+            "href": "https://developers.openai.com/api/docs/guides/prompt-engineering",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s13",
+            "marks": [],
+            "text": "That is worth testing even if the replacement has a familiar name. OpenAI says different versions of a model in the same family can produce different results. Different types of models may also need different instructions. "
+          },
+          { "_type": "span", "_key": "s15", "marks": ["l14"], "text": "[5]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b18",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s17",
+            "marks": [],
+            "text": "For the meeting notes, try a passage where someone proposes a deadline but nobody agrees to it. Check whether the replacement lists the deadline as settled. If the distinction gets lost, ask the model to quote the line that confirms each decision. Then try the passage again."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1a",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s19",
+            "marks": [],
+            "text": "Does everyone get the same replacement?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1h",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1c",
+            "_type": "link",
+            "href": "https://learn.chatgpt.com/docs/models",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l1f",
+            "_type": "link",
+            "href": "https://help.openai.com/en/articles/9624314-model-release-notes",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1b",
+            "marks": [],
+            "text": "OpenAI paired GPT-5.6 Sol with GPT-6.2 Sol in Codex and GPT-5.6 Terra with GPT-6.1 Terra. GPT-5.6 Luna remained available in Work and Codex. Neither the notice nor the Models page said what happens to an affected thread when the user lacks access to the replacement. "
+          },
+          { "_type": "span", "_key": "s1d", "marks": ["l1c"], "text": "[2]" },
+          { "_type": "span", "_key": "s1e", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s1g", "marks": ["l1f"], "text": "[1]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1l",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1j",
+            "_type": "link",
+            "href": "https://help.openai.com/en/articles/9624314-model-release-notes",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1i",
+            "marks": [],
+            "text": "Daybreak Blue users and workspaces kept their existing access to both retiring models. Workspaces with UAE inference residency kept GPT-5.6 Terra for the time being. OpenAI gave no end date for that exception in the notice. "
+          },
+          { "_type": "span", "_key": "s1k", "marks": ["l1j"], "text": "[1]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1p",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1n",
+            "_type": "link",
+            "href": "https://help.openai.com/en/articles/20001051-retiring-gpt-4o-and-other-chatgpt-models",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1m",
+            "marks": [],
+            "text": "Check the feature, too. When OpenAI retired the GPT-4o text model in ChatGPT, custom GPTs using retired models moved automatically to replacements. ChatGPT Voice and ChatGPT Images used different models and stayed unchanged under that announcement. "
+          },
+          { "_type": "span", "_key": "s1o", "marks": ["l1n"], "text": "[3]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1r",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1q",
+            "marks": [],
+            "text": "How can you check your work before a model goes?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1z",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1u",
+            "_type": "link",
+            "href": "https://help.openai.com/en/articles/9624314-model-release-notes",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l1x",
+            "_type": "link",
+            "href": "https://developers.openai.com/api/docs/deprecations",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1s",
+            "marks": ["strong"],
+            "text": "Read the notice for your product."
+          },
+          {
+            "_type": "span",
+            "_key": "s1t",
+            "marks": [],
+            "text": " Match the feature, plan and workspace to the announcement. If you also run a script, look up the API schedule separately. A ChatGPT or Codex notice alone gives you no API deadline. "
+          },
+          { "_type": "span", "_key": "s1v", "marks": ["l1u"], "text": "[1]" },
+          { "_type": "span", "_key": "s1w", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s1y", "marks": ["l1x"], "text": "[4]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b24",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l22",
+            "_type": "link",
+            "href": "https://developers.openai.com/api/docs/guides/prompt-engineering",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s20",
+            "marks": ["strong"],
+            "text": "Keep a sample you can judge."
+          },
+          {
+            "_type": "span",
+            "_key": "s21",
+            "marks": [],
+            "text": " Save a typical prompt, its input and a useful answer. Write down what the answer got right. Try the replacement while you can still compare results. Judge whether it preserves the decisions in your notes, for example, even if the wording changes. "
+          },
+          { "_type": "span", "_key": "s23", "marks": ["l22"], "text": "[5]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b29",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l27",
+            "_type": "link",
+            "href": "https://developers.openai.com/api/docs/deprecations",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s25",
+            "marks": ["strong"],
+            "text": "Find the exact ID your code sends."
+          },
+          {
+            "_type": "span",
+            "_key": "s26",
+            "marks": [],
+            "text": " Check the model name in the outgoing request against the OpenAI table’s “Affected model” column. For a fine-tuned model, look up the base model ID. Read the shutdown date in the matching row. A deprecated model still works until shutdown. "
+          },
+          { "_type": "span", "_key": "s28", "marks": ["l27"], "text": "[4]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2g",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2e",
+            "_type": "link",
+            "href": "https://developers.openai.com/api/docs/deprecations",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2a",
+            "marks": ["strong"],
+            "text": "Test the full request before switching."
+          },
+          {
+            "_type": "span",
+            "_key": "s2b",
+            "marks": [],
+            "text": " Check whether the replacement works at the same API address, called an endpoint. For example, OpenAI lists a speech replacement that requires the Realtime API and cannot run at "
+          },
+          {
+            "_type": "span",
+            "_key": "s2c",
+            "marks": ["code"],
+            "text": "/v1/audio/speech"
+          },
+          {
+            "_type": "span",
+            "_key": "s2d",
+            "marks": [],
+            "text": ". Changing the model name alone would leave the program calling the wrong endpoint. "
+          },
+          { "_type": "span", "_key": "s2f", "marks": ["l2e"], "text": "[4]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2i",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2h",
+            "marks": ["strong"],
+            "text": "Before retirement, find out who will switch the model and test whether the next reply still does the job."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2k",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2j",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2p",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2m",
+            "_type": "link",
+            "href": "https://help.openai.com/en/articles/9624314-model-release-notes",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s2l", "marks": [], "text": "OpenAI, \"" },
+          {
+            "_type": "span",
+            "_key": "s2n",
+            "marks": ["l2m"],
+            "text": "Model Release Notes"
+          },
+          {
+            "_type": "span",
+            "_key": "s2o",
+            "marks": [],
+            "text": "\" — Products, sign-in requirements and exceptions."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2u",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2r",
+            "_type": "link",
+            "href": "https://learn.chatgpt.com/docs/models",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s2q", "marks": [], "text": "OpenAI, \"" },
+          {
+            "_type": "span",
+            "_key": "s2s",
+            "marks": ["l2r"],
+            "text": "Models"
+          },
+          {
+            "_type": "span",
+            "_key": "s2t",
+            "marks": [],
+            "text": "\" — Codex dates and replacement models."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2z",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2w",
+            "_type": "link",
+            "href": "https://help.openai.com/en/articles/20001051-retiring-gpt-4o-and-other-chatgpt-models",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s2v", "marks": [], "text": "OpenAI, \"" },
+          {
+            "_type": "span",
+            "_key": "s2x",
+            "marks": ["l2w"],
+            "text": "Retiring GPT-4o and other ChatGPT models"
+          },
+          {
+            "_type": "span",
+            "_key": "s2y",
+            "marks": [],
+            "text": "\" — How existing chats, projects and GPTs moved."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b34",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l31",
+            "_type": "link",
+            "href": "https://developers.openai.com/api/docs/deprecations",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s30", "marks": [], "text": "OpenAI, \"" },
+          {
+            "_type": "span",
+            "_key": "s32",
+            "marks": ["l31"],
+            "text": "Deprecations"
+          },
+          {
+            "_type": "span",
+            "_key": "s33",
+            "marks": [],
+            "text": "\" — API shutdown dates, model IDs and speech compatibility."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b39",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l36",
+            "_type": "link",
+            "href": "https://developers.openai.com/api/docs/guides/prompt-engineering",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s35", "marks": [], "text": "OpenAI, \"" },
+          {
+            "_type": "span",
+            "_key": "s37",
+            "marks": ["l36"],
+            "text": "Prompt engineering"
+          },
+          {
+            "_type": "span",
+            "_key": "s38",
+            "marks": [],
+            "text": "\" — Why model versions can give different answers."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      }
+    ]
+  },
+  {
     "_id": "knowledge-what-is-an-ai-safety-case",
     "title": "What is an AI safety case — and how does it show a model is safe to run?",
     "summary": "An AI safety case is a document that explains why the evidence supports running a model under specific conditions. Those conditions can include when to stop.",
