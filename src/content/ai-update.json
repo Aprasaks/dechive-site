@@ -1,5 +1,1622 @@
 [
   {
+    "_id": "ai-update-anthropic-ai-found-85000-open-source-vulnerabilities",
+    "title": "Anthropic OSS Scanner sends 85,077 reports; 25% patched",
+    "summary": "Anthropic says its free OSS Scanner sent 85,077 reports to open-source projects by December 15, 2026, and maintainers patched 25% of reported issues. Anthropic also shared fix times, patch quality and an $8.7 million API cost.",
+    "slug": "anthropic-ai-found-85000-open-source-vulnerabilities",
+    "publishedAt": "2026-12-25T03:00:00.000Z",
+    "updatedAt": "2026-12-25T00:13:12+09:00",
+    "thumbnail": {
+      "_type": "image",
+      "alt": "Top of Anthropic's research page titled \"OSS Scanner: Early results and updates\", published December 22, 2026, from Anthropic's Frontier Red Team",
+      "caption": "Source: Anthropic official research page (screenshot)",
+      "asset": {
+        "_id": "c9f7584bd1b349f0cd1bab694d8461e907f0aa4b-1672x941",
+        "url": "/media/c9f7584bd1b349f0cd1bab694d8461e907f0aa4b-1672x941",
+        "metadata": {
+          "dimensions": {
+            "width": 1672,
+            "height": 941,
+            "aspectRatio": 1.7768331562167907
+          }
+        }
+      }
+    },
+    "bodyText": "Dates and scope\n\nAnnounced: December 22, 2026 (Anthropic research post, \"OSS Scanner: Early results and updates\") [1]\n\nData cut-off: OSS Scanner numbers are as of December 15, 2026 [1]\n\nRecorded by DECHIVE: December 25, 2026, 12:00 KST\n\nAvailability: Free and opt-in. Core maintainers of established open-source projects can apply by opening a pull request on GitHub [2]. Not for closed-source code, as far as the official sources say.\n\nWhat was announced\n\nAnthropic's OSS Scanner sent 85,077 reports to open-source projects as of December 15, 2026 [1]. Maintainers patched 21,337 scanner-reported issues. Anthropic says that is 25% of all reported issues [1].\n\nOSS Scanner is \"a free, opt-in tool\" that uses Anthropic's \"most capable models\" to find vulnerabilities in open-source projects and suggest patches [1]. Anthropic's Frontier Red Team wrote the post. The authors are Milad Nasr, Sam Barani, Punit Shah and Nicholas Carlini [1].\n\nThe post says OSS Scanner launched on October 8, 2026. The first reports went out on October 15. As of the post, 594 projects had enrolled [1].\n\nNot every report is a security flaw. In Anthropic's own breakdown, 21% of OSS Scanner reports were \"other bugs,\" not rated as critical, high, medium or low [1].\n\nWhat are the key numbers?\n\nAll numbers below come from Anthropic's post [1]. DECHIVE has not checked them independently.\n\nAnthropic corrected the overall median time to fix from 6.4 days to 6.6 days [1].\n\nHow fast did maintainers fix things?\n\nAnthropic says: \"Within two weeks of the scanner's first reports on October 15, maintainers patched as many high- and critical-severity vulnerabilities as they had in the preceding six months of our manual reporting\" [1]. The manual program is Anthropic's coordinated vulnerability disclosure (CVD) work. It ran from April to early October 2026. It shared 1,338 validated vulnerabilities, and at least 496 were patched [1].\n\nAre the reports accurate?\n\nAnthropic used outside expert reviewers. In early December, 99 of 100 critical or high findings they reviewed met Anthropic's disclosure bar. The one exception had already been reported in public [1]. The rate was lower for less severe findings:\n\nAnthropic does not name the outside reviewers.\n\nAnthropic also says the scanner got more thorough. On the same codebases, the launch version found 369 issues, the November version 584, and the December version 734. Anthropic says results vary by about 11% from run to run [1].\n\nHow good are Claude's patches?\n\nMost reports came with a patch written by Claude, Anthropic's AI model. 71,199 reports (84%) included at least one Claude-vetted patch [1].\n\nBut maintainers rarely used Claude's patch unchanged. Of merged fixes [1]:\n\nAnthropic says \"85% of Claude-written patches addressed the issue without introducing a new one.\" The matching figure for maintainer-written patches is 62% [1]. Anthropic's chart labels the 85% as its exact patches, which were 17% of merged fixes. The post does not give a sample size. Anthropic says Claude compared merged fixes with the patches it had sent, and does not say whether people checked those judgments.\n\nAnthropic's own conclusion: \"OSS Scanner can handle detection and most of triage,\" but \"patching regularly requires human intervention\" [1].\n\nWhat did it cost?\n\nAnthropic estimates OSS Scanner \"has cost $8.7 million in API usage.\" Anthropic says it covered the API cost through its Defender Advantage Fund. The post also lists \"tens of thousands of dollars in server costs\" but does not clearly say whether the fund paid for those [1]. Projects do not pay. The sign-up page says projects get scans \"at no cost\" [2].\n\nWhat changes for maintainers?\n\nSome maintainers said the reports were too long, or the first batch was \"too large for a small team of volunteers to handle\" [1]. Anthropic added these options [1]:\n\nGitHub Security Advisory reports: findings arrive as separate private advisories.\n\nSeverity cutoffs: maintainers set the lowest severity they want to hear about.\n\nCustom report and patch guidelines: two optional files to set report format and patch scope.\n\nNo-finding notices: maintainers are told when a scan finds nothing.\n\nDependency risk notices: sent case by case for now.\n\nTurning on the advisory option, severity cutoffs and guidelines needs an update to the project's project.yaml file [1].\n\nAnthropic also says it \"may pause a project's scans until most of the issues we've sent have been addressed\" [1].\n\nWhat the official sources don't say\n\nWhich model runs the scanner. Anthropic only says \"our most capable models.\"\n\nHow many patches the 85% and 62% figures are based on, and whether people checked Claude's judgments.\n\nWho the outside expert reviewers are.\n\nHow long OSS Scanner will stay free, or whether paid plans are planned.\n\nThe terms of the Defender Advantage Fund.\n\nHow many of the 85,077 reports are security vulnerabilities. Anthropic gives a severity breakdown in percentages, with 21% as \"other bugs,\" but no exact count of vulnerabilities.\n\nHow many issues were judged not to be bugs across all projects. Anthropic gives a 3.5% figure only for about 1,600 advisories in 76 projects.\n\nClosed-source code. The sources describe the tool only for open-source projects. Before\n\nFrom April to early October 2026, Anthropic reported open-source bugs through a manual coordinated disclosure program. That program shared 1,338 validated vulnerabilities, and at least 496 were patched [1].\n\nNow\n\nOSS Scanner sends batched reports to projects that opt in. In about two months it sent 85,077 reports, and maintainers patched 21,337 issues [1]. Maintainers now have more control over what they get, such as severity cutoffs and report format.\n\nWhat it means — DECHIVE's read\n\nThe bottleneck seems to have moved. Anthropic's own numbers suggest finding bugs is now cheap and fast, and fixing them is the slow part. Three in four reported issues were still not patched as of December 15, 2026.\n\nClaude's patches look like a starting point, not a finished fix. Most merged fixes were changed by people first. The 85% quality figure applies to patches maintainers chose to use as is, so it may not describe all of Claude's patches.\n\nThe new controls and the pause rule suggest that report volume is a real cost for small volunteer teams. Whether this scales well likely depends on maintainer time, not model time.\n\nAll of these figures are Anthropic's own. No outside group has published a check of them that DECHIVE could find. Use case A — Enroll an established open-source project\n\nWho it's for: core maintainers of widely used open-source projects.\n\nHow to start: read the sign-up page, then open a pull request on the anthropics/oss-scanner GitHub repository that adds your project.yaml [2]. Add a threat model so severity ratings fit your project.\n\nWatch out: brand-new projects and most forks usually do not qualify. The service expects projects that can already handle verified high or critical reports [2].\n\nUse case B — Keep report volume manageable\n\nWho it's for: small teams that already get OSS Scanner reports.\n\nHow to start: set a severity cutoff and add report and patch guidelines in project.yaml. Turn on GitHub Security Advisory reports if you want one advisory per finding.\n\nWatch out: if most sent issues stay open, Anthropic may pause your scans.\n\nUse case C — Review AI-written patches with care\n\nWho it's for: maintainers who merge Claude's suggested patches.\n\nHow to start: treat each patch as a draft. Check that it fixes the root cause and run your tests before merging.\n\nWatch out: only 17% of merged fixes used Claude's patch unchanged. Anthropic itself says patching \"regularly requires human intervention.\"\n\nSources checked\n\nAnthropic, \"OSS Scanner: Early results and updates\" (December 22, 2026) — Authors, launch on October 8 and first reports on October 15, 594 projects, 85,077 reports, 21,337 patched (25%), 12,253 high or critical and 4,378 patched (36%), median fix times and the 6.4→6.6 correction, two-weeks vs six-months comparison, CVD numbers, severity breakdown, expert review results, scan thoroughness, patch numbers (84%, 17/49/34%, 85% vs 62%), $8.7 million API cost and Defender Advantage Fund, 3.5% not-bug figure, new maintainer options and the pause rule.\n\nAnthropic, \"OSS Scanner\" (sign-up page) — Free \"at no cost,\" enrollment by core maintainers through a pull request, eligibility similar to OSS-Fuzz, required project.yaml fields.\n\naitimes, \"앤트로픽, AI로 오픈소스 취약점 등 8만5000건 보고...25% 수정\" (December 24, 2026) — Korean press report that led DECHIVE to the story. Used for background only; all numbers in this piece were checked against source 1.",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "b1",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s0",
+            "marks": [],
+            "text": "Dates and scope"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3",
+            "_type": "link",
+            "href": "https://www.anthropic.com/research/oss-scanner-dec-2026",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2",
+            "marks": [],
+            "text": "Announced: December 22, 2026 (Anthropic research post, \"OSS Scanner: Early results and updates\") "
+          },
+          { "_type": "span", "_key": "s4", "marks": ["l3"], "text": "[1]" }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b9",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l7",
+            "_type": "link",
+            "href": "https://www.anthropic.com/research/oss-scanner-dec-2026",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6",
+            "marks": [],
+            "text": "Data cut-off: OSS Scanner numbers are as of December 15, 2026 "
+          },
+          { "_type": "span", "_key": "s8", "marks": ["l7"], "text": "[1]" }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bb",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sa",
+            "marks": [],
+            "text": "Recorded by DECHIVE: December 25, 2026, 12:00 KST"
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bg",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "ld",
+            "_type": "link",
+            "href": "https://red.anthropic.com/oss-scanner",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sc",
+            "marks": [],
+            "text": "Availability: Free and opt-in. Core maintainers of established open-source projects can apply by opening a pull request on GitHub "
+          },
+          { "_type": "span", "_key": "se", "marks": ["ld"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "sf",
+            "marks": [],
+            "text": ". Not for closed-source code, as far as the official sources say."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bi",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sh",
+            "marks": [],
+            "text": "What was announced"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bq",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lk",
+            "_type": "link",
+            "href": "https://www.anthropic.com/research/oss-scanner-dec-2026",
+            "openInNewTab": true
+          },
+          {
+            "_key": "ln",
+            "_type": "link",
+            "href": "https://www.anthropic.com/research/oss-scanner-dec-2026",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sj",
+            "marks": [],
+            "text": "Anthropic's OSS Scanner sent 85,077 reports to open-source projects as of December 15, 2026 "
+          },
+          { "_type": "span", "_key": "sl", "marks": ["lk"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "sm",
+            "marks": [],
+            "text": ". Maintainers patched 21,337 scanner-reported issues. Anthropic says that is 25% of all reported issues "
+          },
+          { "_type": "span", "_key": "so", "marks": ["ln"], "text": "[1]" },
+          { "_type": "span", "_key": "sp", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "by",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "ls",
+            "_type": "link",
+            "href": "https://www.anthropic.com/research/oss-scanner-dec-2026",
+            "openInNewTab": true
+          },
+          {
+            "_key": "lv",
+            "_type": "link",
+            "href": "https://www.anthropic.com/research/oss-scanner-dec-2026",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sr",
+            "marks": [],
+            "text": "OSS Scanner is \"a free, opt-in tool\" that uses Anthropic's \"most capable models\" to find vulnerabilities in open-source projects and suggest patches "
+          },
+          { "_type": "span", "_key": "st", "marks": ["ls"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "su",
+            "marks": [],
+            "text": ". Anthropic's Frontier Red Team wrote the post. The authors are Milad Nasr, Sam Barani, Punit Shah and Nicholas Carlini "
+          },
+          { "_type": "span", "_key": "sw", "marks": ["lv"], "text": "[1]" },
+          { "_type": "span", "_key": "sx", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b13",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l10",
+            "_type": "link",
+            "href": "https://www.anthropic.com/research/oss-scanner-dec-2026",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sz",
+            "marks": [],
+            "text": "The post says OSS Scanner launched on October 8, 2026. The first reports went out on October 15. As of the post, 594 projects had enrolled "
+          },
+          { "_type": "span", "_key": "s11", "marks": ["l10"], "text": "[1]" },
+          { "_type": "span", "_key": "s12", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b18",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l15",
+            "_type": "link",
+            "href": "https://www.anthropic.com/research/oss-scanner-dec-2026",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s14",
+            "marks": [],
+            "text": "Not every report is a security flaw. In Anthropic's own breakdown, 21% of OSS Scanner reports were \"other bugs,\" not rated as critical, high, medium or low "
+          },
+          { "_type": "span", "_key": "s16", "marks": ["l15"], "text": "[1]" },
+          { "_type": "span", "_key": "s17", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1a",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s19",
+            "marks": [],
+            "text": "What are the key numbers?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1f",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1c",
+            "_type": "link",
+            "href": "https://www.anthropic.com/research/oss-scanner-dec-2026",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1b",
+            "marks": [],
+            "text": "All numbers below come from Anthropic's post "
+          },
+          { "_type": "span", "_key": "s1d", "marks": ["l1c"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s1e",
+            "marks": [],
+            "text": ". DECHIVE has not checked them independently."
+          }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t1p",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r1g",
+            "cells": ["Item", "What Anthropic reports"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1h",
+            "cells": ["Projects enrolled", "594"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1i",
+            "cells": ["Reports sent (to December 15)", "85,077"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1j",
+            "cells": ["Issues patched", "21,337 (25% of reported issues)"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1k",
+            "cells": ["High or critical reports", "12,253"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1l",
+            "cells": ["High or critical patched", "4,378 (36%)"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1m",
+            "cells": [
+              "Median time to fix",
+              "6.6 days overall; 4.7 days for high or critical"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1n",
+            "cells": ["Reports with a Claude-vetted patch", "71,199 (84%)"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1o",
+            "cells": ["Estimated API cost", "$8.7 million"]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1u",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1r",
+            "_type": "link",
+            "href": "https://www.anthropic.com/research/oss-scanner-dec-2026",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1q",
+            "marks": [],
+            "text": "Anthropic corrected the overall median time to fix from 6.4 days to 6.6 days "
+          },
+          { "_type": "span", "_key": "s1s", "marks": ["l1r"], "text": "[1]" },
+          { "_type": "span", "_key": "s1t", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "relatedImage",
+        "_key": "i1v",
+        "alt": "Bar chart in two rows. Top row: all OSS Scanner reports. 85,077 reports were sent and 21,337 issues were patched, which is 25%. Bottom row: high or critical reports. 12,253 were sent and 4,378 were patched, which is 36%. Numbers as of December 15, 2026, from Anthropic's post \"OSS Scanner: Early results and updates.\"",
+        "caption": "One in four reported issues was patched; for high and critical reports it was about one in three · DECHIVE",
+        "asset": {
+          "_id": "d9c39e22458b50c1d4ee4e5e4ec5ef67193fdc83-1672x941",
+          "url": "/media/d9c39e22458b50c1d4ee4e5e4ec5ef67193fdc83-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
+        "_type": "block",
+        "_key": "b1x",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1w",
+            "marks": [],
+            "text": "How fast did maintainers fix things?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b25",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1z",
+            "_type": "link",
+            "href": "https://www.anthropic.com/research/oss-scanner-dec-2026",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l22",
+            "_type": "link",
+            "href": "https://www.anthropic.com/research/oss-scanner-dec-2026",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1y",
+            "marks": [],
+            "text": "Anthropic says: \"Within two weeks of the scanner's first reports on October 15, maintainers patched as many high- and critical-severity vulnerabilities as they had in the preceding six months of our manual reporting\" "
+          },
+          { "_type": "span", "_key": "s20", "marks": ["l1z"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s21",
+            "marks": [],
+            "text": ". The manual program is Anthropic's coordinated vulnerability disclosure (CVD) work. It ran from April to early October 2026. It shared 1,338 validated vulnerabilities, and at least 496 were patched "
+          },
+          { "_type": "span", "_key": "s23", "marks": ["l22"], "text": "[1]" },
+          { "_type": "span", "_key": "s24", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b27",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s26",
+            "marks": [],
+            "text": "Are the reports accurate?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2c",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l29",
+            "_type": "link",
+            "href": "https://www.anthropic.com/research/oss-scanner-dec-2026",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s28",
+            "marks": [],
+            "text": "Anthropic used outside expert reviewers. In early December, 99 of 100 critical or high findings they reviewed met Anthropic's disclosure bar. The one exception had already been reported in public "
+          },
+          { "_type": "span", "_key": "s2a", "marks": ["l29"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s2b",
+            "marks": [],
+            "text": ". The rate was lower for less severe findings:"
+          }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t2h",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r2d",
+            "cells": ["Severity reviewed", "Met the bar"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2e",
+            "cells": ["Critical or high (early December)", "99 of 100"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2f",
+            "cells": ["Medium", "46 of 49 (94%)"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2g",
+            "cells": ["Low", "39 of 51 (76%)"]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2j",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2i",
+            "marks": [],
+            "text": "Anthropic does not name the outside reviewers."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2o",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2l",
+            "_type": "link",
+            "href": "https://www.anthropic.com/research/oss-scanner-dec-2026",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2k",
+            "marks": [],
+            "text": "Anthropic also says the scanner got more thorough. On the same codebases, the launch version found 369 issues, the November version 584, and the December version 734. Anthropic says results vary by about 11% from run to run "
+          },
+          { "_type": "span", "_key": "s2m", "marks": ["l2l"], "text": "[1]" },
+          { "_type": "span", "_key": "s2n", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2q",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2p",
+            "marks": [],
+            "text": "How good are Claude's patches?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2v",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2s",
+            "_type": "link",
+            "href": "https://www.anthropic.com/research/oss-scanner-dec-2026",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2r",
+            "marks": [],
+            "text": "Most reports came with a patch written by Claude, Anthropic's AI model. 71,199 reports (84%) included at least one Claude-vetted patch "
+          },
+          { "_type": "span", "_key": "s2t", "marks": ["l2s"], "text": "[1]" },
+          { "_type": "span", "_key": "s2u", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b30",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2x",
+            "_type": "link",
+            "href": "https://www.anthropic.com/research/oss-scanner-dec-2026",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2w",
+            "marks": [],
+            "text": "But maintainers rarely used Claude's patch unchanged. Of merged fixes "
+          },
+          { "_type": "span", "_key": "s2y", "marks": ["l2x"], "text": "[1]" },
+          { "_type": "span", "_key": "s2z", "marks": [], "text": ":" }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t35",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r31",
+            "cells": ["How the fix was made", "Share of merged fixes"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r32",
+            "cells": ["Claude's patch used as is", "17%"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r33",
+            "cells": ["Claude's patch slightly changed", "49%"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r34",
+            "cells": ["Overhauled or written by maintainers", "34%"]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3a",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l37",
+            "_type": "link",
+            "href": "https://www.anthropic.com/research/oss-scanner-dec-2026",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s36",
+            "marks": [],
+            "text": "Anthropic says \"85% of Claude-written patches addressed the issue without introducing a new one.\" The matching figure for maintainer-written patches is 62% "
+          },
+          { "_type": "span", "_key": "s38", "marks": ["l37"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s39",
+            "marks": [],
+            "text": ". Anthropic's chart labels the 85% as its exact patches, which were 17% of merged fixes. The post does not give a sample size. Anthropic says Claude compared merged fixes with the patches it had sent, and does not say whether people checked those judgments."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3f",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3c",
+            "_type": "link",
+            "href": "https://www.anthropic.com/research/oss-scanner-dec-2026",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3b",
+            "marks": [],
+            "text": "Anthropic's own conclusion: \"OSS Scanner can handle detection and most of triage,\" but \"patching regularly requires human intervention\" "
+          },
+          { "_type": "span", "_key": "s3d", "marks": ["l3c"], "text": "[1]" },
+          { "_type": "span", "_key": "s3e", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3h",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3g",
+            "marks": [],
+            "text": "What did it cost?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3p",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3j",
+            "_type": "link",
+            "href": "https://www.anthropic.com/research/oss-scanner-dec-2026",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l3m",
+            "_type": "link",
+            "href": "https://red.anthropic.com/oss-scanner",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3i",
+            "marks": [],
+            "text": "Anthropic estimates OSS Scanner \"has cost $8.7 million in API usage.\" Anthropic says it covered the API cost through its Defender Advantage Fund. The post also lists \"tens of thousands of dollars in server costs\" but does not clearly say whether the fund paid for those "
+          },
+          { "_type": "span", "_key": "s3k", "marks": ["l3j"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s3l",
+            "marks": [],
+            "text": ". Projects do not pay. The sign-up page says projects get scans \"at no cost\" "
+          },
+          { "_type": "span", "_key": "s3n", "marks": ["l3m"], "text": "[2]" },
+          { "_type": "span", "_key": "s3o", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3r",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3q",
+            "marks": [],
+            "text": "What changes for maintainers?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3z",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3t",
+            "_type": "link",
+            "href": "https://www.anthropic.com/research/oss-scanner-dec-2026",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l3w",
+            "_type": "link",
+            "href": "https://www.anthropic.com/research/oss-scanner-dec-2026",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3s",
+            "marks": [],
+            "text": "Some maintainers said the reports were too long, or the first batch was \"too large for a small team of volunteers to handle\" "
+          },
+          { "_type": "span", "_key": "s3u", "marks": ["l3t"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s3v",
+            "marks": [],
+            "text": ". Anthropic added these options "
+          },
+          { "_type": "span", "_key": "s3x", "marks": ["l3w"], "text": "[1]" },
+          { "_type": "span", "_key": "s3y", "marks": [], "text": ":" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b42",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s40",
+            "marks": ["strong"],
+            "text": "GitHub Security Advisory reports:"
+          },
+          {
+            "_type": "span",
+            "_key": "s41",
+            "marks": [],
+            "text": " findings arrive as separate private advisories."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b45",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s43",
+            "marks": ["strong"],
+            "text": "Severity cutoffs:"
+          },
+          {
+            "_type": "span",
+            "_key": "s44",
+            "marks": [],
+            "text": " maintainers set the lowest severity they want to hear about."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b48",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s46",
+            "marks": ["strong"],
+            "text": "Custom report and patch guidelines:"
+          },
+          {
+            "_type": "span",
+            "_key": "s47",
+            "marks": [],
+            "text": " two optional files to set report format and patch scope."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4b",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s49",
+            "marks": ["strong"],
+            "text": "No-finding notices:"
+          },
+          {
+            "_type": "span",
+            "_key": "s4a",
+            "marks": [],
+            "text": " maintainers are told when a scan finds nothing."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4e",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4c",
+            "marks": ["strong"],
+            "text": "Dependency risk notices:"
+          },
+          {
+            "_type": "span",
+            "_key": "s4d",
+            "marks": [],
+            "text": " sent case by case for now."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4l",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4i",
+            "_type": "link",
+            "href": "https://www.anthropic.com/research/oss-scanner-dec-2026",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4f",
+            "marks": [],
+            "text": "Turning on the advisory option, severity cutoffs and guidelines needs an update to the project's "
+          },
+          {
+            "_type": "span",
+            "_key": "s4g",
+            "marks": ["code"],
+            "text": "project.yaml"
+          },
+          { "_type": "span", "_key": "s4h", "marks": [], "text": " file " },
+          { "_type": "span", "_key": "s4j", "marks": ["l4i"], "text": "[1]" },
+          { "_type": "span", "_key": "s4k", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4q",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4n",
+            "_type": "link",
+            "href": "https://www.anthropic.com/research/oss-scanner-dec-2026",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4m",
+            "marks": [],
+            "text": "Anthropic also says it \"may pause a project's scans until most of the issues we've sent have been addressed\" "
+          },
+          { "_type": "span", "_key": "s4o", "marks": ["l4n"], "text": "[1]" },
+          { "_type": "span", "_key": "s4p", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4s",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4r",
+            "marks": [],
+            "text": "What the official sources don't say"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4v",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4t",
+            "marks": ["strong"],
+            "text": "Which model runs the scanner."
+          },
+          {
+            "_type": "span",
+            "_key": "s4u",
+            "marks": [],
+            "text": " Anthropic only says \"our most capable models.\""
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4y",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4w",
+            "marks": ["strong"],
+            "text": "How many patches the 85% and 62% figures are based on"
+          },
+          {
+            "_type": "span",
+            "_key": "s4x",
+            "marks": [],
+            "text": ", and whether people checked Claude's judgments."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b50",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4z",
+            "marks": ["strong"],
+            "text": "Who the outside expert reviewers are."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b53",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s51",
+            "marks": ["strong"],
+            "text": "How long OSS Scanner will stay free"
+          },
+          {
+            "_type": "span",
+            "_key": "s52",
+            "marks": [],
+            "text": ", or whether paid plans are planned."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b55",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s54",
+            "marks": ["strong"],
+            "text": "The terms of the Defender Advantage Fund."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b58",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s56",
+            "marks": ["strong"],
+            "text": "How many of the 85,077 reports are security vulnerabilities."
+          },
+          {
+            "_type": "span",
+            "_key": "s57",
+            "marks": [],
+            "text": " Anthropic gives a severity breakdown in percentages, with 21% as \"other bugs,\" but no exact count of vulnerabilities."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5b",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s59",
+            "marks": ["strong"],
+            "text": "How many issues were judged not to be bugs across all projects."
+          },
+          {
+            "_type": "span",
+            "_key": "s5a",
+            "marks": [],
+            "text": " Anthropic gives a 3.5% figure only for about 1,600 advisories in 76 projects."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5e",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5c",
+            "marks": ["strong"],
+            "text": "Closed-source code."
+          },
+          {
+            "_type": "span",
+            "_key": "s5d",
+            "marks": [],
+            "text": " The sources describe the tool only for open-source projects."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      }
+    ],
+    "changes": [
+      {
+        "_type": "block",
+        "_key": "b5g",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s5f", "marks": [], "text": "Before" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5l",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5i",
+            "_type": "link",
+            "href": "https://www.anthropic.com/research/oss-scanner-dec-2026",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5h",
+            "marks": [],
+            "text": "From April to early October 2026, Anthropic reported open-source bugs through a manual coordinated disclosure program. That program shared 1,338 validated vulnerabilities, and at least 496 were patched "
+          },
+          { "_type": "span", "_key": "s5j", "marks": ["l5i"], "text": "[1]" },
+          { "_type": "span", "_key": "s5k", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5n",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s5m", "marks": [], "text": "Now" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5s",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5p",
+            "_type": "link",
+            "href": "https://www.anthropic.com/research/oss-scanner-dec-2026",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5o",
+            "marks": [],
+            "text": "OSS Scanner sends batched reports to projects that opt in. In about two months it sent 85,077 reports, and maintainers patched 21,337 issues "
+          },
+          { "_type": "span", "_key": "s5q", "marks": ["l5p"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s5r",
+            "marks": [],
+            "text": ". Maintainers now have more control over what they get, such as severity cutoffs and report format."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5u",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5t",
+            "marks": [],
+            "text": "What it means — DECHIVE's read"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5w",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5v",
+            "marks": [],
+            "text": "The bottleneck seems to have moved. Anthropic's own numbers suggest finding bugs is now cheap and fast, and fixing them is the slow part. Three in four reported issues were still not patched as of December 15, 2026."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5y",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5x",
+            "marks": [],
+            "text": "Claude's patches look like a starting point, not a finished fix. Most merged fixes were changed by people first. The 85% quality figure applies to patches maintainers chose to use as is, so it may not describe all of Claude's patches."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b60",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5z",
+            "marks": [],
+            "text": "The new controls and the pause rule suggest that report volume is a real cost for small volunteer teams. Whether this scales well likely depends on maintainer time, not model time."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b62",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s61",
+            "marks": [],
+            "text": "All of these figures are Anthropic's own. No outside group has published a check of them that DECHIVE could find."
+          }
+        ]
+      }
+    ],
+    "possibilities": [
+      {
+        "_type": "block",
+        "_key": "b64",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s63",
+            "marks": [],
+            "text": "Use case A — Enroll an established open-source project"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b66",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s65",
+            "marks": [],
+            "text": "Who it's for: core maintainers of widely used open-source projects."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6d",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6a",
+            "_type": "link",
+            "href": "https://red.anthropic.com/oss-scanner",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s67",
+            "marks": [],
+            "text": "How to start: read the sign-up page, then open a pull request on the anthropics/oss-scanner GitHub repository that adds your "
+          },
+          {
+            "_type": "span",
+            "_key": "s68",
+            "marks": ["code"],
+            "text": "project.yaml"
+          },
+          { "_type": "span", "_key": "s69", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s6b", "marks": ["l6a"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "s6c",
+            "marks": [],
+            "text": ". Add a threat model so severity ratings fit your project."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6i",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6f",
+            "_type": "link",
+            "href": "https://red.anthropic.com/oss-scanner",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6e",
+            "marks": [],
+            "text": "Watch out: brand-new projects and most forks usually do not qualify. The service expects projects that can already handle verified high or critical reports "
+          },
+          { "_type": "span", "_key": "s6g", "marks": ["l6f"], "text": "[2]" },
+          { "_type": "span", "_key": "s6h", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6k",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6j",
+            "marks": [],
+            "text": "Use case B — Keep report volume manageable"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6m",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6l",
+            "marks": [],
+            "text": "Who it's for: small teams that already get OSS Scanner reports."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6q",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6n",
+            "marks": [],
+            "text": "How to start: set a severity cutoff and add report and patch guidelines in "
+          },
+          {
+            "_type": "span",
+            "_key": "s6o",
+            "marks": ["code"],
+            "text": "project.yaml"
+          },
+          {
+            "_type": "span",
+            "_key": "s6p",
+            "marks": [],
+            "text": ". Turn on GitHub Security Advisory reports if you want one advisory per finding."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6s",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6r",
+            "marks": [],
+            "text": "Watch out: if most sent issues stay open, Anthropic may pause your scans."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6u",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6t",
+            "marks": [],
+            "text": "Use case C — Review AI-written patches with care"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6w",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6v",
+            "marks": [],
+            "text": "Who it's for: maintainers who merge Claude's suggested patches."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6y",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6x",
+            "marks": [],
+            "text": "How to start: treat each patch as a draft. Check that it fixes the root cause and run your tests before merging."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b70",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6z",
+            "marks": [],
+            "text": "Watch out: only 17% of merged fixes used Claude's patch unchanged. Anthropic itself says patching \"regularly requires human intervention.\""
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b72",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s71",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b77",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l74",
+            "_type": "link",
+            "href": "https://www.anthropic.com/research/oss-scanner-dec-2026",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s73",
+            "marks": [],
+            "text": "Anthropic, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s75",
+            "marks": ["l74"],
+            "text": "OSS Scanner: Early results and updates"
+          },
+          {
+            "_type": "span",
+            "_key": "s76",
+            "marks": [],
+            "text": "\" (December 22, 2026) — Authors, launch on October 8 and first reports on October 15, 594 projects, 85,077 reports, 21,337 patched (25%), 12,253 high or critical and 4,378 patched (36%), median fix times and the 6.4→6.6 correction, two-weeks vs six-months comparison, CVD numbers, severity breakdown, expert review results, scan thoroughness, patch numbers (84%, 17/49/34%, 85% vs 62%), $8.7 million API cost and Defender Advantage Fund, 3.5% not-bug figure, new maintainer options and the pause rule."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b7e",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l79",
+            "_type": "link",
+            "href": "https://red.anthropic.com/oss-scanner",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s78",
+            "marks": [],
+            "text": "Anthropic, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s7a",
+            "marks": ["l79"],
+            "text": "OSS Scanner"
+          },
+          {
+            "_type": "span",
+            "_key": "s7b",
+            "marks": [],
+            "text": "\" (sign-up page) — Free \"at no cost,\" enrollment by core maintainers through a pull request, eligibility similar to OSS-Fuzz, required "
+          },
+          {
+            "_type": "span",
+            "_key": "s7c",
+            "marks": ["code"],
+            "text": "project.yaml"
+          },
+          { "_type": "span", "_key": "s7d", "marks": [], "text": " fields." }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b7j",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l7g",
+            "_type": "link",
+            "href": "https://www.aitimes.com/news/articleView.html?idxno=218850",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7f",
+            "marks": [],
+            "text": "aitimes, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s7h",
+            "marks": ["l7g"],
+            "text": "앤트로픽, AI로 오픈소스 취약점 등 8만5000건 보고...25% 수정"
+          },
+          {
+            "_type": "span",
+            "_key": "s7i",
+            "marks": [],
+            "text": "\" (December 24, 2026) — Korean press report that led DECHIVE to the story. Used for background only; all numbers in this piece were checked against source 1."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      }
+    ],
+    "officialLink": "https://www.anthropic.com/research/oss-scanner-dec-2026",
+    "officialLinkLabel": "Anthropic — OSS Scanner: Early results and updates"
+  },
+  {
     "_id": "ai-update-anthropic-lean-golden-library-quantum-topology",
     "title": "Anthropic posts Lean quantum topology library with 421 pinnacles",
     "summary": "A public Lean library, built by Claude agents with mathematician David Jordan, formalizes quantum topology in about 77 million lines. The post also describes the agent roles behind it and a prototype wiki.",
