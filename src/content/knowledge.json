@@ -1,5 +1,759 @@
 [
   {
+    "_id": "knowledge-what-is-a-looped-language-model",
+    "title": "What is a looped language model — and why can more loops give better answers?",
+    "summary": "A looped language model reuses the same layers to refine its work before predicting the next token. Extra passes cost more per token but can shorten the answer.",
+    "slug": "what-is-a-looped-language-model",
+    "publishedAt": "2026-12-26T00:01:48+09:00",
+    "updatedAt": "2026-12-26T00:01:48+09:00",
+    "category": "How AI Works",
+    "categorySlug": "how-ai-works",
+    "layer": "topics",
+    "tags": ["model-types", "reasoning", "efficiency"],
+    "keywords": [
+      "what is a looped language model",
+      "how looped transformers work",
+      "latent reasoning",
+      "loop count vs model size",
+      "Dory2.0 benchmarks",
+      "inference compute"
+    ],
+    "thumbnail": {
+      "_type": "image",
+      "alt": "A hand-cranked pasta roller holds a thin sheet of dough beside a wooden board.",
+      "caption": "Each pass changes the dough while the rollers stay the same. · DECHIVE",
+      "asset": {
+        "_id": "d628e58fb9e23c0d6331891ab0217edcf82054d6-1672x941",
+        "url": "/media/d628e58fb9e23c0d6331891ab0217edcf82054d6-1672x941",
+        "metadata": {
+          "dimensions": {
+            "width": 1672,
+            "height": 941,
+            "aspectRatio": 1.7768331562167907
+          }
+        }
+      }
+    },
+    "bodyText": "A looped language model runs the same group of layers several times to refine its work before predicting the next piece of text, called a token. Each pass can build on what the previous pass worked out. The model can spend more effort on a hard question even if the answer is short. [1] [4]\n\nNVIDIA’s Nemotron-Labs Dory2.0 4B lets you choose one to four loops for each request. On AIME25, a math test, NVIDIA reports a score of 74.8 with one loop and 94.6 with four. Both scores come from the same set of trained weights. What changes between runs? [2]\n\nHow is adding a loop different from making a model bigger?\n\nA layer takes numbers in and produces a new set of numbers. The numbers that guide the calculation are called weights. The model learns them during training. When people describe Dory2.0 as a 4B model, they are counting learned values, or parameters. A weight counts once even if the model uses it several times. [1]\n\nThink of a sheet of pasta dough going through a roller. Feed the sheet back in and the roller gets a thinner sheet to work with. You can change the result without adding another machine.\n\nDory2.0 runs its 14 input layers once. The middle group of 24 layers can run up to four times. The 14 output layers then run once. Even at the highest setting, only the middle group repeats. [2]\n\nWhy can the same layers produce a better answer?\n\nThe key is what goes back into the loop. The model keeps a working set of numbers called its hidden state. After a pass, the next pass gets the updated state. Dory2.0 also adds back information from the input layers on every pass. The model can use its earlier work while keeping the original input in reach. [2]\n\nDory2.0 also tells the shared layers how far along they are. Consider the second pass. On a two-loop request, the model needs to finish its work on this token. On a four-loop request, it is only halfway through. The layers get different signals in those cases, even though the weights are identical. [1]\n\nTraining matters here. Dory2.0 started training with one loop. Later, NVIDIA mixed different loop counts during training. That gave the same layers practice working with different amounts of time to finish. In a related paper, Ladhak and colleagues reported that telling the layers both the current pass and the total budget lowered loss at every additional loop. [1] [3]\n\nDoes a fourth loop always help?\n\nHere are NVIDIA’s reported scores for the same model at each setting. Read across a row to see what another pass bought on that test. These are NVIDIA's own measurements; as of December 26, 2026, DECHIVE found no independent re-test of them. [2]\n\nOn AIME25, the biggest jump came with the second pass. On SciCode, the last pass left the reported score unchanged. On Terminal-Bench 2.1, the score slipped. A higher loop count gives the model more chances to update its work. The scores show no guarantee that the last update will help. [2]\n\nWill more loops make you wait longer?\n\nEach extra pass takes work before the next token can appear. But a model can also spend effort by writing out more steps. A loop lets the model do some of that work internally, without turning each step into text. [4]\n\nAcross NVIDIA’s benchmarks, Dory2.0 generated 34% fewer tokens on average at two loops than at one. At four loops, the reduction was 44%. A shorter answer can offset some of the extra work per token. Those percentages alone cannot tell you how many seconds you will wait. NVIDIA's model card does not report wait times, and it advises checking end-to-end latency on your own workload. [2]\n\nHow can you check which loop count to use?\n\nDECHIVE recommends a side-by-side test on your own tasks.\n\nPick questions you can grade. For code, use the same tests for every answer. Keep quick requests separate from problems that need several steps.\n\nChange only the loop count. Keep the model, hardware, prompts and output limit fixed. Start with one loop so you have a baseline.\n\nTime both ends of the answer. Record when the first token appears and when the answer finishes. Count output tokens too. A slow start and a short reply can occur together.\n\nCompare correct answers within your time limit. If two settings solve the same problems, check which one finishes sooner. If another pass solves more, check whether those answers still arrive in time.\n\nMore loops let the same weights work on a changing state, and the useful setting depends on what that extra work solves in the time you have.\n\nSources checked\n\nNVIDIA, \"Dory2.0 4B: A Looped Language Model That Teaches Itself\" — how the model tracks progress and learns at different loop counts.\n\nNVIDIA, \"NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF\" — layer counts, benchmark scores and output lengths.\n\nFaisal Ladhak et al., \"One Model to Loop Them All: Elastic Latent Recurrence for Language Models\" — how training helps shared layers use extra passes.\n\nJonas Geiping et al., \"Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach\" — how internal steps differ from generating more text. What changes? Add layers with their own weights Run the shared layers again What does the model store? More learned values The same learned values What happens for each token? More layers run The same layers do more work Can you do it by changing Dory2.0’s loop count? No Yes, within the trained range Benchmark 1 loop 2 loops 3 loops 4 loops --|---:|---:|---:|--- AIME25 74.8 91.4 93.2 94.6 SWE-bench Verified 47.1 61.5 64.1 65.5 SciCode 20.3 32.4 35.2 35.2 Terminal-Bench 2.1 14.5 25.8 30.8 30.1",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "b7",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2",
+            "_type": "link",
+            "href": "https://research.nvidia.com/labs/nemotron/dory2.0/",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l5",
+            "_type": "link",
+            "href": "https://arxiv.org/abs/2502.05171",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s0",
+            "marks": ["strong"],
+            "text": "A looped language model runs the same group of layers several times to refine its work before predicting the next piece of text, called a token."
+          },
+          {
+            "_type": "span",
+            "_key": "s1",
+            "marks": [],
+            "text": " Each pass can build on what the previous pass worked out. The model can spend more effort on a hard question even if the answer is short. "
+          },
+          { "_type": "span", "_key": "s3", "marks": ["l2"], "text": "[1]" },
+          { "_type": "span", "_key": "s4", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s6", "marks": ["l5"], "text": "[4]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bb",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l9",
+            "_type": "link",
+            "href": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8",
+            "marks": [],
+            "text": "NVIDIA’s Nemotron-Labs Dory2.0 4B lets you choose one to four loops for each request. On AIME25, a math test, NVIDIA reports a score of 74.8 with one loop and 94.6 with four. Both scores come from the same set of trained weights. What changes between runs? "
+          },
+          { "_type": "span", "_key": "sa", "marks": ["l9"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bd",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sc",
+            "marks": [],
+            "text": "How is adding a loop different from making a model bigger?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bh",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lf",
+            "_type": "link",
+            "href": "https://research.nvidia.com/labs/nemotron/dory2.0/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "se",
+            "marks": [],
+            "text": "A layer takes numbers in and produces a new set of numbers. The numbers that guide the calculation are called weights. The model learns them during training. When people describe Dory2.0 as a 4B model, they are counting learned values, or parameters. A weight counts once even if the model uses it several times. "
+          },
+          { "_type": "span", "_key": "sg", "marks": ["lf"], "text": "[1]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bj",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "si",
+            "marks": [],
+            "text": "Think of a sheet of pasta dough going through a roller. Feed the sheet back in and the roller gets a thinner sheet to work with. You can change the result without adding another machine."
+          }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "to",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "rk",
+            "cells": [
+              "What changes?",
+              "Add layers with their own weights",
+              "Run the shared layers again"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rl",
+            "cells": [
+              "What does the model store?",
+              "More learned values",
+              "The same learned values"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rm",
+            "cells": [
+              "What happens for each token?",
+              "More layers run",
+              "The same layers do more work"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rn",
+            "cells": [
+              "Can you do it by changing Dory2.0’s loop count?",
+              "No",
+              "Yes, within the trained range"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bs",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lq",
+            "_type": "link",
+            "href": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sp",
+            "marks": [],
+            "text": "Dory2.0 runs its 14 input layers once. The middle group of 24 layers can run up to four times. The 14 output layers then run once. Even at the highest setting, only the middle group repeats. "
+          },
+          { "_type": "span", "_key": "sr", "marks": ["lq"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "bodyImage",
+        "_key": "it",
+        "alt": "Dory2.0 runs 14 input layers once, repeats the same 24 middle layers one to four times, then runs 14 output layers once before predicting the next token.",
+        "caption": "Only the middle block repeats, and each pass updates the state for the next one. · DECHIVE",
+        "asset": {
+          "_id": "39cd4a9491f02f0e0a6442b7e4eac00d670573a2-1672x941",
+          "url": "/media/39cd4a9491f02f0e0a6442b7e4eac00d670573a2-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
+        "_type": "block",
+        "_key": "bv",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "su",
+            "marks": [],
+            "text": "Why can the same layers produce a better answer?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b11",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lz",
+            "_type": "link",
+            "href": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sw",
+            "marks": [],
+            "text": "The key is what goes back into the loop. The model keeps a working set of numbers called its "
+          },
+          {
+            "_type": "span",
+            "_key": "sx",
+            "marks": ["strong"],
+            "text": "hidden state"
+          },
+          {
+            "_type": "span",
+            "_key": "sy",
+            "marks": [],
+            "text": ". After a pass, the next pass gets the updated state. Dory2.0 also adds back information from the input layers on every pass. The model can use its earlier work while keeping the original input in reach. "
+          },
+          { "_type": "span", "_key": "s10", "marks": ["lz"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b15",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l13",
+            "_type": "link",
+            "href": "https://research.nvidia.com/labs/nemotron/dory2.0/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s12",
+            "marks": [],
+            "text": "Dory2.0 also tells the shared layers how far along they are. Consider the second pass. On a two-loop request, the model needs to finish its work on this token. On a four-loop request, it is only halfway through. The layers get different signals in those cases, even though the weights are identical. "
+          },
+          { "_type": "span", "_key": "s14", "marks": ["l13"], "text": "[1]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1c",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l17",
+            "_type": "link",
+            "href": "https://research.nvidia.com/labs/nemotron/dory2.0/",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l1a",
+            "_type": "link",
+            "href": "https://arxiv.org/abs/2610.12582",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s16",
+            "marks": [],
+            "text": "Training matters here. Dory2.0 started training with one loop. Later, NVIDIA mixed different loop counts during training. That gave the same layers practice working with different amounts of time to finish. In a related paper, Ladhak and colleagues reported that telling the layers both the current pass and the total budget lowered loss at every additional loop. "
+          },
+          { "_type": "span", "_key": "s18", "marks": ["l17"], "text": "[1]" },
+          { "_type": "span", "_key": "s19", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s1b", "marks": ["l1a"], "text": "[3]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1e",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1d",
+            "marks": [],
+            "text": "Does a fourth loop always help?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1i",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1g",
+            "_type": "link",
+            "href": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1f",
+            "marks": [],
+            "text": "Here are NVIDIA’s reported scores for the same model at each setting. Read across a row to see what another pass bought on that test. These are NVIDIA's own measurements; as of December 26, 2026, DECHIVE found no independent re-test of them. "
+          },
+          { "_type": "span", "_key": "s1h", "marks": ["l1g"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t1p",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r1j",
+            "cells": ["Benchmark", "1 loop", "2 loops", "3 loops", "4 loops"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1k",
+            "cells": ["--|---:|---:|---:|---"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1l",
+            "cells": ["AIME25", "74.8", "91.4", "93.2", "94.6"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1m",
+            "cells": ["SWE-bench Verified", "47.1", "61.5", "64.1", "65.5"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1n",
+            "cells": ["SciCode", "20.3", "32.4", "35.2", "35.2"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1o",
+            "cells": ["Terminal-Bench 2.1", "14.5", "25.8", "30.8", "30.1"]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1t",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1r",
+            "_type": "link",
+            "href": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1q",
+            "marks": [],
+            "text": "On AIME25, the biggest jump came with the second pass. On SciCode, the last pass left the reported score unchanged. On Terminal-Bench 2.1, the score slipped. A higher loop count gives the model more chances to update its work. The scores show no guarantee that the last update will help. "
+          },
+          { "_type": "span", "_key": "s1s", "marks": ["l1r"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1v",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1u",
+            "marks": [],
+            "text": "Will more loops make you wait longer?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1z",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1x",
+            "_type": "link",
+            "href": "https://arxiv.org/abs/2502.05171",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1w",
+            "marks": [],
+            "text": "Each extra pass takes work before the next token can appear. But a model can also spend effort by writing out more steps. A loop lets the model do some of that work internally, without turning each step into text. "
+          },
+          { "_type": "span", "_key": "s1y", "marks": ["l1x"], "text": "[4]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b23",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l21",
+            "_type": "link",
+            "href": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s20",
+            "marks": [],
+            "text": "Across NVIDIA’s benchmarks, Dory2.0 generated 34% fewer tokens on average at two loops than at one. At four loops, the reduction was 44%. A shorter answer can offset some of the extra work per token. Those percentages alone cannot tell you how many seconds you will wait. NVIDIA's model card does not report wait times, and it advises checking end-to-end latency on your own workload. "
+          },
+          { "_type": "span", "_key": "s22", "marks": ["l21"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b25",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s24",
+            "marks": [],
+            "text": "How can you check which loop count to use?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b27",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s26",
+            "marks": [],
+            "text": "DECHIVE recommends a side-by-side test on your own tasks."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2a",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s28",
+            "marks": ["strong"],
+            "text": "Pick questions you can grade."
+          },
+          {
+            "_type": "span",
+            "_key": "s29",
+            "marks": [],
+            "text": " For code, use the same tests for every answer. Keep quick requests separate from problems that need several steps."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2d",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2b",
+            "marks": ["strong"],
+            "text": "Change only the loop count."
+          },
+          {
+            "_type": "span",
+            "_key": "s2c",
+            "marks": [],
+            "text": " Keep the model, hardware, prompts and output limit fixed. Start with one loop so you have a baseline."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2g",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2e",
+            "marks": ["strong"],
+            "text": "Time both ends of the answer."
+          },
+          {
+            "_type": "span",
+            "_key": "s2f",
+            "marks": [],
+            "text": " Record when the first token appears and when the answer finishes. Count output tokens too. A slow start and a short reply can occur together."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2j",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2h",
+            "marks": ["strong"],
+            "text": "Compare correct answers within your time limit."
+          },
+          {
+            "_type": "span",
+            "_key": "s2i",
+            "marks": [],
+            "text": " If two settings solve the same problems, check which one finishes sooner. If another pass solves more, check whether those answers still arrive in time."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2l",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2k",
+            "marks": ["strong"],
+            "text": "More loops let the same weights work on a changing state, and the useful setting depends on what that extra work solves in the time you have."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2n",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2m",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2s",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2p",
+            "_type": "link",
+            "href": "https://research.nvidia.com/labs/nemotron/dory2.0/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s2o", "marks": [], "text": "NVIDIA, \"" },
+          {
+            "_type": "span",
+            "_key": "s2q",
+            "marks": ["l2p"],
+            "text": "Dory2.0 4B: A Looped Language Model That Teaches Itself"
+          },
+          {
+            "_type": "span",
+            "_key": "s2r",
+            "marks": [],
+            "text": "\" — how the model tracks progress and learns at different loop counts."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2x",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2u",
+            "_type": "link",
+            "href": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s2t", "marks": [], "text": "NVIDIA, \"" },
+          {
+            "_type": "span",
+            "_key": "s2v",
+            "marks": ["l2u"],
+            "text": "NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF"
+          },
+          {
+            "_type": "span",
+            "_key": "s2w",
+            "marks": [],
+            "text": "\" — layer counts, benchmark scores and output lengths."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b32",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2z",
+            "_type": "link",
+            "href": "https://arxiv.org/abs/2610.12582",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2y",
+            "marks": [],
+            "text": "Faisal Ladhak et al., \""
+          },
+          {
+            "_type": "span",
+            "_key": "s30",
+            "marks": ["l2z"],
+            "text": "One Model to Loop Them All: Elastic Latent Recurrence for Language Models"
+          },
+          {
+            "_type": "span",
+            "_key": "s31",
+            "marks": [],
+            "text": "\" — how training helps shared layers use extra passes."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b37",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l34",
+            "_type": "link",
+            "href": "https://arxiv.org/abs/2502.05171",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s33",
+            "marks": [],
+            "text": "Jonas Geiping et al., \""
+          },
+          {
+            "_type": "span",
+            "_key": "s35",
+            "marks": ["l34"],
+            "text": "Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach"
+          },
+          {
+            "_type": "span",
+            "_key": "s36",
+            "marks": [],
+            "text": "\" — how internal steps differ from generating more text."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      }
+    ]
+  },
+  {
     "_id": "knowledge-what-is-an-ai-sandbox",
     "title": "What is a sandbox for AI agents — and why keep an agent away from the internet?",
     "summary": "A sandbox gives an AI agent a separate place to run code with limits on what it can reach. Even a read-only file can leave if the code can send its contents online.",
