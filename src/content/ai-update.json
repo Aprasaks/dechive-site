@@ -1,5 +1,1165 @@
 [
   {
+    "_id": "ai-update-copilot-jetbrains-automations-cron-remote-sessions",
+    "title": "Copilot for JetBrains adds cron trigger and remote sessions",
+    "summary": "GitHub Copilot for JetBrains IDEs adds a cron trigger for Automations (preview), Continue in Chat, remote sessions, MCP elicitation and proxy exclusions. With remote access on, other Copilot clients can start sessions on your computer by default.",
+    "slug": "copilot-jetbrains-automations-cron-remote-sessions",
+    "publishedAt": "2026-12-26T03:00:00.000Z",
+    "updatedAt": "2026-12-26T00:06:05+09:00",
+    "thumbnail": {
+      "_type": "image",
+      "alt": "Top of the GitHub Changelog post \"Automations cron trigger and more in Copilot for JetBrains\", dated December 24, 2026, with a header image of the GitHub logo beside the JetBrains logo on a green grid background",
+      "caption": "Source: GitHub official Changelog post (screenshot)",
+      "asset": {
+        "_id": "85d90ccf7db40f685f83d8b9c01383d53a02d37b-1672x941",
+        "url": "/media/85d90ccf7db40f685f83d8b9c01383d53a02d37b-1672x941",
+        "metadata": {
+          "dimensions": {
+            "width": 1672,
+            "height": 941,
+            "aspectRatio": 1.7768331562167907
+          }
+        }
+      }
+    },
+    "bodyText": "Dates and scope\n\nAnnounced: December 24, 2026 (GitHub Changelog, \"Automations cron trigger and more in Copilot for JetBrains\") [1]\n\nRecorded by DECHIVE: December 26, 2026, 12:00 KST\n\nAvailability: The GitHub Copilot plugin for JetBrains IDEs. The December 24 post names no plugin version and no Copilot plan [1]. An earlier GitHub post says Copilot no longer supports JetBrains IDEs 2025.2, and users should \"upgrade to 2025.3 or later\" to keep getting updates [3].\n\nWhat was announced\n\nOn December 24, 2026, GitHub posted a list of updates for the GitHub Copilot plugin in JetBrains IDEs [1]. The five main changes are below.\n\nMCP (Model Context Protocol) is a standard way to connect AI tools to outside apps and data. \"Elicitation\" means the MCP server asks the user a question in the middle of a task.\n\nThe same post lists smaller changes [1]:\n\nWhen Copilot asks to run a tool, you can pick Comment to decline and give feedback, or Copy Command to copy the command for review.\n\n\"Find Autopilot in the Copilot agent mode picker.\" The permissions picker still has Manual Approvals and Allow All.\n\nTry again reconnects a remote environment without losing the conversation.\n\nLoad Copilot Sessions (Tools > GitHub Copilot) brings missing sessions back into the current project's chat history.\n\n\"Assisted approvals are now generally available for Copilot agent sessions.\"\n\nShared remote access sessions stay available after an IDE restart.\n\nTurning on sandbox in enterprise managed settings turns off the local harness.\n\nWho can start a session on your computer?\n\nGitHub's December 24 post says: \"With remote access enabled, other Copilot clients can also start sessions on your computer\" [1]. The setting that allows this is called \"Allow creating new sessions.\" GitHub's post says this setting \"is on by default.\" Sessions started this way show as shared after the first message arrives [1].\n\nRemote access itself is opt-in. GitHub's November 17, 2026 post says you can \"opt in to remote access\" to make Copilot chats available in other Copilot clients, \"such as VS Code and the Copilot app.\" That post calls remote access a public preview and says it is \"rolling out in phases\" [2].\n\nHow to turn off \"Allow creating new sessions\"\n\nGitHub's post names the setting and shows a screenshot of it. It does not give a menu path [1]. DECHIVE has not tested the steps below.\n\nWhat the official sources don't say\n\nThe menu path for \"Allow creating new sessions\" and for turning on remote access.\n\nWhat exactly happens when \"Allow creating new sessions\" is off. For example, whether other clients can still continue sessions you already shared.\n\nWhich \"other Copilot clients\" count. The November 17 post gives VS Code and the Copilot app as examples only.\n\nWhich plugin version has these changes. The December 24 post links to the \"latest version\" without a number.\n\nWhich Copilot plans get these features.\n\nWhen Automations leaves preview. The post also does not say how the cron schedule is written or which time zone it uses.\n\nWhether remote access is out to everyone. The November 17 post said it was rolling out in phases. The December 24 post does not update this. Before\n\nOn November 30, 2026, GitHub said Copilot for JetBrains could \"create automated tasks and run them on a regular schedule,\" as a preview [3]. On November 17, 2026, remote access let you open Copilot chats from your computer in other Copilot clients [2]. The earlier posts DECHIVE read do not mention a handoff from inline chat to Copilot Chat or a way for other clients to start sessions.\n\nNow\n\nAutomations can use a cron trigger for set times, and you can stop a run. Remote sessions work in both directions. You can start a session in a remote environment, and other Copilot clients can start a session on your computer. That second path is on by default once remote access is on. Inline chat can move to Copilot Chat with Continue in Chat [1].\n\nWhat it means — DECHIVE's read\n\nThe remote session change matters most for people who share or manage computers. Before, remote access was described as making your chats available elsewhere. Now another Copilot client can start new work on your machine. Copilot agent sessions can run tools, so this may be more than reading a chat. Users who opted in only to read chats on another device may want to check the new setting.\n\nThe cron trigger brings JetBrains Automations closer to a scheduler. GitHub has not said how schedules are written or when the feature leaves preview, so treat it as a test feature for now.\n\nThe proxy exclusion and MCP elicitation are smaller fixes. They likely matter most in company networks and in teams that use MCP servers. Use case A — Running a daily check at a set time\n\nWho it's for: developers who want Copilot to do the same task, such as a summary or check, every day.\n\nHow to start: update the Copilot plugin, create an automated task, and choose the cron trigger. GitHub gives no step-by-step guide, and DECHIVE has not tested it.\n\nWatch out: Automations is a preview. GitHub does not explain the cron format or time zone. Check the first runs by hand, and stop a run from its run details if it goes wrong.\n\nUse case B — Starting work from another device\n\nWho it's for: people who code on one computer and want to start a Copilot session on it from another Copilot client.\n\nHow to start: opt in to remote access in the JetBrains plugin. Keep \"Allow creating new sessions\" on. Start the session from the other client.\n\nWatch out: anyone using your Copilot clients can then start sessions on that computer. Check your chat list for shared sessions.\n\nUse case C — Locking down a work laptop\n\nWho it's for: users and admins who want remote access for chat history, but no new sessions from outside.\n\nHow to start: after you turn on remote access, turn off \"Allow creating new sessions.\" If you need no remote use at all, do not opt in to remote access.\n\nWatch out: GitHub gives no menu path for the setting and does not say what turning it off blocks. Confirm the setting is off after each plugin update. If you use a company proxy, add internal hosts to \"No proxy for\" only when your IT team agrees.\n\nSources checked\n\nGitHub, \"Automations cron trigger and more in Copilot for JetBrains\" (GitHub Changelog, December 24, 2026) — Cron trigger and stopping runs under \"Schedule and stop automations in preview\", Continue in Chat, remote sessions, \"Allow creating new sessions\" on by default, sessions shown as shared after the first message, MCP elicitation, \"No proxy for\" under Settings > GitHub Copilot > Network, Comment and Copy Command, Autopilot, Try again, Load Copilot Sessions, assisted approvals GA, shared sessions kept after restart, sandbox and local harness. No version, plan or menu path for the remote setting.\n\nGitHub, \"GitHub Copilot in JetBrains, Ignite releases\" (GitHub Changelog, November 17, 2026) — Remote access is a public preview, opt-in, makes chats available in other Copilot clients such as VS Code and the Copilot app, rolling out in phases.\n\nGitHub, \"Automation and more in GitHub Copilot for JetBrains\" (GitHub Changelog, November 30, 2026) — Automation (Preview) runs tasks on a regular schedule; JetBrains IDEs 2025.2 no longer supported, upgrade to 2025.3 or later.",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "b1",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s0",
+            "marks": [],
+            "text": "Dates and scope"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3",
+            "_type": "link",
+            "href": "https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2",
+            "marks": [],
+            "text": "Announced: December 24, 2026 (GitHub Changelog, \"Automations cron trigger and more in Copilot for JetBrains\") "
+          },
+          { "_type": "span", "_key": "s4", "marks": ["l3"], "text": "[1]" }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b7",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6",
+            "marks": [],
+            "text": "Recorded by DECHIVE: December 26, 2026, 12:00 KST"
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bf",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l9",
+            "_type": "link",
+            "href": "https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/",
+            "openInNewTab": true
+          },
+          {
+            "_key": "lc",
+            "_type": "link",
+            "href": "https://blog.github.com/changelog/2026-11-30-automation-and-more-in-github-copilot-for-jetbrains/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8",
+            "marks": [],
+            "text": "Availability: The GitHub Copilot plugin for JetBrains IDEs. The December 24 post names no plugin version and no Copilot plan "
+          },
+          { "_type": "span", "_key": "sa", "marks": ["l9"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "sb",
+            "marks": [],
+            "text": ". An earlier GitHub post says Copilot no longer supports JetBrains IDEs 2025.2, and users should \"upgrade to 2025.3 or later\" to keep getting updates "
+          },
+          { "_type": "span", "_key": "sd", "marks": ["lc"], "text": "[3]" },
+          { "_type": "span", "_key": "se", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bh",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sg",
+            "marks": [],
+            "text": "What was announced"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bm",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lj",
+            "_type": "link",
+            "href": "https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "si",
+            "marks": [],
+            "text": "On December 24, 2026, GitHub posted a list of updates for the GitHub Copilot plugin in JetBrains IDEs "
+          },
+          { "_type": "span", "_key": "sk", "marks": ["lj"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "sl",
+            "marks": [],
+            "text": ". The five main changes are below."
+          }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "tt",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "rn",
+            "cells": ["Feature", "What GitHub's post says"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "ro",
+            "cells": [
+              "Automations cron trigger (preview)",
+              "\"You can use a cron trigger to schedule a task at specific times.\" You can also stop an active run from its run details. [[1]](https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rp",
+            "cells": [
+              "Continue in Chat",
+              "Moves an active conversation from inline chat to Copilot Chat. Changes you have not accepted move with it. Inline chat sessions stay in chat history. [[1]](https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rq",
+            "cells": [
+              "Remote sessions",
+              "You can start a chat session in a connected remote environment \"if the remote host permits it.\" Other Copilot clients can also start sessions on your computer. [[1]](https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rr",
+            "cells": [
+              "MCP elicitation",
+              "When an MCP server asks for input during a tool call, Copilot agent shows the request in the conversation. You can answer in a form, answer in your browser, or cancel or decline. [[1]](https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rs",
+            "cells": [
+              "Proxy exclusions",
+              "In Settings > GitHub Copilot > Network, add hosts to \"No proxy for.\" Copilot connects to those hosts directly. The proxy still applies to other hosts. [[1]](https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/)"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bv",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "su",
+            "marks": [],
+            "text": "MCP (Model Context Protocol) is a standard way to connect AI tools to outside apps and data. \"Elicitation\" means the MCP server asks the user a question in the middle of a task."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b10",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lx",
+            "_type": "link",
+            "href": "https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sw",
+            "marks": [],
+            "text": "The same post lists smaller changes "
+          },
+          { "_type": "span", "_key": "sy", "marks": ["lx"], "text": "[1]" },
+          { "_type": "span", "_key": "sz", "marks": [], "text": ":" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b16",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s11",
+            "marks": [],
+            "text": "When Copilot asks to run a tool, you can pick "
+          },
+          {
+            "_type": "span",
+            "_key": "s12",
+            "marks": ["strong"],
+            "text": "Comment"
+          },
+          {
+            "_type": "span",
+            "_key": "s13",
+            "marks": [],
+            "text": " to decline and give feedback, or "
+          },
+          {
+            "_type": "span",
+            "_key": "s14",
+            "marks": ["strong"],
+            "text": "Copy Command"
+          },
+          {
+            "_type": "span",
+            "_key": "s15",
+            "marks": [],
+            "text": " to copy the command for review."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b18",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s17",
+            "marks": [],
+            "text": "\"Find Autopilot in the Copilot agent mode picker.\" The permissions picker still has Manual Approvals and Allow All."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1b",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s19",
+            "marks": ["strong"],
+            "text": "Try again"
+          },
+          {
+            "_type": "span",
+            "_key": "s1a",
+            "marks": [],
+            "text": " reconnects a remote environment without losing the conversation."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1e",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1c",
+            "marks": ["strong"],
+            "text": "Load Copilot Sessions"
+          },
+          {
+            "_type": "span",
+            "_key": "s1d",
+            "marks": [],
+            "text": " (Tools > GitHub Copilot) brings missing sessions back into the current project's chat history."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1g",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1f",
+            "marks": [],
+            "text": "\"Assisted approvals are now generally available for Copilot agent sessions.\""
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1i",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1h",
+            "marks": [],
+            "text": "Shared remote access sessions stay available after an IDE restart."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1k",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1j",
+            "marks": [],
+            "text": "Turning on sandbox in enterprise managed settings turns off the local harness."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1m",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1l",
+            "marks": [],
+            "text": "Who can start a session on your computer?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1w",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1o",
+            "_type": "link",
+            "href": "https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l1t",
+            "_type": "link",
+            "href": "https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1n",
+            "marks": [],
+            "text": "GitHub's December 24 post says: \"With remote access enabled, other Copilot clients can also start sessions on your computer\" "
+          },
+          { "_type": "span", "_key": "s1p", "marks": ["l1o"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s1q",
+            "marks": [],
+            "text": ". The setting that allows this is called "
+          },
+          {
+            "_type": "span",
+            "_key": "s1r",
+            "marks": ["strong"],
+            "text": "\"Allow creating new sessions.\""
+          },
+          {
+            "_type": "span",
+            "_key": "s1s",
+            "marks": [],
+            "text": " GitHub's post says this setting \"is on by default.\" Sessions started this way show as shared after the first message arrives "
+          },
+          { "_type": "span", "_key": "s1u", "marks": ["l1t"], "text": "[1]" },
+          { "_type": "span", "_key": "s1v", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b21",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1y",
+            "_type": "link",
+            "href": "https://blog.github.com/changelog/2026-11-17-github-copilot-in-jetbrains-ignite-releases/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1x",
+            "marks": [],
+            "text": "Remote access itself is opt-in. GitHub's November 17, 2026 post says you can \"opt in to remote access\" to make Copilot chats available in other Copilot clients, \"such as VS Code and the Copilot app.\" That post calls remote access a public preview and says it is \"rolling out in phases\" "
+          },
+          { "_type": "span", "_key": "s1z", "marks": ["l1y"], "text": "[2]" },
+          { "_type": "span", "_key": "s20", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "relatedImage",
+        "_key": "i22",
+        "alt": "Flow diagram titled \"Remote access in Copilot for JetBrains: who can start a session?\" Step 1: You opt in to remote access, which is a public preview. Step 2: The \"Allow creating new sessions\" setting is on by default. Step 3: Other Copilot clients, such as VS Code and the Copilot app, can start sessions on your computer. Step 4: The session shows as shared after the first message. A note below says, as a step DECHIVE has not tested: to stop new sessions from other clients, turn off \"Allow creating new sessions\", or do not turn on remote access. Sources: GitHub Changelog, November 17 and December 24, 2026.",
+        "caption": "If you turn on remote access, other Copilot clients can start sessions on your computer unless you turn this setting off · DECHIVE",
+        "asset": {
+          "_id": "ccf92d21917c4dd78283a4d067266e7df1ed44b4-1672x941",
+          "url": "/media/ccf92d21917c4dd78283a4d067266e7df1ed44b4-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
+        "_type": "block",
+        "_key": "b24",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s23",
+            "marks": [],
+            "text": "How to turn off \"Allow creating new sessions\""
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b29",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l26",
+            "_type": "link",
+            "href": "https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s25",
+            "marks": [],
+            "text": "GitHub's post names the setting and shows a screenshot of it. It does not give a menu path "
+          },
+          { "_type": "span", "_key": "s27", "marks": ["l26"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s28",
+            "marks": [],
+            "text": ". DECHIVE has not tested the steps below."
+          }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t2e",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r2a",
+            "cells": ["If you want…", "What to do"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2b",
+            "cells": [
+              "No remote sessions at all",
+              "Do not opt in to remote access. Remote access is opt-in [[2]](https://blog.github.com/changelog/2026-11-17-github-copilot-in-jetbrains-ignite-releases/)."
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2c",
+            "cells": [
+              "Remote access, but no new sessions started by other clients",
+              "After you turn on remote access, find \"Allow creating new sessions\" and turn it off. GitHub does not say where the setting is or what turning it off blocks. It starts on [[1]](https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/)."
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2d",
+            "cells": [
+              "New sessions from other clients",
+              "Leave the setting on. Watch for sessions marked as shared in your chat list."
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2g",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2f",
+            "marks": [],
+            "text": "What the official sources don't say"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2j",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2h",
+            "marks": ["strong"],
+            "text": "The menu path for \"Allow creating new sessions\""
+          },
+          {
+            "_type": "span",
+            "_key": "s2i",
+            "marks": [],
+            "text": " and for turning on remote access."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2m",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2k",
+            "marks": ["strong"],
+            "text": "What exactly happens when \"Allow creating new sessions\" is off."
+          },
+          {
+            "_type": "span",
+            "_key": "s2l",
+            "marks": [],
+            "text": " For example, whether other clients can still continue sessions you already shared."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2p",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2n",
+            "marks": ["strong"],
+            "text": "Which \"other Copilot clients\" count."
+          },
+          {
+            "_type": "span",
+            "_key": "s2o",
+            "marks": [],
+            "text": " The November 17 post gives VS Code and the Copilot app as examples only."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2s",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2q",
+            "marks": ["strong"],
+            "text": "Which plugin version"
+          },
+          {
+            "_type": "span",
+            "_key": "s2r",
+            "marks": [],
+            "text": " has these changes. The December 24 post links to the \"latest version\" without a number."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2v",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2t",
+            "marks": ["strong"],
+            "text": "Which Copilot plans"
+          },
+          {
+            "_type": "span",
+            "_key": "s2u",
+            "marks": [],
+            "text": " get these features."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2y",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2w",
+            "marks": ["strong"],
+            "text": "When Automations leaves preview."
+          },
+          {
+            "_type": "span",
+            "_key": "s2x",
+            "marks": [],
+            "text": " The post also does not say how the cron schedule is written or which time zone it uses."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b31",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2z",
+            "marks": ["strong"],
+            "text": "Whether remote access is out to everyone."
+          },
+          {
+            "_type": "span",
+            "_key": "s30",
+            "marks": [],
+            "text": " The November 17 post said it was rolling out in phases. The December 24 post does not update this."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      }
+    ],
+    "changes": [
+      {
+        "_type": "block",
+        "_key": "b33",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s32", "marks": [], "text": "Before" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3b",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l35",
+            "_type": "link",
+            "href": "https://blog.github.com/changelog/2026-11-30-automation-and-more-in-github-copilot-for-jetbrains/",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l38",
+            "_type": "link",
+            "href": "https://blog.github.com/changelog/2026-11-17-github-copilot-in-jetbrains-ignite-releases/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s34",
+            "marks": [],
+            "text": "On November 30, 2026, GitHub said Copilot for JetBrains could \"create automated tasks and run them on a regular schedule,\" as a preview "
+          },
+          { "_type": "span", "_key": "s36", "marks": ["l35"], "text": "[3]" },
+          {
+            "_type": "span",
+            "_key": "s37",
+            "marks": [],
+            "text": ". On November 17, 2026, remote access let you open Copilot chats from your computer in other Copilot clients "
+          },
+          { "_type": "span", "_key": "s39", "marks": ["l38"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "s3a",
+            "marks": [],
+            "text": ". The earlier posts DECHIVE read do not mention a handoff from inline chat to Copilot Chat or a way for other clients to start sessions."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3d",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s3c", "marks": [], "text": "Now" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3i",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3f",
+            "_type": "link",
+            "href": "https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3e",
+            "marks": [],
+            "text": "Automations can use a cron trigger for set times, and you can stop a run. Remote sessions work in both directions. You can start a session in a remote environment, and other Copilot clients can start a session on your computer. That second path is on by default once remote access is on. Inline chat can move to Copilot Chat with Continue in Chat "
+          },
+          { "_type": "span", "_key": "s3g", "marks": ["l3f"], "text": "[1]" },
+          { "_type": "span", "_key": "s3h", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3k",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3j",
+            "marks": [],
+            "text": "What it means — DECHIVE's read"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3m",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3l",
+            "marks": [],
+            "text": "The remote session change matters most for people who share or manage computers. Before, remote access was described as making your chats available elsewhere. Now another Copilot client can start new work on your machine. Copilot agent sessions can run tools, so this may be more than reading a chat. Users who opted in only to read chats on another device may want to check the new setting."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3o",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3n",
+            "marks": [],
+            "text": "The cron trigger brings JetBrains Automations closer to a scheduler. GitHub has not said how schedules are written or when the feature leaves preview, so treat it as a test feature for now."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3q",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3p",
+            "marks": [],
+            "text": "The proxy exclusion and MCP elicitation are smaller fixes. They likely matter most in company networks and in teams that use MCP servers."
+          }
+        ]
+      }
+    ],
+    "possibilities": [
+      {
+        "_type": "block",
+        "_key": "b3s",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3r",
+            "marks": [],
+            "text": "Use case A — Running a daily check at a set time"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3u",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3t",
+            "marks": [],
+            "text": "Who it's for: developers who want Copilot to do the same task, such as a summary or check, every day."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3w",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3v",
+            "marks": [],
+            "text": "How to start: update the Copilot plugin, create an automated task, and choose the cron trigger. GitHub gives no step-by-step guide, and DECHIVE has not tested it."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3y",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3x",
+            "marks": [],
+            "text": "Watch out: Automations is a preview. GitHub does not explain the cron format or time zone. Check the first runs by hand, and stop a run from its run details if it goes wrong."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b40",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3z",
+            "marks": [],
+            "text": "Use case B — Starting work from another device"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b42",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s41",
+            "marks": [],
+            "text": "Who it's for: people who code on one computer and want to start a Copilot session on it from another Copilot client."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b44",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s43",
+            "marks": [],
+            "text": "How to start: opt in to remote access in the JetBrains plugin. Keep \"Allow creating new sessions\" on. Start the session from the other client."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b46",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s45",
+            "marks": [],
+            "text": "Watch out: anyone using your Copilot clients can then start sessions on that computer. Check your chat list for shared sessions."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b48",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s47",
+            "marks": [],
+            "text": "Use case C — Locking down a work laptop"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4a",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s49",
+            "marks": [],
+            "text": "Who it's for: users and admins who want remote access for chat history, but no new sessions from outside."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4c",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4b",
+            "marks": [],
+            "text": "How to start: after you turn on remote access, turn off \"Allow creating new sessions.\" If you need no remote use at all, do not opt in to remote access."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4e",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4d",
+            "marks": [],
+            "text": "Watch out: GitHub gives no menu path for the setting and does not say what turning it off blocks. Confirm the setting is off after each plugin update. If you use a company proxy, add internal hosts to \"No proxy for\" only when your IT team agrees."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4g",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4f",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4l",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4i",
+            "_type": "link",
+            "href": "https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s4h", "marks": [], "text": "GitHub, \"" },
+          {
+            "_type": "span",
+            "_key": "s4j",
+            "marks": ["l4i"],
+            "text": "Automations cron trigger and more in Copilot for JetBrains"
+          },
+          {
+            "_type": "span",
+            "_key": "s4k",
+            "marks": [],
+            "text": "\" (GitHub Changelog, December 24, 2026) — Cron trigger and stopping runs under \"Schedule and stop automations in preview\", Continue in Chat, remote sessions, \"Allow creating new sessions\" on by default, sessions shown as shared after the first message, MCP elicitation, \"No proxy for\" under Settings > GitHub Copilot > Network, Comment and Copy Command, Autopilot, Try again, Load Copilot Sessions, assisted approvals GA, shared sessions kept after restart, sandbox and local harness. No version, plan or menu path for the remote setting."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4q",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4n",
+            "_type": "link",
+            "href": "https://blog.github.com/changelog/2026-11-17-github-copilot-in-jetbrains-ignite-releases/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s4m", "marks": [], "text": "GitHub, \"" },
+          {
+            "_type": "span",
+            "_key": "s4o",
+            "marks": ["l4n"],
+            "text": "GitHub Copilot in JetBrains, Ignite releases"
+          },
+          {
+            "_type": "span",
+            "_key": "s4p",
+            "marks": [],
+            "text": "\" (GitHub Changelog, November 17, 2026) — Remote access is a public preview, opt-in, makes chats available in other Copilot clients such as VS Code and the Copilot app, rolling out in phases."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4v",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4s",
+            "_type": "link",
+            "href": "https://blog.github.com/changelog/2026-11-30-automation-and-more-in-github-copilot-for-jetbrains/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s4r", "marks": [], "text": "GitHub, \"" },
+          {
+            "_type": "span",
+            "_key": "s4t",
+            "marks": ["l4s"],
+            "text": "Automation and more in GitHub Copilot for JetBrains"
+          },
+          {
+            "_type": "span",
+            "_key": "s4u",
+            "marks": [],
+            "text": "\" (GitHub Changelog, November 30, 2026) — Automation (Preview) runs tasks on a regular schedule; JetBrains IDEs 2025.2 no longer supported, upgrade to 2025.3 or later."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      }
+    ],
+    "officialLink": "https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/",
+    "officialLinkLabel": "GitHub — Changelog: Automations cron trigger and more in Copilot for JetBrains"
+  },
+  {
     "_id": "ai-update-nvidia-nemotron-dory-2-4b-looped-open-model",
     "title": "NVIDIA opens Dory2.0-4B looped model as a GGUF for llama.cpp",
     "summary": "NVIDIA posted Dory2.0-4B, a 4B looped model, as an 8.24 GB BF16 GGUF for llama.cpp under OpenMDW-1.1. See who can run it locally and how to set 1 to 4 loops.",
