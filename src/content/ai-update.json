@@ -1,5 +1,2028 @@
 [
   {
+    "_id": "ai-update-nvidia-nemotron-dory-2-4b-looped-open-model",
+    "title": "NVIDIA opens Dory2.0-4B looped model as a GGUF for llama.cpp",
+    "summary": "NVIDIA posted Dory2.0-4B, a 4B looped model, as an 8.24 GB BF16 GGUF for llama.cpp under OpenMDW-1.1. See who can run it locally and how to set 1 to 4 loops.",
+    "slug": "nvidia-nemotron-dory-2-4b-looped-open-model",
+    "publishedAt": "2026-12-26T03:00:00.000Z",
+    "updatedAt": "2026-12-26T00:01:48+09:00",
+    "thumbnail": {
+      "_type": "image",
+      "alt": "Top of the Hugging Face model page for nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF, NVIDIA's official model card, with tags such as Text Generation, llama.cpp, GGUF, nvidia, nemotron-labs, dory and License: openmdw-1.1, the Dory logo, and the start of the Model Summary table listing 4B total parameters, a looped hybrid gated delta product language model, BF16 (GGUF) precision and up to 256K tokens of context",
+      "caption": "Source: NVIDIA official Dory2.0-4B GGUF model card on Hugging Face (screenshot)",
+      "asset": {
+        "_id": "2a87b47602026c584578f917aedbaafeeec0d4e0-1672x941",
+        "url": "/media/2a87b47602026c584578f917aedbaafeeec0d4e0-1672x941",
+        "metadata": {
+          "dimensions": {
+            "width": 1672,
+            "height": 941,
+            "aspectRatio": 1.7768331562167907
+          }
+        }
+      }
+    },
+    "bodyText": "Dates and scope\n\nAnnounced: December 22, 2026. The model card lists the release date as \"12/22/2026 via Hugging Face\" [1]. NVIDIA's research page is dated December 22, 2026 [4]. The Hugging Face API shows the GGUF repository was created on December 22, 2026, at 16:14 UTC [2].\n\nRecorded by DECHIVE: December 26, 2026, 12:00 KST\n\nAvailability: Free download from NVIDIA's Hugging Face account. The Hugging Face API marks the repository as not gated, so no access request is needed [2]. Use is under the OpenMDW-1.1 license [1]. Running it in llama.cpp needs a source build, because Dory2.0 support is not yet in a llama.cpp release [1].\n\nWhat was announced\n\nNVIDIA published NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF, a 4B-parameter looped language model packed for llama.cpp [1]. GGUF is the file format that llama.cpp reads. llama.cpp is a free tool for running language models on your own computer.\n\nA looped model runs one shared block of layers more than once for each token. NVIDIA's research page puts it simply: \"Every loop reuses the same weights, so looping adds compute but no parameters\" [4]. In plain words, the Dory2.0-4B file stays the same size, but the model can \"think harder\" by running part of itself again.\n\nDory2.0-4B has 14 input layers, 24 recurrent layers and 14 output layers. The recurrent block can run 1 to 4 times [1]. The model mixes attention layers with Gated DeltaProduct layers [4].\n\nNVIDIA calls Dory2.0-4B a research model. The card names developers of agent systems, chatbots and RAG systems, plus researchers who study looped models, as its intended users [1].\n\nHow much do more loops help?\n\nNVIDIA's model card reports that Dory2.0-4B scores higher as the loop count goes up. On AIME25, a math test, the score rises from 74.8 at one loop to 94.6 at four loops [1]. The card says NVIDIA measured these scores on the BF16 checkpoint, with one run each. DECHIVE has not tested the model.\n\nThe first six rows come from the model card [1]. The 13-test average comes from NVIDIA's research page [4].\n\nMore loops also cost more compute per token. NVIDIA's research page says Dory2.0-4B wrote 34% fewer output tokens at two loops and 44% fewer at four loops, compared with one loop [4]. The same page says cost per solved task at two loops was lower than at one loop on 10 of 13 tests [4].\n\nNVIDIA's advice: \"We recommend two loops as the default starting point for a good balance between accuracy and compute\" [1].\n\nWho can run it locally, and how?\n\nThe model card gives llama.cpp build steps for two kinds of machines: Apple Silicon Macs (using Metal) and Linux with an NVIDIA GPU (using CUDA) [1]. The card's formal hardware list is narrower. It names NVIDIA Blackwell and Hopper GPUs, and Linux as the preferred operating system. NVIDIA tested on H100, B200, B300 and DGX Spark [1].\n\nSource for the table: the model card [1].\n\nThe steps, in short:\n\nBuild llama.cpp from source. The card says Dory2.0 support is in pull request ggml-org/llama.cpp#32766. \"Until it is included in a llama.cpp release,\" it points to a nemotron-academia branch of a llama.cpp fork, pinned to one commit [1]. As of December 26, 2026, that pull request was still an open draft [7].\n\nDownload the GGUF file. The file is NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16.gguf, 8.24 GB [3].\n\nStart llama-server and pick the loop count. You set loops when the server starts, with --override-kv \"dory2.num_loops=int:2,...\". The value can be 1, 2, 3 or 4 [1].\n\nSend requests. The server offers an OpenAI-compatible API at http://127.0.0.1:8080/v1, with the model name dory. The card warns the server is \"local-only and unauthenticated\" [1].\n\nThe card recommends temperature 1.0 and top-p 0.95. Its llama.cpp example turns reasoning on [1].\n\nCan you change loops for each request?\n\nIn llama.cpp, the card only shows the loop count as a server-start setting [1]. A per-request loop count is listed under a section titled \"Per-Request Loop Count (vLLM only)\". There you pass num_loops in each request [1]. So with the GGUF file, switching loops means restarting the server with a new setting.\n\nHow does the loop count affect memory?\n\nBy default, each loop keeps its own attention cache. The card says this \"uses 2.5× as much attention KV memory at four loops as at one loop\" [1]. A second mode, dory2.recurrent_kv_cache_mode=str:last_loop, keeps attention memory at the one-loop size. The card says accuracy in that mode \"stays close to the per-loop mode\" [1]. NVIDIA's research page puts the cost at about 1.4 points on average over 10 tests at four loops [4].\n\nWhat does the OpenMDW-1.1 license allow?\n\nThe OpenMDW-1.1 license grants permission \"to deal in the Model Materials without restriction\" [5].\n\nThis is DECHIVE's plain reading, not legal advice.\n\nWhat the official sources don't say\n\nRAM or VRAM needs. The model card gives no memory figure for running the 8.24 GB BF16 file.\n\nWhich Macs or GPUs are enough. The card has Apple Silicon build steps but names no Mac model. Its formal hardware list covers only NVIDIA Blackwell and Hopper.\n\nSmaller GGUF files. This repository has only the BF16 GGUF. The card does not say whether NVIDIA will post smaller quantized GGUF files.\n\nOllama, LM Studio or other apps. The card does not mention them.\n\nWhen llama.cpp or vLLM will ship official support. The card lists both only as pull requests. As of December 26, 2026, the llama.cpp pull request was an open draft and the vLLM one was still open, with no merge date given [7] [8].\n\nSpeed on local machines. NVIDIA's research page gives speedups for self-speculative decoding, but no tokens-per-second figure for a laptop or desktop.\n\nOutside test results. All scores here are NVIDIA's own. DECHIVE did not find independent tests in English media. Before\n\nThe Dory2.0-4B GGUF repository was created on Hugging Face on December 22, 2026 [2]. NVIDIA's research page uses \"a standard 4B model\" as the point of comparison: at one loop, Dory2.0-4B \"costs the same to serve\" [4]. A standard model has one fixed amount of compute per token.\n\nNow\n\nDory2.0-4B lets one 8.24 GB file run at four levels of effort. In llama.cpp you pick 1 to 4 loops when you start the server. NVIDIA's own scores rise with each loop, with AIME25 going from 74.8 to 94.6 [1]. The license is OpenMDW-1.1, which sets no revenue limit [5].\n\nWhat it means — DECHIVE's read\n\nDory2.0-4B makes \"spend more compute, get better answers\" a setting rather than a different download. That is handy on a single machine, where storage and memory are tight.\n\nThe local path is still early. Users must build a llama.cpp fork from source. The only GGUF is BF16, so it is larger than a typical quantized 4B file. NVIDIA's own hardware list names only NVIDIA Blackwell and Hopper GPUs, not Macs, even though the card gives Mac build steps.\n\nThe jump from one loop to two is the largest in NVIDIA's table. Going from three to four adds little on several tests. Two loops, as NVIDIA suggests, looks like the sensible place to start. Outside tests will show whether NVIDIA's numbers hold. Use case A — Trying a looped model on an Apple Silicon Mac\n\nWho it's for: developers with an Apple Silicon Mac who already use llama.cpp.\n\nHow to start: follow the card's Metal build steps for the pinned fork. Download the 8.24 GB GGUF. Start llama-server with two loops, as in the card's example.\n\nWatch out: the card gives no memory figure and names no Mac model. Its formal hardware list covers only NVIDIA Blackwell and Hopper GPUs, with Linux preferred.\n\nUse case B — Comparing loop counts on your own tasks\n\nWho it's for: people who want to know if extra loops pay off for their own prompts.\n\nHow to start: run the same prompts with dory2.num_loops set to 1, 2, 3 and 4. Restart the server between runs. Compare answers, answer length and time.\n\nWatch out: at four loops, the default cache mode uses 2.5× the attention memory of one loop. Try last_loop mode if memory runs short.\n\nUse case C — A local, OpenAI-style endpoint for an agent or chatbot\n\nWho it's for: developers who build agents, chatbots or RAG tools and want to test a small model offline.\n\nHow to start: point an OpenAI-compatible client at http://127.0.0.1:8080/v1 with the model name dory.\n\nWatch out: the server is \"local-only and unauthenticated.\" Do not expose it to a network. If you need a different loop count per request, the card says that works only in vLLM.\n\nSources checked\n\nNVIDIA, \"NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF model card\" (Hugging Face) — Release date 12/22/2026, 4B looped model, 14/24/14 layers, 1 to 4 loops, 256K context, OpenMDW-1.1 license, benchmark table at 1 to 4 loops (BF16 checkpoint, one run each), two-loop recommendation, llama.cpp build steps for Apple Silicon and Linux CUDA, pull requests ggml-org/llama.cpp#32766 and vllm-project/vllm#69214, dory2.num_loops server setting, per-request loops for vLLM only, KV cache modes and the 2.5× figure, OpenAI-compatible endpoint, hardware list, intended users, languages, NVFP4 variant of about 3.5 GB.\n\nHugging Face, \"API record for nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF\" — Created December 22, 2026, 16:14:25 UTC; not gated; license name openmdw-1.1; GGUF metadata with 4,116,202,816 parameters, architecture \"dory2\" and context length 262,144.\n\nHugging Face, \"File list for nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF\" — One GGUF file, NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16.gguf, 8,243,634,912 bytes.\n\nNVIDIA Research, \"Dory2.0 4B: A Looped Language Model That Teaches Itself\" (December 22, 2026) — Looping adds compute but no parameters, hybrid attention and Gated DeltaProduct design, 13-test averages by loop count, 34% and 44% fewer output tokens, lower cost per solved task on 10 of 13 tests at two loops, about 1.4-point cost of last-loop caching, BF16/NVFP4/GGUF formats, 7T + 50B training tokens.\n\nOpenMDW, \"OpenMDW License Agreement, version 1.1\" — Grant \"without restriction\", notice rule, no limits on outputs, patent/copyright suit termination, \"AS IS\" disclaimer.\n\narXiv, \"One Model to Loop Them All: Elastic Latent Recurrence for Language Models\" (submitted October 8, 2026) — Paper linked from the model card.\n\nGitHub, \"ggml-org/llama.cpp pull request #32766: Add Dory 2.0 support\" — Open draft, not merged, as of December 26, 2026.\n\nGitHub, \"vllm-project/vllm pull request #69214: [Model] Add Dory2.0 support\" — Open, not merged, as of December 26, 2026.",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "b1",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s0",
+            "marks": [],
+            "text": "Dates and scope"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bc",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3",
+            "_type": "link",
+            "href": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l6",
+            "_type": "link",
+            "href": "https://research.nvidia.com/labs/nemotron/dory2.0/",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l9",
+            "_type": "link",
+            "href": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2",
+            "marks": [],
+            "text": "Announced: December 22, 2026. The model card lists the release date as \"12/22/2026 via Hugging Face\" "
+          },
+          { "_type": "span", "_key": "s4", "marks": ["l3"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s5",
+            "marks": [],
+            "text": ". NVIDIA's research page is dated December 22, 2026 "
+          },
+          { "_type": "span", "_key": "s7", "marks": ["l6"], "text": "[4]" },
+          {
+            "_type": "span",
+            "_key": "s8",
+            "marks": [],
+            "text": ". The Hugging Face API shows the GGUF repository was created on December 22, 2026, at 16:14 UTC "
+          },
+          { "_type": "span", "_key": "sa", "marks": ["l9"], "text": "[2]" },
+          { "_type": "span", "_key": "sb", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "be",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sd",
+            "marks": [],
+            "text": "Recorded by DECHIVE: December 26, 2026, 12:00 KST"
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bp",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lg",
+            "_type": "link",
+            "href": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+            "openInNewTab": true
+          },
+          {
+            "_key": "lj",
+            "_type": "link",
+            "href": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+            "openInNewTab": true
+          },
+          {
+            "_key": "lm",
+            "_type": "link",
+            "href": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sf",
+            "marks": [],
+            "text": "Availability: Free download from NVIDIA's Hugging Face account. The Hugging Face API marks the repository as not gated, so no access request is needed "
+          },
+          { "_type": "span", "_key": "sh", "marks": ["lg"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "si",
+            "marks": [],
+            "text": ". Use is under the OpenMDW-1.1 license "
+          },
+          { "_type": "span", "_key": "sk", "marks": ["lj"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "sl",
+            "marks": [],
+            "text": ". Running it in llama.cpp needs a source build, because Dory2.0 support is not yet in a llama.cpp release "
+          },
+          { "_type": "span", "_key": "sn", "marks": ["lm"], "text": "[1]" },
+          { "_type": "span", "_key": "so", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "br",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sq",
+            "marks": [],
+            "text": "What was announced"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "by",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lv",
+            "_type": "link",
+            "href": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "ss",
+            "marks": [],
+            "text": "NVIDIA published "
+          },
+          {
+            "_type": "span",
+            "_key": "st",
+            "marks": ["strong"],
+            "text": "NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF"
+          },
+          {
+            "_type": "span",
+            "_key": "su",
+            "marks": [],
+            "text": ", a 4B-parameter looped language model packed for llama.cpp "
+          },
+          { "_type": "span", "_key": "sw", "marks": ["lv"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "sx",
+            "marks": [],
+            "text": ". GGUF is the file format that llama.cpp reads. llama.cpp is a free tool for running language models on your own computer."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b13",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l10",
+            "_type": "link",
+            "href": "https://research.nvidia.com/labs/nemotron/dory2.0/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sz",
+            "marks": [],
+            "text": "A looped model runs one shared block of layers more than once for each token. NVIDIA's research page puts it simply: \"Every loop reuses the same weights, so looping adds compute but no parameters\" "
+          },
+          { "_type": "span", "_key": "s11", "marks": ["l10"], "text": "[4]" },
+          {
+            "_type": "span",
+            "_key": "s12",
+            "marks": [],
+            "text": ". In plain words, the Dory2.0-4B file stays the same size, but the model can \"think harder\" by running part of itself again."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1b",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l15",
+            "_type": "link",
+            "href": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l18",
+            "_type": "link",
+            "href": "https://research.nvidia.com/labs/nemotron/dory2.0/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s14",
+            "marks": [],
+            "text": "Dory2.0-4B has 14 input layers, 24 recurrent layers and 14 output layers. The recurrent block can run 1 to 4 times "
+          },
+          { "_type": "span", "_key": "s16", "marks": ["l15"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s17",
+            "marks": [],
+            "text": ". The model mixes attention layers with Gated DeltaProduct layers "
+          },
+          { "_type": "span", "_key": "s19", "marks": ["l18"], "text": "[4]" },
+          { "_type": "span", "_key": "s1a", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t1m",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r1c",
+            "cells": ["Item", "What the official sources say"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1d",
+            "cells": [
+              "Parameters",
+              "4B; the GGUF metadata counts 4,116,202,816 [[2]](https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1e",
+            "cells": [
+              "Loop count",
+              "1 to 4 [[1]](https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1f",
+            "cells": [
+              "Context length",
+              "Up to 256K tokens; GGUF metadata lists 262,144 [[1]](https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF) [[2]](https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1g",
+            "cells": [
+              "File in this repository",
+              "One BF16 GGUF, NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16.gguf, 8,243,634,912 bytes (8.24 GB) [[3]](https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF/tree/main)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1h",
+            "cells": [
+              "Other formats",
+              "BF16 and NVFP4 checkpoints in separate repositories; the NVFP4 one is about 3.5 GB and is for vLLM [[1]](https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF) [[4]](https://research.nvidia.com/labs/nemotron/dory2.0/)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1i",
+            "cells": [
+              "Languages",
+              "English first, plus code; about 5% of pre-training tokens were in 11 other languages [[1]](https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1j",
+            "cells": [
+              "Training data size",
+              "7T tokens of pre-training, then 50B tokens of long-context extension [[1]](https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF) [[4]](https://research.nvidia.com/labs/nemotron/dory2.0/)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1k",
+            "cells": [
+              "License",
+              "OpenMDW-1.1 [[1]](https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1l",
+            "cells": [
+              "Paper",
+              "\"One Model to Loop Them All: Elastic Latent Recurrence for Language Models\" (arXiv 2610.12582) [[6]](https://arxiv.org/abs/2610.12582)"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1r",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1o",
+            "_type": "link",
+            "href": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1n",
+            "marks": [],
+            "text": "NVIDIA calls Dory2.0-4B a research model. The card names developers of agent systems, chatbots and RAG systems, plus researchers who study looped models, as its intended users "
+          },
+          { "_type": "span", "_key": "s1p", "marks": ["l1o"], "text": "[1]" },
+          { "_type": "span", "_key": "s1q", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1t",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1s",
+            "marks": [],
+            "text": "How much do more loops help?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1y",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1v",
+            "_type": "link",
+            "href": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1u",
+            "marks": [],
+            "text": "NVIDIA's model card reports that Dory2.0-4B scores higher as the loop count goes up. On AIME25, a math test, the score rises from 74.8 at one loop to 94.6 at four loops "
+          },
+          { "_type": "span", "_key": "s1w", "marks": ["l1v"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s1x",
+            "marks": [],
+            "text": ". The card says NVIDIA measured these scores on the BF16 checkpoint, with one run each. DECHIVE has not tested the model."
+          }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t27",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r1z",
+            "cells": [
+              "Test (NVIDIA's numbers)",
+              "1 loop",
+              "2 loops",
+              "3 loops",
+              "4 loops"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r20",
+            "cells": ["AIME25", "74.8", "91.4", "93.2", "94.6"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r21",
+            "cells": ["AIME26", "72.8", "89.6", "91.4", "93.4"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r22",
+            "cells": ["GPQA", "65.7", "72.5", "74.6", "75.6"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r23",
+            "cells": ["LiveCodeBench v6", "57.8", "72.8", "76.0", "77.4"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r24",
+            "cells": ["SWE-bench Verified", "47.1", "61.5", "64.1", "65.5"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r25",
+            "cells": ["IFBench", "67.0", "72.7", "75.3", "76.0"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r26",
+            "cells": ["Average of 13 tests", "43.3", "55.0", "57.8", "58.6"]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2f",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l29",
+            "_type": "link",
+            "href": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l2c",
+            "_type": "link",
+            "href": "https://research.nvidia.com/labs/nemotron/dory2.0/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s28",
+            "marks": [],
+            "text": "The first six rows come from the model card "
+          },
+          { "_type": "span", "_key": "s2a", "marks": ["l29"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s2b",
+            "marks": [],
+            "text": ". The 13-test average comes from NVIDIA's research page "
+          },
+          { "_type": "span", "_key": "s2d", "marks": ["l2c"], "text": "[4]" },
+          { "_type": "span", "_key": "s2e", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "relatedImage",
+        "_key": "i2g",
+        "alt": "Bar chart titled Dory2.0-4B: more loops, higher scores. Subtitle: same 4B weights, run 1 to 4 times per token. Left group, AIME25 (math): 74.8 at 1 loop, 91.4 at 2 loops, 93.2 at 3 loops, 94.6 at 4 loops. Right group, SWE-bench Verified (coding): 47.1 at 1 loop, 61.5 at 2 loops, 64.1 at 3 loops, 65.5 at 4 loops. Footnote: scores reported by NVIDIA on the BF16 checkpoint, one run each, not tested by DECHIVE.",
+        "caption": "NVIDIA's numbers show the biggest gain comes from going from one loop to two · DECHIVE",
+        "asset": {
+          "_id": "a4ea39f14a586623e35dec04c9e237728703c9a5-1672x941",
+          "url": "/media/a4ea39f14a586623e35dec04c9e237728703c9a5-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
+        "_type": "block",
+        "_key": "b2o",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2i",
+            "_type": "link",
+            "href": "https://research.nvidia.com/labs/nemotron/dory2.0/",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l2l",
+            "_type": "link",
+            "href": "https://research.nvidia.com/labs/nemotron/dory2.0/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2h",
+            "marks": [],
+            "text": "More loops also cost more compute per token. NVIDIA's research page says Dory2.0-4B wrote 34% fewer output tokens at two loops and 44% fewer at four loops, compared with one loop "
+          },
+          { "_type": "span", "_key": "s2j", "marks": ["l2i"], "text": "[4]" },
+          {
+            "_type": "span",
+            "_key": "s2k",
+            "marks": [],
+            "text": ". The same page says cost per solved task at two loops was lower than at one loop on 10 of 13 tests "
+          },
+          { "_type": "span", "_key": "s2m", "marks": ["l2l"], "text": "[4]" },
+          { "_type": "span", "_key": "s2n", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2t",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2q",
+            "_type": "link",
+            "href": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2p",
+            "marks": [],
+            "text": "NVIDIA's advice: \"We recommend two loops as the default starting point for a good balance between accuracy and compute\" "
+          },
+          { "_type": "span", "_key": "s2r", "marks": ["l2q"], "text": "[1]" },
+          { "_type": "span", "_key": "s2s", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2v",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2u",
+            "marks": [],
+            "text": "Who can run it locally, and how?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b33",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2x",
+            "_type": "link",
+            "href": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l30",
+            "_type": "link",
+            "href": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2w",
+            "marks": [],
+            "text": "The model card gives llama.cpp build steps for two kinds of machines: Apple Silicon Macs (using Metal) and Linux with an NVIDIA GPU (using CUDA) "
+          },
+          { "_type": "span", "_key": "s2y", "marks": ["l2x"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s2z",
+            "marks": [],
+            "text": ". The card's formal hardware list is narrower. It names NVIDIA Blackwell and Hopper GPUs, and Linux as the preferred operating system. NVIDIA tested on H100, B200, B300 and DGX Spark "
+          },
+          { "_type": "span", "_key": "s31", "marks": ["l30"], "text": "[1]" },
+          { "_type": "span", "_key": "s32", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t38",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r34",
+            "cells": [
+              "Setup",
+              "What the card gives",
+              "What you need (per the card)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r35",
+            "cells": [
+              "Apple Silicon Mac",
+              "Build steps with Metal, and a full `llama-server` example",
+              "Native ARM64 macOS, Homebrew, Xcode Command Line Tools"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r36",
+            "cells": [
+              "Linux + NVIDIA GPU",
+              "Build steps with CUDA, and a full `llama-server` example",
+              "NVIDIA GPU and driver, CUDA toolkit, C/C++ compiler, CMake, Git"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r37",
+            "cells": [
+              "vLLM server",
+              "Separate NVFP4 or BF16 checkpoints",
+              "vLLM support is \"under review in vllm-project/vllm#69214\""
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3d",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3a",
+            "_type": "link",
+            "href": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s39",
+            "marks": [],
+            "text": "Source for the table: the model card "
+          },
+          { "_type": "span", "_key": "s3b", "marks": ["l3a"], "text": "[1]" },
+          { "_type": "span", "_key": "s3c", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3f",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3e",
+            "marks": [],
+            "text": "The steps, in short:"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3q",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3k",
+            "_type": "link",
+            "href": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l3n",
+            "_type": "link",
+            "href": "https://github.com/ggml-org/llama.cpp/pull/32766",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3g",
+            "marks": ["strong"],
+            "text": "Build llama.cpp from source."
+          },
+          {
+            "_type": "span",
+            "_key": "s3h",
+            "marks": [],
+            "text": " The card says Dory2.0 support is in pull request ggml-org/llama.cpp#32766. \"Until it is included in a llama.cpp release,\" it points to a "
+          },
+          {
+            "_type": "span",
+            "_key": "s3i",
+            "marks": ["code"],
+            "text": "nemotron-academia"
+          },
+          {
+            "_type": "span",
+            "_key": "s3j",
+            "marks": [],
+            "text": " branch of a llama.cpp fork, pinned to one commit "
+          },
+          { "_type": "span", "_key": "s3l", "marks": ["l3k"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s3m",
+            "marks": [],
+            "text": ". As of December 26, 2026, that pull request was still an open draft "
+          },
+          { "_type": "span", "_key": "s3o", "marks": ["l3n"], "text": "[7]" },
+          { "_type": "span", "_key": "s3p", "marks": [], "text": "." }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3w",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3t",
+            "_type": "link",
+            "href": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF/tree/main",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3r",
+            "marks": ["strong"],
+            "text": "Download the GGUF file."
+          },
+          {
+            "_type": "span",
+            "_key": "s3s",
+            "marks": [],
+            "text": " The file is NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16.gguf, 8.24 GB "
+          },
+          { "_type": "span", "_key": "s3u", "marks": ["l3t"], "text": "[3]" },
+          { "_type": "span", "_key": "s3v", "marks": [], "text": "." }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b46",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l43",
+            "_type": "link",
+            "href": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3x",
+            "marks": ["strong"],
+            "text": "Start "
+          },
+          {
+            "_type": "span",
+            "_key": "s3y",
+            "marks": ["strong", "code"],
+            "text": "llama-server"
+          },
+          {
+            "_type": "span",
+            "_key": "s3z",
+            "marks": ["strong"],
+            "text": " and pick the loop count."
+          },
+          {
+            "_type": "span",
+            "_key": "s40",
+            "marks": [],
+            "text": " You set loops when the server starts, with "
+          },
+          {
+            "_type": "span",
+            "_key": "s41",
+            "marks": ["code"],
+            "text": "--override-kv \"dory2.num_loops=int:2,...\""
+          },
+          {
+            "_type": "span",
+            "_key": "s42",
+            "marks": [],
+            "text": ". The value can be 1, 2, 3 or 4 "
+          },
+          { "_type": "span", "_key": "s44", "marks": ["l43"], "text": "[1]" },
+          { "_type": "span", "_key": "s45", "marks": [], "text": "." }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4g",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4d",
+            "_type": "link",
+            "href": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s47",
+            "marks": ["strong"],
+            "text": "Send requests."
+          },
+          {
+            "_type": "span",
+            "_key": "s48",
+            "marks": [],
+            "text": " The server offers an OpenAI-compatible API at "
+          },
+          {
+            "_type": "span",
+            "_key": "s49",
+            "marks": ["code"],
+            "text": "http://127.0.0.1:8080/v1"
+          },
+          {
+            "_type": "span",
+            "_key": "s4a",
+            "marks": [],
+            "text": ", with the model name "
+          },
+          { "_type": "span", "_key": "s4b", "marks": ["code"], "text": "dory" },
+          {
+            "_type": "span",
+            "_key": "s4c",
+            "marks": [],
+            "text": ". The card warns the server is \"local-only and unauthenticated\" "
+          },
+          { "_type": "span", "_key": "s4e", "marks": ["l4d"], "text": "[1]" },
+          { "_type": "span", "_key": "s4f", "marks": [], "text": "." }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4l",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4i",
+            "_type": "link",
+            "href": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4h",
+            "marks": [],
+            "text": "The card recommends temperature 1.0 and top-p 0.95. Its llama.cpp example turns reasoning on "
+          },
+          { "_type": "span", "_key": "s4j", "marks": ["l4i"], "text": "[1]" },
+          { "_type": "span", "_key": "s4k", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4n",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4m",
+            "marks": [],
+            "text": "Can you change loops for each request?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4x",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4p",
+            "_type": "link",
+            "href": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l4u",
+            "_type": "link",
+            "href": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4o",
+            "marks": [],
+            "text": "In llama.cpp, the card only shows the loop count as a server-start setting "
+          },
+          { "_type": "span", "_key": "s4q", "marks": ["l4p"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s4r",
+            "marks": [],
+            "text": ". A per-request loop count is listed under a section titled \"Per-Request Loop Count (vLLM only)\". There you pass "
+          },
+          {
+            "_type": "span",
+            "_key": "s4s",
+            "marks": ["code"],
+            "text": "num_loops"
+          },
+          {
+            "_type": "span",
+            "_key": "s4t",
+            "marks": [],
+            "text": " in each request "
+          },
+          { "_type": "span", "_key": "s4v", "marks": ["l4u"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s4w",
+            "marks": [],
+            "text": ". So with the GGUF file, switching loops means restarting the server with a new setting."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4z",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4y",
+            "marks": [],
+            "text": "How does the loop count affect memory?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5c",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l51",
+            "_type": "link",
+            "href": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l56",
+            "_type": "link",
+            "href": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l59",
+            "_type": "link",
+            "href": "https://research.nvidia.com/labs/nemotron/dory2.0/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s50",
+            "marks": [],
+            "text": "By default, each loop keeps its own attention cache. The card says this \"uses 2.5× as much attention KV memory at four loops as at one loop\" "
+          },
+          { "_type": "span", "_key": "s52", "marks": ["l51"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s53",
+            "marks": [],
+            "text": ". A second mode, "
+          },
+          {
+            "_type": "span",
+            "_key": "s54",
+            "marks": ["code"],
+            "text": "dory2.recurrent_kv_cache_mode=str:last_loop"
+          },
+          {
+            "_type": "span",
+            "_key": "s55",
+            "marks": [],
+            "text": ", keeps attention memory at the one-loop size. The card says accuracy in that mode \"stays close to the per-loop mode\" "
+          },
+          { "_type": "span", "_key": "s57", "marks": ["l56"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s58",
+            "marks": [],
+            "text": ". NVIDIA's research page puts the cost at about 1.4 points on average over 10 tests at four loops "
+          },
+          { "_type": "span", "_key": "s5a", "marks": ["l59"], "text": "[4]" },
+          { "_type": "span", "_key": "s5b", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5e",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5d",
+            "marks": [],
+            "text": "What does the OpenMDW-1.1 license allow?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5j",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5g",
+            "_type": "link",
+            "href": "https://openmdw.ai/license/1-1/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5f",
+            "marks": [],
+            "text": "The OpenMDW-1.1 license grants permission \"to deal in the Model Materials without restriction\" "
+          },
+          { "_type": "span", "_key": "s5h", "marks": ["l5g"], "text": "[5]" },
+          { "_type": "span", "_key": "s5i", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t5q",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r5k",
+            "cells": ["Question", "What OpenMDW-1.1 says"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r5l",
+            "cells": [
+              "Use, change, share?",
+              "Yes. The license text sets no field-of-use or revenue limit [[5]](https://openmdw.ai/license/1-1/)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r5m",
+            "cells": [
+              "Keep a notice?",
+              "Yes. If you share the materials, keep a copy of the license and the copyright and origin notices [[5]](https://openmdw.ai/license/1-1/)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r5n",
+            "cells": [
+              "Rules on outputs?",
+              "None. The license puts no limits on model outputs [[5]](https://openmdw.ai/license/1-1/)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r5o",
+            "cells": [
+              "Sue over patents or copyright?",
+              "Your license ends if you sue claiming the materials infringe, except in response to a suit against you [[5]](https://openmdw.ai/license/1-1/)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r5p",
+            "cells": [
+              "Warranty?",
+              "None. The materials come \"AS IS\" [[5]](https://openmdw.ai/license/1-1/)"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5s",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5r",
+            "marks": [],
+            "text": "This is DECHIVE's plain reading, not legal advice."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5u",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5t",
+            "marks": [],
+            "text": "What the official sources don't say"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5x",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5v",
+            "marks": ["strong"],
+            "text": "RAM or VRAM needs."
+          },
+          {
+            "_type": "span",
+            "_key": "s5w",
+            "marks": [],
+            "text": " The model card gives no memory figure for running the 8.24 GB BF16 file."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b60",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5y",
+            "marks": ["strong"],
+            "text": "Which Macs or GPUs are enough."
+          },
+          {
+            "_type": "span",
+            "_key": "s5z",
+            "marks": [],
+            "text": " The card has Apple Silicon build steps but names no Mac model. Its formal hardware list covers only NVIDIA Blackwell and Hopper."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b63",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s61",
+            "marks": ["strong"],
+            "text": "Smaller GGUF files."
+          },
+          {
+            "_type": "span",
+            "_key": "s62",
+            "marks": [],
+            "text": " This repository has only the BF16 GGUF. The card does not say whether NVIDIA will post smaller quantized GGUF files."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b66",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s64",
+            "marks": ["strong"],
+            "text": "Ollama, LM Studio or other apps."
+          },
+          {
+            "_type": "span",
+            "_key": "s65",
+            "marks": [],
+            "text": " The card does not mention them."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b6f",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l69",
+            "_type": "link",
+            "href": "https://github.com/ggml-org/llama.cpp/pull/32766",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l6c",
+            "_type": "link",
+            "href": "https://github.com/vllm-project/vllm/pull/69214",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s67",
+            "marks": ["strong"],
+            "text": "When llama.cpp or vLLM will ship official support."
+          },
+          {
+            "_type": "span",
+            "_key": "s68",
+            "marks": [],
+            "text": " The card lists both only as pull requests. As of December 26, 2026, the llama.cpp pull request was an open draft and the vLLM one was still open, with no merge date given "
+          },
+          { "_type": "span", "_key": "s6a", "marks": ["l69"], "text": "[7]" },
+          { "_type": "span", "_key": "s6b", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s6d", "marks": ["l6c"], "text": "[8]" },
+          { "_type": "span", "_key": "s6e", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b6i",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6g",
+            "marks": ["strong"],
+            "text": "Speed on local machines."
+          },
+          {
+            "_type": "span",
+            "_key": "s6h",
+            "marks": [],
+            "text": " NVIDIA's research page gives speedups for self-speculative decoding, but no tokens-per-second figure for a laptop or desktop."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b6l",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6j",
+            "marks": ["strong"],
+            "text": "Outside test results."
+          },
+          {
+            "_type": "span",
+            "_key": "s6k",
+            "marks": [],
+            "text": " All scores here are NVIDIA's own. DECHIVE did not find independent tests in English media."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      }
+    ],
+    "changes": [
+      {
+        "_type": "block",
+        "_key": "b6n",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s6m", "marks": [], "text": "Before" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6v",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6p",
+            "_type": "link",
+            "href": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l6s",
+            "_type": "link",
+            "href": "https://research.nvidia.com/labs/nemotron/dory2.0/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6o",
+            "marks": [],
+            "text": "The Dory2.0-4B GGUF repository was created on Hugging Face on December 22, 2026 "
+          },
+          { "_type": "span", "_key": "s6q", "marks": ["l6p"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "s6r",
+            "marks": [],
+            "text": ". NVIDIA's research page uses \"a standard 4B model\" as the point of comparison: at one loop, Dory2.0-4B \"costs the same to serve\" "
+          },
+          { "_type": "span", "_key": "s6t", "marks": ["l6s"], "text": "[4]" },
+          {
+            "_type": "span",
+            "_key": "s6u",
+            "marks": [],
+            "text": ". A standard model has one fixed amount of compute per token."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6x",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s6w", "marks": [], "text": "Now" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b75",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6z",
+            "_type": "link",
+            "href": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l72",
+            "_type": "link",
+            "href": "https://openmdw.ai/license/1-1/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6y",
+            "marks": [],
+            "text": "Dory2.0-4B lets one 8.24 GB file run at four levels of effort. In llama.cpp you pick 1 to 4 loops when you start the server. NVIDIA's own scores rise with each loop, with AIME25 going from 74.8 to 94.6 "
+          },
+          { "_type": "span", "_key": "s70", "marks": ["l6z"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s71",
+            "marks": [],
+            "text": ". The license is OpenMDW-1.1, which sets no revenue limit "
+          },
+          { "_type": "span", "_key": "s73", "marks": ["l72"], "text": "[5]" },
+          { "_type": "span", "_key": "s74", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b77",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s76",
+            "marks": [],
+            "text": "What it means — DECHIVE's read"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b79",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s78",
+            "marks": [],
+            "text": "Dory2.0-4B makes \"spend more compute, get better answers\" a setting rather than a different download. That is handy on a single machine, where storage and memory are tight."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7b",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7a",
+            "marks": [],
+            "text": "The local path is still early. Users must build a llama.cpp fork from source. The only GGUF is BF16, so it is larger than a typical quantized 4B file. NVIDIA's own hardware list names only NVIDIA Blackwell and Hopper GPUs, not Macs, even though the card gives Mac build steps."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7d",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7c",
+            "marks": [],
+            "text": "The jump from one loop to two is the largest in NVIDIA's table. Going from three to four adds little on several tests. Two loops, as NVIDIA suggests, looks like the sensible place to start. Outside tests will show whether NVIDIA's numbers hold."
+          }
+        ]
+      }
+    ],
+    "possibilities": [
+      {
+        "_type": "block",
+        "_key": "b7f",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7e",
+            "marks": [],
+            "text": "Use case A — Trying a looped model on an Apple Silicon Mac"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7h",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7g",
+            "marks": [],
+            "text": "Who it's for: developers with an Apple Silicon Mac who already use llama.cpp."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7l",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7i",
+            "marks": [],
+            "text": "How to start: follow the card's Metal build steps for the pinned fork. Download the 8.24 GB GGUF. Start "
+          },
+          {
+            "_type": "span",
+            "_key": "s7j",
+            "marks": ["code"],
+            "text": "llama-server"
+          },
+          {
+            "_type": "span",
+            "_key": "s7k",
+            "marks": [],
+            "text": " with two loops, as in the card's example."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7n",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7m",
+            "marks": [],
+            "text": "Watch out: the card gives no memory figure and names no Mac model. Its formal hardware list covers only NVIDIA Blackwell and Hopper GPUs, with Linux preferred."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7p",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7o",
+            "marks": [],
+            "text": "Use case B — Comparing loop counts on your own tasks"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7r",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7q",
+            "marks": [],
+            "text": "Who it's for: people who want to know if extra loops pay off for their own prompts."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7v",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7s",
+            "marks": [],
+            "text": "How to start: run the same prompts with "
+          },
+          {
+            "_type": "span",
+            "_key": "s7t",
+            "marks": ["code"],
+            "text": "dory2.num_loops"
+          },
+          {
+            "_type": "span",
+            "_key": "s7u",
+            "marks": [],
+            "text": " set to 1, 2, 3 and 4. Restart the server between runs. Compare answers, answer length and time."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7z",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7w",
+            "marks": [],
+            "text": "Watch out: at four loops, the default cache mode uses 2.5× the attention memory of one loop. Try "
+          },
+          {
+            "_type": "span",
+            "_key": "s7x",
+            "marks": ["code"],
+            "text": "last_loop"
+          },
+          {
+            "_type": "span",
+            "_key": "s7y",
+            "marks": [],
+            "text": " mode if memory runs short."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b81",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s80",
+            "marks": [],
+            "text": "Use case C — A local, OpenAI-style endpoint for an agent or chatbot"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b83",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s82",
+            "marks": [],
+            "text": "Who it's for: developers who build agents, chatbots or RAG tools and want to test a small model offline."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b89",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s84",
+            "marks": [],
+            "text": "How to start: point an OpenAI-compatible client at "
+          },
+          {
+            "_type": "span",
+            "_key": "s85",
+            "marks": ["code"],
+            "text": "http://127.0.0.1:8080/v1"
+          },
+          {
+            "_type": "span",
+            "_key": "s86",
+            "marks": [],
+            "text": " with the model name "
+          },
+          { "_type": "span", "_key": "s87", "marks": ["code"], "text": "dory" },
+          { "_type": "span", "_key": "s88", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b8b",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8a",
+            "marks": [],
+            "text": "Watch out: the server is \"local-only and unauthenticated.\" Do not expose it to a network. If you need a different loop count per request, the card says that works only in vLLM."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b8d",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8c",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b8k",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l8f",
+            "_type": "link",
+            "href": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s8e", "marks": [], "text": "NVIDIA, \"" },
+          {
+            "_type": "span",
+            "_key": "s8g",
+            "marks": ["l8f"],
+            "text": "NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF model card"
+          },
+          {
+            "_type": "span",
+            "_key": "s8h",
+            "marks": [],
+            "text": "\" (Hugging Face) — Release date 12/22/2026, 4B looped model, 14/24/14 layers, 1 to 4 loops, 256K context, OpenMDW-1.1 license, benchmark table at 1 to 4 loops (BF16 checkpoint, one run each), two-loop recommendation, llama.cpp build steps for Apple Silicon and Linux CUDA, pull requests ggml-org/llama.cpp#32766 and vllm-project/vllm#69214, "
+          },
+          {
+            "_type": "span",
+            "_key": "s8i",
+            "marks": ["code"],
+            "text": "dory2.num_loops"
+          },
+          {
+            "_type": "span",
+            "_key": "s8j",
+            "marks": [],
+            "text": " server setting, per-request loops for vLLM only, KV cache modes and the 2.5× figure, OpenAI-compatible endpoint, hardware list, intended users, languages, NVFP4 variant of about 3.5 GB."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b8p",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l8m",
+            "_type": "link",
+            "href": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8l",
+            "marks": [],
+            "text": "Hugging Face, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s8n",
+            "marks": ["l8m"],
+            "text": "API record for nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF"
+          },
+          {
+            "_type": "span",
+            "_key": "s8o",
+            "marks": [],
+            "text": "\" — Created December 22, 2026, 16:14:25 UTC; not gated; license name openmdw-1.1; GGUF metadata with 4,116,202,816 parameters, architecture \"dory2\" and context length 262,144."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b8u",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l8r",
+            "_type": "link",
+            "href": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF/tree/main",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8q",
+            "marks": [],
+            "text": "Hugging Face, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s8s",
+            "marks": ["l8r"],
+            "text": "File list for nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF"
+          },
+          {
+            "_type": "span",
+            "_key": "s8t",
+            "marks": [],
+            "text": "\" — One GGUF file, NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16.gguf, 8,243,634,912 bytes."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b8z",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l8w",
+            "_type": "link",
+            "href": "https://research.nvidia.com/labs/nemotron/dory2.0/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8v",
+            "marks": [],
+            "text": "NVIDIA Research, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s8x",
+            "marks": ["l8w"],
+            "text": "Dory2.0 4B: A Looped Language Model That Teaches Itself"
+          },
+          {
+            "_type": "span",
+            "_key": "s8y",
+            "marks": [],
+            "text": "\" (December 22, 2026) — Looping adds compute but no parameters, hybrid attention and Gated DeltaProduct design, 13-test averages by loop count, 34% and 44% fewer output tokens, lower cost per solved task on 10 of 13 tests at two loops, about 1.4-point cost of last-loop caching, BF16/NVFP4/GGUF formats, 7T + 50B training tokens."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b94",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l91",
+            "_type": "link",
+            "href": "https://openmdw.ai/license/1-1/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s90",
+            "marks": [],
+            "text": "OpenMDW, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s92",
+            "marks": ["l91"],
+            "text": "OpenMDW License Agreement, version 1.1"
+          },
+          {
+            "_type": "span",
+            "_key": "s93",
+            "marks": [],
+            "text": "\" — Grant \"without restriction\", notice rule, no limits on outputs, patent/copyright suit termination, \"AS IS\" disclaimer."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b99",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l96",
+            "_type": "link",
+            "href": "https://arxiv.org/abs/2610.12582",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s95", "marks": [], "text": "arXiv, \"" },
+          {
+            "_type": "span",
+            "_key": "s97",
+            "marks": ["l96"],
+            "text": "One Model to Loop Them All: Elastic Latent Recurrence for Language Models"
+          },
+          {
+            "_type": "span",
+            "_key": "s98",
+            "marks": [],
+            "text": "\" (submitted October 8, 2026) — Paper linked from the model card."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b9e",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l9b",
+            "_type": "link",
+            "href": "https://github.com/ggml-org/llama.cpp/pull/32766",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s9a", "marks": [], "text": "GitHub, \"" },
+          {
+            "_type": "span",
+            "_key": "s9c",
+            "marks": ["l9b"],
+            "text": "ggml-org/llama.cpp pull request #32766: Add Dory 2.0 support"
+          },
+          {
+            "_type": "span",
+            "_key": "s9d",
+            "marks": [],
+            "text": "\" — Open draft, not merged, as of December 26, 2026."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b9j",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l9g",
+            "_type": "link",
+            "href": "https://github.com/vllm-project/vllm/pull/69214",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s9f", "marks": [], "text": "GitHub, \"" },
+          {
+            "_type": "span",
+            "_key": "s9h",
+            "marks": ["l9g"],
+            "text": "vllm-project/vllm pull request #69214: [Model] Add Dory2.0 support"
+          },
+          {
+            "_type": "span",
+            "_key": "s9i",
+            "marks": [],
+            "text": "\" — Open, not merged, as of December 26, 2026."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      }
+    ],
+    "officialLink": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+    "officialLinkLabel": "NVIDIA — Dory2.0-4B GGUF model card on Hugging Face"
+  },
+  {
     "_id": "ai-update-anthropic-ai-found-85000-open-source-vulnerabilities",
     "title": "Anthropic OSS Scanner sends 85,077 reports; 25% patched",
     "summary": "Anthropic says its free OSS Scanner sent 85,077 reports to open-source projects by December 15, 2026, and maintainers patched 25% of reported issues. Anthropic also shared fix times, patch quality and an $8.7 million API cost.",
