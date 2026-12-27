@@ -1,5 +1,766 @@
 [
   {
+    "_id": "knowledge-what-is-an-agent-harness",
+    "title": "What is an agent harness — How can an AI agent improve without retraining the model?",
+    "summary": "An agent harness is the software that gives an AI model instructions, runs tools and feeds results back. A better check can catch errors the same model missed.",
+    "slug": "what-is-an-agent-harness",
+    "publishedAt": "2026-12-27T00:01:38+09:00",
+    "updatedAt": "2026-12-27T00:01:38+09:00",
+    "category": "Using AI",
+    "categorySlug": "using-ai",
+    "layer": "topics",
+    "tags": ["agents", "coding"],
+    "keywords": [
+      "what is an agent harness",
+      "AI agent vs model",
+      "how an agent loop works",
+      "improve AI agents without retraining",
+      "RSIBench",
+      "Omni-Agent"
+    ],
+    "thumbnail": {
+      "_type": "image",
+      "alt": "A brass microscope stands beside a tray of interchangeable lenses and a glass slide.",
+      "caption": "A different lens can reveal more of the same slide, much as a new tool can give the same model better evidence. · DECHIVE",
+      "asset": {
+        "_id": "8ff9c330f7b54db7fd6f657c24c9d192c6734a9c-1672x941",
+        "url": "/media/8ff9c330f7b54db7fd6f657c24c9d192c6734a9c-1672x941",
+        "metadata": {
+          "dimensions": {
+            "width": 1672,
+            "height": 941,
+            "aspectRatio": 1.7768331562167907
+          }
+        }
+      }
+    },
+    "bodyText": "An agent harness is the software around an AI model that prepares its instructions, runs tools and returns the results for the next decision. Change the harness and the same model can get evidence it would otherwise miss. Its weights, the values it learned during training, can stay fixed. [1] [2]\n\nConsider a coding agent building a chat app. How does the agent know the chat works? In an Anthropic experiment, Claude started each coding session by running the app, opening a new chat in a browser, sending a message and checking for a reply. That gave Claude a chance to spot a broken app before building another feature. [3]\n\nHow is the harness different from the model?\n\nIn OpenAI’s Codex, the model can answer the user or ask to use a tool. The harness handles the request. For example, the model can ask for a list of files. The harness runs the command and adds the list to the input for the next call. Now the model can choose a file by name. [1]\n\nThat exchange can happen many times during a single turn. Here’s how the work splits in a browser test like Anthropic’s. [1] [3]\n\nWhat can a harness change about how an agent reads a file?\n\nOpening a file is only the first step. A coding agent may be able to read the bytes in a seismic recording and still misread the signal. The researchers behind Omni-Agent built a harness for data ranging from seismic signals to radar and medical scans. Their approach requires no additional model training. [4]\n\nOmni-Agent splits the job into two parts. The first, called Sense, checks the way the file was decoded against the bytes in the file. Then it examines the contents, starting with a broad view and working down to finer details. [4]\n\nThe second part, Mind, tries independent ways to answer the question. When the answers disagree, the harness measures the disputed detail in the file again. The disagreement tells the agent where to look. The file supplies fresh evidence. [4]\n\nThe researchers scored two things separately on OmniSense-Bench. Did the agent read the data correctly? Did it answer the question correctly? Compared with an agent given tools alone, Omni-Agent gained an average of 10.1 points on perception for hard tasks and 8.8 points on overall answer accuracy across ten underlying models. Only the first figure refers specifically to hard tasks. [4]\n\nCan an agent improve its own harness?\n\nIn RSIBench, researchers let an agent review records of its own attempts and edit the open-source Pi harness. An edit had to raise the average score on training tasks, among other conditions, to survive. The agent then used the revised harness both to solve tasks and to propose the next edit. The model weights stayed fixed throughout. [2]\n\nThe key question was whether those edits helped on tasks the agent never used to select them. Of the benchmark’s 100 tasks, the researchers set aside 50 for that check. They compared each model’s final harness with its starting harness on those same held-out tasks. [2]\n\nAfter five rounds, all seven models showed an overall gain. Claude Opus 5 gained 8.33 percentage points. GPT-5.5 gained 0.55 percentage points overall, yet lost 8.33 percentage points on held-out science tasks despite improving on science training tasks. [2]\n\nEach model had just one five-round search per subject area. The results describe those runs. They leave open how the models would rank if the researchers repeated the search. [2]\n\nHow to check whether a harness change helped\n\nDECHIVE suggests adapting the same tests to your own work.\n\nKeep the model fixed. Compare the old and new harnesses on the same requests. Record which instructions, tools or steps changed. [2]\n\nSave fresh examples. Set aside some tasks before editing the harness. Check each type of task separately so an overall gain can’t hide a decline. [2]\n\nInspect the evidence. For a file question, check the agent’s reading of the file separately from its final answer. [4]\n\nCheck what the tool can see. Anthropic found that Claude’s browser tool missed native browser alerts. If a feature depends on an alert, watch that step yourself. [3]\n\nA better harness can improve an agent without retraining by changing what the model sees, what it can do and when it checks its work.\n\nSources checked\n\nOpenAI, \"Unrolling the Codex agent loop\" — how tool results reach the next model call.\n\nYuxuan Zhang et al., \"RSIBench: Can AI Agents Improve Their Own Harnesses?\" — fixed weights, revision rules and held-out results in Table 2.\n\nAnthropic, \"Effective harnesses for long-running agents\" — browser tests and their blind spots.\n\nHao Fei et al., \"Omni-Agent: Harnessing Agents for Any Modality\" — file checks, repeated measurements and the tools-only comparison. Step What the harness does What the model does Set the task Supplies instructions to test the app Chooses an action to try Use a tool Runs the requested browser action Asks the browser to send a message Check the result Returns what appeared on screen Judges whether the chat worked Continue or finish Runs another requested action or delivers the reply Requests another check or reports the result",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "b7",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2",
+            "_type": "link",
+            "href": "https://openai.com/index/unrolling-the-codex-agent-loop/",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l5",
+            "_type": "link",
+            "href": "https://arxiv.org/html/2612.41450v1",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s0",
+            "marks": ["strong"],
+            "text": "An agent harness is the software around an AI model that prepares its instructions, runs tools and returns the results for the next decision."
+          },
+          {
+            "_type": "span",
+            "_key": "s1",
+            "marks": [],
+            "text": " Change the harness and the same model can get evidence it would otherwise miss. Its weights, the values it learned during training, can stay fixed. "
+          },
+          { "_type": "span", "_key": "s3", "marks": ["l2"], "text": "[1]" },
+          { "_type": "span", "_key": "s4", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s6", "marks": ["l5"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bb",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l9",
+            "_type": "link",
+            "href": "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8",
+            "marks": [],
+            "text": "Consider a coding agent building a chat app. How does the agent know the chat works? In an Anthropic experiment, Claude started each coding session by running the app, opening a new chat in a browser, sending a message and checking for a reply. That gave Claude a chance to spot a broken app before building another feature. "
+          },
+          { "_type": "span", "_key": "sa", "marks": ["l9"], "text": "[3]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bd",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sc",
+            "marks": [],
+            "text": "How is the harness different from the model?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bh",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lf",
+            "_type": "link",
+            "href": "https://openai.com/index/unrolling-the-codex-agent-loop/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "se",
+            "marks": [],
+            "text": "In OpenAI’s Codex, the model can answer the user or ask to use a tool. The harness handles the request. For example, the model can ask for a list of files. The harness runs the command and adds the list to the input for the next call. Now the model can choose a file by name. "
+          },
+          { "_type": "span", "_key": "sg", "marks": ["lf"], "text": "[1]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bo",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lj",
+            "_type": "link",
+            "href": "https://openai.com/index/unrolling-the-codex-agent-loop/",
+            "openInNewTab": true
+          },
+          {
+            "_key": "lm",
+            "_type": "link",
+            "href": "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "si",
+            "marks": [],
+            "text": "That exchange can happen many times during a single turn. Here’s how the work splits in a browser test like Anthropic’s. "
+          },
+          { "_type": "span", "_key": "sk", "marks": ["lj"], "text": "[1]" },
+          { "_type": "span", "_key": "sl", "marks": [], "text": " " },
+          { "_type": "span", "_key": "sn", "marks": ["lm"], "text": "[3]" }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "tu",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "rp",
+            "cells": ["Step", "What the harness does", "What the model does"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rq",
+            "cells": [
+              "Set the task",
+              "Supplies instructions to test the app",
+              "Chooses an action to try"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rr",
+            "cells": [
+              "Use a tool",
+              "Runs the requested browser action",
+              "Asks the browser to send a message"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rs",
+            "cells": [
+              "Check the result",
+              "Returns what appeared on screen",
+              "Judges whether the chat worked"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rt",
+            "cells": [
+              "Continue or finish",
+              "Runs another requested action or delivers the reply",
+              "Requests another check or reports the result"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "bodyImage",
+        "_key": "iv",
+        "alt": "The model asks to send a message. The harness runs the browser tool and returns the screen to the same model, which checks for a reply.",
+        "caption": "The browser gives the same model a way to check its work. · DECHIVE",
+        "asset": {
+          "_id": "adbb427ef6414b7f1f69c5881f9a3603778ce238-1672x941",
+          "url": "/media/adbb427ef6414b7f1f69c5881f9a3603778ce238-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
+        "_type": "block",
+        "_key": "bx",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sw",
+            "marks": [],
+            "text": "What can a harness change about how an agent reads a file?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b11",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lz",
+            "_type": "link",
+            "href": "https://arxiv.org/html/2612.35524v1",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sy",
+            "marks": [],
+            "text": "Opening a file is only the first step. A coding agent may be able to read the bytes in a seismic recording and still misread the signal. The researchers behind Omni-Agent built a harness for data ranging from seismic signals to radar and medical scans. Their approach requires no additional model training. "
+          },
+          { "_type": "span", "_key": "s10", "marks": ["lz"], "text": "[4]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b15",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l13",
+            "_type": "link",
+            "href": "https://arxiv.org/html/2612.35524v1",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s12",
+            "marks": [],
+            "text": "Omni-Agent splits the job into two parts. The first, called Sense, checks the way the file was decoded against the bytes in the file. Then it examines the contents, starting with a broad view and working down to finer details. "
+          },
+          { "_type": "span", "_key": "s14", "marks": ["l13"], "text": "[4]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b19",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l17",
+            "_type": "link",
+            "href": "https://arxiv.org/html/2612.35524v1",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s16",
+            "marks": [],
+            "text": "The second part, Mind, tries independent ways to answer the question. When the answers disagree, the harness measures the disputed detail in the file again. The disagreement tells the agent where to look. The file supplies fresh evidence. "
+          },
+          { "_type": "span", "_key": "s18", "marks": ["l17"], "text": "[4]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1h",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1f",
+            "_type": "link",
+            "href": "https://arxiv.org/html/2612.35524v1",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1a",
+            "marks": [],
+            "text": "The researchers scored two things separately on OmniSense-Bench. Did the agent read the data correctly? Did it answer the question correctly? Compared with an agent given tools alone, Omni-Agent gained an average of "
+          },
+          {
+            "_type": "span",
+            "_key": "s1b",
+            "marks": ["strong"],
+            "text": "10.1 points on perception for hard tasks"
+          },
+          { "_type": "span", "_key": "s1c", "marks": [], "text": " and " },
+          {
+            "_type": "span",
+            "_key": "s1d",
+            "marks": ["strong"],
+            "text": "8.8 points on overall answer accuracy"
+          },
+          {
+            "_type": "span",
+            "_key": "s1e",
+            "marks": [],
+            "text": " across ten underlying models. Only the first figure refers specifically to hard tasks. "
+          },
+          { "_type": "span", "_key": "s1g", "marks": ["l1f"], "text": "[4]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1j",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1i",
+            "marks": [],
+            "text": "Can an agent improve its own harness?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1n",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1l",
+            "_type": "link",
+            "href": "https://arxiv.org/html/2612.41450v1",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1k",
+            "marks": [],
+            "text": "In RSIBench, researchers let an agent review records of its own attempts and edit the open-source Pi harness. An edit had to raise the average score on training tasks, among other conditions, to survive. The agent then used the revised harness both to solve tasks and to propose the next edit. The model weights stayed fixed throughout. "
+          },
+          { "_type": "span", "_key": "s1m", "marks": ["l1l"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1r",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1p",
+            "_type": "link",
+            "href": "https://arxiv.org/html/2612.41450v1",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1o",
+            "marks": [],
+            "text": "The key question was whether those edits helped on tasks the agent never used to select them. Of the benchmark’s 100 tasks, the researchers set aside 50 for that check. They compared each model’s final harness with its starting harness on those same held-out tasks. "
+          },
+          { "_type": "span", "_key": "s1q", "marks": ["l1p"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1v",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1t",
+            "_type": "link",
+            "href": "https://arxiv.org/html/2612.41450v1",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1s",
+            "marks": [],
+            "text": "After five rounds, all seven models showed an overall gain. Claude Opus 5 gained 8.33 percentage points. GPT-5.5 gained 0.55 percentage points overall, yet lost 8.33 percentage points on held-out science tasks despite improving on science training tasks. "
+          },
+          { "_type": "span", "_key": "s1u", "marks": ["l1t"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1z",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1x",
+            "_type": "link",
+            "href": "https://arxiv.org/html/2612.41450v1",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1w",
+            "marks": [],
+            "text": "Each model had just one five-round search per subject area. The results describe those runs. They leave open how the models would rank if the researchers repeated the search. "
+          },
+          { "_type": "span", "_key": "s1y", "marks": ["l1x"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b21",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s20",
+            "marks": [],
+            "text": "How to check whether a harness change helped"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b23",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s22",
+            "marks": [],
+            "text": "DECHIVE suggests adapting the same tests to your own work."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b28",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l26",
+            "_type": "link",
+            "href": "https://arxiv.org/html/2612.41450v1",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s24",
+            "marks": ["strong"],
+            "text": "Keep the model fixed."
+          },
+          {
+            "_type": "span",
+            "_key": "s25",
+            "marks": [],
+            "text": " Compare the old and new harnesses on the same requests. Record which instructions, tools or steps changed. "
+          },
+          { "_type": "span", "_key": "s27", "marks": ["l26"], "text": "[2]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2d",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2b",
+            "_type": "link",
+            "href": "https://arxiv.org/html/2612.41450v1",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s29",
+            "marks": ["strong"],
+            "text": "Save fresh examples."
+          },
+          {
+            "_type": "span",
+            "_key": "s2a",
+            "marks": [],
+            "text": " Set aside some tasks before editing the harness. Check each type of task separately so an overall gain can’t hide a decline. "
+          },
+          { "_type": "span", "_key": "s2c", "marks": ["l2b"], "text": "[2]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2i",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2g",
+            "_type": "link",
+            "href": "https://arxiv.org/html/2612.35524v1",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2e",
+            "marks": ["strong"],
+            "text": "Inspect the evidence."
+          },
+          {
+            "_type": "span",
+            "_key": "s2f",
+            "marks": [],
+            "text": " For a file question, check the agent’s reading of the file separately from its final answer. "
+          },
+          { "_type": "span", "_key": "s2h", "marks": ["l2g"], "text": "[4]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2n",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2l",
+            "_type": "link",
+            "href": "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2j",
+            "marks": ["strong"],
+            "text": "Check what the tool can see."
+          },
+          {
+            "_type": "span",
+            "_key": "s2k",
+            "marks": [],
+            "text": " Anthropic found that Claude’s browser tool missed native browser alerts. If a feature depends on an alert, watch that step yourself. "
+          },
+          { "_type": "span", "_key": "s2m", "marks": ["l2l"], "text": "[3]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2p",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2o",
+            "marks": ["strong"],
+            "text": "A better harness can improve an agent without retraining by changing what the model sees, what it can do and when it checks its work."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2r",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2q",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2w",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2t",
+            "_type": "link",
+            "href": "https://openai.com/index/unrolling-the-codex-agent-loop/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s2s", "marks": [], "text": "OpenAI, \"" },
+          {
+            "_type": "span",
+            "_key": "s2u",
+            "marks": ["l2t"],
+            "text": "Unrolling the Codex agent loop"
+          },
+          {
+            "_type": "span",
+            "_key": "s2v",
+            "marks": [],
+            "text": "\" — how tool results reach the next model call."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b31",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2y",
+            "_type": "link",
+            "href": "https://arxiv.org/html/2612.41450v1",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2x",
+            "marks": [],
+            "text": "Yuxuan Zhang et al., \""
+          },
+          {
+            "_type": "span",
+            "_key": "s2z",
+            "marks": ["l2y"],
+            "text": "RSIBench: Can AI Agents Improve Their Own Harnesses?"
+          },
+          {
+            "_type": "span",
+            "_key": "s30",
+            "marks": [],
+            "text": "\" — fixed weights, revision rules and held-out results in Table 2."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b36",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l33",
+            "_type": "link",
+            "href": "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s32",
+            "marks": [],
+            "text": "Anthropic, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s34",
+            "marks": ["l33"],
+            "text": "Effective harnesses for long-running agents"
+          },
+          {
+            "_type": "span",
+            "_key": "s35",
+            "marks": [],
+            "text": "\" — browser tests and their blind spots."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3b",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l38",
+            "_type": "link",
+            "href": "https://arxiv.org/html/2612.35524v1",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s37",
+            "marks": [],
+            "text": "Hao Fei et al., \""
+          },
+          {
+            "_type": "span",
+            "_key": "s39",
+            "marks": ["l38"],
+            "text": "Omni-Agent: Harnessing Agents for Any Modality"
+          },
+          {
+            "_type": "span",
+            "_key": "s3a",
+            "marks": [],
+            "text": "\" — file checks, repeated measurements and the tools-only comparison."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      }
+    ]
+  },
+  {
     "_id": "knowledge-how-does-ai-image-search-work",
     "title": "How does AI image search work — finding pictures by text or by another picture?",
     "summary": "AI image search can rank pictures by comparing their embeddings with one made from your words or photo. A close match can still be the wrong flower species.",
