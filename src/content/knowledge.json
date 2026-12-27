@@ -1,5 +1,897 @@
 [
   {
+    "_id": "knowledge-what-is-an-ai-gateway",
+    "title": "What is an AI gateway — Why use one instead of calling providers directly?",
+    "summary": "An AI gateway routes an app’s model requests to providers through a shared API. One gateway key can reach several providers and log each request's cost.",
+    "slug": "what-is-an-ai-gateway",
+    "publishedAt": "2026-12-27T00:06:19+09:00",
+    "updatedAt": "2026-12-27T00:06:19+09:00",
+    "category": "Using AI",
+    "categorySlug": "using-ai",
+    "layer": "topics",
+    "tags": ["coding", "connectors"],
+    "keywords": [
+      "what is an AI gateway",
+      "AI gateway vs direct API calls",
+      "one API key for multiple AI models",
+      "AI provider fallback",
+      "AI gateway spend tracking",
+      "AI request tracing"
+    ],
+    "thumbnail": {
+      "_type": "image",
+      "alt": "A brass lever switch splits one model railway track into two curved tracks as a navy toy locomotive approaches under a brass desk lamp.",
+      "caption": "A railway switch shows how a gateway can send a request down another route. · DECHIVE",
+      "asset": {
+        "_id": "c63507ff2dc55edc69318092e7b19356fc7e425f-1672x941",
+        "url": "/media/c63507ff2dc55edc69318092e7b19356fc7e425f-1672x941",
+        "metadata": {
+          "dimensions": {
+            "width": 1672,
+            "height": 941,
+            "aspectRatio": 1.7768331562167907
+          }
+        }
+      }
+    },
+    "bodyText": "An AI gateway is a service that takes model requests from an app and routes them to AI providers through a common API. An app can use one gateway key to reach models from several providers. The gateway can also handle failures and show what each request cost.[2]\n\nOn December 25, 2026, Vercel added Moonshot AI’s Kimi K3.2 Flash to Vercel AI Gateway. An app already using the gateway can request the model by name, moonshotai/kimi-k3.2-flash.[1] The name tells the gateway which model to run. The gateway key authenticates the request.[2] As of December 27, 2026, Vercel’s model page for Kimi K3.2 Flash lists one provider, Moonshot AI.[6] With one provider listed, a provider fallback (explained below) has no second provider to try for this model.\n\nHow does a gateway differ from a direct API call?\n\nImagine a writing app that asks a model to shorten a paragraph. With a direct call to OpenAI, the app sends the paragraph to OpenAI’s API. In a typical setup, the app’s server supplies an OpenAI API key. OpenAI also returns a request ID that the developer can use to investigate a problem.[5]\n\nWith Vercel AI Gateway, the app sends the paragraph and a model name to Vercel’s API. The server can use a gateway key even if the app runs elsewhere. Creating that key and managing billing require a Vercel account.[2]\n\nWhat happens when a provider is unavailable?\n\nA model is the software that generates the answer. A provider runs that software for the app. Several providers can serve the same model. That distinction explains why a request can succeed even when the first provider is down.[3]\n\nVercel’s default routing takes recent provider health into account. If a provider is unavailable, the gateway can try another provider serving the same model. Developers call that a provider fallback. The writing app can still get its shorter paragraph without asking for a different model.[3]\n\nA model fallback changes the choice of model. A developer can name a backup model for the gateway to try if the primary model fails or is unavailable.[3] For the writing app, test the backup on the same paragraph. Does the shorter version still preserve names, dates and quotes?\n\nWhat can spending reports and request traces tell you?\n\nSpend tracking answers a question about many calls. Suppose the writing app’s costs climb. Start with the spending chart for the period in question. Compare the change with the number of requests and the counts of input and output tokens, the units of text the model reads and writes.[4]\n\nIf request volume stayed flat, check whether people submitted longer passages or received longer replies. Vercel’s dashboard lets you narrow the search by project or API key. You can also check spending by model.[4][2]\n\nA request trace helps explain one call. Suppose a writer got a reply but waited longer than usual. Search the gateway logs by request ID. Check which providers the gateway tried, which one served the request, how long the call took and what it cost.[4][2]\n\nA successful reply alone cannot tell you whether the first provider answered. The list of attempts can. If the log shows a fallback, compare the timing with similar calls before blaming the delay on the switch.\n\nWhen is a direct call enough?\n\nIf the writing app uses one provider and its request IDs already help you solve problems, a direct integration may be enough. A gateway becomes more useful when several parts of the app need the same backup rules or when you want to compare costs across models.\n\nA gateway also adds a service that receives the paragraph. If only certain providers may process the text, check the routing rules carefully. Vercel’s order setting gives listed providers priority but still allows others. The only setting restricts the choice to the list. If none can serve the request, the call fails.[3]\n\nHow to check whether a gateway fits your app\n\nPick a sample task. Send the same paragraph to the same model directly and through the gateway. Compare the replies and elapsed time. DECHIVE did not send test requests, so this article does not report speed, cost or backup-model results.\n\nCheck the route. Open the gateway log. Verify the provider that answered and look for earlier attempts.[2]\n\nDecide what may change. If the model must stay the same, check which providers can run it. If a backup model is acceptable, test its output separately.[3]\n\nCheck the budget. A spending chart shows what calls cost. To stop new calls at a limit, set an enforced budget. Vercel rejects requests covered by that budget once spending reaches the limit. The request that takes spending over the limit can still complete.[2]\n\nUse an AI gateway when you want one place to decide where calls can go, see what they cost and find out which provider answered.\n\nSources checked\n\nVercel, \"Kimi K3.2 Flash now available on AI Gateway\" — The announcement and model ID.\n\nVercel, \"AI Gateway\" — Gateway keys, request logs, costs and budgets.\n\nVercel, \"AI Gateway Provider Routing and Fallbacks\" — Default failover, backup models and provider limits.\n\nVercel, \"AI Gateway Observability Dashboard\" — How to investigate spending and find a request.\n\nOpenAI, \"API Overview\" — Direct authentication and request IDs.\n\nVercel, \"Kimi K3.2 Flash model page\" — The providers listed for the model.\n\nAll sources were checked on December 27, 2026. Question Direct call Through Vercel AI Gateway Where does the app send the request? To the chosen provider’s API.[[5]](https://developers.openai.com/api/reference/overview) To the gateway’s API.[[2]](https://vercel.com/docs/ai-gateway) Who handles a switch to another provider? The app or a tool the developer adds. The gateway can try another eligible provider.[[3]](https://vercel.com/docs/ai-gateway/models-and-providers/provider-options) Where can I investigate a call? Start with the provider’s request ID.[[5]](https://developers.openai.com/api/reference/overview) Look up the gateway request to see which providers it tried.[[4]](https://vercel.com/docs/ai-gateway/observability-and-spend/observability) How do I compare spending across providers? Bring the providers’ usage records together. Review costs for calls sent through the gateway.[[4]](https://vercel.com/docs/ai-gateway/observability-and-spend/observability)",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "b4",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2",
+            "_type": "link",
+            "href": "https://vercel.com/docs/ai-gateway",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s0",
+            "marks": ["strong"],
+            "text": "An AI gateway is a service that takes model requests from an app and routes them to AI providers through a common API."
+          },
+          {
+            "_type": "span",
+            "_key": "s1",
+            "marks": [],
+            "text": " An app can use one gateway key to reach models from several providers. The gateway can also handle failures and show what each request cost."
+          },
+          { "_type": "span", "_key": "s3", "marks": ["l2"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bh",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l8",
+            "_type": "link",
+            "href": "https://vercel.com/changelog/kimi-k3-2-flash-now-available-on-ai-gateway",
+            "openInNewTab": true
+          },
+          {
+            "_key": "lb",
+            "_type": "link",
+            "href": "https://vercel.com/docs/ai-gateway",
+            "openInNewTab": true
+          },
+          {
+            "_key": "le",
+            "_type": "link",
+            "href": "https://vercel.com/ai-gateway/models/moonshotai/kimi-k3.2-flash",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5",
+            "marks": [],
+            "text": "On December 25, 2026, Vercel added Moonshot AI’s Kimi K3.2 Flash to Vercel AI Gateway. An app already using the gateway can request the model by name, "
+          },
+          {
+            "_type": "span",
+            "_key": "s6",
+            "marks": ["code"],
+            "text": "moonshotai/kimi-k3.2-flash"
+          },
+          { "_type": "span", "_key": "s7", "marks": [], "text": "." },
+          { "_type": "span", "_key": "s9", "marks": ["l8"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "sa",
+            "marks": [],
+            "text": " The name tells the gateway which model to run. The gateway key authenticates the request."
+          },
+          { "_type": "span", "_key": "sc", "marks": ["lb"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "sd",
+            "marks": [],
+            "text": " As of December 27, 2026, Vercel’s model page for Kimi K3.2 Flash lists one provider, Moonshot AI."
+          },
+          { "_type": "span", "_key": "sf", "marks": ["le"], "text": "[6]" },
+          {
+            "_type": "span",
+            "_key": "sg",
+            "marks": [],
+            "text": " With one provider listed, a provider fallback (explained below) has no second provider to try for this model."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bj",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "si",
+            "marks": [],
+            "text": "How does a gateway differ from a direct API call?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bn",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "ll",
+            "_type": "link",
+            "href": "https://developers.openai.com/api/reference/overview",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sk",
+            "marks": [],
+            "text": "Imagine a writing app that asks a model to shorten a paragraph. With a direct call to OpenAI, the app sends the paragraph to OpenAI’s API. In a typical setup, the app’s server supplies an OpenAI API key. OpenAI also returns a request ID that the developer can use to investigate a problem."
+          },
+          { "_type": "span", "_key": "sm", "marks": ["ll"], "text": "[5]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "br",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lp",
+            "_type": "link",
+            "href": "https://vercel.com/docs/ai-gateway",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "so",
+            "marks": [],
+            "text": "With Vercel AI Gateway, the app sends the paragraph and a model name to Vercel’s API. The server can use a gateway key even if the app runs elsewhere. Creating that key and managing billing require a Vercel account."
+          },
+          { "_type": "span", "_key": "sq", "marks": ["lp"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "tx",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "rs",
+            "cells": ["Question", "Direct call", "Through Vercel AI Gateway"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rt",
+            "cells": [
+              "Where does the app send the request?",
+              "To the chosen provider’s API.[[5]](https://developers.openai.com/api/reference/overview)",
+              "To the gateway’s API.[[2]](https://vercel.com/docs/ai-gateway)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "ru",
+            "cells": [
+              "Who handles a switch to another provider?",
+              "The app or a tool the developer adds.",
+              "The gateway can try another eligible provider.[[3]](https://vercel.com/docs/ai-gateway/models-and-providers/provider-options)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rv",
+            "cells": [
+              "Where can I investigate a call?",
+              "Start with the provider’s request ID.[[5]](https://developers.openai.com/api/reference/overview)",
+              "Look up the gateway request to see which providers it tried.[[4]](https://vercel.com/docs/ai-gateway/observability-and-spend/observability)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rw",
+            "cells": [
+              "How do I compare spending across providers?",
+              "Bring the providers’ usage records together.",
+              "Review costs for calls sent through the gateway.[[4]](https://vercel.com/docs/ai-gateway/observability-and-spend/observability)"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "bodyImage",
+        "_key": "iy",
+        "alt": "Diagram titled \"Same model, different provider.\" An arrow goes from the App box to the Gateway box. From the gateway, one arrow goes to \"First provider,\" marked unavailable, and a second arrow goes to \"Next provider,\" which runs the model. The gateway can try another provider that runs the same model.",
+        "caption": "A provider fallback can change who runs the model while keeping the model the same. · DECHIVE",
+        "asset": {
+          "_id": "991d975e0207675af435af4705363a3f9ecbe21c-1672x941",
+          "url": "/media/991d975e0207675af435af4705363a3f9ecbe21c-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
+        "_type": "block",
+        "_key": "b10",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sz",
+            "marks": [],
+            "text": "What happens when a provider is unavailable?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b14",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l12",
+            "_type": "link",
+            "href": "https://vercel.com/docs/ai-gateway/models-and-providers/provider-options",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s11",
+            "marks": [],
+            "text": "A model is the software that generates the answer. A provider runs that software for the app. Several providers can serve the same model. That distinction explains why a request can succeed even when the first provider is down."
+          },
+          { "_type": "span", "_key": "s13", "marks": ["l12"], "text": "[3]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1a",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l18",
+            "_type": "link",
+            "href": "https://vercel.com/docs/ai-gateway/models-and-providers/provider-options",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s15",
+            "marks": [],
+            "text": "Vercel’s default routing takes recent provider health into account. If a provider is unavailable, the gateway can try another provider serving the same model. Developers call that a "
+          },
+          {
+            "_type": "span",
+            "_key": "s16",
+            "marks": ["strong"],
+            "text": "provider fallback"
+          },
+          {
+            "_type": "span",
+            "_key": "s17",
+            "marks": [],
+            "text": ". The writing app can still get its shorter paragraph without asking for a different model."
+          },
+          { "_type": "span", "_key": "s19", "marks": ["l18"], "text": "[3]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1h",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1e",
+            "_type": "link",
+            "href": "https://vercel.com/docs/ai-gateway/models-and-providers/provider-options",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s1b", "marks": [], "text": "A " },
+          {
+            "_type": "span",
+            "_key": "s1c",
+            "marks": ["strong"],
+            "text": "model fallback"
+          },
+          {
+            "_type": "span",
+            "_key": "s1d",
+            "marks": [],
+            "text": " changes the choice of model. A developer can name a backup model for the gateway to try if the primary model fails or is unavailable."
+          },
+          { "_type": "span", "_key": "s1f", "marks": ["l1e"], "text": "[3]" },
+          {
+            "_type": "span",
+            "_key": "s1g",
+            "marks": [],
+            "text": " For the writing app, test the backup on the same paragraph. Does the shorter version still preserve names, dates and quotes?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1j",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1i",
+            "marks": [],
+            "text": "What can spending reports and request traces tell you?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1o",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1m",
+            "_type": "link",
+            "href": "https://vercel.com/docs/ai-gateway/observability-and-spend/observability",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1k",
+            "marks": ["strong"],
+            "text": "Spend tracking"
+          },
+          {
+            "_type": "span",
+            "_key": "s1l",
+            "marks": [],
+            "text": " answers a question about many calls. Suppose the writing app’s costs climb. Start with the spending chart for the period in question. Compare the change with the number of requests and the counts of input and output tokens, the units of text the model reads and writes."
+          },
+          { "_type": "span", "_key": "s1n", "marks": ["l1m"], "text": "[4]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1u",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1q",
+            "_type": "link",
+            "href": "https://vercel.com/docs/ai-gateway/observability-and-spend/observability",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l1s",
+            "_type": "link",
+            "href": "https://vercel.com/docs/ai-gateway",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1p",
+            "marks": [],
+            "text": "If request volume stayed flat, check whether people submitted longer passages or received longer replies. Vercel’s dashboard lets you narrow the search by project or API key. You can also check spending by model."
+          },
+          { "_type": "span", "_key": "s1r", "marks": ["l1q"], "text": "[4]" },
+          { "_type": "span", "_key": "s1t", "marks": ["l1s"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b21",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1x",
+            "_type": "link",
+            "href": "https://vercel.com/docs/ai-gateway/observability-and-spend/observability",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l1z",
+            "_type": "link",
+            "href": "https://vercel.com/docs/ai-gateway",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1v",
+            "marks": ["strong"],
+            "text": "A request trace"
+          },
+          {
+            "_type": "span",
+            "_key": "s1w",
+            "marks": [],
+            "text": " helps explain one call. Suppose a writer got a reply but waited longer than usual. Search the gateway logs by request ID. Check which providers the gateway tried, which one served the request, how long the call took and what it cost."
+          },
+          { "_type": "span", "_key": "s1y", "marks": ["l1x"], "text": "[4]" },
+          { "_type": "span", "_key": "s20", "marks": ["l1z"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b23",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s22",
+            "marks": [],
+            "text": "A successful reply alone cannot tell you whether the first provider answered. The list of attempts can. If the log shows a fallback, compare the timing with similar calls before blaming the delay on the switch."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b25",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s24",
+            "marks": [],
+            "text": "When is a direct call enough?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b27",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s26",
+            "marks": [],
+            "text": "If the writing app uses one provider and its request IDs already help you solve problems, a direct integration may be enough. A gateway becomes more useful when several parts of the app need the same backup rules or when you want to compare costs across models."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2f",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2d",
+            "_type": "link",
+            "href": "https://vercel.com/docs/ai-gateway/models-and-providers/provider-options",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s28",
+            "marks": [],
+            "text": "A gateway also adds a service that receives the paragraph. If only certain providers may process the text, check the routing rules carefully. Vercel’s "
+          },
+          {
+            "_type": "span",
+            "_key": "s29",
+            "marks": ["code"],
+            "text": "order"
+          },
+          {
+            "_type": "span",
+            "_key": "s2a",
+            "marks": [],
+            "text": " setting gives listed providers priority but still allows others. The "
+          },
+          { "_type": "span", "_key": "s2b", "marks": ["code"], "text": "only" },
+          {
+            "_type": "span",
+            "_key": "s2c",
+            "marks": [],
+            "text": " setting restricts the choice to the list. If none can serve the request, the call fails."
+          },
+          { "_type": "span", "_key": "s2e", "marks": ["l2d"], "text": "[3]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2h",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2g",
+            "marks": [],
+            "text": "How to check whether a gateway fits your app"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2k",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2i",
+            "marks": ["strong"],
+            "text": "Pick a sample task."
+          },
+          {
+            "_type": "span",
+            "_key": "s2j",
+            "marks": [],
+            "text": " Send the same paragraph to the same model directly and through the gateway. Compare the replies and elapsed time. DECHIVE did not send test requests, so this article does not report speed, cost or backup-model results."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2p",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2n",
+            "_type": "link",
+            "href": "https://vercel.com/docs/ai-gateway",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2l",
+            "marks": ["strong"],
+            "text": "Check the route."
+          },
+          {
+            "_type": "span",
+            "_key": "s2m",
+            "marks": [],
+            "text": " Open the gateway log. Verify the provider that answered and look for earlier attempts."
+          },
+          { "_type": "span", "_key": "s2o", "marks": ["l2n"], "text": "[2]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2u",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2s",
+            "_type": "link",
+            "href": "https://vercel.com/docs/ai-gateway/models-and-providers/provider-options",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2q",
+            "marks": ["strong"],
+            "text": "Decide what may change."
+          },
+          {
+            "_type": "span",
+            "_key": "s2r",
+            "marks": [],
+            "text": " If the model must stay the same, check which providers can run it. If a backup model is acceptable, test its output separately."
+          },
+          { "_type": "span", "_key": "s2t", "marks": ["l2s"], "text": "[3]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2z",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2x",
+            "_type": "link",
+            "href": "https://vercel.com/docs/ai-gateway",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2v",
+            "marks": ["strong"],
+            "text": "Check the budget."
+          },
+          {
+            "_type": "span",
+            "_key": "s2w",
+            "marks": [],
+            "text": " A spending chart shows what calls cost. To stop new calls at a limit, set an enforced budget. Vercel rejects requests covered by that budget once spending reaches the limit. The request that takes spending over the limit can still complete."
+          },
+          { "_type": "span", "_key": "s2y", "marks": ["l2x"], "text": "[2]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b31",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s30",
+            "marks": ["strong"],
+            "text": "Use an AI gateway when you want one place to decide where calls can go, see what they cost and find out which provider answered."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b33",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s32",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b38",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l35",
+            "_type": "link",
+            "href": "https://vercel.com/changelog/kimi-k3-2-flash-now-available-on-ai-gateway",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s34", "marks": [], "text": "Vercel, \"" },
+          {
+            "_type": "span",
+            "_key": "s36",
+            "marks": ["l35"],
+            "text": "Kimi K3.2 Flash now available on AI Gateway"
+          },
+          {
+            "_type": "span",
+            "_key": "s37",
+            "marks": [],
+            "text": "\" — The announcement and model ID."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3d",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3a",
+            "_type": "link",
+            "href": "https://vercel.com/docs/ai-gateway",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s39", "marks": [], "text": "Vercel, \"" },
+          {
+            "_type": "span",
+            "_key": "s3b",
+            "marks": ["l3a"],
+            "text": "AI Gateway"
+          },
+          {
+            "_type": "span",
+            "_key": "s3c",
+            "marks": [],
+            "text": "\" — Gateway keys, request logs, costs and budgets."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3i",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3f",
+            "_type": "link",
+            "href": "https://vercel.com/docs/ai-gateway/models-and-providers/provider-options",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s3e", "marks": [], "text": "Vercel, \"" },
+          {
+            "_type": "span",
+            "_key": "s3g",
+            "marks": ["l3f"],
+            "text": "AI Gateway Provider Routing and Fallbacks"
+          },
+          {
+            "_type": "span",
+            "_key": "s3h",
+            "marks": [],
+            "text": "\" — Default failover, backup models and provider limits."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3n",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3k",
+            "_type": "link",
+            "href": "https://vercel.com/docs/ai-gateway/observability-and-spend/observability",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s3j", "marks": [], "text": "Vercel, \"" },
+          {
+            "_type": "span",
+            "_key": "s3l",
+            "marks": ["l3k"],
+            "text": "AI Gateway Observability Dashboard"
+          },
+          {
+            "_type": "span",
+            "_key": "s3m",
+            "marks": [],
+            "text": "\" — How to investigate spending and find a request."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3s",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3p",
+            "_type": "link",
+            "href": "https://developers.openai.com/api/reference/overview",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s3o", "marks": [], "text": "OpenAI, \"" },
+          {
+            "_type": "span",
+            "_key": "s3q",
+            "marks": ["l3p"],
+            "text": "API Overview"
+          },
+          {
+            "_type": "span",
+            "_key": "s3r",
+            "marks": [],
+            "text": "\" — Direct authentication and request IDs."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3x",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3u",
+            "_type": "link",
+            "href": "https://vercel.com/ai-gateway/models/moonshotai/kimi-k3.2-flash",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s3t", "marks": [], "text": "Vercel, \"" },
+          {
+            "_type": "span",
+            "_key": "s3v",
+            "marks": ["l3u"],
+            "text": "Kimi K3.2 Flash model page"
+          },
+          {
+            "_type": "span",
+            "_key": "s3w",
+            "marks": [],
+            "text": "\" — The providers listed for the model."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3z",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3y",
+            "marks": [],
+            "text": "All sources were checked on December 27, 2026."
+          }
+        ]
+      }
+    ]
+  },
+  {
     "_id": "knowledge-what-is-an-agent-harness",
     "title": "What is an agent harness — How can an AI agent improve without retraining the model?",
     "summary": "An agent harness is the software that gives an AI model instructions, runs tools and feeds results back. A better check can catch errors the same model missed.",
