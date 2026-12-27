@@ -1,5 +1,796 @@
 [
   {
+    "_id": "knowledge-what-is-text-to-speech-on-device",
+    "title": "How does text-to-speech work — and how can a small model clone a voice on your own device?",
+    "summary": "Text-to-speech turns written words into audio and can use a short recording to guide how the voice sounds. NeuTTS Mini 1 can do both on your device.",
+    "slug": "what-is-text-to-speech-on-device",
+    "publishedAt": "2026-12-27T00:07:32+09:00",
+    "updatedAt": "2026-12-27T00:07:32+09:00",
+    "category": "How AI Works",
+    "categorySlug": "how-ai-works",
+    "layer": "topics",
+    "tags": ["voice", "generation"],
+    "keywords": [
+      "how does text to speech work",
+      "on-device voice cloning",
+      "streaming TTS",
+      "NeuTTS Mini 1",
+      "offline text to speech",
+      "cloud vs local TTS"
+    ],
+    "thumbnail": {
+      "_type": "image",
+      "alt": "A strip of blank paper curls into a miniature brass gramophone beside a pocket recorder.",
+      "caption": "The paper supplies the words and the recording guides the voice that reads them. · DECHIVE",
+      "asset": {
+        "_id": "a40775a865756bfec732ab6638e855410e5dbc57-1672x941",
+        "url": "/media/a40775a865756bfec732ab6638e855410e5dbc57-1672x941",
+        "metadata": {
+          "dimensions": {
+            "width": 1672,
+            "height": 941,
+            "aspectRatio": 1.7768331562167907
+          }
+        }
+      }
+    },
+    "bodyText": "Text-to-speech (TTS) turns written words into spoken audio, and a small model can use a recording on your device to guide how it says new words. The speaker can read one passage for the recording and have the model read a different passage aloud. [1]\n\nNeuphonic’s NeuTTS Mini 1 takes a recording and a transcript of every word the speaker said in it. You then give it fresh text to read. The model can start sending audio to your app while it’s still working on the end of the sentence. All of that can happen on a phone or laptop. [1]\n\nWhy does a voice clone need two pieces of text?\n\nImagine recording yourself reading a shopping list. Now you want to hear a calendar reminder in your voice. Where do you put the shopping list? In NeuTTS Mini 1, it goes with the recording. The reminder goes in the request to speak. [1]\n\nIf you skipped an item while recording, leave it out of the transcript too. If you only want to hear the reminder, you can skip recording altogether. NeuTTS Mini 1 offers 22 built-in voices. [1]\n\nHow do written words become sound?\n\nFirst, consider a price like $5. A reader has to turn the symbol and digit into words. NeuTTS Mini 1 expands prices, dates, times and numbers according to the language. Its British English setting changes how it reads numbers, dates and times while leaving the voice’s accent alone. [1]\n\nHow does the voice enter the process? A research system from Ye Jia and colleagues illustrates one way. A component called a speaker encoder listens to a few seconds of speech and produces a list of numbers called a speaker embedding. Those numbers describe features of the speaker’s voice. [2]\n\nThe next component uses both the text and those numbers to predict a sound pattern over time. Researchers call that pattern a mel spectrogram. A final component called a vocoder turns the pattern into a waveform that you can play. [2]\n\nThe researchers could generate speech for speakers the system had never heard during training. That helps explain why a short clip can be useful. The system has already learned to produce speech. The clip guides the choice of voice. [2]\n\nHow small is the model running on your device?\n\nNeuphonic lists about 37M parameters for the speech model and about 10.7M for the audio decoder in its model details table; its performance notes round the decoder to 10M. The first figure covers only part of the system. Neuphonic says the model runs on a CPU without a GPU and can also use the Neural Engine on Apple devices. [1]\n\nCloning adds a setup step. The first time you add a recording, the software downloads a 50 MB voice encoder. You can save the resulting voice as an .mtv file. Next time, you can load that file with the transcript and skip the encoder. Neuphonic’s model card doesn’t specify whether the decoder uses the same intermediate sound pattern as Jia’s system. [1]\n\nDoes streaming mean the voice comes from the cloud?\n\nStreaming tells you when audio becomes available. NeuTTS Mini 1 can take a complete sentence and return audio in pieces. An app can play the first piece before the last one exists. The model can also return word timings so the app can highlight each word as you hear it. [1]\n\nGoogle Cloud Text-to-Speech supports another arrangement called bidirectional streaming. An app can keep sending text while it receives audio. That matters when a voice assistant has the beginning of an answer ready and is still composing the rest. [3]\n\nTo tell where cloning happens, follow the recording. With Google Cloud’s Chirp 3 Instant Custom Voice, the app sends reference audio and a separate consent recording to Google. The app keeps a string representing the voice, called a voice cloning key, and supplies it with each synthesis request. A voice key stored on your phone can therefore go with speech generated in the cloud. Google's page says you can no longer request access to Chirp 3 Instant Custom Voice. [4]\n\nHow to check an on-device voice before you use it\n\nCheck the recording. Get the speaker’s permission. Neuphonic recommends 5 to 8 seconds of clean, continuous speech with few pauses, and the model card allows up to 20 seconds. Match the recording language to the text for best results. The model supports nine languages, including Korean. [1]\n\nFinish setup before going offline. Downloading the weights requires signing in to Hugging Face and agreeing to share your Hugging Face information. The model uses the NeuTTS Open License 1.1. Try loading the saved voice and reading a fresh sentence with the network off. [1]\n\nCheck network settings separately. An offline test tells you what works without a connection. It can’t tell you what the app sends when connected. Neuphonic documents a setting to disable anonymous usage counts, NEUTTS_TELEMETRY=0. [1]\n\nThe recording guides the voice, the new text supplies the words, and the place where the model runs determines whether a cloud service needs to generate the speech.\n\nSources checked\n\nNeuphonic, \"NeuTTS Mini 1\" — model sizes, hardware, downloads, recording guidance and streaming output.\n\nYe Jia et al., \"Transfer Learning from Speaker Verification to Multispeaker Text-To-Speech Synthesis\" — how a speaker embedding guides speech synthesis for a new speaker.\n\nGoogle Cloud, \"Synthesize speech with bidirectional streaming\" — sending text and receiving audio at the same time.\n\nGoogle Cloud, \"Chirp 3: Instant Custom Voice\" — consent audio, reference audio and client-side storage of the voice cloning key. Input In this example What it tells NeuTTS Mini 1 --- --- --- Reference audio You reading the list What your voice sounds like Transcript The list exactly as you read it Which words the recording contains New text The reminder What to say now",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "b4",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2",
+            "_type": "link",
+            "href": "https://huggingface.co/neuphonic/neutts-mini-1",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s0",
+            "marks": ["strong"],
+            "text": "Text-to-speech (TTS) turns written words into spoken audio, and a small model can use a recording on your device to guide how it says new words."
+          },
+          {
+            "_type": "span",
+            "_key": "s1",
+            "marks": [],
+            "text": " The speaker can read one passage for the recording and have the model read a different passage aloud. "
+          },
+          { "_type": "span", "_key": "s3", "marks": ["l2"], "text": "[1]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b8",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6",
+            "_type": "link",
+            "href": "https://huggingface.co/neuphonic/neutts-mini-1",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5",
+            "marks": [],
+            "text": "Neuphonic’s NeuTTS Mini 1 takes a recording and a transcript of every word the speaker said in it. You then give it fresh text to read. The model can start sending audio to your app while it’s still working on the end of the sentence. All of that can happen on a phone or laptop. "
+          },
+          { "_type": "span", "_key": "s7", "marks": ["l6"], "text": "[1]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "ba",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s9",
+            "marks": [],
+            "text": "Why does a voice clone need two pieces of text?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "be",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lc",
+            "_type": "link",
+            "href": "https://huggingface.co/neuphonic/neutts-mini-1",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sb",
+            "marks": [],
+            "text": "Imagine recording yourself reading a shopping list. Now you want to hear a calendar reminder in your voice. Where do you put the shopping list? In NeuTTS Mini 1, it goes with the recording. The reminder goes in the request to speak. "
+          },
+          { "_type": "span", "_key": "sd", "marks": ["lc"], "text": "[1]" }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "tk",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "rf",
+            "cells": ["Input", "In this example", "What it tells NeuTTS Mini 1"]
+          },
+          { "_type": "tableRow", "_key": "rg", "cells": ["---", "---", "---"] },
+          {
+            "_type": "tableRow",
+            "_key": "rh",
+            "cells": [
+              "Reference audio",
+              "You reading the list",
+              "What your voice sounds like"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "ri",
+            "cells": [
+              "Transcript",
+              "The list exactly as you read it",
+              "Which words the recording contains"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rj",
+            "cells": ["New text", "The reminder", "What to say now"]
+          }
+        ]
+      },
+      {
+        "_type": "bodyImage",
+        "_key": "il",
+        "alt": "Two-row diagram titled \"Which text does NeuTTS Mini 1 read?\" Top row: a recording plus a transcript of what you said on it becomes a saved voice you can use again later. Bottom row: new text, such as a calendar reminder, plus the saved voice becomes a spoken reminder in the selected voice.",
+        "caption": "The transcript follows the recording, while the new text determines what you hear. · DECHIVE",
+        "asset": {
+          "_id": "bd0d0e4ce7da5b442b49abe0fe6d1117a6875217-1672x941",
+          "url": "/media/bd0d0e4ce7da5b442b49abe0fe6d1117a6875217-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
+        "_type": "block",
+        "_key": "bp",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "ln",
+            "_type": "link",
+            "href": "https://huggingface.co/neuphonic/neutts-mini-1",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sm",
+            "marks": [],
+            "text": "If you skipped an item while recording, leave it out of the transcript too. If you only want to hear the reminder, you can skip recording altogether. NeuTTS Mini 1 offers 22 built-in voices. "
+          },
+          { "_type": "span", "_key": "so", "marks": ["ln"], "text": "[1]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "br",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sq",
+            "marks": [],
+            "text": "How do written words become sound?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bv",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lt",
+            "_type": "link",
+            "href": "https://huggingface.co/neuphonic/neutts-mini-1",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "ss",
+            "marks": [],
+            "text": "First, consider a price like $5. A reader has to turn the symbol and digit into words. NeuTTS Mini 1 expands prices, dates, times and numbers according to the language. Its British English setting changes how it reads numbers, dates and times while leaving the voice’s accent alone. "
+          },
+          { "_type": "span", "_key": "su", "marks": ["lt"], "text": "[1]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b11",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lz",
+            "_type": "link",
+            "href": "https://arxiv.org/abs/1806.04558",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sw",
+            "marks": [],
+            "text": "How does the voice enter the process? A research system from Ye Jia and colleagues illustrates one way. A component called a speaker encoder listens to a few seconds of speech and produces a list of numbers called a "
+          },
+          {
+            "_type": "span",
+            "_key": "sx",
+            "marks": ["em"],
+            "text": "speaker embedding"
+          },
+          {
+            "_type": "span",
+            "_key": "sy",
+            "marks": [],
+            "text": ". Those numbers describe features of the speaker’s voice. "
+          },
+          { "_type": "span", "_key": "s10", "marks": ["lz"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b19",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l17",
+            "_type": "link",
+            "href": "https://arxiv.org/abs/1806.04558",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s12",
+            "marks": [],
+            "text": "The next component uses both the text and those numbers to predict a sound pattern over time. Researchers call that pattern a "
+          },
+          {
+            "_type": "span",
+            "_key": "s13",
+            "marks": ["em"],
+            "text": "mel spectrogram"
+          },
+          {
+            "_type": "span",
+            "_key": "s14",
+            "marks": [],
+            "text": ". A final component called a "
+          },
+          {
+            "_type": "span",
+            "_key": "s15",
+            "marks": ["em"],
+            "text": "vocoder"
+          },
+          {
+            "_type": "span",
+            "_key": "s16",
+            "marks": [],
+            "text": " turns the pattern into a waveform that you can play. "
+          },
+          { "_type": "span", "_key": "s18", "marks": ["l17"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1d",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1b",
+            "_type": "link",
+            "href": "https://arxiv.org/abs/1806.04558",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1a",
+            "marks": [],
+            "text": "The researchers could generate speech for speakers the system had never heard during training. That helps explain why a short clip can be useful. The system has already learned to produce speech. The clip guides the choice of voice. "
+          },
+          { "_type": "span", "_key": "s1c", "marks": ["l1b"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1f",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1e",
+            "marks": [],
+            "text": "How small is the model running on your device?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1l",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1j",
+            "_type": "link",
+            "href": "https://huggingface.co/neuphonic/neutts-mini-1",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1g",
+            "marks": [],
+            "text": "Neuphonic lists "
+          },
+          {
+            "_type": "span",
+            "_key": "s1h",
+            "marks": ["strong"],
+            "text": "about 37M parameters for the speech model"
+          },
+          {
+            "_type": "span",
+            "_key": "s1i",
+            "marks": [],
+            "text": " and about 10.7M for the audio decoder in its model details table; its performance notes round the decoder to 10M. The first figure covers only part of the system. Neuphonic says the model runs on a CPU without a GPU and can also use the Neural Engine on Apple devices. "
+          },
+          { "_type": "span", "_key": "s1k", "marks": ["l1j"], "text": "[1]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1r",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1p",
+            "_type": "link",
+            "href": "https://huggingface.co/neuphonic/neutts-mini-1",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1m",
+            "marks": [],
+            "text": "Cloning adds a setup step. The first time you add a recording, the software downloads a 50 MB voice encoder. You can save the resulting voice as an "
+          },
+          { "_type": "span", "_key": "s1n", "marks": ["code"], "text": ".mtv" },
+          {
+            "_type": "span",
+            "_key": "s1o",
+            "marks": [],
+            "text": " file. Next time, you can load that file with the transcript and skip the encoder. Neuphonic’s model card doesn’t specify whether the decoder uses the same intermediate sound pattern as Jia’s system. "
+          },
+          { "_type": "span", "_key": "s1q", "marks": ["l1p"], "text": "[1]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1t",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1s",
+            "marks": [],
+            "text": "Does streaming mean the voice comes from the cloud?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1y",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1w",
+            "_type": "link",
+            "href": "https://huggingface.co/neuphonic/neutts-mini-1",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1u",
+            "marks": ["strong"],
+            "text": "Streaming tells you when audio becomes available."
+          },
+          {
+            "_type": "span",
+            "_key": "s1v",
+            "marks": [],
+            "text": " NeuTTS Mini 1 can take a complete sentence and return audio in pieces. An app can play the first piece before the last one exists. The model can also return word timings so the app can highlight each word as you hear it. "
+          },
+          { "_type": "span", "_key": "s1x", "marks": ["l1w"], "text": "[1]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b24",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l22",
+            "_type": "link",
+            "href": "https://docs.cloud.google.com/text-to-speech/docs/create-audio-text-streaming",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1z",
+            "marks": [],
+            "text": "Google Cloud Text-to-Speech supports another arrangement called "
+          },
+          {
+            "_type": "span",
+            "_key": "s20",
+            "marks": ["em"],
+            "text": "bidirectional streaming"
+          },
+          {
+            "_type": "span",
+            "_key": "s21",
+            "marks": [],
+            "text": ". An app can keep sending text while it receives audio. That matters when a voice assistant has the beginning of an answer ready and is still composing the rest. "
+          },
+          { "_type": "span", "_key": "s23", "marks": ["l22"], "text": "[3]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b28",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l26",
+            "_type": "link",
+            "href": "https://docs.cloud.google.com/text-to-speech/docs/chirp3-instant-custom-voice",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s25",
+            "marks": [],
+            "text": "To tell where cloning happens, follow the recording. With Google Cloud’s Chirp 3 Instant Custom Voice, the app sends reference audio and a separate consent recording to Google. The app keeps a string representing the voice, called a voice cloning key, and supplies it with each synthesis request. A voice key stored on your phone can therefore go with speech generated in the cloud. Google's page says you can no longer request access to Chirp 3 Instant Custom Voice. "
+          },
+          { "_type": "span", "_key": "s27", "marks": ["l26"], "text": "[4]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2a",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s29",
+            "marks": [],
+            "text": "How to check an on-device voice before you use it"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2f",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2d",
+            "_type": "link",
+            "href": "https://huggingface.co/neuphonic/neutts-mini-1",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2b",
+            "marks": ["strong"],
+            "text": "Check the recording."
+          },
+          {
+            "_type": "span",
+            "_key": "s2c",
+            "marks": [],
+            "text": " Get the speaker’s permission. Neuphonic recommends 5 to 8 seconds of clean, continuous speech with few pauses, and the model card allows up to 20 seconds. Match the recording language to the text for best results. The model supports nine languages, including Korean. "
+          },
+          { "_type": "span", "_key": "s2e", "marks": ["l2d"], "text": "[1]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2k",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2i",
+            "_type": "link",
+            "href": "https://huggingface.co/neuphonic/neutts-mini-1",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2g",
+            "marks": ["strong"],
+            "text": "Finish setup before going offline."
+          },
+          {
+            "_type": "span",
+            "_key": "s2h",
+            "marks": [],
+            "text": " Downloading the weights requires signing in to Hugging Face and agreeing to share your Hugging Face information. The model uses the NeuTTS Open License 1.1. Try loading the saved voice and reading a fresh sentence with the network off. "
+          },
+          { "_type": "span", "_key": "s2j", "marks": ["l2i"], "text": "[1]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2r",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2p",
+            "_type": "link",
+            "href": "https://huggingface.co/neuphonic/neutts-mini-1",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2l",
+            "marks": ["strong"],
+            "text": "Check network settings separately."
+          },
+          {
+            "_type": "span",
+            "_key": "s2m",
+            "marks": [],
+            "text": " An offline test tells you what works without a connection. It can’t tell you what the app sends when connected. Neuphonic documents a setting to disable anonymous usage counts, "
+          },
+          {
+            "_type": "span",
+            "_key": "s2n",
+            "marks": ["code"],
+            "text": "NEUTTS_TELEMETRY=0"
+          },
+          { "_type": "span", "_key": "s2o", "marks": [], "text": ". " },
+          { "_type": "span", "_key": "s2q", "marks": ["l2p"], "text": "[1]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2t",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2s",
+            "marks": ["strong"],
+            "text": "The recording guides the voice, the new text supplies the words, and the place where the model runs determines whether a cloud service needs to generate the speech."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2v",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2u",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b30",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2x",
+            "_type": "link",
+            "href": "https://huggingface.co/neuphonic/neutts-mini-1",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2w",
+            "marks": [],
+            "text": "Neuphonic, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s2y",
+            "marks": ["l2x"],
+            "text": "NeuTTS Mini 1"
+          },
+          {
+            "_type": "span",
+            "_key": "s2z",
+            "marks": [],
+            "text": "\" — model sizes, hardware, downloads, recording guidance and streaming output."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b35",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l32",
+            "_type": "link",
+            "href": "https://arxiv.org/abs/1806.04558",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s31",
+            "marks": [],
+            "text": "Ye Jia et al., \""
+          },
+          {
+            "_type": "span",
+            "_key": "s33",
+            "marks": ["l32"],
+            "text": "Transfer Learning from Speaker Verification to Multispeaker Text-To-Speech Synthesis"
+          },
+          {
+            "_type": "span",
+            "_key": "s34",
+            "marks": [],
+            "text": "\" — how a speaker embedding guides speech synthesis for a new speaker."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3a",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l37",
+            "_type": "link",
+            "href": "https://docs.cloud.google.com/text-to-speech/docs/create-audio-text-streaming",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s36",
+            "marks": [],
+            "text": "Google Cloud, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s38",
+            "marks": ["l37"],
+            "text": "Synthesize speech with bidirectional streaming"
+          },
+          {
+            "_type": "span",
+            "_key": "s39",
+            "marks": [],
+            "text": "\" — sending text and receiving audio at the same time."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3f",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3c",
+            "_type": "link",
+            "href": "https://docs.cloud.google.com/text-to-speech/docs/chirp3-instant-custom-voice",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3b",
+            "marks": [],
+            "text": "Google Cloud, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s3d",
+            "marks": ["l3c"],
+            "text": "Chirp 3: Instant Custom Voice"
+          },
+          {
+            "_type": "span",
+            "_key": "s3e",
+            "marks": [],
+            "text": "\" — consent audio, reference audio and client-side storage of the voice cloning key."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      }
+    ]
+  },
+  {
     "_id": "knowledge-what-is-an-ai-gateway",
     "title": "What is an AI gateway — Why use one instead of calling providers directly?",
     "summary": "An AI gateway routes an app’s model requests to providers through a shared API. One gateway key can reach several providers and log each request's cost.",
