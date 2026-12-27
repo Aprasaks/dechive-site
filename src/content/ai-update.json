@@ -1,5 +1,1651 @@
 [
   {
+    "_id": "ai-update-neuphonic-neutts-mini-1-on-device-tts",
+    "title": "NeuTTS Mini 1 launches on-device TTS in 9 languages; login needed",
+    "summary": "Neuphonic's NeuTTS Mini 1 is an on-device text-to-speech model with about 37M parameters that runs on CPUs in nine languages, including Korean. It can use Apple's Neural Engine, streams audio and clones voices on the device, but you must log in to Hugging Face and accept the NeuTTS Open License 1.1 to download it.",
+    "slug": "neuphonic-neutts-mini-1-on-device-tts",
+    "publishedAt": "2026-12-27T03:00:00.000Z",
+    "updatedAt": "2026-12-27T00:05:48+09:00",
+    "thumbnail": {
+      "_type": "image",
+      "alt": "Neuphonic blog page titled Introducing NeuTTS Mini 1: Open-source on-device TTS in 9 languages, with the date line 22 December 2026 · By Neuphonic",
+      "caption": "Source: Neuphonic official blog post (screenshot)",
+      "asset": {
+        "_id": "e465ef57b5536b35d23c535564a4743126c87afc-1672x941",
+        "url": "/media/e465ef57b5536b35d23c535564a4743126c87afc-1672x941",
+        "metadata": {
+          "dimensions": {
+            "width": 1672,
+            "height": 941,
+            "aspectRatio": 1.7768331562167907
+          }
+        }
+      }
+    },
+    "bodyText": "Dates and scope\n\nAnnounced: The Hugging Face model card gives no release date [1]. Neuphonic's blog post \"Introducing NeuTTS Mini 1\" is dated December 22, 2026 [2]. DECHIVE did not find any other official release date.\n\nRecorded by DECHIVE: December 27, 2026, 12:00 KST\n\nAvailability: Weights on Hugging Face, after you log in and accept the access conditions [1]. Code on GitHub [3]. Platforms: macOS, Linux, Windows, iOS and Android (see the table below) [3].\n\nWhat was announced?\n\nNeuphonic released NeuTTS Mini 1, a small text-to-speech (TTS) model that runs on the device [1]. The NeuTTS Mini 1 speech model has about 37M parameters, according to the model card [1]. That count does not include the audio decoder [3].\n\nNeuTTS Mini 1 runs on the processor. It needs no GPU and no PyTorch [1]. On Apple devices, NeuTTS Mini 1 can also use the Neural Engine [1]. The GitHub README is more exact: on a Mac with an M2 or newer, \"part of the model runs on the Neural Engine\" [3].\n\nWhich devices can run NeuTTS Mini 1?\n\nSource for the table: [3].\n\nIntel and AMD processors need AVX2 [1]. ARM Linux needs Armv8.2 with dot-product and half-precision instructions. The model card names the Raspberry Pi 5 as an example [1].\n\nHow does voice cloning work?\n\nNeuTTS Mini 1 clones a voice from a few seconds of audio, on the device [1].\n\nRecording: 5 to 8 seconds is best. The model card accepts up to 20 seconds of speech [1].\n\nTranscript: you also need every word that is said in the recording [1].\n\nExtra download: the first recording downloads a voice encoder of about 50 MB, per the model card [1]. The blog calls the voice encoder optional and lists it at 46.9 MB [2].\n\nConsent: the model card asks users to clone a voice only with the speaker's permission [1].\n\nHow do I download the weights?\n\nThe Hugging Face repository is public, but the files are gated [1]. To download them:\n\nLog in to Hugging Face, or sign up.\n\nAccept the conditions on the model page. This includes agreeing to share your Hugging Face information with Neuphonic.\n\nSign in on your machine with hf auth login, or set an HF_TOKEN with read access.\n\nSource for these steps: [1].\n\nCan I use NeuTTS Mini 1 in a commercial product?\n\nOnly below a revenue limit. The NeuTTS Open License v1.1 defines its \"Threshold\" as annual revenue of US$1,000,000 or more [4]. Commercial use is licensed only if you or your legal entity do not exceed that threshold [4]. For an entity above it, commercial use \"is not licensed under this Agreement\" [4].\n\nThe license says the threshold also covers Outputs, such as generated audio [4]. The license text is marked \"Last Updated: 22 December 2026\" [4]. This is a summary, not legal advice. Read the full license before you ship.\n\nHow fast is NeuTTS Mini 1?\n\nNeuphonic ran its own phone tests. DECHIVE did not repeat them.\n\nThe test conditions: medians over 43 Android phones in December 2026, with five short English sentences each. NeuTTS Mini 1 ran at its default threads. Phonon 40M and Kokoro-82M ran at two threads. The model card says the NeuTTS Mini 1 result was measured with an earlier 16M audio decoder, and the smaller released decoder was measured as fast or faster [1].\n\nThe blog gives slightly different numbers. On Android, the blog says 48 ms over 43 phones, \"as recommended.\" On iPhone, the blog says a median of 19 ms \"as shipped,\" against Phonon 40M's 147 ms, and faster on 20 of 20 phones [2].\n\nThe model card also says NeuTTS Mini 1 ranked #1 on the Open TTS Leaderboard, dated December 22, 2026, with a 2.36% average error rate using built-in voices across its nine languages [1]. DECHIVE did not check the leaderboard itself.\n\nWhat the official sources don't say\n\nA release date on the Hugging Face model card. The only dated announcement we found is the blog post dated December 22, 2026.\n\nThe names of the Android phones and iPhones in the tests.\n\nWhy the model card (47 ms, about 80 MB, about 10.7M decoder parameters) and the blog (48 ms, 81.0 MB, 16.8M decoder parameters) give different numbers. The model card says only that its Android test used an earlier 16M decoder.\n\nWhy the blog calls the license the \"Neuphonic Open License\" [2], while the model card, README and license file name it the NeuTTS Open License 1.1. This article uses the license file's name.\n\nHow to buy a paid license above the revenue threshold. The license mentions a paid license but does not say how to get one.\n\nHow well cloning or speech works in each language, including Korean. We found error rates only as averages and for English.\n\nWhether the audio carries a watermark. The model card does not mention one. Before\n\nThe NeuTTS Mini 1 model card links to other Neuphonic models, NeuTTS-2E and NeuTTS Nano [1]. The sources we read do not compare NeuTTS Mini 1 with those models, so DECHIVE cannot say what changed from them.\n\nNow\n\nNeuTTS Mini 1 has about 37M parameters in its speech model. Neuphonic says it speaks nine languages, streams audio, and clones a voice on the device. It runs on the CPU, and part of the model can use Apple's Neural Engine. Downloads need a Hugging Face login and license acceptance. Commercial use is licensed only below a US$1,000,000 annual revenue threshold.\n\nWhat it means — DECHIVE's read\n\nSmall, offline speech may matter most where the network is slow or private data must stay on the phone. The numbers look strong, but Neuphonic ran the tests, and its own pages do not fully agree. Test on your own devices first.\n\nThe license may decide more than the speed. Teams under the revenue threshold may be able to ship NeuTTS Mini 1 in a product. Larger companies may need a paid license first. Use case A — A reading-aloud feature that works offline\n\nWho it's for: app developers on iOS, Android or desktop.\n\nHow to start: log in to Hugging Face, accept the conditions, and try a built-in voice with the Python package or the Swift guide.\n\nWatch out: Android and iOS builds are from source. Check the license threshold before you ship a paid app.\n\nUse case B — A Korean voice for a small device\n\nWho it's for: makers who build kiosks, toys or boards like a Raspberry Pi 5.\n\nHow to start: check that your chip meets the AVX2 or Armv8.2 requirement. Then test Korean sentences from your real use.\n\nWatch out: we found no Korean-only quality numbers. Listen to the output yourself.\n\nUse case C — Your own voice, on your own device\n\nWho it's for: creators and accessibility users who want speech in a familiar voice.\n\nHow to start: record 5 to 8 seconds of clear speech and write down every word in it.\n\nWatch out: clone only voices you have permission to use. The first clone downloads an extra voice encoder.\n\nSources checked\n\nNeuphonic, \"neuphonic/neutts-mini-1\" (Hugging Face model card) — about 37M parameters, CPU and Neural Engine, nine languages, streaming, 24 kHz audio, 22 voices, cloning requirements, gated download and login, license parts, Android benchmark (run with an earlier 16M decoder), leaderboard claim, no release date.\n\nNeuphonic, \"Introducing NeuTTS Mini 1: Open-source on-device TTS in 9 languages\" — date line December 22, 2026, 81.0 MB size, optional 46.9 MB voice encoder, 19 ms iPhone and 48 ms Android medians, license called \"Neuphonic Open License\".\n\nNeuphonic, \"neutts\" (GitHub README) — platform list, 37M count excludes the audio decoder, Neural Engine use on M2 or newer Macs, code license, Qwen3-TTS parts under Apache 2.0.\n\nNeuphonic, \"NeuTTS Open License v1.1\" — US$1,000,000 revenue threshold, commercial use above it not licensed, Outputs covered, last updated December 22, 2026.",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "b1",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s0",
+            "marks": [],
+            "text": "Dates and scope"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b9",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3",
+            "_type": "link",
+            "href": "https://huggingface.co/neuphonic/neutts-mini-1",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l6",
+            "_type": "link",
+            "href": "https://www.neuphonic.com/blog/introducing-neutts-mini-1",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2",
+            "marks": [],
+            "text": "Announced: The Hugging Face model card gives no release date "
+          },
+          { "_type": "span", "_key": "s4", "marks": ["l3"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s5",
+            "marks": [],
+            "text": ". Neuphonic's blog post \"Introducing NeuTTS Mini 1\" is dated December 22, 2026 "
+          },
+          { "_type": "span", "_key": "s7", "marks": ["l6"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "s8",
+            "marks": [],
+            "text": ". DECHIVE did not find any other official release date."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bb",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sa",
+            "marks": [],
+            "text": "Recorded by DECHIVE: December 27, 2026, 12:00 KST"
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bm",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "ld",
+            "_type": "link",
+            "href": "https://huggingface.co/neuphonic/neutts-mini-1",
+            "openInNewTab": true
+          },
+          {
+            "_key": "lg",
+            "_type": "link",
+            "href": "https://github.com/neuphonic/neutts",
+            "openInNewTab": true
+          },
+          {
+            "_key": "lj",
+            "_type": "link",
+            "href": "https://github.com/neuphonic/neutts",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sc",
+            "marks": [],
+            "text": "Availability: Weights on Hugging Face, after you log in and accept the access conditions "
+          },
+          { "_type": "span", "_key": "se", "marks": ["ld"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "sf",
+            "marks": [],
+            "text": ". Code on GitHub "
+          },
+          { "_type": "span", "_key": "sh", "marks": ["lg"], "text": "[3]" },
+          {
+            "_type": "span",
+            "_key": "si",
+            "marks": [],
+            "text": ". Platforms: macOS, Linux, Windows, iOS and Android (see the table below) "
+          },
+          { "_type": "span", "_key": "sk", "marks": ["lj"], "text": "[3]" },
+          { "_type": "span", "_key": "sl", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bo",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sn",
+            "marks": [],
+            "text": "What was announced?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bz",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lq",
+            "_type": "link",
+            "href": "https://huggingface.co/neuphonic/neutts-mini-1",
+            "openInNewTab": true
+          },
+          {
+            "_key": "lt",
+            "_type": "link",
+            "href": "https://huggingface.co/neuphonic/neutts-mini-1",
+            "openInNewTab": true
+          },
+          {
+            "_key": "lw",
+            "_type": "link",
+            "href": "https://github.com/neuphonic/neutts",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sp",
+            "marks": [],
+            "text": "Neuphonic released NeuTTS Mini 1, a small text-to-speech (TTS) model that runs on the device "
+          },
+          { "_type": "span", "_key": "sr", "marks": ["lq"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "ss",
+            "marks": [],
+            "text": ". The NeuTTS Mini 1 speech model has about 37M parameters, according to the model card "
+          },
+          { "_type": "span", "_key": "su", "marks": ["lt"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "sv",
+            "marks": [],
+            "text": ". That count does not include the audio decoder "
+          },
+          { "_type": "span", "_key": "sx", "marks": ["lw"], "text": "[3]" },
+          { "_type": "span", "_key": "sy", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1a",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l11",
+            "_type": "link",
+            "href": "https://huggingface.co/neuphonic/neutts-mini-1",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l14",
+            "_type": "link",
+            "href": "https://huggingface.co/neuphonic/neutts-mini-1",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l17",
+            "_type": "link",
+            "href": "https://github.com/neuphonic/neutts",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s10",
+            "marks": [],
+            "text": "NeuTTS Mini 1 runs on the processor. It needs no GPU and no PyTorch "
+          },
+          { "_type": "span", "_key": "s12", "marks": ["l11"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s13",
+            "marks": [],
+            "text": ". On Apple devices, NeuTTS Mini 1 can also use the Neural Engine "
+          },
+          { "_type": "span", "_key": "s15", "marks": ["l14"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s16",
+            "marks": [],
+            "text": ". The GitHub README is more exact: on a Mac with an M2 or newer, \"part of the model runs on the Neural Engine\" "
+          },
+          { "_type": "span", "_key": "s18", "marks": ["l17"], "text": "[3]" },
+          { "_type": "span", "_key": "s19", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t1l",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r1b",
+            "cells": ["Feature", "What Neuphonic says"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1c",
+            "cells": [
+              "Size of speech model",
+              "About 37M parameters [[1]](https://huggingface.co/neuphonic/neutts-mini-1)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1d",
+            "cells": [
+              "Download",
+              "About 80 MB (model card) [[1]](https://huggingface.co/neuphonic/neutts-mini-1); 81.0 MB Q8_0 GGUF (blog) [[2]](https://www.neuphonic.com/blog/introducing-neutts-mini-1)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1e",
+            "cells": [
+              "Languages",
+              "English, French, German, Spanish, Portuguese, Italian, Korean, Chinese, Japanese [[1]](https://huggingface.co/neuphonic/neutts-mini-1)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1f",
+            "cells": [
+              "Hardware",
+              "CPU (no GPU), plus the Neural Engine on Apple devices [[1]](https://huggingface.co/neuphonic/neutts-mini-1)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1g",
+            "cells": [
+              "Streaming",
+              "Audio streams out while the rest of the sentence is still being made [[1]](https://huggingface.co/neuphonic/neutts-mini-1)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1h",
+            "cells": [
+              "Audio",
+              "Mono, 24 kHz [[1]](https://huggingface.co/neuphonic/neutts-mini-1)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1i",
+            "cells": [
+              "Voices",
+              "22 built-in voices, or a cloned voice [[1]](https://huggingface.co/neuphonic/neutts-mini-1)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1j",
+            "cells": [
+              "Word timings",
+              "Start and end time of each word [[1]](https://huggingface.co/neuphonic/neutts-mini-1)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1k",
+            "cells": [
+              "License",
+              "NeuTTS Open License 1.1 [[1]](https://huggingface.co/neuphonic/neutts-mini-1)"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1n",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1m",
+            "marks": [],
+            "text": "Which devices can run NeuTTS Mini 1?"
+          }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t1t",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r1o",
+            "cells": ["Way to use it", "Platforms listed in the README"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1p",
+            "cells": [
+              "Python",
+              "macOS 13+ on Apple silicon, Linux x86-64 and ARM64, 64-bit Windows"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1q",
+            "cells": [
+              "Command line",
+              "macOS, Linux and Windows, built from source"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1r",
+            "cells": [
+              "Swift",
+              "iOS 16+ and macOS 13+ on Apple silicon, built from source"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1s",
+            "cells": ["Android", "Android 7+ on 64-bit ARM, built from source"]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1y",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1v",
+            "_type": "link",
+            "href": "https://github.com/neuphonic/neutts",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1u",
+            "marks": [],
+            "text": "Source for the table: "
+          },
+          { "_type": "span", "_key": "s1w", "marks": ["l1v"], "text": "[3]" },
+          { "_type": "span", "_key": "s1x", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b26",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l20",
+            "_type": "link",
+            "href": "https://huggingface.co/neuphonic/neutts-mini-1",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l23",
+            "_type": "link",
+            "href": "https://huggingface.co/neuphonic/neutts-mini-1",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1z",
+            "marks": [],
+            "text": "Intel and AMD processors need AVX2 "
+          },
+          { "_type": "span", "_key": "s21", "marks": ["l20"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s22",
+            "marks": [],
+            "text": ". ARM Linux needs Armv8.2 with dot-product and half-precision instructions. The model card names the Raspberry Pi 5 as an example "
+          },
+          { "_type": "span", "_key": "s24", "marks": ["l23"], "text": "[1]" },
+          { "_type": "span", "_key": "s25", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b28",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s27",
+            "marks": [],
+            "text": "How does voice cloning work?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2d",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2a",
+            "_type": "link",
+            "href": "https://huggingface.co/neuphonic/neutts-mini-1",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s29",
+            "marks": [],
+            "text": "NeuTTS Mini 1 clones a voice from a few seconds of audio, on the device "
+          },
+          { "_type": "span", "_key": "s2b", "marks": ["l2a"], "text": "[1]" },
+          { "_type": "span", "_key": "s2c", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2j",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2g",
+            "_type": "link",
+            "href": "https://huggingface.co/neuphonic/neutts-mini-1",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2e",
+            "marks": ["strong"],
+            "text": "Recording:"
+          },
+          {
+            "_type": "span",
+            "_key": "s2f",
+            "marks": [],
+            "text": " 5 to 8 seconds is best. The model card accepts up to 20 seconds of speech "
+          },
+          { "_type": "span", "_key": "s2h", "marks": ["l2g"], "text": "[1]" },
+          { "_type": "span", "_key": "s2i", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2p",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2m",
+            "_type": "link",
+            "href": "https://huggingface.co/neuphonic/neutts-mini-1",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2k",
+            "marks": ["strong"],
+            "text": "Transcript:"
+          },
+          {
+            "_type": "span",
+            "_key": "s2l",
+            "marks": [],
+            "text": " you also need every word that is said in the recording "
+          },
+          { "_type": "span", "_key": "s2n", "marks": ["l2m"], "text": "[1]" },
+          { "_type": "span", "_key": "s2o", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2y",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2s",
+            "_type": "link",
+            "href": "https://huggingface.co/neuphonic/neutts-mini-1",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l2v",
+            "_type": "link",
+            "href": "https://www.neuphonic.com/blog/introducing-neutts-mini-1",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2q",
+            "marks": ["strong"],
+            "text": "Extra download:"
+          },
+          {
+            "_type": "span",
+            "_key": "s2r",
+            "marks": [],
+            "text": " the first recording downloads a voice encoder of about 50 MB, per the model card "
+          },
+          { "_type": "span", "_key": "s2t", "marks": ["l2s"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s2u",
+            "marks": [],
+            "text": ". The blog calls the voice encoder optional and lists it at 46.9 MB "
+          },
+          { "_type": "span", "_key": "s2w", "marks": ["l2v"], "text": "[2]" },
+          { "_type": "span", "_key": "s2x", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b34",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l31",
+            "_type": "link",
+            "href": "https://huggingface.co/neuphonic/neutts-mini-1",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2z",
+            "marks": ["strong"],
+            "text": "Consent:"
+          },
+          {
+            "_type": "span",
+            "_key": "s30",
+            "marks": [],
+            "text": " the model card asks users to clone a voice only with the speaker's permission "
+          },
+          { "_type": "span", "_key": "s32", "marks": ["l31"], "text": "[1]" },
+          { "_type": "span", "_key": "s33", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b36",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s35",
+            "marks": [],
+            "text": "How do I download the weights?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3b",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l38",
+            "_type": "link",
+            "href": "https://huggingface.co/neuphonic/neutts-mini-1",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s37",
+            "marks": [],
+            "text": "The Hugging Face repository is public, but the files are gated "
+          },
+          { "_type": "span", "_key": "s39", "marks": ["l38"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s3a",
+            "marks": [],
+            "text": ". To download them:"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3d",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3c",
+            "marks": [],
+            "text": "Log in to Hugging Face, or sign up."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3f",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3e",
+            "marks": [],
+            "text": "Accept the conditions on the model page. This includes agreeing to share your Hugging Face information with Neuphonic."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3l",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3g",
+            "marks": [],
+            "text": "Sign in on your machine with "
+          },
+          {
+            "_type": "span",
+            "_key": "s3h",
+            "marks": ["code"],
+            "text": "hf auth login"
+          },
+          {
+            "_type": "span",
+            "_key": "s3i",
+            "marks": [],
+            "text": ", or set an "
+          },
+          {
+            "_type": "span",
+            "_key": "s3j",
+            "marks": ["code"],
+            "text": "HF_TOKEN"
+          },
+          {
+            "_type": "span",
+            "_key": "s3k",
+            "marks": [],
+            "text": " with read access."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3q",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3n",
+            "_type": "link",
+            "href": "https://huggingface.co/neuphonic/neutts-mini-1",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3m",
+            "marks": [],
+            "text": "Source for these steps: "
+          },
+          { "_type": "span", "_key": "s3o", "marks": ["l3n"], "text": "[1]" },
+          { "_type": "span", "_key": "s3p", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3s",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3r",
+            "marks": [],
+            "text": "Can I use NeuTTS Mini 1 in a commercial product?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b43",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3u",
+            "_type": "link",
+            "href": "https://huggingface.co/neuphonic/neutts-mini-1/blob/main/LICENSE",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l3x",
+            "_type": "link",
+            "href": "https://huggingface.co/neuphonic/neutts-mini-1/blob/main/LICENSE",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l40",
+            "_type": "link",
+            "href": "https://huggingface.co/neuphonic/neutts-mini-1/blob/main/LICENSE",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3t",
+            "marks": [],
+            "text": "Only below a revenue limit. The NeuTTS Open License v1.1 defines its \"Threshold\" as annual revenue of US$1,000,000 or more "
+          },
+          { "_type": "span", "_key": "s3v", "marks": ["l3u"], "text": "[4]" },
+          {
+            "_type": "span",
+            "_key": "s3w",
+            "marks": [],
+            "text": ". Commercial use is licensed only if you or your legal entity do not exceed that threshold "
+          },
+          { "_type": "span", "_key": "s3y", "marks": ["l3x"], "text": "[4]" },
+          {
+            "_type": "span",
+            "_key": "s3z",
+            "marks": [],
+            "text": ". For an entity above it, commercial use \"is not licensed under this Agreement\" "
+          },
+          { "_type": "span", "_key": "s41", "marks": ["l40"], "text": "[4]" },
+          { "_type": "span", "_key": "s42", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t4a",
+        "rows": [
+          { "_type": "tableRow", "_key": "r44", "cells": ["Part", "License"] },
+          {
+            "_type": "tableRow",
+            "_key": "r45",
+            "cells": [
+              "Code and NeuTTS Mini 1 model",
+              "NeuTTS Open License 1.1 [[3]](https://github.com/neuphonic/neutts)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r46",
+            "cells": [
+              "Voice encoder",
+              "Apache 2.0 [[1]](https://huggingface.co/neuphonic/neutts-mini-1)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r47",
+            "cells": [
+              "Parts of Qwen3-TTS inside the model files",
+              "Apache 2.0 [[3]](https://github.com/neuphonic/neutts)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r48",
+            "cells": [
+              "Japanese dictionary",
+              "BSD 3-Clause [[1]](https://huggingface.co/neuphonic/neutts-mini-1)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r49",
+            "cells": [
+              "Recordings behind the built-in voices",
+              "FLEURS (CC BY 4.0) and Mozilla Common Voice (CC0 1.0) [[1]](https://huggingface.co/neuphonic/neutts-mini-1)"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4i",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4c",
+            "_type": "link",
+            "href": "https://huggingface.co/neuphonic/neutts-mini-1/blob/main/LICENSE",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l4f",
+            "_type": "link",
+            "href": "https://huggingface.co/neuphonic/neutts-mini-1/blob/main/LICENSE",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4b",
+            "marks": [],
+            "text": "The license says the threshold also covers Outputs, such as generated audio "
+          },
+          { "_type": "span", "_key": "s4d", "marks": ["l4c"], "text": "[4]" },
+          {
+            "_type": "span",
+            "_key": "s4e",
+            "marks": [],
+            "text": ". The license text is marked \"Last Updated: 22 December 2026\" "
+          },
+          { "_type": "span", "_key": "s4g", "marks": ["l4f"], "text": "[4]" },
+          {
+            "_type": "span",
+            "_key": "s4h",
+            "marks": [],
+            "text": ". This is a summary, not legal advice. Read the full license before you ship."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4k",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4j",
+            "marks": [],
+            "text": "How fast is NeuTTS Mini 1?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4m",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4l",
+            "marks": [],
+            "text": "Neuphonic ran its own phone tests. DECHIVE did not repeat them."
+          }
+        ]
+      },
+      {
+        "_type": "relatedImage",
+        "_key": "i4n",
+        "alt": "Bar chart of time to first speech heard on Android, median over 43 Android phones in December 2026, five short English sentences each, measured by Neuphonic. NeuTTS Mini 1 at its default threads: 47 ms. Phonon 40M at two threads: 209 ms. Kokoro-82M at two threads: 2,752 ms.",
+        "caption": "On Neuphonic's own Android test, NeuTTS Mini 1 started speaking in a median 47 ms. Information: Neuphonic · DECHIVE",
+        "asset": {
+          "_id": "12f2eb8ca608a04787562d76aef6547c42036ce9-1672x941",
+          "url": "/media/12f2eb8ca608a04787562d76aef6547c42036ce9-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
+        "_type": "table",
+        "_key": "t4s",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r4o",
+            "cells": [
+              "Android test (model card)",
+              "NeuTTS Mini 1",
+              "Phonon 40M",
+              "Kokoro-82M"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r4p",
+            "cells": [
+              "Time to first speech heard",
+              "47 ms",
+              "209 ms",
+              "2,752 ms"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r4q",
+            "cells": ["Real-time factor", "0.095", "0.193", "1.081"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r4r",
+            "cells": ["Peak memory", "206 MB", "262 MB", "673 MB"]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4x",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4u",
+            "_type": "link",
+            "href": "https://huggingface.co/neuphonic/neutts-mini-1",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4t",
+            "marks": [],
+            "text": "The test conditions: medians over 43 Android phones in December 2026, with five short English sentences each. NeuTTS Mini 1 ran at its default threads. Phonon 40M and Kokoro-82M ran at two threads. The model card says the NeuTTS Mini 1 result was measured with an earlier 16M audio decoder, and the smaller released decoder was measured as fast or faster "
+          },
+          { "_type": "span", "_key": "s4v", "marks": ["l4u"], "text": "[1]" },
+          { "_type": "span", "_key": "s4w", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b52",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4z",
+            "_type": "link",
+            "href": "https://www.neuphonic.com/blog/introducing-neutts-mini-1",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4y",
+            "marks": [],
+            "text": "The blog gives slightly different numbers. On Android, the blog says 48 ms over 43 phones, \"as recommended.\" On iPhone, the blog says a median of 19 ms \"as shipped,\" against Phonon 40M's 147 ms, and faster on 20 of 20 phones "
+          },
+          { "_type": "span", "_key": "s50", "marks": ["l4z"], "text": "[2]" },
+          { "_type": "span", "_key": "s51", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b57",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l54",
+            "_type": "link",
+            "href": "https://huggingface.co/neuphonic/neutts-mini-1",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s53",
+            "marks": [],
+            "text": "The model card also says NeuTTS Mini 1 ranked #1 on the Open TTS Leaderboard, dated December 22, 2026, with a 2.36% average error rate using built-in voices across its nine languages "
+          },
+          { "_type": "span", "_key": "s55", "marks": ["l54"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s56",
+            "marks": [],
+            "text": ". DECHIVE did not check the leaderboard itself."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b59",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s58",
+            "marks": [],
+            "text": "What the official sources don't say"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5b",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5a",
+            "marks": [],
+            "text": "A release date on the Hugging Face model card. The only dated announcement we found is the blog post dated December 22, 2026."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5d",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5c",
+            "marks": [],
+            "text": "The names of the Android phones and iPhones in the tests."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5f",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5e",
+            "marks": [],
+            "text": "Why the model card (47 ms, about 80 MB, about 10.7M decoder parameters) and the blog (48 ms, 81.0 MB, 16.8M decoder parameters) give different numbers. The model card says only that its Android test used an earlier 16M decoder."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5k",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5h",
+            "_type": "link",
+            "href": "https://www.neuphonic.com/blog/introducing-neutts-mini-1",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5g",
+            "marks": [],
+            "text": "Why the blog calls the license the \"Neuphonic Open License\" "
+          },
+          { "_type": "span", "_key": "s5i", "marks": ["l5h"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "s5j",
+            "marks": [],
+            "text": ", while the model card, README and license file name it the NeuTTS Open License 1.1. This article uses the license file's name."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5m",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5l",
+            "marks": [],
+            "text": "How to buy a paid license above the revenue threshold. The license mentions a paid license but does not say how to get one."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5o",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5n",
+            "marks": [],
+            "text": "How well cloning or speech works in each language, including Korean. We found error rates only as averages and for English."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5q",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5p",
+            "marks": [],
+            "text": "Whether the audio carries a watermark. The model card does not mention one."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      }
+    ],
+    "changes": [
+      {
+        "_type": "block",
+        "_key": "b5s",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s5r", "marks": [], "text": "Before" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5x",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5u",
+            "_type": "link",
+            "href": "https://huggingface.co/neuphonic/neutts-mini-1",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5t",
+            "marks": [],
+            "text": "The NeuTTS Mini 1 model card links to other Neuphonic models, NeuTTS-2E and NeuTTS Nano "
+          },
+          { "_type": "span", "_key": "s5v", "marks": ["l5u"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s5w",
+            "marks": [],
+            "text": ". The sources we read do not compare NeuTTS Mini 1 with those models, so DECHIVE cannot say what changed from them."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5z",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s5y", "marks": [], "text": "Now" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b61",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s60",
+            "marks": [],
+            "text": "NeuTTS Mini 1 has about 37M parameters in its speech model. Neuphonic says it speaks nine languages, streams audio, and clones a voice on the device. It runs on the CPU, and part of the model can use Apple's Neural Engine. Downloads need a Hugging Face login and license acceptance. Commercial use is licensed only below a US$1,000,000 annual revenue threshold."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b63",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s62",
+            "marks": [],
+            "text": "What it means — DECHIVE's read"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b65",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s64",
+            "marks": [],
+            "text": "Small, offline speech may matter most where the network is slow or private data must stay on the phone. The numbers look strong, but Neuphonic ran the tests, and its own pages do not fully agree. Test on your own devices first."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b67",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s66",
+            "marks": [],
+            "text": "The license may decide more than the speed. Teams under the revenue threshold may be able to ship NeuTTS Mini 1 in a product. Larger companies may need a paid license first."
+          }
+        ]
+      }
+    ],
+    "possibilities": [
+      {
+        "_type": "block",
+        "_key": "b69",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s68",
+            "marks": [],
+            "text": "Use case A — A reading-aloud feature that works offline"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6b",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6a",
+            "marks": [],
+            "text": "Who it's for: app developers on iOS, Android or desktop."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6d",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6c",
+            "marks": [],
+            "text": "How to start: log in to Hugging Face, accept the conditions, and try a built-in voice with the Python package or the Swift guide."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6f",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6e",
+            "marks": [],
+            "text": "Watch out: Android and iOS builds are from source. Check the license threshold before you ship a paid app."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6h",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6g",
+            "marks": [],
+            "text": "Use case B — A Korean voice for a small device"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6j",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6i",
+            "marks": [],
+            "text": "Who it's for: makers who build kiosks, toys or boards like a Raspberry Pi 5."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6l",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6k",
+            "marks": [],
+            "text": "How to start: check that your chip meets the AVX2 or Armv8.2 requirement. Then test Korean sentences from your real use."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6n",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6m",
+            "marks": [],
+            "text": "Watch out: we found no Korean-only quality numbers. Listen to the output yourself."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6p",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6o",
+            "marks": [],
+            "text": "Use case C — Your own voice, on your own device"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6r",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6q",
+            "marks": [],
+            "text": "Who it's for: creators and accessibility users who want speech in a familiar voice."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6t",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6s",
+            "marks": [],
+            "text": "How to start: record 5 to 8 seconds of clear speech and write down every word in it."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6v",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6u",
+            "marks": [],
+            "text": "Watch out: clone only voices you have permission to use. The first clone downloads an extra voice encoder."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6x",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6w",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b72",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6z",
+            "_type": "link",
+            "href": "https://huggingface.co/neuphonic/neutts-mini-1",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6y",
+            "marks": [],
+            "text": "Neuphonic, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s70",
+            "marks": ["l6z"],
+            "text": "neuphonic/neutts-mini-1"
+          },
+          {
+            "_type": "span",
+            "_key": "s71",
+            "marks": [],
+            "text": "\" (Hugging Face model card) — about 37M parameters, CPU and Neural Engine, nine languages, streaming, 24 kHz audio, 22 voices, cloning requirements, gated download and login, license parts, Android benchmark (run with an earlier 16M decoder), leaderboard claim, no release date."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b77",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l74",
+            "_type": "link",
+            "href": "https://www.neuphonic.com/blog/introducing-neutts-mini-1",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s73",
+            "marks": [],
+            "text": "Neuphonic, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s75",
+            "marks": ["l74"],
+            "text": "Introducing NeuTTS Mini 1: Open-source on-device TTS in 9 languages"
+          },
+          {
+            "_type": "span",
+            "_key": "s76",
+            "marks": [],
+            "text": "\" — date line December 22, 2026, 81.0 MB size, optional 46.9 MB voice encoder, 19 ms iPhone and 48 ms Android medians, license called \"Neuphonic Open License\"."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b7c",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l79",
+            "_type": "link",
+            "href": "https://github.com/neuphonic/neutts",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s78",
+            "marks": [],
+            "text": "Neuphonic, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s7a",
+            "marks": ["l79"],
+            "text": "neutts"
+          },
+          {
+            "_type": "span",
+            "_key": "s7b",
+            "marks": [],
+            "text": "\" (GitHub README) — platform list, 37M count excludes the audio decoder, Neural Engine use on M2 or newer Macs, code license, Qwen3-TTS parts under Apache 2.0."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b7h",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l7e",
+            "_type": "link",
+            "href": "https://huggingface.co/neuphonic/neutts-mini-1/blob/main/LICENSE",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7d",
+            "marks": [],
+            "text": "Neuphonic, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s7f",
+            "marks": ["l7e"],
+            "text": "NeuTTS Open License v1.1"
+          },
+          {
+            "_type": "span",
+            "_key": "s7g",
+            "marks": [],
+            "text": "\" — US$1,000,000 revenue threshold, commercial use above it not licensed, Outputs covered, last updated December 22, 2026."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      }
+    ],
+    "officialLink": "https://www.neuphonic.com/blog/introducing-neutts-mini-1",
+    "officialLinkLabel": "Neuphonic — Introducing NeuTTS Mini 1"
+  },
+  {
     "_id": "ai-update-vercel-ai-gateway-kimi-k3-2-flash",
     "title": "Vercel AI Gateway adds Kimi K3.2 Flash with 1M-token context",
     "summary": "Moonshot AI's Kimi K3.2 Flash is on Vercel AI Gateway as moonshotai/kimi-k3.2-flash, with 1M-token context. See prices, setup and open questions.",
