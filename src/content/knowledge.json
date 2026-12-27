@@ -1,5 +1,774 @@
 [
   {
+    "_id": "knowledge-how-does-ai-image-search-work",
+    "title": "How does AI image search work — finding pictures by text or by another picture?",
+    "summary": "AI image search can rank pictures by comparing their embeddings with one made from your words or photo. A close match can still be the wrong flower species.",
+    "slug": "how-does-ai-image-search-work",
+    "publishedAt": "2026-12-26T00:07:33+09:00",
+    "updatedAt": "2026-12-26T00:07:33+09:00",
+    "category": "How AI Works",
+    "categorySlug": "how-ai-works",
+    "layer": "topics",
+    "tags": ["model-types", "training"],
+    "keywords": [
+      "how does AI image search work",
+      "text to image search",
+      "find similar images",
+      "search by photo",
+      "image embeddings",
+      "CLIP image search",
+      "cosine similarity"
+    ],
+    "thumbnail": {
+      "_type": "image",
+      "alt": "A brass magnifying glass rests over a fan of photographs of similar yellow flowers.",
+      "caption": "The magnifying glass stands for the search for a close match among similar photos. · DECHIVE",
+      "asset": {
+        "_id": "55531d5d19302c464e5b259d9358eecbfcddf2ac-1672x941",
+        "url": "/media/55531d5d19302c464e5b259d9358eecbfcddf2ac-1672x941",
+        "metadata": {
+          "dimensions": {
+            "width": 1672,
+            "height": 941,
+            "aspectRatio": 1.7768331562167907
+          }
+        }
+      }
+    },
+    "bodyText": "AI image search can find pictures by turning your words or photo into a list of numbers called an embedding and comparing it with embeddings of other pictures. You can describe a flower you remember or show a photo of one you can’t name. Both searches can use the same collection of pictures. [2]\n\nOn December 25, 2026, DeepSeek announced both options for its Search API. When you search with a picture, you can also add a description or select a region of the image. DeepSeek’s announcement leaves the scoring method open. The examples below use OpenAI’s CLIP model and the image search example from Sentence Transformers. [1] [2]\n\nWhat changes when you switch from words to a photo?\n\nImagine you want a picture of a yellow flower with a dark center. You have a photo of one in a vase, but you want to see the flower growing outdoors. Which input would you choose?\n\nWith text, you choose which details to mention. You can ask for the outdoor setting even if the only photo you have was taken indoors. A text encoder, the part of the model that reads words, turns the description into an embedding. The search can then compare that embedding directly with pictures, even if nobody has written captions for them. [2] [4] [5]\n\nWith a picture, you can show details you struggle to name. Think of the way the petals curve. An image encoder turns your example into an embedding, just as it does for the pictures in the collection. The model can compare the images without first deciding what to call the flower. [2]\n\nHow can words and pictures share a scale?\n\nA caption and a photograph start out in different forms. The trick is to train the parts that read them together. OpenAI trained CLIP by giving it an image and a choice of text snippets. The task was to pick the text that originally went with the image. [3]\n\nImagine a training photo of flowers in a vase. One description mentions a bouquet. Another describes a car. To pick the right description, the model needs to learn which visual features tend to go with words like “bouquet.” The exact wording can differ from what you later type into search. [3]\n\nThe result is a shared space. Think of each embedding as an arrow drawn from the same starting point. The text encoder and image encoder learn to place related words and pictures in similar directions. That makes it possible to compare a phrase with a photograph using the same kind of math you would use to compare a pair of photographs. [2] [4]\n\nHow does cosine similarity put the results in order?\n\nPicture those arrows again. Cosine similarity measures how closely the arrows point in the same direction. The smaller the angle between them, the higher the score. Stretching an arrow without turning it leaves the score unchanged. OpenAI’s CLIP code uses scaled cosine similarity to score image and text pairs. [4]\n\nSuppose the collection contains a garden photo and a studio shot of a bouquet. For the outdoor description, imagine the garden photo’s arrow points closer to the query arrow. The garden photo ranks higher. Now replace the words with your vase photo. If the new arrow lines up better with the studio shot, the order flips.\n\nOnly the query arrow had to change.\n\nWhy might the closest match be the wrong flower?\n\nEven if every flower in the collection belongs to a different species from yours, some picture can still earn the highest score. That score tells you how the candidates compare for this query. It gives you no proof of the flower’s identity.\n\nOpenAI found that CLIP struggled to distinguish flower species compared with models trained specifically for that task. Finding a photo that looks right for a garden poster and identifying the plant in your garden are different jobs. [3]\n\nHow to check what your search is matching\n\nTry changing one part of the query at a time. Keep the collection the same if you can.\n\nTest the setting. Search for the yellow flower, then add “growing outdoors.” Check whether garden scenes move ahead of bouquets.\n\nTest the subject. Search with the full photo. Then select just the flower if the tool supports region selection. Check whether the results still feature vases. [1]\n\nTest the detail you care about. Compare the centers and petal shapes yourself. If you need a species name, treat the results as leads and check the identification separately. [3]\n\nWords and photos give you different ways to describe what matters, and the same similarity comparison can rank pictures for either one. [2]\n\nSources checked\n\nDeepSeek, \"Change Log\" — Announcement date, search modes and optional inputs.\n\nSentence Transformers, \"Image Search\" — Shared embeddings and searches with text or images.\n\nOpenAI, \"CLIP: Connecting text and images\" — Training task and limits on identifying flower species.\n\nOpenAI, \"CLIP\" — Separate encoders and scaled cosine scores.\n\nUltralytics, \"Similarity Search\" — Text search over raw images with no manual labels or annotation. Search What you give the model What the model compares Text-to-image “Yellow flower with a dark center growing outdoors” Your text embedding against image embeddings Image-to-image Your photo of the flower in a vase Your photo’s embedding against image embeddings",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "b4",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2",
+            "_type": "link",
+            "href": "https://www.sbert.net/examples/sentence_transformer/applications/image-search/README.html",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s0",
+            "marks": ["strong"],
+            "text": "AI image search can find pictures by turning your words or photo into a list of numbers called an embedding and comparing it with embeddings of other pictures."
+          },
+          {
+            "_type": "span",
+            "_key": "s1",
+            "marks": [],
+            "text": " You can describe a flower you remember or show a photo of one you can’t name. Both searches can use the same collection of pictures. "
+          },
+          { "_type": "span", "_key": "s3", "marks": ["l2"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bb",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6",
+            "_type": "link",
+            "href": "https://api-docs.deepseek.com/updates",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l9",
+            "_type": "link",
+            "href": "https://www.sbert.net/examples/sentence_transformer/applications/image-search/README.html",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5",
+            "marks": [],
+            "text": "On December 25, 2026, DeepSeek announced both options for its Search API. When you search with a picture, you can also add a description or select a region of the image. DeepSeek’s announcement leaves the scoring method open. The examples below use OpenAI’s CLIP model and the image search example from Sentence Transformers. "
+          },
+          { "_type": "span", "_key": "s7", "marks": ["l6"], "text": "[1]" },
+          { "_type": "span", "_key": "s8", "marks": [], "text": " " },
+          { "_type": "span", "_key": "sa", "marks": ["l9"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bd",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sc",
+            "marks": [],
+            "text": "What changes when you switch from words to a photo?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bf",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "se",
+            "marks": [],
+            "text": "Imagine you want a picture of a yellow flower with a dark center. You have a photo of one in a vase, but you want to see the flower growing outdoors. Which input would you choose?"
+          }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "tj",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "rg",
+            "cells": [
+              "Search",
+              "What you give the model",
+              "What the model compares"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rh",
+            "cells": [
+              "Text-to-image",
+              "“Yellow flower with a dark center growing outdoors”",
+              "Your text embedding against image embeddings"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "ri",
+            "cells": [
+              "Image-to-image",
+              "Your photo of the flower in a vase",
+              "Your photo’s embedding against image embeddings"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bu",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lm",
+            "_type": "link",
+            "href": "https://www.sbert.net/examples/sentence_transformer/applications/image-search/README.html",
+            "openInNewTab": true
+          },
+          {
+            "_key": "lp",
+            "_type": "link",
+            "href": "https://github.com/openai/CLIP",
+            "openInNewTab": true
+          },
+          {
+            "_key": "ls",
+            "_type": "link",
+            "href": "https://docs.ultralytics.com/guides/similarity-search",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sk",
+            "marks": ["strong"],
+            "text": "With text, you choose which details to mention."
+          },
+          {
+            "_type": "span",
+            "_key": "sl",
+            "marks": [],
+            "text": " You can ask for the outdoor setting even if the only photo you have was taken indoors. A text encoder, the part of the model that reads words, turns the description into an embedding. The search can then compare that embedding directly with pictures, even if nobody has written captions for them. "
+          },
+          { "_type": "span", "_key": "sn", "marks": ["lm"], "text": "[2]" },
+          { "_type": "span", "_key": "so", "marks": [], "text": " " },
+          { "_type": "span", "_key": "sq", "marks": ["lp"], "text": "[4]" },
+          { "_type": "span", "_key": "sr", "marks": [], "text": " " },
+          { "_type": "span", "_key": "st", "marks": ["ls"], "text": "[5]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bz",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lx",
+            "_type": "link",
+            "href": "https://www.sbert.net/examples/sentence_transformer/applications/image-search/README.html",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sv",
+            "marks": ["strong"],
+            "text": "With a picture, you can show details you struggle to name."
+          },
+          {
+            "_type": "span",
+            "_key": "sw",
+            "marks": [],
+            "text": " Think of the way the petals curve. An image encoder turns your example into an embedding, just as it does for the pictures in the collection. The model can compare the images without first deciding what to call the flower. "
+          },
+          { "_type": "span", "_key": "sy", "marks": ["lx"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "bodyImage",
+        "_key": "i10",
+        "alt": "A text encoder turns words into a query embedding. An image encoder does the same for a photo. Either query is compared with the same collection of image embeddings to rank pictures.",
+        "caption": "The input changes, but both searches can rank the same collection by similarity. · DECHIVE",
+        "asset": {
+          "_id": "9548edf65e266dba084903e7c5d23a590c6d3066-1672x941",
+          "url": "/media/9548edf65e266dba084903e7c5d23a590c6d3066-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
+        "_type": "block",
+        "_key": "b12",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s11",
+            "marks": [],
+            "text": "How can words and pictures share a scale?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b16",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l14",
+            "_type": "link",
+            "href": "https://openai.com/index/clip/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s13",
+            "marks": [],
+            "text": "A caption and a photograph start out in different forms. The trick is to train the parts that read them together. OpenAI trained CLIP by giving it an image and a choice of text snippets. The task was to pick the text that originally went with the image. "
+          },
+          { "_type": "span", "_key": "s15", "marks": ["l14"], "text": "[3]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1a",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l18",
+            "_type": "link",
+            "href": "https://openai.com/index/clip/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s17",
+            "marks": [],
+            "text": "Imagine a training photo of flowers in a vase. One description mentions a bouquet. Another describes a car. To pick the right description, the model needs to learn which visual features tend to go with words like “bouquet.” The exact wording can differ from what you later type into search. "
+          },
+          { "_type": "span", "_key": "s19", "marks": ["l18"], "text": "[3]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1h",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1c",
+            "_type": "link",
+            "href": "https://www.sbert.net/examples/sentence_transformer/applications/image-search/README.html",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l1f",
+            "_type": "link",
+            "href": "https://github.com/openai/CLIP",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1b",
+            "marks": [],
+            "text": "The result is a shared space. Think of each embedding as an arrow drawn from the same starting point. The text encoder and image encoder learn to place related words and pictures in similar directions. That makes it possible to compare a phrase with a photograph using the same kind of math you would use to compare a pair of photographs. "
+          },
+          { "_type": "span", "_key": "s1d", "marks": ["l1c"], "text": "[2]" },
+          { "_type": "span", "_key": "s1e", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s1g", "marks": ["l1f"], "text": "[4]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1j",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1i",
+            "marks": [],
+            "text": "How does cosine similarity put the results in order?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1p",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1n",
+            "_type": "link",
+            "href": "https://github.com/openai/CLIP",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1k",
+            "marks": [],
+            "text": "Picture those arrows again. "
+          },
+          {
+            "_type": "span",
+            "_key": "s1l",
+            "marks": ["strong"],
+            "text": "Cosine similarity measures how closely the arrows point in the same direction."
+          },
+          {
+            "_type": "span",
+            "_key": "s1m",
+            "marks": [],
+            "text": " The smaller the angle between them, the higher the score. Stretching an arrow without turning it leaves the score unchanged. OpenAI’s CLIP code uses scaled cosine similarity to score image and text pairs. "
+          },
+          { "_type": "span", "_key": "s1o", "marks": ["l1n"], "text": "[4]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1r",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1q",
+            "marks": [],
+            "text": "Suppose the collection contains a garden photo and a studio shot of a bouquet. For the outdoor description, imagine the garden photo’s arrow points closer to the query arrow. The garden photo ranks higher. Now replace the words with your vase photo. If the new arrow lines up better with the studio shot, the order flips."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1t",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1s",
+            "marks": [],
+            "text": "Only the query arrow had to change."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1v",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1u",
+            "marks": [],
+            "text": "Why might the closest match be the wrong flower?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1x",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1w",
+            "marks": [],
+            "text": "Even if every flower in the collection belongs to a different species from yours, some picture can still earn the highest score. That score tells you how the candidates compare for this query. It gives you no proof of the flower’s identity."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b21",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1z",
+            "_type": "link",
+            "href": "https://openai.com/index/clip/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1y",
+            "marks": [],
+            "text": "OpenAI found that CLIP struggled to distinguish flower species compared with models trained specifically for that task. Finding a photo that looks right for a garden poster and identifying the plant in your garden are different jobs. "
+          },
+          { "_type": "span", "_key": "s20", "marks": ["l1z"], "text": "[3]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b23",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s22",
+            "marks": [],
+            "text": "How to check what your search is matching"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b25",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s24",
+            "marks": [],
+            "text": "Try changing one part of the query at a time. Keep the collection the same if you can."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b28",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s26",
+            "marks": ["strong"],
+            "text": "Test the setting."
+          },
+          {
+            "_type": "span",
+            "_key": "s27",
+            "marks": [],
+            "text": " Search for the yellow flower, then add “growing outdoors.” Check whether garden scenes move ahead of bouquets."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2d",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2b",
+            "_type": "link",
+            "href": "https://api-docs.deepseek.com/updates",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s29",
+            "marks": ["strong"],
+            "text": "Test the subject."
+          },
+          {
+            "_type": "span",
+            "_key": "s2a",
+            "marks": [],
+            "text": " Search with the full photo. Then select just the flower if the tool supports region selection. Check whether the results still feature vases. "
+          },
+          { "_type": "span", "_key": "s2c", "marks": ["l2b"], "text": "[1]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2i",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2g",
+            "_type": "link",
+            "href": "https://openai.com/index/clip/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2e",
+            "marks": ["strong"],
+            "text": "Test the detail you care about."
+          },
+          {
+            "_type": "span",
+            "_key": "s2f",
+            "marks": [],
+            "text": " Compare the centers and petal shapes yourself. If you need a species name, treat the results as leads and check the identification separately. "
+          },
+          { "_type": "span", "_key": "s2h", "marks": ["l2g"], "text": "[3]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2n",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2l",
+            "_type": "link",
+            "href": "https://www.sbert.net/examples/sentence_transformer/applications/image-search/README.html",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2j",
+            "marks": ["strong"],
+            "text": "Words and photos give you different ways to describe what matters, and the same similarity comparison can rank pictures for either one."
+          },
+          { "_type": "span", "_key": "s2k", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s2m", "marks": ["l2l"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2p",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2o",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2u",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2r",
+            "_type": "link",
+            "href": "https://api-docs.deepseek.com/updates",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2q",
+            "marks": [],
+            "text": "DeepSeek, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s2s",
+            "marks": ["l2r"],
+            "text": "Change Log"
+          },
+          {
+            "_type": "span",
+            "_key": "s2t",
+            "marks": [],
+            "text": "\" — Announcement date, search modes and optional inputs."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2z",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2w",
+            "_type": "link",
+            "href": "https://www.sbert.net/examples/sentence_transformer/applications/image-search/README.html",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2v",
+            "marks": [],
+            "text": "Sentence Transformers, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s2x",
+            "marks": ["l2w"],
+            "text": "Image Search"
+          },
+          {
+            "_type": "span",
+            "_key": "s2y",
+            "marks": [],
+            "text": "\" — Shared embeddings and searches with text or images."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b34",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l31",
+            "_type": "link",
+            "href": "https://openai.com/index/clip/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s30", "marks": [], "text": "OpenAI, \"" },
+          {
+            "_type": "span",
+            "_key": "s32",
+            "marks": ["l31"],
+            "text": "CLIP: Connecting text and images"
+          },
+          {
+            "_type": "span",
+            "_key": "s33",
+            "marks": [],
+            "text": "\" — Training task and limits on identifying flower species."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b39",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l36",
+            "_type": "link",
+            "href": "https://github.com/openai/CLIP",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s35", "marks": [], "text": "OpenAI, \"" },
+          { "_type": "span", "_key": "s37", "marks": ["l36"], "text": "CLIP" },
+          {
+            "_type": "span",
+            "_key": "s38",
+            "marks": [],
+            "text": "\" — Separate encoders and scaled cosine scores."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3e",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3b",
+            "_type": "link",
+            "href": "https://docs.ultralytics.com/guides/similarity-search",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3a",
+            "marks": [],
+            "text": "Ultralytics, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s3c",
+            "marks": ["l3b"],
+            "text": "Similarity Search"
+          },
+          {
+            "_type": "span",
+            "_key": "s3d",
+            "marks": [],
+            "text": "\" — Text search over raw images with no manual labels or annotation."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      }
+    ]
+  },
+  {
     "_id": "knowledge-what-is-a-looped-language-model",
     "title": "What is a looped language model — and why can more loops give better answers?",
     "summary": "A looped language model reuses the same layers to refine its work before predicting the next token. Extra passes cost more per token but can shorten the answer.",
