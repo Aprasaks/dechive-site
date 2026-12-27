@@ -1,5 +1,1556 @@
 [
   {
+    "_id": "ai-update-vercel-ai-gateway-kimi-k3-2-flash",
+    "title": "Vercel AI Gateway adds Kimi K3.2 Flash with 1M-token context",
+    "summary": "Moonshot AI's Kimi K3.2 Flash is on Vercel AI Gateway as moonshotai/kimi-k3.2-flash, with 1M-token context. See prices, setup and open questions.",
+    "slug": "vercel-ai-gateway-kimi-k3-2-flash",
+    "publishedAt": "2026-12-27T03:00:00.000Z",
+    "updatedAt": "2026-12-27T00:01:38+09:00",
+    "thumbnail": {
+      "_type": "image",
+      "alt": "Vercel changelog page titled Kimi K3.2 Flash now available on AI Gateway, dated December 25, 2026, by Jerilyn Zheng and Zachary Chen",
+      "caption": "Source: Vercel official changelog (screenshot)",
+      "asset": {
+        "_id": "83faba3b3c9b22478a781584664ee8e4c42b49a0-1672x941",
+        "url": "/media/83faba3b3c9b22478a781584664ee8e4c42b49a0-1672x941",
+        "metadata": {
+          "dimensions": {
+            "width": 1672,
+            "height": 941,
+            "aspectRatio": 1.7768331562167907
+          }
+        }
+      }
+    },
+    "bodyText": "Dates and scope\n\nAnnounced: December 25, 2026 (Vercel changelog, by Jerilyn Zheng and Zachary Chen) [1]\n\nMoonshot AI's own launch: SiliconANGLE reported it on December 22, 2026 [4]. Moonshot's blog post shows no date [3]. DECHIVE did not find the launch date in an official Moonshot source.\n\nRecorded by DECHIVE: December 27, 2026, 12:00 KST\n\nAvailability: Vercel AI Gateway, through the AI SDK, an OpenAI-compatible API, Vercel's fx tool, and coding agents [1]. The Gateway model page says there is no free tier; you need AI Gateway Credits [2]. Regions: not stated in official sources.\n\nWhat was announced?\n\nOn December 25, 2026, Vercel said Kimi K3.2 Flash is available on Vercel AI Gateway [1]. The model ID is moonshotai/kimi-k3.2-flash [1].\n\nKimi K3.2 Flash is Moonshot AI's first Flash model. Vercel calls it a smaller model in the Kimi K3 family, built for speed and cost [1]. Kimi K3.2 Flash has a context window of 1M tokens [1]. The Gateway model page lists it as 1,048,576 tokens [2].\n\nVercel's changelog makes three claims about cost:\n\nKimi K3.2 Flash is \"85%+ cheaper\" per token than Kimi K3.1 Pro [1].\n\nAI Gateway shows the provider's price \"with no markup\" [1].\n\nAI Gateway does not charge a platform fee on inference. Vercel says this also covers Bring Your Own Key (BYOK) requests [1].\n\nVercel also notes a limit. Moonshot still recommends Kimi K3.1 Pro for the most demanding tasks [1].\n\nHow much does Kimi K3.2 Flash cost on AI Gateway?\n\nPrices are in US dollars per 1 million tokens, from the Gateway model page as of December 27, 2026 [2].\n\nThe input, output and cached input prices are the same on both pages. That matches Vercel's \"no markup\" claim.\n\nThe \"85%+ cheaper\" figure comes from Vercel [1]. Moonshot's blog post gives no percentage comparison with Kimi K3.1 Pro [3]. Vercel does not say which K3.1 Pro price it compared against. On the Gateway's Kimi K3.1 Pro page, the Moonshot AI provider row lists $2 input, $10 output and $0.20 cached input per 1M tokens, while the page's headline price is $0.7 input and $3.94 output [5]. The \"85%+\" figure fits the Moonshot AI rates, not the headline rates.\n\nHow do I call Kimi K3.2 Flash?\n\nVercel lists four ways [1]:\n\nA short AI SDK example:\n\nVercel says the Gateway gives you a unified API, usage and cost tracking, and retries and failover [1].\n\nWhat is Kimi K3.2 Flash good for?\n\nVercel names high-volume and latency-sensitive work: document processing, information extraction, classification, real-time assistants and browser use [1].\n\nMoonshot's blog adds some points [3]:\n\nKimi K3.2 Flash supports image and video input.\n\nMoonshot suggests pairing it with Kimi K3.1 Pro. Pro handles orchestration and task breakdown, and Flash works as a subagent for parallel tasks.\n\nKnown issues: Kimi K3.2 Flash can over-explain, can overthink at Max reasoning effort, and may explore files outside a task's scope. Moonshot suggests stating the length or format you want, and setting clear access limits.\n\nThe Gateway model page lists vision input [2]. It does not say whether video input works through the Gateway.\n\nWhat the official sources don't say\n\nBenchmarks. Vercel's changelog gives none [1].\n\nRate limits and regions on AI Gateway.\n\nWhether video input works through AI Gateway.\n\nWhich backend serves Gateway requests. Moonshot's blog said the Kimi API would open \"in the coming weeks\" [3]. We did not confirm whether the Kimi API is open now.\n\nThe exact price basis for the \"85%+ cheaper\" figure.\n\nMoonshot AI's official launch date.\n\nZero data retention: the changelog lists \"Zero Data Retention support\" as a general AI Gateway feature [1], but the Kimi K3.2 Flash model page shows ZDR \"No\" for the Moonshot AI provider [2]. Neither page explains what data is kept or for how long. Before\n\nMoonshot AI's Kimi K3.2 Flash was in Kimi's own apps: Kimi.com, the Kimi app, Kimi Work and Kimi Code [3]. Moonshot's blog said API access was coming \"soon\" [3].\n\nNow\n\nSince December 25, 2026, developers can call Kimi K3.2 Flash through Vercel AI Gateway with the ID moonshotai/kimi-k3.2-flash [1]. The listed price is $0.30 input and $1.20 output per 1M tokens, with no Gateway markup [2].\n\nWhat it means — DECHIVE's read\n\nFor teams already on Vercel AI Gateway, trying Kimi K3.2 Flash may be a one-line change: the model ID. The price on the Gateway matches Moonshot's own list, so the main reason to choose the Gateway is likely the tooling, not the price.\n\nA low price per token may not mean a low bill. Moonshot itself warns that the model can over-explain. SiliconANGLE cited an independent Artificial Analysis report in which the model generated 277,000 tokens per task [4]. Measure tokens per task on your own work before you move traffic. Use case A — You process many documents\n\nWho it's for: teams that extract fields or classify large batches of text.\n\nHow to start: send a sample batch to moonshotai/kimi-k3.2-flash and compare output quality and tokens with your current model.\n\nWatch out: ask for a fixed format, such as JSON with set fields. Moonshot says the model can over-explain [3].\n\nUse case B — You run a coding or browser agent\n\nWho it's for: developers who run many agent steps.\n\nHow to start: Moonshot suggests Kimi K3.1 Pro as the planner and Kimi K3.2 Flash as parallel subagents [3].\n\nWatch out: the model may explore files outside the task. Use a sandbox or permission controls [3].\n\nUse case C — You handle sensitive data\n\nWho it's for: teams with privacy or compliance rules.\n\nHow to start: check the Gateway model page. As of December 27, 2026, it shows ZDR as \"No\" for the Moonshot AI provider [2].\n\nWatch out: AI Gateway lists ZDR support in general [1], but that does not appear to cover this model. Ask Vercel what is kept before you send private data.\n\nSources checked\n\nVercel, \"Kimi K3.2 Flash now available on AI Gateway\" — date, authors, model ID, 1M-token context, 85%+ cheaper than K3.1 Pro, no markup, no platform fee including BYOK, ways to call, suggested uses, K3.1 Pro still recommended for demanding tasks, \"Zero Data Retention support\" as a Gateway feature.\n\nVercel, \"Kimi K3.2 Flash — AI Gateway model page\" — 1,048,576-token context, prices, vision input, ZDR \"No\", no free tier.\n\nMoonshot AI, \"Kimi K3.2 Flash\" (Kimi blog) — Kimi API prices, image and video input, app availability, API \"in the coming weeks\", pairing with K3.1 Pro, known issues.\n\nSiliconANGLE, \"Moonshot launches Kimi K3.2 Flash, the company's first small model for everyday work\" — Moonshot launch reported December 22, 2026; 277,000 tokens per task in an independent Artificial Analysis report.\n\nVercel, \"Kimi K3.1 Pro — AI Gateway model page\" — Moonshot AI provider prices ($2 input, $10 output, $0.20 cached input per 1M tokens), headline price $0.7 input and $3.94 output.",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "b1",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s0",
+            "marks": [],
+            "text": "Dates and scope"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3",
+            "_type": "link",
+            "href": "https://vercel.com/changelog/kimi-k3-2-flash-now-available-on-ai-gateway",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2",
+            "marks": [],
+            "text": "Announced: December 25, 2026 (Vercel changelog, by Jerilyn Zheng and Zachary Chen) "
+          },
+          { "_type": "span", "_key": "s4", "marks": ["l3"], "text": "[1]" }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bd",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l7",
+            "_type": "link",
+            "href": "https://siliconangle.com/2026/12/22/moonshot-launches-kimi-k3-2-flash-the-companys-first-small-model-for-everyday-work",
+            "openInNewTab": true
+          },
+          {
+            "_key": "la",
+            "_type": "link",
+            "href": "https://www.kimi.com/blog/kimi-k3-2-flash",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6",
+            "marks": [],
+            "text": "Moonshot AI's own launch: SiliconANGLE reported it on December 22, 2026 "
+          },
+          { "_type": "span", "_key": "s8", "marks": ["l7"], "text": "[4]" },
+          {
+            "_type": "span",
+            "_key": "s9",
+            "marks": [],
+            "text": ". Moonshot's blog post shows no date "
+          },
+          { "_type": "span", "_key": "sb", "marks": ["la"], "text": "[3]" },
+          {
+            "_type": "span",
+            "_key": "sc",
+            "marks": [],
+            "text": ". DECHIVE did not find the launch date in an official Moonshot source."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bf",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "se",
+            "marks": [],
+            "text": "Recorded by DECHIVE: December 27, 2026, 12:00 KST"
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bp",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lj",
+            "_type": "link",
+            "href": "https://vercel.com/changelog/kimi-k3-2-flash-now-available-on-ai-gateway",
+            "openInNewTab": true
+          },
+          {
+            "_key": "lm",
+            "_type": "link",
+            "href": "https://vercel.com/ai-gateway/models/moonshotai/kimi-k3.2-flash",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sg",
+            "marks": [],
+            "text": "Availability: Vercel AI Gateway, through the AI SDK, an OpenAI-compatible API, Vercel's "
+          },
+          { "_type": "span", "_key": "sh", "marks": ["code"], "text": "fx" },
+          {
+            "_type": "span",
+            "_key": "si",
+            "marks": [],
+            "text": " tool, and coding agents "
+          },
+          { "_type": "span", "_key": "sk", "marks": ["lj"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "sl",
+            "marks": [],
+            "text": ". The Gateway model page says there is no free tier; you need AI Gateway Credits "
+          },
+          { "_type": "span", "_key": "sn", "marks": ["lm"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "so",
+            "marks": [],
+            "text": ". Regions: not stated in official sources."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "br",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sq",
+            "marks": [],
+            "text": "What was announced?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b11",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lt",
+            "_type": "link",
+            "href": "https://vercel.com/changelog/kimi-k3-2-flash-now-available-on-ai-gateway",
+            "openInNewTab": true
+          },
+          {
+            "_key": "ly",
+            "_type": "link",
+            "href": "https://vercel.com/changelog/kimi-k3-2-flash-now-available-on-ai-gateway",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "ss",
+            "marks": [],
+            "text": "On December 25, 2026, Vercel said Kimi K3.2 Flash is available on Vercel AI Gateway "
+          },
+          { "_type": "span", "_key": "su", "marks": ["lt"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "sv",
+            "marks": [],
+            "text": ". The model ID is "
+          },
+          {
+            "_type": "span",
+            "_key": "sw",
+            "marks": ["code"],
+            "text": "moonshotai/kimi-k3.2-flash"
+          },
+          { "_type": "span", "_key": "sx", "marks": [], "text": " " },
+          { "_type": "span", "_key": "sz", "marks": ["ly"], "text": "[1]" },
+          { "_type": "span", "_key": "s10", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1c",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l13",
+            "_type": "link",
+            "href": "https://vercel.com/changelog/kimi-k3-2-flash-now-available-on-ai-gateway",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l16",
+            "_type": "link",
+            "href": "https://vercel.com/changelog/kimi-k3-2-flash-now-available-on-ai-gateway",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l19",
+            "_type": "link",
+            "href": "https://vercel.com/ai-gateway/models/moonshotai/kimi-k3.2-flash",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s12",
+            "marks": [],
+            "text": "Kimi K3.2 Flash is Moonshot AI's first Flash model. Vercel calls it a smaller model in the Kimi K3 family, built for speed and cost "
+          },
+          { "_type": "span", "_key": "s14", "marks": ["l13"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s15",
+            "marks": [],
+            "text": ". Kimi K3.2 Flash has a context window of 1M tokens "
+          },
+          { "_type": "span", "_key": "s17", "marks": ["l16"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s18",
+            "marks": [],
+            "text": ". The Gateway model page lists it as 1,048,576 tokens "
+          },
+          { "_type": "span", "_key": "s1a", "marks": ["l19"], "text": "[2]" },
+          { "_type": "span", "_key": "s1b", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1e",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1d",
+            "marks": [],
+            "text": "Vercel's changelog makes three claims about cost:"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1j",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1g",
+            "_type": "link",
+            "href": "https://vercel.com/changelog/kimi-k3-2-flash-now-available-on-ai-gateway",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1f",
+            "marks": [],
+            "text": "Kimi K3.2 Flash is \"85%+ cheaper\" per token than Kimi K3.1 Pro "
+          },
+          { "_type": "span", "_key": "s1h", "marks": ["l1g"], "text": "[1]" },
+          { "_type": "span", "_key": "s1i", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1o",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1l",
+            "_type": "link",
+            "href": "https://vercel.com/changelog/kimi-k3-2-flash-now-available-on-ai-gateway",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1k",
+            "marks": [],
+            "text": "AI Gateway shows the provider's price \"with no markup\" "
+          },
+          { "_type": "span", "_key": "s1m", "marks": ["l1l"], "text": "[1]" },
+          { "_type": "span", "_key": "s1n", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1t",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1q",
+            "_type": "link",
+            "href": "https://vercel.com/changelog/kimi-k3-2-flash-now-available-on-ai-gateway",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1p",
+            "marks": [],
+            "text": "AI Gateway does not charge a platform fee on inference. Vercel says this also covers Bring Your Own Key (BYOK) requests "
+          },
+          { "_type": "span", "_key": "s1r", "marks": ["l1q"], "text": "[1]" },
+          { "_type": "span", "_key": "s1s", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1y",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1v",
+            "_type": "link",
+            "href": "https://vercel.com/changelog/kimi-k3-2-flash-now-available-on-ai-gateway",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1u",
+            "marks": [],
+            "text": "Vercel also notes a limit. Moonshot still recommends Kimi K3.1 Pro for the most demanding tasks "
+          },
+          { "_type": "span", "_key": "s1w", "marks": ["l1v"], "text": "[1]" },
+          { "_type": "span", "_key": "s1x", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b20",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1z",
+            "marks": [],
+            "text": "How much does Kimi K3.2 Flash cost on AI Gateway?"
+          }
+        ]
+      },
+      {
+        "_type": "relatedImage",
+        "_key": "i21",
+        "alt": "Price card for Kimi K3.2 Flash on Vercel AI Gateway, as of December 27, 2026. Model ID moonshotai/kimi-k3.2-flash. Context window 1M tokens. Input 0.30 US dollars per 1 million tokens. Output 1.20 US dollars per 1 million tokens. Cached input 0.006 US dollars per 1 million tokens. A note says Vercel states no markup on provider prices and no platform fee on inference, and that Vercel says the model is 85 percent or more cheaper per token than Kimi K3.1 Pro.",
+        "caption": "Kimi K3.2 Flash on AI Gateway: $0.30 in, $1.20 out per 1M tokens, no Gateway markup. Information: Vercel · DECHIVE",
+        "asset": {
+          "_id": "724944f659695aa3a92f1c2b97ed0f7699f97acc-1672x941",
+          "url": "/media/724944f659695aa3a92f1c2b97ed0f7699f97acc-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
+        "_type": "block",
+        "_key": "b26",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l23",
+            "_type": "link",
+            "href": "https://vercel.com/ai-gateway/models/moonshotai/kimi-k3.2-flash",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s22",
+            "marks": [],
+            "text": "Prices are in US dollars per 1 million tokens, from the Gateway model page as of December 27, 2026 "
+          },
+          { "_type": "span", "_key": "s24", "marks": ["l23"], "text": "[2]" },
+          { "_type": "span", "_key": "s25", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t2c",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r27",
+            "cells": [
+              "Item",
+              "AI Gateway model page [[2]](https://vercel.com/ai-gateway/models/moonshotai/kimi-k3.2-flash)",
+              "Moonshot's blog (Kimi API) [[3]](https://www.kimi.com/blog/kimi-k3-2-flash)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r28",
+            "cells": ["Input", "$0.30", "$0.30"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r29",
+            "cells": ["Output", "$1.20", "$1.20"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2a",
+            "cells": ["Cached input", "$0.006", "$0.006"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2b",
+            "cells": [
+              "Cache write",
+              "From $0.30",
+              "$0.30 (5-minute cache), $0.60 (1-hour cache)"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2e",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2d",
+            "marks": [],
+            "text": "The input, output and cached input prices are the same on both pages. That matches Vercel's \"no markup\" claim."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2p",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2g",
+            "_type": "link",
+            "href": "https://vercel.com/changelog/kimi-k3-2-flash-now-available-on-ai-gateway",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l2j",
+            "_type": "link",
+            "href": "https://www.kimi.com/blog/kimi-k3-2-flash",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l2m",
+            "_type": "link",
+            "href": "https://vercel.com/ai-gateway/models/moonshotai/kimi-k3.1-pro",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2f",
+            "marks": [],
+            "text": "The \"85%+ cheaper\" figure comes from Vercel "
+          },
+          { "_type": "span", "_key": "s2h", "marks": ["l2g"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s2i",
+            "marks": [],
+            "text": ". Moonshot's blog post gives no percentage comparison with Kimi K3.1 Pro "
+          },
+          { "_type": "span", "_key": "s2k", "marks": ["l2j"], "text": "[3]" },
+          {
+            "_type": "span",
+            "_key": "s2l",
+            "marks": [],
+            "text": ". Vercel does not say which K3.1 Pro price it compared against. On the Gateway's Kimi K3.1 Pro page, the Moonshot AI provider row lists $2 input, $10 output and $0.20 cached input per 1M tokens, while the page's headline price is $0.7 input and $3.94 output "
+          },
+          { "_type": "span", "_key": "s2n", "marks": ["l2m"], "text": "[5]" },
+          {
+            "_type": "span",
+            "_key": "s2o",
+            "marks": [],
+            "text": ". The \"85%+\" figure fits the Moonshot AI rates, not the headline rates."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2r",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2q",
+            "marks": [],
+            "text": "How do I call Kimi K3.2 Flash?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2w",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2t",
+            "_type": "link",
+            "href": "https://vercel.com/changelog/kimi-k3-2-flash-now-available-on-ai-gateway",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2s",
+            "marks": [],
+            "text": "Vercel lists four ways "
+          },
+          { "_type": "span", "_key": "s2u", "marks": ["l2t"], "text": "[1]" },
+          { "_type": "span", "_key": "s2v", "marks": [], "text": ":" }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t32",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r2x",
+            "cells": ["Way", "What you set"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2y",
+            "cells": [
+              "AI SDK",
+              "Use the model ID `moonshotai/kimi-k3.2-flash`, for example with `streamText`"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2z",
+            "cells": [
+              "OpenAI-compatible API",
+              "Base URL `https://ai-gateway.vercel.sh/v1` and an `AI_GATEWAY_API_KEY`"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r30",
+            "cells": [
+              "`fx`",
+              "Install, run `fx`, sign in with `/setup`, then `/model moonshotai/kimi-k3.2-flash`"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r31",
+            "cells": [
+              "Coding agents",
+              "Run `npx vercel@latest ai-gateway setup`, then pick the model in your agent"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b34",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s33",
+            "marks": [],
+            "text": "A short AI SDK example:"
+          }
+        ]
+      },
+      {
+        "_type": "code",
+        "_key": "c35",
+        "code": "import { streamText } from 'ai';\n\nconst result = streamText({\n  model: 'moonshotai/kimi-k3.2-flash',\n  prompt: 'Classify this support ticket as billing, bug, or other: ...',\n});",
+        "language": "typescript"
+      },
+      {
+        "_type": "block",
+        "_key": "b3a",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l37",
+            "_type": "link",
+            "href": "https://vercel.com/changelog/kimi-k3-2-flash-now-available-on-ai-gateway",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s36",
+            "marks": [],
+            "text": "Vercel says the Gateway gives you a unified API, usage and cost tracking, and retries and failover "
+          },
+          { "_type": "span", "_key": "s38", "marks": ["l37"], "text": "[1]" },
+          { "_type": "span", "_key": "s39", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3c",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3b",
+            "marks": [],
+            "text": "What is Kimi K3.2 Flash good for?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3h",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3e",
+            "_type": "link",
+            "href": "https://vercel.com/changelog/kimi-k3-2-flash-now-available-on-ai-gateway",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3d",
+            "marks": [],
+            "text": "Vercel names high-volume and latency-sensitive work: document processing, information extraction, classification, real-time assistants and browser use "
+          },
+          { "_type": "span", "_key": "s3f", "marks": ["l3e"], "text": "[1]" },
+          { "_type": "span", "_key": "s3g", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3m",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3j",
+            "_type": "link",
+            "href": "https://www.kimi.com/blog/kimi-k3-2-flash",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3i",
+            "marks": [],
+            "text": "Moonshot's blog adds some points "
+          },
+          { "_type": "span", "_key": "s3k", "marks": ["l3j"], "text": "[3]" },
+          { "_type": "span", "_key": "s3l", "marks": [], "text": ":" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3o",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3n",
+            "marks": [],
+            "text": "Kimi K3.2 Flash supports image and video input."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3q",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3p",
+            "marks": [],
+            "text": "Moonshot suggests pairing it with Kimi K3.1 Pro. Pro handles orchestration and task breakdown, and Flash works as a subagent for parallel tasks."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3s",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3r",
+            "marks": [],
+            "text": "Known issues: Kimi K3.2 Flash can over-explain, can overthink at Max reasoning effort, and may explore files outside a task's scope. Moonshot suggests stating the length or format you want, and setting clear access limits."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3x",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3u",
+            "_type": "link",
+            "href": "https://vercel.com/ai-gateway/models/moonshotai/kimi-k3.2-flash",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3t",
+            "marks": [],
+            "text": "The Gateway model page lists vision input "
+          },
+          { "_type": "span", "_key": "s3v", "marks": ["l3u"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "s3w",
+            "marks": [],
+            "text": ". It does not say whether video input works through the Gateway."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3z",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3y",
+            "marks": [],
+            "text": "What the official sources don't say"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b44",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l41",
+            "_type": "link",
+            "href": "https://vercel.com/changelog/kimi-k3-2-flash-now-available-on-ai-gateway",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s40",
+            "marks": [],
+            "text": "Benchmarks. Vercel's changelog gives none "
+          },
+          { "_type": "span", "_key": "s42", "marks": ["l41"], "text": "[1]" },
+          { "_type": "span", "_key": "s43", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b46",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s45",
+            "marks": [],
+            "text": "Rate limits and regions on AI Gateway."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b48",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s47",
+            "marks": [],
+            "text": "Whether video input works through AI Gateway."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4d",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4a",
+            "_type": "link",
+            "href": "https://www.kimi.com/blog/kimi-k3-2-flash",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s49",
+            "marks": [],
+            "text": "Which backend serves Gateway requests. Moonshot's blog said the Kimi API would open \"in the coming weeks\" "
+          },
+          { "_type": "span", "_key": "s4b", "marks": ["l4a"], "text": "[3]" },
+          {
+            "_type": "span",
+            "_key": "s4c",
+            "marks": [],
+            "text": ". We did not confirm whether the Kimi API is open now."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4f",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4e",
+            "marks": [],
+            "text": "The exact price basis for the \"85%+ cheaper\" figure."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4h",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4g",
+            "marks": [],
+            "text": "Moonshot AI's official launch date."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4p",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4j",
+            "_type": "link",
+            "href": "https://vercel.com/changelog/kimi-k3-2-flash-now-available-on-ai-gateway",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l4m",
+            "_type": "link",
+            "href": "https://vercel.com/ai-gateway/models/moonshotai/kimi-k3.2-flash",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4i",
+            "marks": [],
+            "text": "Zero data retention: the changelog lists \"Zero Data Retention support\" as a general AI Gateway feature "
+          },
+          { "_type": "span", "_key": "s4k", "marks": ["l4j"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s4l",
+            "marks": [],
+            "text": ", but the Kimi K3.2 Flash model page shows ZDR \"No\" for the Moonshot AI provider "
+          },
+          { "_type": "span", "_key": "s4n", "marks": ["l4m"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "s4o",
+            "marks": [],
+            "text": ". Neither page explains what data is kept or for how long."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      }
+    ],
+    "changes": [
+      {
+        "_type": "block",
+        "_key": "b4r",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s4q", "marks": [], "text": "Before" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4z",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4t",
+            "_type": "link",
+            "href": "https://www.kimi.com/blog/kimi-k3-2-flash",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l4w",
+            "_type": "link",
+            "href": "https://www.kimi.com/blog/kimi-k3-2-flash",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4s",
+            "marks": [],
+            "text": "Moonshot AI's Kimi K3.2 Flash was in Kimi's own apps: Kimi.com, the Kimi app, Kimi Work and Kimi Code "
+          },
+          { "_type": "span", "_key": "s4u", "marks": ["l4t"], "text": "[3]" },
+          {
+            "_type": "span",
+            "_key": "s4v",
+            "marks": [],
+            "text": ". Moonshot's blog said API access was coming \"soon\" "
+          },
+          { "_type": "span", "_key": "s4x", "marks": ["l4w"], "text": "[3]" },
+          { "_type": "span", "_key": "s4y", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b51",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s50", "marks": [], "text": "Now" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5b",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l55",
+            "_type": "link",
+            "href": "https://vercel.com/changelog/kimi-k3-2-flash-now-available-on-ai-gateway",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l58",
+            "_type": "link",
+            "href": "https://vercel.com/ai-gateway/models/moonshotai/kimi-k3.2-flash",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s52",
+            "marks": [],
+            "text": "Since December 25, 2026, developers can call Kimi K3.2 Flash through Vercel AI Gateway with the ID "
+          },
+          {
+            "_type": "span",
+            "_key": "s53",
+            "marks": ["code"],
+            "text": "moonshotai/kimi-k3.2-flash"
+          },
+          { "_type": "span", "_key": "s54", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s56", "marks": ["l55"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s57",
+            "marks": [],
+            "text": ". The listed price is $0.30 input and $1.20 output per 1M tokens, with no Gateway markup "
+          },
+          { "_type": "span", "_key": "s59", "marks": ["l58"], "text": "[2]" },
+          { "_type": "span", "_key": "s5a", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5d",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5c",
+            "marks": [],
+            "text": "What it means — DECHIVE's read"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5f",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5e",
+            "marks": [],
+            "text": "For teams already on Vercel AI Gateway, trying Kimi K3.2 Flash may be a one-line change: the model ID. The price on the Gateway matches Moonshot's own list, so the main reason to choose the Gateway is likely the tooling, not the price."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5k",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5h",
+            "_type": "link",
+            "href": "https://siliconangle.com/2026/12/22/moonshot-launches-kimi-k3-2-flash-the-companys-first-small-model-for-everyday-work",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5g",
+            "marks": [],
+            "text": "A low price per token may not mean a low bill. Moonshot itself warns that the model can over-explain. SiliconANGLE cited an independent Artificial Analysis report in which the model generated 277,000 tokens per task "
+          },
+          { "_type": "span", "_key": "s5i", "marks": ["l5h"], "text": "[4]" },
+          {
+            "_type": "span",
+            "_key": "s5j",
+            "marks": [],
+            "text": ". Measure tokens per task on your own work before you move traffic."
+          }
+        ]
+      }
+    ],
+    "possibilities": [
+      {
+        "_type": "block",
+        "_key": "b5m",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5l",
+            "marks": [],
+            "text": "Use case A — You process many documents"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5o",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5n",
+            "marks": [],
+            "text": "Who it's for: teams that extract fields or classify large batches of text."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5s",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5p",
+            "marks": [],
+            "text": "How to start: send a sample batch to "
+          },
+          {
+            "_type": "span",
+            "_key": "s5q",
+            "marks": ["code"],
+            "text": "moonshotai/kimi-k3.2-flash"
+          },
+          {
+            "_type": "span",
+            "_key": "s5r",
+            "marks": [],
+            "text": " and compare output quality and tokens with your current model."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5x",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5u",
+            "_type": "link",
+            "href": "https://www.kimi.com/blog/kimi-k3-2-flash",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5t",
+            "marks": [],
+            "text": "Watch out: ask for a fixed format, such as JSON with set fields. Moonshot says the model can over-explain "
+          },
+          { "_type": "span", "_key": "s5v", "marks": ["l5u"], "text": "[3]" },
+          { "_type": "span", "_key": "s5w", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5z",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5y",
+            "marks": [],
+            "text": "Use case B — You run a coding or browser agent"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b61",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s60",
+            "marks": [],
+            "text": "Who it's for: developers who run many agent steps."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b66",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l63",
+            "_type": "link",
+            "href": "https://www.kimi.com/blog/kimi-k3-2-flash",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s62",
+            "marks": [],
+            "text": "How to start: Moonshot suggests Kimi K3.1 Pro as the planner and Kimi K3.2 Flash as parallel subagents "
+          },
+          { "_type": "span", "_key": "s64", "marks": ["l63"], "text": "[3]" },
+          { "_type": "span", "_key": "s65", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6b",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l68",
+            "_type": "link",
+            "href": "https://www.kimi.com/blog/kimi-k3-2-flash",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s67",
+            "marks": [],
+            "text": "Watch out: the model may explore files outside the task. Use a sandbox or permission controls "
+          },
+          { "_type": "span", "_key": "s69", "marks": ["l68"], "text": "[3]" },
+          { "_type": "span", "_key": "s6a", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6d",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6c",
+            "marks": [],
+            "text": "Use case C — You handle sensitive data"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6f",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6e",
+            "marks": [],
+            "text": "Who it's for: teams with privacy or compliance rules."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6k",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6h",
+            "_type": "link",
+            "href": "https://vercel.com/ai-gateway/models/moonshotai/kimi-k3.2-flash",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6g",
+            "marks": [],
+            "text": "How to start: check the Gateway model page. As of December 27, 2026, it shows ZDR as \"No\" for the Moonshot AI provider "
+          },
+          { "_type": "span", "_key": "s6i", "marks": ["l6h"], "text": "[2]" },
+          { "_type": "span", "_key": "s6j", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6p",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6m",
+            "_type": "link",
+            "href": "https://vercel.com/changelog/kimi-k3-2-flash-now-available-on-ai-gateway",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6l",
+            "marks": [],
+            "text": "Watch out: AI Gateway lists ZDR support in general "
+          },
+          { "_type": "span", "_key": "s6n", "marks": ["l6m"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s6o",
+            "marks": [],
+            "text": ", but that does not appear to cover this model. Ask Vercel what is kept before you send private data."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6r",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6q",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6w",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6t",
+            "_type": "link",
+            "href": "https://vercel.com/changelog/kimi-k3-2-flash-now-available-on-ai-gateway",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s6s", "marks": [], "text": "Vercel, \"" },
+          {
+            "_type": "span",
+            "_key": "s6u",
+            "marks": ["l6t"],
+            "text": "Kimi K3.2 Flash now available on AI Gateway"
+          },
+          {
+            "_type": "span",
+            "_key": "s6v",
+            "marks": [],
+            "text": "\" — date, authors, model ID, 1M-token context, 85%+ cheaper than K3.1 Pro, no markup, no platform fee including BYOK, ways to call, suggested uses, K3.1 Pro still recommended for demanding tasks, \"Zero Data Retention support\" as a Gateway feature."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b71",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6y",
+            "_type": "link",
+            "href": "https://vercel.com/ai-gateway/models/moonshotai/kimi-k3.2-flash",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s6x", "marks": [], "text": "Vercel, \"" },
+          {
+            "_type": "span",
+            "_key": "s6z",
+            "marks": ["l6y"],
+            "text": "Kimi K3.2 Flash — AI Gateway model page"
+          },
+          {
+            "_type": "span",
+            "_key": "s70",
+            "marks": [],
+            "text": "\" — 1,048,576-token context, prices, vision input, ZDR \"No\", no free tier."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b76",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l73",
+            "_type": "link",
+            "href": "https://www.kimi.com/blog/kimi-k3-2-flash",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s72",
+            "marks": [],
+            "text": "Moonshot AI, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s74",
+            "marks": ["l73"],
+            "text": "Kimi K3.2 Flash"
+          },
+          {
+            "_type": "span",
+            "_key": "s75",
+            "marks": [],
+            "text": "\" (Kimi blog) — Kimi API prices, image and video input, app availability, API \"in the coming weeks\", pairing with K3.1 Pro, known issues."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b7b",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l78",
+            "_type": "link",
+            "href": "https://siliconangle.com/2026/12/22/moonshot-launches-kimi-k3-2-flash-the-companys-first-small-model-for-everyday-work",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s77",
+            "marks": [],
+            "text": "SiliconANGLE, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s79",
+            "marks": ["l78"],
+            "text": "Moonshot launches Kimi K3.2 Flash, the company's first small model for everyday work"
+          },
+          {
+            "_type": "span",
+            "_key": "s7a",
+            "marks": [],
+            "text": "\" — Moonshot launch reported December 22, 2026; 277,000 tokens per task in an independent Artificial Analysis report."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b7g",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l7d",
+            "_type": "link",
+            "href": "https://vercel.com/ai-gateway/models/moonshotai/kimi-k3.1-pro",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s7c", "marks": [], "text": "Vercel, \"" },
+          {
+            "_type": "span",
+            "_key": "s7e",
+            "marks": ["l7d"],
+            "text": "Kimi K3.1 Pro — AI Gateway model page"
+          },
+          {
+            "_type": "span",
+            "_key": "s7f",
+            "marks": [],
+            "text": "\" — Moonshot AI provider prices ($2 input, $10 output, $0.20 cached input per 1M tokens), headline price $0.7 input and $3.94 output."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      }
+    ],
+    "officialLink": "https://vercel.com/changelog/kimi-k3-2-flash-now-available-on-ai-gateway",
+    "officialLinkLabel": "Vercel — Changelog: Kimi K3.2 Flash now available on AI Gateway"
+  },
+  {
     "_id": "ai-update-copilot-jetbrains-automations-cron-remote-sessions",
     "title": "Copilot for JetBrains adds cron trigger and remote sessions",
     "summary": "GitHub Copilot for JetBrains IDEs adds a cron trigger for Automations (preview), Continue in Chat, remote sessions, MCP elicitation and proxy exclusions. With remote access on, other Copilot clients can start sessions on your computer by default.",
