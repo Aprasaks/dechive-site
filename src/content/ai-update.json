@@ -1160,6 +1160,1730 @@
     "officialLinkLabel": "GitHub — Changelog: Automations cron trigger and more in Copilot for JetBrains"
   },
   {
+    "_id": "ai-update-deepseek-search-api-image-search",
+    "title": "DeepSeek Search API adds image search; same price as text",
+    "summary": "DeepSeek's Search API now finds images from a text query or from a query image. Image search costs the same as text search: $0.75 per 1,000 successful requests.",
+    "slug": "deepseek-search-api-image-search",
+    "publishedAt": "2026-12-26T03:00:00.000Z",
+    "updatedAt": "2026-12-26T00:09:11+09:00",
+    "thumbnail": {
+      "_type": "image",
+      "alt": "Top of DeepSeek's official API change log page, with the date heading \"Date: 2026-12-25\" and the entry \"Search API now supports image search\", which mentions text-to-image search, image-to-image search, and billing at the same rate as text search",
+      "caption": "Source: DeepSeek official API change log (screenshot)",
+      "asset": {
+        "_id": "4bb5f97068b15b3a922e251f28d68508b5925604-1672x941",
+        "url": "/media/4bb5f97068b15b3a922e251f28d68508b5925604-1672x941",
+        "metadata": {
+          "dimensions": {
+            "width": 1672,
+            "height": 941,
+            "aspectRatio": 1.7768331562167907
+          }
+        }
+      }
+    },
+    "bodyText": "Dates and scope\n\nAnnounced: December 25, 2026 (DeepSeek API change log, entry dated \"2026-12-25\") [1]. The change log gives no time or time zone.\n\nRecorded by DECHIVE: December 26, 2026, 12:00 KST\n\nAvailability: Through DeepSeek's Search API endpoint, POST https://api.deepseek.com/v1/tools/search, with a DeepSeek API key [2]. Regions and account limits: \"Not stated in official sources.\"\n\nWhat was announced\n\nDeepSeek's Search API now supports image search [1]. The Search API is DeepSeek's own web search engine, offered as an API. DeepSeek opened it to developers on October 17, 2026 [1].\n\nThe new feature has two modes [1] [2]:\n\nText to image. You type words. The Search API returns matching images.\n\nImage to image. You send a picture. The Search API finds similar images. You can add a short text hint. You can also mark one area of the picture to search.\n\nThe DeepSeek change log says results include both images and text [1]. The change log also says image search \"is billed at the same rate as text search\" [1].\n\nHow do you call it?\n\nYou use the same endpoint as text search. A field called type picks the mode [2].\n\nSource for the whole table: DeepSeek Search guide [2].\n\nThe region box uses relative numbers: x_min, y_min, x_max and y_max, each from 0 to 1 [2]. Only the area inside the box is searched. The guide's example is {\"x_min\": 0.15, \"y_min\": 0.10, \"x_max\": 0.85, \"y_max\": 0.90} [2].\n\nTwo other optional fields work in both modes. ori_question is \"The user's original question that triggered the search.\" localization is \"An optional IP address used to localize search results\" [2].\n\nWhat are the limits on the query image?\n\nSource for the whole table: DeepSeek Search guide [2].\n\nIf DeepSeek blocks an input image, the API returns HTTP 400 with the message \"Content Exists Risk.\" HTTP 503 means the image service is busy, so try again later [2].\n\nWhat do the results look like?\n\nEach result has an image object with originurl, image_alt, url and thumbnail_url [2]. It also has the page's title, url, snippet, summary, site_name and date [2].\n\nThe rerank_score field runs from 0 to 3. DeepSeek calls it \"A relevance score from 0 to 3 that combines signals such as relevance, authority, and freshness.\" DeepSeek treats 1.5 or above as high quality [2].\n\nThe image links in image.url and image.thumbnail_url work without an API key and are not billed. \"Links expire after 7 days.\" An expired link returns HTTP 410 [2]. Save any image you need before then.\n\nPricing and limits\n\nWhat the official sources don't say\n\nA time and time zone for the launch. The change log shows only the date 2026-12-25.\n\nRegions or account types. The guide does not say which countries or accounts can use image search.\n\nBeta status. The guide does not call image search beta or stable.\n\nHow the model's built-in search relates to this launch. The November 13, 2026 change log entry already says the deepseek_web_search tool \"runs web or image searches\" [1]. The official sources do not say whether that tool uses the new text_to_image and image_to_image modes.\n\nIndex size or coverage. No number of indexed images or websites is given.\n\nAccuracy tests. No test results for image search are published. DECHIVE has not tested the feature.\n\nRules on image rights. The guide does not say how users may reuse the images that search returns. Before\n\nDeepSeek opened its in-house search engine as an API on October 17, 2026 [1]. On November 13, 2026, DeepSeek listed Search and Fetch among its standalone APIs [1]. The same entry says that with the deepseek_web_search tool, the deepseek-flash model \"runs web or image searches as the question requires\" [1]. Before December 25, 2026, the change log does not mention image search in the standalone Search API.\n\nNow\n\nThe same Search API endpoint has two new type values: text_to_image and image_to_image [2]. Developers can find images by words, or find similar images by sending a picture. Each successful request costs the same as a text search, $0.75 per 1,000 [2].\n\nWhat it means — DECHIVE's read\n\nDeepSeek is adding search tools one step at a time: web search in October, standalone tools in November, image search in the Search API in December. Developers who already use the Search API can try images on the same endpoint, with the same key.\n\nThe flat price makes costs easy to plan. An image search costs the same as a text search, and the count value does not change the price. Still, the shared 100 QPS limit means heavy image use can slow down text search on the same account.\n\nThe 7-day link life is easy to miss. Apps that show search images later, or store them, may break if they keep only the links. Use case A — Finding similar products from a photo\n\nWho it's for: shopping or catalog apps that want \"find items like this one.\"\n\nHow to start: send the product photo as image_to_image. Use image.region to crop to the item, not the background. Add a short query like a color or brand if it helps.\n\nWatch out: the search returns similar images from the web, not from your own catalog. You still need to match results to your products.\n\nUse case B — Adding pictures to AI answers\n\nWho it's for: developers building chat or research tools on DeepSeek.\n\nHow to start: call text_to_image with the user's topic. Pass the user's full question in ori_question. Show results with a rerank_score of 1.5 or above first.\n\nWatch out: image links expire after 7 days. Check the source page and rights before you show or save an image.\n\nUse case C — Tracing where an image appears online\n\nWho it's for: editors and researchers who want to know where a picture comes from.\n\nHow to start: send the image as image_to_image and read site_name, url and date in the results.\n\nWatch out: DeepSeek describes this as finding \"similar\" images. The guide does not promise exact-match or first-source results. Treat results as leads, not proof.\n\nSources checked\n\nDeepSeek, \"Change Log\" (DeepSeek API Docs) — Entry dated 2026-12-25, \"Search API now supports image search\": text-to-image and image-to-image search, optional text description and image region, results with images and text, billed at the same rate as text search. Earlier entries: in-house search API opened (2026-10-17); standalone Search and Fetch APIs, and deepseek_web_search running \"web or image searches\" (2026-11-13).\n\nDeepSeek, \"Search guide — Image Search\" (DeepSeek API Docs) — Endpoint, type values, request fields, region format and example, image limits, result fields, rerank_score, 7-day link expiry, errors, $0.75 per 1,000 successful requests, billing rules, 100 QPS shared quota.",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "b1",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s0",
+            "marks": [],
+            "text": "Dates and scope"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3",
+            "_type": "link",
+            "href": "https://api-docs.deepseek.com/updates",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2",
+            "marks": [],
+            "text": "Announced: December 25, 2026 (DeepSeek API change log, entry dated \"2026-12-25\") "
+          },
+          { "_type": "span", "_key": "s4", "marks": ["l3"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s5",
+            "marks": [],
+            "text": ". The change log gives no time or time zone."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b8",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7",
+            "marks": [],
+            "text": "Recorded by DECHIVE: December 26, 2026, 12:00 KST"
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bf",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lc",
+            "_type": "link",
+            "href": "https://api-docs.deepseek.com/guides/search/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s9",
+            "marks": [],
+            "text": "Availability: Through DeepSeek's Search API endpoint, "
+          },
+          {
+            "_type": "span",
+            "_key": "sa",
+            "marks": ["code"],
+            "text": "POST https://api.deepseek.com/v1/tools/search"
+          },
+          {
+            "_type": "span",
+            "_key": "sb",
+            "marks": [],
+            "text": ", with a DeepSeek API key "
+          },
+          { "_type": "span", "_key": "sd", "marks": ["lc"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "se",
+            "marks": [],
+            "text": ". Regions and account limits: \"Not stated in official sources.\""
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bh",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sg",
+            "marks": [],
+            "text": "What was announced"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bp",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lj",
+            "_type": "link",
+            "href": "https://api-docs.deepseek.com/updates",
+            "openInNewTab": true
+          },
+          {
+            "_key": "lm",
+            "_type": "link",
+            "href": "https://api-docs.deepseek.com/updates",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "si",
+            "marks": [],
+            "text": "DeepSeek's Search API now supports image search "
+          },
+          { "_type": "span", "_key": "sk", "marks": ["lj"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "sl",
+            "marks": [],
+            "text": ". The Search API is DeepSeek's own web search engine, offered as an API. DeepSeek opened it to developers on October 17, 2026 "
+          },
+          { "_type": "span", "_key": "sn", "marks": ["lm"], "text": "[1]" },
+          { "_type": "span", "_key": "so", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bx",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lr",
+            "_type": "link",
+            "href": "https://api-docs.deepseek.com/updates",
+            "openInNewTab": true
+          },
+          {
+            "_key": "lu",
+            "_type": "link",
+            "href": "https://api-docs.deepseek.com/guides/search/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sq",
+            "marks": [],
+            "text": "The new feature has two modes "
+          },
+          { "_type": "span", "_key": "ss", "marks": ["lr"], "text": "[1]" },
+          { "_type": "span", "_key": "st", "marks": [], "text": " " },
+          { "_type": "span", "_key": "sv", "marks": ["lu"], "text": "[2]" },
+          { "_type": "span", "_key": "sw", "marks": [], "text": ":" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b10",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sy",
+            "marks": ["strong"],
+            "text": "Text to image."
+          },
+          {
+            "_type": "span",
+            "_key": "sz",
+            "marks": [],
+            "text": " You type words. The Search API returns matching images."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b13",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s11",
+            "marks": ["strong"],
+            "text": "Image to image."
+          },
+          {
+            "_type": "span",
+            "_key": "s12",
+            "marks": [],
+            "text": " You send a picture. The Search API finds similar images. You can add a short text hint. You can also mark one area of the picture to search."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1b",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l15",
+            "_type": "link",
+            "href": "https://api-docs.deepseek.com/updates",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l18",
+            "_type": "link",
+            "href": "https://api-docs.deepseek.com/updates",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s14",
+            "marks": [],
+            "text": "The DeepSeek change log says results include both images and text "
+          },
+          { "_type": "span", "_key": "s16", "marks": ["l15"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s17",
+            "marks": [],
+            "text": ". The change log also says image search \"is billed at the same rate as text search\" "
+          },
+          { "_type": "span", "_key": "s19", "marks": ["l18"], "text": "[1]" },
+          { "_type": "span", "_key": "s1a", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "relatedImage",
+        "_key": "i1c",
+        "alt": "Diagram titled DeepSeek Search API: two ways to search images. Both modes use the same endpoint, POST /v1/tools/search. Mode 1, type text_to_image: you send a text query (required) and get images back. Mode 2, type image_to_image: you send a query image as a URL or base64 (required), plus an optional region to crop the image and an optional text query, and get similar images back. Bottom line: both modes cost the same as text search, $0.75 per 1,000 successful requests, and share the 100 QPS account limit.",
+        "caption": "Image search in DeepSeek's Search API is one request field, type, with two values · DECHIVE",
+        "asset": {
+          "_id": "364398471ba2a9f8e3273fee6c57d7e993614561-1672x941",
+          "url": "/media/364398471ba2a9f8e3273fee6c57d7e993614561-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
+        "_type": "block",
+        "_key": "b1e",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1d",
+            "marks": [],
+            "text": "How do you call it?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1l",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1i",
+            "_type": "link",
+            "href": "https://api-docs.deepseek.com/guides/search/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1f",
+            "marks": [],
+            "text": "You use the same endpoint as text search. A field called "
+          },
+          { "_type": "span", "_key": "s1g", "marks": ["code"], "text": "type" },
+          {
+            "_type": "span",
+            "_key": "s1h",
+            "marks": [],
+            "text": " picks the mode "
+          },
+          { "_type": "span", "_key": "s1j", "marks": ["l1i"], "text": "[2]" },
+          { "_type": "span", "_key": "s1k", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t1t",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r1m",
+            "cells": ["Field", "`text_to_image`", "`image_to_image`"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1n",
+            "cells": [
+              "`type`",
+              "Required: `text_to_image`",
+              "Required: `image_to_image`"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1o",
+            "cells": [
+              "`query`",
+              "Required, 1 to 10,000 characters",
+              "Optional text hint, same length rule"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1p",
+            "cells": [
+              "`image`",
+              "Not allowed (returns HTTP 400)",
+              "Required: one `url` or one `base64`"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1q",
+            "cells": [
+              "`image.region`",
+              "—",
+              "Optional crop box, values from 0 to 1"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1r",
+            "cells": ["`count`", "Default 10, up to 50", "Default 10, up to 50"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1s",
+            "cells": [
+              "`need_content`",
+              "Optional, default `false`",
+              "Optional, default `false`"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1y",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1v",
+            "_type": "link",
+            "href": "https://api-docs.deepseek.com/guides/search/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1u",
+            "marks": [],
+            "text": "Source for the whole table: DeepSeek Search guide "
+          },
+          { "_type": "span", "_key": "s1w", "marks": ["l1v"], "text": "[2]" },
+          { "_type": "span", "_key": "s1x", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2g",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l28",
+            "_type": "link",
+            "href": "https://api-docs.deepseek.com/guides/search/",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l2d",
+            "_type": "link",
+            "href": "https://api-docs.deepseek.com/guides/search/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1z",
+            "marks": [],
+            "text": "The region box uses relative numbers: "
+          },
+          {
+            "_type": "span",
+            "_key": "s20",
+            "marks": ["code"],
+            "text": "x_min"
+          },
+          { "_type": "span", "_key": "s21", "marks": [], "text": ", " },
+          {
+            "_type": "span",
+            "_key": "s22",
+            "marks": ["code"],
+            "text": "y_min"
+          },
+          { "_type": "span", "_key": "s23", "marks": [], "text": ", " },
+          {
+            "_type": "span",
+            "_key": "s24",
+            "marks": ["code"],
+            "text": "x_max"
+          },
+          { "_type": "span", "_key": "s25", "marks": [], "text": " and " },
+          {
+            "_type": "span",
+            "_key": "s26",
+            "marks": ["code"],
+            "text": "y_max"
+          },
+          {
+            "_type": "span",
+            "_key": "s27",
+            "marks": [],
+            "text": ", each from 0 to 1 "
+          },
+          { "_type": "span", "_key": "s29", "marks": ["l28"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "s2a",
+            "marks": [],
+            "text": ". Only the area inside the box is searched. The guide's example is "
+          },
+          {
+            "_type": "span",
+            "_key": "s2b",
+            "marks": ["code"],
+            "text": "{\"x_min\": 0.15, \"y_min\": 0.10, \"x_max\": 0.85, \"y_max\": 0.90}"
+          },
+          { "_type": "span", "_key": "s2c", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s2e", "marks": ["l2d"], "text": "[2]" },
+          { "_type": "span", "_key": "s2f", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2p",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2m",
+            "_type": "link",
+            "href": "https://api-docs.deepseek.com/guides/search/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2h",
+            "marks": [],
+            "text": "Two other optional fields work in both modes. "
+          },
+          {
+            "_type": "span",
+            "_key": "s2i",
+            "marks": ["code"],
+            "text": "ori_question"
+          },
+          {
+            "_type": "span",
+            "_key": "s2j",
+            "marks": [],
+            "text": " is \"The user's original question that triggered the search.\" "
+          },
+          {
+            "_type": "span",
+            "_key": "s2k",
+            "marks": ["code"],
+            "text": "localization"
+          },
+          {
+            "_type": "span",
+            "_key": "s2l",
+            "marks": [],
+            "text": " is \"An optional IP address used to localize search results\" "
+          },
+          { "_type": "span", "_key": "s2n", "marks": ["l2m"], "text": "[2]" },
+          { "_type": "span", "_key": "s2o", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2r",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2q",
+            "marks": [],
+            "text": "What are the limits on the query image?"
+          }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t2z",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r2s",
+            "cells": ["Limit", "DeepSeek Search guide"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2t",
+            "cells": ["Formats", "JPEG, PNG, GIF (first frame only), WebP"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2u",
+            "cells": ["File size", "Up to 32 MiB"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2v",
+            "cells": ["Width and height", "10 px to 8,192 px per side"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2w",
+            "cells": ["Request body", "Up to 48 MiB"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2x",
+            "cells": [
+              "Image URL",
+              "HTTP or HTTPS, up to 8,192 characters, no username or password"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2y",
+            "cells": ["Base64", "Plain base64, no `data:` prefix"]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b34",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l31",
+            "_type": "link",
+            "href": "https://api-docs.deepseek.com/guides/search/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s30",
+            "marks": [],
+            "text": "Source for the whole table: DeepSeek Search guide "
+          },
+          { "_type": "span", "_key": "s32", "marks": ["l31"], "text": "[2]" },
+          { "_type": "span", "_key": "s33", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b39",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l36",
+            "_type": "link",
+            "href": "https://api-docs.deepseek.com/guides/search/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s35",
+            "marks": [],
+            "text": "If DeepSeek blocks an input image, the API returns HTTP 400 with the message \"Content Exists Risk.\" HTTP 503 means the image service is busy, so try again later "
+          },
+          { "_type": "span", "_key": "s37", "marks": ["l36"], "text": "[2]" },
+          { "_type": "span", "_key": "s38", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3b",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3a",
+            "marks": [],
+            "text": "What do the results look like?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b45",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3n",
+            "_type": "link",
+            "href": "https://api-docs.deepseek.com/guides/search/",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l42",
+            "_type": "link",
+            "href": "https://api-docs.deepseek.com/guides/search/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3c",
+            "marks": [],
+            "text": "Each result has an "
+          },
+          {
+            "_type": "span",
+            "_key": "s3d",
+            "marks": ["code"],
+            "text": "image"
+          },
+          {
+            "_type": "span",
+            "_key": "s3e",
+            "marks": [],
+            "text": " object with "
+          },
+          {
+            "_type": "span",
+            "_key": "s3f",
+            "marks": ["code"],
+            "text": "originurl"
+          },
+          { "_type": "span", "_key": "s3g", "marks": [], "text": ", " },
+          {
+            "_type": "span",
+            "_key": "s3h",
+            "marks": ["code"],
+            "text": "image_alt"
+          },
+          { "_type": "span", "_key": "s3i", "marks": [], "text": ", " },
+          { "_type": "span", "_key": "s3j", "marks": ["code"], "text": "url" },
+          { "_type": "span", "_key": "s3k", "marks": [], "text": " and " },
+          {
+            "_type": "span",
+            "_key": "s3l",
+            "marks": ["code"],
+            "text": "thumbnail_url"
+          },
+          { "_type": "span", "_key": "s3m", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s3o", "marks": ["l3n"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "s3p",
+            "marks": [],
+            "text": ". It also has the page's "
+          },
+          {
+            "_type": "span",
+            "_key": "s3q",
+            "marks": ["code"],
+            "text": "title"
+          },
+          { "_type": "span", "_key": "s3r", "marks": [], "text": ", " },
+          { "_type": "span", "_key": "s3s", "marks": ["code"], "text": "url" },
+          { "_type": "span", "_key": "s3t", "marks": [], "text": ", " },
+          {
+            "_type": "span",
+            "_key": "s3u",
+            "marks": ["code"],
+            "text": "snippet"
+          },
+          { "_type": "span", "_key": "s3v", "marks": [], "text": ", " },
+          {
+            "_type": "span",
+            "_key": "s3w",
+            "marks": ["code"],
+            "text": "summary"
+          },
+          { "_type": "span", "_key": "s3x", "marks": [], "text": ", " },
+          {
+            "_type": "span",
+            "_key": "s3y",
+            "marks": ["code"],
+            "text": "site_name"
+          },
+          { "_type": "span", "_key": "s3z", "marks": [], "text": " and " },
+          { "_type": "span", "_key": "s40", "marks": ["code"], "text": "date" },
+          { "_type": "span", "_key": "s41", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s43", "marks": ["l42"], "text": "[2]" },
+          { "_type": "span", "_key": "s44", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4c",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l49",
+            "_type": "link",
+            "href": "https://api-docs.deepseek.com/guides/search/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s46", "marks": [], "text": "The " },
+          {
+            "_type": "span",
+            "_key": "s47",
+            "marks": ["code"],
+            "text": "rerank_score"
+          },
+          {
+            "_type": "span",
+            "_key": "s48",
+            "marks": [],
+            "text": " field runs from 0 to 3. DeepSeek calls it \"A relevance score from 0 to 3 that combines signals such as relevance, authority, and freshness.\" DeepSeek treats 1.5 or above as high quality "
+          },
+          { "_type": "span", "_key": "s4a", "marks": ["l49"], "text": "[2]" },
+          { "_type": "span", "_key": "s4b", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4l",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4i",
+            "_type": "link",
+            "href": "https://api-docs.deepseek.com/guides/search/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4d",
+            "marks": [],
+            "text": "The image links in "
+          },
+          {
+            "_type": "span",
+            "_key": "s4e",
+            "marks": ["code"],
+            "text": "image.url"
+          },
+          { "_type": "span", "_key": "s4f", "marks": [], "text": " and " },
+          {
+            "_type": "span",
+            "_key": "s4g",
+            "marks": ["code"],
+            "text": "image.thumbnail_url"
+          },
+          {
+            "_type": "span",
+            "_key": "s4h",
+            "marks": [],
+            "text": " work without an API key and are not billed. \"Links expire after 7 days.\" An expired link returns HTTP 410 "
+          },
+          { "_type": "span", "_key": "s4j", "marks": ["l4i"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "s4k",
+            "marks": [],
+            "text": ". Save any image you need before then."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4n",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4m",
+            "marks": [],
+            "text": "Pricing and limits"
+          }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t4u",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r4o",
+            "cells": ["Item", "What DeepSeek says"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r4p",
+            "cells": [
+              "Price",
+              "$0.75 per 1,000 successful requests, same as text search [[2]](https://api-docs.deepseek.com/guides/search/)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r4q",
+            "cells": [
+              "What is billed",
+              "Only HTTP 200 responses with non-empty results [[2]](https://api-docs.deepseek.com/guides/search/)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r4r",
+            "cells": [
+              "Not billed",
+              "Failed requests, empty results, invalid query images that fail before the search [[2]](https://api-docs.deepseek.com/guides/search/)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r4s",
+            "cells": [
+              "Does `count` change the price?",
+              "No [[2]](https://api-docs.deepseek.com/guides/search/)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r4t",
+            "cells": [
+              "Rate limit",
+              "100 Search QPS per account; \"Text search and image search share the same price and QPS quota.\" [[2]](https://api-docs.deepseek.com/guides/search/)"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4w",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4v",
+            "marks": [],
+            "text": "What the official sources don't say"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4z",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4x",
+            "marks": ["strong"],
+            "text": "A time and time zone for the launch."
+          },
+          {
+            "_type": "span",
+            "_key": "s4y",
+            "marks": [],
+            "text": " The change log shows only the date 2026-12-25."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b52",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s50",
+            "marks": ["strong"],
+            "text": "Regions or account types."
+          },
+          {
+            "_type": "span",
+            "_key": "s51",
+            "marks": [],
+            "text": " The guide does not say which countries or accounts can use image search."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b55",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s53",
+            "marks": ["strong"],
+            "text": "Beta status."
+          },
+          {
+            "_type": "span",
+            "_key": "s54",
+            "marks": [],
+            "text": " The guide does not call image search beta or stable."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5h",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5a",
+            "_type": "link",
+            "href": "https://api-docs.deepseek.com/updates",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s56",
+            "marks": ["strong"],
+            "text": "How the model's built-in search relates to this launch."
+          },
+          {
+            "_type": "span",
+            "_key": "s57",
+            "marks": [],
+            "text": " The November 13, 2026 change log entry already says the "
+          },
+          {
+            "_type": "span",
+            "_key": "s58",
+            "marks": ["code"],
+            "text": "deepseek_web_search"
+          },
+          {
+            "_type": "span",
+            "_key": "s59",
+            "marks": [],
+            "text": " tool \"runs web or image searches\" "
+          },
+          { "_type": "span", "_key": "s5b", "marks": ["l5a"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s5c",
+            "marks": [],
+            "text": ". The official sources do not say whether that tool uses the new "
+          },
+          {
+            "_type": "span",
+            "_key": "s5d",
+            "marks": ["code"],
+            "text": "text_to_image"
+          },
+          { "_type": "span", "_key": "s5e", "marks": [], "text": " and " },
+          {
+            "_type": "span",
+            "_key": "s5f",
+            "marks": ["code"],
+            "text": "image_to_image"
+          },
+          { "_type": "span", "_key": "s5g", "marks": [], "text": " modes." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5k",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5i",
+            "marks": ["strong"],
+            "text": "Index size or coverage."
+          },
+          {
+            "_type": "span",
+            "_key": "s5j",
+            "marks": [],
+            "text": " No number of indexed images or websites is given."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5n",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5l",
+            "marks": ["strong"],
+            "text": "Accuracy tests."
+          },
+          {
+            "_type": "span",
+            "_key": "s5m",
+            "marks": [],
+            "text": " No test results for image search are published. DECHIVE has not tested the feature."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5q",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5o",
+            "marks": ["strong"],
+            "text": "Rules on image rights."
+          },
+          {
+            "_type": "span",
+            "_key": "s5p",
+            "marks": [],
+            "text": " The guide does not say how users may reuse the images that search returns."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      }
+    ],
+    "changes": [
+      {
+        "_type": "block",
+        "_key": "b5s",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s5r", "marks": [], "text": "Before" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b67",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5u",
+            "_type": "link",
+            "href": "https://api-docs.deepseek.com/updates",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l5x",
+            "_type": "link",
+            "href": "https://api-docs.deepseek.com/updates",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l64",
+            "_type": "link",
+            "href": "https://api-docs.deepseek.com/updates",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5t",
+            "marks": [],
+            "text": "DeepSeek opened its in-house search engine as an API on October 17, 2026 "
+          },
+          { "_type": "span", "_key": "s5v", "marks": ["l5u"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s5w",
+            "marks": [],
+            "text": ". On November 13, 2026, DeepSeek listed Search and Fetch among its standalone APIs "
+          },
+          { "_type": "span", "_key": "s5y", "marks": ["l5x"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s5z",
+            "marks": [],
+            "text": ". The same entry says that with the "
+          },
+          {
+            "_type": "span",
+            "_key": "s60",
+            "marks": ["code"],
+            "text": "deepseek_web_search"
+          },
+          {
+            "_type": "span",
+            "_key": "s61",
+            "marks": [],
+            "text": " tool, the "
+          },
+          {
+            "_type": "span",
+            "_key": "s62",
+            "marks": ["code"],
+            "text": "deepseek-flash"
+          },
+          {
+            "_type": "span",
+            "_key": "s63",
+            "marks": [],
+            "text": " model \"runs web or image searches as the question requires\" "
+          },
+          { "_type": "span", "_key": "s65", "marks": ["l64"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s66",
+            "marks": [],
+            "text": ". Before December 25, 2026, the change log does not mention image search in the standalone Search API."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b69",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s68", "marks": [], "text": "Now" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6n",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6h",
+            "_type": "link",
+            "href": "https://api-docs.deepseek.com/guides/search/",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l6k",
+            "_type": "link",
+            "href": "https://api-docs.deepseek.com/guides/search/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6a",
+            "marks": [],
+            "text": "The same Search API endpoint has two new "
+          },
+          { "_type": "span", "_key": "s6b", "marks": ["code"], "text": "type" },
+          { "_type": "span", "_key": "s6c", "marks": [], "text": " values: " },
+          {
+            "_type": "span",
+            "_key": "s6d",
+            "marks": ["code"],
+            "text": "text_to_image"
+          },
+          { "_type": "span", "_key": "s6e", "marks": [], "text": " and " },
+          {
+            "_type": "span",
+            "_key": "s6f",
+            "marks": ["code"],
+            "text": "image_to_image"
+          },
+          { "_type": "span", "_key": "s6g", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s6i", "marks": ["l6h"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "s6j",
+            "marks": [],
+            "text": ". Developers can find images by words, or find similar images by sending a picture. Each successful request costs the same as a text search, $0.75 per 1,000 "
+          },
+          { "_type": "span", "_key": "s6l", "marks": ["l6k"], "text": "[2]" },
+          { "_type": "span", "_key": "s6m", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6p",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6o",
+            "marks": [],
+            "text": "What it means — DECHIVE's read"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6r",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6q",
+            "marks": [],
+            "text": "DeepSeek is adding search tools one step at a time: web search in October, standalone tools in November, image search in the Search API in December. Developers who already use the Search API can try images on the same endpoint, with the same key."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6v",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6s",
+            "marks": [],
+            "text": "The flat price makes costs easy to plan. An image search costs the same as a text search, and the "
+          },
+          {
+            "_type": "span",
+            "_key": "s6t",
+            "marks": ["code"],
+            "text": "count"
+          },
+          {
+            "_type": "span",
+            "_key": "s6u",
+            "marks": [],
+            "text": " value does not change the price. Still, the shared 100 QPS limit means heavy image use can slow down text search on the same account."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6x",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6w",
+            "marks": [],
+            "text": "The 7-day link life is easy to miss. Apps that show search images later, or store them, may break if they keep only the links."
+          }
+        ]
+      }
+    ],
+    "possibilities": [
+      {
+        "_type": "block",
+        "_key": "b6z",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6y",
+            "marks": [],
+            "text": "Use case A — Finding similar products from a photo"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b71",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s70",
+            "marks": [],
+            "text": "Who it's for: shopping or catalog apps that want \"find items like this one.\""
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b79",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s72",
+            "marks": [],
+            "text": "How to start: send the product photo as "
+          },
+          {
+            "_type": "span",
+            "_key": "s73",
+            "marks": ["code"],
+            "text": "image_to_image"
+          },
+          { "_type": "span", "_key": "s74", "marks": [], "text": ". Use " },
+          {
+            "_type": "span",
+            "_key": "s75",
+            "marks": ["code"],
+            "text": "image.region"
+          },
+          {
+            "_type": "span",
+            "_key": "s76",
+            "marks": [],
+            "text": " to crop to the item, not the background. Add a short "
+          },
+          {
+            "_type": "span",
+            "_key": "s77",
+            "marks": ["code"],
+            "text": "query"
+          },
+          {
+            "_type": "span",
+            "_key": "s78",
+            "marks": [],
+            "text": " like a color or brand if it helps."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7b",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7a",
+            "marks": [],
+            "text": "Watch out: the search returns similar images from the web, not from your own catalog. You still need to match results to your products."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7d",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7c",
+            "marks": [],
+            "text": "Use case B — Adding pictures to AI answers"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7f",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7e",
+            "marks": [],
+            "text": "Who it's for: developers building chat or research tools on DeepSeek."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7n",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7g",
+            "marks": [],
+            "text": "How to start: call "
+          },
+          {
+            "_type": "span",
+            "_key": "s7h",
+            "marks": ["code"],
+            "text": "text_to_image"
+          },
+          {
+            "_type": "span",
+            "_key": "s7i",
+            "marks": [],
+            "text": " with the user's topic. Pass the user's full question in "
+          },
+          {
+            "_type": "span",
+            "_key": "s7j",
+            "marks": ["code"],
+            "text": "ori_question"
+          },
+          {
+            "_type": "span",
+            "_key": "s7k",
+            "marks": [],
+            "text": ". Show results with a "
+          },
+          {
+            "_type": "span",
+            "_key": "s7l",
+            "marks": ["code"],
+            "text": "rerank_score"
+          },
+          {
+            "_type": "span",
+            "_key": "s7m",
+            "marks": [],
+            "text": " of 1.5 or above first."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7p",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7o",
+            "marks": [],
+            "text": "Watch out: image links expire after 7 days. Check the source page and rights before you show or save an image."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7r",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7q",
+            "marks": [],
+            "text": "Use case C — Tracing where an image appears online"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7t",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7s",
+            "marks": [],
+            "text": "Who it's for: editors and researchers who want to know where a picture comes from."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b83",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7u",
+            "marks": [],
+            "text": "How to start: send the image as "
+          },
+          {
+            "_type": "span",
+            "_key": "s7v",
+            "marks": ["code"],
+            "text": "image_to_image"
+          },
+          { "_type": "span", "_key": "s7w", "marks": [], "text": " and read " },
+          {
+            "_type": "span",
+            "_key": "s7x",
+            "marks": ["code"],
+            "text": "site_name"
+          },
+          { "_type": "span", "_key": "s7y", "marks": [], "text": ", " },
+          { "_type": "span", "_key": "s7z", "marks": ["code"], "text": "url" },
+          { "_type": "span", "_key": "s80", "marks": [], "text": " and " },
+          { "_type": "span", "_key": "s81", "marks": ["code"], "text": "date" },
+          {
+            "_type": "span",
+            "_key": "s82",
+            "marks": [],
+            "text": " in the results."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b85",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s84",
+            "marks": [],
+            "text": "Watch out: DeepSeek describes this as finding \"similar\" images. The guide does not promise exact-match or first-source results. Treat results as leads, not proof."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b87",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s86",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b8e",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l89",
+            "_type": "link",
+            "href": "https://api-docs.deepseek.com/updates",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s88",
+            "marks": [],
+            "text": "DeepSeek, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s8a",
+            "marks": ["l89"],
+            "text": "Change Log"
+          },
+          {
+            "_type": "span",
+            "_key": "s8b",
+            "marks": [],
+            "text": "\" (DeepSeek API Docs) — Entry dated 2026-12-25, \"Search API now supports image search\": text-to-image and image-to-image search, optional text description and image region, results with images and text, billed at the same rate as text search. Earlier entries: in-house search API opened (2026-10-17); standalone Search and Fetch APIs, and "
+          },
+          {
+            "_type": "span",
+            "_key": "s8c",
+            "marks": ["code"],
+            "text": "deepseek_web_search"
+          },
+          {
+            "_type": "span",
+            "_key": "s8d",
+            "marks": [],
+            "text": " running \"web or image searches\" (2026-11-13)."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b8n",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l8g",
+            "_type": "link",
+            "href": "https://api-docs.deepseek.com/guides/search/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8f",
+            "marks": [],
+            "text": "DeepSeek, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s8h",
+            "marks": ["l8g"],
+            "text": "Search guide — Image Search"
+          },
+          {
+            "_type": "span",
+            "_key": "s8i",
+            "marks": [],
+            "text": "\" (DeepSeek API Docs) — Endpoint, "
+          },
+          { "_type": "span", "_key": "s8j", "marks": ["code"], "text": "type" },
+          {
+            "_type": "span",
+            "_key": "s8k",
+            "marks": [],
+            "text": " values, request fields, region format and example, image limits, result fields, "
+          },
+          {
+            "_type": "span",
+            "_key": "s8l",
+            "marks": ["code"],
+            "text": "rerank_score"
+          },
+          {
+            "_type": "span",
+            "_key": "s8m",
+            "marks": [],
+            "text": ", 7-day link expiry, errors, $0.75 per 1,000 successful requests, billing rules, 100 QPS shared quota."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      }
+    ],
+    "officialLink": "https://api-docs.deepseek.com/updates",
+    "officialLinkLabel": "DeepSeek — API change log"
+  },
+  {
     "_id": "ai-update-nvidia-nemotron-dory-2-4b-looped-open-model",
     "title": "NVIDIA opens Dory2.0-4B looped model as a GGUF for llama.cpp",
     "summary": "NVIDIA posted Dory2.0-4B, a 4B looped model, as an 8.24 GB BF16 GGUF for llama.cpp under OpenMDW-1.1. See who can run it locally and how to set 1 to 4 loops.",
