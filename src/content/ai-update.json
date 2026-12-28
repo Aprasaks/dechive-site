@@ -1710,6 +1710,2811 @@
     "officialLinkLabel": "Anthropic — Addy Osmani's reply on X"
   },
   {
+    "_id": "ai-update-gemini-api-agent-templates-base-environment-removed-jan-15",
+    "title": "Gemini API adds agent templates; base_environment to go Jan 15",
+    "summary": "On December 22, 2026, the Gemini API v1beta added versioned Agent templates, a PATCH endpoint for agents and persistent agent sandboxes. Agent.base_environment is set for removal on January 15, 2027; here is how to move to environment or a template.",
+    "slug": "gemini-api-agent-templates-base-environment-removed-jan-15",
+    "publishedAt": "2026-12-29T03:00:00.000Z",
+    "updatedAt": "2026-12-29T00:07:58+09:00",
+    "thumbnail": {
+      "_type": "image",
+      "alt": "Google AI Studio documentation page for the Gemini API changelog. The newest entry, dated December 22, 2026, covers Agent templates, stateful managed agents, and the deprecation of base_environment, effective January 15, 2027.",
+      "caption": "Source: Google official Gemini API changelog (screenshot)",
+      "asset": {
+        "_id": "8dc434aa06c5599f9443fcee211b43e553911ecf-1672x941",
+        "url": "/media/8dc434aa06c5599f9443fcee211b43e553911ecf-1672x941",
+        "metadata": {
+          "dimensions": {
+            "width": 1672,
+            "height": 941,
+            "aspectRatio": 1.7768331562167907
+          }
+        }
+      }
+    },
+    "bodyText": "Google added three things to the Gemini API v1beta on December 22, 2026: versioned Agent templates, a PATCH /v1beta/agents/{id} endpoint, and a persistent sandbox that an agent keeps between interactions [1]. In the same update, Google deprecated Agent.base_environment. The field is scheduled for removal on January 15, 2027 [1]. Until then, old base_environment calls still work. But you cannot use base_environment together with environment or template in the same create call [1].\n\nDates and scope\n\nAnnounced: December 22, 2026 (Gemini API changelog) [1]. The changelog gives no time of day.\n\nRemoval date: Agent.base_environment is scheduled for removal on January 15, 2027 [1]. The docs we read give no time or time zone for the removal.\n\nRecorded by DECHIVE: December 29, 2026, 12:00 KST\n\nAvailability: Gemini API v1beta [1]. Plans, prices and regions: not stated in official sources.\n\nNote: the old changelog address, ai.google.dev/gemini-api/docs/changelog, now redirects to aistudio.google.com/docs/changelog. DECHIVE read the entry there.\n\nWhat did Google add to the Gemini API?\n\nThe December 22, 2026 changelog entry lists three additions on v1beta [1]. The Custom agents guide explains how each one works [2].\n\nHow do Agent templates and versions work?\n\nAn Agent template holds an agent's setup in one place. The create call takes fields such as id, description, base_agent, agent_config, system_instruction, tools and environment [2].\n\nVersions. Each template update creates a new, immutable version. You can pin one with <id>@vN. Or you can follow the newest one with <id>@latest or the bare <id> [2].\n\nNew versions. You publish one with PATCH /v1beta/agents/templates/{id} [2].\n\nCopy an existing agent. from_agent saves an agent's setup as version @v1. The /workspace files and credentials are never copied [2].\n\nNo version list yet. You can fetch one version with GET /v1beta/agents/templates/{id}@vN. The guide says there is no endpoint to list versions yet [2].\n\nDeleting. You cannot delete a template while any agent in the project still uses it. The call fails with FAILED_PRECONDITION [2].\n\nTo make an agent from a template, set template on the create call. In that same call, do not send base_agent, agent_config, system_instruction, tools, environment or base_environment. If you do, the API returns 400 INVALID_ARGUMENT [2].\n\nWhat can PATCH /v1beta/agents/{id} change?\n\nThe new PATCH endpoint edits an agent in place. The Custom agents guide lists these fields [2]:\n\na standalone agent's description\n\nsystem_instruction\n\ntools\n\nagent_config\n\nthe template version of a templated agent, for example from @v1 to @v2 or @latest\n\nThere are limits. A templated agent cannot switch to a different template ID or drop its template. environment_id cannot change after the agent is created [2]. update_mask is optional. Without it, the fields you send are merged in. With it, you can clear fields [2].\n\nHow does the persistent environment work?\n\nWhen you pass environment to agents.create, the agent gets its own sandbox. The sandbox ID comes back in agent.environment_id [2].\n\nLater interactions.create calls reuse that sandbox. Files, installed packages and workspace state stay [2].\n\nTo resume the sandbox, leave environment out of interactions.create [1].\n\nPassing environment=\"remote\" makes a fresh sandbox instead [2].\n\nON_DEMAND environments are deleted after 7 days without activity [2].\n\nGoogle's guide says not to share one stateful agent among many end users. Use a template to make one agent per user or workspace [2].\n\nHow do I move off base_environment before January 15, 2027?\n\nThe old base_environment field forks a fresh sandbox for each interaction. The new environment field binds one persistent sandbox to the agent [2]. So the two behave differently. Google warns: do not just rename base_environment to environment if several users share the agent. They would end up sharing one filesystem [2].\n\nThe Custom agents guide gives three paths [2]:\n\nSource for the table: Google's Custom agents guide [2].\n\nThe changelog puts it the same way. Single-user persistent agents can switch to environment. Multi-user or multi-tenant agents should move to Agent templates, so each user gets an isolated environment [1].\n\nOne more catch for path 3: if you pass environment=\"remote\" to a standalone agent that was created with environment, the agent's first sources and network limits are dropped [2].\n\nWhat is the \"cannot combine\" rule?\n\nDuring the transition, legacy base_environment calls keep working with their old fork-per-interaction behavior [2]. But one agents.create call cannot hold base_environment together with environment or template [1] [2]. In practice, you pick one model per agent. You cannot mix the old and new fields to test them side by side in one agent.\n\nFor a template-based create call, the guide names the error: 400 INVALID_ARGUMENT [2]. For base_environment plus environment without a template, DECHIVE did not find an error code in the parts of the guide we read.\n\nWhat limits apply?\n\nWhat the official sources don't say\n\nWhat happens on January 15, 2027 to agents that still use base_environment. The docs say the field will be removed, but do not say whether those agents stop working, get converted, or return errors.\n\nThe exact time and time zone of the removal.\n\nPrices for templates or persistent sandboxes, and whether a sandbox that stays alive costs more.\n\nWhich plans or regions get these features.\n\nWhether these changes will reach the stable v1 API, or when.\n\nWhich SDK versions support agents.templates and agents.update.\n\nAn error code for base_environment plus environment in one call (without a template).\n\nDECHIVE found no English news coverage of this change as of December 29, 2026. Before\n\nAn agent made with base_environment got a fresh sandbox, forked for each interaction [2]. Versioned Agent templates and PATCH /v1beta/agents/{id} are listed as released in the December 22, 2026 changelog entry [1].\n\nNow\n\nYou can keep one sandbox per agent with environment, or make many isolated agents from a versioned template. You can edit an agent's instructions, tools and config with PATCH [1] [2]. base_environment still works, but it is deprecated and scheduled for removal on January 15, 2027 [1].\n\nWhat it means — DECHIVE's read\n\nThe deadline is short. From the December 22 announcement to January 15 is a little over three weeks, and it runs over the year-end holidays. Teams with live agents on base_environment may want to plan the move now.\n\nThe biggest risk seems to be a quick rename. base_environment and environment look alike, but they behave in opposite ways: a new sandbox every time versus one kept sandbox. If many users share one agent, a plain rename could let them see each other's files. Google's own warning points at this.\n\nTemplates look most useful for apps with many users. One template, one agent per user, and a pinned version should make rollouts easier to control. Note that there is no endpoint to list versions yet, so you may need to track version numbers yourself. Use case A — A solo coding agent that keeps its workspace\n\nWho it's for: a developer or a small internal team with one agent that should remember files and installed packages.\n\nHow to start: create the agent with environment instead of base_environment. Save agent.environment_id. Leave environment out of later interactions.create calls [2].\n\nWatch out: ON_DEMAND environments are deleted after 7 days without activity [2].\n\nUse case B — A SaaS app that gives each customer an agent\n\nWho it's for: teams that run one agent design for many users or tenants.\n\nHow to start: put the setup in agents.templates.create. Create one agent per user with template=\"<id>@v1\". Roll users to a new version later with PATCH /v1beta/agents/{id} [2].\n\nWatch out: a project can hold up to 50,000 managed agents and 1,000 templates [2]. Do not share one stateful agent across users.\n\nUse case C — Batch jobs that should start clean every time\n\nWho it's for: teams running one-off tasks, such as reports or checks, where no state should carry over.\n\nHow to start: put the setup in a template and pass environment=\"remote\" on each interactions.create call [2].\n\nWatch out: on a standalone agent created with environment, passing environment=\"remote\" drops its first sources and network limits [2].\n\nSources checked\n\nGoogle, \"Gemini API changelog\" (entry dated December 22, 2026) — versioned Agent templates at /v1beta/agents/templates and PATCH /v1beta/agents/{id} released on v1beta; agents created with environment or from a template get a persistent sandbox reused across interactions; omit environment on interactions.create to resume; deleting the agent deletes its environment; Agent.base_environment deprecated and scheduled for removal on January 15, 2027; existing calls work during the transition but cannot be combined with environment or template in the same create call; single-user agents can switch to environment, multi-user agents should move to templates.\n\nGoogle, \"Custom agents\" (Google AI Studio docs) — template fields, immutable versions and @vN / @latest pinning, publishing with PATCH /v1beta/agents/templates/{id}, from_agent, no version-listing endpoint, FAILED_PRECONDITION on delete, 400 INVALID_ARGUMENT when mixing template with other fields; PATCH agent fields and update_mask; environment_id fixed after creation; persistent sandbox behavior, environment=\"remote\", 7-day ON_DEMAND expiry; migration paths and the rename warning; quotas of 50,000 agents and 1,000 templates per project; agent id rules.",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "bo",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5",
+            "_type": "link",
+            "href": "https://aistudio.google.com/docs/changelog",
+            "openInNewTab": true
+          },
+          {
+            "_key": "la",
+            "_type": "link",
+            "href": "https://aistudio.google.com/docs/changelog",
+            "openInNewTab": true
+          },
+          {
+            "_key": "ll",
+            "_type": "link",
+            "href": "https://aistudio.google.com/docs/changelog",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s0",
+            "marks": [],
+            "text": "Google added three things to the Gemini API "
+          },
+          {
+            "_type": "span",
+            "_key": "s1",
+            "marks": ["code"],
+            "text": "v1beta"
+          },
+          {
+            "_type": "span",
+            "_key": "s2",
+            "marks": [],
+            "text": " on December 22, 2026: versioned Agent templates, a "
+          },
+          {
+            "_type": "span",
+            "_key": "s3",
+            "marks": ["code"],
+            "text": "PATCH /v1beta/agents/{id}"
+          },
+          {
+            "_type": "span",
+            "_key": "s4",
+            "marks": [],
+            "text": " endpoint, and a persistent sandbox that an agent keeps between interactions "
+          },
+          { "_type": "span", "_key": "s6", "marks": ["l5"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s7",
+            "marks": [],
+            "text": ". In the same update, Google deprecated "
+          },
+          {
+            "_type": "span",
+            "_key": "s8",
+            "marks": ["code"],
+            "text": "Agent.base_environment"
+          },
+          {
+            "_type": "span",
+            "_key": "s9",
+            "marks": [],
+            "text": ". The field is scheduled for removal on January 15, 2027 "
+          },
+          { "_type": "span", "_key": "sb", "marks": ["la"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "sc",
+            "marks": [],
+            "text": ". Until then, old "
+          },
+          {
+            "_type": "span",
+            "_key": "sd",
+            "marks": ["code"],
+            "text": "base_environment"
+          },
+          {
+            "_type": "span",
+            "_key": "se",
+            "marks": [],
+            "text": " calls still work. But you cannot use "
+          },
+          {
+            "_type": "span",
+            "_key": "sf",
+            "marks": ["code"],
+            "text": "base_environment"
+          },
+          {
+            "_type": "span",
+            "_key": "sg",
+            "marks": [],
+            "text": " together with "
+          },
+          {
+            "_type": "span",
+            "_key": "sh",
+            "marks": ["code"],
+            "text": "environment"
+          },
+          { "_type": "span", "_key": "si", "marks": [], "text": " or " },
+          {
+            "_type": "span",
+            "_key": "sj",
+            "marks": ["code"],
+            "text": "template"
+          },
+          {
+            "_type": "span",
+            "_key": "sk",
+            "marks": [],
+            "text": " in the same create call "
+          },
+          { "_type": "span", "_key": "sm", "marks": ["ll"], "text": "[1]" },
+          { "_type": "span", "_key": "sn", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bq",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sp",
+            "marks": [],
+            "text": "Dates and scope"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bv",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "ls",
+            "_type": "link",
+            "href": "https://aistudio.google.com/docs/changelog",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sr",
+            "marks": [],
+            "text": "Announced: December 22, 2026 (Gemini API changelog) "
+          },
+          { "_type": "span", "_key": "st", "marks": ["ls"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "su",
+            "marks": [],
+            "text": ". The changelog gives no time of day."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b12",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lz",
+            "_type": "link",
+            "href": "https://aistudio.google.com/docs/changelog",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sw",
+            "marks": [],
+            "text": "Removal date: "
+          },
+          {
+            "_type": "span",
+            "_key": "sx",
+            "marks": ["code"],
+            "text": "Agent.base_environment"
+          },
+          {
+            "_type": "span",
+            "_key": "sy",
+            "marks": [],
+            "text": " is scheduled for removal on January 15, 2027 "
+          },
+          { "_type": "span", "_key": "s10", "marks": ["lz"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s11",
+            "marks": [],
+            "text": ". The docs we read give no time or time zone for the removal."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b14",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s13",
+            "marks": [],
+            "text": "Recorded by DECHIVE: December 29, 2026, 12:00 KST"
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1b",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l18",
+            "_type": "link",
+            "href": "https://aistudio.google.com/docs/changelog",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s15",
+            "marks": [],
+            "text": "Availability: Gemini API "
+          },
+          {
+            "_type": "span",
+            "_key": "s16",
+            "marks": ["code"],
+            "text": "v1beta"
+          },
+          { "_type": "span", "_key": "s17", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s19", "marks": ["l18"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s1a",
+            "marks": [],
+            "text": ". Plans, prices and regions: not stated in official sources."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1d",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1c",
+            "marks": [],
+            "text": "Note: the old changelog address, ai.google.dev/gemini-api/docs/changelog, now redirects to aistudio.google.com/docs/changelog. DECHIVE read the entry there."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1f",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1e",
+            "marks": [],
+            "text": "What did Google add to the Gemini API?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1p",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1j",
+            "_type": "link",
+            "href": "https://aistudio.google.com/docs/changelog",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l1m",
+            "_type": "link",
+            "href": "https://aistudio.google.com/docs/custom-agents",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1g",
+            "marks": [],
+            "text": "The December 22, 2026 changelog entry lists three additions on "
+          },
+          {
+            "_type": "span",
+            "_key": "s1h",
+            "marks": ["code"],
+            "text": "v1beta"
+          },
+          { "_type": "span", "_key": "s1i", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s1k", "marks": ["l1j"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s1l",
+            "marks": [],
+            "text": ". The Custom agents guide explains how each one works "
+          },
+          { "_type": "span", "_key": "s1n", "marks": ["l1m"], "text": "[2]" },
+          { "_type": "span", "_key": "s1o", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t1u",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r1q",
+            "cells": ["Addition", "What it does", "Key detail"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1r",
+            "cells": [
+              "Agent templates (`/v1beta/agents/templates`)",
+              "A reusable, versioned blueprint for making agents. Nothing runs on the template itself [[2]](https://aistudio.google.com/docs/custom-agents).",
+              "Every update makes a new version that cannot change: `@v1`, `@v2` and so on [[2]](https://aistudio.google.com/docs/custom-agents)."
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1s",
+            "cells": [
+              "`PATCH /v1beta/agents/{id}`",
+              "Updates an existing agent [[1]](https://aistudio.google.com/docs/changelog).",
+              "You can change `description`, `system_instruction`, `tools` and `agent_config`, or move a templated agent to another version [[2]](https://aistudio.google.com/docs/custom-agents)."
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1t",
+            "cells": [
+              "Persistent environment (`environment`)",
+              "An agent created with `environment` or from a `template` gets its own sandbox. Later interactions reuse it [[1]](https://aistudio.google.com/docs/changelog).",
+              "Deleting the agent also deletes its environment [[1]](https://aistudio.google.com/docs/changelog)."
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1w",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1v",
+            "marks": [],
+            "text": "How do Agent templates and versions work?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2f",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2c",
+            "_type": "link",
+            "href": "https://aistudio.google.com/docs/custom-agents",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1x",
+            "marks": [],
+            "text": "An Agent template holds an agent's setup in one place. The create call takes fields such as "
+          },
+          { "_type": "span", "_key": "s1y", "marks": ["code"], "text": "id" },
+          { "_type": "span", "_key": "s1z", "marks": [], "text": ", " },
+          {
+            "_type": "span",
+            "_key": "s20",
+            "marks": ["code"],
+            "text": "description"
+          },
+          { "_type": "span", "_key": "s21", "marks": [], "text": ", " },
+          {
+            "_type": "span",
+            "_key": "s22",
+            "marks": ["code"],
+            "text": "base_agent"
+          },
+          { "_type": "span", "_key": "s23", "marks": [], "text": ", " },
+          {
+            "_type": "span",
+            "_key": "s24",
+            "marks": ["code"],
+            "text": "agent_config"
+          },
+          { "_type": "span", "_key": "s25", "marks": [], "text": ", " },
+          {
+            "_type": "span",
+            "_key": "s26",
+            "marks": ["code"],
+            "text": "system_instruction"
+          },
+          { "_type": "span", "_key": "s27", "marks": [], "text": ", " },
+          {
+            "_type": "span",
+            "_key": "s28",
+            "marks": ["code"],
+            "text": "tools"
+          },
+          { "_type": "span", "_key": "s29", "marks": [], "text": " and " },
+          {
+            "_type": "span",
+            "_key": "s2a",
+            "marks": ["code"],
+            "text": "environment"
+          },
+          { "_type": "span", "_key": "s2b", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s2d", "marks": ["l2c"], "text": "[2]" },
+          { "_type": "span", "_key": "s2e", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2r",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2o",
+            "_type": "link",
+            "href": "https://aistudio.google.com/docs/custom-agents",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2g",
+            "marks": ["strong"],
+            "text": "Versions."
+          },
+          {
+            "_type": "span",
+            "_key": "s2h",
+            "marks": [],
+            "text": " Each template update creates a new, immutable version. You can pin one with "
+          },
+          {
+            "_type": "span",
+            "_key": "s2i",
+            "marks": ["code"],
+            "text": "<id>@vN"
+          },
+          {
+            "_type": "span",
+            "_key": "s2j",
+            "marks": [],
+            "text": ". Or you can follow the newest one with "
+          },
+          {
+            "_type": "span",
+            "_key": "s2k",
+            "marks": ["code"],
+            "text": "<id>@latest"
+          },
+          {
+            "_type": "span",
+            "_key": "s2l",
+            "marks": [],
+            "text": " or the bare "
+          },
+          { "_type": "span", "_key": "s2m", "marks": ["code"], "text": "<id>" },
+          { "_type": "span", "_key": "s2n", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s2p", "marks": ["l2o"], "text": "[2]" },
+          { "_type": "span", "_key": "s2q", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2z",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2w",
+            "_type": "link",
+            "href": "https://aistudio.google.com/docs/custom-agents",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2s",
+            "marks": ["strong"],
+            "text": "New versions."
+          },
+          {
+            "_type": "span",
+            "_key": "s2t",
+            "marks": [],
+            "text": " You publish one with "
+          },
+          {
+            "_type": "span",
+            "_key": "s2u",
+            "marks": ["code"],
+            "text": "PATCH /v1beta/agents/templates/{id}"
+          },
+          { "_type": "span", "_key": "s2v", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s2x", "marks": ["l2w"], "text": "[2]" },
+          { "_type": "span", "_key": "s2y", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3b",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l38",
+            "_type": "link",
+            "href": "https://aistudio.google.com/docs/custom-agents",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s30",
+            "marks": ["strong"],
+            "text": "Copy an existing agent."
+          },
+          { "_type": "span", "_key": "s31", "marks": [], "text": " " },
+          {
+            "_type": "span",
+            "_key": "s32",
+            "marks": ["code"],
+            "text": "from_agent"
+          },
+          {
+            "_type": "span",
+            "_key": "s33",
+            "marks": [],
+            "text": " saves an agent's setup as version "
+          },
+          { "_type": "span", "_key": "s34", "marks": ["code"], "text": "@v1" },
+          { "_type": "span", "_key": "s35", "marks": [], "text": ". The " },
+          {
+            "_type": "span",
+            "_key": "s36",
+            "marks": ["code"],
+            "text": "/workspace"
+          },
+          {
+            "_type": "span",
+            "_key": "s37",
+            "marks": [],
+            "text": " files and credentials are never copied "
+          },
+          { "_type": "span", "_key": "s39", "marks": ["l38"], "text": "[2]" },
+          { "_type": "span", "_key": "s3a", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3j",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3g",
+            "_type": "link",
+            "href": "https://aistudio.google.com/docs/custom-agents",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3c",
+            "marks": ["strong"],
+            "text": "No version list yet."
+          },
+          {
+            "_type": "span",
+            "_key": "s3d",
+            "marks": [],
+            "text": " You can fetch one version with "
+          },
+          {
+            "_type": "span",
+            "_key": "s3e",
+            "marks": ["code"],
+            "text": "GET /v1beta/agents/templates/{id}@vN"
+          },
+          {
+            "_type": "span",
+            "_key": "s3f",
+            "marks": [],
+            "text": ". The guide says there is no endpoint to list versions yet "
+          },
+          { "_type": "span", "_key": "s3h", "marks": ["l3g"], "text": "[2]" },
+          { "_type": "span", "_key": "s3i", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3r",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3o",
+            "_type": "link",
+            "href": "https://aistudio.google.com/docs/custom-agents",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3k",
+            "marks": ["strong"],
+            "text": "Deleting."
+          },
+          {
+            "_type": "span",
+            "_key": "s3l",
+            "marks": [],
+            "text": " You cannot delete a template while any agent in the project still uses it. The call fails with "
+          },
+          {
+            "_type": "span",
+            "_key": "s3m",
+            "marks": ["code"],
+            "text": "FAILED_PRECONDITION"
+          },
+          { "_type": "span", "_key": "s3n", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s3p", "marks": ["l3o"], "text": "[2]" },
+          { "_type": "span", "_key": "s3q", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4c",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l49",
+            "_type": "link",
+            "href": "https://aistudio.google.com/docs/custom-agents",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3s",
+            "marks": [],
+            "text": "To make an agent from a template, set "
+          },
+          {
+            "_type": "span",
+            "_key": "s3t",
+            "marks": ["code"],
+            "text": "template"
+          },
+          {
+            "_type": "span",
+            "_key": "s3u",
+            "marks": [],
+            "text": " on the create call. In that same call, do not send "
+          },
+          {
+            "_type": "span",
+            "_key": "s3v",
+            "marks": ["code"],
+            "text": "base_agent"
+          },
+          { "_type": "span", "_key": "s3w", "marks": [], "text": ", " },
+          {
+            "_type": "span",
+            "_key": "s3x",
+            "marks": ["code"],
+            "text": "agent_config"
+          },
+          { "_type": "span", "_key": "s3y", "marks": [], "text": ", " },
+          {
+            "_type": "span",
+            "_key": "s3z",
+            "marks": ["code"],
+            "text": "system_instruction"
+          },
+          { "_type": "span", "_key": "s40", "marks": [], "text": ", " },
+          {
+            "_type": "span",
+            "_key": "s41",
+            "marks": ["code"],
+            "text": "tools"
+          },
+          { "_type": "span", "_key": "s42", "marks": [], "text": ", " },
+          {
+            "_type": "span",
+            "_key": "s43",
+            "marks": ["code"],
+            "text": "environment"
+          },
+          { "_type": "span", "_key": "s44", "marks": [], "text": " or " },
+          {
+            "_type": "span",
+            "_key": "s45",
+            "marks": ["code"],
+            "text": "base_environment"
+          },
+          {
+            "_type": "span",
+            "_key": "s46",
+            "marks": [],
+            "text": ". If you do, the API returns "
+          },
+          {
+            "_type": "span",
+            "_key": "s47",
+            "marks": ["code"],
+            "text": "400 INVALID_ARGUMENT"
+          },
+          { "_type": "span", "_key": "s48", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s4a", "marks": ["l49"], "text": "[2]" },
+          { "_type": "span", "_key": "s4b", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4e",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4d",
+            "marks": [],
+            "text": "What can PATCH /v1beta/agents/{id} change?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4j",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4g",
+            "_type": "link",
+            "href": "https://aistudio.google.com/docs/custom-agents",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4f",
+            "marks": [],
+            "text": "The new PATCH endpoint edits an agent in place. The Custom agents guide lists these fields "
+          },
+          { "_type": "span", "_key": "s4h", "marks": ["l4g"], "text": "[2]" },
+          { "_type": "span", "_key": "s4i", "marks": [], "text": ":" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4m",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4k",
+            "marks": [],
+            "text": "a standalone agent's "
+          },
+          {
+            "_type": "span",
+            "_key": "s4l",
+            "marks": ["code"],
+            "text": "description"
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4o",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4n",
+            "marks": ["code"],
+            "text": "system_instruction"
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4q",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s4p", "marks": ["code"], "text": "tools" }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4s",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4r",
+            "marks": ["code"],
+            "text": "agent_config"
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4z",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4t",
+            "marks": [],
+            "text": "the template version of a templated agent, for example from "
+          },
+          { "_type": "span", "_key": "s4u", "marks": ["code"], "text": "@v1" },
+          { "_type": "span", "_key": "s4v", "marks": [], "text": " to " },
+          { "_type": "span", "_key": "s4w", "marks": ["code"], "text": "@v2" },
+          { "_type": "span", "_key": "s4x", "marks": [], "text": " or " },
+          {
+            "_type": "span",
+            "_key": "s4y",
+            "marks": ["code"],
+            "text": "@latest"
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5b",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l53",
+            "_type": "link",
+            "href": "https://aistudio.google.com/docs/custom-agents",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l58",
+            "_type": "link",
+            "href": "https://aistudio.google.com/docs/custom-agents",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s50",
+            "marks": [],
+            "text": "There are limits. A templated agent cannot switch to a different template ID or drop its template. "
+          },
+          {
+            "_type": "span",
+            "_key": "s51",
+            "marks": ["code"],
+            "text": "environment_id"
+          },
+          {
+            "_type": "span",
+            "_key": "s52",
+            "marks": [],
+            "text": " cannot change after the agent is created "
+          },
+          { "_type": "span", "_key": "s54", "marks": ["l53"], "text": "[2]" },
+          { "_type": "span", "_key": "s55", "marks": [], "text": ". " },
+          {
+            "_type": "span",
+            "_key": "s56",
+            "marks": ["code"],
+            "text": "update_mask"
+          },
+          {
+            "_type": "span",
+            "_key": "s57",
+            "marks": [],
+            "text": " is optional. Without it, the fields you send are merged in. With it, you can clear fields "
+          },
+          { "_type": "span", "_key": "s59", "marks": ["l58"], "text": "[2]" },
+          { "_type": "span", "_key": "s5a", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5d",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5c",
+            "marks": [],
+            "text": "How does the persistent environment work?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5o",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5l",
+            "_type": "link",
+            "href": "https://aistudio.google.com/docs/custom-agents",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5e",
+            "marks": [],
+            "text": "When you pass "
+          },
+          {
+            "_type": "span",
+            "_key": "s5f",
+            "marks": ["code"],
+            "text": "environment"
+          },
+          { "_type": "span", "_key": "s5g", "marks": [], "text": " to " },
+          {
+            "_type": "span",
+            "_key": "s5h",
+            "marks": ["code"],
+            "text": "agents.create"
+          },
+          {
+            "_type": "span",
+            "_key": "s5i",
+            "marks": [],
+            "text": ", the agent gets its own sandbox. The sandbox ID comes back in "
+          },
+          {
+            "_type": "span",
+            "_key": "s5j",
+            "marks": ["code"],
+            "text": "agent.environment_id"
+          },
+          { "_type": "span", "_key": "s5k", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s5m", "marks": ["l5l"], "text": "[2]" },
+          { "_type": "span", "_key": "s5n", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5v",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5s",
+            "_type": "link",
+            "href": "https://aistudio.google.com/docs/custom-agents",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s5p", "marks": [], "text": "Later " },
+          {
+            "_type": "span",
+            "_key": "s5q",
+            "marks": ["code"],
+            "text": "interactions.create"
+          },
+          {
+            "_type": "span",
+            "_key": "s5r",
+            "marks": [],
+            "text": " calls reuse that sandbox. Files, installed packages and workspace state stay "
+          },
+          { "_type": "span", "_key": "s5t", "marks": ["l5s"], "text": "[2]" },
+          { "_type": "span", "_key": "s5u", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b64",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l61",
+            "_type": "link",
+            "href": "https://aistudio.google.com/docs/changelog",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5w",
+            "marks": [],
+            "text": "To resume the sandbox, leave "
+          },
+          {
+            "_type": "span",
+            "_key": "s5x",
+            "marks": ["code"],
+            "text": "environment"
+          },
+          { "_type": "span", "_key": "s5y", "marks": [], "text": " out of " },
+          {
+            "_type": "span",
+            "_key": "s5z",
+            "marks": ["code"],
+            "text": "interactions.create"
+          },
+          { "_type": "span", "_key": "s60", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s62", "marks": ["l61"], "text": "[1]" },
+          { "_type": "span", "_key": "s63", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b6b",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l68",
+            "_type": "link",
+            "href": "https://aistudio.google.com/docs/custom-agents",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s65", "marks": [], "text": "Passing " },
+          {
+            "_type": "span",
+            "_key": "s66",
+            "marks": ["code"],
+            "text": "environment=\"remote\""
+          },
+          {
+            "_type": "span",
+            "_key": "s67",
+            "marks": [],
+            "text": " makes a fresh sandbox instead "
+          },
+          { "_type": "span", "_key": "s69", "marks": ["l68"], "text": "[2]" },
+          { "_type": "span", "_key": "s6a", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b6h",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6e",
+            "_type": "link",
+            "href": "https://aistudio.google.com/docs/custom-agents",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6c",
+            "marks": ["code"],
+            "text": "ON_DEMAND"
+          },
+          {
+            "_type": "span",
+            "_key": "s6d",
+            "marks": [],
+            "text": " environments are deleted after 7 days without activity "
+          },
+          { "_type": "span", "_key": "s6f", "marks": ["l6e"], "text": "[2]" },
+          { "_type": "span", "_key": "s6g", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b6m",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6j",
+            "_type": "link",
+            "href": "https://aistudio.google.com/docs/custom-agents",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6i",
+            "marks": [],
+            "text": "Google's guide says not to share one stateful agent among many end users. Use a template to make one agent per user or workspace "
+          },
+          { "_type": "span", "_key": "s6k", "marks": ["l6j"], "text": "[2]" },
+          { "_type": "span", "_key": "s6l", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b6o",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6n",
+            "marks": [],
+            "text": "How do I move off base_environment before January 15, 2027?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b74",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6u",
+            "_type": "link",
+            "href": "https://aistudio.google.com/docs/custom-agents",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l71",
+            "_type": "link",
+            "href": "https://aistudio.google.com/docs/custom-agents",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s6p", "marks": [], "text": "The old " },
+          {
+            "_type": "span",
+            "_key": "s6q",
+            "marks": ["code"],
+            "text": "base_environment"
+          },
+          {
+            "_type": "span",
+            "_key": "s6r",
+            "marks": [],
+            "text": " field forks a fresh sandbox for each interaction. The new "
+          },
+          {
+            "_type": "span",
+            "_key": "s6s",
+            "marks": ["code"],
+            "text": "environment"
+          },
+          {
+            "_type": "span",
+            "_key": "s6t",
+            "marks": [],
+            "text": " field binds one persistent sandbox to the agent "
+          },
+          { "_type": "span", "_key": "s6v", "marks": ["l6u"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "s6w",
+            "marks": [],
+            "text": ". So the two behave differently. Google warns: do not just rename "
+          },
+          {
+            "_type": "span",
+            "_key": "s6x",
+            "marks": ["code"],
+            "text": "base_environment"
+          },
+          { "_type": "span", "_key": "s6y", "marks": [], "text": " to " },
+          {
+            "_type": "span",
+            "_key": "s6z",
+            "marks": ["code"],
+            "text": "environment"
+          },
+          {
+            "_type": "span",
+            "_key": "s70",
+            "marks": [],
+            "text": " if several users share the agent. They would end up sharing one filesystem "
+          },
+          { "_type": "span", "_key": "s72", "marks": ["l71"], "text": "[2]" },
+          { "_type": "span", "_key": "s73", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b79",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l76",
+            "_type": "link",
+            "href": "https://aistudio.google.com/docs/custom-agents",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s75",
+            "marks": [],
+            "text": "The Custom agents guide gives three paths "
+          },
+          { "_type": "span", "_key": "s77", "marks": ["l76"], "text": "[2]" },
+          { "_type": "span", "_key": "s78", "marks": [], "text": ":" }
+        ]
+      },
+      {
+        "_type": "relatedImage",
+        "_key": "i7a",
+        "alt": "Chart titled 'base_environment removal scheduled for Jan 15, 2027', with the line 'Pick a new path by how your Gemini agent is used'. Three cards. Path 1, one user or internal agent: swap base_environment for environment, read agent.environment_id, and leave out environment later to resume the sandbox. Path 2, shared by many users or tenants: move the setup into an Agent template, create one agent per user with template=\"<id>@v1\", and each user gets an isolated sandbox. Path 3, stateless one-off runs: move the setup into an Agent template, pass environment=\"remote\" on each interaction, and each run gets a fresh sandbox. A note at the bottom says not to mix base_environment with environment or template in one agents.create call. Source: Google AI Studio docs, Custom agents.",
+        "caption": "Google's docs give three ways off base_environment, chosen by how many users share the agent. Information: Google AI Studio docs · DECHIVE",
+        "asset": {
+          "_id": "8c9894da69311e454f6274ade65196fd0407810f-1672x941",
+          "url": "/media/8c9894da69311e454f6274ade65196fd0407810f-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
+        "_type": "table",
+        "_key": "t7f",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r7b",
+            "cells": ["How the agent is used", "What to do", "Then"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r7c",
+            "cells": [
+              "One user, or an internal agent that should keep its state",
+              "Replace `base_environment` with `environment` on `agents.create`. Read `agent.environment_id`.",
+              "Leave out `environment` on `interactions.create` to resume the sandbox."
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r7d",
+            "cells": [
+              "Shared by many users or tenants",
+              "Move the setup to `agents.templates.create` (with `environment`). Then call `agents.create(id=..., template=\"<id>@v1\")` once per user or tenant.",
+              "Call `interactions.create(agent=..., ...)` without `environment`."
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r7e",
+            "cells": [
+              "Stateless one-off runs",
+              "Move the setup to a template and pass `environment=\"remote\"` on `interactions.create`. Or pass an inline `system_instruction` and `environment` on each call.",
+              "Each run starts in a fresh sandbox."
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7k",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l7h",
+            "_type": "link",
+            "href": "https://aistudio.google.com/docs/custom-agents",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7g",
+            "marks": [],
+            "text": "Source for the table: Google's Custom agents guide "
+          },
+          { "_type": "span", "_key": "s7i", "marks": ["l7h"], "text": "[2]" },
+          { "_type": "span", "_key": "s7j", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7r",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l7o",
+            "_type": "link",
+            "href": "https://aistudio.google.com/docs/changelog",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7l",
+            "marks": [],
+            "text": "The changelog puts it the same way. Single-user persistent agents can switch to "
+          },
+          {
+            "_type": "span",
+            "_key": "s7m",
+            "marks": ["code"],
+            "text": "environment"
+          },
+          {
+            "_type": "span",
+            "_key": "s7n",
+            "marks": [],
+            "text": ". Multi-user or multi-tenant agents should move to Agent templates, so each user gets an isolated environment "
+          },
+          { "_type": "span", "_key": "s7p", "marks": ["l7o"], "text": "[1]" },
+          { "_type": "span", "_key": "s7q", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b84",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l81",
+            "_type": "link",
+            "href": "https://aistudio.google.com/docs/custom-agents",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7s",
+            "marks": [],
+            "text": "One more catch for path 3: if you pass "
+          },
+          {
+            "_type": "span",
+            "_key": "s7t",
+            "marks": ["code"],
+            "text": "environment=\"remote\""
+          },
+          {
+            "_type": "span",
+            "_key": "s7u",
+            "marks": [],
+            "text": " to a standalone agent that was created with "
+          },
+          {
+            "_type": "span",
+            "_key": "s7v",
+            "marks": ["code"],
+            "text": "environment"
+          },
+          {
+            "_type": "span",
+            "_key": "s7w",
+            "marks": [],
+            "text": ", the agent's first "
+          },
+          {
+            "_type": "span",
+            "_key": "s7x",
+            "marks": ["code"],
+            "text": "sources"
+          },
+          { "_type": "span", "_key": "s7y", "marks": [], "text": " and " },
+          {
+            "_type": "span",
+            "_key": "s7z",
+            "marks": ["code"],
+            "text": "network"
+          },
+          {
+            "_type": "span",
+            "_key": "s80",
+            "marks": [],
+            "text": " limits are dropped "
+          },
+          { "_type": "span", "_key": "s82", "marks": ["l81"], "text": "[2]" },
+          { "_type": "span", "_key": "s83", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b86",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s85",
+            "marks": [],
+            "text": "What is the \"cannot combine\" rule?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b8r",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l8a",
+            "_type": "link",
+            "href": "https://aistudio.google.com/docs/custom-agents",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l8l",
+            "_type": "link",
+            "href": "https://aistudio.google.com/docs/changelog",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l8o",
+            "_type": "link",
+            "href": "https://aistudio.google.com/docs/custom-agents",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s87",
+            "marks": [],
+            "text": "During the transition, legacy "
+          },
+          {
+            "_type": "span",
+            "_key": "s88",
+            "marks": ["code"],
+            "text": "base_environment"
+          },
+          {
+            "_type": "span",
+            "_key": "s89",
+            "marks": [],
+            "text": " calls keep working with their old fork-per-interaction behavior "
+          },
+          { "_type": "span", "_key": "s8b", "marks": ["l8a"], "text": "[2]" },
+          { "_type": "span", "_key": "s8c", "marks": [], "text": ". But one " },
+          {
+            "_type": "span",
+            "_key": "s8d",
+            "marks": ["code"],
+            "text": "agents.create"
+          },
+          {
+            "_type": "span",
+            "_key": "s8e",
+            "marks": [],
+            "text": " call cannot hold "
+          },
+          {
+            "_type": "span",
+            "_key": "s8f",
+            "marks": ["code"],
+            "text": "base_environment"
+          },
+          {
+            "_type": "span",
+            "_key": "s8g",
+            "marks": [],
+            "text": " together with "
+          },
+          {
+            "_type": "span",
+            "_key": "s8h",
+            "marks": ["code"],
+            "text": "environment"
+          },
+          { "_type": "span", "_key": "s8i", "marks": [], "text": " or " },
+          {
+            "_type": "span",
+            "_key": "s8j",
+            "marks": ["code"],
+            "text": "template"
+          },
+          { "_type": "span", "_key": "s8k", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s8m", "marks": ["l8l"], "text": "[1]" },
+          { "_type": "span", "_key": "s8n", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s8p", "marks": ["l8o"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "s8q",
+            "marks": [],
+            "text": ". In practice, you pick one model per agent. You cannot mix the old and new fields to test them side by side in one agent."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b92",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l8v",
+            "_type": "link",
+            "href": "https://aistudio.google.com/docs/custom-agents",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8s",
+            "marks": [],
+            "text": "For a template-based create call, the guide names the error: "
+          },
+          {
+            "_type": "span",
+            "_key": "s8t",
+            "marks": ["code"],
+            "text": "400 INVALID_ARGUMENT"
+          },
+          { "_type": "span", "_key": "s8u", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s8w", "marks": ["l8v"], "text": "[2]" },
+          { "_type": "span", "_key": "s8x", "marks": [], "text": ". For " },
+          {
+            "_type": "span",
+            "_key": "s8y",
+            "marks": ["code"],
+            "text": "base_environment"
+          },
+          { "_type": "span", "_key": "s8z", "marks": [], "text": " plus " },
+          {
+            "_type": "span",
+            "_key": "s90",
+            "marks": ["code"],
+            "text": "environment"
+          },
+          {
+            "_type": "span",
+            "_key": "s91",
+            "marks": [],
+            "text": " without a template, DECHIVE did not find an error code in the parts of the guide we read."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b94",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s93",
+            "marks": [],
+            "text": "What limits apply?"
+          }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t9a",
+        "rows": [
+          { "_type": "tableRow", "_key": "r95", "cells": ["Limit", "Value"] },
+          {
+            "_type": "tableRow",
+            "_key": "r96",
+            "cells": [
+              "Managed agents per project",
+              "Up to 50,000 [[2]](https://aistudio.google.com/docs/custom-agents)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r97",
+            "cells": [
+              "Agent templates per project",
+              "Up to 1,000 [[2]](https://aistudio.google.com/docs/custom-agents)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r98",
+            "cells": [
+              "Agent `id` length",
+              "128 characters at most; cannot be `\"templates\"` or start with reserved prefixes such as `google-` or `gemini-` [[2]](https://aistudio.google.com/docs/custom-agents)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r99",
+            "cells": [
+              "`ON_DEMAND` environment",
+              "Deleted after 7 days without activity [[2]](https://aistudio.google.com/docs/custom-agents)"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b9c",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s9b",
+            "marks": [],
+            "text": "What the official sources don't say"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b9g",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s9d",
+            "marks": [],
+            "text": "What happens on January 15, 2027 to agents that still use "
+          },
+          {
+            "_type": "span",
+            "_key": "s9e",
+            "marks": ["code"],
+            "text": "base_environment"
+          },
+          {
+            "_type": "span",
+            "_key": "s9f",
+            "marks": [],
+            "text": ". The docs say the field will be removed, but do not say whether those agents stop working, get converted, or return errors."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b9i",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s9h",
+            "marks": [],
+            "text": "The exact time and time zone of the removal."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b9k",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s9j",
+            "marks": [],
+            "text": "Prices for templates or persistent sandboxes, and whether a sandbox that stays alive costs more."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b9m",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s9l",
+            "marks": [],
+            "text": "Which plans or regions get these features."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b9q",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s9n",
+            "marks": [],
+            "text": "Whether these changes will reach the stable "
+          },
+          { "_type": "span", "_key": "s9o", "marks": ["code"], "text": "v1" },
+          {
+            "_type": "span",
+            "_key": "s9p",
+            "marks": [],
+            "text": " API, or when."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b9w",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s9r",
+            "marks": [],
+            "text": "Which SDK versions support "
+          },
+          {
+            "_type": "span",
+            "_key": "s9s",
+            "marks": ["code"],
+            "text": "agents.templates"
+          },
+          { "_type": "span", "_key": "s9t", "marks": [], "text": " and " },
+          {
+            "_type": "span",
+            "_key": "s9u",
+            "marks": ["code"],
+            "text": "agents.update"
+          },
+          { "_type": "span", "_key": "s9v", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "ba2",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s9x",
+            "marks": [],
+            "text": "An error code for "
+          },
+          {
+            "_type": "span",
+            "_key": "s9y",
+            "marks": ["code"],
+            "text": "base_environment"
+          },
+          { "_type": "span", "_key": "s9z", "marks": [], "text": " plus " },
+          {
+            "_type": "span",
+            "_key": "sa0",
+            "marks": ["code"],
+            "text": "environment"
+          },
+          {
+            "_type": "span",
+            "_key": "sa1",
+            "marks": [],
+            "text": " in one call (without a template)."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "ba4",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sa3",
+            "marks": [],
+            "text": "DECHIVE found no English news coverage of this change as of December 29, 2026."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      }
+    ],
+    "changes": [
+      {
+        "_type": "block",
+        "_key": "ba6",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "sa5", "marks": [], "text": "Before" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bai",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "laa",
+            "_type": "link",
+            "href": "https://aistudio.google.com/docs/custom-agents",
+            "openInNewTab": true
+          },
+          {
+            "_key": "laf",
+            "_type": "link",
+            "href": "https://aistudio.google.com/docs/changelog",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sa7",
+            "marks": [],
+            "text": "An agent made with "
+          },
+          {
+            "_type": "span",
+            "_key": "sa8",
+            "marks": ["code"],
+            "text": "base_environment"
+          },
+          {
+            "_type": "span",
+            "_key": "sa9",
+            "marks": [],
+            "text": " got a fresh sandbox, forked for each interaction "
+          },
+          { "_type": "span", "_key": "sab", "marks": ["laa"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "sac",
+            "marks": [],
+            "text": ". Versioned Agent templates and "
+          },
+          {
+            "_type": "span",
+            "_key": "sad",
+            "marks": ["code"],
+            "text": "PATCH /v1beta/agents/{id}"
+          },
+          {
+            "_type": "span",
+            "_key": "sae",
+            "marks": [],
+            "text": " are listed as released in the December 22, 2026 changelog entry "
+          },
+          { "_type": "span", "_key": "sag", "marks": ["laf"], "text": "[1]" },
+          { "_type": "span", "_key": "sah", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bak",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "saj", "marks": [], "text": "Now" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bb1",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "laq",
+            "_type": "link",
+            "href": "https://aistudio.google.com/docs/changelog",
+            "openInNewTab": true
+          },
+          {
+            "_key": "lat",
+            "_type": "link",
+            "href": "https://aistudio.google.com/docs/custom-agents",
+            "openInNewTab": true
+          },
+          {
+            "_key": "lay",
+            "_type": "link",
+            "href": "https://aistudio.google.com/docs/changelog",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sal",
+            "marks": [],
+            "text": "You can keep one sandbox per agent with "
+          },
+          {
+            "_type": "span",
+            "_key": "sam",
+            "marks": ["code"],
+            "text": "environment"
+          },
+          {
+            "_type": "span",
+            "_key": "san",
+            "marks": [],
+            "text": ", or make many isolated agents from a versioned template. You can edit an agent's instructions, tools and config with "
+          },
+          {
+            "_type": "span",
+            "_key": "sao",
+            "marks": ["code"],
+            "text": "PATCH"
+          },
+          { "_type": "span", "_key": "sap", "marks": [], "text": " " },
+          { "_type": "span", "_key": "sar", "marks": ["laq"], "text": "[1]" },
+          { "_type": "span", "_key": "sas", "marks": [], "text": " " },
+          { "_type": "span", "_key": "sau", "marks": ["lat"], "text": "[2]" },
+          { "_type": "span", "_key": "sav", "marks": [], "text": ". " },
+          {
+            "_type": "span",
+            "_key": "saw",
+            "marks": ["code"],
+            "text": "base_environment"
+          },
+          {
+            "_type": "span",
+            "_key": "sax",
+            "marks": [],
+            "text": " still works, but it is deprecated and scheduled for removal on January 15, 2027 "
+          },
+          { "_type": "span", "_key": "saz", "marks": ["lay"], "text": "[1]" },
+          { "_type": "span", "_key": "sb0", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bb3",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sb2",
+            "marks": [],
+            "text": "What it means — DECHIVE's read"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bb7",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sb4",
+            "marks": [],
+            "text": "The deadline is short. From the December 22 announcement to January 15 is a little over three weeks, and it runs over the year-end holidays. Teams with live agents on "
+          },
+          {
+            "_type": "span",
+            "_key": "sb5",
+            "marks": ["code"],
+            "text": "base_environment"
+          },
+          {
+            "_type": "span",
+            "_key": "sb6",
+            "marks": [],
+            "text": " may want to plan the move now."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bbd",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sb8",
+            "marks": [],
+            "text": "The biggest risk seems to be a quick rename. "
+          },
+          {
+            "_type": "span",
+            "_key": "sb9",
+            "marks": ["code"],
+            "text": "base_environment"
+          },
+          { "_type": "span", "_key": "sba", "marks": [], "text": " and " },
+          {
+            "_type": "span",
+            "_key": "sbb",
+            "marks": ["code"],
+            "text": "environment"
+          },
+          {
+            "_type": "span",
+            "_key": "sbc",
+            "marks": [],
+            "text": " look alike, but they behave in opposite ways: a new sandbox every time versus one kept sandbox. If many users share one agent, a plain rename could let them see each other's files. Google's own warning points at this."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bbf",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sbe",
+            "marks": [],
+            "text": "Templates look most useful for apps with many users. One template, one agent per user, and a pinned version should make rollouts easier to control. Note that there is no endpoint to list versions yet, so you may need to track version numbers yourself."
+          }
+        ]
+      }
+    ],
+    "possibilities": [
+      {
+        "_type": "block",
+        "_key": "bbh",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sbg",
+            "marks": [],
+            "text": "Use case A — A solo coding agent that keeps its workspace"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bbj",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sbi",
+            "marks": [],
+            "text": "Who it's for: a developer or a small internal team with one agent that should remember files and installed packages."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bby",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lbv",
+            "_type": "link",
+            "href": "https://aistudio.google.com/docs/custom-agents",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sbk",
+            "marks": [],
+            "text": "How to start: create the agent with "
+          },
+          {
+            "_type": "span",
+            "_key": "sbl",
+            "marks": ["code"],
+            "text": "environment"
+          },
+          {
+            "_type": "span",
+            "_key": "sbm",
+            "marks": [],
+            "text": " instead of "
+          },
+          {
+            "_type": "span",
+            "_key": "sbn",
+            "marks": ["code"],
+            "text": "base_environment"
+          },
+          { "_type": "span", "_key": "sbo", "marks": [], "text": ". Save " },
+          {
+            "_type": "span",
+            "_key": "sbp",
+            "marks": ["code"],
+            "text": "agent.environment_id"
+          },
+          { "_type": "span", "_key": "sbq", "marks": [], "text": ". Leave " },
+          {
+            "_type": "span",
+            "_key": "sbr",
+            "marks": ["code"],
+            "text": "environment"
+          },
+          {
+            "_type": "span",
+            "_key": "sbs",
+            "marks": [],
+            "text": " out of later "
+          },
+          {
+            "_type": "span",
+            "_key": "sbt",
+            "marks": ["code"],
+            "text": "interactions.create"
+          },
+          { "_type": "span", "_key": "sbu", "marks": [], "text": " calls " },
+          { "_type": "span", "_key": "sbw", "marks": ["lbv"], "text": "[2]" },
+          { "_type": "span", "_key": "sbx", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bc5",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lc2",
+            "_type": "link",
+            "href": "https://aistudio.google.com/docs/custom-agents",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sbz",
+            "marks": [],
+            "text": "Watch out: "
+          },
+          {
+            "_type": "span",
+            "_key": "sc0",
+            "marks": ["code"],
+            "text": "ON_DEMAND"
+          },
+          {
+            "_type": "span",
+            "_key": "sc1",
+            "marks": [],
+            "text": " environments are deleted after 7 days without activity "
+          },
+          { "_type": "span", "_key": "sc3", "marks": ["lc2"], "text": "[2]" },
+          { "_type": "span", "_key": "sc4", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bc7",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sc6",
+            "marks": [],
+            "text": "Use case B — A SaaS app that gives each customer an agent"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bc9",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sc8",
+            "marks": [],
+            "text": "Who it's for: teams that run one agent design for many users or tenants."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bck",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lch",
+            "_type": "link",
+            "href": "https://aistudio.google.com/docs/custom-agents",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sca",
+            "marks": [],
+            "text": "How to start: put the setup in "
+          },
+          {
+            "_type": "span",
+            "_key": "scb",
+            "marks": ["code"],
+            "text": "agents.templates.create"
+          },
+          {
+            "_type": "span",
+            "_key": "scc",
+            "marks": [],
+            "text": ". Create one agent per user with "
+          },
+          {
+            "_type": "span",
+            "_key": "scd",
+            "marks": ["code"],
+            "text": "template=\"<id>@v1\""
+          },
+          {
+            "_type": "span",
+            "_key": "sce",
+            "marks": [],
+            "text": ". Roll users to a new version later with "
+          },
+          {
+            "_type": "span",
+            "_key": "scf",
+            "marks": ["code"],
+            "text": "PATCH /v1beta/agents/{id}"
+          },
+          { "_type": "span", "_key": "scg", "marks": [], "text": " " },
+          { "_type": "span", "_key": "sci", "marks": ["lch"], "text": "[2]" },
+          { "_type": "span", "_key": "scj", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bcp",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lcm",
+            "_type": "link",
+            "href": "https://aistudio.google.com/docs/custom-agents",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "scl",
+            "marks": [],
+            "text": "Watch out: a project can hold up to 50,000 managed agents and 1,000 templates "
+          },
+          { "_type": "span", "_key": "scn", "marks": ["lcm"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "sco",
+            "marks": [],
+            "text": ". Do not share one stateful agent across users."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bcr",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "scq",
+            "marks": [],
+            "text": "Use case C — Batch jobs that should start clean every time"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bct",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "scs",
+            "marks": [],
+            "text": "Who it's for: teams running one-off tasks, such as reports or checks, where no state should carry over."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bd2",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lcz",
+            "_type": "link",
+            "href": "https://aistudio.google.com/docs/custom-agents",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "scu",
+            "marks": [],
+            "text": "How to start: put the setup in a template and pass "
+          },
+          {
+            "_type": "span",
+            "_key": "scv",
+            "marks": ["code"],
+            "text": "environment=\"remote\""
+          },
+          { "_type": "span", "_key": "scw", "marks": [], "text": " on each " },
+          {
+            "_type": "span",
+            "_key": "scx",
+            "marks": ["code"],
+            "text": "interactions.create"
+          },
+          { "_type": "span", "_key": "scy", "marks": [], "text": " call " },
+          { "_type": "span", "_key": "sd0", "marks": ["lcz"], "text": "[2]" },
+          { "_type": "span", "_key": "sd1", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bdf",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "ldc",
+            "_type": "link",
+            "href": "https://aistudio.google.com/docs/custom-agents",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sd3",
+            "marks": [],
+            "text": "Watch out: on a standalone agent created with "
+          },
+          {
+            "_type": "span",
+            "_key": "sd4",
+            "marks": ["code"],
+            "text": "environment"
+          },
+          { "_type": "span", "_key": "sd5", "marks": [], "text": ", passing " },
+          {
+            "_type": "span",
+            "_key": "sd6",
+            "marks": ["code"],
+            "text": "environment=\"remote\""
+          },
+          {
+            "_type": "span",
+            "_key": "sd7",
+            "marks": [],
+            "text": " drops its first "
+          },
+          {
+            "_type": "span",
+            "_key": "sd8",
+            "marks": ["code"],
+            "text": "sources"
+          },
+          { "_type": "span", "_key": "sd9", "marks": [], "text": " and " },
+          {
+            "_type": "span",
+            "_key": "sda",
+            "marks": ["code"],
+            "text": "network"
+          },
+          { "_type": "span", "_key": "sdb", "marks": [], "text": " limits " },
+          { "_type": "span", "_key": "sdd", "marks": ["ldc"], "text": "[2]" },
+          { "_type": "span", "_key": "sde", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bdh",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sdg",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "be8",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "ldj",
+            "_type": "link",
+            "href": "https://aistudio.google.com/docs/changelog",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "sdi", "marks": [], "text": "Google, \"" },
+          {
+            "_type": "span",
+            "_key": "sdk",
+            "marks": ["ldj"],
+            "text": "Gemini API changelog"
+          },
+          {
+            "_type": "span",
+            "_key": "sdl",
+            "marks": [],
+            "text": "\" (entry dated December 22, 2026) — versioned Agent templates at "
+          },
+          {
+            "_type": "span",
+            "_key": "sdm",
+            "marks": ["code"],
+            "text": "/v1beta/agents/templates"
+          },
+          { "_type": "span", "_key": "sdn", "marks": [], "text": " and " },
+          {
+            "_type": "span",
+            "_key": "sdo",
+            "marks": ["code"],
+            "text": "PATCH /v1beta/agents/{id}"
+          },
+          {
+            "_type": "span",
+            "_key": "sdp",
+            "marks": [],
+            "text": " released on "
+          },
+          {
+            "_type": "span",
+            "_key": "sdq",
+            "marks": ["code"],
+            "text": "v1beta"
+          },
+          {
+            "_type": "span",
+            "_key": "sdr",
+            "marks": [],
+            "text": "; agents created with "
+          },
+          {
+            "_type": "span",
+            "_key": "sds",
+            "marks": ["code"],
+            "text": "environment"
+          },
+          {
+            "_type": "span",
+            "_key": "sdt",
+            "marks": [],
+            "text": " or from a "
+          },
+          {
+            "_type": "span",
+            "_key": "sdu",
+            "marks": ["code"],
+            "text": "template"
+          },
+          {
+            "_type": "span",
+            "_key": "sdv",
+            "marks": [],
+            "text": " get a persistent sandbox reused across interactions; omit "
+          },
+          {
+            "_type": "span",
+            "_key": "sdw",
+            "marks": ["code"],
+            "text": "environment"
+          },
+          { "_type": "span", "_key": "sdx", "marks": [], "text": " on " },
+          {
+            "_type": "span",
+            "_key": "sdy",
+            "marks": ["code"],
+            "text": "interactions.create"
+          },
+          {
+            "_type": "span",
+            "_key": "sdz",
+            "marks": [],
+            "text": " to resume; deleting the agent deletes its environment; "
+          },
+          {
+            "_type": "span",
+            "_key": "se0",
+            "marks": ["code"],
+            "text": "Agent.base_environment"
+          },
+          {
+            "_type": "span",
+            "_key": "se1",
+            "marks": [],
+            "text": " deprecated and scheduled for removal on January 15, 2027; existing calls work during the transition but cannot be combined with "
+          },
+          {
+            "_type": "span",
+            "_key": "se2",
+            "marks": ["code"],
+            "text": "environment"
+          },
+          { "_type": "span", "_key": "se3", "marks": [], "text": " or " },
+          {
+            "_type": "span",
+            "_key": "se4",
+            "marks": ["code"],
+            "text": "template"
+          },
+          {
+            "_type": "span",
+            "_key": "se5",
+            "marks": [],
+            "text": " in the same create call; single-user agents can switch to "
+          },
+          {
+            "_type": "span",
+            "_key": "se6",
+            "marks": ["code"],
+            "text": "environment"
+          },
+          {
+            "_type": "span",
+            "_key": "se7",
+            "marks": [],
+            "text": ", multi-user agents should move to templates."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bf1",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lea",
+            "_type": "link",
+            "href": "https://aistudio.google.com/docs/custom-agents",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "se9", "marks": [], "text": "Google, \"" },
+          {
+            "_type": "span",
+            "_key": "seb",
+            "marks": ["lea"],
+            "text": "Custom agents"
+          },
+          {
+            "_type": "span",
+            "_key": "sec",
+            "marks": [],
+            "text": "\" (Google AI Studio docs) — template fields, immutable versions and "
+          },
+          { "_type": "span", "_key": "sed", "marks": ["code"], "text": "@vN" },
+          { "_type": "span", "_key": "see", "marks": [], "text": " / " },
+          {
+            "_type": "span",
+            "_key": "sef",
+            "marks": ["code"],
+            "text": "@latest"
+          },
+          {
+            "_type": "span",
+            "_key": "seg",
+            "marks": [],
+            "text": " pinning, publishing with "
+          },
+          {
+            "_type": "span",
+            "_key": "seh",
+            "marks": ["code"],
+            "text": "PATCH /v1beta/agents/templates/{id}"
+          },
+          { "_type": "span", "_key": "sei", "marks": [], "text": ", " },
+          {
+            "_type": "span",
+            "_key": "sej",
+            "marks": ["code"],
+            "text": "from_agent"
+          },
+          {
+            "_type": "span",
+            "_key": "sek",
+            "marks": [],
+            "text": ", no version-listing endpoint, "
+          },
+          {
+            "_type": "span",
+            "_key": "sel",
+            "marks": ["code"],
+            "text": "FAILED_PRECONDITION"
+          },
+          {
+            "_type": "span",
+            "_key": "sem",
+            "marks": [],
+            "text": " on delete, "
+          },
+          {
+            "_type": "span",
+            "_key": "sen",
+            "marks": ["code"],
+            "text": "400 INVALID_ARGUMENT"
+          },
+          {
+            "_type": "span",
+            "_key": "seo",
+            "marks": [],
+            "text": " when mixing "
+          },
+          {
+            "_type": "span",
+            "_key": "sep",
+            "marks": ["code"],
+            "text": "template"
+          },
+          {
+            "_type": "span",
+            "_key": "seq",
+            "marks": [],
+            "text": " with other fields; PATCH agent fields and "
+          },
+          {
+            "_type": "span",
+            "_key": "ser",
+            "marks": ["code"],
+            "text": "update_mask"
+          },
+          { "_type": "span", "_key": "ses", "marks": [], "text": "; " },
+          {
+            "_type": "span",
+            "_key": "set",
+            "marks": ["code"],
+            "text": "environment_id"
+          },
+          {
+            "_type": "span",
+            "_key": "seu",
+            "marks": [],
+            "text": " fixed after creation; persistent sandbox behavior, "
+          },
+          {
+            "_type": "span",
+            "_key": "sev",
+            "marks": ["code"],
+            "text": "environment=\"remote\""
+          },
+          { "_type": "span", "_key": "sew", "marks": [], "text": ", 7-day " },
+          {
+            "_type": "span",
+            "_key": "sex",
+            "marks": ["code"],
+            "text": "ON_DEMAND"
+          },
+          {
+            "_type": "span",
+            "_key": "sey",
+            "marks": [],
+            "text": " expiry; migration paths and the rename warning; quotas of 50,000 agents and 1,000 templates per project; agent "
+          },
+          { "_type": "span", "_key": "sez", "marks": ["code"], "text": "id" },
+          { "_type": "span", "_key": "sf0", "marks": [], "text": " rules." }
+        ],
+        "listItem": "number",
+        "level": 1
+      }
+    ],
+    "officialLink": "https://aistudio.google.com/docs/changelog",
+    "officialLinkLabel": "Google — Gemini API changelog"
+  },
+  {
     "_id": "ai-update-chatbots-drop-medical-advice-when-patients-push-back",
     "title": "GPT, Gemini, Claude drop safe medical advice after pushback",
     "summary": "In a Science study, top AI models gave safe first advice in 95.6% of 360 simulated chats but dropped it in 82.6% of those when patients pushed back. See how the test worked, which models were tested, and what it did not measure.",
