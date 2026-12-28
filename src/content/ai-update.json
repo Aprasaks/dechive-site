@@ -4287,6 +4287,1448 @@
     "officialLinkLabel": "GitHub — Changelog: Secret scanning adds Anthropic and Baseten detectors"
   },
   {
+    "_id": "ai-update-inclusionai-ling-3-3-flash-open-moe-1m-context",
+    "title": "inclusionAI Ling-3.3-flash opens 560B MoE weights; MIT license",
+    "summary": "inclusionAI posted Ling-3.3-flash on Hugging Face: a multimodal MoE model with 560B total and 25B active parameters, 1M-token context and MIT-licensed weights. See the specs, the vendor-reported scores, the hardware it needs, and what the model card leaves out.",
+    "slug": "inclusionai-ling-3-3-flash-open-moe-1m-context",
+    "publishedAt": "2026-12-28T03:00:00.000Z",
+    "updatedAt": "2026-12-28T00:17:04+09:00",
+    "thumbnail": {
+      "_type": "image",
+      "alt": "Dark-theme Hugging Face page for inclusionAI/Ling-3.3-flash with tags Image-Text-to-Text, Safetensors, English, Chinese and License: mit. The model card intro reads that Ling-3.3-flash is a native multimodal mixture-of-experts model with 560B total and 25B active parameters, a 1M-token context window, and a score of 41 on the Artificial Analysis Intelligence Index v5.1.1, up 11 points from 30. The sidebar shows 564B params and says the model isn't deployed by Inference Providers.",
+      "caption": "Source: inclusionAI official Hugging Face model card (screenshot)",
+      "asset": {
+        "_id": "94a5aa89bfbf76c5bc6299fb115e161e65e78579-1672x941",
+        "url": "/media/94a5aa89bfbf76c5bc6299fb115e161e65e78579-1672x941",
+        "metadata": {
+          "dimensions": {
+            "width": 1672,
+            "height": 941,
+            "aspectRatio": 1.7768331562167907
+          }
+        }
+      }
+    },
+    "bodyText": "inclusionAI has published Ling-3.3-flash, an open-weight model, on Hugging Face. The model card calls it a native multimodal mixture-of-experts (MoE) model with 560B total parameters and 25B active per token. It takes text, image and video input and has a 1M-token context window [1]. The weights are in Safetensors format under the MIT license [1].\n\nDates and scope\n\nAnnounced: Not stated in official sources. The Ling-3.3-flash model card gives no release date [1]. DECHIVE could not confirm the release date from inclusionAI.\n\nOther dates we saw: Hugging Face's public data lists the repository as created on December 24, 2026 (UTC) [2]. That is when the repository was made, which may not be when it went public. Artificial Analysis, a third-party benchmark site, lists December 25, 2026 as the release date [3].\n\nRecorded by DECHIVE: December 28, 2026, 12:00 KST\n\nAvailability: Open weights on Hugging Face, for you to run yourself [1]. The model card does not name an official inclusionAI API or price.\n\nWhat did inclusionAI release?\n\nLing-3.3-flash is a large open-weight model. In an MoE model, only part of the network works on each token. For Ling-3.3-flash, that is 25B of 560B parameters, per the model card [1].\n\nThe model card calls the design a hybrid-linear MoE [1]. The card does not list output types in words. Its Hugging Face task tag is image-text-to-text, which points to text output [1].\n\nThinking is on by default in the chat template. You can turn it off per request with enable_thinking: false [1].\n\nHow does it score against Ling-3.2-flash?\n\ninclusionAI reports higher scores than its earlier Ling-3.2-flash, at the same parameter scale [1]. These are the company's own numbers.\n\nSource: Ling-3.3-flash model card [1]. The card describes the hallucination drop as 40%.\n\nArtificial Analysis's own page also lists Ling-3.3-flash at 41 on its Intelligence Index [3].\n\nThe card names more benchmarks, such as SWE-Marathon, BrowseComp and Toolathlon. Their scores are shown only in an image, so we did not copy them here. The card also says some test sets were changed. For example, 32 of 87 SkillsBench tasks were revised and 28 of 108 Toolathlon tasks were fixed [1].\n\nWhat hardware does it need?\n\nLing-3.3-flash needs data-center GPUs. The model card lists these setups [1]:\n\nThe card also points to a draft model, Ling-3.3-flash-dspark, for faster decoding with SGLang [1].\n\nCan I use it without my own GPUs?\n\nAs of December 28, 2026, the sources disagree:\n\nThe Hugging Face model page said the model \"isn't deployed\" by any Inference Provider [1].\n\nArtificial Analysis said there was \"No publicly available API\" [3].\n\nDeepInfra, a cloud host, lists Ling-3.3-flash through an API. It charges $0.30 per 1M input tokens and $0.90 per 1M output tokens. Its page lists a context length of 262,144 tokens, not 1M [5].\n\nDeepInfra is a third party. inclusionAI's model card does not mention it.\n\nWhat the official sources don't say\n\nThe release date. The model card has none.\n\nOutput types in plain words. Only the task tag (image-text-to-text) hints at text output.\n\nAny official inclusionAI API, price or usage limit.\n\nHow Ling-3.3-flash compares with closed models. AI Weekly also notes the card does not compare it with closed frontier systems [4].\n\nLanguages beyond the English and Chinese tags.\n\nHow well the model holds up across the full 1M-token context. We found no long-context test results in the card text.\n\nWhat the KDA and CSA layer names stand for. DECHIVE did not confirm this. Before\n\nLing-3.2-flash was inclusionAI's earlier model at the same parameter scale. On the model card, it scores 30 on the Artificial Analysis Intelligence Index v5.1.1 and has a 34.7% AA-Omniscience hallucination rate [1].\n\nNow\n\nLing-3.3-flash scores 41 on that index, and its hallucination rate is 20.8%, per inclusionAI [1]. It takes text, image and video input, has a 1M-token context window, and ships under the MIT license [1].\n\nWhat it means — DECHIVE's read\n\nThe license is the clearest part. MIT is one of the most permissive licenses. That may make Ling-3.3-flash easier to use in a product than models with custom licenses. Check the full license text and the card's training-content summary before you rely on it.\n\nThe scores look like a big step, but they are mostly inclusionAI's own. The Intelligence Index score of 41 is the one we saw on a third-party site too. Several test sets were also changed, so some numbers may not match other labs' results one to one.\n\n\"25B active\" does not mean \"small.\" You still need to load all 560B parameters. The card's setups use eight high-memory GPUs or a four-GPU Blackwell node.\n\nThe 1M-token context is a stated limit. The one host we found lists a shorter 262,144-token limit. The context length you get may depend on where you run it. Use case A — A team that hosts its own models\n\nWho it's for: companies with their own GPU cluster that need an open model they can run in house.\n\nHow to start: follow the SGLang or vLLM steps on the model card. The card suggests temperature 1.0, top_p 0.95 and top_k 20 [1].\n\nWatch out: the card's setups start at four GB300-class GPUs or eight 141GB-class GPUs [1].\n\nUse case B — Reading long files with images or video\n\nWho it's for: people who want one model to read long text, images and video together.\n\nHow to start: test with your own long files first. The card lists a 1M-token window and image and video input [1].\n\nWatch out: we found no long-context test results in the card text. A host may also set a shorter limit [5].\n\nUse case C — Trying it before you buy hardware\n\nWho it's for: developers who want to test Ling-3.3-flash without their own GPUs.\n\nHow to start: DeepInfra lists an OpenAI-compatible API for the model [5].\n\nWatch out: DeepInfra is not named on inclusionAI's model card. Check its context limit and prices on the day you try.\n\nSources checked\n\ninclusionAI, \"Ling-3.3-flash model card\" on Hugging Face — 560B total and 25B active parameters, native multimodal MoE, text, image and video input, 1M-token context, MIT license, Safetensors weights and tensor types, English and Chinese tags, layer and expert counts, hybrid-linear design, thinking on by default, benchmark scores against Ling-3.2-flash, changed test sets, hardware setups, DSpark draft model, sampling settings, no release date; the page sidebar shows the model is not deployed by any Inference Provider.\n\nHugging Face, \"model API record for inclusionAI/Ling-3.3-flash\" — repository created December 24, 2026 (UTC), MIT license, image-text-to-text tag.\n\nArtificial Analysis, \"Ling 3.3 Flash: Intelligence, Performance & Price Analysis\" — Intelligence Index score of 41, release date listed as December 25, 2026, \"No publicly available API.\"\n\nAI Weekly, \"InclusionAI's Ling-3.3-flash: 560B MoE, 25B active, 1M context\" (December 25, 2026) — the card does not compare the model with closed frontier systems.\n\nDeepInfra, \"Ling 3.3 flash\" — API listing, $0.30 per 1M input tokens, $0.90 per 1M output tokens, 262,144-token context length.",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "b7",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1",
+            "_type": "link",
+            "href": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l4",
+            "_type": "link",
+            "href": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s0",
+            "marks": [],
+            "text": "inclusionAI has published Ling-3.3-flash, an open-weight model, on Hugging Face. The model card calls it a native multimodal mixture-of-experts (MoE) model with 560B total parameters and 25B active per token. It takes text, image and video input and has a 1M-token context window "
+          },
+          { "_type": "span", "_key": "s2", "marks": ["l1"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s3",
+            "marks": [],
+            "text": ". The weights are in Safetensors format under the MIT license "
+          },
+          { "_type": "span", "_key": "s5", "marks": ["l4"], "text": "[1]" },
+          { "_type": "span", "_key": "s6", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b9",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8",
+            "marks": [],
+            "text": "Dates and scope"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "be",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lb",
+            "_type": "link",
+            "href": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sa",
+            "marks": [],
+            "text": "Announced: Not stated in official sources. The Ling-3.3-flash model card gives no release date "
+          },
+          { "_type": "span", "_key": "sc", "marks": ["lb"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "sd",
+            "marks": [],
+            "text": ". DECHIVE could not confirm the release date from inclusionAI."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bm",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lg",
+            "_type": "link",
+            "href": "https://huggingface.co/api/models/inclusionAI/Ling-3.3-flash",
+            "openInNewTab": true
+          },
+          {
+            "_key": "lj",
+            "_type": "link",
+            "href": "https://artificialanalysis.ai/models/ling-3-3-flash",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sf",
+            "marks": [],
+            "text": "Other dates we saw: Hugging Face's public data lists the repository as created on December 24, 2026 (UTC) "
+          },
+          { "_type": "span", "_key": "sh", "marks": ["lg"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "si",
+            "marks": [],
+            "text": ". That is when the repository was made, which may not be when it went public. Artificial Analysis, a third-party benchmark site, lists December 25, 2026 as the release date "
+          },
+          { "_type": "span", "_key": "sk", "marks": ["lj"], "text": "[3]" },
+          { "_type": "span", "_key": "sl", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bo",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sn",
+            "marks": [],
+            "text": "Recorded by DECHIVE: December 28, 2026, 12:00 KST"
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bt",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lq",
+            "_type": "link",
+            "href": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sp",
+            "marks": [],
+            "text": "Availability: Open weights on Hugging Face, for you to run yourself "
+          },
+          { "_type": "span", "_key": "sr", "marks": ["lq"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "ss",
+            "marks": [],
+            "text": ". The model card does not name an official inclusionAI API or price."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bv",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "su",
+            "marks": [],
+            "text": "What did inclusionAI release?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b10",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lx",
+            "_type": "link",
+            "href": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sw",
+            "marks": [],
+            "text": "Ling-3.3-flash is a large open-weight model. In an MoE model, only part of the network works on each token. For Ling-3.3-flash, that is 25B of 560B parameters, per the model card "
+          },
+          { "_type": "span", "_key": "sy", "marks": ["lx"], "text": "[1]" },
+          { "_type": "span", "_key": "sz", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t1c",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r11",
+            "cells": [
+              "Item",
+              "What the model card says [[1]](https://huggingface.co/inclusionAI/Ling-3.3-flash)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r12",
+            "cells": [
+              "Total parameters",
+              "560B (Hugging Face's file counter shows 564B)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r13",
+            "cells": ["Active parameters", "25B per token"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r14",
+            "cells": ["Input", "Text, image, video"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r15",
+            "cells": ["Hugging Face task tag", "Image-text-to-text"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r16",
+            "cells": ["Context window", "1M tokens"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r17",
+            "cells": ["Languages tagged", "English, Chinese"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r18",
+            "cells": ["Weights", "Safetensors (BF16, F8_E4M3, F32 tensors)"]
+          },
+          { "_type": "tableRow", "_key": "r19", "cells": ["License", "MIT"] },
+          {
+            "_type": "tableRow",
+            "_key": "r1a",
+            "cells": ["Layers", "72 (63 KDA + 9 CSA, a 7:1 ratio)"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1b",
+            "cells": ["Experts", "512 routed, 1 shared, 8 active"]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1k",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1e",
+            "_type": "link",
+            "href": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l1h",
+            "_type": "link",
+            "href": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1d",
+            "marks": [],
+            "text": "The model card calls the design a hybrid-linear MoE "
+          },
+          { "_type": "span", "_key": "s1f", "marks": ["l1e"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s1g",
+            "marks": [],
+            "text": ". The card does not list output types in words. Its Hugging Face task tag is image-text-to-text, which points to text output "
+          },
+          { "_type": "span", "_key": "s1i", "marks": ["l1h"], "text": "[1]" },
+          { "_type": "span", "_key": "s1j", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1r",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1o",
+            "_type": "link",
+            "href": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1l",
+            "marks": [],
+            "text": "Thinking is on by default in the chat template. You can turn it off per request with "
+          },
+          {
+            "_type": "span",
+            "_key": "s1m",
+            "marks": ["code"],
+            "text": "enable_thinking: false"
+          },
+          { "_type": "span", "_key": "s1n", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s1p", "marks": ["l1o"], "text": "[1]" },
+          { "_type": "span", "_key": "s1q", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1t",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1s",
+            "marks": [],
+            "text": "How does it score against Ling-3.2-flash?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1y",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1v",
+            "_type": "link",
+            "href": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1u",
+            "marks": [],
+            "text": "inclusionAI reports higher scores than its earlier Ling-3.2-flash, at the same parameter scale "
+          },
+          { "_type": "span", "_key": "s1w", "marks": ["l1v"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s1x",
+            "marks": [],
+            "text": ". These are the company's own numbers."
+          }
+        ]
+      },
+      {
+        "_type": "relatedImage",
+        "_key": "i1z",
+        "alt": "Bar chart comparing Ling-3.2-flash and Ling-3.3-flash on six scores reported by inclusionAI on its model card, all on one 0 to 100 scale. Artificial Analysis Intelligence Index v5.1.1: 30 to 41. Terminal-Bench-Science 0.1: 19.1% to 39.0%. HLE Diamond: 18.5 to 37.1. AutomationBench-AA: 64.4 to 78.7. GDP.pdf, share of tasks meeting every requirement: 24.8% to 38.0%. AA-Omniscience hallucination rate, where lower is better: 34.7% to 20.8%.",
+        "caption": "inclusionAI reports higher scores for Ling-3.3-flash than Ling-3.2-flash on all six measures, including a lower hallucination rate. Vendor-reported. Information: inclusionAI model card · DECHIVE",
+        "asset": {
+          "_id": "8fc2a25b919281ad969bcf44e4904e65169c02ad-1672x941",
+          "url": "/media/8fc2a25b919281ad969bcf44e4904e65169c02ad-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
+        "_type": "table",
+        "_key": "t28",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r20",
+            "cells": ["Benchmark", "Ling-3.2-flash", "Ling-3.3-flash"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r21",
+            "cells": [
+              "Artificial Analysis Intelligence Index v5.1.1",
+              "30",
+              "41"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r22",
+            "cells": ["Terminal-Bench-Science 0.1", "19.1%", "39.0%"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r23",
+            "cells": ["HLE Diamond", "18.5", "37.1"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r24",
+            "cells": ["AutomationBench-AA", "64.4", "78.7"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r25",
+            "cells": [
+              "GDP.pdf (tasks meeting every requirement)",
+              "24.8%",
+              "38.0%"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r26",
+            "cells": [
+              "AA-Omniscience hallucination rate (lower is better)",
+              "34.7%",
+              "20.8%"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r27",
+            "cells": ["AA-Omniscience accuracy", "31.8%", "34.0%"]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2d",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2a",
+            "_type": "link",
+            "href": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s29",
+            "marks": [],
+            "text": "Source: Ling-3.3-flash model card "
+          },
+          { "_type": "span", "_key": "s2b", "marks": ["l2a"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s2c",
+            "marks": [],
+            "text": ". The card describes the hallucination drop as 40%."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2i",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2f",
+            "_type": "link",
+            "href": "https://artificialanalysis.ai/models/ling-3-3-flash",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2e",
+            "marks": [],
+            "text": "Artificial Analysis's own page also lists Ling-3.3-flash at 41 on its Intelligence Index "
+          },
+          { "_type": "span", "_key": "s2g", "marks": ["l2f"], "text": "[3]" },
+          { "_type": "span", "_key": "s2h", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2n",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2k",
+            "_type": "link",
+            "href": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2j",
+            "marks": [],
+            "text": "The card names more benchmarks, such as SWE-Marathon, BrowseComp and Toolathlon. Their scores are shown only in an image, so we did not copy them here. The card also says some test sets were changed. For example, 32 of 87 SkillsBench tasks were revised and 28 of 108 Toolathlon tasks were fixed "
+          },
+          { "_type": "span", "_key": "s2l", "marks": ["l2k"], "text": "[1]" },
+          { "_type": "span", "_key": "s2m", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2p",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2o",
+            "marks": [],
+            "text": "What hardware does it need?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2u",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2r",
+            "_type": "link",
+            "href": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2q",
+            "marks": [],
+            "text": "Ling-3.3-flash needs data-center GPUs. The model card lists these setups "
+          },
+          { "_type": "span", "_key": "s2s", "marks": ["l2r"], "text": "[1]" },
+          { "_type": "span", "_key": "s2t", "marks": [], "text": ":" }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t2y",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r2v",
+            "cells": ["Serving tool", "Setup in the model card"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2w",
+            "cells": [
+              "SGLang",
+              "8× 141GB-class GPUs (H200 / B200), or 4× GB300"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2x",
+            "cells": [
+              "vLLM",
+              "8× 141GB-class GPUs (H20-3e / H200), or a 4-GPU Blackwell node (B300 / GB300)"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b33",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l30",
+            "_type": "link",
+            "href": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2z",
+            "marks": [],
+            "text": "The card also points to a draft model, Ling-3.3-flash-dspark, for faster decoding with SGLang "
+          },
+          { "_type": "span", "_key": "s31", "marks": ["l30"], "text": "[1]" },
+          { "_type": "span", "_key": "s32", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b35",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s34",
+            "marks": [],
+            "text": "Can I use it without my own GPUs?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b37",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s36",
+            "marks": [],
+            "text": "As of December 28, 2026, the sources disagree:"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3c",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l39",
+            "_type": "link",
+            "href": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s38",
+            "marks": [],
+            "text": "The Hugging Face model page said the model \"isn't deployed\" by any Inference Provider "
+          },
+          { "_type": "span", "_key": "s3a", "marks": ["l39"], "text": "[1]" },
+          { "_type": "span", "_key": "s3b", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3h",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3e",
+            "_type": "link",
+            "href": "https://artificialanalysis.ai/models/ling-3-3-flash",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3d",
+            "marks": [],
+            "text": "Artificial Analysis said there was \"No publicly available API\" "
+          },
+          { "_type": "span", "_key": "s3f", "marks": ["l3e"], "text": "[3]" },
+          { "_type": "span", "_key": "s3g", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3m",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3j",
+            "_type": "link",
+            "href": "https://deepinfra.com/inclusionAI/Ling-3.3-flash",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3i",
+            "marks": [],
+            "text": "DeepInfra, a cloud host, lists Ling-3.3-flash through an API. It charges $0.30 per 1M input tokens and $0.90 per 1M output tokens. Its page lists a context length of 262,144 tokens, not 1M "
+          },
+          { "_type": "span", "_key": "s3k", "marks": ["l3j"], "text": "[5]" },
+          { "_type": "span", "_key": "s3l", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3o",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3n",
+            "marks": [],
+            "text": "DeepInfra is a third party. inclusionAI's model card does not mention it."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3q",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3p",
+            "marks": [],
+            "text": "What the official sources don't say"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3s",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3r",
+            "marks": [],
+            "text": "The release date. The model card has none."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3u",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3t",
+            "marks": [],
+            "text": "Output types in plain words. Only the task tag (image-text-to-text) hints at text output."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3w",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3v",
+            "marks": [],
+            "text": "Any official inclusionAI API, price or usage limit."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b41",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3y",
+            "_type": "link",
+            "href": "https://aiweekly.co/alerts/inclusionais-ling-33-flash-560b-moe-25b-active-1m-context",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3x",
+            "marks": [],
+            "text": "How Ling-3.3-flash compares with closed models. AI Weekly also notes the card does not compare it with closed frontier systems "
+          },
+          { "_type": "span", "_key": "s3z", "marks": ["l3y"], "text": "[4]" },
+          { "_type": "span", "_key": "s40", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b43",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s42",
+            "marks": [],
+            "text": "Languages beyond the English and Chinese tags."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b45",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s44",
+            "marks": [],
+            "text": "How well the model holds up across the full 1M-token context. We found no long-context test results in the card text."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b47",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s46",
+            "marks": [],
+            "text": "What the KDA and CSA layer names stand for. DECHIVE did not confirm this."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      }
+    ],
+    "changes": [
+      {
+        "_type": "block",
+        "_key": "b49",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s48", "marks": [], "text": "Before" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4e",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4b",
+            "_type": "link",
+            "href": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4a",
+            "marks": [],
+            "text": "Ling-3.2-flash was inclusionAI's earlier model at the same parameter scale. On the model card, it scores 30 on the Artificial Analysis Intelligence Index v5.1.1 and has a 34.7% AA-Omniscience hallucination rate "
+          },
+          { "_type": "span", "_key": "s4c", "marks": ["l4b"], "text": "[1]" },
+          { "_type": "span", "_key": "s4d", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4g",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s4f", "marks": [], "text": "Now" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4o",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4i",
+            "_type": "link",
+            "href": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l4l",
+            "_type": "link",
+            "href": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4h",
+            "marks": [],
+            "text": "Ling-3.3-flash scores 41 on that index, and its hallucination rate is 20.8%, per inclusionAI "
+          },
+          { "_type": "span", "_key": "s4j", "marks": ["l4i"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s4k",
+            "marks": [],
+            "text": ". It takes text, image and video input, has a 1M-token context window, and ships under the MIT license "
+          },
+          { "_type": "span", "_key": "s4m", "marks": ["l4l"], "text": "[1]" },
+          { "_type": "span", "_key": "s4n", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4q",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4p",
+            "marks": [],
+            "text": "What it means — DECHIVE's read"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4s",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4r",
+            "marks": [],
+            "text": "The license is the clearest part. MIT is one of the most permissive licenses. That may make Ling-3.3-flash easier to use in a product than models with custom licenses. Check the full license text and the card's training-content summary before you rely on it."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4u",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4t",
+            "marks": [],
+            "text": "The scores look like a big step, but they are mostly inclusionAI's own. The Intelligence Index score of 41 is the one we saw on a third-party site too. Several test sets were also changed, so some numbers may not match other labs' results one to one."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4w",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4v",
+            "marks": [],
+            "text": "\"25B active\" does not mean \"small.\" You still need to load all 560B parameters. The card's setups use eight high-memory GPUs or a four-GPU Blackwell node."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4y",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4x",
+            "marks": [],
+            "text": "The 1M-token context is a stated limit. The one host we found lists a shorter 262,144-token limit. The context length you get may depend on where you run it."
+          }
+        ]
+      }
+    ],
+    "possibilities": [
+      {
+        "_type": "block",
+        "_key": "b50",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4z",
+            "marks": [],
+            "text": "Use case A — A team that hosts its own models"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b52",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s51",
+            "marks": [],
+            "text": "Who it's for: companies with their own GPU cluster that need an open model they can run in house."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b57",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l54",
+            "_type": "link",
+            "href": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s53",
+            "marks": [],
+            "text": "How to start: follow the SGLang or vLLM steps on the model card. The card suggests temperature 1.0, top_p 0.95 and top_k 20 "
+          },
+          { "_type": "span", "_key": "s55", "marks": ["l54"], "text": "[1]" },
+          { "_type": "span", "_key": "s56", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5c",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l59",
+            "_type": "link",
+            "href": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s58",
+            "marks": [],
+            "text": "Watch out: the card's setups start at four GB300-class GPUs or eight 141GB-class GPUs "
+          },
+          { "_type": "span", "_key": "s5a", "marks": ["l59"], "text": "[1]" },
+          { "_type": "span", "_key": "s5b", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5e",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5d",
+            "marks": [],
+            "text": "Use case B — Reading long files with images or video"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5g",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5f",
+            "marks": [],
+            "text": "Who it's for: people who want one model to read long text, images and video together."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5l",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5i",
+            "_type": "link",
+            "href": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5h",
+            "marks": [],
+            "text": "How to start: test with your own long files first. The card lists a 1M-token window and image and video input "
+          },
+          { "_type": "span", "_key": "s5j", "marks": ["l5i"], "text": "[1]" },
+          { "_type": "span", "_key": "s5k", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5q",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5n",
+            "_type": "link",
+            "href": "https://deepinfra.com/inclusionAI/Ling-3.3-flash",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5m",
+            "marks": [],
+            "text": "Watch out: we found no long-context test results in the card text. A host may also set a shorter limit "
+          },
+          { "_type": "span", "_key": "s5o", "marks": ["l5n"], "text": "[5]" },
+          { "_type": "span", "_key": "s5p", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5s",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5r",
+            "marks": [],
+            "text": "Use case C — Trying it before you buy hardware"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5u",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5t",
+            "marks": [],
+            "text": "Who it's for: developers who want to test Ling-3.3-flash without their own GPUs."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5z",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5w",
+            "_type": "link",
+            "href": "https://deepinfra.com/inclusionAI/Ling-3.3-flash",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5v",
+            "marks": [],
+            "text": "How to start: DeepInfra lists an OpenAI-compatible API for the model "
+          },
+          { "_type": "span", "_key": "s5x", "marks": ["l5w"], "text": "[5]" },
+          { "_type": "span", "_key": "s5y", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b61",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s60",
+            "marks": [],
+            "text": "Watch out: DeepInfra is not named on inclusionAI's model card. Check its context limit and prices on the day you try."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b63",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s62",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b68",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l65",
+            "_type": "link",
+            "href": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s64",
+            "marks": [],
+            "text": "inclusionAI, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s66",
+            "marks": ["l65"],
+            "text": "Ling-3.3-flash model card"
+          },
+          {
+            "_type": "span",
+            "_key": "s67",
+            "marks": [],
+            "text": "\" on Hugging Face — 560B total and 25B active parameters, native multimodal MoE, text, image and video input, 1M-token context, MIT license, Safetensors weights and tensor types, English and Chinese tags, layer and expert counts, hybrid-linear design, thinking on by default, benchmark scores against Ling-3.2-flash, changed test sets, hardware setups, DSpark draft model, sampling settings, no release date; the page sidebar shows the model is not deployed by any Inference Provider."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b6d",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6a",
+            "_type": "link",
+            "href": "https://huggingface.co/api/models/inclusionAI/Ling-3.3-flash",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s69",
+            "marks": [],
+            "text": "Hugging Face, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s6b",
+            "marks": ["l6a"],
+            "text": "model API record for inclusionAI/Ling-3.3-flash"
+          },
+          {
+            "_type": "span",
+            "_key": "s6c",
+            "marks": [],
+            "text": "\" — repository created December 24, 2026 (UTC), MIT license, image-text-to-text tag."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b6i",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6f",
+            "_type": "link",
+            "href": "https://artificialanalysis.ai/models/ling-3-3-flash",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6e",
+            "marks": [],
+            "text": "Artificial Analysis, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s6g",
+            "marks": ["l6f"],
+            "text": "Ling 3.3 Flash: Intelligence, Performance & Price Analysis"
+          },
+          {
+            "_type": "span",
+            "_key": "s6h",
+            "marks": [],
+            "text": "\" — Intelligence Index score of 41, release date listed as December 25, 2026, \"No publicly available API.\""
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b6n",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6k",
+            "_type": "link",
+            "href": "https://aiweekly.co/alerts/inclusionais-ling-33-flash-560b-moe-25b-active-1m-context",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6j",
+            "marks": [],
+            "text": "AI Weekly, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s6l",
+            "marks": ["l6k"],
+            "text": "InclusionAI's Ling-3.3-flash: 560B MoE, 25B active, 1M context"
+          },
+          {
+            "_type": "span",
+            "_key": "s6m",
+            "marks": [],
+            "text": "\" (December 25, 2026) — the card does not compare the model with closed frontier systems."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b6s",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6p",
+            "_type": "link",
+            "href": "https://deepinfra.com/inclusionAI/Ling-3.3-flash",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6o",
+            "marks": [],
+            "text": "DeepInfra, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s6q",
+            "marks": ["l6p"],
+            "text": "Ling 3.3 flash"
+          },
+          {
+            "_type": "span",
+            "_key": "s6r",
+            "marks": [],
+            "text": "\" — API listing, $0.30 per 1M input tokens, $0.90 per 1M output tokens, 262,144-token context length."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      }
+    ],
+    "officialLink": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+    "officialLinkLabel": "inclusionAI — Ling-3.3-flash model card on Hugging Face"
+  },
+  {
     "_id": "ai-update-vercel-ai-gateway-auto-routing-beta",
     "title": "Vercel AI Gateway adds Auto Routing beta; no routing surcharge",
     "summary": "Vercel AI Gateway's Auto Routing, announced in public beta on December 26, 2026, rates each vercel/auto request with a decision model and picks a model for it. You pay standard token rates for the answering model and the decision call; BYOK is not supported yet.",
