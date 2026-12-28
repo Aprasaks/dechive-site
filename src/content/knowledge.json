@@ -1,5 +1,936 @@
 [
   {
+    "_id": "knowledge-what-is-device-fingerprinting",
+    "title": "What is device fingerprinting — how can an app identify your computer, and why would it?",
+    "summary": "An app can recognize a computer by combining clues about its hardware, software and settings. A match can help spot fraud or link your visits across sites.",
+    "slug": "what-is-device-fingerprinting",
+    "publishedAt": "2026-12-29T00:02:30+09:00",
+    "updatedAt": "2026-12-29T00:02:30+09:00",
+    "category": "Safety & Security",
+    "categorySlug": "safety-security",
+    "layer": "topics",
+    "tags": ["cybersecurity"],
+    "keywords": [
+      "what is device fingerprinting",
+      "how apps identify your computer",
+      "device fingerprinting for fraud prevention",
+      "browser fingerprinting vs cookies",
+      "does clearing cookies stop fingerprinting",
+      "how to check your browser fingerprint"
+    ],
+    "thumbnail": {
+      "_type": "image",
+      "alt": "Clear tiles on a closed laptop show a teal ring, an amber diamond and blue stripes through the stack.",
+      "caption": "Like marks on clear tiles, ordinary details about a computer can form a distinctive pattern when combined. · DECHIVE",
+      "asset": {
+        "_id": "67470ceae7fb4f357a560d9f61f288bd356c0d2e-1672x941",
+        "url": "/media/67470ceae7fb4f357a560d9f61f288bd356c0d2e-1672x941",
+        "metadata": {
+          "dimensions": {
+            "width": 1672,
+            "height": 941,
+            "aspectRatio": 1.7768331562167907
+          }
+        }
+      }
+    },
+    "bodyText": "Device fingerprinting is a way for an app to recognize a computer by combining clues about its hardware, software and settings. [1] A service that recognizes your computer may let you skip an extra sign-in step. [2] On the web, the same technique can help sites link your visits even after you clear cookies. [3]\n\nOn December 28, 2026, Sulat reported that Anthropic had tested a device check on some Claude Desktop accounts. The report quoted Anthropic’s Addy Osmani saying the goal was to catch account farms and people reselling access to Claude. He said the test didn’t read chats and Anthropic had switched it off. Sulat also reported that the file behind the check was missing from two Claude Desktop updates released on December 28, versions 20.3155.2 and 19.39161.8. DECHIVE didn’t find a formal Anthropic statement about the test and couldn’t verify which details reached Anthropic from any given computer. [4]\n\nWhat can an app learn about your computer?\n\nImagine trying to pick your laptop out of a list by its model alone. How many others would match? Now narrow the list to machines running the same operating system at the same screen resolution. The combination can stand out even when each detail is common. [1] [3]\n\nAn installed app can ask the operating system about the computer. On a Mac, for example, Apple’s ProcessInfo lets an app check the macOS version, how much memory the computer has and how many processor cores are available. [5]\n\nWhen you open a web page, the request can already tell the site which browser and operating system you use. Code on the page can look for more clues, such as which fonts are available. The browser can combine the details locally, or a server can put them together. [3]\n\nWhy would an app compare device fingerprints?\n\nA service can give the pattern a label so it can link activity across visits. [1] Fingerprint, a company that makes fraud prevention tools, calls its label a visitor ID. Its documentation shows how a service can use the ID to check a login or spot suspicious signups. [2]\n\nHave we seen this computer on your account before? The service can save the visitor ID when you first sign in. At your next login, it can compare the new result with the saved ID. A mismatch can trigger an extra check, such as a one-time code. [2]\n\nHow many signups came from this computer? A service can also start with the visitor ID and count the signup attempts linked to it. Repeated attempts can be a sign of account farming, where someone creates accounts in bulk. One motive is to claim the same offer repeatedly. [2] [1]\n\nDoes a match prove who was at the keyboard?\n\nNo. Imagine lending your laptop to someone who opens a separate account. The service could correctly link both accounts to the same computer and still be wrong about who used it. The fraud prevention company SEON notes that shared devices can link legitimate customers as well as fraud rings. [7]\n\nEven the device match can be wrong. Take FingerprintJS, an open-source tool for browser fingerprinting. Its developers say different devices with the same setup can produce the same fingerprint. A single computer can also produce different fingerprints after a browser update or a change of time zone. [2]\n\nWhy can tracking continue after you clear cookies?\n\nA site can store a label in a browser cookie and read it back on your next visit. With browser fingerprinting, the site can measure your setup again. Clearing a cookie leaves clues such as screen resolution and language available for comparison. [3] [6]\n\nA tracker that sees the same distinctive pattern on different sites may be able to piece together a browsing history without knowing your name. You might never see a sign that the tracking is happening. If a service can connect that pattern to an email address, it may also be able to identify you. [3]\n\nHow can you check what an app collects?\n\nFind the list of device details. Search the provider’s privacy notice or technical documentation for “device characteristics” or “device identifiers.” Check which entries apply to the app you installed. A list of details an app can read won’t tell you which ones it sent. [1] [5]\n\nFollow the data. Look for a description of what leaves the computer and who receives it. For example, SEON says its tools send the fingerprint and related measurements to its servers to check for fraud. [1] If the provider leaves gaps, ask which details it collects and what happens to them. [4]\n\nTest your browser separately. The Electronic Frontier Foundation’s Cover Your Tracks compares your browser with a sample of other visitors’ browsers. A “unique” result applies only to that comparison group. The project uses anonymous results to make future comparisons. The test can’t tell you whether a desktop app recognized your computer. [6]\n\nA device fingerprint can help a service recognize a computer, but a match alone can’t tell it who was at the keyboard. [2] [7]\n\nSources checked\n\nSEON, \"Device Intelligence\" — hardware, software and display details, login checks and repeat signups.\n\nFingerprint, \"Introduction\" — visitor ID comparisons, account creation checks and the limits of FingerprintJS.\n\nW3C Privacy Working Group, \"Mitigating Browser Fingerprinting in Web Specifications\" — how sites gather clues and link visits across sites.\n\nJP Caparas, Sulat, \"Anthropic turns off a hidden device check in Claude Desktop\" — Osmani’s account of the test as quoted by Sulat, and the two updates without the check’s file. DECHIVE could not open the original post on X.\n\nApple, \"ProcessInfo\" — operating system version, memory and available processor cores on a Mac.\n\nElectronic Frontier Foundation, \"About Cover Your Tracks\" — what the browser test measures and how to interpret its results.\n\nSEON, \"Network Analysis\" — why genuine customers can appear linked through a shared device. What kind of clue? What might the service see? --- --- Hardware The device model, processor and memory. [[1]](https://docs.seon.io/getting-started/device-intelligence) Software The operating system and browser versions. [[1]](https://docs.seon.io/getting-started/device-intelligence) Display settings The screen resolution and size of the browser window. [[1]](https://docs.seon.io/getting-started/device-intelligence) System settings The language and time zone your browser reports. [[6]](https://coveryourtracks.eff.org/about)",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "ba",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2",
+            "_type": "link",
+            "href": "https://docs.seon.io/getting-started/device-intelligence",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l5",
+            "_type": "link",
+            "href": "https://docs.fingerprint.com/docs/introduction",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l8",
+            "_type": "link",
+            "href": "https://www.w3.org/TR/fingerprinting-guidance/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s0",
+            "marks": ["strong"],
+            "text": "Device fingerprinting is a way for an app to recognize a computer by combining clues about its hardware, software and settings."
+          },
+          { "_type": "span", "_key": "s1", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s3", "marks": ["l2"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s4",
+            "marks": [],
+            "text": " A service that recognizes your computer may let you skip an extra sign-in step. "
+          },
+          { "_type": "span", "_key": "s6", "marks": ["l5"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "s7",
+            "marks": [],
+            "text": " On the web, the same technique can help sites link your visits even after you clear cookies. "
+          },
+          { "_type": "span", "_key": "s9", "marks": ["l8"], "text": "[3]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bi",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lg",
+            "_type": "link",
+            "href": "https://news.sulat.com/2026/12/28/claude-desktop-device-check/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sb",
+            "marks": [],
+            "text": "On December 28, 2026, "
+          },
+          { "_type": "span", "_key": "sc", "marks": ["em"], "text": "Sulat" },
+          {
+            "_type": "span",
+            "_key": "sd",
+            "marks": [],
+            "text": " reported that Anthropic had tested a device check on some Claude Desktop accounts. The report quoted Anthropic’s Addy Osmani saying the goal was to catch account farms and people reselling access to Claude. He said the test didn’t read chats and Anthropic had switched it off. "
+          },
+          { "_type": "span", "_key": "se", "marks": ["em"], "text": "Sulat" },
+          {
+            "_type": "span",
+            "_key": "sf",
+            "marks": [],
+            "text": " also reported that the file behind the check was missing from two Claude Desktop updates released on December 28, versions 20.3155.2 and 19.39161.8. DECHIVE didn’t find a formal Anthropic statement about the test and couldn’t verify which details reached Anthropic from any given computer. "
+          },
+          { "_type": "span", "_key": "sh", "marks": ["lg"], "text": "[4]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bk",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sj",
+            "marks": [],
+            "text": "What can an app learn about your computer?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "br",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lm",
+            "_type": "link",
+            "href": "https://docs.seon.io/getting-started/device-intelligence",
+            "openInNewTab": true
+          },
+          {
+            "_key": "lp",
+            "_type": "link",
+            "href": "https://www.w3.org/TR/fingerprinting-guidance/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sl",
+            "marks": [],
+            "text": "Imagine trying to pick your laptop out of a list by its model alone. How many others would match? Now narrow the list to machines running the same operating system at the same screen resolution. The combination can stand out even when each detail is common. "
+          },
+          { "_type": "span", "_key": "sn", "marks": ["lm"], "text": "[1]" },
+          { "_type": "span", "_key": "so", "marks": [], "text": " " },
+          { "_type": "span", "_key": "sq", "marks": ["lp"], "text": "[3]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bv",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lt",
+            "_type": "link",
+            "href": "https://developer.apple.com/documentation/foundation/processinfo",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "ss",
+            "marks": [],
+            "text": "An installed app can ask the operating system about the computer. On a Mac, for example, Apple’s ProcessInfo lets an app check the macOS version, how much memory the computer has and how many processor cores are available. "
+          },
+          { "_type": "span", "_key": "su", "marks": ["lt"], "text": "[5]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bz",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lx",
+            "_type": "link",
+            "href": "https://www.w3.org/TR/fingerprinting-guidance/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sw",
+            "marks": [],
+            "text": "When you open a web page, the request can already tell the site which browser and operating system you use. Code on the page can look for more clues, such as which fonts are available. The browser can combine the details locally, or a server can put them together. "
+          },
+          { "_type": "span", "_key": "sy", "marks": ["lx"], "text": "[3]" }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t16",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r10",
+            "cells": ["What kind of clue?", "What might the service see?"]
+          },
+          { "_type": "tableRow", "_key": "r11", "cells": ["---", "---"] },
+          {
+            "_type": "tableRow",
+            "_key": "r12",
+            "cells": [
+              "Hardware",
+              "The device model, processor and memory. [[1]](https://docs.seon.io/getting-started/device-intelligence)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r13",
+            "cells": [
+              "Software",
+              "The operating system and browser versions. [[1]](https://docs.seon.io/getting-started/device-intelligence)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r14",
+            "cells": [
+              "Display settings",
+              "The screen resolution and size of the browser window. [[1]](https://docs.seon.io/getting-started/device-intelligence)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r15",
+            "cells": [
+              "System settings",
+              "The language and time zone your browser reports. [[6]](https://coveryourtracks.eff.org/about)"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "bodyImage",
+        "_key": "i17",
+        "alt": "A teal ring represents the device model, an amber diamond the operating system and blue stripes the screen resolution. An arrow leads to the shapes combined in a single pattern labeled Device fingerprint.",
+        "caption": "An app can combine the device model, operating system and screen resolution into a fingerprint. · DECHIVE",
+        "asset": {
+          "_id": "558c988aa293b6c59f3fbc5ec0f314d2845a54d0-1672x941",
+          "url": "/media/558c988aa293b6c59f3fbc5ec0f314d2845a54d0-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
+        "_type": "block",
+        "_key": "b19",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s18",
+            "marks": [],
+            "text": "Why would an app compare device fingerprints?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1i",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1b",
+            "_type": "link",
+            "href": "https://docs.seon.io/getting-started/device-intelligence",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l1g",
+            "_type": "link",
+            "href": "https://docs.fingerprint.com/docs/introduction",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1a",
+            "marks": [],
+            "text": "A service can give the pattern a label so it can link activity across visits. "
+          },
+          { "_type": "span", "_key": "s1c", "marks": ["l1b"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s1d",
+            "marks": [],
+            "text": " Fingerprint, a company that makes fraud prevention tools, calls its label a "
+          },
+          {
+            "_type": "span",
+            "_key": "s1e",
+            "marks": ["strong"],
+            "text": "visitor ID"
+          },
+          {
+            "_type": "span",
+            "_key": "s1f",
+            "marks": [],
+            "text": ". Its documentation shows how a service can use the ID to check a login or spot suspicious signups. "
+          },
+          { "_type": "span", "_key": "s1h", "marks": ["l1g"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1n",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1l",
+            "_type": "link",
+            "href": "https://docs.fingerprint.com/docs/introduction",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1j",
+            "marks": ["strong"],
+            "text": "Have we seen this computer on your account before?"
+          },
+          {
+            "_type": "span",
+            "_key": "s1k",
+            "marks": [],
+            "text": " The service can save the visitor ID when you first sign in. At your next login, it can compare the new result with the saved ID. A mismatch can trigger an extra check, such as a one-time code. "
+          },
+          { "_type": "span", "_key": "s1m", "marks": ["l1l"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1v",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1q",
+            "_type": "link",
+            "href": "https://docs.fingerprint.com/docs/introduction",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l1t",
+            "_type": "link",
+            "href": "https://docs.seon.io/getting-started/device-intelligence",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1o",
+            "marks": ["strong"],
+            "text": "How many signups came from this computer?"
+          },
+          {
+            "_type": "span",
+            "_key": "s1p",
+            "marks": [],
+            "text": " A service can also start with the visitor ID and count the signup attempts linked to it. Repeated attempts can be a sign of account farming, where someone creates accounts in bulk. One motive is to claim the same offer repeatedly. "
+          },
+          { "_type": "span", "_key": "s1r", "marks": ["l1q"], "text": "[2]" },
+          { "_type": "span", "_key": "s1s", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s1u", "marks": ["l1t"], "text": "[1]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1x",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1w",
+            "marks": [],
+            "text": "Does a match prove who was at the keyboard?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b21",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1z",
+            "_type": "link",
+            "href": "https://docs.seon.io/ai/network-analysis",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1y",
+            "marks": [],
+            "text": "No. Imagine lending your laptop to someone who opens a separate account. The service could correctly link both accounts to the same computer and still be wrong about who used it. The fraud prevention company SEON notes that shared devices can link legitimate customers as well as fraud rings. "
+          },
+          { "_type": "span", "_key": "s20", "marks": ["l1z"], "text": "[7]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b25",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l23",
+            "_type": "link",
+            "href": "https://docs.fingerprint.com/docs/introduction",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s22",
+            "marks": [],
+            "text": "Even the device match can be wrong. Take FingerprintJS, an open-source tool for browser fingerprinting. Its developers say different devices with the same setup can produce the same fingerprint. A single computer can also produce different fingerprints after a browser update or a change of time zone. "
+          },
+          { "_type": "span", "_key": "s24", "marks": ["l23"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b27",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s26",
+            "marks": [],
+            "text": "Why can tracking continue after you clear cookies?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2e",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l29",
+            "_type": "link",
+            "href": "https://www.w3.org/TR/fingerprinting-guidance/",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l2c",
+            "_type": "link",
+            "href": "https://coveryourtracks.eff.org/about",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s28",
+            "marks": [],
+            "text": "A site can store a label in a browser cookie and read it back on your next visit. With browser fingerprinting, the site can measure your setup again. Clearing a cookie leaves clues such as screen resolution and language available for comparison. "
+          },
+          { "_type": "span", "_key": "s2a", "marks": ["l29"], "text": "[3]" },
+          { "_type": "span", "_key": "s2b", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s2d", "marks": ["l2c"], "text": "[6]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2i",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2g",
+            "_type": "link",
+            "href": "https://www.w3.org/TR/fingerprinting-guidance/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2f",
+            "marks": [],
+            "text": "A tracker that sees the same distinctive pattern on different sites may be able to piece together a browsing history without knowing your name. You might never see a sign that the tracking is happening. If a service can connect that pattern to an email address, it may also be able to identify you. "
+          },
+          { "_type": "span", "_key": "s2h", "marks": ["l2g"], "text": "[3]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2k",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2j",
+            "marks": [],
+            "text": "How can you check what an app collects?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2s",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2n",
+            "_type": "link",
+            "href": "https://docs.seon.io/getting-started/device-intelligence",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l2q",
+            "_type": "link",
+            "href": "https://developer.apple.com/documentation/foundation/processinfo",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2l",
+            "marks": ["strong"],
+            "text": "Find the list of device details."
+          },
+          {
+            "_type": "span",
+            "_key": "s2m",
+            "marks": [],
+            "text": " Search the provider’s privacy notice or technical documentation for “device characteristics” or “device identifiers.” Check which entries apply to the app you installed. A list of details an app can read won’t tell you which ones it sent. "
+          },
+          { "_type": "span", "_key": "s2o", "marks": ["l2n"], "text": "[1]" },
+          { "_type": "span", "_key": "s2p", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s2r", "marks": ["l2q"], "text": "[5]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b30",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2v",
+            "_type": "link",
+            "href": "https://docs.seon.io/getting-started/device-intelligence",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l2y",
+            "_type": "link",
+            "href": "https://news.sulat.com/2026/12/28/claude-desktop-device-check/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2t",
+            "marks": ["strong"],
+            "text": "Follow the data."
+          },
+          {
+            "_type": "span",
+            "_key": "s2u",
+            "marks": [],
+            "text": " Look for a description of what leaves the computer and who receives it. For example, SEON says its tools send the fingerprint and related measurements to its servers to check for fraud. "
+          },
+          { "_type": "span", "_key": "s2w", "marks": ["l2v"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s2x",
+            "marks": [],
+            "text": " If the provider leaves gaps, ask which details it collects and what happens to them. "
+          },
+          { "_type": "span", "_key": "s2z", "marks": ["l2y"], "text": "[4]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b35",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l33",
+            "_type": "link",
+            "href": "https://coveryourtracks.eff.org/about",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s31",
+            "marks": ["strong"],
+            "text": "Test your browser separately."
+          },
+          {
+            "_type": "span",
+            "_key": "s32",
+            "marks": [],
+            "text": " The Electronic Frontier Foundation’s Cover Your Tracks compares your browser with a sample of other visitors’ browsers. A “unique” result applies only to that comparison group. The project uses anonymous results to make future comparisons. The test can’t tell you whether a desktop app recognized your computer. "
+          },
+          { "_type": "span", "_key": "s34", "marks": ["l33"], "text": "[6]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3d",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l38",
+            "_type": "link",
+            "href": "https://docs.fingerprint.com/docs/introduction",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l3b",
+            "_type": "link",
+            "href": "https://docs.seon.io/ai/network-analysis",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s36",
+            "marks": ["strong"],
+            "text": "A device fingerprint can help a service recognize a computer, but a match alone can’t tell it who was at the keyboard."
+          },
+          { "_type": "span", "_key": "s37", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s39", "marks": ["l38"], "text": "[2]" },
+          { "_type": "span", "_key": "s3a", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s3c", "marks": ["l3b"], "text": "[7]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3f",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3e",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3k",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3h",
+            "_type": "link",
+            "href": "https://docs.seon.io/getting-started/device-intelligence",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s3g", "marks": [], "text": "SEON, \"" },
+          {
+            "_type": "span",
+            "_key": "s3i",
+            "marks": ["l3h"],
+            "text": "Device Intelligence"
+          },
+          {
+            "_type": "span",
+            "_key": "s3j",
+            "marks": [],
+            "text": "\" — hardware, software and display details, login checks and repeat signups."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3p",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3m",
+            "_type": "link",
+            "href": "https://docs.fingerprint.com/docs/introduction",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3l",
+            "marks": [],
+            "text": "Fingerprint, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s3n",
+            "marks": ["l3m"],
+            "text": "Introduction"
+          },
+          {
+            "_type": "span",
+            "_key": "s3o",
+            "marks": [],
+            "text": "\" — visitor ID comparisons, account creation checks and the limits of FingerprintJS."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3u",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3r",
+            "_type": "link",
+            "href": "https://www.w3.org/TR/fingerprinting-guidance/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3q",
+            "marks": [],
+            "text": "W3C Privacy Working Group, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s3s",
+            "marks": ["l3r"],
+            "text": "Mitigating Browser Fingerprinting in Web Specifications"
+          },
+          {
+            "_type": "span",
+            "_key": "s3t",
+            "marks": [],
+            "text": "\" — how sites gather clues and link visits across sites."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b43",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3y",
+            "_type": "link",
+            "href": "https://news.sulat.com/2026/12/28/claude-desktop-device-check/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3v",
+            "marks": [],
+            "text": "JP Caparas, "
+          },
+          { "_type": "span", "_key": "s3w", "marks": ["em"], "text": "Sulat" },
+          { "_type": "span", "_key": "s3x", "marks": [], "text": ", \"" },
+          {
+            "_type": "span",
+            "_key": "s3z",
+            "marks": ["l3y"],
+            "text": "Anthropic turns off a hidden device check in Claude Desktop"
+          },
+          {
+            "_type": "span",
+            "_key": "s40",
+            "marks": [],
+            "text": "\" — Osmani’s account of the test as quoted by "
+          },
+          { "_type": "span", "_key": "s41", "marks": ["em"], "text": "Sulat" },
+          {
+            "_type": "span",
+            "_key": "s42",
+            "marks": [],
+            "text": ", and the two updates without the check’s file. DECHIVE could not open the original post on X."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b48",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l45",
+            "_type": "link",
+            "href": "https://developer.apple.com/documentation/foundation/processinfo",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s44", "marks": [], "text": "Apple, \"" },
+          {
+            "_type": "span",
+            "_key": "s46",
+            "marks": ["l45"],
+            "text": "ProcessInfo"
+          },
+          {
+            "_type": "span",
+            "_key": "s47",
+            "marks": [],
+            "text": "\" — operating system version, memory and available processor cores on a Mac."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4d",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4a",
+            "_type": "link",
+            "href": "https://coveryourtracks.eff.org/about",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s49",
+            "marks": [],
+            "text": "Electronic Frontier Foundation, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s4b",
+            "marks": ["l4a"],
+            "text": "About Cover Your Tracks"
+          },
+          {
+            "_type": "span",
+            "_key": "s4c",
+            "marks": [],
+            "text": "\" — what the browser test measures and how to interpret its results."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4i",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4f",
+            "_type": "link",
+            "href": "https://docs.seon.io/ai/network-analysis",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s4e", "marks": [], "text": "SEON, \"" },
+          {
+            "_type": "span",
+            "_key": "s4g",
+            "marks": ["l4f"],
+            "text": "Network Analysis"
+          },
+          {
+            "_type": "span",
+            "_key": "s4h",
+            "marks": [],
+            "text": "\" — why genuine customers can appear linked through a shared device."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      }
+    ]
+  },
+  {
     "_id": "knowledge-can-ai-break-encryption",
     "title": "Can AI break encryption — and why do AI companies block cryptanalysis requests?",
     "summary": "AI has helped researchers find weaknesses in cryptography, but that alone does not show it can read your encrypted messages. The goal of a request matters.",
