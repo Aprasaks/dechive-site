@@ -1297,6 +1297,1264 @@
     "officialLinkLabel": "Google DeepMind — Dedicated cryptanalysis safeguards for Gemini"
   },
   {
+    "_id": "ai-update-github-secret-scanning-anthropic-oauth-baseten",
+    "title": "GitHub secret scanning adds Anthropic OAuth, Baseten detectors",
+    "summary": "GitHub secret scanning now detects Anthropic OAuth access tokens, refresh tokens and client secrets, plus Baseten API keys. With push protection on, the three Anthropic types are blocked by default, and Baseten keys found in public repos are reported to Baseten.",
+    "slug": "github-secret-scanning-anthropic-oauth-baseten",
+    "publishedAt": "2026-12-28T03:00:00.000Z",
+    "updatedAt": "2026-12-28T00:07:05+09:00",
+    "thumbnail": {
+      "_type": "image",
+      "alt": "GitHub Changelog page titled Secret scanning adds Anthropic and Baseten detectors, dated December 26, 2026",
+      "caption": "Source: GitHub official Changelog (screenshot)",
+      "asset": {
+        "_id": "1929ef37685f20e3e87321b2de17f640a67f0134-1672x941",
+        "url": "/media/1929ef37685f20e3e87321b2de17f640a67f0134-1672x941",
+        "metadata": {
+          "dimensions": {
+            "width": 1672,
+            "height": 941,
+            "aspectRatio": 1.7768331562167907
+          }
+        }
+      }
+    },
+    "bodyText": "Dates and scope\n\nAnnounced: December 26, 2026 (GitHub Changelog, \"Secret scanning adds Anthropic and Baseten detectors\") [1]\n\nRecorded by DECHIVE: December 28, 2026, 12:00 KST\n\nAvailability: GitHub says the updates are free for public repositories. They are also available for organization-owned private and internal repositories with GitHub Secret Protection [1].\n\nWhat did GitHub announce?\n\nOn December 26, 2026, GitHub said its secret scanning tool can now find six more kinds of secrets [1]. Secret scanning looks for leaked passwords, keys and tokens in GitHub repositories [4].\n\nThe new detectors, as listed in the GitHub Changelog [1]:\n\nWhat does push protection do with the Anthropic OAuth secrets?\n\nGitHub says the three Anthropic OAuth detectors are \"now included in push protection by default\" [1]. This applies when push protection is turned on.\n\nPush protection checks code as you push it. If it finds a supported secret, GitHub blocks the push and explains why. You then remove the secret and push again [3].\n\nThe block is not absolute. For repository push protection, anyone with write access can bypass it by giving a reason, by default. The bypass creates an alert. Organizations can limit who may bypass [3].\n\nThere are two kinds of push protection in GitHub's docs [3]:\n\nWhat happens to a leaked Baseten key?\n\nWhen a Baseten API key shows up in a public repository, GitHub reports it to Baseten through its secret scanning partnership program. GitHub says this is so the key can be revoked or rotated [1].\n\nGitHub's docs say partner secrets are reported directly to the provider and are not shown in your repository alerts [4].\n\nThe changelog explains two alert types [1]:\n\nPartner alerts tell the company that issued the secret about leaks in public repositories.\n\nUser alerts tell repository owners about secrets in their own repositories.\n\nDoes GitHub already detect other Anthropic keys?\n\nYes, according to GitHub's supported patterns table, as checked on December 28, 2026. The table also lists Anthropic API keys, Admin API keys, Service Account API keys, User API keys and Session IDs [2]. DECHIVE did not check when those were added.\n\nIn that same table, the Baseten API key has no check mark in the push protection column [2].\n\nWhat the official sources don't say\n\nWhat Anthropic OAuth tokens and client secrets are used for. The changelog does not explain it, and it does not mention Claude or Claude Code.\n\nWhether GitHub tells Anthropic about leaked Anthropic OAuth secrets. The changelog names only Baseten in its partner section. GitHub's supported patterns table marks the Anthropic OAuth types in its \"Partner\" column, but the changelog does not say this [2].\n\nWhether GitHub can check if a found Anthropic OAuth secret still works. The supported patterns table shows no validity check for these three types [2].\n\nWhether old commits are scanned again for the new patterns. The changelog does not say.\n\nPush protection for the LogicMonitor and Stone Pagamentos detectors. The changelog does not say. GitHub's supported patterns table shows no push protection mark for the LogicMonitor SCIM token or the Stone transactional PRD API key [2].\n\nAny statement from Anthropic or Baseten. We did not find one. Before\n\nBased on the changelog, GitHub secret scanning did not list detectors for Anthropic OAuth access tokens, client secrets or refresh tokens, or for Baseten API keys, before December 26, 2026. Other Anthropic key types were already in GitHub's supported patterns table [2].\n\nNow\n\nGitHub secret scanning finds the three Anthropic OAuth secret types and Baseten API keys. If push protection is on, GitHub blocks pushes that contain the three Anthropic OAuth types by default. Baseten API keys found in public repositories are reported to Baseten [1].\n\nWhat it means — DECHIVE's read\n\nAI services now hand out many kinds of secrets, not just one API key. Scanning only for API keys may miss the rest. GitHub's list of Anthropic types now covers OAuth secrets too. GitHub does not say why it added them now.\n\nThe push protection part is the bigger change for most teams. A block at push time stops a secret before it reaches the repository. An alert only arrives after the leak.\n\nStill, push protection only helps where it is on, and people with write access can bypass it by default. It is a safety net, not a guarantee. Use case A — You build an app that uses Anthropic OAuth\n\nWho it's for: developers whose code or config files handle Anthropic OAuth credentials.\n\nHow to start: turn on push protection for your repository. A push that holds one of the three Anthropic OAuth types will then be blocked by default [1]. Keep secrets in a secrets manager or environment variables, not in code.\n\nWatch out: if a push is blocked, do not just bypass it. Remove the secret. If it was already pushed somewhere, rotate it.\n\nUse case B — You use Baseten and keep public repos\n\nWho it's for: developers who call Baseten from code in public repositories.\n\nHow to start: if a key leaks to a public repo, GitHub reports it to Baseten so it can be revoked or rotated [1]. Check your Baseten account for any key changes.\n\nWatch out: partner reports do not show up in your repository alerts [4]. And the supported patterns table shows no push protection for Baseten keys, so push protection may not stop a push that contains one [2].\n\nUse case C — You run security for a GitHub organization\n\nWho it's for: admins of organization-owned private and internal repositories.\n\nHow to start: these detectors need GitHub Secret Protection for private and internal repositories [1]. Check that repository push protection is on, since it is off by default [3].\n\nWatch out: decide who may bypass push protection. By default, anyone with write access can [3].\n\nSources checked\n\nGitHub, \"Secret scanning adds Anthropic and Baseten detectors\" (GitHub Changelog, December 26, 2026) — the six new detectors and their GitHub names, push protection by default for the three Anthropic OAuth types, Baseten reports through the partnership program, partner and user alerts, availability.\n\nGitHub Docs, \"Supported secret scanning patterns\" (checked December 28, 2026) — other Anthropic key types, Partner and validity check columns for the Anthropic OAuth types, no push protection mark for Baseten API keys, LogicMonitor SCIM tokens or Stone transactional PRD API keys.\n\nGitHub Docs, \"About push protection\" — what push protection does, bypass rules, user vs repository push protection defaults.\n\nGitHub Docs, \"About secret scanning\" — what secret scanning does, partner secrets go to the provider and are not shown in repository alerts.",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "b1",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s0",
+            "marks": [],
+            "text": "Dates and scope"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3",
+            "_type": "link",
+            "href": "https://blog.github.com/changelog/2026-12-26-secret-scanning-adds-anthropic-and-baseten-detectors/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2",
+            "marks": [],
+            "text": "Announced: December 26, 2026 (GitHub Changelog, \"Secret scanning adds Anthropic and Baseten detectors\") "
+          },
+          { "_type": "span", "_key": "s4", "marks": ["l3"], "text": "[1]" }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b7",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6",
+            "marks": [],
+            "text": "Recorded by DECHIVE: December 28, 2026, 12:00 KST"
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bc",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l9",
+            "_type": "link",
+            "href": "https://blog.github.com/changelog/2026-12-26-secret-scanning-adds-anthropic-and-baseten-detectors/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8",
+            "marks": [],
+            "text": "Availability: GitHub says the updates are free for public repositories. They are also available for organization-owned private and internal repositories with GitHub Secret Protection "
+          },
+          { "_type": "span", "_key": "sa", "marks": ["l9"], "text": "[1]" },
+          { "_type": "span", "_key": "sb", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "be",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sd",
+            "marks": [],
+            "text": "What did GitHub announce?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bm",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lg",
+            "_type": "link",
+            "href": "https://blog.github.com/changelog/2026-12-26-secret-scanning-adds-anthropic-and-baseten-detectors/",
+            "openInNewTab": true
+          },
+          {
+            "_key": "lj",
+            "_type": "link",
+            "href": "https://docs.github.com/code-security/secret-scanning/introduction/about-secret-scanning",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sf",
+            "marks": [],
+            "text": "On December 26, 2026, GitHub said its secret scanning tool can now find six more kinds of secrets "
+          },
+          { "_type": "span", "_key": "sh", "marks": ["lg"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "si",
+            "marks": [],
+            "text": ". Secret scanning looks for leaked passwords, keys and tokens in GitHub repositories "
+          },
+          { "_type": "span", "_key": "sk", "marks": ["lj"], "text": "[4]" },
+          { "_type": "span", "_key": "sl", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "br",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lo",
+            "_type": "link",
+            "href": "https://blog.github.com/changelog/2026-12-26-secret-scanning-adds-anthropic-and-baseten-detectors/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sn",
+            "marks": [],
+            "text": "The new detectors, as listed in the GitHub Changelog "
+          },
+          { "_type": "span", "_key": "sp", "marks": ["lo"], "text": "[1]" },
+          { "_type": "span", "_key": "sq", "marks": [], "text": ":" }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "tz",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "rs",
+            "cells": [
+              "Provider",
+              "Secret type (GitHub name)",
+              "Extra step named in the changelog"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rt",
+            "cells": [
+              "Anthropic",
+              "OAuth access token (`anthropic_oauth_access_token`)",
+              "Included in push protection by default"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "ru",
+            "cells": [
+              "Anthropic",
+              "OAuth client secret (`anthropic_oauth_client_secret`)",
+              "Included in push protection by default"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rv",
+            "cells": [
+              "Anthropic",
+              "OAuth refresh token (`anthropic_oauth_refresh_token`)",
+              "Included in push protection by default"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rw",
+            "cells": [
+              "Baseten",
+              "API key (`baseten_api_key`)",
+              "Reported to Baseten when found in a public repository"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rx",
+            "cells": [
+              "LogicMonitor",
+              "SCIM token (`logicmonitor_scim_token`)",
+              "None stated"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "ry",
+            "cells": [
+              "STONE PAGAMENTOS S.A.",
+              "Transactional PRD API key (`transactional_prd_api_key`)",
+              "None stated"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "relatedImage",
+        "_key": "i10",
+        "alt": "Table titled New GitHub secret scanning detectors. Anthropic OAuth access token, Anthropic OAuth client secret and Anthropic OAuth refresh token: included in push protection by default. Baseten API key: in public repos, reported to Baseten. LogicMonitor SCIM token and Stone transactional PRD API key: detection added. Source: GitHub Changelog, December 26, 2026.",
+        "caption": "The three Anthropic OAuth types are included in push protection by default; Baseten keys in public repos go to Baseten. Information: GitHub · DECHIVE",
+        "asset": {
+          "_id": "27787af827b9d76e47ed70bce7a3a08712465bfa-1672x941",
+          "url": "/media/27787af827b9d76e47ed70bce7a3a08712465bfa-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
+        "_type": "block",
+        "_key": "b12",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s11",
+            "marks": [],
+            "text": "What does push protection do with the Anthropic OAuth secrets?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b17",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l14",
+            "_type": "link",
+            "href": "https://blog.github.com/changelog/2026-12-26-secret-scanning-adds-anthropic-and-baseten-detectors/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s13",
+            "marks": [],
+            "text": "GitHub says the three Anthropic OAuth detectors are \"now included in push protection by default\" "
+          },
+          { "_type": "span", "_key": "s15", "marks": ["l14"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s16",
+            "marks": [],
+            "text": ". This applies when push protection is turned on."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1c",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l19",
+            "_type": "link",
+            "href": "https://docs.github.com/code-security/secret-scanning/introduction/about-push-protection",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s18",
+            "marks": [],
+            "text": "Push protection checks code as you push it. If it finds a supported secret, GitHub blocks the push and explains why. You then remove the secret and push again "
+          },
+          { "_type": "span", "_key": "s1a", "marks": ["l19"], "text": "[3]" },
+          { "_type": "span", "_key": "s1b", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1h",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1e",
+            "_type": "link",
+            "href": "https://docs.github.com/code-security/secret-scanning/introduction/about-push-protection",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1d",
+            "marks": [],
+            "text": "The block is not absolute. For repository push protection, anyone with write access can bypass it by giving a reason, by default. The bypass creates an alert. Organizations can limit who may bypass "
+          },
+          { "_type": "span", "_key": "s1f", "marks": ["l1e"], "text": "[3]" },
+          { "_type": "span", "_key": "s1g", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1m",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1j",
+            "_type": "link",
+            "href": "https://docs.github.com/code-security/secret-scanning/introduction/about-push-protection",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1i",
+            "marks": [],
+            "text": "There are two kinds of push protection in GitHub's docs "
+          },
+          { "_type": "span", "_key": "s1k", "marks": ["l1j"], "text": "[3]" },
+          { "_type": "span", "_key": "s1l", "marks": [], "text": ":" }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t1q",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r1n",
+            "cells": ["Kind", "Default state", "What it covers"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1o",
+            "cells": [
+              "User push protection",
+              "On by default",
+              "Stops you from pushing secrets to public repositories on GitHub"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1p",
+            "cells": [
+              "Repository push protection",
+              "Off by default",
+              "Must be turned on for a repository"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1s",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1r",
+            "marks": [],
+            "text": "What happens to a leaked Baseten key?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1x",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1u",
+            "_type": "link",
+            "href": "https://blog.github.com/changelog/2026-12-26-secret-scanning-adds-anthropic-and-baseten-detectors/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1t",
+            "marks": [],
+            "text": "When a Baseten API key shows up in a public repository, GitHub reports it to Baseten through its secret scanning partnership program. GitHub says this is so the key can be revoked or rotated "
+          },
+          { "_type": "span", "_key": "s1v", "marks": ["l1u"], "text": "[1]" },
+          { "_type": "span", "_key": "s1w", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b22",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1z",
+            "_type": "link",
+            "href": "https://docs.github.com/code-security/secret-scanning/introduction/about-secret-scanning",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1y",
+            "marks": [],
+            "text": "GitHub's docs say partner secrets are reported directly to the provider and are not shown in your repository alerts "
+          },
+          { "_type": "span", "_key": "s20", "marks": ["l1z"], "text": "[4]" },
+          { "_type": "span", "_key": "s21", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b27",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l24",
+            "_type": "link",
+            "href": "https://blog.github.com/changelog/2026-12-26-secret-scanning-adds-anthropic-and-baseten-detectors/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s23",
+            "marks": [],
+            "text": "The changelog explains two alert types "
+          },
+          { "_type": "span", "_key": "s25", "marks": ["l24"], "text": "[1]" },
+          { "_type": "span", "_key": "s26", "marks": [], "text": ":" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2a",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s28",
+            "marks": ["strong"],
+            "text": "Partner alerts"
+          },
+          {
+            "_type": "span",
+            "_key": "s29",
+            "marks": [],
+            "text": " tell the company that issued the secret about leaks in public repositories."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2d",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2b",
+            "marks": ["strong"],
+            "text": "User alerts"
+          },
+          {
+            "_type": "span",
+            "_key": "s2c",
+            "marks": [],
+            "text": " tell repository owners about secrets in their own repositories."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2f",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2e",
+            "marks": [],
+            "text": "Does GitHub already detect other Anthropic keys?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2k",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2h",
+            "_type": "link",
+            "href": "https://docs.github.com/code-security/secret-scanning/introduction/supported-secret-scanning-patterns",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2g",
+            "marks": [],
+            "text": "Yes, according to GitHub's supported patterns table, as checked on December 28, 2026. The table also lists Anthropic API keys, Admin API keys, Service Account API keys, User API keys and Session IDs "
+          },
+          { "_type": "span", "_key": "s2i", "marks": ["l2h"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "s2j",
+            "marks": [],
+            "text": ". DECHIVE did not check when those were added."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2p",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2m",
+            "_type": "link",
+            "href": "https://docs.github.com/code-security/secret-scanning/introduction/supported-secret-scanning-patterns",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2l",
+            "marks": [],
+            "text": "In that same table, the Baseten API key has no check mark in the push protection column "
+          },
+          { "_type": "span", "_key": "s2n", "marks": ["l2m"], "text": "[2]" },
+          { "_type": "span", "_key": "s2o", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2r",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2q",
+            "marks": [],
+            "text": "What the official sources don't say"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2t",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2s",
+            "marks": [],
+            "text": "What Anthropic OAuth tokens and client secrets are used for. The changelog does not explain it, and it does not mention Claude or Claude Code."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2y",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2v",
+            "_type": "link",
+            "href": "https://docs.github.com/code-security/secret-scanning/introduction/supported-secret-scanning-patterns",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2u",
+            "marks": [],
+            "text": "Whether GitHub tells Anthropic about leaked Anthropic OAuth secrets. The changelog names only Baseten in its partner section. GitHub's supported patterns table marks the Anthropic OAuth types in its \"Partner\" column, but the changelog does not say this "
+          },
+          { "_type": "span", "_key": "s2w", "marks": ["l2v"], "text": "[2]" },
+          { "_type": "span", "_key": "s2x", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b33",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l30",
+            "_type": "link",
+            "href": "https://docs.github.com/code-security/secret-scanning/introduction/supported-secret-scanning-patterns",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2z",
+            "marks": [],
+            "text": "Whether GitHub can check if a found Anthropic OAuth secret still works. The supported patterns table shows no validity check for these three types "
+          },
+          { "_type": "span", "_key": "s31", "marks": ["l30"], "text": "[2]" },
+          { "_type": "span", "_key": "s32", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b35",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s34",
+            "marks": [],
+            "text": "Whether old commits are scanned again for the new patterns. The changelog does not say."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3a",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l37",
+            "_type": "link",
+            "href": "https://docs.github.com/code-security/secret-scanning/introduction/supported-secret-scanning-patterns",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s36",
+            "marks": [],
+            "text": "Push protection for the LogicMonitor and Stone Pagamentos detectors. The changelog does not say. GitHub's supported patterns table shows no push protection mark for the LogicMonitor SCIM token or the Stone transactional PRD API key "
+          },
+          { "_type": "span", "_key": "s38", "marks": ["l37"], "text": "[2]" },
+          { "_type": "span", "_key": "s39", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3c",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3b",
+            "marks": [],
+            "text": "Any statement from Anthropic or Baseten. We did not find one."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      }
+    ],
+    "changes": [
+      {
+        "_type": "block",
+        "_key": "b3e",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s3d", "marks": [], "text": "Before" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3j",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3g",
+            "_type": "link",
+            "href": "https://docs.github.com/code-security/secret-scanning/introduction/supported-secret-scanning-patterns",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3f",
+            "marks": [],
+            "text": "Based on the changelog, GitHub secret scanning did not list detectors for Anthropic OAuth access tokens, client secrets or refresh tokens, or for Baseten API keys, before December 26, 2026. Other Anthropic key types were already in GitHub's supported patterns table "
+          },
+          { "_type": "span", "_key": "s3h", "marks": ["l3g"], "text": "[2]" },
+          { "_type": "span", "_key": "s3i", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3l",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s3k", "marks": [], "text": "Now" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3q",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3n",
+            "_type": "link",
+            "href": "https://blog.github.com/changelog/2026-12-26-secret-scanning-adds-anthropic-and-baseten-detectors/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3m",
+            "marks": [],
+            "text": "GitHub secret scanning finds the three Anthropic OAuth secret types and Baseten API keys. If push protection is on, GitHub blocks pushes that contain the three Anthropic OAuth types by default. Baseten API keys found in public repositories are reported to Baseten "
+          },
+          { "_type": "span", "_key": "s3o", "marks": ["l3n"], "text": "[1]" },
+          { "_type": "span", "_key": "s3p", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3s",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3r",
+            "marks": [],
+            "text": "What it means — DECHIVE's read"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3u",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3t",
+            "marks": [],
+            "text": "AI services now hand out many kinds of secrets, not just one API key. Scanning only for API keys may miss the rest. GitHub's list of Anthropic types now covers OAuth secrets too. GitHub does not say why it added them now."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3w",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3v",
+            "marks": [],
+            "text": "The push protection part is the bigger change for most teams. A block at push time stops a secret before it reaches the repository. An alert only arrives after the leak."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3y",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3x",
+            "marks": [],
+            "text": "Still, push protection only helps where it is on, and people with write access can bypass it by default. It is a safety net, not a guarantee."
+          }
+        ]
+      }
+    ],
+    "possibilities": [
+      {
+        "_type": "block",
+        "_key": "b40",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3z",
+            "marks": [],
+            "text": "Use case A — You build an app that uses Anthropic OAuth"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b42",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s41",
+            "marks": [],
+            "text": "Who it's for: developers whose code or config files handle Anthropic OAuth credentials."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b47",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l44",
+            "_type": "link",
+            "href": "https://blog.github.com/changelog/2026-12-26-secret-scanning-adds-anthropic-and-baseten-detectors/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s43",
+            "marks": [],
+            "text": "How to start: turn on push protection for your repository. A push that holds one of the three Anthropic OAuth types will then be blocked by default "
+          },
+          { "_type": "span", "_key": "s45", "marks": ["l44"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s46",
+            "marks": [],
+            "text": ". Keep secrets in a secrets manager or environment variables, not in code."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b49",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s48",
+            "marks": [],
+            "text": "Watch out: if a push is blocked, do not just bypass it. Remove the secret. If it was already pushed somewhere, rotate it."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4b",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4a",
+            "marks": [],
+            "text": "Use case B — You use Baseten and keep public repos"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4d",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4c",
+            "marks": [],
+            "text": "Who it's for: developers who call Baseten from code in public repositories."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4i",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4f",
+            "_type": "link",
+            "href": "https://blog.github.com/changelog/2026-12-26-secret-scanning-adds-anthropic-and-baseten-detectors/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4e",
+            "marks": [],
+            "text": "How to start: if a key leaks to a public repo, GitHub reports it to Baseten so it can be revoked or rotated "
+          },
+          { "_type": "span", "_key": "s4g", "marks": ["l4f"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s4h",
+            "marks": [],
+            "text": ". Check your Baseten account for any key changes."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4q",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4k",
+            "_type": "link",
+            "href": "https://docs.github.com/code-security/secret-scanning/introduction/about-secret-scanning",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l4n",
+            "_type": "link",
+            "href": "https://docs.github.com/code-security/secret-scanning/introduction/supported-secret-scanning-patterns",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4j",
+            "marks": [],
+            "text": "Watch out: partner reports do not show up in your repository alerts "
+          },
+          { "_type": "span", "_key": "s4l", "marks": ["l4k"], "text": "[4]" },
+          {
+            "_type": "span",
+            "_key": "s4m",
+            "marks": [],
+            "text": ". And the supported patterns table shows no push protection for Baseten keys, so push protection may not stop a push that contains one "
+          },
+          { "_type": "span", "_key": "s4o", "marks": ["l4n"], "text": "[2]" },
+          { "_type": "span", "_key": "s4p", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4s",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4r",
+            "marks": [],
+            "text": "Use case C — You run security for a GitHub organization"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4u",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4t",
+            "marks": [],
+            "text": "Who it's for: admins of organization-owned private and internal repositories."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b52",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4w",
+            "_type": "link",
+            "href": "https://blog.github.com/changelog/2026-12-26-secret-scanning-adds-anthropic-and-baseten-detectors/",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l4z",
+            "_type": "link",
+            "href": "https://docs.github.com/code-security/secret-scanning/introduction/about-push-protection",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4v",
+            "marks": [],
+            "text": "How to start: these detectors need GitHub Secret Protection for private and internal repositories "
+          },
+          { "_type": "span", "_key": "s4x", "marks": ["l4w"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s4y",
+            "marks": [],
+            "text": ". Check that repository push protection is on, since it is off by default "
+          },
+          { "_type": "span", "_key": "s50", "marks": ["l4z"], "text": "[3]" },
+          { "_type": "span", "_key": "s51", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b57",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l54",
+            "_type": "link",
+            "href": "https://docs.github.com/code-security/secret-scanning/introduction/about-push-protection",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s53",
+            "marks": [],
+            "text": "Watch out: decide who may bypass push protection. By default, anyone with write access can "
+          },
+          { "_type": "span", "_key": "s55", "marks": ["l54"], "text": "[3]" },
+          { "_type": "span", "_key": "s56", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b59",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s58",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5e",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5b",
+            "_type": "link",
+            "href": "https://blog.github.com/changelog/2026-12-26-secret-scanning-adds-anthropic-and-baseten-detectors/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s5a", "marks": [], "text": "GitHub, \"" },
+          {
+            "_type": "span",
+            "_key": "s5c",
+            "marks": ["l5b"],
+            "text": "Secret scanning adds Anthropic and Baseten detectors"
+          },
+          {
+            "_type": "span",
+            "_key": "s5d",
+            "marks": [],
+            "text": "\" (GitHub Changelog, December 26, 2026) — the six new detectors and their GitHub names, push protection by default for the three Anthropic OAuth types, Baseten reports through the partnership program, partner and user alerts, availability."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5j",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5g",
+            "_type": "link",
+            "href": "https://docs.github.com/code-security/secret-scanning/introduction/supported-secret-scanning-patterns",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5f",
+            "marks": [],
+            "text": "GitHub Docs, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s5h",
+            "marks": ["l5g"],
+            "text": "Supported secret scanning patterns"
+          },
+          {
+            "_type": "span",
+            "_key": "s5i",
+            "marks": [],
+            "text": "\" (checked December 28, 2026) — other Anthropic key types, Partner and validity check columns for the Anthropic OAuth types, no push protection mark for Baseten API keys, LogicMonitor SCIM tokens or Stone transactional PRD API keys."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5o",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5l",
+            "_type": "link",
+            "href": "https://docs.github.com/code-security/secret-scanning/introduction/about-push-protection",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5k",
+            "marks": [],
+            "text": "GitHub Docs, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s5m",
+            "marks": ["l5l"],
+            "text": "About push protection"
+          },
+          {
+            "_type": "span",
+            "_key": "s5n",
+            "marks": [],
+            "text": "\" — what push protection does, bypass rules, user vs repository push protection defaults."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5t",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5q",
+            "_type": "link",
+            "href": "https://docs.github.com/code-security/secret-scanning/introduction/about-secret-scanning",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5p",
+            "marks": [],
+            "text": "GitHub Docs, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s5r",
+            "marks": ["l5q"],
+            "text": "About secret scanning"
+          },
+          {
+            "_type": "span",
+            "_key": "s5s",
+            "marks": [],
+            "text": "\" — what secret scanning does, partner secrets go to the provider and are not shown in repository alerts."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      }
+    ],
+    "officialLink": "https://blog.github.com/changelog/2026-12-26-secret-scanning-adds-anthropic-and-baseten-detectors/",
+    "officialLinkLabel": "GitHub — Changelog: Secret scanning adds Anthropic and Baseten detectors"
+  },
+  {
     "_id": "ai-update-claude-opus-removed-protein-data-biosafety-report",
     "title": "Claude Opus silently cut protein data, a researcher reports",
     "summary": "Researcher Fang Wu says Claude Opus silently removed protein sequences from mutation SFT data, apparently over biosafety. We found no Anthropic confirmation of the case; here is what was claimed and how to check agent-edited data.",
