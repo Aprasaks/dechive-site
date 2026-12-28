@@ -1,5 +1,1262 @@
 [
   {
+    "_id": "knowledge-what-is-gguf",
+    "title": "What is GGUF — and how do you run a quantized AI model on your own computer?",
+    "summary": "GGUF stores an AI model’s weights and the details needed to load them. Learn how to compare 2-bit, 3-bit and 4-bit files and run one with llama.cpp.",
+    "slug": "what-is-gguf",
+    "publishedAt": "2026-12-29T00:13:16+09:00",
+    "updatedAt": "2026-12-29T00:13:16+09:00",
+    "category": "Infrastructure",
+    "categorySlug": "infrastructure",
+    "layer": "topics",
+    "tags": ["on-device"],
+    "keywords": [
+      "what is GGUF",
+      "how to run a GGUF file",
+      "llama.cpp local model",
+      "2-bit vs 4-bit quantization",
+      "Q4_K_M meaning",
+      "GGUF memory requirements"
+    ],
+    "thumbnail": {
+      "_type": "image",
+      "alt": "Two wooden models show the same mountain ridge, one with smooth slopes and one with broad steps.",
+      "caption": "The stepped ridge keeps the shape of the mountain but loses fine detail, much as quantization can. · DECHIVE",
+      "asset": {
+        "_id": "8e038da1bfeeed89c26199ff56e086361fb35e57-1672x941",
+        "url": "/media/8e038da1bfeeed89c26199ff56e086361fb35e57-1672x941",
+        "metadata": {
+          "dimensions": {
+            "width": 1672,
+            "height": 941,
+            "aspectRatio": 1.7768331562167907
+          }
+        }
+      }
+    },
+    "bodyText": "GGUF is a file format that stores an AI model’s weights and the information a program needs to load them. [1] With llama.cpp, one command can download a quantized model and start a chat in your terminal. [2] But which file should you choose?\n\nFor the same model, a file labeled 4-bit can be smaller than one labeled 3-bit. Take Qwen2.5-0.5B-Instruct. The Qwen team lists Q4_0 at 429 MB and Q3_K_M at 432 MB. Pick a different 4-bit version, Q4_K_M, and the download grows to 491 MB. [2]\n\nWhat does a GGUF filename tell you?\n\nIn qwen2.5-0.5b-instruct-q4_k_m.gguf, the first part names the model. The q4_k_m part tells you how the file stores the weights, the numbers the model uses to make predictions. The .gguf ending tells you the file format. [1] [2]\n\nInside the file, metadata describes how the model is put together. A GGUF file can also include a list of tokens, the pieces of text the model works with. A chat template can tell the program how to format your messages. [1]\n\nEven a model with high-precision weights can come in a GGUF file. In the llama.cpp workflow, converting a model to GGUF and reducing the precision of its weights are separate steps. If you download a quantized GGUF, you can skip both. [3]\n\nHere are some of the files in the Qwen team’s folder. Each name starts with qwen2.5-0.5b-instruct-. [2]\n\nHow do fewer bits affect size and accuracy?\n\nImagine carving a smooth hillside into steps. With fewer steps, more points on the slope end up at the same height. Quantization does something similar with weights. Using fewer bits to represent a weight saves space, but the model can lose accuracy when distinct values round to the same number. [3]\n\nThe number after Q gives you a rough idea of precision. Different parts of the model can use different numbers of bits. In the llama.cpp team’s comparison for Llama-3.1-8B, Q4_K_M averages 4.8944 bits per weight and Q2_K averages 3.1593 bits per weight. [3]\n\nThe effect on accuracy can vary by task. ISTA-DASLab, a lab at the Institute of Science and Technology Austria, tested several versions of NemoChonk-Nano-95B-A7B-Preview. Its smallest build, IQ2_XXS, averaged 2.25 bits per weight. The lab left the token lookup table out of its bit counts. That table holds a row of numbers for each token. [4]\n\nThe smallest build kept 95.8% of the original model’s average score across five tests. But on DeepSWE 1.1, a coding test, the score fell from 70.80 to 57.52. The lab ran DeepSWE 1.1 once per model with reasoning effort set to high. [4]\n\nDoes the file size tell you how much memory you need?\n\nFile size tells you how much disk space you need. The smallest NemoChonk build takes 28.14 GB on disk. With -ngl 99 in llama.cpp, the lab reports 26.51 GB of weights in graphics memory for that build, down from 38.34 GB for the version averaging 3.25 bits per weight. [4]\n\nIn both cases, the 1.61 GB lookup table stays in system memory. The context, or text the model can work with at once, needs extra memory. Even if the weights fit, you still need room for the conversation. [4]\n\nFor the smaller Qwen example, DECHIVE could verify the 491 MB download size but found no minimum RAM requirement in the file list. [2]\n\nHow do you run a GGUF file with llama.cpp?\n\nInstall llama.cpp. On a Mac or Linux computer with Homebrew, run brew install llama.cpp in a terminal. On Windows with WinGet, run winget install llama.cpp. [5]\n\nDownload and run the model. The -hf option points llama.cpp to a model on Hugging Face. The part after the colon selects the version. For the 491 MB Qwen file, run this command. [2] [6] [7]\n\n   ``sh\n   llama cli -hf Qwen/Qwen2.5-0.5B-Instruct-GGUF:Q4_K_M\n   ``\n\nTry a prompt. When the chat opens, paste a short paragraph and ask the model to list every name in it. Check the list against the paragraph. [2]\n\nAlready downloaded the file yourself? Open a terminal in the folder where you saved it. Use -m to give llama.cpp the local filename. [2] [6] [7]\n\nHow can you check which version to keep?\n\nTry it offline. Close the chat and run the -hf command again with --offline at the end. The flag tells llama.cpp to use its local cache and prevents network access. [6]\n\nAdjust memory use. If memory is tight, try a shorter context with -c N, replacing N with a token count. To limit the number of model layers in graphics memory, use -ngl N with a layer count. [6]\n\nCompare the answers. Remove --offline and replace :Q4_K_M with :Q2_K to download the smaller version. Try the same paragraph. Did either version drop a name or add one? [2] [6]\n\nPick the smallest GGUF file that leaves room for your conversation and still handles the work you care about.\n\nSources checked\n\nggml, \"GGUF\" — file contents, naming conventions and chat templates.\n\nQwen, \"Qwen2.5-0.5B-Instruct-GGUF\" — file names, download sizes and the llama.cpp command on Hugging Face.\n\nllama.cpp, \"quantize\" — conversion, precision, accuracy and measured bits per weight.\n\nISTA-DASLab, \"NemoChonk-Nano-95B-A7B-Preview · GSQ-RCO GGUFs\" — mixed precision, memory use and task scores.\n\nllama.cpp, \"Install pre-built version of llama.cpp\" — installation commands by operating system.\n\nllama.cpp, \"llama.cpp/tools/cli\" — model selection, local files, memory settings and offline mode.\n\nllama.cpp, \"Quick start\" — the llama cli command name. Filename ending Download size --- ---: `fp16.gguf` 1.27 GB `q4_k_m.gguf` 491 MB `q4_0.gguf` 429 MB `q3_k_m.gguf` 432 MB `q2_k.gguf` 415 MB",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "b8",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2",
+            "_type": "link",
+            "href": "https://github.com/ggml-org/ggml/blob/master/docs/gguf.md",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l5",
+            "_type": "link",
+            "href": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/tree/main",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s0",
+            "marks": ["strong"],
+            "text": "GGUF is a file format that stores an AI model’s weights and the information a program needs to load them."
+          },
+          { "_type": "span", "_key": "s1", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s3", "marks": ["l2"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s4",
+            "marks": [],
+            "text": " With llama.cpp, one command can download a quantized model and start a chat in your terminal. "
+          },
+          { "_type": "span", "_key": "s6", "marks": ["l5"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "s7",
+            "marks": [],
+            "text": " But which file should you choose?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bi",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lg",
+            "_type": "link",
+            "href": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/tree/main",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s9",
+            "marks": [],
+            "text": "For the same model, a file labeled 4-bit can be smaller than one labeled 3-bit. Take Qwen2.5-0.5B-Instruct. The Qwen team lists "
+          },
+          { "_type": "span", "_key": "sa", "marks": ["code"], "text": "Q4_0" },
+          {
+            "_type": "span",
+            "_key": "sb",
+            "marks": [],
+            "text": " at 429 MB and "
+          },
+          {
+            "_type": "span",
+            "_key": "sc",
+            "marks": ["code"],
+            "text": "Q3_K_M"
+          },
+          {
+            "_type": "span",
+            "_key": "sd",
+            "marks": [],
+            "text": " at 432 MB. Pick a different 4-bit version, "
+          },
+          {
+            "_type": "span",
+            "_key": "se",
+            "marks": ["code"],
+            "text": "Q4_K_M"
+          },
+          {
+            "_type": "span",
+            "_key": "sf",
+            "marks": [],
+            "text": ", and the download grows to 491 MB. "
+          },
+          { "_type": "span", "_key": "sh", "marks": ["lg"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bk",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sj",
+            "marks": [],
+            "text": "What does a GGUF filename tell you?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bz",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lu",
+            "_type": "link",
+            "href": "https://github.com/ggml-org/ggml/blob/master/docs/gguf.md",
+            "openInNewTab": true
+          },
+          {
+            "_key": "lx",
+            "_type": "link",
+            "href": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/tree/main",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "sl", "marks": [], "text": "In " },
+          {
+            "_type": "span",
+            "_key": "sm",
+            "marks": ["code"],
+            "text": "qwen2.5-0.5b-instruct-q4_k_m.gguf"
+          },
+          {
+            "_type": "span",
+            "_key": "sn",
+            "marks": [],
+            "text": ", the first part names the model. The "
+          },
+          {
+            "_type": "span",
+            "_key": "so",
+            "marks": ["code"],
+            "text": "q4_k_m"
+          },
+          {
+            "_type": "span",
+            "_key": "sp",
+            "marks": [],
+            "text": " part tells you how the file stores the "
+          },
+          {
+            "_type": "span",
+            "_key": "sq",
+            "marks": ["strong"],
+            "text": "weights"
+          },
+          {
+            "_type": "span",
+            "_key": "sr",
+            "marks": [],
+            "text": ", the numbers the model uses to make predictions. The "
+          },
+          { "_type": "span", "_key": "ss", "marks": ["code"], "text": ".gguf" },
+          {
+            "_type": "span",
+            "_key": "st",
+            "marks": [],
+            "text": " ending tells you the file format. "
+          },
+          { "_type": "span", "_key": "sv", "marks": ["lu"], "text": "[1]" },
+          { "_type": "span", "_key": "sw", "marks": [], "text": " " },
+          { "_type": "span", "_key": "sy", "marks": ["lx"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b15",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l13",
+            "_type": "link",
+            "href": "https://github.com/ggml-org/ggml/blob/master/docs/gguf.md",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s10",
+            "marks": [],
+            "text": "Inside the file, "
+          },
+          {
+            "_type": "span",
+            "_key": "s11",
+            "marks": ["strong"],
+            "text": "metadata"
+          },
+          {
+            "_type": "span",
+            "_key": "s12",
+            "marks": [],
+            "text": " describes how the model is put together. A GGUF file can also include a list of tokens, the pieces of text the model works with. A chat template can tell the program how to format your messages. "
+          },
+          { "_type": "span", "_key": "s14", "marks": ["l13"], "text": "[1]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b19",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l17",
+            "_type": "link",
+            "href": "https://github.com/ggml-org/llama.cpp/blob/master/tools/quantize/README.md",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s16",
+            "marks": [],
+            "text": "Even a model with high-precision weights can come in a GGUF file. In the llama.cpp workflow, converting a model to GGUF and reducing the precision of its weights are separate steps. If you download a quantized GGUF, you can skip both. "
+          },
+          { "_type": "span", "_key": "s18", "marks": ["l17"], "text": "[3]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1f",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1d",
+            "_type": "link",
+            "href": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/tree/main",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1a",
+            "marks": [],
+            "text": "Here are some of the files in the Qwen team’s folder. Each name starts with "
+          },
+          {
+            "_type": "span",
+            "_key": "s1b",
+            "marks": ["code"],
+            "text": "qwen2.5-0.5b-instruct-"
+          },
+          { "_type": "span", "_key": "s1c", "marks": [], "text": ". " },
+          { "_type": "span", "_key": "s1e", "marks": ["l1d"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t1n",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r1g",
+            "cells": ["Filename ending", "Download size"]
+          },
+          { "_type": "tableRow", "_key": "r1h", "cells": ["---", "---:"] },
+          {
+            "_type": "tableRow",
+            "_key": "r1i",
+            "cells": ["`fp16.gguf`", "1.27 GB"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1j",
+            "cells": ["`q4_k_m.gguf`", "491 MB"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1k",
+            "cells": ["`q4_0.gguf`", "429 MB"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1l",
+            "cells": ["`q3_k_m.gguf`", "432 MB"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1m",
+            "cells": ["`q2_k.gguf`", "415 MB"]
+          }
+        ]
+      },
+      {
+        "_type": "bodyImage",
+        "_key": "i1o",
+        "alt": "In qwen2.5-0.5b-instruct-q4_k_m.gguf, blue marks the model name qwen2.5-0.5b-instruct, green marks the quantization q4_k_m and orange marks the file format .gguf.",
+        "caption": "In this filename, q4_k_m tells you how the weights are quantized and .gguf tells you the file format. · DECHIVE",
+        "asset": {
+          "_id": "93d277f59248447b9b6435ea5e7b9f8a51cbc68d-1672x941",
+          "url": "/media/93d277f59248447b9b6435ea5e7b9f8a51cbc68d-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
+        "_type": "block",
+        "_key": "b1q",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1p",
+            "marks": [],
+            "text": "How do fewer bits affect size and accuracy?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1w",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1u",
+            "_type": "link",
+            "href": "https://github.com/ggml-org/llama.cpp/blob/master/tools/quantize/README.md",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1r",
+            "marks": [],
+            "text": "Imagine carving a smooth hillside into steps. With fewer steps, more points on the slope end up at the same height. "
+          },
+          {
+            "_type": "span",
+            "_key": "s1s",
+            "marks": ["strong"],
+            "text": "Quantization"
+          },
+          {
+            "_type": "span",
+            "_key": "s1t",
+            "marks": [],
+            "text": " does something similar with weights. Using fewer bits to represent a weight saves space, but the model can lose accuracy when distinct values round to the same number. "
+          },
+          { "_type": "span", "_key": "s1v", "marks": ["l1u"], "text": "[3]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b26",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l24",
+            "_type": "link",
+            "href": "https://github.com/ggml-org/llama.cpp/blob/master/tools/quantize/README.md",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1x",
+            "marks": [],
+            "text": "The number after "
+          },
+          { "_type": "span", "_key": "s1y", "marks": ["code"], "text": "Q" },
+          {
+            "_type": "span",
+            "_key": "s1z",
+            "marks": [],
+            "text": " gives you a rough idea of precision. Different parts of the model can use different numbers of bits. In the llama.cpp team’s comparison for Llama-3.1-8B, "
+          },
+          {
+            "_type": "span",
+            "_key": "s20",
+            "marks": ["code"],
+            "text": "Q4_K_M"
+          },
+          {
+            "_type": "span",
+            "_key": "s21",
+            "marks": [],
+            "text": " averages 4.8944 bits per weight and "
+          },
+          { "_type": "span", "_key": "s22", "marks": ["code"], "text": "Q2_K" },
+          {
+            "_type": "span",
+            "_key": "s23",
+            "marks": [],
+            "text": " averages 3.1593 bits per weight. "
+          },
+          { "_type": "span", "_key": "s25", "marks": ["l24"], "text": "[3]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2c",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2a",
+            "_type": "link",
+            "href": "https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s27",
+            "marks": [],
+            "text": "The effect on accuracy can vary by task. ISTA-DASLab, a lab at the Institute of Science and Technology Austria, tested several versions of NemoChonk-Nano-95B-A7B-Preview. Its smallest build, "
+          },
+          {
+            "_type": "span",
+            "_key": "s28",
+            "marks": ["code"],
+            "text": "IQ2_XXS"
+          },
+          {
+            "_type": "span",
+            "_key": "s29",
+            "marks": [],
+            "text": ", averaged 2.25 bits per weight. The lab left the token lookup table out of its bit counts. That table holds a row of numbers for each token. "
+          },
+          { "_type": "span", "_key": "s2b", "marks": ["l2a"], "text": "[4]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2i",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2g",
+            "_type": "link",
+            "href": "https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2d",
+            "marks": [],
+            "text": "The smallest build kept 95.8% of the original model’s average score across five tests. But on DeepSWE 1.1, a coding test, the score fell from 70.80 to 57.52. The lab ran DeepSWE 1.1 once per model with reasoning effort set to "
+          },
+          { "_type": "span", "_key": "s2e", "marks": ["code"], "text": "high" },
+          { "_type": "span", "_key": "s2f", "marks": [], "text": ". " },
+          { "_type": "span", "_key": "s2h", "marks": ["l2g"], "text": "[4]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2k",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2j",
+            "marks": [],
+            "text": "Does the file size tell you how much memory you need?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2q",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2o",
+            "_type": "link",
+            "href": "https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2l",
+            "marks": [],
+            "text": "File size tells you how much disk space you need. The smallest NemoChonk build takes 28.14 GB on disk. With "
+          },
+          {
+            "_type": "span",
+            "_key": "s2m",
+            "marks": ["code"],
+            "text": "-ngl 99"
+          },
+          {
+            "_type": "span",
+            "_key": "s2n",
+            "marks": [],
+            "text": " in llama.cpp, the lab reports 26.51 GB of weights in graphics memory for that build, down from 38.34 GB for the version averaging 3.25 bits per weight. "
+          },
+          { "_type": "span", "_key": "s2p", "marks": ["l2o"], "text": "[4]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2u",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2s",
+            "_type": "link",
+            "href": "https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2r",
+            "marks": [],
+            "text": "In both cases, the 1.61 GB lookup table stays in system memory. The context, or text the model can work with at once, needs extra memory. Even if the weights fit, you still need room for the conversation. "
+          },
+          { "_type": "span", "_key": "s2t", "marks": ["l2s"], "text": "[4]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2y",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2w",
+            "_type": "link",
+            "href": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/tree/main",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2v",
+            "marks": [],
+            "text": "For the smaller Qwen example, DECHIVE could verify the 491 MB download size but found no minimum RAM requirement in the file list. "
+          },
+          { "_type": "span", "_key": "s2x", "marks": ["l2w"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b30",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2z",
+            "marks": [],
+            "text": "How do you run a GGUF file with llama.cpp?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b39",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l37",
+            "_type": "link",
+            "href": "https://github.com/ggml-org/llama.cpp/blob/master/docs/install.md",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s31",
+            "marks": ["strong"],
+            "text": "Install llama.cpp."
+          },
+          {
+            "_type": "span",
+            "_key": "s32",
+            "marks": [],
+            "text": " On a Mac or Linux computer with Homebrew, run "
+          },
+          {
+            "_type": "span",
+            "_key": "s33",
+            "marks": ["code"],
+            "text": "brew install llama.cpp"
+          },
+          {
+            "_type": "span",
+            "_key": "s34",
+            "marks": [],
+            "text": " in a terminal. On Windows with WinGet, run "
+          },
+          {
+            "_type": "span",
+            "_key": "s35",
+            "marks": ["code"],
+            "text": "winget install llama.cpp"
+          },
+          { "_type": "span", "_key": "s36", "marks": [], "text": ". " },
+          { "_type": "span", "_key": "s38", "marks": ["l37"], "text": "[5]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3m",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3e",
+            "_type": "link",
+            "href": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/tree/main",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l3h",
+            "_type": "link",
+            "href": "https://github.com/ggml-org/llama.cpp/blob/master/tools/cli/README.md",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l3k",
+            "_type": "link",
+            "href": "https://github.com/ggml-org/llama.cpp#quick-start",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3a",
+            "marks": ["strong"],
+            "text": "Download and run the model."
+          },
+          { "_type": "span", "_key": "s3b", "marks": [], "text": " The " },
+          { "_type": "span", "_key": "s3c", "marks": ["code"], "text": "-hf" },
+          {
+            "_type": "span",
+            "_key": "s3d",
+            "marks": [],
+            "text": " option points llama.cpp to a model on Hugging Face. The part after the colon selects the version. For the 491 MB Qwen file, run this command. "
+          },
+          { "_type": "span", "_key": "s3f", "marks": ["l3e"], "text": "[2]" },
+          { "_type": "span", "_key": "s3g", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s3i", "marks": ["l3h"], "text": "[6]" },
+          { "_type": "span", "_key": "s3j", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s3l", "marks": ["l3k"], "text": "[7]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3q",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s3n", "marks": [], "text": "   ``" },
+          {
+            "_type": "span",
+            "_key": "s3o",
+            "marks": ["code"],
+            "text": "sh\n   llama cli -hf Qwen/Qwen2.5-0.5B-Instruct-GGUF:Q4_K_M\n   "
+          },
+          { "_type": "span", "_key": "s3p", "marks": [], "text": "``" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3v",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3t",
+            "_type": "link",
+            "href": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/tree/main",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3r",
+            "marks": ["strong"],
+            "text": "Try a prompt."
+          },
+          {
+            "_type": "span",
+            "_key": "s3s",
+            "marks": [],
+            "text": " When the chat opens, paste a short paragraph and ask the model to list every name in it. Check the list against the paragraph. "
+          },
+          { "_type": "span", "_key": "s3u", "marks": ["l3t"], "text": "[2]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b47",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3z",
+            "_type": "link",
+            "href": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/tree/main",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l42",
+            "_type": "link",
+            "href": "https://github.com/ggml-org/llama.cpp/blob/master/tools/cli/README.md",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l45",
+            "_type": "link",
+            "href": "https://github.com/ggml-org/llama.cpp#quick-start",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3w",
+            "marks": [],
+            "text": "Already downloaded the file yourself? Open a terminal in the folder where you saved it. Use "
+          },
+          { "_type": "span", "_key": "s3x", "marks": ["code"], "text": "-m" },
+          {
+            "_type": "span",
+            "_key": "s3y",
+            "marks": [],
+            "text": " to give llama.cpp the local filename. "
+          },
+          { "_type": "span", "_key": "s40", "marks": ["l3z"], "text": "[2]" },
+          { "_type": "span", "_key": "s41", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s43", "marks": ["l42"], "text": "[6]" },
+          { "_type": "span", "_key": "s44", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s46", "marks": ["l45"], "text": "[7]" }
+        ]
+      },
+      {
+        "_type": "code",
+        "_key": "c48",
+        "code": "llama cli -m qwen2.5-0.5b-instruct-q4_k_m.gguf",
+        "language": "sh"
+      },
+      {
+        "_type": "block",
+        "_key": "b4a",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s49",
+            "marks": [],
+            "text": "How can you check which version to keep?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4j",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4h",
+            "_type": "link",
+            "href": "https://github.com/ggml-org/llama.cpp/blob/master/tools/cli/README.md",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4b",
+            "marks": ["strong"],
+            "text": "Try it offline."
+          },
+          {
+            "_type": "span",
+            "_key": "s4c",
+            "marks": [],
+            "text": " Close the chat and run the "
+          },
+          { "_type": "span", "_key": "s4d", "marks": ["code"], "text": "-hf" },
+          {
+            "_type": "span",
+            "_key": "s4e",
+            "marks": [],
+            "text": " command again with "
+          },
+          {
+            "_type": "span",
+            "_key": "s4f",
+            "marks": ["code"],
+            "text": "--offline"
+          },
+          {
+            "_type": "span",
+            "_key": "s4g",
+            "marks": [],
+            "text": " at the end. The flag tells llama.cpp to use its local cache and prevents network access. "
+          },
+          { "_type": "span", "_key": "s4i", "marks": ["l4h"], "text": "[6]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4u",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4s",
+            "_type": "link",
+            "href": "https://github.com/ggml-org/llama.cpp/blob/master/tools/cli/README.md",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4k",
+            "marks": ["strong"],
+            "text": "Adjust memory use."
+          },
+          {
+            "_type": "span",
+            "_key": "s4l",
+            "marks": [],
+            "text": " If memory is tight, try a shorter context with "
+          },
+          { "_type": "span", "_key": "s4m", "marks": ["code"], "text": "-c N" },
+          {
+            "_type": "span",
+            "_key": "s4n",
+            "marks": [],
+            "text": ", replacing "
+          },
+          { "_type": "span", "_key": "s4o", "marks": ["code"], "text": "N" },
+          {
+            "_type": "span",
+            "_key": "s4p",
+            "marks": [],
+            "text": " with a token count. To limit the number of model layers in graphics memory, use "
+          },
+          {
+            "_type": "span",
+            "_key": "s4q",
+            "marks": ["code"],
+            "text": "-ngl N"
+          },
+          {
+            "_type": "span",
+            "_key": "s4r",
+            "marks": [],
+            "text": " with a layer count. "
+          },
+          { "_type": "span", "_key": "s4t", "marks": ["l4s"], "text": "[6]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b58",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l53",
+            "_type": "link",
+            "href": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/tree/main",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l56",
+            "_type": "link",
+            "href": "https://github.com/ggml-org/llama.cpp/blob/master/tools/cli/README.md",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4v",
+            "marks": ["strong"],
+            "text": "Compare the answers."
+          },
+          { "_type": "span", "_key": "s4w", "marks": [], "text": " Remove " },
+          {
+            "_type": "span",
+            "_key": "s4x",
+            "marks": ["code"],
+            "text": "--offline"
+          },
+          {
+            "_type": "span",
+            "_key": "s4y",
+            "marks": [],
+            "text": " and replace "
+          },
+          {
+            "_type": "span",
+            "_key": "s4z",
+            "marks": ["code"],
+            "text": ":Q4_K_M"
+          },
+          { "_type": "span", "_key": "s50", "marks": [], "text": " with " },
+          {
+            "_type": "span",
+            "_key": "s51",
+            "marks": ["code"],
+            "text": ":Q2_K"
+          },
+          {
+            "_type": "span",
+            "_key": "s52",
+            "marks": [],
+            "text": " to download the smaller version. Try the same paragraph. Did either version drop a name or add one? "
+          },
+          { "_type": "span", "_key": "s54", "marks": ["l53"], "text": "[2]" },
+          { "_type": "span", "_key": "s55", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s57", "marks": ["l56"], "text": "[6]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5a",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s59",
+            "marks": ["strong"],
+            "text": "Pick the smallest GGUF file that leaves room for your conversation and still handles the work you care about."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5c",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5b",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5h",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5e",
+            "_type": "link",
+            "href": "https://github.com/ggml-org/ggml/blob/master/docs/gguf.md",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s5d", "marks": [], "text": "ggml, \"" },
+          { "_type": "span", "_key": "s5f", "marks": ["l5e"], "text": "GGUF" },
+          {
+            "_type": "span",
+            "_key": "s5g",
+            "marks": [],
+            "text": "\" — file contents, naming conventions and chat templates."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5m",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5j",
+            "_type": "link",
+            "href": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/tree/main",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s5i", "marks": [], "text": "Qwen, \"" },
+          {
+            "_type": "span",
+            "_key": "s5k",
+            "marks": ["l5j"],
+            "text": "Qwen2.5-0.5B-Instruct-GGUF"
+          },
+          {
+            "_type": "span",
+            "_key": "s5l",
+            "marks": [],
+            "text": "\" — file names, download sizes and the llama.cpp command on Hugging Face."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5r",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5o",
+            "_type": "link",
+            "href": "https://github.com/ggml-org/llama.cpp/blob/master/tools/quantize/README.md",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5n",
+            "marks": [],
+            "text": "llama.cpp, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s5p",
+            "marks": ["l5o"],
+            "text": "quantize"
+          },
+          {
+            "_type": "span",
+            "_key": "s5q",
+            "marks": [],
+            "text": "\" — conversion, precision, accuracy and measured bits per weight."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5w",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5t",
+            "_type": "link",
+            "href": "https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5s",
+            "marks": [],
+            "text": "ISTA-DASLab, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s5u",
+            "marks": ["l5t"],
+            "text": "NemoChonk-Nano-95B-A7B-Preview · GSQ-RCO GGUFs"
+          },
+          {
+            "_type": "span",
+            "_key": "s5v",
+            "marks": [],
+            "text": "\" — mixed precision, memory use and task scores."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b61",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5y",
+            "_type": "link",
+            "href": "https://github.com/ggml-org/llama.cpp/blob/master/docs/install.md",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5x",
+            "marks": [],
+            "text": "llama.cpp, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s5z",
+            "marks": ["l5y"],
+            "text": "Install pre-built version of llama.cpp"
+          },
+          {
+            "_type": "span",
+            "_key": "s60",
+            "marks": [],
+            "text": "\" — installation commands by operating system."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b66",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l63",
+            "_type": "link",
+            "href": "https://github.com/ggml-org/llama.cpp/blob/master/tools/cli/README.md",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s62",
+            "marks": [],
+            "text": "llama.cpp, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s64",
+            "marks": ["l63"],
+            "text": "llama.cpp/tools/cli"
+          },
+          {
+            "_type": "span",
+            "_key": "s65",
+            "marks": [],
+            "text": "\" — model selection, local files, memory settings and offline mode."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b6d",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l68",
+            "_type": "link",
+            "href": "https://github.com/ggml-org/llama.cpp#quick-start",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s67",
+            "marks": [],
+            "text": "llama.cpp, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s69",
+            "marks": ["l68"],
+            "text": "Quick start"
+          },
+          { "_type": "span", "_key": "s6a", "marks": [], "text": "\" — the " },
+          {
+            "_type": "span",
+            "_key": "s6b",
+            "marks": ["code"],
+            "text": "llama cli"
+          },
+          {
+            "_type": "span",
+            "_key": "s6c",
+            "marks": [],
+            "text": " command name."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      }
+    ]
+  },
+  {
     "_id": "knowledge-what-is-device-fingerprinting",
     "title": "What is device fingerprinting — how can an app identify your computer, and why would it?",
     "summary": "An app can recognize a computer by combining clues about its hardware, software and settings. A match can help spot fraud or link your visits across sites.",
