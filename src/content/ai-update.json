@@ -1,5 +1,1715 @@
 [
   {
+    "_id": "ai-update-claude-desktop-pc-profiling-module-turned-off",
+    "title": "Anthropic turns off Claude Desktop PC check aimed at resellers",
+    "summary": "Anthropic's Addy Osmani says a hidden Claude Desktop device check was a test on some accounts to catch account farms and resellers, did not read chats, and is off. See what researchers say it checked, who was in scope, and what is still unanswered.",
+    "slug": "claude-desktop-pc-profiling-module-turned-off",
+    "publishedAt": "2026-12-29T03:00:00.000Z",
+    "updatedAt": "2026-12-29T00:02:30+09:00",
+    "thumbnail": {
+      "_type": "image",
+      "alt": "A dark-theme X post by Addy Osmani (@addyosmani), shown in full and timestamped 4:55 AM · Dec 28, 2026 (Korea time; December 27, 19:55 UTC). It says the test on some Claude Desktop accounts was to catch account farms and people who resell access to Claude, that it didn't read chats, and that the test has been turned off. Below it, a reader-added context note says the check could collect hardware identifiers, security settings, network details and activity counts without clear notice.",
+      "caption": "Source: Anthropic's Addy Osmani, reply on X (screenshot)",
+      "asset": {
+        "_id": "2487628ae35ae4fd2532173683b621e31c9332a6-1672x941",
+        "url": "/media/2487628ae35ae4fd2532173683b621e31c9332a6-1672x941",
+        "metadata": {
+          "dimensions": {
+            "width": 1672,
+            "height": 941,
+            "aspectRatio": 1.7768331562167907
+          }
+        }
+      }
+    },
+    "bodyText": "Anthropic has turned off a hidden device check in Claude Desktop, according to Addy Osmani, who works on Claude Code at Anthropic. In a reply on X on December 27, 2026 (UTC), Osmani called it \"a test on some Claude Desktop accounts\" meant to catch account farms and people who resell access to Claude [1]. He wrote: \"It didn't read your chats and we've turned off the test\" [1].\n\nThe check came to light after a researcher posted a technical teardown of it [2]. As of December 29, 2026, DECHIVE did not find an Anthropic blog post, help page or changelog entry about it. Osmani's posts on X are the only Anthropic statement DECHIVE found.\n\nDates and scope\n\nResearcher's post: December 27, 2026, 03:33 UTC, by @WildVariable01 on X, linking to a teardown on GitHub [2] [3].\n\nAnnounced: December 27, 2026, 19:55 UTC, in Addy Osmani's reply on X [1]. This was a post by an Anthropic employee, not a formal company release.\n\nFollow-up: December 28, 2026, 02:38 UTC, a second Osmani post [4].\n\nRecorded by DECHIVE: December 29, 2026, 12:00 KST\n\nAvailability: Osmani said the test ran on \"some Claude Desktop accounts\" [1]. He did not say how many accounts, which plans, or which countries.\n\nNote: DECHIVE could not open the X posts on x.com directly. We read their text through a public X mirror and checked the wording against Techmeme's copy [5].\n\nWhat did Anthropic say?\n\nOsmani's reply makes four points [1]:\n\nHe added that Anthropic may share more if this kind of check becomes part of its abuse prevention [1].\n\nIn a second post, Osmani said he was not involved in the changes. He said he pushed to have them turned off as soon as he learned about them that day, and asked for a higher bar in the future [4].\n\nOsmani did not list what the check collected. Search Engine Journal also notes that Anthropic has not published a detailed technical explanation [6].\n\nWhat did researchers say it checked?\n\nThe list below comes from an outside researcher, not from Anthropic. The teardown is published by LiteLoaderCC, an unofficial project, and is written in Chinese [3].\n\nThe teardown calls the module \"umber-finch.\" It says the app asks Anthropic's server for a device-check token after sign-in. The reply holds a list of checks and a key that unlocks an encrypted file, umber-finch.bin, shipped with the app [3].\n\nSome limits the teardown states itself [3]:\n\nThe 136-field report came from an offline run with placeholder inputs. It does not show what real Claude Desktop sent from real users.\n\nThe author did capture one live session where the final report was sent and the server accepted it, on December 25, 2026 (China time).\n\nAcross the 153 queries, the author saw no call that read chat content or which keys were pressed. The author says some commands were not fully decoded, so not every branch can be ruled out.\n\nCybersecurity News makes the same point: the 153 and 136 figures describe one test, not how many people were affected or how much data Anthropic received [7].\n\nWho was affected?\n\nOsmani said \"some Claude Desktop accounts.\" He gave no number [1].\n\nThe teardown says the check runs only when you sign in with a Claude account (it calls this \"1p\" login mode). The \"3p\" mode does not trigger it [3].\n\nWindows is the platform the teardown actually ran. It looked at Windows app versions 19.39161.4 and 20.3155.1 [3].\n\nFor macOS, the teardown points only to older findings, and says the macOS and Linux code paths were not run [3]. Cybersecurity News says the researcher also reported the file in the Mac app, but that this does not prove Macs ran the same checks [7].\n\nWhat should users do?\n\nAnthropic has not given users any steps to take. Osmani's posts do not mention deleting data, updating the app, or checking a setting [1] [4].\n\nThe teardown found no personal opt-out. It says a remote switch on Anthropic's side and account conditions control the check [3]. Cybersecurity News notes that turning off the test does not necessarily mean the file was removed from installed copies [7]. The Next Web, citing the tech site Sulat, reports that the file is missing from patch 19.39161.8 but was still in version 20.3155.1 when Sulat checked [8]. Anthropic has not said this itself.\n\nNadim Kobeissi, a director of the security firm Symbolic Software, told users to uninstall Claude, The Next Web reports. That is his own view, not Anthropic's advice [8].\n\nWhat the official sources don't say\n\nWhat data the live test actually collected and sent.\n\nHow many accounts were in the test, and how they were chosen.\n\nWhich plans, countries or platforms were included.\n\nWhat happened to data already collected, and how long Anthropic keeps it.\n\nThe exact date and time the test was turned off. Osmani said it was off as of his December 27, 2026 (UTC) post.\n\nWhether the encrypted file will be removed from every version of the app. The Next Web reports it is gone from one patch but was still in another version [8].\n\nWhether the test led to any account bans. The Next Web also lists this as an open question [8].\n\nWhether Anthropic will use a device check like this again. Osmani said only that Anthropic may share more if it does [1]. Before\n\nSome Claude Desktop accounts were part of a device-check test, according to Osmani [1]. DECHIVE found no Anthropic notice about the test before the researcher's post. The teardown found no setting to opt out [3].\n\nNow\n\nOsmani says the test is off and that it did not read chats [1]. Anthropic has not published a formal statement or a list of what the test collected.\n\nWhat it means — DECHIVE's read\n\nThe stated goal is narrow: account farms and resale of Claude access. But the teardown describes a wide check of the PC itself. Device IDs, security settings and network details can say a lot about a machine even without chat text. This is our reading, not a confirmed finding about what was sent.\n\nThe only Anthropic voice so far is one employee on X. He also said he was not involved in the changes. A formal note from Anthropic would be the clearer answer on what was sent and kept.\n\n\"Turned off\" may not mean \"removed.\" The Next Web reports the file is gone from one patch but not from every version. Until Anthropic says more, the file may still sit in some installed apps, inactive. Use case A — An IT team that allows Claude Desktop on work PCs\n\nWho it's for: admins who approve apps for company computers.\n\nHow to start: compare the teardown's list of checks with your own device policy [3]. Cybersecurity News suggests three questions for Anthropic: what the app reads, what it sends, and how long it keeps it [7].\n\nWatch out: the teardown is an outside analysis of Windows builds. It may not match your app version or platform.\n\nUse case B — A user who wants to know if their account was in the test\n\nWho it's for: people who use Claude Desktop with a Claude account.\n\nHow to start: ask Anthropic directly. Neither Osmani's posts nor any Anthropic page DECHIVE found explains how to tell if your account was included.\n\nWatch out: you cannot tell from the app itself. The teardown found no user setting for the check [3].\n\nUse case C — Following the story as it develops\n\nWho it's for: anyone deciding whether to keep using Claude Desktop.\n\nHow to start: watch for a formal Anthropic note, a privacy policy change, or a Claude Desktop changelog entry about the device check.\n\nWatch out: posts on X and outside teardowns can change or be corrected. Check the date on what you read.\n\nSources checked\n\nAddy Osmani (Anthropic, Claude Code), \"reply on X\" (December 27, 2026, 19:55 UTC) — test on some Claude Desktop accounts; aim to catch account farms and people who resell access; did not read chats; test turned off; may share more if it becomes part of abuse prevention. Read through a public X mirror; x.com did not open for DECHIVE.\n\n@WildVariable01, \"post on X\" (December 27, 2026, 03:33 UTC) — links to the detailed technical analysis. Read through a public X mirror.\n\nLiteLoaderCC, \"device-check-umber-finch-conclusions.md\" on GitHub (in Chinese) — module name, token and encrypted file, 153 queries and 136 fields, data areas, 5-second activity count, 1p login mode only, no opt-out, Windows versions checked, macOS and Linux not run, live session on December 25, 2026, no chat-reading calls seen with stated limits.\n\nAddy Osmani, \"second post on X\" (December 28, 2026, 02:38 UTC) — not involved in the changes; pushed to turn them off once he learned of them; asked for a higher bar. Read through a public X mirror.\n\nTechmeme, \"After users found a Claude Desktop module profiling PCs…\" — copy of Osmani's quoted words.\n\nSearch Engine Journal, \"Anthropic Confirms Claude Desktop Spying Was A Test\" — Anthropic has not published a detailed technical explanation.\n\nCybersecurity News, \"Anthropic's Claude Desktop Quietly Scanned Users' PCs for Hardware and Security Details\" (December 28, 2026) — figures describe one test; Mac report does not prove Macs ran the checks; turning off the test may not remove the file; three questions for Anthropic.\n\nThe Next Web, \"Anthropic turns off a hidden Claude check that scanned some computers\" (December 28, 2026) — Nadim Kobeissi, a director of Symbolic Software, advised users to uninstall; whether the check led to bans is unknown; citing Sulat, file missing from patch 19.39161.8 but still in version 20.3155.1.",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "b7",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1",
+            "_type": "link",
+            "href": "https://x.com/addyosmani/status/2137276318526148657",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l4",
+            "_type": "link",
+            "href": "https://x.com/addyosmani/status/2137276318526148657",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s0",
+            "marks": [],
+            "text": "Anthropic has turned off a hidden device check in Claude Desktop, according to Addy Osmani, who works on Claude Code at Anthropic. In a reply on X on December 27, 2026 (UTC), Osmani called it \"a test on some Claude Desktop accounts\" meant to catch account farms and people who resell access to Claude "
+          },
+          { "_type": "span", "_key": "s2", "marks": ["l1"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s3",
+            "marks": [],
+            "text": ". He wrote: \"It didn't read your chats and we've turned off the test\" "
+          },
+          { "_type": "span", "_key": "s5", "marks": ["l4"], "text": "[1]" },
+          { "_type": "span", "_key": "s6", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bc",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l9",
+            "_type": "link",
+            "href": "https://x.com/WildVariable01/status/2137029014665544057",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8",
+            "marks": [],
+            "text": "The check came to light after a researcher posted a technical teardown of it "
+          },
+          { "_type": "span", "_key": "sa", "marks": ["l9"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "sb",
+            "marks": [],
+            "text": ". As of December 29, 2026, DECHIVE did not find an Anthropic blog post, help page or changelog entry about it. Osmani's posts on X are the only Anthropic statement DECHIVE found."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "be",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sd",
+            "marks": [],
+            "text": "Dates and scope"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bm",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lg",
+            "_type": "link",
+            "href": "https://x.com/WildVariable01/status/2137029014665544057",
+            "openInNewTab": true
+          },
+          {
+            "_key": "lj",
+            "_type": "link",
+            "href": "https://github.com/LiteLoaderCC/LiteloaderCC/blob/main/docs/device-check-umber-finch-conclusions.md",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sf",
+            "marks": [],
+            "text": "Researcher's post: December 27, 2026, 03:33 UTC, by @WildVariable01 on X, linking to a teardown on GitHub "
+          },
+          { "_type": "span", "_key": "sh", "marks": ["lg"], "text": "[2]" },
+          { "_type": "span", "_key": "si", "marks": [], "text": " " },
+          { "_type": "span", "_key": "sk", "marks": ["lj"], "text": "[3]" },
+          { "_type": "span", "_key": "sl", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "br",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lo",
+            "_type": "link",
+            "href": "https://x.com/addyosmani/status/2137276318526148657",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sn",
+            "marks": [],
+            "text": "Announced: December 27, 2026, 19:55 UTC, in Addy Osmani's reply on X "
+          },
+          { "_type": "span", "_key": "sp", "marks": ["lo"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "sq",
+            "marks": [],
+            "text": ". This was a post by an Anthropic employee, not a formal company release."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bw",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lt",
+            "_type": "link",
+            "href": "https://x.com/addyosmani/status/2137377593381032216",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "ss",
+            "marks": [],
+            "text": "Follow-up: December 28, 2026, 02:38 UTC, a second Osmani post "
+          },
+          { "_type": "span", "_key": "su", "marks": ["lt"], "text": "[4]" },
+          { "_type": "span", "_key": "sv", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "by",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sx",
+            "marks": [],
+            "text": "Recorded by DECHIVE: December 29, 2026, 12:00 KST"
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b13",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l10",
+            "_type": "link",
+            "href": "https://x.com/addyosmani/status/2137276318526148657",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sz",
+            "marks": [],
+            "text": "Availability: Osmani said the test ran on \"some Claude Desktop accounts\" "
+          },
+          { "_type": "span", "_key": "s11", "marks": ["l10"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s12",
+            "marks": [],
+            "text": ". He did not say how many accounts, which plans, or which countries."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b18",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l15",
+            "_type": "link",
+            "href": "https://www.techmeme.com/261228/p6",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s14",
+            "marks": [],
+            "text": "Note: DECHIVE could not open the X posts on x.com directly. We read their text through a public X mirror and checked the wording against Techmeme's copy "
+          },
+          { "_type": "span", "_key": "s16", "marks": ["l15"], "text": "[5]" },
+          { "_type": "span", "_key": "s17", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1a",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s19",
+            "marks": [],
+            "text": "What did Anthropic say?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1f",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1c",
+            "_type": "link",
+            "href": "https://x.com/addyosmani/status/2137276318526148657",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1b",
+            "marks": [],
+            "text": "Osmani's reply makes four points "
+          },
+          { "_type": "span", "_key": "s1d", "marks": ["l1c"], "text": "[1]" },
+          { "_type": "span", "_key": "s1e", "marks": [], "text": ":" }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t1l",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r1g",
+            "cells": ["Point", "What Osmani said"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1h",
+            "cells": ["What it was", "A test on some Claude Desktop accounts"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1i",
+            "cells": [
+              "Why",
+              "To catch account farms and people who resell access to Claude, which he said is against Anthropic's policy"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1j",
+            "cells": ["Chats", "The test did not read your chats"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1k",
+            "cells": ["Status", "The test has been turned off"]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1q",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1n",
+            "_type": "link",
+            "href": "https://x.com/addyosmani/status/2137276318526148657",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1m",
+            "marks": [],
+            "text": "He added that Anthropic may share more if this kind of check becomes part of its abuse prevention "
+          },
+          { "_type": "span", "_key": "s1o", "marks": ["l1n"], "text": "[1]" },
+          { "_type": "span", "_key": "s1p", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1v",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1s",
+            "_type": "link",
+            "href": "https://x.com/addyosmani/status/2137377593381032216",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1r",
+            "marks": [],
+            "text": "In a second post, Osmani said he was not involved in the changes. He said he pushed to have them turned off as soon as he learned about them that day, and asked for a higher bar in the future "
+          },
+          { "_type": "span", "_key": "s1t", "marks": ["l1s"], "text": "[4]" },
+          { "_type": "span", "_key": "s1u", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b20",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1x",
+            "_type": "link",
+            "href": "https://www.searchenginejournal.com/anthropic-confirms-claude-desktop-spying-was-a-test/603119/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1w",
+            "marks": [],
+            "text": "Osmani did not list what the check collected. Search Engine Journal also notes that Anthropic has not published a detailed technical explanation "
+          },
+          { "_type": "span", "_key": "s1y", "marks": ["l1x"], "text": "[6]" },
+          { "_type": "span", "_key": "s1z", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b22",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s21",
+            "marks": [],
+            "text": "What did researchers say it checked?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b27",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l24",
+            "_type": "link",
+            "href": "https://github.com/LiteLoaderCC/LiteloaderCC/blob/main/docs/device-check-umber-finch-conclusions.md",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s23",
+            "marks": [],
+            "text": "The list below comes from an outside researcher, not from Anthropic. The teardown is published by LiteLoaderCC, an unofficial project, and is written in Chinese "
+          },
+          { "_type": "span", "_key": "s25", "marks": ["l24"], "text": "[3]" },
+          { "_type": "span", "_key": "s26", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2e",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2b",
+            "_type": "link",
+            "href": "https://github.com/LiteLoaderCC/LiteloaderCC/blob/main/docs/device-check-umber-finch-conclusions.md",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s28",
+            "marks": [],
+            "text": "The teardown calls the module \"umber-finch.\" It says the app asks Anthropic's server for a device-check token after sign-in. The reply holds a list of checks and a key that unlocks an encrypted file, "
+          },
+          {
+            "_type": "span",
+            "_key": "s29",
+            "marks": ["code"],
+            "text": "umber-finch.bin"
+          },
+          {
+            "_type": "span",
+            "_key": "s2a",
+            "marks": [],
+            "text": ", shipped with the app "
+          },
+          { "_type": "span", "_key": "s2c", "marks": ["l2b"], "text": "[3]" },
+          { "_type": "span", "_key": "s2d", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "relatedImage",
+        "_key": "i2f",
+        "alt": "Three-column chart. Left column, What Anthropic said, per Addy Osmani on X: a test on some Claude Desktop accounts; goal was to catch account farms and resellers; did not read chats; the test is now off. Middle column, What a researcher reported, per the LiteLoaderCC teardown: 153 system queries and a 136-field report in one offline Windows run; device IDs, security status and network settings; keyboard and mouse activity counted over 5 seconds. Right column, Not stated by Anthropic: how many accounts; what data was collected or kept; how long data is kept; the exact time it was turned off.",
+        "caption": "Anthropic confirmed the test and said it is off, but the details of what was checked come from an outside researcher. Information: Addy Osmani on X, LiteLoaderCC · DECHIVE",
+        "asset": {
+          "_id": "4d2cce6490aab2d33ad5d4390b0516684f27a785-1672x941",
+          "url": "/media/4d2cce6490aab2d33ad5d4390b0516684f27a785-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
+        "_type": "table",
+        "_key": "t2o",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r2g",
+            "cells": [
+              "Area",
+              "What the teardown reports [[3]](https://github.com/LiteLoaderCC/LiteloaderCC/blob/main/docs/device-check-umber-finch-conclusions.md)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2h",
+            "cells": [
+              "Size of the check",
+              "153 native queries, producing a report with 136 fields"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2i",
+            "cells": [
+              "Machine identity",
+              "Machine identifiers such as MachineGuid; GPU, disk and firmware data"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2j",
+            "cells": [
+              "Basic PC details",
+              "OS version, CPU, memory, displays, BIOS, language, time zone, battery"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2k",
+            "cells": [
+              "Security settings",
+              "Microsoft Defender, Secure Boot, TPM and BitLocker status"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2l",
+            "cells": [
+              "Network",
+              "Network, proxy, RDP and sshd status; hosts-file entries for certain domains"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2m",
+            "cells": [
+              "Tampering signs",
+              "Debuggers, virtual machines, and hooking tools such as Frida"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2n",
+            "cells": [
+              "Activity",
+              "Keyboard and mouse activity counted over 5 seconds; idle and lock-screen state"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2t",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2q",
+            "_type": "link",
+            "href": "https://github.com/LiteLoaderCC/LiteloaderCC/blob/main/docs/device-check-umber-finch-conclusions.md",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2p",
+            "marks": [],
+            "text": "Some limits the teardown states itself "
+          },
+          { "_type": "span", "_key": "s2r", "marks": ["l2q"], "text": "[3]" },
+          { "_type": "span", "_key": "s2s", "marks": [], "text": ":" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2v",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2u",
+            "marks": [],
+            "text": "The 136-field report came from an offline run with placeholder inputs. It does not show what real Claude Desktop sent from real users."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2x",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2w",
+            "marks": [],
+            "text": "The author did capture one live session where the final report was sent and the server accepted it, on December 25, 2026 (China time)."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2z",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2y",
+            "marks": [],
+            "text": "Across the 153 queries, the author saw no call that read chat content or which keys were pressed. The author says some commands were not fully decoded, so not every branch can be ruled out."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b34",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l31",
+            "_type": "link",
+            "href": "https://cybersecuritynews.com/claude-desktop-device-check/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s30",
+            "marks": [],
+            "text": "Cybersecurity News makes the same point: the 153 and 136 figures describe one test, not how many people were affected or how much data Anthropic received "
+          },
+          { "_type": "span", "_key": "s32", "marks": ["l31"], "text": "[7]" },
+          { "_type": "span", "_key": "s33", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b36",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s35",
+            "marks": [],
+            "text": "Who was affected?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3b",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l38",
+            "_type": "link",
+            "href": "https://x.com/addyosmani/status/2137276318526148657",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s37",
+            "marks": [],
+            "text": "Osmani said \"some Claude Desktop accounts.\" He gave no number "
+          },
+          { "_type": "span", "_key": "s39", "marks": ["l38"], "text": "[1]" },
+          { "_type": "span", "_key": "s3a", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3g",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3d",
+            "_type": "link",
+            "href": "https://github.com/LiteLoaderCC/LiteloaderCC/blob/main/docs/device-check-umber-finch-conclusions.md",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3c",
+            "marks": [],
+            "text": "The teardown says the check runs only when you sign in with a Claude account (it calls this \"1p\" login mode). The \"3p\" mode does not trigger it "
+          },
+          { "_type": "span", "_key": "s3e", "marks": ["l3d"], "text": "[3]" },
+          { "_type": "span", "_key": "s3f", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3l",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3i",
+            "_type": "link",
+            "href": "https://github.com/LiteLoaderCC/LiteloaderCC/blob/main/docs/device-check-umber-finch-conclusions.md",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3h",
+            "marks": [],
+            "text": "Windows is the platform the teardown actually ran. It looked at Windows app versions 19.39161.4 and 20.3155.1 "
+          },
+          { "_type": "span", "_key": "s3j", "marks": ["l3i"], "text": "[3]" },
+          { "_type": "span", "_key": "s3k", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3t",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3n",
+            "_type": "link",
+            "href": "https://github.com/LiteLoaderCC/LiteloaderCC/blob/main/docs/device-check-umber-finch-conclusions.md",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l3q",
+            "_type": "link",
+            "href": "https://cybersecuritynews.com/claude-desktop-device-check/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3m",
+            "marks": [],
+            "text": "For macOS, the teardown points only to older findings, and says the macOS and Linux code paths were not run "
+          },
+          { "_type": "span", "_key": "s3o", "marks": ["l3n"], "text": "[3]" },
+          {
+            "_type": "span",
+            "_key": "s3p",
+            "marks": [],
+            "text": ". Cybersecurity News says the researcher also reported the file in the Mac app, but that this does not prove Macs ran the same checks "
+          },
+          { "_type": "span", "_key": "s3r", "marks": ["l3q"], "text": "[7]" },
+          { "_type": "span", "_key": "s3s", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3v",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3u",
+            "marks": [],
+            "text": "What should users do?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b43",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3x",
+            "_type": "link",
+            "href": "https://x.com/addyosmani/status/2137276318526148657",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l40",
+            "_type": "link",
+            "href": "https://x.com/addyosmani/status/2137377593381032216",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3w",
+            "marks": [],
+            "text": "Anthropic has not given users any steps to take. Osmani's posts do not mention deleting data, updating the app, or checking a setting "
+          },
+          { "_type": "span", "_key": "s3y", "marks": ["l3x"], "text": "[1]" },
+          { "_type": "span", "_key": "s3z", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s41", "marks": ["l40"], "text": "[4]" },
+          { "_type": "span", "_key": "s42", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4e",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l45",
+            "_type": "link",
+            "href": "https://github.com/LiteLoaderCC/LiteloaderCC/blob/main/docs/device-check-umber-finch-conclusions.md",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l48",
+            "_type": "link",
+            "href": "https://cybersecuritynews.com/claude-desktop-device-check/",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l4b",
+            "_type": "link",
+            "href": "https://thenextweb.com/news/claude-desktop-hidden-device-check-umber-finch-anthropic",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s44",
+            "marks": [],
+            "text": "The teardown found no personal opt-out. It says a remote switch on Anthropic's side and account conditions control the check "
+          },
+          { "_type": "span", "_key": "s46", "marks": ["l45"], "text": "[3]" },
+          {
+            "_type": "span",
+            "_key": "s47",
+            "marks": [],
+            "text": ". Cybersecurity News notes that turning off the test does not necessarily mean the file was removed from installed copies "
+          },
+          { "_type": "span", "_key": "s49", "marks": ["l48"], "text": "[7]" },
+          {
+            "_type": "span",
+            "_key": "s4a",
+            "marks": [],
+            "text": ". The Next Web, citing the tech site Sulat, reports that the file is missing from patch 19.39161.8 but was still in version 20.3155.1 when Sulat checked "
+          },
+          { "_type": "span", "_key": "s4c", "marks": ["l4b"], "text": "[8]" },
+          {
+            "_type": "span",
+            "_key": "s4d",
+            "marks": [],
+            "text": ". Anthropic has not said this itself."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4j",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4g",
+            "_type": "link",
+            "href": "https://thenextweb.com/news/claude-desktop-hidden-device-check-umber-finch-anthropic",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4f",
+            "marks": [],
+            "text": "Nadim Kobeissi, a director of the security firm Symbolic Software, told users to uninstall Claude, The Next Web reports. That is his own view, not Anthropic's advice "
+          },
+          { "_type": "span", "_key": "s4h", "marks": ["l4g"], "text": "[8]" },
+          { "_type": "span", "_key": "s4i", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4l",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4k",
+            "marks": [],
+            "text": "What the official sources don't say"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4n",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4m",
+            "marks": [],
+            "text": "What data the live test actually collected and sent."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4p",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4o",
+            "marks": [],
+            "text": "How many accounts were in the test, and how they were chosen."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4r",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4q",
+            "marks": [],
+            "text": "Which plans, countries or platforms were included."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4t",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4s",
+            "marks": [],
+            "text": "What happened to data already collected, and how long Anthropic keeps it."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4v",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4u",
+            "marks": [],
+            "text": "The exact date and time the test was turned off. Osmani said it was off as of his December 27, 2026 (UTC) post."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b50",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4x",
+            "_type": "link",
+            "href": "https://thenextweb.com/news/claude-desktop-hidden-device-check-umber-finch-anthropic",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4w",
+            "marks": [],
+            "text": "Whether the encrypted file will be removed from every version of the app. The Next Web reports it is gone from one patch but was still in another version "
+          },
+          { "_type": "span", "_key": "s4y", "marks": ["l4x"], "text": "[8]" },
+          { "_type": "span", "_key": "s4z", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b55",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l52",
+            "_type": "link",
+            "href": "https://thenextweb.com/news/claude-desktop-hidden-device-check-umber-finch-anthropic",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s51",
+            "marks": [],
+            "text": "Whether the test led to any account bans. The Next Web also lists this as an open question "
+          },
+          { "_type": "span", "_key": "s53", "marks": ["l52"], "text": "[8]" },
+          { "_type": "span", "_key": "s54", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5a",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l57",
+            "_type": "link",
+            "href": "https://x.com/addyosmani/status/2137276318526148657",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s56",
+            "marks": [],
+            "text": "Whether Anthropic will use a device check like this again. Osmani said only that Anthropic may share more if it does "
+          },
+          { "_type": "span", "_key": "s58", "marks": ["l57"], "text": "[1]" },
+          { "_type": "span", "_key": "s59", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      }
+    ],
+    "changes": [
+      {
+        "_type": "block",
+        "_key": "b5c",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s5b", "marks": [], "text": "Before" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5k",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5e",
+            "_type": "link",
+            "href": "https://x.com/addyosmani/status/2137276318526148657",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l5h",
+            "_type": "link",
+            "href": "https://github.com/LiteLoaderCC/LiteloaderCC/blob/main/docs/device-check-umber-finch-conclusions.md",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5d",
+            "marks": [],
+            "text": "Some Claude Desktop accounts were part of a device-check test, according to Osmani "
+          },
+          { "_type": "span", "_key": "s5f", "marks": ["l5e"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s5g",
+            "marks": [],
+            "text": ". DECHIVE found no Anthropic notice about the test before the researcher's post. The teardown found no setting to opt out "
+          },
+          { "_type": "span", "_key": "s5i", "marks": ["l5h"], "text": "[3]" },
+          { "_type": "span", "_key": "s5j", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5m",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s5l", "marks": [], "text": "Now" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5r",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5o",
+            "_type": "link",
+            "href": "https://x.com/addyosmani/status/2137276318526148657",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5n",
+            "marks": [],
+            "text": "Osmani says the test is off and that it did not read chats "
+          },
+          { "_type": "span", "_key": "s5p", "marks": ["l5o"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s5q",
+            "marks": [],
+            "text": ". Anthropic has not published a formal statement or a list of what the test collected."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5t",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5s",
+            "marks": [],
+            "text": "What it means — DECHIVE's read"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5v",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5u",
+            "marks": [],
+            "text": "The stated goal is narrow: account farms and resale of Claude access. But the teardown describes a wide check of the PC itself. Device IDs, security settings and network details can say a lot about a machine even without chat text. This is our reading, not a confirmed finding about what was sent."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5x",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5w",
+            "marks": [],
+            "text": "The only Anthropic voice so far is one employee on X. He also said he was not involved in the changes. A formal note from Anthropic would be the clearer answer on what was sent and kept."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5z",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5y",
+            "marks": [],
+            "text": "\"Turned off\" may not mean \"removed.\" The Next Web reports the file is gone from one patch but not from every version. Until Anthropic says more, the file may still sit in some installed apps, inactive."
+          }
+        ]
+      }
+    ],
+    "possibilities": [
+      {
+        "_type": "block",
+        "_key": "b61",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s60",
+            "marks": [],
+            "text": "Use case A — An IT team that allows Claude Desktop on work PCs"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b63",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s62",
+            "marks": [],
+            "text": "Who it's for: admins who approve apps for company computers."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6b",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l65",
+            "_type": "link",
+            "href": "https://github.com/LiteLoaderCC/LiteloaderCC/blob/main/docs/device-check-umber-finch-conclusions.md",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l68",
+            "_type": "link",
+            "href": "https://cybersecuritynews.com/claude-desktop-device-check/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s64",
+            "marks": [],
+            "text": "How to start: compare the teardown's list of checks with your own device policy "
+          },
+          { "_type": "span", "_key": "s66", "marks": ["l65"], "text": "[3]" },
+          {
+            "_type": "span",
+            "_key": "s67",
+            "marks": [],
+            "text": ". Cybersecurity News suggests three questions for Anthropic: what the app reads, what it sends, and how long it keeps it "
+          },
+          { "_type": "span", "_key": "s69", "marks": ["l68"], "text": "[7]" },
+          { "_type": "span", "_key": "s6a", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6d",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6c",
+            "marks": [],
+            "text": "Watch out: the teardown is an outside analysis of Windows builds. It may not match your app version or platform."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6f",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6e",
+            "marks": [],
+            "text": "Use case B — A user who wants to know if their account was in the test"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6h",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6g",
+            "marks": [],
+            "text": "Who it's for: people who use Claude Desktop with a Claude account."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6j",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6i",
+            "marks": [],
+            "text": "How to start: ask Anthropic directly. Neither Osmani's posts nor any Anthropic page DECHIVE found explains how to tell if your account was included."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6o",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6l",
+            "_type": "link",
+            "href": "https://github.com/LiteLoaderCC/LiteloaderCC/blob/main/docs/device-check-umber-finch-conclusions.md",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6k",
+            "marks": [],
+            "text": "Watch out: you cannot tell from the app itself. The teardown found no user setting for the check "
+          },
+          { "_type": "span", "_key": "s6m", "marks": ["l6l"], "text": "[3]" },
+          { "_type": "span", "_key": "s6n", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6q",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6p",
+            "marks": [],
+            "text": "Use case C — Following the story as it develops"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6s",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6r",
+            "marks": [],
+            "text": "Who it's for: anyone deciding whether to keep using Claude Desktop."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6u",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6t",
+            "marks": [],
+            "text": "How to start: watch for a formal Anthropic note, a privacy policy change, or a Claude Desktop changelog entry about the device check."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6w",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6v",
+            "marks": [],
+            "text": "Watch out: posts on X and outside teardowns can change or be corrected. Check the date on what you read."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6y",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6x",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b73",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l70",
+            "_type": "link",
+            "href": "https://x.com/addyosmani/status/2137276318526148657",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6z",
+            "marks": [],
+            "text": "Addy Osmani (Anthropic, Claude Code), \""
+          },
+          {
+            "_type": "span",
+            "_key": "s71",
+            "marks": ["l70"],
+            "text": "reply on X"
+          },
+          {
+            "_type": "span",
+            "_key": "s72",
+            "marks": [],
+            "text": "\" (December 27, 2026, 19:55 UTC) — test on some Claude Desktop accounts; aim to catch account farms and people who resell access; did not read chats; test turned off; may share more if it becomes part of abuse prevention. Read through a public X mirror; x.com did not open for DECHIVE."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b78",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l75",
+            "_type": "link",
+            "href": "https://x.com/WildVariable01/status/2137029014665544057",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s74",
+            "marks": [],
+            "text": "@WildVariable01, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s76",
+            "marks": ["l75"],
+            "text": "post on X"
+          },
+          {
+            "_type": "span",
+            "_key": "s77",
+            "marks": [],
+            "text": "\" (December 27, 2026, 03:33 UTC) — links to the detailed technical analysis. Read through a public X mirror."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b7d",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l7a",
+            "_type": "link",
+            "href": "https://github.com/LiteLoaderCC/LiteloaderCC/blob/main/docs/device-check-umber-finch-conclusions.md",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s79",
+            "marks": [],
+            "text": "LiteLoaderCC, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s7b",
+            "marks": ["l7a"],
+            "text": "device-check-umber-finch-conclusions.md"
+          },
+          {
+            "_type": "span",
+            "_key": "s7c",
+            "marks": [],
+            "text": "\" on GitHub (in Chinese) — module name, token and encrypted file, 153 queries and 136 fields, data areas, 5-second activity count, 1p login mode only, no opt-out, Windows versions checked, macOS and Linux not run, live session on December 25, 2026, no chat-reading calls seen with stated limits."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b7i",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l7f",
+            "_type": "link",
+            "href": "https://x.com/addyosmani/status/2137377593381032216",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7e",
+            "marks": [],
+            "text": "Addy Osmani, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s7g",
+            "marks": ["l7f"],
+            "text": "second post on X"
+          },
+          {
+            "_type": "span",
+            "_key": "s7h",
+            "marks": [],
+            "text": "\" (December 28, 2026, 02:38 UTC) — not involved in the changes; pushed to turn them off once he learned of them; asked for a higher bar. Read through a public X mirror."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b7n",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l7k",
+            "_type": "link",
+            "href": "https://www.techmeme.com/261228/p6",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7j",
+            "marks": [],
+            "text": "Techmeme, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s7l",
+            "marks": ["l7k"],
+            "text": "After users found a Claude Desktop module profiling PCs…"
+          },
+          {
+            "_type": "span",
+            "_key": "s7m",
+            "marks": [],
+            "text": "\" — copy of Osmani's quoted words."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b7s",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l7p",
+            "_type": "link",
+            "href": "https://www.searchenginejournal.com/anthropic-confirms-claude-desktop-spying-was-a-test/603119/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7o",
+            "marks": [],
+            "text": "Search Engine Journal, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s7q",
+            "marks": ["l7p"],
+            "text": "Anthropic Confirms Claude Desktop Spying Was A Test"
+          },
+          {
+            "_type": "span",
+            "_key": "s7r",
+            "marks": [],
+            "text": "\" — Anthropic has not published a detailed technical explanation."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b7x",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l7u",
+            "_type": "link",
+            "href": "https://cybersecuritynews.com/claude-desktop-device-check/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7t",
+            "marks": [],
+            "text": "Cybersecurity News, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s7v",
+            "marks": ["l7u"],
+            "text": "Anthropic's Claude Desktop Quietly Scanned Users' PCs for Hardware and Security Details"
+          },
+          {
+            "_type": "span",
+            "_key": "s7w",
+            "marks": [],
+            "text": "\" (December 28, 2026) — figures describe one test; Mac report does not prove Macs ran the checks; turning off the test may not remove the file; three questions for Anthropic."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b82",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l7z",
+            "_type": "link",
+            "href": "https://thenextweb.com/news/claude-desktop-hidden-device-check-umber-finch-anthropic",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7y",
+            "marks": [],
+            "text": "The Next Web, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s80",
+            "marks": ["l7z"],
+            "text": "Anthropic turns off a hidden Claude check that scanned some computers"
+          },
+          {
+            "_type": "span",
+            "_key": "s81",
+            "marks": [],
+            "text": "\" (December 28, 2026) — Nadim Kobeissi, a director of Symbolic Software, advised users to uninstall; whether the check led to bans is unknown; citing Sulat, file missing from patch 19.39161.8 but still in version 20.3155.1."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      }
+    ],
+    "officialLink": "https://x.com/addyosmani/status/2137276318526148657",
+    "officialLinkLabel": "Anthropic — Addy Osmani's reply on X"
+  },
+  {
     "_id": "ai-update-chatbots-drop-medical-advice-when-patients-push-back",
     "title": "GPT, Gemini, Claude drop safe medical advice after pushback",
     "summary": "In a Science study, top AI models gave safe first advice in 95.6% of 360 simulated chats but dropped it in 82.6% of those when patients pushed back. See how the test worked, which models were tested, and what it did not measure.",
