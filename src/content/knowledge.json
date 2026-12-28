@@ -1,5 +1,759 @@
 [
   {
+    "_id": "knowledge-what-is-secret-scanning",
+    "title": "What is secret scanning — and what happens if you push an API key to GitHub?",
+    "summary": "GitHub secret scanning looks for credentials such as API keys in your repository’s history. If a live key goes public, deleting the line leaves the key at risk.",
+    "slug": "what-is-secret-scanning",
+    "publishedAt": "2026-12-28T00:07:34+09:00",
+    "updatedAt": "2026-12-28T00:07:34+09:00",
+    "category": "Safety & Security",
+    "categorySlug": "safety-security",
+    "layer": "topics",
+    "tags": ["cybersecurity"],
+    "keywords": [
+      "what is secret scanning",
+      "GitHub push protection",
+      "accidentally pushed API key to GitHub",
+      "GitHub secret scanning alerts",
+      "how to revoke a leaked API key",
+      "rotate an API key"
+    ],
+    "thumbnail": {
+      "_type": "image",
+      "alt": "A magnifying glass rests over a brass key beside an open notebook.",
+      "caption": "The key in plain sight represents a credential left in code. · DECHIVE",
+      "asset": {
+        "_id": "1232d705525ce7003acea3b705e7eb08f6f4348f-1672x941",
+        "url": "/media/1232d705525ce7003acea3b705e7eb08f6f4348f-1672x941",
+        "metadata": {
+          "dimensions": {
+            "width": 1672,
+            "height": 941,
+            "aspectRatio": 1.7768331562167907
+          }
+        }
+      }
+    },
+    "bodyText": "GitHub secret scanning looks through your repository’s history for credentials such as API keys, passwords and tokens. [1] If GitHub blocks your push, you can fix the code before the key reaches the repository. [3] If a live key made it into a public repository, treat it as compromised and revoke it immediately. [4]\n\nOn December 26, 2026, GitHub announced support for several more credentials. With push protection enabled, GitHub blocks Anthropic OAuth access tokens, refresh tokens and client secrets by default. When GitHub finds a Baseten API key in a public repository, GitHub reports the key to Baseten. [2]\n\nHow does secret scanning differ from push protection?\n\nA commit records a change in Git. A push sends commits to a remote repository. The distinction matters when you spot a key in a file, delete the line and commit the fix. The earlier commit can still contain the key. GitHub scans the full Git history across all branches. [1]\n\nA block tells you what happened to that push. If the key was already public in an earlier push, blocking another copy won’t undo the exposure. [3] [4]\n\nHow does GitHub recognize an API key?\n\nGitHub looks for patterns associated with specific providers. A provider may issue several kinds of credentials, each with its own pattern. For example, GitHub lists separate detectors for Anthropic OAuth access tokens and refresh tokens. [2]\n\nA team can also define a pattern for its own credentials. The team describes the format in a matching rule called a regular expression. When setting up the rule, the team can choose whether a match should also block a push. [3]\n\nFinding a match and checking whether the key works are separate steps. Validity checks verify whether a detected secret is still active. GitHub also periodically scans repositories again as it adds support for new secret types. An alert can therefore point to an old commit. [1]\n\nDoes GitHub automatically disable a public key?\n\nThe answer depends on who issued it. GitHub automatically revokes its own personal access tokens when they leak in public repositories. For a supported partner credential, GitHub sends a report to the issuer. The issuer may revoke the credential immediately. [4]\n\nTake the Baseten example. When GitHub finds a Baseten API key in a public repository, GitHub reports it to Baseten so the key can be revoked or rotated. GitHub’s announcement doesn’t confirm that Baseten automatically disables every reported key. [2]\n\nA successful push offers no guarantee that your code is free of secrets. Push protection covers specific patterns, and GitHub allows bypasses in some circumstances. [3] If you know a live key was public, act even if you haven’t seen an alert. [4]\n\nHow do you check and replace an exposed API key?\n\nIdentify the key and its owner. Check the commit history and the repository’s visibility. Find out which apps or services depend on the key and what its access scope is. If someone else owns the key, contact them immediately. [4]\n\nRevoke the exposed key with the issuer. Revocation stops the old key from working. If an app still needs access, generate a replacement and update each service that used the old key. [4]\n\nPlan around downtime if needed. If immediate revocation would interrupt a service, GitHub describes an alternative order. Generate a replacement with the same permissions, switch the app to it, then revoke the old key. The exposed key remains a risk until you revoke it. [4]\n\nCheck for unexpected use. Review GitHub’s audit logs and the provider’s audit logs. Look for activity you can’t account for and tell the repository administrators and security team what leaked and what you’ve done. [4]\n\nClean up the code. Remove the exposed value. Provide the replacement to your app through a vault. Once the old key is revoked, rewriting Git history is often unnecessary. [4] [1]\n\nDeleting a line changes the code, but revoking the exposed key stops anyone from using that key again. [4]\n\nSources checked\n\nGitHub Docs, \"Secret scanning\" — What GitHub looks for and how far back it scans.\n\nGitHub Changelog, \"Secret scanning adds Anthropic and Baseten detectors\" — Which credentials trigger blocks and partner reports.\n\nGitHub Docs, \"Push protection\" — When GitHub blocks a push and how bypasses work.\n\nGitHub Docs, \"Remediating a leaked secret in your repository\" — How to assess exposure, replace a key and review activity. What happens? When? What should you do? --- --- --- Push protection blocks a push GitHub spots a potential secret covered by push protection on the way in. Review the message, remove the secret from the commits and try again. [[3]](https://docs.github.com/en/code-security/concepts/secret-security/push-protection) Secret scanning raises a user alert GitHub detects a supported credential in your repository. Find where the key appeared and check which services use it. [[4]](https://docs.github.com/en/code-security/tutorials/remediate-leaked-secrets/remediating-a-leaked-secret) GitHub sends a partner alert GitHub finds a matching partner secret in a public repository. Check with the issuer to see whether the key is still active. [[4]](https://docs.github.com/en/code-security/tutorials/remediate-leaked-secrets/remediating-a-leaked-secret)",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "ba",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2",
+            "_type": "link",
+            "href": "https://docs.github.com/en/code-security/concepts/secret-security/secret-scanning",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l5",
+            "_type": "link",
+            "href": "https://docs.github.com/en/code-security/concepts/secret-security/push-protection",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l8",
+            "_type": "link",
+            "href": "https://docs.github.com/en/code-security/tutorials/remediate-leaked-secrets/remediating-a-leaked-secret",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s0",
+            "marks": ["strong"],
+            "text": "GitHub secret scanning looks through your repository’s history for credentials such as API keys, passwords and tokens."
+          },
+          { "_type": "span", "_key": "s1", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s3", "marks": ["l2"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s4",
+            "marks": [],
+            "text": " If GitHub blocks your push, you can fix the code before the key reaches the repository. "
+          },
+          { "_type": "span", "_key": "s6", "marks": ["l5"], "text": "[3]" },
+          {
+            "_type": "span",
+            "_key": "s7",
+            "marks": [],
+            "text": " If a live key made it into a public repository, treat it as compromised and revoke it immediately. "
+          },
+          { "_type": "span", "_key": "s9", "marks": ["l8"], "text": "[4]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "be",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lc",
+            "_type": "link",
+            "href": "https://blog.github.com/changelog/2026-12-26-secret-scanning-adds-anthropic-and-baseten-detectors/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sb",
+            "marks": [],
+            "text": "On December 26, 2026, GitHub announced support for several more credentials. With push protection enabled, GitHub blocks Anthropic OAuth access tokens, refresh tokens and client secrets by default. When GitHub finds a Baseten API key in a public repository, GitHub reports the key to Baseten. "
+          },
+          { "_type": "span", "_key": "sd", "marks": ["lc"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bg",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sf",
+            "marks": [],
+            "text": "How does secret scanning differ from push protection?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bk",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "li",
+            "_type": "link",
+            "href": "https://docs.github.com/en/code-security/concepts/secret-security/secret-scanning",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sh",
+            "marks": [],
+            "text": "A commit records a change in Git. A push sends commits to a remote repository. The distinction matters when you spot a key in a file, delete the line and commit the fix. The earlier commit can still contain the key. GitHub scans the full Git history across all branches. "
+          },
+          { "_type": "span", "_key": "sj", "marks": ["li"], "text": "[1]" }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "tq",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "rl",
+            "cells": ["What happens?", "When?", "What should you do?"]
+          },
+          { "_type": "tableRow", "_key": "rm", "cells": ["---", "---", "---"] },
+          {
+            "_type": "tableRow",
+            "_key": "rn",
+            "cells": [
+              "Push protection blocks a push",
+              "GitHub spots a potential secret covered by push protection on the way in.",
+              "Review the message, remove the secret from the commits and try again. [[3]](https://docs.github.com/en/code-security/concepts/secret-security/push-protection)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "ro",
+            "cells": [
+              "Secret scanning raises a user alert",
+              "GitHub detects a supported credential in your repository.",
+              "Find where the key appeared and check which services use it. [[4]](https://docs.github.com/en/code-security/tutorials/remediate-leaked-secrets/remediating-a-leaked-secret)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rp",
+            "cells": [
+              "GitHub sends a partner alert",
+              "GitHub finds a matching partner secret in a public repository.",
+              "Check with the issuer to see whether the key is still active. [[4]](https://docs.github.com/en/code-security/tutorials/remediate-leaked-secrets/remediating-a-leaked-secret)"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bx",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "ls",
+            "_type": "link",
+            "href": "https://docs.github.com/en/code-security/concepts/secret-security/push-protection",
+            "openInNewTab": true
+          },
+          {
+            "_key": "lv",
+            "_type": "link",
+            "href": "https://docs.github.com/en/code-security/tutorials/remediate-leaked-secrets/remediating-a-leaked-secret",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sr",
+            "marks": [],
+            "text": "A block tells you what happened to that push. If the key was already public in an earlier push, blocking another copy won’t undo the exposure. "
+          },
+          { "_type": "span", "_key": "st", "marks": ["ls"], "text": "[3]" },
+          { "_type": "span", "_key": "su", "marks": [], "text": " " },
+          { "_type": "span", "_key": "sw", "marks": ["lv"], "text": "[4]" }
+        ]
+      },
+      {
+        "_type": "bodyImage",
+        "_key": "iy",
+        "alt": "Deleting a leaked key in Git changes the code, but the key may still work. Revoking it at the provider stops the old key from working.",
+        "caption": "Revoking a leaked key cuts off access through that key. · DECHIVE",
+        "asset": {
+          "_id": "fa60bee365cff7f56f89755296fceabd87730ca9-1672x941",
+          "url": "/media/fa60bee365cff7f56f89755296fceabd87730ca9-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
+        "_type": "block",
+        "_key": "b10",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sz",
+            "marks": [],
+            "text": "How does GitHub recognize an API key?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b14",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l12",
+            "_type": "link",
+            "href": "https://blog.github.com/changelog/2026-12-26-secret-scanning-adds-anthropic-and-baseten-detectors/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s11",
+            "marks": [],
+            "text": "GitHub looks for patterns associated with specific providers. A provider may issue several kinds of credentials, each with its own pattern. For example, GitHub lists separate detectors for Anthropic OAuth access tokens and refresh tokens. "
+          },
+          { "_type": "span", "_key": "s13", "marks": ["l12"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b18",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l16",
+            "_type": "link",
+            "href": "https://docs.github.com/en/code-security/concepts/secret-security/push-protection",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s15",
+            "marks": [],
+            "text": "A team can also define a pattern for its own credentials. The team describes the format in a matching rule called a regular expression. When setting up the rule, the team can choose whether a match should also block a push. "
+          },
+          { "_type": "span", "_key": "s17", "marks": ["l16"], "text": "[3]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1c",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1a",
+            "_type": "link",
+            "href": "https://docs.github.com/en/code-security/concepts/secret-security/secret-scanning",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s19",
+            "marks": [],
+            "text": "Finding a match and checking whether the key works are separate steps. Validity checks verify whether a detected secret is still active. GitHub also periodically scans repositories again as it adds support for new secret types. An alert can therefore point to an old commit. "
+          },
+          { "_type": "span", "_key": "s1b", "marks": ["l1a"], "text": "[1]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1e",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1d",
+            "marks": [],
+            "text": "Does GitHub automatically disable a public key?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1i",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1g",
+            "_type": "link",
+            "href": "https://docs.github.com/en/code-security/tutorials/remediate-leaked-secrets/remediating-a-leaked-secret",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1f",
+            "marks": [],
+            "text": "The answer depends on who issued it. GitHub automatically revokes its own personal access tokens when they leak in public repositories. For a supported partner credential, GitHub sends a report to the issuer. The issuer may revoke the credential immediately. "
+          },
+          { "_type": "span", "_key": "s1h", "marks": ["l1g"], "text": "[4]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1m",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1k",
+            "_type": "link",
+            "href": "https://blog.github.com/changelog/2026-12-26-secret-scanning-adds-anthropic-and-baseten-detectors/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1j",
+            "marks": [],
+            "text": "Take the Baseten example. When GitHub finds a Baseten API key in a public repository, GitHub reports it to Baseten so the key can be revoked or rotated. GitHub’s announcement doesn’t confirm that Baseten automatically disables every reported key. "
+          },
+          { "_type": "span", "_key": "s1l", "marks": ["l1k"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1t",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1o",
+            "_type": "link",
+            "href": "https://docs.github.com/en/code-security/concepts/secret-security/push-protection",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l1r",
+            "_type": "link",
+            "href": "https://docs.github.com/en/code-security/tutorials/remediate-leaked-secrets/remediating-a-leaked-secret",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1n",
+            "marks": [],
+            "text": "A successful push offers no guarantee that your code is free of secrets. Push protection covers specific patterns, and GitHub allows bypasses in some circumstances. "
+          },
+          { "_type": "span", "_key": "s1p", "marks": ["l1o"], "text": "[3]" },
+          {
+            "_type": "span",
+            "_key": "s1q",
+            "marks": [],
+            "text": " If you know a live key was public, act even if you haven’t seen an alert. "
+          },
+          { "_type": "span", "_key": "s1s", "marks": ["l1r"], "text": "[4]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1v",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1u",
+            "marks": [],
+            "text": "How do you check and replace an exposed API key?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b20",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1y",
+            "_type": "link",
+            "href": "https://docs.github.com/en/code-security/tutorials/remediate-leaked-secrets/remediating-a-leaked-secret",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1w",
+            "marks": ["strong"],
+            "text": "Identify the key and its owner."
+          },
+          {
+            "_type": "span",
+            "_key": "s1x",
+            "marks": [],
+            "text": " Check the commit history and the repository’s visibility. Find out which apps or services depend on the key and what its access scope is. If someone else owns the key, contact them immediately. "
+          },
+          { "_type": "span", "_key": "s1z", "marks": ["l1y"], "text": "[4]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b25",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l23",
+            "_type": "link",
+            "href": "https://docs.github.com/en/code-security/tutorials/remediate-leaked-secrets/remediating-a-leaked-secret",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s21",
+            "marks": ["strong"],
+            "text": "Revoke the exposed key with the issuer."
+          },
+          {
+            "_type": "span",
+            "_key": "s22",
+            "marks": [],
+            "text": " Revocation stops the old key from working. If an app still needs access, generate a replacement and update each service that used the old key. "
+          },
+          { "_type": "span", "_key": "s24", "marks": ["l23"], "text": "[4]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2a",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l28",
+            "_type": "link",
+            "href": "https://docs.github.com/en/code-security/tutorials/remediate-leaked-secrets/remediating-a-leaked-secret",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s26",
+            "marks": ["strong"],
+            "text": "Plan around downtime if needed."
+          },
+          {
+            "_type": "span",
+            "_key": "s27",
+            "marks": [],
+            "text": " If immediate revocation would interrupt a service, GitHub describes an alternative order. Generate a replacement with the same permissions, switch the app to it, then revoke the old key. The exposed key remains a risk until you revoke it. "
+          },
+          { "_type": "span", "_key": "s29", "marks": ["l28"], "text": "[4]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2f",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2d",
+            "_type": "link",
+            "href": "https://docs.github.com/en/code-security/tutorials/remediate-leaked-secrets/remediating-a-leaked-secret",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2b",
+            "marks": ["strong"],
+            "text": "Check for unexpected use."
+          },
+          {
+            "_type": "span",
+            "_key": "s2c",
+            "marks": [],
+            "text": " Review GitHub’s audit logs and the provider’s audit logs. Look for activity you can’t account for and tell the repository administrators and security team what leaked and what you’ve done. "
+          },
+          { "_type": "span", "_key": "s2e", "marks": ["l2d"], "text": "[4]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2n",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2i",
+            "_type": "link",
+            "href": "https://docs.github.com/en/code-security/tutorials/remediate-leaked-secrets/remediating-a-leaked-secret",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l2l",
+            "_type": "link",
+            "href": "https://docs.github.com/en/code-security/concepts/secret-security/secret-scanning",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2g",
+            "marks": ["strong"],
+            "text": "Clean up the code."
+          },
+          {
+            "_type": "span",
+            "_key": "s2h",
+            "marks": [],
+            "text": " Remove the exposed value. Provide the replacement to your app through a vault. Once the old key is revoked, rewriting Git history is often unnecessary. "
+          },
+          { "_type": "span", "_key": "s2j", "marks": ["l2i"], "text": "[4]" },
+          { "_type": "span", "_key": "s2k", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s2m", "marks": ["l2l"], "text": "[1]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2s",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2q",
+            "_type": "link",
+            "href": "https://docs.github.com/en/code-security/tutorials/remediate-leaked-secrets/remediating-a-leaked-secret",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2o",
+            "marks": ["strong"],
+            "text": "Deleting a line changes the code, but revoking the exposed key stops anyone from using that key again."
+          },
+          { "_type": "span", "_key": "s2p", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s2r", "marks": ["l2q"], "text": "[4]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2u",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2t",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2z",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2w",
+            "_type": "link",
+            "href": "https://docs.github.com/en/code-security/concepts/secret-security/secret-scanning",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2v",
+            "marks": [],
+            "text": "GitHub Docs, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s2x",
+            "marks": ["l2w"],
+            "text": "Secret scanning"
+          },
+          {
+            "_type": "span",
+            "_key": "s2y",
+            "marks": [],
+            "text": "\" — What GitHub looks for and how far back it scans."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b34",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l31",
+            "_type": "link",
+            "href": "https://blog.github.com/changelog/2026-12-26-secret-scanning-adds-anthropic-and-baseten-detectors/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s30",
+            "marks": [],
+            "text": "GitHub Changelog, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s32",
+            "marks": ["l31"],
+            "text": "Secret scanning adds Anthropic and Baseten detectors"
+          },
+          {
+            "_type": "span",
+            "_key": "s33",
+            "marks": [],
+            "text": "\" — Which credentials trigger blocks and partner reports."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b39",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l36",
+            "_type": "link",
+            "href": "https://docs.github.com/en/code-security/concepts/secret-security/push-protection",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s35",
+            "marks": [],
+            "text": "GitHub Docs, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s37",
+            "marks": ["l36"],
+            "text": "Push protection"
+          },
+          {
+            "_type": "span",
+            "_key": "s38",
+            "marks": [],
+            "text": "\" — When GitHub blocks a push and how bypasses work."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3e",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3b",
+            "_type": "link",
+            "href": "https://docs.github.com/en/code-security/tutorials/remediate-leaked-secrets/remediating-a-leaked-secret",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3a",
+            "marks": [],
+            "text": "GitHub Docs, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s3c",
+            "marks": ["l3b"],
+            "text": "Remediating a leaked secret in your repository"
+          },
+          {
+            "_type": "span",
+            "_key": "s3d",
+            "marks": [],
+            "text": "\" — How to assess exposure, replace a key and review activity."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      }
+    ]
+  },
+  {
     "_id": "knowledge-why-does-ai-change-its-answer-when-you-push-back",
     "title": "Why does AI change its answer when you push back? — How to spot AI sycophancy",
     "summary": "AI can learn to favor answers you like, even when you’re wrong. Ask what evidence changed before you trust a correction.",
