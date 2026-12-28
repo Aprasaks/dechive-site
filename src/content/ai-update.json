@@ -4515,6 +4515,1894 @@
     "officialLinkLabel": "Google — Gemini API changelog"
   },
   {
+    "_id": "ai-update-mistral-5-nano-preview-95b-moe-gguf-quantized",
+    "title": "Mistral 5 Nano Preview gets 2.25–3.25-bit GGUFs from ISTA-DASLab",
+    "summary": "ISTA-DASLab posted five 2.25–3.25-bit GGUFs of Mistral 5 Nano Preview, a 95.2B MoE model. See file sizes, lab scores, and who needs a separate license.",
+    "slug": "mistral-5-nano-preview-95b-moe-gguf-quantized",
+    "publishedAt": "2026-12-29T03:00:00.000Z",
+    "updatedAt": "2026-12-29T00:16:01+09:00",
+    "thumbnail": {
+      "_type": "image",
+      "alt": "Hugging Face model page for ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF. A banner reads \"GSQ-RCO Dynamic non-uniform GGUF\" and \"NemoChonk-Nano-95B-A7B, Mistral 5 on your own GPU.\" A side panel lists GGUF sizes from IQ2_XXS 28.1 GB to IQ3_S 40 GB.",
+      "caption": "Source: ISTA-DASLab official Hugging Face model card (screenshot)",
+      "asset": {
+        "_id": "2171942e7f9a68c5ba8080db393ab4fe3a64b0f0-1672x941",
+        "url": "/media/2171942e7f9a68c5ba8080db393ab4fe3a64b0f0-1672x941",
+        "metadata": {
+          "dimensions": {
+            "width": 1672,
+            "height": 941,
+            "aspectRatio": 1.7768331562167907
+          }
+        }
+      }
+    },
+    "bodyText": "ISTA-DASLab, a research lab at IST Austria, has posted five compressed GGUF files of Mistral's NemoChonk-Nano-95B-A7B-Preview on Hugging Face. The model card lists the base model as Mistral 5 Nano Preview. It is a mixture-of-experts (MoE) model with 95.2B total parameters and 6.7B active per token [1]. The five files use 2.25 to 3.25 bits per weight on average, made with two methods called GSQ and RCO [1].\n\nDates and scope\n\nAnnounced: Not stated in official sources. The ISTA-DASLab model card gives no publication date [1]. DECHIVE could not confirm when the GGUF files went public.\n\nOther dates we saw: Hugging Face's public data lists the GGUF repository as created on December 24, 2026, 12:38 UTC [4]. That is when the repository was made, which may not be when it went public. Mistral's own model card dates the base model's initial release to December 17, 2026 [3].\n\nRecorded by DECHIVE: December 29, 2026, 12:00 KST\n\nAvailability: Free download on Hugging Face, to run on your own machine. The files need a llama.cpp version with NemoChonk support [1]. Some companies need a separate license from Mistral (see below) [2].\n\nWhat did ISTA-DASLab release?\n\nISTA-DASLab released quantized copies of Mistral 5 Nano Preview. Quantization stores each weight with fewer bits, so the file gets smaller. GGUF is the file format used by llama.cpp and many local AI apps.\n\nThe GSQ-RCO builds are \"non-uniform.\" Each tensor gets its own quantization type, picked by a search under a total size budget [1]. The output is still a standard GGUF file [1].\n\nHow do GSQ and RCO work?\n\nThe model card describes three steps [1]:\n\nGSQ quantizes every weight tensor at every candidate type. GSQ is a post-training method. It learns the grid points and group scales together.\n\nRCO picks one type for each tensor, so the whole model hits the target bit-width exactly.\n\nThe chosen pieces are put together into one standard GGUF file.\n\nDECHIVE did not open the two arXiv papers. The method summary above comes only from the model card.\n\nHow big are the files?\n\nThe bits-per-weight figure is an average over 94.39B language-model weights. It leaves out the token embedding [1].\n\nSource: ISTA-DASLab model card [1]. GB here means 10⁹ bytes.\n\n\"On GPU\" is the weight size llama.cpp puts in GPU memory with -ngl 99. The context needs more memory on top of that [1]. The token embedding is 1.61 GB in BF16 in every build. llama.cpp keeps it in system memory [1].\n\nThe extra files have their own sizes. The vision projector is 3.38 GB in BF16 or 1.83 GB in Q8_0. The MTP draft file is 3.53 GB [1].\n\nHow much accuracy do the smaller files keep?\n\nISTA-DASLab compares each build with the base model as Mistral released it. The base is 4.79 bits per weight and 56.46 GB on GPU [1]. These are the lab's own numbers.\n\nSource: ISTA-DASLab model card [1]. All runs used reasoning effort \"high.\" TB 2.1 is Terminal-Bench 2.1. LCB v6 is LiveCodeBench v6.\n\nRead the table with care. The model card gives these conditions [1]:\n\nAIME25 is an average of 16 runs. GPQA-Diamond and LiveCodeBench v6 are averages of 3 runs each.\n\nTerminal-Bench 2.1 (89 tasks) and DeepSWE 1.1 (113 tasks) ran only once per model.\n\nOne task is worth 1.1 points on Terminal-Bench 2.1 and 0.9 points on DeepSWE 1.1. The card warns that small gaps in single runs are noise.\n\nThe biggest drops in the table are on the two agent tests. Terminal-Bench 2.1 falls from 86.52 to 77.53 in the IQ2_XS build. DeepSWE 1.1 falls from 70.80 to 57.52 in the IQ2_XXS build [1].\n\nHow do I run it?\n\nThe model card gives these steps for llama.cpp [1]:\n\nThe speed-up from the MTP draft file is not proven on the card. Its acceptance figures come from a short CPU test with the IQ2_XXS build, using \"two prompts for mathematics and code, four for prose.\" The test measured acceptance, not speed. The card says GPU speed-up depends on the hardware and the prompt [1].\n\nWho needs a separate license?\n\nThe GGUF files carry the Mistral 5 Ecosystem Open-Weight License. The model card calls it a modified MIT license [1]. The weights are a derivative of Mistral's checkpoint, so Mistral's terms apply [1].\n\nThe license text in the repository sets two cases where you need a separate commercial license from Mistral [2]:\n\nIf one of the first two cases applies, the license says you need the separate license before you use the model or its derivatives for any purpose [2]. Mistral's base model card words the revenue limit as annual revenue \"above $1B\" [3]. This is a summary, not legal advice.\n\nWhat the official sources don't say\n\nWhen the GGUF files went public. The ISTA-DASLab card has no date.\n\nWhich llama.cpp version or release adds NemoChonk support. The card only says you need one.\n\nHow much GPU memory you need in total. The \"On GPU\" sizes leave out context memory.\n\nReal speed numbers for the MTP draft file on a GPU.\n\nScores for image input or long context in the quantized builds. The card's benchmarks are text tests.\n\nWhich harness ran the two agent tests (Terminal-Bench 2.1 and DeepSWE 1.1).\n\nWhat \"affiliate\" means. The license uses the word but does not define it.\n\nWhether Mistral reviewed or endorsed these GGUF builds. DECHIVE found no statement either way. Before\n\nMistral released Mistral 5 Nano Preview on Hugging Face, with an initial release dated December 17, 2026 on its model card [3]. Mistral's card lists one H100 or one H200 (FP8) as the hardware [3]. ISTA-DASLab counts the base weights at 4.79 bits per weight and 56.46 GB on GPU [1].\n\nNow\n\nISTA-DASLab's builds put 26.51 GB to 38.34 GB of weights on the GPU, at 2.25 to 3.25 bits per weight [1]. The lab reports 95.0% to 99.9% of the base task average across the five builds [1].\n\nWhat it means — DECHIVE's read\n\nThe three larger builds look like the safer pick. On the lab's own table, IQ3_S, IQ3_XXS and IQ2_S keep 98.7% or more of the base task average. The two smallest builds keep about 95%, and their agent-test scores drop the most. Those agent tests ran only once, though, so the exact gap may move.\n\nSmaller files may let more people try a 95.2B model on one GPU. But the card's GPU sizes are for weights only. You still need room for the context, and the token embedding sits in system memory. Check your own setup before you download a 30 GB to 40 GB file.\n\nThe license matters more than the file size for some readers. Hosting the model as an API for others, or working at a company over the revenue limit, needs a separate deal with Mistral. Small teams using it inside a product feature may fall outside that, but read the license text yourself.\n\nAll scores here come from ISTA-DASLab. DECHIVE did not find an outside test of these GGUF builds. Use case A — Running a large open model on your own GPU\n\nWho it's for: developers who use llama.cpp and want to try Mistral 5 Nano Preview locally.\n\nHow to start: pick a build whose \"On GPU\" size fits your GPU with room to spare, then run it with llama-cli -ngl 99 [1].\n\nWatch out: you need a llama.cpp build with NemoChonk support, and context memory comes on top of the listed size [1].\n\nUse case B — Reading images locally\n\nWho it's for: people who want image questions answered without sending files to a cloud service.\n\nHow to start: add a vision projector file with --mmproj in llama-server. The Q8_0 projector is 1.83 GB [1].\n\nWatch out: the card shows no image-task scores for the quantized builds.\n\nUse case C — Studying mixed-precision quantization\n\nWho it's for: researchers and tool builders who make their own quantized models.\n\nHow to start: the repository includes a tensor-allocation file for each build, showing which type each tensor got [4]. The card links the GSQ and RCO papers [1].\n\nWatch out: the model card says the GSQ-RCO tools have their own repository license, separate from the model license [1].\n\nSources checked\n\nISTA-DASLab, \"NemoChonk-Nano-95B-A7B-Preview GSQ-RCO GGUF model card\" on Hugging Face — base model listed as Mistral 5 Nano Preview, 95.2B total and 6.7B active parameters, image input, 1M-token context, expert counts, five GGUF builds at 2.25–3.25 bits per weight with GPU and file sizes, embedding and extra file sizes, GSQ and RCO steps and paper IDs, benchmark table and run counts, noise warning, llama.cpp steps, MTP test conditions, license name and derivative status, separate license for the GSQ-RCO tools, no publication date.\n\nISTA-DASLab repository, \"LICENSE.md\" (Mistral 5 Ecosystem Open-Weight License) — Model-as-a-Service and 1 billion US dollar revenue triggers, what is not Model as a Service, exempt uses, attribution, \"affiliate\" not defined.\n\nMistral, \"Mistral 5 Nano - NemoChonk 95B (Preview) model card\" on Hugging Face — initial release on December 17, 2026, one H100 or H200 (FP8), license wording annual revenue \"above $1B\".\n\nHugging Face, \"model API record for ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF\" — repository created December 24, 2026, 12:38 UTC, file list including tensor-allocation files.",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "b7",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1",
+            "_type": "link",
+            "href": "https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l4",
+            "_type": "link",
+            "href": "https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s0",
+            "marks": [],
+            "text": "ISTA-DASLab, a research lab at IST Austria, has posted five compressed GGUF files of Mistral's NemoChonk-Nano-95B-A7B-Preview on Hugging Face. The model card lists the base model as Mistral 5 Nano Preview. It is a mixture-of-experts (MoE) model with 95.2B total parameters and 6.7B active per token "
+          },
+          { "_type": "span", "_key": "s2", "marks": ["l1"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s3",
+            "marks": [],
+            "text": ". The five files use 2.25 to 3.25 bits per weight on average, made with two methods called GSQ and RCO "
+          },
+          { "_type": "span", "_key": "s5", "marks": ["l4"], "text": "[1]" },
+          { "_type": "span", "_key": "s6", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b9",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8",
+            "marks": [],
+            "text": "Dates and scope"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "be",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lb",
+            "_type": "link",
+            "href": "https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sa",
+            "marks": [],
+            "text": "Announced: Not stated in official sources. The ISTA-DASLab model card gives no publication date "
+          },
+          { "_type": "span", "_key": "sc", "marks": ["lb"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "sd",
+            "marks": [],
+            "text": ". DECHIVE could not confirm when the GGUF files went public."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bm",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lg",
+            "_type": "link",
+            "href": "https://huggingface.co/api/models/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
+            "openInNewTab": true
+          },
+          {
+            "_key": "lj",
+            "_type": "link",
+            "href": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sf",
+            "marks": [],
+            "text": "Other dates we saw: Hugging Face's public data lists the GGUF repository as created on December 24, 2026, 12:38 UTC "
+          },
+          { "_type": "span", "_key": "sh", "marks": ["lg"], "text": "[4]" },
+          {
+            "_type": "span",
+            "_key": "si",
+            "marks": [],
+            "text": ". That is when the repository was made, which may not be when it went public. Mistral's own model card dates the base model's initial release to December 17, 2026 "
+          },
+          { "_type": "span", "_key": "sk", "marks": ["lj"], "text": "[3]" },
+          { "_type": "span", "_key": "sl", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bo",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sn",
+            "marks": [],
+            "text": "Recorded by DECHIVE: December 29, 2026, 12:00 KST"
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bw",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lq",
+            "_type": "link",
+            "href": "https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
+            "openInNewTab": true
+          },
+          {
+            "_key": "lt",
+            "_type": "link",
+            "href": "https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF/blob/main/LICENSE.md",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sp",
+            "marks": [],
+            "text": "Availability: Free download on Hugging Face, to run on your own machine. The files need a llama.cpp version with NemoChonk support "
+          },
+          { "_type": "span", "_key": "sr", "marks": ["lq"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "ss",
+            "marks": [],
+            "text": ". Some companies need a separate license from Mistral (see below) "
+          },
+          { "_type": "span", "_key": "su", "marks": ["lt"], "text": "[2]" },
+          { "_type": "span", "_key": "sv", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "by",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sx",
+            "marks": [],
+            "text": "What did ISTA-DASLab release?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b10",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sz",
+            "marks": [],
+            "text": "ISTA-DASLab released quantized copies of Mistral 5 Nano Preview. Quantization stores each weight with fewer bits, so the file gets smaller. GGUF is the file format used by llama.cpp and many local AI apps."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b18",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l12",
+            "_type": "link",
+            "href": "https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l15",
+            "_type": "link",
+            "href": "https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s11",
+            "marks": [],
+            "text": "The GSQ-RCO builds are \"non-uniform.\" Each tensor gets its own quantization type, picked by a search under a total size budget "
+          },
+          { "_type": "span", "_key": "s13", "marks": ["l12"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s14",
+            "marks": [],
+            "text": ". The output is still a standard GGUF file "
+          },
+          { "_type": "span", "_key": "s16", "marks": ["l15"], "text": "[1]" },
+          { "_type": "span", "_key": "s17", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t1j",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r19",
+            "cells": [
+              "Item",
+              "What the ISTA-DASLab model card says [[1]](https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1a",
+            "cells": [
+              "Base model",
+              "mistralai/NemoChonk-Nano-95B-A7B-Preview (Mistral 5 Nano Preview)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1b",
+            "cells": ["Parameters", "95.2B total, 6.7B active per token"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1c",
+            "cells": ["Input", "Text and images"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1d",
+            "cells": ["Context window", "1M tokens"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1e",
+            "cells": ["Experts", "512 routed, 10 used per token, plus 1 shared"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1f",
+            "cells": ["GGUF builds", "5, from 2.25 to 3.25 bits per weight"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1g",
+            "cells": [
+              "Extra files",
+              "Vision projector (BF16 or Q8_0), MTP draft file for speculative decoding"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1h",
+            "cells": [
+              "Methods",
+              "GSQ (Gumbel-Softmax Quantization) and RCO (Riemannian Constrained Optimization)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1i",
+            "cells": [
+              "Papers listed",
+              "arXiv:2604.18556 (GSQ), arXiv:2605.00649 (RCO)"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1l",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1k",
+            "marks": [],
+            "text": "How do GSQ and RCO work?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1q",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1n",
+            "_type": "link",
+            "href": "https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1m",
+            "marks": [],
+            "text": "The model card describes three steps "
+          },
+          { "_type": "span", "_key": "s1o", "marks": ["l1n"], "text": "[1]" },
+          { "_type": "span", "_key": "s1p", "marks": [], "text": ":" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1s",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1r",
+            "marks": [],
+            "text": "GSQ quantizes every weight tensor at every candidate type. GSQ is a post-training method. It learns the grid points and group scales together."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1u",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1t",
+            "marks": [],
+            "text": "RCO picks one type for each tensor, so the whole model hits the target bit-width exactly."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1w",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1v",
+            "marks": [],
+            "text": "The chosen pieces are put together into one standard GGUF file."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1y",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1x",
+            "marks": [],
+            "text": "DECHIVE did not open the two arXiv papers. The method summary above comes only from the model card."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b20",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1z",
+            "marks": [],
+            "text": "How big are the files?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b25",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l22",
+            "_type": "link",
+            "href": "https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s21",
+            "marks": [],
+            "text": "The bits-per-weight figure is an average over 94.39B language-model weights. It leaves out the token embedding "
+          },
+          { "_type": "span", "_key": "s23", "marks": ["l22"], "text": "[1]" },
+          { "_type": "span", "_key": "s24", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t2c",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r26",
+            "cells": ["Build", "Bits per weight", "On GPU", "Full file"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r27",
+            "cells": ["IQ3_S", "3.25", "38.34 GB", "39.97 GB"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r28",
+            "cells": ["IQ3_XXS", "3.00", "35.38 GB", "37.01 GB"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r29",
+            "cells": ["IQ2_S", "2.75", "32.42 GB", "34.05 GB"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2a",
+            "cells": ["IQ2_XS", "2.50", "29.46 GB", "31.09 GB"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2b",
+            "cells": ["IQ2_XXS", "2.25", "26.51 GB", "28.14 GB"]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2h",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2e",
+            "_type": "link",
+            "href": "https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2d",
+            "marks": [],
+            "text": "Source: ISTA-DASLab model card "
+          },
+          { "_type": "span", "_key": "s2f", "marks": ["l2e"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s2g",
+            "marks": [],
+            "text": ". GB here means 10⁹ bytes."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2r",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2l",
+            "_type": "link",
+            "href": "https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l2o",
+            "_type": "link",
+            "href": "https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2i",
+            "marks": [],
+            "text": "\"On GPU\" is the weight size llama.cpp puts in GPU memory with "
+          },
+          {
+            "_type": "span",
+            "_key": "s2j",
+            "marks": ["code"],
+            "text": "-ngl 99"
+          },
+          {
+            "_type": "span",
+            "_key": "s2k",
+            "marks": [],
+            "text": ". The context needs more memory on top of that "
+          },
+          { "_type": "span", "_key": "s2m", "marks": ["l2l"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s2n",
+            "marks": [],
+            "text": ". The token embedding is 1.61 GB in BF16 in every build. llama.cpp keeps it in system memory "
+          },
+          { "_type": "span", "_key": "s2p", "marks": ["l2o"], "text": "[1]" },
+          { "_type": "span", "_key": "s2q", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2w",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2t",
+            "_type": "link",
+            "href": "https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2s",
+            "marks": [],
+            "text": "The extra files have their own sizes. The vision projector is 3.38 GB in BF16 or 1.83 GB in Q8_0. The MTP draft file is 3.53 GB "
+          },
+          { "_type": "span", "_key": "s2u", "marks": ["l2t"], "text": "[1]" },
+          { "_type": "span", "_key": "s2v", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2y",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2x",
+            "marks": [],
+            "text": "How much accuracy do the smaller files keep?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b33",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l30",
+            "_type": "link",
+            "href": "https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2z",
+            "marks": [],
+            "text": "ISTA-DASLab compares each build with the base model as Mistral released it. The base is 4.79 bits per weight and 56.46 GB on GPU "
+          },
+          { "_type": "span", "_key": "s31", "marks": ["l30"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s32",
+            "marks": [],
+            "text": ". These are the lab's own numbers."
+          }
+        ]
+      },
+      {
+        "_type": "relatedImage",
+        "_key": "i34",
+        "alt": "Chart of six builds of Mistral 5 Nano Preview with bits per weight, weights placed on the GPU in gigabytes, and recovery of the base model's task average. Base as released: 4.79 bits, 56.46 GB, 100.0%. IQ3_S: 3.25 bits, 38.34 GB, 99.9%. IQ3_XXS: 3.00 bits, 35.38 GB, 99.8%. IQ2_S: 2.75 bits, 32.42 GB, 98.7%. IQ2_XS: 2.50 bits, 29.46 GB, 95.0%. IQ2_XXS: 2.25 bits, 26.51 GB, 95.8%. Recovery is the task average over five benchmarks at reasoning effort high, as reported by ISTA-DASLab on its model card.",
+        "caption": "ISTA-DASLab reports that its 3.25-bit to 2.75-bit builds keep 98.7% or more of the base task average, and the two smallest builds keep about 95%. Lab-reported. Information: ISTA-DASLab model card · DECHIVE",
+        "asset": {
+          "_id": "d9d27920171dc2fceaa31ecd9743d66d6545bf09-1672x941",
+          "url": "/media/d9d27920171dc2fceaa31ecd9743d66d6545bf09-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
+        "_type": "table",
+        "_key": "t3c",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r35",
+            "cells": [
+              "Build",
+              "AIME25",
+              "GPQA-D",
+              "LCB v6",
+              "TB 2.1",
+              "DeepSWE 1.1",
+              "Task avg",
+              "Recovery"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r36",
+            "cells": [
+              "Base (4.79 bits)",
+              "93.96",
+              "89.56",
+              "88.57",
+              "86.52",
+              "70.80",
+              "85.88",
+              "100.0%"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r37",
+            "cells": [
+              "IQ3_S (3.25)",
+              "92.71",
+              "89.39",
+              "89.14",
+              "87.64",
+              "69.91",
+              "85.76",
+              "99.9%"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r38",
+            "cells": [
+              "IQ3_XXS (3.00)",
+              "92.08",
+              "90.91",
+              "89.90",
+              "86.52",
+              "69.03",
+              "85.69",
+              "99.8%"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r39",
+            "cells": [
+              "IQ2_S (2.75)",
+              "90.21",
+              "90.07",
+              "87.81",
+              "87.64",
+              "68.14",
+              "84.77",
+              "98.7%"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3a",
+            "cells": [
+              "IQ2_XS (2.50)",
+              "91.67",
+              "90.74",
+              "88.00",
+              "77.53",
+              "60.18",
+              "81.62",
+              "95.0%"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3b",
+            "cells": [
+              "IQ2_XXS (2.25)",
+              "93.33",
+              "88.89",
+              "89.71",
+              "82.02",
+              "57.52",
+              "82.29",
+              "95.8%"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3h",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3e",
+            "_type": "link",
+            "href": "https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3d",
+            "marks": [],
+            "text": "Source: ISTA-DASLab model card "
+          },
+          { "_type": "span", "_key": "s3f", "marks": ["l3e"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s3g",
+            "marks": [],
+            "text": ". All runs used reasoning effort \"high.\" TB 2.1 is Terminal-Bench 2.1. LCB v6 is LiveCodeBench v6."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3m",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3j",
+            "_type": "link",
+            "href": "https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3i",
+            "marks": [],
+            "text": "Read the table with care. The model card gives these conditions "
+          },
+          { "_type": "span", "_key": "s3k", "marks": ["l3j"], "text": "[1]" },
+          { "_type": "span", "_key": "s3l", "marks": [], "text": ":" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3o",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3n",
+            "marks": [],
+            "text": "AIME25 is an average of 16 runs. GPQA-Diamond and LiveCodeBench v6 are averages of 3 runs each."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3q",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3p",
+            "marks": [],
+            "text": "Terminal-Bench 2.1 (89 tasks) and DeepSWE 1.1 (113 tasks) ran only once per model."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3s",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3r",
+            "marks": [],
+            "text": "One task is worth 1.1 points on Terminal-Bench 2.1 and 0.9 points on DeepSWE 1.1. The card warns that small gaps in single runs are noise."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3x",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3u",
+            "_type": "link",
+            "href": "https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3t",
+            "marks": [],
+            "text": "The biggest drops in the table are on the two agent tests. Terminal-Bench 2.1 falls from 86.52 to 77.53 in the IQ2_XS build. DeepSWE 1.1 falls from 70.80 to 57.52 in the IQ2_XXS build "
+          },
+          { "_type": "span", "_key": "s3v", "marks": ["l3u"], "text": "[1]" },
+          { "_type": "span", "_key": "s3w", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3z",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3y",
+            "marks": [],
+            "text": "How do I run it?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b44",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l41",
+            "_type": "link",
+            "href": "https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s40",
+            "marks": [],
+            "text": "The model card gives these steps for llama.cpp "
+          },
+          { "_type": "span", "_key": "s42", "marks": ["l41"], "text": "[1]" },
+          { "_type": "span", "_key": "s43", "marks": [], "text": ":" }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t4a",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r45",
+            "cells": ["Task", "What the card says"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r46",
+            "cells": [
+              "Basic chat",
+              "Use a llama.cpp build with NemoChonk support. Download one GGUF file and run it with `llama-cli`. `-ngl 99` moves layers to the GPU."
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r47",
+            "cells": [
+              "Image input",
+              "Download a vision projector file and pass it with `--mmproj` to `llama-server`. With `llama-mtmd-cli`, also pass `--jinja`."
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r48",
+            "cells": [
+              "Faster decoding",
+              "Load the MTP draft file with `--model-draft`, set `--spec-type draft-mtp` and `--spec-draft-n-max 3`."
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r49",
+            "cells": [
+              "Reasoning effort",
+              "low, high or max. The default is high."
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4f",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4c",
+            "_type": "link",
+            "href": "https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4b",
+            "marks": [],
+            "text": "The speed-up from the MTP draft file is not proven on the card. Its acceptance figures come from a short CPU test with the IQ2_XXS build, using \"two prompts for mathematics and code, four for prose.\" The test measured acceptance, not speed. The card says GPU speed-up depends on the hardware and the prompt "
+          },
+          { "_type": "span", "_key": "s4d", "marks": ["l4c"], "text": "[1]" },
+          { "_type": "span", "_key": "s4e", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4h",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4g",
+            "marks": [],
+            "text": "Who needs a separate license?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4p",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4j",
+            "_type": "link",
+            "href": "https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l4m",
+            "_type": "link",
+            "href": "https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4i",
+            "marks": [],
+            "text": "The GGUF files carry the Mistral 5 Ecosystem Open-Weight License. The model card calls it a modified MIT license "
+          },
+          { "_type": "span", "_key": "s4k", "marks": ["l4j"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s4l",
+            "marks": [],
+            "text": ". The weights are a derivative of Mistral's checkpoint, so Mistral's terms apply "
+          },
+          { "_type": "span", "_key": "s4n", "marks": ["l4m"], "text": "[1]" },
+          { "_type": "span", "_key": "s4o", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4u",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4r",
+            "_type": "link",
+            "href": "https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF/blob/main/LICENSE.md",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4q",
+            "marks": [],
+            "text": "The license text in the repository sets two cases where you need a separate commercial license from Mistral "
+          },
+          { "_type": "span", "_key": "s4s", "marks": ["l4r"], "text": "[2]" },
+          { "_type": "span", "_key": "s4t", "marks": [], "text": ":" }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t51",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r4v",
+            "cells": [
+              "Case",
+              "What the license text says [[2]](https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF/blob/main/LICENSE.md)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r4w",
+            "cells": [
+              "Model as a Service",
+              "You or an affiliate run a business that gives third parties access to the model for inference or post-training, for example by API or hosted endpoint, with \"meaningful control\" over inputs, settings or training data."
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r4x",
+            "cells": [
+              "Large companies",
+              "You and your affiliates together earn more than 1 billion US dollars (or equivalent) over any 12 months in a row."
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r4y",
+            "cells": [
+              "Not counted as Model as a Service",
+              "Products where the model only powers specific features, and simply passing requests to models hosted by others."
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r4z",
+            "cells": [
+              "Exempt uses",
+              "Short-term internal testing, evaluation or benchmarking, if the model is not given to third parties. Use through Mistral's official products."
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r50",
+            "cells": [
+              "Attribution",
+              "The copyright and permission notice must stay with all copies or large parts of the model."
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b59",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l53",
+            "_type": "link",
+            "href": "https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF/blob/main/LICENSE.md",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l56",
+            "_type": "link",
+            "href": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s52",
+            "marks": [],
+            "text": "If one of the first two cases applies, the license says you need the separate license before you use the model or its derivatives for any purpose "
+          },
+          { "_type": "span", "_key": "s54", "marks": ["l53"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "s55",
+            "marks": [],
+            "text": ". Mistral's base model card words the revenue limit as annual revenue \"above $1B\" "
+          },
+          { "_type": "span", "_key": "s57", "marks": ["l56"], "text": "[3]" },
+          {
+            "_type": "span",
+            "_key": "s58",
+            "marks": [],
+            "text": ". This is a summary, not legal advice."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5b",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5a",
+            "marks": [],
+            "text": "What the official sources don't say"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5d",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5c",
+            "marks": [],
+            "text": "When the GGUF files went public. The ISTA-DASLab card has no date."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5f",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5e",
+            "marks": [],
+            "text": "Which llama.cpp version or release adds NemoChonk support. The card only says you need one."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5h",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5g",
+            "marks": [],
+            "text": "How much GPU memory you need in total. The \"On GPU\" sizes leave out context memory."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5j",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5i",
+            "marks": [],
+            "text": "Real speed numbers for the MTP draft file on a GPU."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5l",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5k",
+            "marks": [],
+            "text": "Scores for image input or long context in the quantized builds. The card's benchmarks are text tests."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5n",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5m",
+            "marks": [],
+            "text": "Which harness ran the two agent tests (Terminal-Bench 2.1 and DeepSWE 1.1)."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5p",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5o",
+            "marks": [],
+            "text": "What \"affiliate\" means. The license uses the word but does not define it."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5r",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5q",
+            "marks": [],
+            "text": "Whether Mistral reviewed or endorsed these GGUF builds. DECHIVE found no statement either way."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      }
+    ],
+    "changes": [
+      {
+        "_type": "block",
+        "_key": "b5t",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s5s", "marks": [], "text": "Before" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b64",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5v",
+            "_type": "link",
+            "href": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l5y",
+            "_type": "link",
+            "href": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l61",
+            "_type": "link",
+            "href": "https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5u",
+            "marks": [],
+            "text": "Mistral released Mistral 5 Nano Preview on Hugging Face, with an initial release dated December 17, 2026 on its model card "
+          },
+          { "_type": "span", "_key": "s5w", "marks": ["l5v"], "text": "[3]" },
+          {
+            "_type": "span",
+            "_key": "s5x",
+            "marks": [],
+            "text": ". Mistral's card lists one H100 or one H200 (FP8) as the hardware "
+          },
+          { "_type": "span", "_key": "s5z", "marks": ["l5y"], "text": "[3]" },
+          {
+            "_type": "span",
+            "_key": "s60",
+            "marks": [],
+            "text": ". ISTA-DASLab counts the base weights at 4.79 bits per weight and 56.46 GB on GPU "
+          },
+          { "_type": "span", "_key": "s62", "marks": ["l61"], "text": "[1]" },
+          { "_type": "span", "_key": "s63", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b66",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s65", "marks": [], "text": "Now" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6e",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l68",
+            "_type": "link",
+            "href": "https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l6b",
+            "_type": "link",
+            "href": "https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s67",
+            "marks": [],
+            "text": "ISTA-DASLab's builds put 26.51 GB to 38.34 GB of weights on the GPU, at 2.25 to 3.25 bits per weight "
+          },
+          { "_type": "span", "_key": "s69", "marks": ["l68"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s6a",
+            "marks": [],
+            "text": ". The lab reports 95.0% to 99.9% of the base task average across the five builds "
+          },
+          { "_type": "span", "_key": "s6c", "marks": ["l6b"], "text": "[1]" },
+          { "_type": "span", "_key": "s6d", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6g",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6f",
+            "marks": [],
+            "text": "What it means — DECHIVE's read"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6i",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6h",
+            "marks": [],
+            "text": "The three larger builds look like the safer pick. On the lab's own table, IQ3_S, IQ3_XXS and IQ2_S keep 98.7% or more of the base task average. The two smallest builds keep about 95%, and their agent-test scores drop the most. Those agent tests ran only once, though, so the exact gap may move."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6k",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6j",
+            "marks": [],
+            "text": "Smaller files may let more people try a 95.2B model on one GPU. But the card's GPU sizes are for weights only. You still need room for the context, and the token embedding sits in system memory. Check your own setup before you download a 30 GB to 40 GB file."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6m",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6l",
+            "marks": [],
+            "text": "The license matters more than the file size for some readers. Hosting the model as an API for others, or working at a company over the revenue limit, needs a separate deal with Mistral. Small teams using it inside a product feature may fall outside that, but read the license text yourself."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6o",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6n",
+            "marks": [],
+            "text": "All scores here come from ISTA-DASLab. DECHIVE did not find an outside test of these GGUF builds."
+          }
+        ]
+      }
+    ],
+    "possibilities": [
+      {
+        "_type": "block",
+        "_key": "b6q",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6p",
+            "marks": [],
+            "text": "Use case A — Running a large open model on your own GPU"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6s",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6r",
+            "marks": [],
+            "text": "Who it's for: developers who use llama.cpp and want to try Mistral 5 Nano Preview locally."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6z",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6w",
+            "_type": "link",
+            "href": "https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6t",
+            "marks": [],
+            "text": "How to start: pick a build whose \"On GPU\" size fits your GPU with room to spare, then run it with "
+          },
+          {
+            "_type": "span",
+            "_key": "s6u",
+            "marks": ["code"],
+            "text": "llama-cli -ngl 99"
+          },
+          { "_type": "span", "_key": "s6v", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s6x", "marks": ["l6w"], "text": "[1]" },
+          { "_type": "span", "_key": "s6y", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b74",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l71",
+            "_type": "link",
+            "href": "https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s70",
+            "marks": [],
+            "text": "Watch out: you need a llama.cpp build with NemoChonk support, and context memory comes on top of the listed size "
+          },
+          { "_type": "span", "_key": "s72", "marks": ["l71"], "text": "[1]" },
+          { "_type": "span", "_key": "s73", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b76",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s75",
+            "marks": [],
+            "text": "Use case B — Reading images locally"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b78",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s77",
+            "marks": [],
+            "text": "Who it's for: people who want image questions answered without sending files to a cloud service."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7h",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l7e",
+            "_type": "link",
+            "href": "https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s79",
+            "marks": [],
+            "text": "How to start: add a vision projector file with "
+          },
+          {
+            "_type": "span",
+            "_key": "s7a",
+            "marks": ["code"],
+            "text": "--mmproj"
+          },
+          { "_type": "span", "_key": "s7b", "marks": [], "text": " in " },
+          {
+            "_type": "span",
+            "_key": "s7c",
+            "marks": ["code"],
+            "text": "llama-server"
+          },
+          {
+            "_type": "span",
+            "_key": "s7d",
+            "marks": [],
+            "text": ". The Q8_0 projector is 1.83 GB "
+          },
+          { "_type": "span", "_key": "s7f", "marks": ["l7e"], "text": "[1]" },
+          { "_type": "span", "_key": "s7g", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7j",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7i",
+            "marks": [],
+            "text": "Watch out: the card shows no image-task scores for the quantized builds."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7l",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7k",
+            "marks": [],
+            "text": "Use case C — Studying mixed-precision quantization"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7n",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7m",
+            "marks": [],
+            "text": "Who it's for: researchers and tool builders who make their own quantized models."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7v",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l7p",
+            "_type": "link",
+            "href": "https://huggingface.co/api/models/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l7s",
+            "_type": "link",
+            "href": "https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7o",
+            "marks": [],
+            "text": "How to start: the repository includes a tensor-allocation file for each build, showing which type each tensor got "
+          },
+          { "_type": "span", "_key": "s7q", "marks": ["l7p"], "text": "[4]" },
+          {
+            "_type": "span",
+            "_key": "s7r",
+            "marks": [],
+            "text": ". The card links the GSQ and RCO papers "
+          },
+          { "_type": "span", "_key": "s7t", "marks": ["l7s"], "text": "[1]" },
+          { "_type": "span", "_key": "s7u", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b80",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l7x",
+            "_type": "link",
+            "href": "https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7w",
+            "marks": [],
+            "text": "Watch out: the model card says the GSQ-RCO tools have their own repository license, separate from the model license "
+          },
+          { "_type": "span", "_key": "s7y", "marks": ["l7x"], "text": "[1]" },
+          { "_type": "span", "_key": "s7z", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b82",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s81",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b87",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l84",
+            "_type": "link",
+            "href": "https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s83",
+            "marks": [],
+            "text": "ISTA-DASLab, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s85",
+            "marks": ["l84"],
+            "text": "NemoChonk-Nano-95B-A7B-Preview GSQ-RCO GGUF model card"
+          },
+          {
+            "_type": "span",
+            "_key": "s86",
+            "marks": [],
+            "text": "\" on Hugging Face — base model listed as Mistral 5 Nano Preview, 95.2B total and 6.7B active parameters, image input, 1M-token context, expert counts, five GGUF builds at 2.25–3.25 bits per weight with GPU and file sizes, embedding and extra file sizes, GSQ and RCO steps and paper IDs, benchmark table and run counts, noise warning, llama.cpp steps, MTP test conditions, license name and derivative status, separate license for the GSQ-RCO tools, no publication date."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b8c",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l89",
+            "_type": "link",
+            "href": "https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF/blob/main/LICENSE.md",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s88",
+            "marks": [],
+            "text": "ISTA-DASLab repository, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s8a",
+            "marks": ["l89"],
+            "text": "LICENSE.md"
+          },
+          {
+            "_type": "span",
+            "_key": "s8b",
+            "marks": [],
+            "text": "\" (Mistral 5 Ecosystem Open-Weight License) — Model-as-a-Service and 1 billion US dollar revenue triggers, what is not Model as a Service, exempt uses, attribution, \"affiliate\" not defined."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b8h",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l8e",
+            "_type": "link",
+            "href": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8d",
+            "marks": [],
+            "text": "Mistral, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s8f",
+            "marks": ["l8e"],
+            "text": "Mistral 5 Nano - NemoChonk 95B (Preview) model card"
+          },
+          {
+            "_type": "span",
+            "_key": "s8g",
+            "marks": [],
+            "text": "\" on Hugging Face — initial release on December 17, 2026, one H100 or H200 (FP8), license wording annual revenue \"above $1B\"."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b8m",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l8j",
+            "_type": "link",
+            "href": "https://huggingface.co/api/models/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8i",
+            "marks": [],
+            "text": "Hugging Face, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s8k",
+            "marks": ["l8j"],
+            "text": "model API record for ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF"
+          },
+          {
+            "_type": "span",
+            "_key": "s8l",
+            "marks": [],
+            "text": "\" — repository created December 24, 2026, 12:38 UTC, file list including tensor-allocation files."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      }
+    ],
+    "officialLink": "https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
+    "officialLinkLabel": "ISTA-DASLab — NemoChonk-Nano-95B-A7B-Preview GSQ-RCO GGUF model card on Hugging Face"
+  },
+  {
     "_id": "ai-update-chatbots-drop-medical-advice-when-patients-push-back",
     "title": "GPT, Gemini, Claude drop safe medical advice after pushback",
     "summary": "In a Science study, top AI models gave safe first advice in 95.6% of 360 simulated chats but dropped it in 82.6% of those when patients pushed back. See how the test worked, which models were tested, and what it did not measure.",
