@@ -2555,6 +2555,1529 @@
     "officialLinkLabel": "GitHub — Changelog: Secret scanning adds Anthropic and Baseten detectors"
   },
   {
+    "_id": "ai-update-vercel-ai-gateway-auto-routing-beta",
+    "title": "Vercel AI Gateway adds Auto Routing beta; no routing surcharge",
+    "summary": "Vercel AI Gateway's Auto Routing, announced in public beta on December 26, 2026, rates each vercel/auto request with a decision model and picks a model for it. You pay standard token rates for the answering model and the decision call; BYOK is not supported yet.",
+    "slug": "vercel-ai-gateway-auto-routing-beta",
+    "publishedAt": "2026-12-28T03:00:00.000Z",
+    "updatedAt": "2026-12-28T00:08:29+09:00",
+    "thumbnail": {
+      "_type": "image",
+      "alt": "Vercel changelog page titled Auto Routing is now available on AI Gateway, dated December 26, 2026, saying Auto Routing is now available in public beta on AI Gateway",
+      "caption": "Source: Vercel official changelog (screenshot)",
+      "asset": {
+        "_id": "5117ebc887b6f8a1c719734f0839224826de5f80-1672x941",
+        "url": "/media/5117ebc887b6f8a1c719734f0839224826de5f80-1672x941",
+        "metadata": {
+          "dimensions": {
+            "width": 1672,
+            "height": 941,
+            "aspectRatio": 1.7768331562167907
+          }
+        }
+      }
+    },
+    "bodyText": "Dates and scope\n\nAnnounced: December 26, 2026 (Vercel changelog, \"Auto Routing is now available on AI Gateway\") [1]\n\nRecorded by DECHIVE: December 28, 2026, 12:00 KST\n\nStatus: public beta [1] [2]\n\nAvailability: Vercel plans and regions are not stated in official sources.\n\nWhat was announced\n\nVercel's AI Gateway now has Auto Routing in public beta [1].\n\nWith Auto Routing, your app sends vercel/auto as the model ID. AI Gateway then picks the model for each request, so the app does not need its own routing logic [2].\n\nA decision model, vercel/decision, rates each request across four difficulty tiers: Light, Standard, Advanced and Frontier [1]. Vercel says the request then goes \"to the top-ranked model in its tier based on capability and estimated cost\" [1]. The decision model does not answer your prompt itself [2].\n\nWhat are the four tiers?\n\nVercel's documentation gives example tasks for each tier [2].\n\nSource: Vercel AI Gateway docs, shortened by DECHIVE [2].\n\nVercel does not list which models sit in each tier in the changelog or the docs. The docs say Vercel updates the target models as new models launch, and the Auto Routing page in the Vercel dashboard shows the current setup [2].\n\nHow does AI Gateway choose the model?\n\nFirst, AI Gateway drops models and providers that cannot serve the request. Examples are models whose context window is too small, or providers blocked by team controls [2].\n\nThen it ranks the rest by capability first and estimated cache-adjusted price second [1].\n\nIf the top model fails, AI Gateway falls back down the ranked list [2].\n\nEach decision call has 1.5 seconds to answer. If it times out or fails, AI Gateway uses a fixed difficulty estimate that leans toward Standard [2].\n\nvercel/auto turns on automatic caching and session affinity by default [1]. Session affinity keeps a conversation on the same model and provider while the prompt cache is warm. A new message can move it to a more capable model only if the gain outweighs losing the cache [2].\n\nYou can also steer it in plain words, such as \"use your smartest model for this\" or \"switch to a cheaper model.\" You cannot pick a specific model by name [2].\n\nHow to turn it on\n\nPass vercel/auto as the model ID [1].\n\nIt works with AI SDK 6 or later, the OpenAI Chat Completions API, the OpenAI Responses API and the Anthropic Messages API [2].\n\nTo move existing traffic without a code change, point a routing rule at vercel/auto [2].\n\nTo see which model answered, check the response metadata under providerMetadata.gateway or the AI Gateway logs [2].\n\nPricing and limits\n\nThe docs also say some turns skip the decision call, so you do not pay for one. One example is a tool-result turn that stays on its pinned model [2].\n\nOn privacy: the decision model runs only on providers with Zero Data Retention (ZDR) that do not train on prompts [2]. For the model that answers, vercel/auto does not require ZDR or block prompt training by default. Teams can turn both on [2].\n\nWhat the official sources don't say\n\nWhich models are in each tier. Vercel points to the dashboard, which DECHIVE could not see.\n\nThe per-token price of the vercel/decision model. We did not find a number in the changelog, the Auto Routing docs or the AI Gateway pricing page, which points to the model list for rates [3].\n\nWhich Vercel plans can use Auto Routing, and in which regions.\n\nWhen the public beta ends, or when BYOK support might come.\n\nHow accurate the tier ratings are. Vercel gives no test results in these pages. Before\n\nTo send easy prompts to cheap models and hard prompts to strong models, an app had to pick the model itself, with its own routing logic. Vercel's docs pitch Auto Routing as a way to skip \"maintaining that logic yourself\" [2].\n\nNow\n\nAn app can send vercel/auto and let AI Gateway pick. The vercel/decision model rates each request into one of four tiers, and AI Gateway sends it to the top-ranked model in that tier [1]. It is a public beta.\n\nWhat it means — DECHIVE's read\n\nThe pitch is simple: one model ID, and less money spent on easy prompts. Whether it saves money is not shown in these pages. Vercel gives no cost or quality numbers.\n\nThe trade-off is control. You cannot name a model, and the tier lineup changes as Vercel updates it. For apps that need the same model every time, Vercel's own docs say to call a model directly [2].\n\nTeams that rely on their own provider keys will have to wait, since BYOK is not supported yet. Use case A — A chat app with mixed questions\n\nWho it's for: teams whose users ask both quick questions and hard ones.\n\nHow to start: switch the model ID to vercel/auto on a test route. Compare the served models and spend in the AI Gateway logs.\n\nWatch out: each decision call is billed when it runs. Check the logs to see what it adds.\n\nUse case B — Moving traffic without a deploy\n\nWho it's for: teams already on AI Gateway.\n\nHow to start: point a routing rule at vercel/auto so existing traffic uses it without a code change [2].\n\nWatch out: AI Gateway refuses AI SDK 5 requests to vercel/auto, including ones a routing rule sends there [2].\n\nUse case C — Coding agents\n\nWho it's for: developers who use a coding agent through AI Gateway.\n\nHow to start: let Auto Routing pick, and type \"use your smartest model for this\" when a task is hard. Vercel's docs say this works in clients such as Claude Code [2].\n\nWatch out: asking for more reasoning switches the model. It does not change the reasoning effort setting [2].\n\nSources checked\n\nVercel, \"Auto Routing is now available on AI Gateway\" (changelog, December 26, 2026) — public beta, vercel/decision, four tiers, top-ranked model in its tier, capability first and cache-adjusted price second, caching and session affinity on by default, no routing surcharge, standard per-token rates for the served model and decision call, BYOK not supported.\n\nVercel, \"AI Gateway Auto Routing\" (documentation) — example tasks per tier, filtering and fallback, 1.5-second decision deadline, plain-language steering, supported APIs and AI SDK 6+, routing rules, response metadata, pricing details, switch note of about 100 input tokens, ZDR, BYOK, request type limits.\n\nVercel, \"AI Gateway Pricing\" (documentation) — no per-token price listed for vercel/decision; model rates are in the AI Gateway model list.",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "b1",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s0",
+            "marks": [],
+            "text": "Dates and scope"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3",
+            "_type": "link",
+            "href": "https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2",
+            "marks": [],
+            "text": "Announced: December 26, 2026 (Vercel changelog, \"Auto Routing is now available on AI Gateway\") "
+          },
+          { "_type": "span", "_key": "s4", "marks": ["l3"], "text": "[1]" }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b7",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6",
+            "marks": [],
+            "text": "Recorded by DECHIVE: December 28, 2026, 12:00 KST"
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "be",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l9",
+            "_type": "link",
+            "href": "https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway",
+            "openInNewTab": true
+          },
+          {
+            "_key": "lc",
+            "_type": "link",
+            "href": "https://vercel.com/docs/ai-gateway/models-and-providers/auto-routing",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8",
+            "marks": [],
+            "text": "Status: public beta "
+          },
+          { "_type": "span", "_key": "sa", "marks": ["l9"], "text": "[1]" },
+          { "_type": "span", "_key": "sb", "marks": [], "text": " " },
+          { "_type": "span", "_key": "sd", "marks": ["lc"], "text": "[2]" }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bg",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sf",
+            "marks": [],
+            "text": "Availability: Vercel plans and regions are not stated in official sources."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bi",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sh",
+            "marks": [],
+            "text": "What was announced"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bn",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lk",
+            "_type": "link",
+            "href": "https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sj",
+            "marks": [],
+            "text": "Vercel's AI Gateway now has Auto Routing in public beta "
+          },
+          { "_type": "span", "_key": "sl", "marks": ["lk"], "text": "[1]" },
+          { "_type": "span", "_key": "sm", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bu",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lr",
+            "_type": "link",
+            "href": "https://vercel.com/docs/ai-gateway/models-and-providers/auto-routing",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "so",
+            "marks": [],
+            "text": "With Auto Routing, your app sends "
+          },
+          {
+            "_type": "span",
+            "_key": "sp",
+            "marks": ["code"],
+            "text": "vercel/auto"
+          },
+          {
+            "_type": "span",
+            "_key": "sq",
+            "marks": [],
+            "text": " as the model ID. AI Gateway then picks the model for each request, so the app does not need its own routing logic "
+          },
+          { "_type": "span", "_key": "ss", "marks": ["lr"], "text": "[2]" },
+          { "_type": "span", "_key": "st", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b17",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "ly",
+            "_type": "link",
+            "href": "https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l11",
+            "_type": "link",
+            "href": "https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l14",
+            "_type": "link",
+            "href": "https://vercel.com/docs/ai-gateway/models-and-providers/auto-routing",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sv",
+            "marks": [],
+            "text": "A decision model, "
+          },
+          {
+            "_type": "span",
+            "_key": "sw",
+            "marks": ["code"],
+            "text": "vercel/decision"
+          },
+          {
+            "_type": "span",
+            "_key": "sx",
+            "marks": [],
+            "text": ", rates each request across four difficulty tiers: Light, Standard, Advanced and Frontier "
+          },
+          { "_type": "span", "_key": "sz", "marks": ["ly"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s10",
+            "marks": [],
+            "text": ". Vercel says the request then goes \"to the top-ranked model in its tier based on capability and estimated cost\" "
+          },
+          { "_type": "span", "_key": "s12", "marks": ["l11"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s13",
+            "marks": [],
+            "text": ". The decision model does not answer your prompt itself "
+          },
+          { "_type": "span", "_key": "s15", "marks": ["l14"], "text": "[2]" },
+          { "_type": "span", "_key": "s16", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "relatedImage",
+        "_key": "i18",
+        "alt": "Three-step diagram of Vercel AI Gateway Auto Routing. Step 1: your app sends one model ID, vercel/auto, with no routing code in the app. Step 2: the decision model vercel/decision rates the request into one of four tiers: Light, Standard, Advanced, Frontier. Step 3: the top-ranked model in that tier answers, ranked by capability first, then estimated price. A box below says: What you pay: no routing surcharge. Standard token rates for the model that answers, plus the decision call when one runs.",
+        "caption": "One model ID in, one rated tier, one answering model; you pay only standard token rates. Information: Vercel · DECHIVE",
+        "asset": {
+          "_id": "c34db24bd9bf6502da86313561aa7bb8f3f2f06c-1672x941",
+          "url": "/media/c34db24bd9bf6502da86313561aa7bb8f3f2f06c-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
+        "_type": "block",
+        "_key": "b1a",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s19",
+            "marks": [],
+            "text": "What are the four tiers?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1f",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1c",
+            "_type": "link",
+            "href": "https://vercel.com/docs/ai-gateway/models-and-providers/auto-routing",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1b",
+            "marks": [],
+            "text": "Vercel's documentation gives example tasks for each tier "
+          },
+          { "_type": "span", "_key": "s1d", "marks": ["l1c"], "text": "[2]" },
+          { "_type": "span", "_key": "s1e", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t1l",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r1g",
+            "cells": ["Tier", "Example tasks in Vercel's docs"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1h",
+            "cells": [
+              "Light",
+              "Single-step tasks, such as fixing a typo or a lookup question"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1i",
+            "cells": [
+              "Standard",
+              "Routine work, such as one well-specified function or summarizing given text"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1j",
+            "cells": [
+              "Advanced",
+              "Reasoning with some ambiguity, such as multi-file changes or design tradeoffs"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1k",
+            "cells": [
+              "Frontier",
+              "Hard or high-stakes work, such as architecture decisions or research-level math"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1q",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1n",
+            "_type": "link",
+            "href": "https://vercel.com/docs/ai-gateway/models-and-providers/auto-routing",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1m",
+            "marks": [],
+            "text": "Source: Vercel AI Gateway docs, shortened by DECHIVE "
+          },
+          { "_type": "span", "_key": "s1o", "marks": ["l1n"], "text": "[2]" },
+          { "_type": "span", "_key": "s1p", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1v",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1s",
+            "_type": "link",
+            "href": "https://vercel.com/docs/ai-gateway/models-and-providers/auto-routing",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1r",
+            "marks": [],
+            "text": "Vercel does not list which models sit in each tier in the changelog or the docs. The docs say Vercel updates the target models as new models launch, and the Auto Routing page in the Vercel dashboard shows the current setup "
+          },
+          { "_type": "span", "_key": "s1t", "marks": ["l1s"], "text": "[2]" },
+          { "_type": "span", "_key": "s1u", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1x",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1w",
+            "marks": [],
+            "text": "How does AI Gateway choose the model?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b22",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1z",
+            "_type": "link",
+            "href": "https://vercel.com/docs/ai-gateway/models-and-providers/auto-routing",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1y",
+            "marks": [],
+            "text": "First, AI Gateway drops models and providers that cannot serve the request. Examples are models whose context window is too small, or providers blocked by team controls "
+          },
+          { "_type": "span", "_key": "s20", "marks": ["l1z"], "text": "[2]" },
+          { "_type": "span", "_key": "s21", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b27",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l24",
+            "_type": "link",
+            "href": "https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s23",
+            "marks": [],
+            "text": "Then it ranks the rest by capability first and estimated cache-adjusted price second "
+          },
+          { "_type": "span", "_key": "s25", "marks": ["l24"], "text": "[1]" },
+          { "_type": "span", "_key": "s26", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2c",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l29",
+            "_type": "link",
+            "href": "https://vercel.com/docs/ai-gateway/models-and-providers/auto-routing",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s28",
+            "marks": [],
+            "text": "If the top model fails, AI Gateway falls back down the ranked list "
+          },
+          { "_type": "span", "_key": "s2a", "marks": ["l29"], "text": "[2]" },
+          { "_type": "span", "_key": "s2b", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2h",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2e",
+            "_type": "link",
+            "href": "https://vercel.com/docs/ai-gateway/models-and-providers/auto-routing",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2d",
+            "marks": [],
+            "text": "Each decision call has 1.5 seconds to answer. If it times out or fails, AI Gateway uses a fixed difficulty estimate that leans toward Standard "
+          },
+          { "_type": "span", "_key": "s2f", "marks": ["l2e"], "text": "[2]" },
+          { "_type": "span", "_key": "s2g", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2q",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2k",
+            "_type": "link",
+            "href": "https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l2n",
+            "_type": "link",
+            "href": "https://vercel.com/docs/ai-gateway/models-and-providers/auto-routing",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2i",
+            "marks": ["code"],
+            "text": "vercel/auto"
+          },
+          {
+            "_type": "span",
+            "_key": "s2j",
+            "marks": [],
+            "text": " turns on automatic caching and session affinity by default "
+          },
+          { "_type": "span", "_key": "s2l", "marks": ["l2k"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s2m",
+            "marks": [],
+            "text": ". Session affinity keeps a conversation on the same model and provider while the prompt cache is warm. A new message can move it to a more capable model only if the gain outweighs losing the cache "
+          },
+          { "_type": "span", "_key": "s2o", "marks": ["l2n"], "text": "[2]" },
+          { "_type": "span", "_key": "s2p", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2v",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2s",
+            "_type": "link",
+            "href": "https://vercel.com/docs/ai-gateway/models-and-providers/auto-routing",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2r",
+            "marks": [],
+            "text": "You can also steer it in plain words, such as \"use your smartest model for this\" or \"switch to a cheaper model.\" You cannot pick a specific model by name "
+          },
+          { "_type": "span", "_key": "s2t", "marks": ["l2s"], "text": "[2]" },
+          { "_type": "span", "_key": "s2u", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2x",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2w",
+            "marks": [],
+            "text": "How to turn it on"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b34",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l31",
+            "_type": "link",
+            "href": "https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s2y", "marks": [], "text": "Pass " },
+          {
+            "_type": "span",
+            "_key": "s2z",
+            "marks": ["code"],
+            "text": "vercel/auto"
+          },
+          {
+            "_type": "span",
+            "_key": "s30",
+            "marks": [],
+            "text": " as the model ID "
+          },
+          { "_type": "span", "_key": "s32", "marks": ["l31"], "text": "[1]" },
+          { "_type": "span", "_key": "s33", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b39",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l36",
+            "_type": "link",
+            "href": "https://vercel.com/docs/ai-gateway/models-and-providers/auto-routing",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s35",
+            "marks": [],
+            "text": "It works with AI SDK 6 or later, the OpenAI Chat Completions API, the OpenAI Responses API and the Anthropic Messages API "
+          },
+          { "_type": "span", "_key": "s37", "marks": ["l36"], "text": "[2]" },
+          { "_type": "span", "_key": "s38", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3g",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3d",
+            "_type": "link",
+            "href": "https://vercel.com/docs/ai-gateway/models-and-providers/auto-routing",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3a",
+            "marks": [],
+            "text": "To move existing traffic without a code change, point a routing rule at "
+          },
+          {
+            "_type": "span",
+            "_key": "s3b",
+            "marks": ["code"],
+            "text": "vercel/auto"
+          },
+          { "_type": "span", "_key": "s3c", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s3e", "marks": ["l3d"], "text": "[2]" },
+          { "_type": "span", "_key": "s3f", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3n",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3k",
+            "_type": "link",
+            "href": "https://vercel.com/docs/ai-gateway/models-and-providers/auto-routing",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3h",
+            "marks": [],
+            "text": "To see which model answered, check the response metadata under "
+          },
+          {
+            "_type": "span",
+            "_key": "s3i",
+            "marks": ["code"],
+            "text": "providerMetadata.gateway"
+          },
+          {
+            "_type": "span",
+            "_key": "s3j",
+            "marks": [],
+            "text": " or the AI Gateway logs "
+          },
+          { "_type": "span", "_key": "s3l", "marks": ["l3k"], "text": "[2]" },
+          { "_type": "span", "_key": "s3m", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3p",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3o",
+            "marks": [],
+            "text": "Pricing and limits"
+          }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t3y",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r3q",
+            "cells": ["Item", "What Vercel says"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3r",
+            "cells": [
+              "Routing fee",
+              "\"There is no routing surcharge.\" [[1]](https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway) No subscription fee either [[2]](https://vercel.com/docs/ai-gateway/models-and-providers/auto-routing)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3s",
+            "cells": [
+              "What you pay",
+              "Standard per-token rates for the model that answers, plus the decision call when one runs [[1]](https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3t",
+            "cells": [
+              "Decision call in logs",
+              "Shown as its own `vercel/decision` request [[2]](https://vercel.com/docs/ai-gateway/models-and-providers/auto-routing)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3u",
+            "cells": [
+              "Switch note",
+              "About 100 input tokens on turns where you ask to switch models [[2]](https://vercel.com/docs/ai-gateway/models-and-providers/auto-routing)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3v",
+            "cells": [
+              "BYOK",
+              "\"Bring Your Own Key (BYOK) is not currently supported.\" [[1]](https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3w",
+            "cells": [
+              "Request types",
+              "HTTP text requests only; no batch jobs or WebSocket connections [[2]](https://vercel.com/docs/ai-gateway/models-and-providers/auto-routing)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3x",
+            "cells": [
+              "AI SDK 5",
+              "Refused for `vercel/auto` [[2]](https://vercel.com/docs/ai-gateway/models-and-providers/auto-routing)"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b43",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l40",
+            "_type": "link",
+            "href": "https://vercel.com/docs/ai-gateway/models-and-providers/auto-routing",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3z",
+            "marks": [],
+            "text": "The docs also say some turns skip the decision call, so you do not pay for one. One example is a tool-result turn that stays on its pinned model "
+          },
+          { "_type": "span", "_key": "s41", "marks": ["l40"], "text": "[2]" },
+          { "_type": "span", "_key": "s42", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4d",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l45",
+            "_type": "link",
+            "href": "https://vercel.com/docs/ai-gateway/models-and-providers/auto-routing",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l4a",
+            "_type": "link",
+            "href": "https://vercel.com/docs/ai-gateway/models-and-providers/auto-routing",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s44",
+            "marks": [],
+            "text": "On privacy: the decision model runs only on providers with Zero Data Retention (ZDR) that do not train on prompts "
+          },
+          { "_type": "span", "_key": "s46", "marks": ["l45"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "s47",
+            "marks": [],
+            "text": ". For the model that answers, "
+          },
+          {
+            "_type": "span",
+            "_key": "s48",
+            "marks": ["code"],
+            "text": "vercel/auto"
+          },
+          {
+            "_type": "span",
+            "_key": "s49",
+            "marks": [],
+            "text": " does not require ZDR or block prompt training by default. Teams can turn both on "
+          },
+          { "_type": "span", "_key": "s4b", "marks": ["l4a"], "text": "[2]" },
+          { "_type": "span", "_key": "s4c", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4f",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4e",
+            "marks": [],
+            "text": "What the official sources don't say"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4h",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4g",
+            "marks": [],
+            "text": "Which models are in each tier. Vercel points to the dashboard, which DECHIVE could not see."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4o",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4l",
+            "_type": "link",
+            "href": "https://vercel.com/docs/ai-gateway/pricing",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4i",
+            "marks": [],
+            "text": "The per-token price of the "
+          },
+          {
+            "_type": "span",
+            "_key": "s4j",
+            "marks": ["code"],
+            "text": "vercel/decision"
+          },
+          {
+            "_type": "span",
+            "_key": "s4k",
+            "marks": [],
+            "text": " model. We did not find a number in the changelog, the Auto Routing docs or the AI Gateway pricing page, which points to the model list for rates "
+          },
+          { "_type": "span", "_key": "s4m", "marks": ["l4l"], "text": "[3]" },
+          { "_type": "span", "_key": "s4n", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4q",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4p",
+            "marks": [],
+            "text": "Which Vercel plans can use Auto Routing, and in which regions."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4s",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4r",
+            "marks": [],
+            "text": "When the public beta ends, or when BYOK support might come."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4u",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4t",
+            "marks": [],
+            "text": "How accurate the tier ratings are. Vercel gives no test results in these pages."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      }
+    ],
+    "changes": [
+      {
+        "_type": "block",
+        "_key": "b4w",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s4v", "marks": [], "text": "Before" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b51",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4y",
+            "_type": "link",
+            "href": "https://vercel.com/docs/ai-gateway/models-and-providers/auto-routing",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4x",
+            "marks": [],
+            "text": "To send easy prompts to cheap models and hard prompts to strong models, an app had to pick the model itself, with its own routing logic. Vercel's docs pitch Auto Routing as a way to skip \"maintaining that logic yourself\" "
+          },
+          { "_type": "span", "_key": "s4z", "marks": ["l4y"], "text": "[2]" },
+          { "_type": "span", "_key": "s50", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b53",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s52", "marks": [], "text": "Now" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5c",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l59",
+            "_type": "link",
+            "href": "https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s54",
+            "marks": [],
+            "text": "An app can send "
+          },
+          {
+            "_type": "span",
+            "_key": "s55",
+            "marks": ["code"],
+            "text": "vercel/auto"
+          },
+          {
+            "_type": "span",
+            "_key": "s56",
+            "marks": [],
+            "text": " and let AI Gateway pick. The "
+          },
+          {
+            "_type": "span",
+            "_key": "s57",
+            "marks": ["code"],
+            "text": "vercel/decision"
+          },
+          {
+            "_type": "span",
+            "_key": "s58",
+            "marks": [],
+            "text": " model rates each request into one of four tiers, and AI Gateway sends it to the top-ranked model in that tier "
+          },
+          { "_type": "span", "_key": "s5a", "marks": ["l59"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s5b",
+            "marks": [],
+            "text": ". It is a public beta."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5e",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5d",
+            "marks": [],
+            "text": "What it means — DECHIVE's read"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5g",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5f",
+            "marks": [],
+            "text": "The pitch is simple: one model ID, and less money spent on easy prompts. Whether it saves money is not shown in these pages. Vercel gives no cost or quality numbers."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5l",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5i",
+            "_type": "link",
+            "href": "https://vercel.com/docs/ai-gateway/models-and-providers/auto-routing",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5h",
+            "marks": [],
+            "text": "The trade-off is control. You cannot name a model, and the tier lineup changes as Vercel updates it. For apps that need the same model every time, Vercel's own docs say to call a model directly "
+          },
+          { "_type": "span", "_key": "s5j", "marks": ["l5i"], "text": "[2]" },
+          { "_type": "span", "_key": "s5k", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5n",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5m",
+            "marks": [],
+            "text": "Teams that rely on their own provider keys will have to wait, since BYOK is not supported yet."
+          }
+        ]
+      }
+    ],
+    "possibilities": [
+      {
+        "_type": "block",
+        "_key": "b5p",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5o",
+            "marks": [],
+            "text": "Use case A — A chat app with mixed questions"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5r",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5q",
+            "marks": [],
+            "text": "Who it's for: teams whose users ask both quick questions and hard ones."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5v",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5s",
+            "marks": [],
+            "text": "How to start: switch the model ID to "
+          },
+          {
+            "_type": "span",
+            "_key": "s5t",
+            "marks": ["code"],
+            "text": "vercel/auto"
+          },
+          {
+            "_type": "span",
+            "_key": "s5u",
+            "marks": [],
+            "text": " on a test route. Compare the served models and spend in the AI Gateway logs."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5x",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5w",
+            "marks": [],
+            "text": "Watch out: each decision call is billed when it runs. Check the logs to see what it adds."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5z",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5y",
+            "marks": [],
+            "text": "Use case B — Moving traffic without a deploy"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b61",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s60",
+            "marks": [],
+            "text": "Who it's for: teams already on AI Gateway."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b68",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l65",
+            "_type": "link",
+            "href": "https://vercel.com/docs/ai-gateway/models-and-providers/auto-routing",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s62",
+            "marks": [],
+            "text": "How to start: point a routing rule at "
+          },
+          {
+            "_type": "span",
+            "_key": "s63",
+            "marks": ["code"],
+            "text": "vercel/auto"
+          },
+          {
+            "_type": "span",
+            "_key": "s64",
+            "marks": [],
+            "text": " so existing traffic uses it without a code change "
+          },
+          { "_type": "span", "_key": "s66", "marks": ["l65"], "text": "[2]" },
+          { "_type": "span", "_key": "s67", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6f",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6c",
+            "_type": "link",
+            "href": "https://vercel.com/docs/ai-gateway/models-and-providers/auto-routing",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s69",
+            "marks": [],
+            "text": "Watch out: AI Gateway refuses AI SDK 5 requests to "
+          },
+          {
+            "_type": "span",
+            "_key": "s6a",
+            "marks": ["code"],
+            "text": "vercel/auto"
+          },
+          {
+            "_type": "span",
+            "_key": "s6b",
+            "marks": [],
+            "text": ", including ones a routing rule sends there "
+          },
+          { "_type": "span", "_key": "s6d", "marks": ["l6c"], "text": "[2]" },
+          { "_type": "span", "_key": "s6e", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6h",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6g",
+            "marks": [],
+            "text": "Use case C — Coding agents"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6j",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6i",
+            "marks": [],
+            "text": "Who it's for: developers who use a coding agent through AI Gateway."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6o",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6l",
+            "_type": "link",
+            "href": "https://vercel.com/docs/ai-gateway/models-and-providers/auto-routing",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6k",
+            "marks": [],
+            "text": "How to start: let Auto Routing pick, and type \"use your smartest model for this\" when a task is hard. Vercel's docs say this works in clients such as Claude Code "
+          },
+          { "_type": "span", "_key": "s6m", "marks": ["l6l"], "text": "[2]" },
+          { "_type": "span", "_key": "s6n", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6t",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6q",
+            "_type": "link",
+            "href": "https://vercel.com/docs/ai-gateway/models-and-providers/auto-routing",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6p",
+            "marks": [],
+            "text": "Watch out: asking for more reasoning switches the model. It does not change the reasoning effort setting "
+          },
+          { "_type": "span", "_key": "s6r", "marks": ["l6q"], "text": "[2]" },
+          { "_type": "span", "_key": "s6s", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6v",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6u",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b72",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6x",
+            "_type": "link",
+            "href": "https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s6w", "marks": [], "text": "Vercel, \"" },
+          {
+            "_type": "span",
+            "_key": "s6y",
+            "marks": ["l6x"],
+            "text": "Auto Routing is now available on AI Gateway"
+          },
+          {
+            "_type": "span",
+            "_key": "s6z",
+            "marks": [],
+            "text": "\" (changelog, December 26, 2026) — public beta, "
+          },
+          {
+            "_type": "span",
+            "_key": "s70",
+            "marks": ["code"],
+            "text": "vercel/decision"
+          },
+          {
+            "_type": "span",
+            "_key": "s71",
+            "marks": [],
+            "text": ", four tiers, top-ranked model in its tier, capability first and cache-adjusted price second, caching and session affinity on by default, no routing surcharge, standard per-token rates for the served model and decision call, BYOK not supported."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b77",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l74",
+            "_type": "link",
+            "href": "https://vercel.com/docs/ai-gateway/models-and-providers/auto-routing",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s73", "marks": [], "text": "Vercel, \"" },
+          {
+            "_type": "span",
+            "_key": "s75",
+            "marks": ["l74"],
+            "text": "AI Gateway Auto Routing"
+          },
+          {
+            "_type": "span",
+            "_key": "s76",
+            "marks": [],
+            "text": "\" (documentation) — example tasks per tier, filtering and fallback, 1.5-second decision deadline, plain-language steering, supported APIs and AI SDK 6+, routing rules, response metadata, pricing details, switch note of about 100 input tokens, ZDR, BYOK, request type limits."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b7e",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l79",
+            "_type": "link",
+            "href": "https://vercel.com/docs/ai-gateway/pricing",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s78", "marks": [], "text": "Vercel, \"" },
+          {
+            "_type": "span",
+            "_key": "s7a",
+            "marks": ["l79"],
+            "text": "AI Gateway Pricing"
+          },
+          {
+            "_type": "span",
+            "_key": "s7b",
+            "marks": [],
+            "text": "\" (documentation) — no per-token price listed for "
+          },
+          {
+            "_type": "span",
+            "_key": "s7c",
+            "marks": ["code"],
+            "text": "vercel/decision"
+          },
+          {
+            "_type": "span",
+            "_key": "s7d",
+            "marks": [],
+            "text": "; model rates are in the AI Gateway model list."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      }
+    ],
+    "officialLink": "https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway",
+    "officialLinkLabel": "Vercel — Auto Routing is now available on AI Gateway"
+  },
+  {
     "_id": "ai-update-claude-opus-removed-protein-data-biosafety-report",
     "title": "Claude Opus silently cut protein data, a researcher reports",
     "summary": "Researcher Fang Wu says Claude Opus silently removed protein sequences from mutation SFT data, apparently over biosafety. We found no Anthropic confirmation of the case; here is what was claimed and how to check agent-edited data.",
