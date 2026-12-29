@@ -43,8 +43,11 @@ const components: PortableTextComponents = {
         {children}
       </ul>
     ),
-    number: ({ children }) => (
-      <ol className="mb-6 list-decimal space-y-2 pl-6 text-[15px] leading-7 opacity-82 sm:text-base">
+    number: ({ children, value }) => (
+      <ol
+        start={(value.children[0] as { start?: number } | undefined)?.start}
+        className="mb-6 list-decimal space-y-2 pl-6 text-[15px] leading-7 opacity-82 sm:text-base"
+      >
         {children}
       </ol>
     ),

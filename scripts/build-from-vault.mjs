@@ -142,7 +142,7 @@ function parseBody(md, images, imageType) {
   const blocks = [];
   let i = 0;
   const isStart = (l) =>
-    /^(#{2,3} |> |- |\d+\. |\||!\[|```|Table: )/.test(l) || l.trim() === "";
+    /^(#{2,3} |> |- |\d+\. |\||!\[|\s*```|Table: )/.test(l) || l.trim() === "";
   while (i < lines.length) {
     const line = lines[i];
     if (line.trim() === "") {
@@ -150,11 +150,14 @@ function parseBody(md, images, imageType) {
       continue;
     }
     let m;
-    if (line.startsWith("```")) {
-      const language = line.slice(3).trim();
+    // A fence may be indented, as under a numbered step; its indent is not code.
+    if ((m = line.match(/^(\s*)```(.*)$/))) {
+      const indent = m[1].length;
+      const language = m[2].trim();
       const body = [];
       i++;
-      while (i < lines.length && lines[i] !== "```") body.push(lines[i++]);
+      while (i < lines.length && lines[i].trim() !== "```")
+        body.push(lines[i++].replace(new RegExp(`^\\s{0,${indent}}`), ""));
       i++;
       blocks.push({
         _type: "code",
@@ -173,8 +176,12 @@ function parseBody(md, images, imageType) {
     } else if ((m = line.match(/^- (.*)$/))) {
       blocks.push(textBlock(m[1], "normal", "bullet"));
       i++;
-    } else if ((m = line.match(/^\d+\. (.*)$/))) {
-      blocks.push(textBlock(m[1], "normal", "number"));
+    } else if ((m = line.match(/^(\d+)\. (.*)$/))) {
+      const item = textBlock(m[2], "normal", "number");
+      // A list that carries on after a code block or picture keeps its number.
+      if (blocks.at(-1)?.listItem !== "number" && Number(m[1]) > 1)
+        item.start = Number(m[1]);
+      blocks.push(item);
       i++;
     } else if (
       line.startsWith("|") ||
@@ -187,7 +194,7 @@ function parseBody(md, images, imageType) {
       const rows = [];
       while (i < lines.length && lines[i].startsWith("|")) {
         const l = lines[i++];
-        if (/^\|(?:---\|)+$/.test(l)) continue;
+        if (/^\|(?:\s*:?-{3,}:?\s*\|)+\s*$/.test(l)) continue;
         const cells = l
           .slice(2, -2)
           .split(/ (?<!\\)\| /)
