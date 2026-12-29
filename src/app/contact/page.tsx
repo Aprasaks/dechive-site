@@ -21,8 +21,8 @@ const inquiryTypes = [
 const contactDetails = [
   {
     label: "EMAIL",
-    value: "heavenis0113@gmail.com",
-    href: "mailto:heavenis0113@gmail.com",
+    value: "contact@dechive.kr",
+    href: "mailto:contact@dechive.kr",
     action: "Send an email",
   },
   {
@@ -188,7 +188,7 @@ export default function ContactPage() {
           </p>
         </div>
         <a
-          href="mailto:heavenis0113@gmail.com"
+          href="mailto:contact@dechive.kr"
           className="inline-flex h-10 w-fit items-center border border-[var(--accent)] px-5 text-xs font-semibold text-[var(--accent)] transition-colors hover:bg-[var(--accent)] hover:text-[#fffaf2]"
         >
           Email us →
