@@ -22,7 +22,7 @@ export function SiteFooter() {
             aria-label="DECHIVE home"
           >
             <Image
-              src="/brand/dechive-mark.png"
+              src="/brand/dechive-mark.svg"
               alt=""
               width={16}
               height={16}
