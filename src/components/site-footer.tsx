@@ -53,7 +53,17 @@ export function SiteFooter() {
           </nav>
         </div>
         <p className="mt-1.5 text-xs opacity-70">
-          © 2026 Dechive AI Center · Business Registration No. 170-09-03667
+          © 2026{" "}
+          <a
+            href="https://dechive.kr"
+            className="underline-offset-2 hover:underline"
+          >
+            DECHIVE AI CENTER
+          </a>{" "}
+          ·{" "}
+          <span className="whitespace-nowrap">
+            Business Registration No. 170-09-03667
+          </span>
         </p>
       </div>
     </footer>
