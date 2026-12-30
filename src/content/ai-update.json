@@ -4617,6 +4617,2125 @@
     "officialLinkLabel": "OpenAI — Using Codex Cloud (Help Center)"
   },
   {
+    "_id": "ai-update-deepseek-v4-1-flash-gguf-ista-daslab",
+    "title": "DeepSeek-V4.1-Flash-1214 gets 1.5–2-bit GGUFs from ISTA-DASLab",
+    "summary": "ISTA-DASLab posted three 1.5–2-bit GGUFs of DeepSeek-V4.1-Flash-1214, a 763.2B MoE model, at about 214–249 GB each. See sizes, scores, and llama.cpp needs.",
+    "slug": "deepseek-v4-1-flash-gguf-ista-daslab",
+    "publishedAt": "2026-12-30T03:00:00.000Z",
+    "updatedAt": "2026-12-30T00:28:47+09:00",
+    "thumbnail": {
+      "_type": "image",
+      "alt": "Hugging Face page for ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF. The model card banner reads \"GSQ-RCO Dynamic non-uniform GGUF\" and \"DeepSeek-V4.1-Flash-1214 763B on 12GB GPU.\" with tags for 384 experts, 6 active, image input, 1M context and MIT. The sidebar shows 197B params and file sizes: IQ1_S 104 GB, IQ1_M 121 GB, IQ2_XXS 139 GB, IQ4_NL 111 GB, DSpark MXFP4 8.51 GB.",
+      "caption": "Source: ISTA-DASLab official Hugging Face model card (screenshot)",
+      "asset": {
+        "_id": "dca94a4330262d29920da92b15b8f6411ed4ae59-1672x941",
+        "url": "/media/dca94a4330262d29920da92b15b8f6411ed4ae59-1672x941",
+        "metadata": {
+          "dimensions": {
+            "width": 1672,
+            "height": 941,
+            "aspectRatio": 1.7768331562167907
+          }
+        }
+      }
+    },
+    "bodyText": "ISTA-DASLab, a research lab at IST Austria, has posted three compressed GGUF builds of DeepSeek-V4.1-Flash-1214 on Hugging Face. The model card describes DeepSeek-V4.1-Flash-1214 as a sparse mixture-of-experts (MoE) model with 763.2B parameters [1]. The three builds are IQ1_S (214.44 GB), IQ1_M (231.64 GB) and IQ2_XXS (249.40 GB), made with two methods called GSQ and RCO [1]. The files are under the MIT license, and they need a llama.cpp version with DeepSeek-V4.1 support [1].\n\nDates and scope\n\nAnnounced: Not stated in official sources. The ISTA-DASLab model card gives no publication date [1]. The only relative date on the page, \"Updated 1 day ago,\" belongs to the collection box, not to the model. DECHIVE could not confirm when the GGUF files went public.\n\nOther dates we saw: Hugging Face's public data lists the GGUF repository as created on December 22, 2026, 20:35 UTC, and last modified at 21:07 UTC the same day [2]. That is when the repository was made, which may not be when it went public. The same data lists DeepSeek's base model repository as created on December 12, 2026 [4]. DeepSeek's model card itself gives no release date [3], but DeepSeek's release note is dated December 14, 2026, and links the Hugging Face weights [5].\n\nRecorded by DECHIVE: December 30, 2026, 12:00 KST\n\nAvailability: Free download on Hugging Face, to run on your own machine. The files need a llama.cpp version with DeepSeek-V4.1 support and the --ple option [1]. Which llama.cpp release that is: not stated in official sources.\n\nWhat did ISTA-DASLab release?\n\nISTA-DASLab released quantized copies of DeepSeek-V4.1-Flash-1214. Quantization stores each weight with fewer bits, so the file gets smaller. GGUF is the file format used by llama.cpp and many local AI apps.\n\nThe card tags the GSQ-RCO builds as mixed-precision. Different tensors get different quantization types, picked under a total size budget [1].\n\nDeepSeek's own model card also lists the model size as 763B and the license as MIT [3].\n\nHow do GSQ and RCO work?\n\nThe model card describes the two methods this way [1]:\n\nGSQ is a post-training method. It learns grid assignments and per-group scales together, using a Gumbel-Softmax relaxation. The output stays in standard formats like GGUF.\n\nRCO gives each tensor one quantization type, so the whole model fits a total size budget exactly.\n\nThe card also shows how bits were spread. Down projections in the routed experts get more bits than gate and up projections. Most dense tensors use Q5_K or Q8_0, and 67 stay in BF16 [1].\n\nThe arXiv abstracts match this summary. The GSQ paper describes a post-training scalar quantization method that \"jointly learns the per-coordinate grid assignments and the per-group scales\" [7]. The RCO paper describes a general method for picking one option per group under an exact total budget, with mixed-precision quantization as one use [8]. DECHIVE read only the abstracts, not the full papers.\n\nHow big are the files?\n\nEvery build has two parts. One part is the build's own backbone, split into five shards. The other is one Engram file, DeepSeek-V4.1-Flash-1214-Engram-IQ4_NL.gguf, that all three builds share [1]. The card calls it \"the model's two Engram lookup tables (196.6B parameters),\" stored at IQ4_NL (4.50 bits per weight) [1]. You download the Engram file once.\n\nSource: ISTA-DASLab model card [1]. The card's unit line reads \"GB is 109 bytes.\" DECHIVE reads this as 10⁹ bytes with a lost superscript, but the card does not say so. The IQ2_XXS parts add up to 249.41 GB, not 249.40 GB; the gap is likely rounding.\n\nThe extra files have their own sizes. The vision projector is 0.97 GB in BF16 or 0.52 GB in Q8_0. The DSpark draft file is 8.51 GB [1].\n\nCan it run on a normal GPU?\n\nThe card makes a claim here, but it depends on another project. The card says the Engram tables are a lookup, \"not a matmul weight,\" and are read sparsely. It says the Engram file can stay memory-mapped on an SSD [1].\n\nWith a project called Strata, the card says every build runs on a 12 GB GPU, with the rest of the model in system memory. The card asks for the Engram file to sit on an SSD for this [1]. The Strata project page lists DeepSeek-V4.1-Flash-1214 and says it \"runs directly from GGUF on 12 GiB+ graphics cards,\" with automatic overflow into RAM [6]. The Strata page gives no RAM requirement or speed figures for this model, and it does not mention keeping the Engram file on an SSD. Neither the card nor the Strata page says how much system memory you need, or how fast it runs this way. DECHIVE did not test this setup.\n\nHow much accuracy do the smaller files keep?\n\nISTA-DASLab compares each build with the base model in its FP8/FP4 release [1]. These are the lab's own numbers.\n\nSource: ISTA-DASLab model card [1]. GPQA-D is GPQA-Diamond. LCB v6 is LiveCodeBench v6.\n\nRead the table with care. The model card gives these conditions [1]:\n\nAll runs used reasoning effort 50, temperature 1.0 and top-p 1.0.\n\nAIME25 is an average of 16 runs. GPQA-Diamond and LiveCodeBench v6 are averages of 3 runs each.\n\nThe GGUF builds ran in llama.cpp. The base model ran in vLLM.\n\nThe builds were tested with the Engram tables in BF16, not the IQ4_NL Engram file in the repository. The card says the tests were not repeated with the IQ4_NL file.\n\nThe card calls the IQ1_M and IQ2_XXS results level with the base model, within the noise of these benchmarks. It does not say this about IQ1_S. It gives a run-to-run standard deviation of 0.3 to 1.3 points on GPQA-Diamond and 1 to 2 points on LiveCodeBench v6.\n\nSo the IQ1_M score above 100% does not mean the smaller file is better. The gap is inside the noise the card reports.\n\nHow do I run it?\n\nThe model card gives these steps for llama.cpp [1]:\n\nThe card reports a speed-up from the DSpark draft file of 1.17 to 1.26 times at temperature 1.0, and 1.47 to 1.51 times with greedy decoding. That came from \"a short test\" with four prompts, one request at a time, reasoning effort 50, on one or two NVIDIA H200 GPUs [1]. The card does not say which build was used.\n\nWhat the official sources don't say\n\nWhen the GGUF files went public. The ISTA-DASLab card has no date.\n\nWhich llama.cpp version or release adds DeepSeek-V4.1 support and --ple. The card only says you need one.\n\nHow much system memory or GPU memory you need in total, with or without Strata.\n\nReal speed numbers for the 12 GB GPU setup.\n\nWhich build was used for the DSpark speed-up test.\n\nScores with the shipped IQ4_NL Engram file. The card says it was not benchmarked.\n\nScores for image input, long context or agent tasks in the quantized builds. The card's table has three text tests.\n\nThe active parameter count per token.\n\nWhy the Hugging Face sidebar shows \"197B params\" while the card says 763.2B. DECHIVE guesses the sidebar reads only the 196.6B-parameter Engram file, but this is not confirmed.\n\nWhether DeepSeek reviewed or endorsed these GGUF builds. DECHIVE found no statement either way. Before\n\nDeepSeek posted DeepSeek-V4.1-Flash-1214 on Hugging Face with a model size of 763B and an MIT license [3]. DeepSeek's release note is dated December 14, 2026 [5]. ISTA-DASLab's card describes the base weights as FP8 for dense parts and FP4 for routed experts [1].\n\nNow\n\nISTA-DASLab's three builds use 1.50 to 2.00 bits per weight and total 214.44 GB to 249.40 GB, Engram file included [1]. The lab reports 98.9% to 100.2% of the base task average on three text benchmarks [1].\n\nWhat it means — DECHIVE's read\n\nOn the lab's own table, even the 1.50-bit build stays close to the base model. That is a strong result for such low bit-widths. But the table has only three text tests, the builds were scored with a BF16 Engram file rather than the shipped one, and the base and the builds ran in different engines. Treat the scores as early, lab-reported numbers.\n\nThese files are still large. Even the smallest build is 214.44 GB, and 110.60 GB of every build is the shared Engram file. The 12 GB GPU claim rests on a separate project, Strata, and on an SSD for the Engram file. Neither the card nor the Strata page gives the system memory or speed for that setup, so check before you download.\n\nYour llama.cpp build is the first thing to check. The files need DeepSeek-V4.1 support and the --ple option, and the card names no version.\n\nAll scores here come from ISTA-DASLab. DECHIVE did not find an outside test of these GGUF builds. Use case A — Running a 763B model on your own machine\n\nWho it's for: developers who use llama.cpp and have a lot of disk and system memory.\n\nHow to start: download one build's five shards plus the Engram file, then run llama-cli with -m on shard 1 and the Engram file on --ple [1].\n\nWatch out: you need a llama.cpp build with DeepSeek-V4.1 support and --ple. The card gives no version and no total memory figure [1].\n\nUse case B — Trying speculative decoding\n\nWho it's for: people who want faster answers from a local setup.\n\nHow to start: add the 8.51 GB DSpark draft file with --model-draft and --spec-type draft-dspark [1].\n\nWatch out: the reported 1.17–1.51 times speed-up came from a short four-prompt test on H200 GPUs. Your hardware may give different results [1].\n\nUse case C — Studying very low-bit quantization\n\nWho it's for: researchers and tool builders who make their own quantized models.\n\nHow to start: the repository includes a tensor-allocation file for each build [2]. The card says these list the type for each of 1,043 tensors, and it links the GSQ and RCO papers and code [1].\n\nWatch out: DECHIVE read only the two paper abstracts [7] [8] and did not open the code repositories, so the code license and details are not checked here.\n\nSources checked\n\nISTA-DASLab, \"DeepSeek-V4.1-Flash-1214 GSQ-RCO GGUF model card\" on Hugging Face — 763.2B parameters, 384 routed experts with 6 active, 1M-token context, vision input, FP8/FP4 base, MIT license, three builds with bits per weight and sizes, shared Engram file (196.6B parameters, IQ4_NL, 110.60 GB), projector and DSpark sizes, GSQ and RCO descriptions and paper IDs, bit allocation, Engram on SSD and the Strata 12 GB GPU claim, benchmark table and conditions, noise statement, BF16 Engram caveat, llama.cpp and --ple requirement, run steps, DSpark speed-up test conditions, \"GB is 109 bytes\" unit line, no publication date, \"Updated 1 day ago\" on the collection box, \"197B params\" in the sidebar.\n\nHugging Face, \"model API record for ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF\" — repository created December 22, 2026, 20:35 UTC, last modified 21:07 UTC, license mit, file list including three tensor-allocation files.\n\nDeepSeek, \"DeepSeek-V4.1-Flash-1214 model card\" on Hugging Face — model size 763B, MIT license, 1M-token context, no release date on the page.\n\nHugging Face, \"model API record for deepseek-ai/DeepSeek-V4.1-Flash-1214\" — repository created December 12, 2026, 15:40 UTC, last modified December 14, 2026.\n\nDeepSeek, \"DeepSeek-V4.1-Flash-1214: More Autonomy, Less Effort\" — release note dated December 14, 2026, weights listed on Hugging Face and ModelScope.\n\nStrata, \"Strata project page\" on GitHub — lists DeepSeek-V4.1-Flash-1214, \"runs directly from GGUF on 12 GiB+ graphics cards\" with automatic RAM overflow, no RAM or speed figures for this model, no mention of Engram on SSD.\n\nDadgarnia et al., \"GSQ: Highly-Accurate Low-Precision Scalar Quantization for LLMs via Gumbel-Softmax Sampling\" on arXiv — abstract only: post-training scalar quantization that learns grid assignments and per-group scales together.\n\nHelcig and Alistarh, \"Model Compression with Exact Budget Constraints via Riemannian Manifolds\" on arXiv — abstract only: RCO, exact budget constraint, mixed-precision quantization as one application.",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "ba",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1",
+            "_type": "link",
+            "href": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l4",
+            "_type": "link",
+            "href": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l7",
+            "_type": "link",
+            "href": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s0",
+            "marks": [],
+            "text": "ISTA-DASLab, a research lab at IST Austria, has posted three compressed GGUF builds of DeepSeek-V4.1-Flash-1214 on Hugging Face. The model card describes DeepSeek-V4.1-Flash-1214 as a sparse mixture-of-experts (MoE) model with 763.2B parameters "
+          },
+          { "_type": "span", "_key": "s2", "marks": ["l1"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s3",
+            "marks": [],
+            "text": ". The three builds are IQ1_S (214.44 GB), IQ1_M (231.64 GB) and IQ2_XXS (249.40 GB), made with two methods called GSQ and RCO "
+          },
+          { "_type": "span", "_key": "s5", "marks": ["l4"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s6",
+            "marks": [],
+            "text": ". The files are under the MIT license, and they need a llama.cpp version with DeepSeek-V4.1 support "
+          },
+          { "_type": "span", "_key": "s8", "marks": ["l7"], "text": "[1]" },
+          { "_type": "span", "_key": "s9", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bc",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sb",
+            "marks": [],
+            "text": "Dates and scope"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bh",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "le",
+            "_type": "link",
+            "href": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sd",
+            "marks": [],
+            "text": "Announced: Not stated in official sources. The ISTA-DASLab model card gives no publication date "
+          },
+          { "_type": "span", "_key": "sf", "marks": ["le"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "sg",
+            "marks": [],
+            "text": ". The only relative date on the page, \"Updated 1 day ago,\" belongs to the collection box, not to the model. DECHIVE could not confirm when the GGUF files went public."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bv",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lj",
+            "_type": "link",
+            "href": "https://huggingface.co/api/models/ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+            "openInNewTab": true
+          },
+          {
+            "_key": "lm",
+            "_type": "link",
+            "href": "https://huggingface.co/api/models/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+            "openInNewTab": true
+          },
+          {
+            "_key": "lp",
+            "_type": "link",
+            "href": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+            "openInNewTab": true
+          },
+          {
+            "_key": "ls",
+            "_type": "link",
+            "href": "https://api-docs.deepseek.com/news/news261214",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "si",
+            "marks": [],
+            "text": "Other dates we saw: Hugging Face's public data lists the GGUF repository as created on December 22, 2026, 20:35 UTC, and last modified at 21:07 UTC the same day "
+          },
+          { "_type": "span", "_key": "sk", "marks": ["lj"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "sl",
+            "marks": [],
+            "text": ". That is when the repository was made, which may not be when it went public. The same data lists DeepSeek's base model repository as created on December 12, 2026 "
+          },
+          { "_type": "span", "_key": "sn", "marks": ["lm"], "text": "[4]" },
+          {
+            "_type": "span",
+            "_key": "so",
+            "marks": [],
+            "text": ". DeepSeek's model card itself gives no release date "
+          },
+          { "_type": "span", "_key": "sq", "marks": ["lp"], "text": "[3]" },
+          {
+            "_type": "span",
+            "_key": "sr",
+            "marks": [],
+            "text": ", but DeepSeek's release note is dated December 14, 2026, and links the Hugging Face weights "
+          },
+          { "_type": "span", "_key": "st", "marks": ["ls"], "text": "[5]" },
+          { "_type": "span", "_key": "su", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bx",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sw",
+            "marks": [],
+            "text": "Recorded by DECHIVE: December 30, 2026, 12:00 KST"
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b14",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l11",
+            "_type": "link",
+            "href": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sy",
+            "marks": [],
+            "text": "Availability: Free download on Hugging Face, to run on your own machine. The files need a llama.cpp version with DeepSeek-V4.1 support and the "
+          },
+          { "_type": "span", "_key": "sz", "marks": ["code"], "text": "--ple" },
+          { "_type": "span", "_key": "s10", "marks": [], "text": " option " },
+          { "_type": "span", "_key": "s12", "marks": ["l11"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s13",
+            "marks": [],
+            "text": ". Which llama.cpp release that is: not stated in official sources."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b16",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s15",
+            "marks": [],
+            "text": "What did ISTA-DASLab release?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b18",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s17",
+            "marks": [],
+            "text": "ISTA-DASLab released quantized copies of DeepSeek-V4.1-Flash-1214. Quantization stores each weight with fewer bits, so the file gets smaller. GGUF is the file format used by llama.cpp and many local AI apps."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1d",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1a",
+            "_type": "link",
+            "href": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s19",
+            "marks": [],
+            "text": "The card tags the GSQ-RCO builds as mixed-precision. Different tensors get different quantization types, picked under a total size budget "
+          },
+          { "_type": "span", "_key": "s1b", "marks": ["l1a"], "text": "[1]" },
+          { "_type": "span", "_key": "s1c", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t1p",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r1e",
+            "cells": [
+              "Item",
+              "What the ISTA-DASLab model card says [[1]](https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1f",
+            "cells": [
+              "Base model",
+              "deepseek-ai/DeepSeek-V4.1-Flash-1214 (FP8 dense weights, FP4 routed experts)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1g",
+            "cells": [
+              "Parameters",
+              "763.2B in total. Active parameters per token are not stated."
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1h",
+            "cells": [
+              "Experts",
+              "384 routed experts per layer, 6 active per token"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1i",
+            "cells": ["Context window", "1M tokens"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1j",
+            "cells": [
+              "Input",
+              "Text and images (vision encoder, separate projector files)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1k",
+            "cells": [
+              "GGUF builds",
+              "3: IQ1_S, IQ1_M, IQ2_XXS (1.50, 1.75 and 2.00 bits per weight)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1l",
+            "cells": [
+              "Extra files",
+              "Shared Engram file, vision projectors (BF16 or Q8_0), DSpark draft file for speculative decoding"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1m",
+            "cells": ["License", "MIT, the same as the base model"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1n",
+            "cells": [
+              "Methods",
+              "GSQ (Gumbel-Softmax Quantization) and RCO (Riemannian Constrained Optimization)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1o",
+            "cells": [
+              "Papers listed",
+              "arXiv:2604.18556 (GSQ), arXiv:2605.00649 (RCO)"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1u",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1r",
+            "_type": "link",
+            "href": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1q",
+            "marks": [],
+            "text": "DeepSeek's own model card also lists the model size as 763B and the license as MIT "
+          },
+          { "_type": "span", "_key": "s1s", "marks": ["l1r"], "text": "[3]" },
+          { "_type": "span", "_key": "s1t", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1w",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1v",
+            "marks": [],
+            "text": "How do GSQ and RCO work?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b21",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1y",
+            "_type": "link",
+            "href": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1x",
+            "marks": [],
+            "text": "The model card describes the two methods this way "
+          },
+          { "_type": "span", "_key": "s1z", "marks": ["l1y"], "text": "[1]" },
+          { "_type": "span", "_key": "s20", "marks": [], "text": ":" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b23",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s22",
+            "marks": [],
+            "text": "GSQ is a post-training method. It learns grid assignments and per-group scales together, using a Gumbel-Softmax relaxation. The output stays in standard formats like GGUF."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b25",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s24",
+            "marks": [],
+            "text": "RCO gives each tensor one quantization type, so the whole model fits a total size budget exactly."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2a",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l27",
+            "_type": "link",
+            "href": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s26",
+            "marks": [],
+            "text": "The card also shows how bits were spread. Down projections in the routed experts get more bits than gate and up projections. Most dense tensors use Q5_K or Q8_0, and 67 stay in BF16 "
+          },
+          { "_type": "span", "_key": "s28", "marks": ["l27"], "text": "[1]" },
+          { "_type": "span", "_key": "s29", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2i",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2c",
+            "_type": "link",
+            "href": "https://arxiv.org/abs/2604.18556",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l2f",
+            "_type": "link",
+            "href": "https://arxiv.org/abs/2605.00649",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2b",
+            "marks": [],
+            "text": "The arXiv abstracts match this summary. The GSQ paper describes a post-training scalar quantization method that \"jointly learns the per-coordinate grid assignments and the per-group scales\" "
+          },
+          { "_type": "span", "_key": "s2d", "marks": ["l2c"], "text": "[7]" },
+          {
+            "_type": "span",
+            "_key": "s2e",
+            "marks": [],
+            "text": ". The RCO paper describes a general method for picking one option per group under an exact total budget, with mixed-precision quantization as one use "
+          },
+          { "_type": "span", "_key": "s2g", "marks": ["l2f"], "text": "[8]" },
+          {
+            "_type": "span",
+            "_key": "s2h",
+            "marks": [],
+            "text": ". DECHIVE read only the abstracts, not the full papers."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2k",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2j",
+            "marks": [],
+            "text": "How big are the files?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2u",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2o",
+            "_type": "link",
+            "href": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l2r",
+            "_type": "link",
+            "href": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2l",
+            "marks": [],
+            "text": "Every build has two parts. One part is the build's own backbone, split into five shards. The other is one Engram file, "
+          },
+          {
+            "_type": "span",
+            "_key": "s2m",
+            "marks": ["code"],
+            "text": "DeepSeek-V4.1-Flash-1214-Engram-IQ4_NL.gguf"
+          },
+          {
+            "_type": "span",
+            "_key": "s2n",
+            "marks": [],
+            "text": ", that all three builds share "
+          },
+          { "_type": "span", "_key": "s2p", "marks": ["l2o"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s2q",
+            "marks": [],
+            "text": ". The card calls it \"the model's two Engram lookup tables (196.6B parameters),\" stored at IQ4_NL (4.50 bits per weight) "
+          },
+          { "_type": "span", "_key": "s2s", "marks": ["l2r"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s2t",
+            "marks": [],
+            "text": ". You download the Engram file once."
+          }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t2z",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r2v",
+            "cells": [
+              "Build",
+              "Bits per weight",
+              "Backbone (5 shards)",
+              "Engram (shared)",
+              "Total"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2w",
+            "cells": ["IQ1_S", "1.50", "103.84 GB", "110.60 GB", "214.44 GB"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2x",
+            "cells": ["IQ1_M", "1.75", "121.04 GB", "110.60 GB", "231.64 GB"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2y",
+            "cells": ["IQ2_XXS", "2.00", "138.81 GB", "110.60 GB", "249.40 GB"]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b34",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l31",
+            "_type": "link",
+            "href": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s30",
+            "marks": [],
+            "text": "Source: ISTA-DASLab model card "
+          },
+          { "_type": "span", "_key": "s32", "marks": ["l31"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s33",
+            "marks": [],
+            "text": ". The card's unit line reads \"GB is 109 bytes.\" DECHIVE reads this as 10⁹ bytes with a lost superscript, but the card does not say so. The IQ2_XXS parts add up to 249.41 GB, not 249.40 GB; the gap is likely rounding."
+          }
+        ]
+      },
+      {
+        "_type": "relatedImage",
+        "_key": "i35",
+        "alt": "Bar chart of download sizes for three GGUF builds of DeepSeek-V4.1-Flash-1214. Each bar has two parts: the build's own backbone (five shards) and one shared Engram file in IQ4_NL of 110.60 GB that is downloaded once. IQ1_S, 1.50 bits per weight: backbone 103.84 GB, total 214.44 GB. IQ1_M, 1.75 bits per weight: backbone 121.04 GB, total 231.64 GB. IQ2_XXS, 2.00 bits per weight: backbone 138.81 GB, total 249.40 GB. Sizes as listed on the ISTA-DASLab model card, GB = 10^9 bytes.",
+        "caption": "About 110.60 GB of every build is the same shared Engram file, so the three builds differ only in the backbone. Information: ISTA-DASLab model card · DECHIVE",
+        "asset": {
+          "_id": "028257883b58a9d4b0c7898db517e84f01c696f6-1672x941",
+          "url": "/media/028257883b58a9d4b0c7898db517e84f01c696f6-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
+        "_type": "block",
+        "_key": "b3a",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l37",
+            "_type": "link",
+            "href": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s36",
+            "marks": [],
+            "text": "The extra files have their own sizes. The vision projector is 0.97 GB in BF16 or 0.52 GB in Q8_0. The DSpark draft file is 8.51 GB "
+          },
+          { "_type": "span", "_key": "s38", "marks": ["l37"], "text": "[1]" },
+          { "_type": "span", "_key": "s39", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3c",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3b",
+            "marks": [],
+            "text": "Can it run on a normal GPU?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3h",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3e",
+            "_type": "link",
+            "href": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3d",
+            "marks": [],
+            "text": "The card makes a claim here, but it depends on another project. The card says the Engram tables are a lookup, \"not a matmul weight,\" and are read sparsely. It says the Engram file can stay memory-mapped on an SSD "
+          },
+          { "_type": "span", "_key": "s3f", "marks": ["l3e"], "text": "[1]" },
+          { "_type": "span", "_key": "s3g", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3p",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3j",
+            "_type": "link",
+            "href": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l3m",
+            "_type": "link",
+            "href": "https://github.com/Niko1221/Strata",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3i",
+            "marks": [],
+            "text": "With a project called Strata, the card says every build runs on a 12 GB GPU, with the rest of the model in system memory. The card asks for the Engram file to sit on an SSD for this "
+          },
+          { "_type": "span", "_key": "s3k", "marks": ["l3j"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s3l",
+            "marks": [],
+            "text": ". The Strata project page lists DeepSeek-V4.1-Flash-1214 and says it \"runs directly from GGUF on 12 GiB+ graphics cards,\" with automatic overflow into RAM "
+          },
+          { "_type": "span", "_key": "s3n", "marks": ["l3m"], "text": "[6]" },
+          {
+            "_type": "span",
+            "_key": "s3o",
+            "marks": [],
+            "text": ". The Strata page gives no RAM requirement or speed figures for this model, and it does not mention keeping the Engram file on an SSD. Neither the card nor the Strata page says how much system memory you need, or how fast it runs this way. DECHIVE did not test this setup."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3r",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3q",
+            "marks": [],
+            "text": "How much accuracy do the smaller files keep?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3w",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3t",
+            "_type": "link",
+            "href": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3s",
+            "marks": [],
+            "text": "ISTA-DASLab compares each build with the base model in its FP8/FP4 release "
+          },
+          { "_type": "span", "_key": "s3u", "marks": ["l3t"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s3v",
+            "marks": [],
+            "text": ". These are the lab's own numbers."
+          }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t42",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r3x",
+            "cells": [
+              "Build",
+              "Bits per weight",
+              "AIME25",
+              "GPQA-D",
+              "LCB v6",
+              "Task avg",
+              "Recovery"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3y",
+            "cells": [
+              "Base (FP8/FP4)",
+              "—",
+              "99.58",
+              "91.25",
+              "90.67",
+              "93.83",
+              "100.0%"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3z",
+            "cells": [
+              "IQ1_S",
+              "1.50",
+              "99.58",
+              "89.90",
+              "88.95",
+              "92.81",
+              "98.9%"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r40",
+            "cells": [
+              "IQ1_M",
+              "1.75",
+              "99.17",
+              "91.58",
+              "91.24",
+              "94.00",
+              "100.2%"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r41",
+            "cells": [
+              "IQ2_XXS",
+              "2.00",
+              "99.58",
+              "91.08",
+              "89.90",
+              "93.52",
+              "99.7%"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b47",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l44",
+            "_type": "link",
+            "href": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s43",
+            "marks": [],
+            "text": "Source: ISTA-DASLab model card "
+          },
+          { "_type": "span", "_key": "s45", "marks": ["l44"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s46",
+            "marks": [],
+            "text": ". GPQA-D is GPQA-Diamond. LCB v6 is LiveCodeBench v6."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4c",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l49",
+            "_type": "link",
+            "href": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s48",
+            "marks": [],
+            "text": "Read the table with care. The model card gives these conditions "
+          },
+          { "_type": "span", "_key": "s4a", "marks": ["l49"], "text": "[1]" },
+          { "_type": "span", "_key": "s4b", "marks": [], "text": ":" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4e",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4d",
+            "marks": [],
+            "text": "All runs used reasoning effort 50, temperature 1.0 and top-p 1.0."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4g",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4f",
+            "marks": [],
+            "text": "AIME25 is an average of 16 runs. GPQA-Diamond and LiveCodeBench v6 are averages of 3 runs each."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4i",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4h",
+            "marks": [],
+            "text": "The GGUF builds ran in llama.cpp. The base model ran in vLLM."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4k",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4j",
+            "marks": [],
+            "text": "The builds were tested with the Engram tables in BF16, not the IQ4_NL Engram file in the repository. The card says the tests were not repeated with the IQ4_NL file."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4m",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4l",
+            "marks": [],
+            "text": "The card calls the IQ1_M and IQ2_XXS results level with the base model, within the noise of these benchmarks. It does not say this about IQ1_S. It gives a run-to-run standard deviation of 0.3 to 1.3 points on GPQA-Diamond and 1 to 2 points on LiveCodeBench v6."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4o",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4n",
+            "marks": [],
+            "text": "So the IQ1_M score above 100% does not mean the smaller file is better. The gap is inside the noise the card reports."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4q",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4p",
+            "marks": [],
+            "text": "How do I run it?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4v",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4s",
+            "_type": "link",
+            "href": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4r",
+            "marks": [],
+            "text": "The model card gives these steps for llama.cpp "
+          },
+          { "_type": "span", "_key": "s4t", "marks": ["l4s"], "text": "[1]" },
+          { "_type": "span", "_key": "s4u", "marks": [], "text": ":" }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t52",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r4w",
+            "cells": ["Task", "What the card says"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r4x",
+            "cells": [
+              "Basic chat",
+              "Use a llama.cpp build with DeepSeek-V4.1 support. Download one build's five shards plus the Engram file. Point `-m` at shard 1 and pass the Engram file with `--ple`. The example commands also use `-ngl`."
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r4y",
+            "cells": [
+              "Image input",
+              "Pass a vision projector file with `--mmproj` to `llama-server`. With `llama-mtmd-cli`, also pass `--jinja`."
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r4z",
+            "cells": [
+              "Faster decoding",
+              "Load the DSpark draft file with `--model-draft` and set `--spec-type draft-dspark`."
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r50",
+            "cells": [
+              "Reasoning effort",
+              "An integer from 1 to 100, or low, high or max (50, 75, 100). The default is high (75). `--reasoning off` turns thinking off."
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r51",
+            "cells": [
+              "Sampling defaults",
+              "Temperature 1.0, top-p 1.0, top-k and min-p off."
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b57",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l54",
+            "_type": "link",
+            "href": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s53",
+            "marks": [],
+            "text": "The card reports a speed-up from the DSpark draft file of 1.17 to 1.26 times at temperature 1.0, and 1.47 to 1.51 times with greedy decoding. That came from \"a short test\" with four prompts, one request at a time, reasoning effort 50, on one or two NVIDIA H200 GPUs "
+          },
+          { "_type": "span", "_key": "s55", "marks": ["l54"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s56",
+            "marks": [],
+            "text": ". The card does not say which build was used."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b59",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s58",
+            "marks": [],
+            "text": "What the official sources don't say"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5b",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5a",
+            "marks": [],
+            "text": "When the GGUF files went public. The ISTA-DASLab card has no date."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5f",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5c",
+            "marks": [],
+            "text": "Which llama.cpp version or release adds DeepSeek-V4.1 support and "
+          },
+          {
+            "_type": "span",
+            "_key": "s5d",
+            "marks": ["code"],
+            "text": "--ple"
+          },
+          {
+            "_type": "span",
+            "_key": "s5e",
+            "marks": [],
+            "text": ". The card only says you need one."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5h",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5g",
+            "marks": [],
+            "text": "How much system memory or GPU memory you need in total, with or without Strata."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5j",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5i",
+            "marks": [],
+            "text": "Real speed numbers for the 12 GB GPU setup."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5l",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5k",
+            "marks": [],
+            "text": "Which build was used for the DSpark speed-up test."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5n",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5m",
+            "marks": [],
+            "text": "Scores with the shipped IQ4_NL Engram file. The card says it was not benchmarked."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5p",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5o",
+            "marks": [],
+            "text": "Scores for image input, long context or agent tasks in the quantized builds. The card's table has three text tests."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5r",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5q",
+            "marks": [],
+            "text": "The active parameter count per token."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5t",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5s",
+            "marks": [],
+            "text": "Why the Hugging Face sidebar shows \"197B params\" while the card says 763.2B. DECHIVE guesses the sidebar reads only the 196.6B-parameter Engram file, but this is not confirmed."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5v",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5u",
+            "marks": [],
+            "text": "Whether DeepSeek reviewed or endorsed these GGUF builds. DECHIVE found no statement either way."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      }
+    ],
+    "changes": [
+      {
+        "_type": "block",
+        "_key": "b5x",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s5w", "marks": [], "text": "Before" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b68",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5z",
+            "_type": "link",
+            "href": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l62",
+            "_type": "link",
+            "href": "https://api-docs.deepseek.com/news/news261214",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l65",
+            "_type": "link",
+            "href": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5y",
+            "marks": [],
+            "text": "DeepSeek posted DeepSeek-V4.1-Flash-1214 on Hugging Face with a model size of 763B and an MIT license "
+          },
+          { "_type": "span", "_key": "s60", "marks": ["l5z"], "text": "[3]" },
+          {
+            "_type": "span",
+            "_key": "s61",
+            "marks": [],
+            "text": ". DeepSeek's release note is dated December 14, 2026 "
+          },
+          { "_type": "span", "_key": "s63", "marks": ["l62"], "text": "[5]" },
+          {
+            "_type": "span",
+            "_key": "s64",
+            "marks": [],
+            "text": ". ISTA-DASLab's card describes the base weights as FP8 for dense parts and FP4 for routed experts "
+          },
+          { "_type": "span", "_key": "s66", "marks": ["l65"], "text": "[1]" },
+          { "_type": "span", "_key": "s67", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6a",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s69", "marks": [], "text": "Now" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6i",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6c",
+            "_type": "link",
+            "href": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l6f",
+            "_type": "link",
+            "href": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6b",
+            "marks": [],
+            "text": "ISTA-DASLab's three builds use 1.50 to 2.00 bits per weight and total 214.44 GB to 249.40 GB, Engram file included "
+          },
+          { "_type": "span", "_key": "s6d", "marks": ["l6c"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s6e",
+            "marks": [],
+            "text": ". The lab reports 98.9% to 100.2% of the base task average on three text benchmarks "
+          },
+          { "_type": "span", "_key": "s6g", "marks": ["l6f"], "text": "[1]" },
+          { "_type": "span", "_key": "s6h", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6k",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6j",
+            "marks": [],
+            "text": "What it means — DECHIVE's read"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6m",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6l",
+            "marks": [],
+            "text": "On the lab's own table, even the 1.50-bit build stays close to the base model. That is a strong result for such low bit-widths. But the table has only three text tests, the builds were scored with a BF16 Engram file rather than the shipped one, and the base and the builds ran in different engines. Treat the scores as early, lab-reported numbers."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6o",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6n",
+            "marks": [],
+            "text": "These files are still large. Even the smallest build is 214.44 GB, and 110.60 GB of every build is the shared Engram file. The 12 GB GPU claim rests on a separate project, Strata, and on an SSD for the Engram file. Neither the card nor the Strata page gives the system memory or speed for that setup, so check before you download."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6s",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6p",
+            "marks": [],
+            "text": "Your llama.cpp build is the first thing to check. The files need DeepSeek-V4.1 support and the "
+          },
+          {
+            "_type": "span",
+            "_key": "s6q",
+            "marks": ["code"],
+            "text": "--ple"
+          },
+          {
+            "_type": "span",
+            "_key": "s6r",
+            "marks": [],
+            "text": " option, and the card names no version."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6u",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6t",
+            "marks": [],
+            "text": "All scores here come from ISTA-DASLab. DECHIVE did not find an outside test of these GGUF builds."
+          }
+        ]
+      }
+    ],
+    "possibilities": [
+      {
+        "_type": "block",
+        "_key": "b6w",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6v",
+            "marks": [],
+            "text": "Use case A — Running a 763B model on your own machine"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6y",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6x",
+            "marks": [],
+            "text": "Who it's for: developers who use llama.cpp and have a lot of disk and system memory."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b79",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l76",
+            "_type": "link",
+            "href": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6z",
+            "marks": [],
+            "text": "How to start: download one build's five shards plus the Engram file, then run "
+          },
+          {
+            "_type": "span",
+            "_key": "s70",
+            "marks": ["code"],
+            "text": "llama-cli"
+          },
+          { "_type": "span", "_key": "s71", "marks": [], "text": " with " },
+          { "_type": "span", "_key": "s72", "marks": ["code"], "text": "-m" },
+          {
+            "_type": "span",
+            "_key": "s73",
+            "marks": [],
+            "text": " on shard 1 and the Engram file on "
+          },
+          {
+            "_type": "span",
+            "_key": "s74",
+            "marks": ["code"],
+            "text": "--ple"
+          },
+          { "_type": "span", "_key": "s75", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s77", "marks": ["l76"], "text": "[1]" },
+          { "_type": "span", "_key": "s78", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7g",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l7d",
+            "_type": "link",
+            "href": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7a",
+            "marks": [],
+            "text": "Watch out: you need a llama.cpp build with DeepSeek-V4.1 support and "
+          },
+          {
+            "_type": "span",
+            "_key": "s7b",
+            "marks": ["code"],
+            "text": "--ple"
+          },
+          {
+            "_type": "span",
+            "_key": "s7c",
+            "marks": [],
+            "text": ". The card gives no version and no total memory figure "
+          },
+          { "_type": "span", "_key": "s7e", "marks": ["l7d"], "text": "[1]" },
+          { "_type": "span", "_key": "s7f", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7i",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7h",
+            "marks": [],
+            "text": "Use case B — Trying speculative decoding"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7k",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7j",
+            "marks": [],
+            "text": "Who it's for: people who want faster answers from a local setup."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7t",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l7q",
+            "_type": "link",
+            "href": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7l",
+            "marks": [],
+            "text": "How to start: add the 8.51 GB DSpark draft file with "
+          },
+          {
+            "_type": "span",
+            "_key": "s7m",
+            "marks": ["code"],
+            "text": "--model-draft"
+          },
+          { "_type": "span", "_key": "s7n", "marks": [], "text": " and " },
+          {
+            "_type": "span",
+            "_key": "s7o",
+            "marks": ["code"],
+            "text": "--spec-type draft-dspark"
+          },
+          { "_type": "span", "_key": "s7p", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s7r", "marks": ["l7q"], "text": "[1]" },
+          { "_type": "span", "_key": "s7s", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7y",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l7v",
+            "_type": "link",
+            "href": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7u",
+            "marks": [],
+            "text": "Watch out: the reported 1.17–1.51 times speed-up came from a short four-prompt test on H200 GPUs. Your hardware may give different results "
+          },
+          { "_type": "span", "_key": "s7w", "marks": ["l7v"], "text": "[1]" },
+          { "_type": "span", "_key": "s7x", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b80",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7z",
+            "marks": [],
+            "text": "Use case C — Studying very low-bit quantization"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b82",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s81",
+            "marks": [],
+            "text": "Who it's for: researchers and tool builders who make their own quantized models."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b8a",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l84",
+            "_type": "link",
+            "href": "https://huggingface.co/api/models/ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l87",
+            "_type": "link",
+            "href": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s83",
+            "marks": [],
+            "text": "How to start: the repository includes a tensor-allocation file for each build "
+          },
+          { "_type": "span", "_key": "s85", "marks": ["l84"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "s86",
+            "marks": [],
+            "text": ". The card says these list the type for each of 1,043 tensors, and it links the GSQ and RCO papers and code "
+          },
+          { "_type": "span", "_key": "s88", "marks": ["l87"], "text": "[1]" },
+          { "_type": "span", "_key": "s89", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b8i",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l8c",
+            "_type": "link",
+            "href": "https://arxiv.org/abs/2604.18556",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l8f",
+            "_type": "link",
+            "href": "https://arxiv.org/abs/2605.00649",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8b",
+            "marks": [],
+            "text": "Watch out: DECHIVE read only the two paper abstracts "
+          },
+          { "_type": "span", "_key": "s8d", "marks": ["l8c"], "text": "[7]" },
+          { "_type": "span", "_key": "s8e", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s8g", "marks": ["l8f"], "text": "[8]" },
+          {
+            "_type": "span",
+            "_key": "s8h",
+            "marks": [],
+            "text": " and did not open the code repositories, so the code license and details are not checked here."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b8k",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8j",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b8r",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l8m",
+            "_type": "link",
+            "href": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8l",
+            "marks": [],
+            "text": "ISTA-DASLab, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s8n",
+            "marks": ["l8m"],
+            "text": "DeepSeek-V4.1-Flash-1214 GSQ-RCO GGUF model card"
+          },
+          {
+            "_type": "span",
+            "_key": "s8o",
+            "marks": [],
+            "text": "\" on Hugging Face — 763.2B parameters, 384 routed experts with 6 active, 1M-token context, vision input, FP8/FP4 base, MIT license, three builds with bits per weight and sizes, shared Engram file (196.6B parameters, IQ4_NL, 110.60 GB), projector and DSpark sizes, GSQ and RCO descriptions and paper IDs, bit allocation, Engram on SSD and the Strata 12 GB GPU claim, benchmark table and conditions, noise statement, BF16 Engram caveat, llama.cpp and "
+          },
+          {
+            "_type": "span",
+            "_key": "s8p",
+            "marks": ["code"],
+            "text": "--ple"
+          },
+          {
+            "_type": "span",
+            "_key": "s8q",
+            "marks": [],
+            "text": " requirement, run steps, DSpark speed-up test conditions, \"GB is 109 bytes\" unit line, no publication date, \"Updated 1 day ago\" on the collection box, \"197B params\" in the sidebar."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b8w",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l8t",
+            "_type": "link",
+            "href": "https://huggingface.co/api/models/ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8s",
+            "marks": [],
+            "text": "Hugging Face, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s8u",
+            "marks": ["l8t"],
+            "text": "model API record for ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF"
+          },
+          {
+            "_type": "span",
+            "_key": "s8v",
+            "marks": [],
+            "text": "\" — repository created December 22, 2026, 20:35 UTC, last modified 21:07 UTC, license mit, file list including three tensor-allocation files."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b91",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l8y",
+            "_type": "link",
+            "href": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8x",
+            "marks": [],
+            "text": "DeepSeek, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s8z",
+            "marks": ["l8y"],
+            "text": "DeepSeek-V4.1-Flash-1214 model card"
+          },
+          {
+            "_type": "span",
+            "_key": "s90",
+            "marks": [],
+            "text": "\" on Hugging Face — model size 763B, MIT license, 1M-token context, no release date on the page."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b96",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l93",
+            "_type": "link",
+            "href": "https://huggingface.co/api/models/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s92",
+            "marks": [],
+            "text": "Hugging Face, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s94",
+            "marks": ["l93"],
+            "text": "model API record for deepseek-ai/DeepSeek-V4.1-Flash-1214"
+          },
+          {
+            "_type": "span",
+            "_key": "s95",
+            "marks": [],
+            "text": "\" — repository created December 12, 2026, 15:40 UTC, last modified December 14, 2026."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b9b",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l98",
+            "_type": "link",
+            "href": "https://api-docs.deepseek.com/news/news261214",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s97",
+            "marks": [],
+            "text": "DeepSeek, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s99",
+            "marks": ["l98"],
+            "text": "DeepSeek-V4.1-Flash-1214: More Autonomy, Less Effort"
+          },
+          {
+            "_type": "span",
+            "_key": "s9a",
+            "marks": [],
+            "text": "\" — release note dated December 14, 2026, weights listed on Hugging Face and ModelScope."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b9g",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l9d",
+            "_type": "link",
+            "href": "https://github.com/Niko1221/Strata",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s9c", "marks": [], "text": "Strata, \"" },
+          {
+            "_type": "span",
+            "_key": "s9e",
+            "marks": ["l9d"],
+            "text": "Strata project page"
+          },
+          {
+            "_type": "span",
+            "_key": "s9f",
+            "marks": [],
+            "text": "\" on GitHub — lists DeepSeek-V4.1-Flash-1214, \"runs directly from GGUF on 12 GiB+ graphics cards\" with automatic RAM overflow, no RAM or speed figures for this model, no mention of Engram on SSD."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b9l",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l9i",
+            "_type": "link",
+            "href": "https://arxiv.org/abs/2604.18556",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s9h",
+            "marks": [],
+            "text": "Dadgarnia et al., \""
+          },
+          {
+            "_type": "span",
+            "_key": "s9j",
+            "marks": ["l9i"],
+            "text": "GSQ: Highly-Accurate Low-Precision Scalar Quantization for LLMs via Gumbel-Softmax Sampling"
+          },
+          {
+            "_type": "span",
+            "_key": "s9k",
+            "marks": [],
+            "text": "\" on arXiv — abstract only: post-training scalar quantization that learns grid assignments and per-group scales together."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b9q",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l9n",
+            "_type": "link",
+            "href": "https://arxiv.org/abs/2605.00649",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s9m",
+            "marks": [],
+            "text": "Helcig and Alistarh, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s9o",
+            "marks": ["l9n"],
+            "text": "Model Compression with Exact Budget Constraints via Riemannian Manifolds"
+          },
+          {
+            "_type": "span",
+            "_key": "s9p",
+            "marks": [],
+            "text": "\" on arXiv — abstract only: RCO, exact budget constraint, mixed-precision quantization as one application."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      }
+    ],
+    "officialLink": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+    "officialLinkLabel": "ISTA-DASLab — DeepSeek-V4.1-Flash-1214 GSQ-RCO GGUF model card on Hugging Face"
+  },
+  {
     "_id": "ai-update-google-ai-mode-wallet-personal-intelligence-canvas",
     "title": "AI Mode: U.S. users can link Wallet, plan in Canvas, book hotels",
     "summary": "Google's December 28, 2026 Search tips point to three AI Mode tools: an opt-in Google Wallet link in the U.S., Canvas plans, and hotel booking via Google Pay. See which are U.S.-only and when each one started.",
