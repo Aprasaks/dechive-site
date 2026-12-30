@@ -2827,6 +2827,1759 @@
     "officialLinkLabel": "Google — Unauthorized exfiltration from a testing environment"
   },
   {
+    "_id": "ai-update-sand-ai-magi-2-open-weights-482b-audio-video",
+    "title": "Sand AI posts MAGI-2 weights; free only for non-commercial use",
+    "summary": "Sand AI posted MAGI-2 on Hugging Face, a 482B model that makes video with sound. Free use is non-commercial; companies need a written license, even to test it.",
+    "slug": "sand-ai-magi-2-open-weights-482b-audio-video",
+    "publishedAt": "2026-12-30T03:00:00.000Z",
+    "updatedAt": "2026-12-30T00:13:58+09:00",
+    "thumbnail": {
+      "_type": "image",
+      "alt": "Hugging Face model page for sand-ai/MAGI-2, with the model name MAGI-2 at the top, tags such as Text-to-Video and mixture-of-experts, and a magi-model-community-license tag. The card text reads that MAGI-2 is an audio-video generation model with 482B parameters, about 27B of them active per token, and a table lists parameters, architecture, output, sampling and precision.",
+      "caption": "Source: Sand AI official MAGI-2 model card on Hugging Face (screenshot)",
+      "asset": {
+        "_id": "9f8cdc319b30203a493ce820adce29959ef88545-1672x941",
+        "url": "/media/9f8cdc319b30203a493ce820adce29959ef88545-1672x941",
+        "metadata": {
+          "dimensions": {
+            "width": 1672,
+            "height": 941,
+            "aspectRatio": 1.7768331562167907
+          }
+        }
+      }
+    },
+    "bodyText": "Sand AI has posted the weights of MAGI-2 on Hugging Face. MAGI-2 is an audio-video model that makes a video and its sound in one pass [1]. The model card lists 482B total parameters, with about 27B active per token [1]. The weights are free only for non-commercial use. Commercial use needs a separate written license from Sand AI [2].\n\nDates and scope\n\nAnnounced: Not stated in official sources. The MAGI-2 model card and the GitHub README give no release date [1] [4]. DECHIVE could not confirm when the weights went public.\n\nOther dates we saw: The license file shows \"Release Date: December 29, 2026\" [2]. Hugging Face's public data lists the repository as created on December 20, 2026, 10:55 UTC, and last changed on December 29, 2026, 03:48 UTC [3]. The creation date is when the repository was made, which may not be when it went public.\n\nRecorded by DECHIVE: December 30, 2026, 12:00 KST\n\nAvailability: Weights on Hugging Face, code on GitHub [1] [4]. Free for non-commercial use only. The card lists 8 GPUs with about 240 GB of memory each [1].\n\nWhat did Sand AI release?\n\nSand AI released the MAGI-2 transformer weights in bf16. The card says the weights are split into 41 safetensors files, about 965 GB in total [1]. Hugging Face's file list shows 41 weight shards [3].\n\nMAGI-2 works in three modes, according to the model card [1]:\n\nText-to-video (T2V): a text prompt only.\n\nImage-to-video (I2V): a prompt plus a first-frame image.\n\nReference-to-video (R2V): a prompt plus reference images, videos and audio.\n\nThe GitHub README adds a few details [4]:\n\nAspect ratios: 16:9, 9:16, 4:3, 3:4, 1:1 and 21:9.\n\nClip length: 10 seconds by default.\n\nR2V: up to 50 images, 10 videos and 10 audio files per request.\n\nOutput files: H.264 video with AAC audio.\n\nWhat hardware does MAGI-2 need?\n\nMAGI-2 needs data-center hardware. The model card lists 8 GPUs with about 240 GB of memory each [1]. Each GPU holds about 146 GB of transformer weights, with a peak of about 195 GB [1]. The card says GPUs with 80 GB or 141 GB cannot hold the bf16 weights [1]. The README says a 30-second, 25 fps clip can use up to about 233 GB [4].\n\nThe transformer is not the whole pipeline. The card points to four parts in other repositories [1]:\n\nThe card says these other parts keep their own authors' licenses [1].\n\nYou can run MAGI-2 with Sand AI's own code using torchrun on 8 GPUs. The card also lists vLLM-Omni and SGLang as other ways to serve it [1].\n\nWho can use MAGI-2 for free?\n\nMAGI-2 is under the MAGI Model Community License Agreement v1.0 [2]. Free use covers non-commercial work only.\n\nThe model card sums up the same split. It says internal evaluation by for-profit organizations and hosted services count as commercial use [1]. This is a summary, not legal advice.\n\nWhat the official sources don't say\n\nWhen the weights went public. The model card and README have no date.\n\nAny benchmark or quality scores. DECHIVE found none on the model card or the README [1] [4].\n\nA technical report or paper for the released weights. The card and README link none.\n\nThe longest clip MAGI-2 can make. The README gives a 10-second default and a memory figure for a 30-second clip, but no stated maximum.\n\nWhat a commercial license costs, or how long approval takes.\n\nWhether non-profit open-source projects must earn no revenue to stay free. The license's \"that generate no revenue\" wording can be read either way [2].\n\nWhether the released weights are the same model as the one in Sand AI's November blog post. The blog says 480B and about 28B active; the model card says 482B and about 27B active (see \"Before\").\n\nHow much memory a quantized MAGI-2 needs. The README says vLLM-Omni supports FP8/NVFP4 quantization with layerwise offload for 80 GB+ GPUs, but DECHIVE found no memory or speed figures for it [4]. Before\n\nOn November 24, 2026, Sand AI's blog introduced MAGI-2 as \"A 480B Frontier Video Generation Model.\" The post gave about 28B active parameters, up to 1080p at 25 fps, and clips up to 30 seconds [5]. The post said the weights were coming: \"We will follow up soon with open-source releases and a detailed technical report\" [5]. The open model at that point was MAGI-2 Preview, with 114B total and about 6B active parameters, under Apache 2.0 [6].\n\nNow\n\nThe MAGI-2 weights are on Hugging Face. The model card lists 482B total and about 27B active parameters, with 540p or 720p output [1]. The license changed too. MAGI-2 Preview used Apache 2.0 [6]. MAGI-2 uses the MAGI Model Community License, which is free for non-commercial use only [2].\n\nWhat it means — DECHIVE's read\n\n\"Open weights\" here does not mean free for business. Under the license, a for-profit company needs a written license even to try MAGI-2 inside the company. There is no small-company exception. That is stricter than the Apache 2.0 license on MAGI-2 Preview.\n\nMost people cannot run MAGI-2 at home. The card asks for 8 GPUs with about 240 GB each, and says 80 GB and 141 GB GPUs cannot hold the bf16 weights. In practice, the weights may matter most to research labs with large clusters.\n\nThe numbers in the November blog and the model card do not fully match. The card lists 540p and 720p, while the blog said up to 1080p. DECHIVE could not confirm whether these describe the same checkpoint or different settings.\n\nSand AI has not published quality scores for the released weights. Until outside tests appear, there is no way to compare MAGI-2 with other video models from these sources. Use case A — Academic research on audio-video generation\n\nWho it's for: university labs that study models that make sound and video together.\n\nHow to start: download the weights with hf download, get the code from GitHub, and run the 8-GPU torchrun example [1].\n\nWatch out: you need 8 GPUs with about 240 GB each [1]. Using MAGI-2 outputs to train another model needs written permission [2].\n\nUse case B — A company that wants to test MAGI-2\n\nWho it's for: startups and companies that want to compare MAGI-2 with other video models.\n\nHow to start: email opensource@sand.ai for a commercial license before you download and test [2].\n\nWatch out: the license counts internal testing by a for-profit company as commercial use, with no revenue threshold [2].\n\nUse case C — Serving the model on a shared cluster\n\nWho it's for: research teams that already use vLLM or SGLang.\n\nHow to start: the card lists a vLLM-Omni Docker image (vllm/vllm-omni:magi-2) and an SGLang one (lmsysorg/sglang:dev-magi2) [1].\n\nWatch out: a hosted service counts as commercial use under the license [1]. The text encoder and VAEs carry their own licenses, so check those too [1].\n\nSources checked\n\nSand AI, \"MAGI-2 model card\" on Hugging Face — audio and video in one pass, T2V/I2V/R2V modes, 482B total and about 27B active parameters, 40 layers and hidden size 6144, MoE layers 2 to 37, shared token sequence, 540p/720p at 25 or 12.5 fps, stereo 44.1 kHz audio, 16 steps without classifier-free guidance, bf16 weights in 41 files (about 965 GB), four parts in other repositories with sizes and own licenses, 8 GPUs with about 240 GB each, about 146 GB per GPU with about 195 GB peak, 80 GB and 141 GB GPUs not enough, torchrun/vLLM-Omni/SGLang options and Docker image names, license summary (internal evaluation and hosted services are commercial), no release date, no benchmarks.\n\nSand AI, \"MAGI Model Community License Agreement v1.0\" — release date December 29, 2026, free non-commercial uses, written commercial license via opensource@sand.ai at Sand AI's discretion, for-profit use including internal technology selection, no threshold, training ban without written permission, derivatives, sharing rules, outputs, Acceptable Use Policy, Singapore law.\n\nHugging Face, \"model API record for sand-ai/MAGI-2\" — repository created December 20, 2026, 10:55 UTC, last changed December 29, 2026, 03:48 UTC, 41 weight shards.\n\nSand AI, \"MAGI-2 GitHub repository\" — aspect ratios, 10-second default clip, up to about 233 GB for a 30-second 25 fps clip, R2V limits, H.264 and AAC output, FP8/NVFP4 in vLLM-Omni, no release date, no benchmarks, no paper link.\n\nSand AI, \"MAGI-2: A 480B Frontier Video Generation Model\" — dated November 24, 2026, 480B total and about 28B active, up to 1080p at 25 fps, up to 30 seconds, open-source release promised later.\n\nSand AI, \"MAGI-2 Preview model card\" on Hugging Face — 114B total, about 6B active, Apache 2.0.",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "ba",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1",
+            "_type": "link",
+            "href": "https://huggingface.co/sand-ai/MAGI-2",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l4",
+            "_type": "link",
+            "href": "https://huggingface.co/sand-ai/MAGI-2",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l7",
+            "_type": "link",
+            "href": "https://huggingface.co/sand-ai/MAGI-2/blob/main/LICENSE",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s0",
+            "marks": [],
+            "text": "Sand AI has posted the weights of MAGI-2 on Hugging Face. MAGI-2 is an audio-video model that makes a video and its sound in one pass "
+          },
+          { "_type": "span", "_key": "s2", "marks": ["l1"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s3",
+            "marks": [],
+            "text": ". The model card lists 482B total parameters, with about 27B active per token "
+          },
+          { "_type": "span", "_key": "s5", "marks": ["l4"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s6",
+            "marks": [],
+            "text": ". The weights are free only for non-commercial use. Commercial use needs a separate written license from Sand AI "
+          },
+          { "_type": "span", "_key": "s8", "marks": ["l7"], "text": "[2]" },
+          { "_type": "span", "_key": "s9", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bc",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sb",
+            "marks": [],
+            "text": "Dates and scope"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bk",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "le",
+            "_type": "link",
+            "href": "https://huggingface.co/sand-ai/MAGI-2",
+            "openInNewTab": true
+          },
+          {
+            "_key": "lh",
+            "_type": "link",
+            "href": "https://github.com/SandAI-org/MAGI-2",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sd",
+            "marks": [],
+            "text": "Announced: Not stated in official sources. The MAGI-2 model card and the GitHub README give no release date "
+          },
+          { "_type": "span", "_key": "sf", "marks": ["le"], "text": "[1]" },
+          { "_type": "span", "_key": "sg", "marks": [], "text": " " },
+          { "_type": "span", "_key": "si", "marks": ["lh"], "text": "[4]" },
+          {
+            "_type": "span",
+            "_key": "sj",
+            "marks": [],
+            "text": ". DECHIVE could not confirm when the weights went public."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bs",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lm",
+            "_type": "link",
+            "href": "https://huggingface.co/sand-ai/MAGI-2/blob/main/LICENSE",
+            "openInNewTab": true
+          },
+          {
+            "_key": "lp",
+            "_type": "link",
+            "href": "https://huggingface.co/api/models/sand-ai/MAGI-2",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sl",
+            "marks": [],
+            "text": "Other dates we saw: The license file shows \"Release Date: December 29, 2026\" "
+          },
+          { "_type": "span", "_key": "sn", "marks": ["lm"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "so",
+            "marks": [],
+            "text": ". Hugging Face's public data lists the repository as created on December 20, 2026, 10:55 UTC, and last changed on December 29, 2026, 03:48 UTC "
+          },
+          { "_type": "span", "_key": "sq", "marks": ["lp"], "text": "[3]" },
+          {
+            "_type": "span",
+            "_key": "sr",
+            "marks": [],
+            "text": ". The creation date is when the repository was made, which may not be when it went public."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bu",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "st",
+            "marks": [],
+            "text": "Recorded by DECHIVE: December 30, 2026, 12:00 KST"
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b15",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lw",
+            "_type": "link",
+            "href": "https://huggingface.co/sand-ai/MAGI-2",
+            "openInNewTab": true
+          },
+          {
+            "_key": "lz",
+            "_type": "link",
+            "href": "https://github.com/SandAI-org/MAGI-2",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l12",
+            "_type": "link",
+            "href": "https://huggingface.co/sand-ai/MAGI-2",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sv",
+            "marks": [],
+            "text": "Availability: Weights on Hugging Face, code on GitHub "
+          },
+          { "_type": "span", "_key": "sx", "marks": ["lw"], "text": "[1]" },
+          { "_type": "span", "_key": "sy", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s10", "marks": ["lz"], "text": "[4]" },
+          {
+            "_type": "span",
+            "_key": "s11",
+            "marks": [],
+            "text": ". Free for non-commercial use only. The card lists 8 GPUs with about 240 GB of memory each "
+          },
+          { "_type": "span", "_key": "s13", "marks": ["l12"], "text": "[1]" },
+          { "_type": "span", "_key": "s14", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b17",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s16",
+            "marks": [],
+            "text": "What did Sand AI release?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1f",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l19",
+            "_type": "link",
+            "href": "https://huggingface.co/sand-ai/MAGI-2",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l1c",
+            "_type": "link",
+            "href": "https://huggingface.co/api/models/sand-ai/MAGI-2",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s18",
+            "marks": [],
+            "text": "Sand AI released the MAGI-2 transformer weights in bf16. The card says the weights are split into 41 safetensors files, about 965 GB in total "
+          },
+          { "_type": "span", "_key": "s1a", "marks": ["l19"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s1b",
+            "marks": [],
+            "text": ". Hugging Face's file list shows 41 weight shards "
+          },
+          { "_type": "span", "_key": "s1d", "marks": ["l1c"], "text": "[3]" },
+          { "_type": "span", "_key": "s1e", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1k",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1h",
+            "_type": "link",
+            "href": "https://huggingface.co/sand-ai/MAGI-2",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1g",
+            "marks": [],
+            "text": "MAGI-2 works in three modes, according to the model card "
+          },
+          { "_type": "span", "_key": "s1i", "marks": ["l1h"], "text": "[1]" },
+          { "_type": "span", "_key": "s1j", "marks": [], "text": ":" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1m",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1l",
+            "marks": [],
+            "text": "Text-to-video (T2V): a text prompt only."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1o",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1n",
+            "marks": [],
+            "text": "Image-to-video (I2V): a prompt plus a first-frame image."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1q",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1p",
+            "marks": [],
+            "text": "Reference-to-video (R2V): a prompt plus reference images, videos and audio."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "table",
+        "_key": "t20",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r1r",
+            "cells": [
+              "Item",
+              "What Sand AI's model card says [[1]](https://huggingface.co/sand-ai/MAGI-2)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1s",
+            "cells": ["Parameters", "482B total, about 27B active per token"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1t",
+            "cells": ["Layers", "40 layers, hidden size 6144"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1u",
+            "cells": [
+              "Mixture-of-experts",
+              "Layers 2 to 37. The first two and last two layers are dense."
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1v",
+            "cells": [
+              "Tokens",
+              "Video, audio and text tokens share one sequence on a common time axis"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1w",
+            "cells": ["Video output", "540p or 720p, at 25 or 12.5 fps"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1x",
+            "cells": ["Audio output", "Stereo, 44.1 kHz"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1y",
+            "cells": [
+              "Sampling",
+              "16 denoising steps, no classifier-free guidance"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1z",
+            "cells": ["Weights", "bf16, 41 safetensors files, about 965 GB"]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b25",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l22",
+            "_type": "link",
+            "href": "https://github.com/SandAI-org/MAGI-2",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s21",
+            "marks": [],
+            "text": "The GitHub README adds a few details "
+          },
+          { "_type": "span", "_key": "s23", "marks": ["l22"], "text": "[4]" },
+          { "_type": "span", "_key": "s24", "marks": [], "text": ":" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b27",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s26",
+            "marks": [],
+            "text": "Aspect ratios: 16:9, 9:16, 4:3, 3:4, 1:1 and 21:9."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b29",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s28",
+            "marks": [],
+            "text": "Clip length: 10 seconds by default."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2b",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2a",
+            "marks": [],
+            "text": "R2V: up to 50 images, 10 videos and 10 audio files per request."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2d",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2c",
+            "marks": [],
+            "text": "Output files: H.264 video with AAC audio."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2f",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2e",
+            "marks": [],
+            "text": "What hardware does MAGI-2 need?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2t",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2h",
+            "_type": "link",
+            "href": "https://huggingface.co/sand-ai/MAGI-2",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l2k",
+            "_type": "link",
+            "href": "https://huggingface.co/sand-ai/MAGI-2",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l2n",
+            "_type": "link",
+            "href": "https://huggingface.co/sand-ai/MAGI-2",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l2q",
+            "_type": "link",
+            "href": "https://github.com/SandAI-org/MAGI-2",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2g",
+            "marks": [],
+            "text": "MAGI-2 needs data-center hardware. The model card lists 8 GPUs with about 240 GB of memory each "
+          },
+          { "_type": "span", "_key": "s2i", "marks": ["l2h"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s2j",
+            "marks": [],
+            "text": ". Each GPU holds about 146 GB of transformer weights, with a peak of about 195 GB "
+          },
+          { "_type": "span", "_key": "s2l", "marks": ["l2k"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s2m",
+            "marks": [],
+            "text": ". The card says GPUs with 80 GB or 141 GB cannot hold the bf16 weights "
+          },
+          { "_type": "span", "_key": "s2o", "marks": ["l2n"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s2p",
+            "marks": [],
+            "text": ". The README says a 30-second, 25 fps clip can use up to about 233 GB "
+          },
+          { "_type": "span", "_key": "s2r", "marks": ["l2q"], "text": "[4]" },
+          { "_type": "span", "_key": "s2s", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2y",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2v",
+            "_type": "link",
+            "href": "https://huggingface.co/sand-ai/MAGI-2",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2u",
+            "marks": [],
+            "text": "The transformer is not the whole pipeline. The card points to four parts in other repositories "
+          },
+          { "_type": "span", "_key": "s2w", "marks": ["l2v"], "text": "[1]" },
+          { "_type": "span", "_key": "s2x", "marks": [], "text": ":" }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t34",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r2z",
+            "cells": ["Part", "Repository", "Size on the card"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r30",
+            "cells": [
+              "Video decoder (default)",
+              "sand-ai/MAGI-2-TurboVAED",
+              "0.4 GB"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r31",
+            "cells": ["Text encoder", "Qwen/Qwen3.5-27B", "56 GB"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r32",
+            "cells": ["Video VAE", "Wan-AI/Wan2.2-TI2V-5B", "2.8 GB"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r33",
+            "cells": ["Audio VAE", "earlab/EAR_VAE", "0.6 GB"]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b39",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l36",
+            "_type": "link",
+            "href": "https://huggingface.co/sand-ai/MAGI-2",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s35",
+            "marks": [],
+            "text": "The card says these other parts keep their own authors' licenses "
+          },
+          { "_type": "span", "_key": "s37", "marks": ["l36"], "text": "[1]" },
+          { "_type": "span", "_key": "s38", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3g",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3d",
+            "_type": "link",
+            "href": "https://huggingface.co/sand-ai/MAGI-2",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3a",
+            "marks": [],
+            "text": "You can run MAGI-2 with Sand AI's own code using "
+          },
+          {
+            "_type": "span",
+            "_key": "s3b",
+            "marks": ["code"],
+            "text": "torchrun"
+          },
+          {
+            "_type": "span",
+            "_key": "s3c",
+            "marks": [],
+            "text": " on 8 GPUs. The card also lists vLLM-Omni and SGLang as other ways to serve it "
+          },
+          { "_type": "span", "_key": "s3e", "marks": ["l3d"], "text": "[1]" },
+          { "_type": "span", "_key": "s3f", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3i",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3h",
+            "marks": [],
+            "text": "Who can use MAGI-2 for free?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3n",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3k",
+            "_type": "link",
+            "href": "https://huggingface.co/sand-ai/MAGI-2/blob/main/LICENSE",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3j",
+            "marks": [],
+            "text": "MAGI-2 is under the MAGI Model Community License Agreement v1.0 "
+          },
+          { "_type": "span", "_key": "s3l", "marks": ["l3k"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "s3m",
+            "marks": [],
+            "text": ". Free use covers non-commercial work only."
+          }
+        ]
+      },
+      {
+        "_type": "relatedImage",
+        "_key": "i3o",
+        "alt": "Two-column chart titled 'MAGI-2 weights: who can use them for free?'. Left column, 'Free under the license': personal learning and creative work; non-profit teaching; academic research; non-profit open-source research; non-commercial fine-tunes, LoRAs and quantizations. Right column, 'Needs written OK from Sand AI': any use by a for-profit company, even internal tests; hosted services; training other models on MAGI-2 or its outputs; no revenue or user threshold. Source line: MAGI Model Community License Agreement v1.0, release date December 29, 2026.",
+        "caption": "MAGI-2 is free only for non-commercial use; any for-profit use, even internal testing, needs a written license from Sand AI. Information: MAGI Model Community License v1.0 · DECHIVE",
+        "asset": {
+          "_id": "460381fe0c37ba86614b8d01d8da6b9180867b49-1672x941",
+          "url": "/media/460381fe0c37ba86614b8d01d8da6b9180867b49-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
+        "_type": "table",
+        "_key": "t40",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r3p",
+            "cells": [
+              "Topic",
+              "What the license says [[2]](https://huggingface.co/sand-ai/MAGI-2/blob/main/LICENSE)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3q",
+            "cells": [
+              "Free uses",
+              "Personal learning, personal non-commercial creative work, non-profit teaching, academic research, non-profit open-source research projects, and internal evaluations run independently by non-profit organizations. The list ends with \"that generate no revenue.\" The text does not make clear whether this applies only to the non-profit evaluations or also to open-source projects."
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3r",
+            "cells": [
+              "Commercial use",
+              "Needs a separate written license. Requests go to opensource@sand.ai. Sand AI decides whether to approve."
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3s",
+            "cells": [
+              "For-profit companies",
+              "Commercial use includes \"any use by a for-profit organization, including internal technology selection.\" This applies whether or not money is earned."
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3t",
+            "cells": [
+              "Size threshold",
+              "None. The license says the rule applies \"without any threshold based on revenue, number of users, number of calls or scale of use.\""
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3u",
+            "cells": [
+              "Training other models",
+              "Using MAGI-2 or its outputs to train, fine-tune or distill other AI models needs prior written permission"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3v",
+            "cells": [
+              "Derivatives",
+              "Fine-tunes, LoRAs, quantizations and similar are derivatives. Non-commercial derivatives are allowed. They stay under the license."
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3w",
+            "cells": [
+              "Sharing",
+              "Non-commercial only. Copies must include the license and NOTICE file, and derivatives must say they are based on MAGI."
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3x",
+            "cells": [
+              "Outputs",
+              "Sand AI claims no ownership of outputs. Output use still falls under the commercial and training rules."
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3y",
+            "cells": [
+              "Banned uses",
+              "An Acceptable Use Policy in Annex 1. It bans, among other things, deepfakes of real people without consent and military uses."
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3z",
+            "cells": ["Governing law", "Singapore"]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b45",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l42",
+            "_type": "link",
+            "href": "https://huggingface.co/sand-ai/MAGI-2",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s41",
+            "marks": [],
+            "text": "The model card sums up the same split. It says internal evaluation by for-profit organizations and hosted services count as commercial use "
+          },
+          { "_type": "span", "_key": "s43", "marks": ["l42"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s44",
+            "marks": [],
+            "text": ". This is a summary, not legal advice."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b47",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s46",
+            "marks": [],
+            "text": "What the official sources don't say"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b49",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s48",
+            "marks": [],
+            "text": "When the weights went public. The model card and README have no date."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4h",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4b",
+            "_type": "link",
+            "href": "https://huggingface.co/sand-ai/MAGI-2",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l4e",
+            "_type": "link",
+            "href": "https://github.com/SandAI-org/MAGI-2",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4a",
+            "marks": [],
+            "text": "Any benchmark or quality scores. DECHIVE found none on the model card or the README "
+          },
+          { "_type": "span", "_key": "s4c", "marks": ["l4b"], "text": "[1]" },
+          { "_type": "span", "_key": "s4d", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s4f", "marks": ["l4e"], "text": "[4]" },
+          { "_type": "span", "_key": "s4g", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4j",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4i",
+            "marks": [],
+            "text": "A technical report or paper for the released weights. The card and README link none."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4l",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4k",
+            "marks": [],
+            "text": "The longest clip MAGI-2 can make. The README gives a 10-second default and a memory figure for a 30-second clip, but no stated maximum."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4n",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4m",
+            "marks": [],
+            "text": "What a commercial license costs, or how long approval takes."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4s",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4p",
+            "_type": "link",
+            "href": "https://huggingface.co/sand-ai/MAGI-2/blob/main/LICENSE",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4o",
+            "marks": [],
+            "text": "Whether non-profit open-source projects must earn no revenue to stay free. The license's \"that generate no revenue\" wording can be read either way "
+          },
+          { "_type": "span", "_key": "s4q", "marks": ["l4p"], "text": "[2]" },
+          { "_type": "span", "_key": "s4r", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4u",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4t",
+            "marks": [],
+            "text": "Whether the released weights are the same model as the one in Sand AI's November blog post. The blog says 480B and about 28B active; the model card says 482B and about 27B active (see \"Before\")."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4z",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4w",
+            "_type": "link",
+            "href": "https://github.com/SandAI-org/MAGI-2",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4v",
+            "marks": [],
+            "text": "How much memory a quantized MAGI-2 needs. The README says vLLM-Omni supports FP8/NVFP4 quantization with layerwise offload for 80 GB+ GPUs, but DECHIVE found no memory or speed figures for it "
+          },
+          { "_type": "span", "_key": "s4x", "marks": ["l4w"], "text": "[4]" },
+          { "_type": "span", "_key": "s4y", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      }
+    ],
+    "changes": [
+      {
+        "_type": "block",
+        "_key": "b51",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s50", "marks": [], "text": "Before" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5c",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l53",
+            "_type": "link",
+            "href": "https://sand.ai/blog/magi-2/",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l56",
+            "_type": "link",
+            "href": "https://sand.ai/blog/magi-2/",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l59",
+            "_type": "link",
+            "href": "https://huggingface.co/sand-ai/MAGI-2-preview",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s52",
+            "marks": [],
+            "text": "On November 24, 2026, Sand AI's blog introduced MAGI-2 as \"A 480B Frontier Video Generation Model.\" The post gave about 28B active parameters, up to 1080p at 25 fps, and clips up to 30 seconds "
+          },
+          { "_type": "span", "_key": "s54", "marks": ["l53"], "text": "[5]" },
+          {
+            "_type": "span",
+            "_key": "s55",
+            "marks": [],
+            "text": ". The post said the weights were coming: \"We will follow up soon with open-source releases and a detailed technical report\" "
+          },
+          { "_type": "span", "_key": "s57", "marks": ["l56"], "text": "[5]" },
+          {
+            "_type": "span",
+            "_key": "s58",
+            "marks": [],
+            "text": ". The open model at that point was MAGI-2 Preview, with 114B total and about 6B active parameters, under Apache 2.0 "
+          },
+          { "_type": "span", "_key": "s5a", "marks": ["l59"], "text": "[6]" },
+          { "_type": "span", "_key": "s5b", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5e",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s5d", "marks": [], "text": "Now" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5p",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5g",
+            "_type": "link",
+            "href": "https://huggingface.co/sand-ai/MAGI-2",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l5j",
+            "_type": "link",
+            "href": "https://huggingface.co/sand-ai/MAGI-2-preview",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l5m",
+            "_type": "link",
+            "href": "https://huggingface.co/sand-ai/MAGI-2/blob/main/LICENSE",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5f",
+            "marks": [],
+            "text": "The MAGI-2 weights are on Hugging Face. The model card lists 482B total and about 27B active parameters, with 540p or 720p output "
+          },
+          { "_type": "span", "_key": "s5h", "marks": ["l5g"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s5i",
+            "marks": [],
+            "text": ". The license changed too. MAGI-2 Preview used Apache 2.0 "
+          },
+          { "_type": "span", "_key": "s5k", "marks": ["l5j"], "text": "[6]" },
+          {
+            "_type": "span",
+            "_key": "s5l",
+            "marks": [],
+            "text": ". MAGI-2 uses the MAGI Model Community License, which is free for non-commercial use only "
+          },
+          { "_type": "span", "_key": "s5n", "marks": ["l5m"], "text": "[2]" },
+          { "_type": "span", "_key": "s5o", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5r",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5q",
+            "marks": [],
+            "text": "What it means — DECHIVE's read"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5t",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5s",
+            "marks": [],
+            "text": "\"Open weights\" here does not mean free for business. Under the license, a for-profit company needs a written license even to try MAGI-2 inside the company. There is no small-company exception. That is stricter than the Apache 2.0 license on MAGI-2 Preview."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5v",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5u",
+            "marks": [],
+            "text": "Most people cannot run MAGI-2 at home. The card asks for 8 GPUs with about 240 GB each, and says 80 GB and 141 GB GPUs cannot hold the bf16 weights. In practice, the weights may matter most to research labs with large clusters."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5x",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5w",
+            "marks": [],
+            "text": "The numbers in the November blog and the model card do not fully match. The card lists 540p and 720p, while the blog said up to 1080p. DECHIVE could not confirm whether these describe the same checkpoint or different settings."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5z",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5y",
+            "marks": [],
+            "text": "Sand AI has not published quality scores for the released weights. Until outside tests appear, there is no way to compare MAGI-2 with other video models from these sources."
+          }
+        ]
+      }
+    ],
+    "possibilities": [
+      {
+        "_type": "block",
+        "_key": "b61",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s60",
+            "marks": [],
+            "text": "Use case A — Academic research on audio-video generation"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b63",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s62",
+            "marks": [],
+            "text": "Who it's for: university labs that study models that make sound and video together."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6c",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l69",
+            "_type": "link",
+            "href": "https://huggingface.co/sand-ai/MAGI-2",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s64",
+            "marks": [],
+            "text": "How to start: download the weights with "
+          },
+          {
+            "_type": "span",
+            "_key": "s65",
+            "marks": ["code"],
+            "text": "hf download"
+          },
+          {
+            "_type": "span",
+            "_key": "s66",
+            "marks": [],
+            "text": ", get the code from GitHub, and run the 8-GPU "
+          },
+          {
+            "_type": "span",
+            "_key": "s67",
+            "marks": ["code"],
+            "text": "torchrun"
+          },
+          { "_type": "span", "_key": "s68", "marks": [], "text": " example " },
+          { "_type": "span", "_key": "s6a", "marks": ["l69"], "text": "[1]" },
+          { "_type": "span", "_key": "s6b", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6k",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6e",
+            "_type": "link",
+            "href": "https://huggingface.co/sand-ai/MAGI-2",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l6h",
+            "_type": "link",
+            "href": "https://huggingface.co/sand-ai/MAGI-2/blob/main/LICENSE",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6d",
+            "marks": [],
+            "text": "Watch out: you need 8 GPUs with about 240 GB each "
+          },
+          { "_type": "span", "_key": "s6f", "marks": ["l6e"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s6g",
+            "marks": [],
+            "text": ". Using MAGI-2 outputs to train another model needs written permission "
+          },
+          { "_type": "span", "_key": "s6i", "marks": ["l6h"], "text": "[2]" },
+          { "_type": "span", "_key": "s6j", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6m",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6l",
+            "marks": [],
+            "text": "Use case B — A company that wants to test MAGI-2"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6o",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6n",
+            "marks": [],
+            "text": "Who it's for: startups and companies that want to compare MAGI-2 with other video models."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6t",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6q",
+            "_type": "link",
+            "href": "https://huggingface.co/sand-ai/MAGI-2/blob/main/LICENSE",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6p",
+            "marks": [],
+            "text": "How to start: email opensource@sand.ai for a commercial license before you download and test "
+          },
+          { "_type": "span", "_key": "s6r", "marks": ["l6q"], "text": "[2]" },
+          { "_type": "span", "_key": "s6s", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6y",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6v",
+            "_type": "link",
+            "href": "https://huggingface.co/sand-ai/MAGI-2/blob/main/LICENSE",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6u",
+            "marks": [],
+            "text": "Watch out: the license counts internal testing by a for-profit company as commercial use, with no revenue threshold "
+          },
+          { "_type": "span", "_key": "s6w", "marks": ["l6v"], "text": "[2]" },
+          { "_type": "span", "_key": "s6x", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b70",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6z",
+            "marks": [],
+            "text": "Use case C — Serving the model on a shared cluster"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b72",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s71",
+            "marks": [],
+            "text": "Who it's for: research teams that already use vLLM or SGLang."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7b",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l78",
+            "_type": "link",
+            "href": "https://huggingface.co/sand-ai/MAGI-2",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s73",
+            "marks": [],
+            "text": "How to start: the card lists a vLLM-Omni Docker image ("
+          },
+          {
+            "_type": "span",
+            "_key": "s74",
+            "marks": ["code"],
+            "text": "vllm/vllm-omni:magi-2"
+          },
+          {
+            "_type": "span",
+            "_key": "s75",
+            "marks": [],
+            "text": ") and an SGLang one ("
+          },
+          {
+            "_type": "span",
+            "_key": "s76",
+            "marks": ["code"],
+            "text": "lmsysorg/sglang:dev-magi2"
+          },
+          { "_type": "span", "_key": "s77", "marks": [], "text": ") " },
+          { "_type": "span", "_key": "s79", "marks": ["l78"], "text": "[1]" },
+          { "_type": "span", "_key": "s7a", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7j",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l7d",
+            "_type": "link",
+            "href": "https://huggingface.co/sand-ai/MAGI-2",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l7g",
+            "_type": "link",
+            "href": "https://huggingface.co/sand-ai/MAGI-2",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7c",
+            "marks": [],
+            "text": "Watch out: a hosted service counts as commercial use under the license "
+          },
+          { "_type": "span", "_key": "s7e", "marks": ["l7d"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s7f",
+            "marks": [],
+            "text": ". The text encoder and VAEs carry their own licenses, so check those too "
+          },
+          { "_type": "span", "_key": "s7h", "marks": ["l7g"], "text": "[1]" },
+          { "_type": "span", "_key": "s7i", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7l",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7k",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7q",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l7n",
+            "_type": "link",
+            "href": "https://huggingface.co/sand-ai/MAGI-2",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7m",
+            "marks": [],
+            "text": "Sand AI, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s7o",
+            "marks": ["l7n"],
+            "text": "MAGI-2 model card"
+          },
+          {
+            "_type": "span",
+            "_key": "s7p",
+            "marks": [],
+            "text": "\" on Hugging Face — audio and video in one pass, T2V/I2V/R2V modes, 482B total and about 27B active parameters, 40 layers and hidden size 6144, MoE layers 2 to 37, shared token sequence, 540p/720p at 25 or 12.5 fps, stereo 44.1 kHz audio, 16 steps without classifier-free guidance, bf16 weights in 41 files (about 965 GB), four parts in other repositories with sizes and own licenses, 8 GPUs with about 240 GB each, about 146 GB per GPU with about 195 GB peak, 80 GB and 141 GB GPUs not enough, torchrun/vLLM-Omni/SGLang options and Docker image names, license summary (internal evaluation and hosted services are commercial), no release date, no benchmarks."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b7v",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l7s",
+            "_type": "link",
+            "href": "https://huggingface.co/sand-ai/MAGI-2/blob/main/LICENSE",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7r",
+            "marks": [],
+            "text": "Sand AI, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s7t",
+            "marks": ["l7s"],
+            "text": "MAGI Model Community License Agreement v1.0"
+          },
+          {
+            "_type": "span",
+            "_key": "s7u",
+            "marks": [],
+            "text": "\" — release date December 29, 2026, free non-commercial uses, written commercial license via opensource@sand.ai at Sand AI's discretion, for-profit use including internal technology selection, no threshold, training ban without written permission, derivatives, sharing rules, outputs, Acceptable Use Policy, Singapore law."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b80",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l7x",
+            "_type": "link",
+            "href": "https://huggingface.co/api/models/sand-ai/MAGI-2",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7w",
+            "marks": [],
+            "text": "Hugging Face, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s7y",
+            "marks": ["l7x"],
+            "text": "model API record for sand-ai/MAGI-2"
+          },
+          {
+            "_type": "span",
+            "_key": "s7z",
+            "marks": [],
+            "text": "\" — repository created December 20, 2026, 10:55 UTC, last changed December 29, 2026, 03:48 UTC, 41 weight shards."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b85",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l82",
+            "_type": "link",
+            "href": "https://github.com/SandAI-org/MAGI-2",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s81",
+            "marks": [],
+            "text": "Sand AI, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s83",
+            "marks": ["l82"],
+            "text": "MAGI-2 GitHub repository"
+          },
+          {
+            "_type": "span",
+            "_key": "s84",
+            "marks": [],
+            "text": "\" — aspect ratios, 10-second default clip, up to about 233 GB for a 30-second 25 fps clip, R2V limits, H.264 and AAC output, FP8/NVFP4 in vLLM-Omni, no release date, no benchmarks, no paper link."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b8a",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l87",
+            "_type": "link",
+            "href": "https://sand.ai/blog/magi-2/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s86",
+            "marks": [],
+            "text": "Sand AI, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s88",
+            "marks": ["l87"],
+            "text": "MAGI-2: A 480B Frontier Video Generation Model"
+          },
+          {
+            "_type": "span",
+            "_key": "s89",
+            "marks": [],
+            "text": "\" — dated November 24, 2026, 480B total and about 28B active, up to 1080p at 25 fps, up to 30 seconds, open-source release promised later."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b8f",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l8c",
+            "_type": "link",
+            "href": "https://huggingface.co/sand-ai/MAGI-2-preview",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8b",
+            "marks": [],
+            "text": "Sand AI, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s8d",
+            "marks": ["l8c"],
+            "text": "MAGI-2 Preview model card"
+          },
+          {
+            "_type": "span",
+            "_key": "s8e",
+            "marks": [],
+            "text": "\" on Hugging Face — 114B total, about 6B active, Apache 2.0."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      }
+    ],
+    "officialLink": "https://huggingface.co/sand-ai/MAGI-2",
+    "officialLinkLabel": "Sand AI — MAGI-2 model card on Hugging Face"
+  },
+  {
     "_id": "ai-update-claude-desktop-pc-profiling-module-turned-off",
     "title": "Anthropic turns off Claude Desktop PC check aimed at resellers",
     "summary": "Anthropic's Addy Osmani says a hidden Claude Desktop device check was a test on some accounts to catch account farms and resellers, did not read chats, and is off. See what researchers say it checked, who was in scope, and what is still unanswered.",
