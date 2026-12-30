@@ -1,5 +1,1417 @@
 [
   {
+    "_id": "ai-update-google-gemini-4-hydrogen-carbon-code-stolen-test-environment",
+    "title": "Google says attacker copied Gemini 4 Hydrogen and Carbon code",
+    "summary": "Google says an attacker exploited an employee credential flaw and copied Gemini 4 Hydrogen and Carbon code. See the scope and what API users should know.",
+    "slug": "google-gemini-4-hydrogen-carbon-code-stolen-test-environment",
+    "publishedAt": "2026-12-30T03:00:00.000Z",
+    "updatedAt": "2026-12-30T00:02:10+09:00",
+    "thumbnail": {
+      "_type": "image",
+      "alt": "Google blog post titled \"Unauthorized exfiltration from a testing environment,\" dated Dec 29, 2026, by Heather Adkins, VP, Security Engineering, and Chris Betz, CISO, Google Cloud.",
+      "caption": "Source: Google official blog post \"Unauthorized exfiltration from a testing environment\" (screenshot)",
+      "asset": {
+        "_id": "20120333722856c23bd4a57870cb9a304b7c604d-1672x941",
+        "url": "/media/20120333722856c23bd4a57870cb9a304b7c604d-1672x941",
+        "metadata": {
+          "dimensions": {
+            "width": 1672,
+            "height": 941,
+            "aspectRatio": 1.7768331562167907
+          }
+        }
+      }
+    },
+    "bodyText": "An attacker broke into a Google cloud testing environment and took copies of code from two Gemini 4 models, Google says. Google names the models as Gemini 4 Hydrogen and Gemini 4 Carbon [1]. The attacker got in by using \"a vulnerability involving an employee credential\" [1]. Google says it found no sign of access to customer, user or training data [1]. Google gave no steps for API users to take.\n\nDates and scope\n\nAnnounced: December 29, 2026, in a Google blog post by Heather Adkins (VP, Security Engineering) and Chris Betz (CISO, Google Cloud) [1]. Google's parent company, Alphabet, filed a Form 8-K with the US Securities and Exchange Commission (SEC) on the same day, under Item 1.05, \"Material Cybersecurity Incidents\" [2] [3]. The blog post shows a date but no time.\n\nWhen it happened: December 24 and 25, 2026 [1] [2].\n\nRecorded by DECHIVE: December 30, 2026, 12:00 KST\n\nWho is affected: Google says its \"products and operations continue to operate normally\" [1]. Steps for customers or API users: Not stated in official sources.\n\nWhat did Google say happened?\n\nGoogle's blog post and Alphabet's 8-K tell the same story in almost the same words [1] [2]:\n\nOn December 24 and 25, 2026, an attacker got into \"a standalone cloud testing environment hosting Gemini models.\"\n\nThe attacker used a flaw involving an employee credential.\n\nThe attacker took copies of code from versions of Gemini 4 Hydrogen and Gemini 4 Carbon. Google calls them \"widely available\" models.\n\nGoogle's security teams blocked the attacker's access to the testing environment.\n\nGoogle is working with law enforcement to investigate and to identify the attacker.\n\nGoogle does not say when it first spotted the attacker. The blog only says security teams \"recently identified\" the access [1].\n\nWhat was affected, and what was not?\n\nNote the wording. Google says \"no signs\" and \"no indication.\" That is what Google has found so far. It is not the same as saying the attacker certainly did not reach these things.\n\nDo Gemini API users need to do anything?\n\nGoogle has not asked API users to do anything. The blog post and the 8-K give no customer steps. Neither one mentions API keys, the Gemini API, or Vertex AI [1] [2].\n\nBoth models are in Google's developer model list. Gemini 4 Carbon has the model code gemini-4-carbon, and Gemini 4 Hydrogen has the endpoint gemini-4-hydrogen [4]. When DECHIVE checked the page on December 30, 2026, it showed no security notice [4].\n\nWhat else did Google say?\n\nGoogle says it has seen \"a number of attempts to access, distill, or exfiltrate code of AI models\" from Google and other AI companies [1]. Google lists its defenses: automated detection, anti-distillation sampling, rapid account enforcement, and the controls of Google's Secure AI Framework (SAIF) [1]. The post does not say whether this incident was part of those campaigns.\n\nGoogle says it will keep sharing threat intelligence, working with partners and strengthening its defenses [1].\n\nWhat the official sources don't say\n\nWhat \"code\" means here. Google does not say whether it is model weights, serving code, training code or something else.\n\nWhich \"versions\" of the two models were copied, or how they differ from the models in the API.\n\nWhat the employee credential flaw was, and whether it has been fixed.\n\nWhen Google detected the intrusion. The blog says only \"recently.\"\n\nWho the attacker is, or whether the copied code has appeared anywhere.\n\nAny steps for customers, API users or developers.\n\nWhether Alphabet expects a financial impact. The 8-K text DECHIVE read does not say. Before\n\nGemini 4 Hydrogen and Gemini 4 Carbon were listed for developers in Google's model docs [4]. Google had not reported any break-in involving them.\n\nNow\n\nGoogle says an attacker copied code from versions of both models out of a standalone testing environment on December 24 and 25, 2026 [1]. Alphabet reported the incident to the SEC under Item 1.05 on December 29, 2026 [2]. Google says products run normally and it saw no signs of access to customer, user or training data [1].\n\nWhat it means — DECHIVE's read\n\nFor most API users, nothing in Google's statement points to an action. Google says it saw no signs of access to customer or user data, and it did not mention API keys. If that changes, Google would likely update the blog or file again. That is our guess, not a Google promise.\n\nThe open question is the word \"code.\" If the copied code includes model weights, someone could in theory run a copy of the models outside Google. If it is only surrounding software, the risk is different. Google has not said which, so we do not know.\n\nThe way in matters for other teams too. A test environment was reached through one employee credential. Testing setups can get less attention than production. That is our general view, not a detail Google has confirmed about its own setup. Use case A — A developer who calls Gemini 4 models by API\n\nWho it's for: people whose apps call gemini-4-carbon or gemini-4-hydrogen [4].\n\nHow to start: read Google's blog post and watch it for updates [1]. Check the model docs page for notices [4].\n\nWatch out: Google has not asked you to rotate keys. You may still do it as normal practice, but it is not a fix for this incident.\n\nUse case B — A security team that runs its own AI test environments\n\nWho it's for: teams that host models or model code outside production.\n\nHow to start: check who can sign in to test environments and with which credentials. Google's case started with an employee credential [1].\n\nWatch out: Google did not explain the exact flaw, so do not copy its case too closely.\n\nUse case C — A compliance or risk lead tracking vendor incidents\n\nWho it's for: people who record incidents at AI vendors.\n\nHow to start: save Alphabet's 8-K and the filing index as the official record [2] [3].\n\nWatch out: the 8-K does not say whether weights were taken or what the financial effect is.\n\nSources checked\n\nGoogle, \"Unauthorized exfiltration from a testing environment\" — Dec 29, 2026 date, authors and titles, December 24 and 25, 2026 intrusion, standalone cloud testing environment, employee credential flaw, code copied from versions of Gemini 4 Hydrogen and Gemini 4 Carbon, \"widely available,\" access blocked, no signs of tampering, insider involvement or data access, no indication of access to other models, products running normally, law enforcement, other attack attempts and defenses, no customer steps, no mention of weights or API keys.\n\nAlphabet Inc., \"Form 8-K, Item 1.05\" on SEC EDGAR — same incident facts as the blog, signed December 29, 2026; no mention of weights, API or financial impact.\n\nSEC EDGAR, \"Alphabet 8-K filing index, accession no. 0001652044-26-000091\" — filing date December 29, 2026, Item 1.05, period of report December 24, 2026.\n\nGoogle, \"Gemini models\" developer docs — model code gemini-4-carbon, endpoint gemini-4-hydrogen, no security notice as of December 30, 2026.",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "ba",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1",
+            "_type": "link",
+            "href": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l4",
+            "_type": "link",
+            "href": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l7",
+            "_type": "link",
+            "href": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s0",
+            "marks": [],
+            "text": "An attacker broke into a Google cloud testing environment and took copies of code from two Gemini 4 models, Google says. Google names the models as Gemini 4 Hydrogen and Gemini 4 Carbon "
+          },
+          { "_type": "span", "_key": "s2", "marks": ["l1"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s3",
+            "marks": [],
+            "text": ". The attacker got in by using \"a vulnerability involving an employee credential\" "
+          },
+          { "_type": "span", "_key": "s5", "marks": ["l4"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s6",
+            "marks": [],
+            "text": ". Google says it found no sign of access to customer, user or training data "
+          },
+          { "_type": "span", "_key": "s8", "marks": ["l7"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s9",
+            "marks": [],
+            "text": ". Google gave no steps for API users to take."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bc",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sb",
+            "marks": [],
+            "text": "Dates and scope"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bn",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "le",
+            "_type": "link",
+            "href": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+            "openInNewTab": true
+          },
+          {
+            "_key": "lh",
+            "_type": "link",
+            "href": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm",
+            "openInNewTab": true
+          },
+          {
+            "_key": "lk",
+            "_type": "link",
+            "href": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/0001652044-26-000091-index.htm",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sd",
+            "marks": [],
+            "text": "Announced: December 29, 2026, in a Google blog post by Heather Adkins (VP, Security Engineering) and Chris Betz (CISO, Google Cloud) "
+          },
+          { "_type": "span", "_key": "sf", "marks": ["le"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "sg",
+            "marks": [],
+            "text": ". Google's parent company, Alphabet, filed a Form 8-K with the US Securities and Exchange Commission (SEC) on the same day, under Item 1.05, \"Material Cybersecurity Incidents\" "
+          },
+          { "_type": "span", "_key": "si", "marks": ["lh"], "text": "[2]" },
+          { "_type": "span", "_key": "sj", "marks": [], "text": " " },
+          { "_type": "span", "_key": "sl", "marks": ["lk"], "text": "[3]" },
+          {
+            "_type": "span",
+            "_key": "sm",
+            "marks": [],
+            "text": ". The blog post shows a date but no time."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bv",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lp",
+            "_type": "link",
+            "href": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+            "openInNewTab": true
+          },
+          {
+            "_key": "ls",
+            "_type": "link",
+            "href": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "so",
+            "marks": [],
+            "text": "When it happened: December 24 and 25, 2026 "
+          },
+          { "_type": "span", "_key": "sq", "marks": ["lp"], "text": "[1]" },
+          { "_type": "span", "_key": "sr", "marks": [], "text": " " },
+          { "_type": "span", "_key": "st", "marks": ["ls"], "text": "[2]" },
+          { "_type": "span", "_key": "su", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bx",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sw",
+            "marks": [],
+            "text": "Recorded by DECHIVE: December 30, 2026, 12:00 KST"
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b12",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lz",
+            "_type": "link",
+            "href": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sy",
+            "marks": [],
+            "text": "Who is affected: Google says its \"products and operations continue to operate normally\" "
+          },
+          { "_type": "span", "_key": "s10", "marks": ["lz"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s11",
+            "marks": [],
+            "text": ". Steps for customers or API users: Not stated in official sources."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b14",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s13",
+            "marks": [],
+            "text": "What did Google say happened?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1c",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l16",
+            "_type": "link",
+            "href": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l19",
+            "_type": "link",
+            "href": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s15",
+            "marks": [],
+            "text": "Google's blog post and Alphabet's 8-K tell the same story in almost the same words "
+          },
+          { "_type": "span", "_key": "s17", "marks": ["l16"], "text": "[1]" },
+          { "_type": "span", "_key": "s18", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s1a", "marks": ["l19"], "text": "[2]" },
+          { "_type": "span", "_key": "s1b", "marks": [], "text": ":" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1e",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1d",
+            "marks": [],
+            "text": "On December 24 and 25, 2026, an attacker got into \"a standalone cloud testing environment hosting Gemini models.\""
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1g",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1f",
+            "marks": [],
+            "text": "The attacker used a flaw involving an employee credential."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1i",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1h",
+            "marks": [],
+            "text": "The attacker took copies of code from versions of Gemini 4 Hydrogen and Gemini 4 Carbon. Google calls them \"widely available\" models."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1k",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1j",
+            "marks": [],
+            "text": "Google's security teams blocked the attacker's access to the testing environment."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1m",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1l",
+            "marks": [],
+            "text": "Google is working with law enforcement to investigate and to identify the attacker."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1r",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1o",
+            "_type": "link",
+            "href": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1n",
+            "marks": [],
+            "text": "Google does not say when it first spotted the attacker. The blog only says security teams \"recently identified\" the access "
+          },
+          { "_type": "span", "_key": "s1p", "marks": ["l1o"], "text": "[1]" },
+          { "_type": "span", "_key": "s1q", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "relatedImage",
+        "_key": "i1s",
+        "alt": "Three-panel chart titled \"Gemini 4 test-environment breach: what Google says,\" based on the Google blog post (Dec 29, 2026) and Alphabet 8-K (filed Dec 29, 2026). Panel 1, What happened: Dec 24–25, 2026; intrusion into a standalone cloud testing environment; attacker used a flaw involving an employee credential; access blocked. Panel 2, What was copied: copies of code from versions of Gemini 4 Hydrogen and Gemini 4 Carbon; model weights not stated. Panel 3, No signs found of: model tampering, insider involvement, access to customer, user or training data, access to other models.",
+        "caption": "Google says code from two Gemini 4 models was copied, and it found no sign that customer, user or training data was touched. Information: Google blog, Alphabet 8-K · DECHIVE",
+        "asset": {
+          "_id": "9efabc8e4f3bd71f8e679cb0e7834e7122a42b6f-1672x941",
+          "url": "/media/9efabc8e4f3bd71f8e679cb0e7834e7122a42b6f-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
+        "_type": "block",
+        "_key": "b1u",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1t",
+            "marks": [],
+            "text": "What was affected, and what was not?"
+          }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t25",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r1v",
+            "cells": ["Item", "What Google says"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1w",
+            "cells": [
+              "Place",
+              "A standalone cloud testing environment hosting Gemini models [[1]](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1x",
+            "cells": [
+              "Way in",
+              "A vulnerability involving an employee credential [[1]](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1y",
+            "cells": [
+              "Taken",
+              "Copies of code from versions of Gemini 4 Hydrogen and Gemini 4 Carbon [[1]](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1z",
+            "cells": [
+              "Model weights",
+              "Not mentioned in the blog post or the 8-K [[1]](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/) [[2]](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r20",
+            "cells": [
+              "Model tampering",
+              "\"No signs\" [[1]](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r21",
+            "cells": [
+              "Insider involvement",
+              "\"No signs\" [[1]](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r22",
+            "cells": [
+              "Customer, user or training data",
+              "No signs of unauthorized access [[1]](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r23",
+            "cells": [
+              "Other Google models",
+              "No indication of access, \"including our unreleased, next-generation offerings\" [[1]](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r24",
+            "cells": [
+              "Products and operations",
+              "Running normally [[1]](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/)"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b27",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s26",
+            "marks": [],
+            "text": "Note the wording. Google says \"no signs\" and \"no indication.\" That is what Google has found so far. It is not the same as saying the attacker certainly did not reach these things."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b29",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s28",
+            "marks": [],
+            "text": "Do Gemini API users need to do anything?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2h",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2b",
+            "_type": "link",
+            "href": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l2e",
+            "_type": "link",
+            "href": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2a",
+            "marks": [],
+            "text": "Google has not asked API users to do anything. The blog post and the 8-K give no customer steps. Neither one mentions API keys, the Gemini API, or Vertex AI "
+          },
+          { "_type": "span", "_key": "s2c", "marks": ["l2b"], "text": "[1]" },
+          { "_type": "span", "_key": "s2d", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s2f", "marks": ["l2e"], "text": "[2]" },
+          { "_type": "span", "_key": "s2g", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2t",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2n",
+            "_type": "link",
+            "href": "https://aistudio.google.com/docs/models",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l2q",
+            "_type": "link",
+            "href": "https://aistudio.google.com/docs/models",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2i",
+            "marks": [],
+            "text": "Both models are in Google's developer model list. Gemini 4 Carbon has the model code "
+          },
+          {
+            "_type": "span",
+            "_key": "s2j",
+            "marks": ["code"],
+            "text": "gemini-4-carbon"
+          },
+          {
+            "_type": "span",
+            "_key": "s2k",
+            "marks": [],
+            "text": ", and Gemini 4 Hydrogen has the endpoint "
+          },
+          {
+            "_type": "span",
+            "_key": "s2l",
+            "marks": ["code"],
+            "text": "gemini-4-hydrogen"
+          },
+          { "_type": "span", "_key": "s2m", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s2o", "marks": ["l2n"], "text": "[4]" },
+          {
+            "_type": "span",
+            "_key": "s2p",
+            "marks": [],
+            "text": ". When DECHIVE checked the page on December 30, 2026, it showed no security notice "
+          },
+          { "_type": "span", "_key": "s2r", "marks": ["l2q"], "text": "[4]" },
+          { "_type": "span", "_key": "s2s", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t2z",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r2u",
+            "cells": ["Question", "Answer from official sources"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2v",
+            "cells": [
+              "Should I change my API keys?",
+              "Not stated. Google did not say API keys were involved."
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2w",
+            "cells": [
+              "Is my prompt or account data exposed?",
+              "Google says it saw no signs of access to customer or user data [[1]](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/)."
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2x",
+            "cells": [
+              "Will the models change or be paused?",
+              "Not stated. Google says products run normally [[1]](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/)."
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2y",
+            "cells": [
+              "Were the models tampered with?",
+              "Google says there are no signs of model tampering [[1]](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/)."
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b31",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s30",
+            "marks": [],
+            "text": "What else did Google say?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b39",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l33",
+            "_type": "link",
+            "href": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l36",
+            "_type": "link",
+            "href": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s32",
+            "marks": [],
+            "text": "Google says it has seen \"a number of attempts to access, distill, or exfiltrate code of AI models\" from Google and other AI companies "
+          },
+          { "_type": "span", "_key": "s34", "marks": ["l33"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s35",
+            "marks": [],
+            "text": ". Google lists its defenses: automated detection, anti-distillation sampling, rapid account enforcement, and the controls of Google's Secure AI Framework (SAIF) "
+          },
+          { "_type": "span", "_key": "s37", "marks": ["l36"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s38",
+            "marks": [],
+            "text": ". The post does not say whether this incident was part of those campaigns."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3e",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3b",
+            "_type": "link",
+            "href": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3a",
+            "marks": [],
+            "text": "Google says it will keep sharing threat intelligence, working with partners and strengthening its defenses "
+          },
+          { "_type": "span", "_key": "s3c", "marks": ["l3b"], "text": "[1]" },
+          { "_type": "span", "_key": "s3d", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3g",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3f",
+            "marks": [],
+            "text": "What the official sources don't say"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3i",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3h",
+            "marks": [],
+            "text": "What \"code\" means here. Google does not say whether it is model weights, serving code, training code or something else."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3k",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3j",
+            "marks": [],
+            "text": "Which \"versions\" of the two models were copied, or how they differ from the models in the API."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3m",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3l",
+            "marks": [],
+            "text": "What the employee credential flaw was, and whether it has been fixed."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3o",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3n",
+            "marks": [],
+            "text": "When Google detected the intrusion. The blog says only \"recently.\""
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3q",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3p",
+            "marks": [],
+            "text": "Who the attacker is, or whether the copied code has appeared anywhere."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3s",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3r",
+            "marks": [],
+            "text": "Any steps for customers, API users or developers."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3u",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3t",
+            "marks": [],
+            "text": "Whether Alphabet expects a financial impact. The 8-K text DECHIVE read does not say."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      }
+    ],
+    "changes": [
+      {
+        "_type": "block",
+        "_key": "b3w",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s3v", "marks": [], "text": "Before" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b41",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3y",
+            "_type": "link",
+            "href": "https://aistudio.google.com/docs/models",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3x",
+            "marks": [],
+            "text": "Gemini 4 Hydrogen and Gemini 4 Carbon were listed for developers in Google's model docs "
+          },
+          { "_type": "span", "_key": "s3z", "marks": ["l3y"], "text": "[4]" },
+          {
+            "_type": "span",
+            "_key": "s40",
+            "marks": [],
+            "text": ". Google had not reported any break-in involving them."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b43",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s42", "marks": [], "text": "Now" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4e",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l45",
+            "_type": "link",
+            "href": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l48",
+            "_type": "link",
+            "href": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l4b",
+            "_type": "link",
+            "href": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s44",
+            "marks": [],
+            "text": "Google says an attacker copied code from versions of both models out of a standalone testing environment on December 24 and 25, 2026 "
+          },
+          { "_type": "span", "_key": "s46", "marks": ["l45"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s47",
+            "marks": [],
+            "text": ". Alphabet reported the incident to the SEC under Item 1.05 on December 29, 2026 "
+          },
+          { "_type": "span", "_key": "s49", "marks": ["l48"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "s4a",
+            "marks": [],
+            "text": ". Google says products run normally and it saw no signs of access to customer, user or training data "
+          },
+          { "_type": "span", "_key": "s4c", "marks": ["l4b"], "text": "[1]" },
+          { "_type": "span", "_key": "s4d", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4g",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4f",
+            "marks": [],
+            "text": "What it means — DECHIVE's read"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4i",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4h",
+            "marks": [],
+            "text": "For most API users, nothing in Google's statement points to an action. Google says it saw no signs of access to customer or user data, and it did not mention API keys. If that changes, Google would likely update the blog or file again. That is our guess, not a Google promise."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4k",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4j",
+            "marks": [],
+            "text": "The open question is the word \"code.\" If the copied code includes model weights, someone could in theory run a copy of the models outside Google. If it is only surrounding software, the risk is different. Google has not said which, so we do not know."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4m",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4l",
+            "marks": [],
+            "text": "The way in matters for other teams too. A test environment was reached through one employee credential. Testing setups can get less attention than production. That is our general view, not a detail Google has confirmed about its own setup."
+          }
+        ]
+      }
+    ],
+    "possibilities": [
+      {
+        "_type": "block",
+        "_key": "b4o",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4n",
+            "marks": [],
+            "text": "Use case A — A developer who calls Gemini 4 models by API"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4x",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4u",
+            "_type": "link",
+            "href": "https://aistudio.google.com/docs/models",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4p",
+            "marks": [],
+            "text": "Who it's for: people whose apps call "
+          },
+          {
+            "_type": "span",
+            "_key": "s4q",
+            "marks": ["code"],
+            "text": "gemini-4-carbon"
+          },
+          { "_type": "span", "_key": "s4r", "marks": [], "text": " or " },
+          {
+            "_type": "span",
+            "_key": "s4s",
+            "marks": ["code"],
+            "text": "gemini-4-hydrogen"
+          },
+          { "_type": "span", "_key": "s4t", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s4v", "marks": ["l4u"], "text": "[4]" },
+          { "_type": "span", "_key": "s4w", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b55",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4z",
+            "_type": "link",
+            "href": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l52",
+            "_type": "link",
+            "href": "https://aistudio.google.com/docs/models",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4y",
+            "marks": [],
+            "text": "How to start: read Google's blog post and watch it for updates "
+          },
+          { "_type": "span", "_key": "s50", "marks": ["l4z"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s51",
+            "marks": [],
+            "text": ". Check the model docs page for notices "
+          },
+          { "_type": "span", "_key": "s53", "marks": ["l52"], "text": "[4]" },
+          { "_type": "span", "_key": "s54", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b57",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s56",
+            "marks": [],
+            "text": "Watch out: Google has not asked you to rotate keys. You may still do it as normal practice, but it is not a fix for this incident."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b59",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s58",
+            "marks": [],
+            "text": "Use case B — A security team that runs its own AI test environments"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5b",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5a",
+            "marks": [],
+            "text": "Who it's for: teams that host models or model code outside production."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5g",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5d",
+            "_type": "link",
+            "href": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5c",
+            "marks": [],
+            "text": "How to start: check who can sign in to test environments and with which credentials. Google's case started with an employee credential "
+          },
+          { "_type": "span", "_key": "s5e", "marks": ["l5d"], "text": "[1]" },
+          { "_type": "span", "_key": "s5f", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5i",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5h",
+            "marks": [],
+            "text": "Watch out: Google did not explain the exact flaw, so do not copy its case too closely."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5k",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5j",
+            "marks": [],
+            "text": "Use case C — A compliance or risk lead tracking vendor incidents"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5m",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5l",
+            "marks": [],
+            "text": "Who it's for: people who record incidents at AI vendors."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5u",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5o",
+            "_type": "link",
+            "href": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l5r",
+            "_type": "link",
+            "href": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/0001652044-26-000091-index.htm",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5n",
+            "marks": [],
+            "text": "How to start: save Alphabet's 8-K and the filing index as the official record "
+          },
+          { "_type": "span", "_key": "s5p", "marks": ["l5o"], "text": "[2]" },
+          { "_type": "span", "_key": "s5q", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s5s", "marks": ["l5r"], "text": "[3]" },
+          { "_type": "span", "_key": "s5t", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5w",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5v",
+            "marks": [],
+            "text": "Watch out: the 8-K does not say whether weights were taken or what the financial effect is."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5y",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5x",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b63",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l60",
+            "_type": "link",
+            "href": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s5z", "marks": [], "text": "Google, \"" },
+          {
+            "_type": "span",
+            "_key": "s61",
+            "marks": ["l60"],
+            "text": "Unauthorized exfiltration from a testing environment"
+          },
+          {
+            "_type": "span",
+            "_key": "s62",
+            "marks": [],
+            "text": "\" — Dec 29, 2026 date, authors and titles, December 24 and 25, 2026 intrusion, standalone cloud testing environment, employee credential flaw, code copied from versions of Gemini 4 Hydrogen and Gemini 4 Carbon, \"widely available,\" access blocked, no signs of tampering, insider involvement or data access, no indication of access to other models, products running normally, law enforcement, other attack attempts and defenses, no customer steps, no mention of weights or API keys."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b68",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l65",
+            "_type": "link",
+            "href": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s64",
+            "marks": [],
+            "text": "Alphabet Inc., \""
+          },
+          {
+            "_type": "span",
+            "_key": "s66",
+            "marks": ["l65"],
+            "text": "Form 8-K, Item 1.05"
+          },
+          {
+            "_type": "span",
+            "_key": "s67",
+            "marks": [],
+            "text": "\" on SEC EDGAR — same incident facts as the blog, signed December 29, 2026; no mention of weights, API or financial impact."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b6d",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6a",
+            "_type": "link",
+            "href": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/0001652044-26-000091-index.htm",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s69",
+            "marks": [],
+            "text": "SEC EDGAR, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s6b",
+            "marks": ["l6a"],
+            "text": "Alphabet 8-K filing index, accession no. 0001652044-26-000091"
+          },
+          {
+            "_type": "span",
+            "_key": "s6c",
+            "marks": [],
+            "text": "\" — filing date December 29, 2026, Item 1.05, period of report December 24, 2026."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b6m",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6f",
+            "_type": "link",
+            "href": "https://aistudio.google.com/docs/models",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s6e", "marks": [], "text": "Google, \"" },
+          {
+            "_type": "span",
+            "_key": "s6g",
+            "marks": ["l6f"],
+            "text": "Gemini models"
+          },
+          {
+            "_type": "span",
+            "_key": "s6h",
+            "marks": [],
+            "text": "\" developer docs — model code "
+          },
+          {
+            "_type": "span",
+            "_key": "s6i",
+            "marks": ["code"],
+            "text": "gemini-4-carbon"
+          },
+          {
+            "_type": "span",
+            "_key": "s6j",
+            "marks": [],
+            "text": ", endpoint "
+          },
+          {
+            "_type": "span",
+            "_key": "s6k",
+            "marks": ["code"],
+            "text": "gemini-4-hydrogen"
+          },
+          {
+            "_type": "span",
+            "_key": "s6l",
+            "marks": [],
+            "text": ", no security notice as of December 30, 2026."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      }
+    ],
+    "officialLink": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+    "officialLinkLabel": "Google — Unauthorized exfiltration from a testing environment"
+  },
+  {
     "_id": "ai-update-claude-desktop-pc-profiling-module-turned-off",
     "title": "Anthropic turns off Claude Desktop PC check aimed at resellers",
     "summary": "Anthropic's Addy Osmani says a hidden Claude Desktop device check was a test on some accounts to catch account farms and resellers, did not read chats, and is off. See what researchers say it checked, who was in scope, and what is still unanswered.",
