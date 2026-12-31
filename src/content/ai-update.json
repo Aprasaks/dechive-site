@@ -1767,6 +1767,1664 @@
     "officialLinkLabel": "Google — The latest AI news we announced in December 2026"
   },
   {
+    "_id": "ai-update-minicpm-o-5-5-open-omni-moe-apache",
+    "title": "MiniCPM-o 5.5 opens 35B-A3B omni MoE weights under Apache 2.0",
+    "summary": "OpenBMB opened MiniCPM-o 5.5, a 35B-A3B MoE model that takes live video and audio and answers in text and speech, under Apache 2.0. See formats and claims.",
+    "slug": "minicpm-o-5-5-open-omni-moe-apache",
+    "publishedAt": "2026-12-31T03:00:00.000Z",
+    "updatedAt": "2026-12-31T00:07:33+09:00",
+    "thumbnail": {
+      "_type": "image",
+      "alt": "Hugging Face model page for openbmb/MiniCPM-o-5_5, published by OpenBMB, showing the model name at the top, tags including Any-to-Any, full-duplex and License: apache-2.0, a 36B params BF16 sidebar, and the card heading \"MiniCPM-o 5.5\" with the line \"See, listen, and speak while thinking and acting.\"",
+      "caption": "Source: OpenBMB official Hugging Face model card (screenshot)",
+      "asset": {
+        "_id": "d4a1caf3cd5e173e6ea778e5e0211bef7ccc3e5d-1672x941",
+        "url": "/media/d4a1caf3cd5e173e6ea778e5e0211bef7ccc3e5d-1672x941",
+        "metadata": {
+          "dimensions": {
+            "width": 1672,
+            "height": 941,
+            "aspectRatio": 1.7768331562167907
+          }
+        }
+      }
+    },
+    "bodyText": "OpenBMB has posted MiniCPM-o 5.5 on Hugging Face as an open model. The model card describes it as built on a \"35B-A3B MoE architecture\" [1]. MoE means mixture-of-experts: only part of the model runs for each token. In common model naming, \"35B-A3B\" means about 35B parameters in total and about 3B active. The card itself does not spell out the active count in words [1].\n\nMiniCPM-o 5.5 takes live video and audio streams, and it answers in text and speech [1]. The model card says the weights and code are released under the Apache License 2.0 [1]. OpenBMB also lists GGUF, GPTQ, AWQ and INT4 versions [1].\n\nDates and scope\n\nAnnounced: Not stated on the Hugging Face model card. DECHIVE found no release date on that page [1].\n\nOther dates we saw: The news list in OpenBMB's GitHub repository has an entry dated 2026-12-29 that says OpenBMB open-sourced MiniCPM-o 5.5, with the blog, weights and deployment guides [3]. An earlier entry, dated 2026-12-23, is about the MiniCPM-o 5.5 API, not the open weights [3]. Hugging Face's public data lists the main repository as created on December 28, 2026, 07:14 UTC, and last modified on December 30, 2026, 06:04 UTC [2]. A creation date may not be the date the files went public.\n\nRecorded by DECHIVE: December 31, 2026, 12:00 KST\n\nAvailability: Free download from Hugging Face. OpenBMB says ModelScope mirrors exist [1]. The repository is not gated [2].\n\nWhat did OpenBMB release?\n\nOpenBMB calls MiniCPM-o 5.5 \"the world's first native full-duplex omni-modal agent model\" [1]. That is OpenBMB's own claim. DECHIVE did not check it.\n\nFull-duplex means the model can listen and talk at the same time, like a phone call. The card says MiniCPM-o 5.5 keeps processing live video and audio streams while it speaks, reasons and takes actions [1]. Actions here means tool use, such as calling outside functions.\n\nWhich versions can I download?\n\nThe model card's \"Model Weights\" table lists six repositories [1]:\n\nDSpark is not a smaller copy of the model. The card calls it an optional draft model for speculative decoding. It handles only text and vision, and it does not support duplex mode [1].\n\nThe GGUF repository has Q4_K_M, Q8_0, BF16 and mixed-precision files, plus separate vision, audio and speech files [4]. The GGUF and INT4 repositories are also listed as Apache 2.0 [4] [5]. Hugging Face data lists the GPTQ, AWQ and DSpark repositories as Apache 2.0 and not gated, too [6] [7] [8].\n\nHow can I run it?\n\nThe card lists these options [1]:\n\nOpenBMB also runs a hosted demo and an API on its own platform [3]. DECHIVE did not try the demo or the API.\n\nWhat does OpenBMB claim about speed and scores?\n\nAll numbers in this section are OpenBMB's own. DECHIVE did not test them.\n\nSource: OpenBMB model card [1]. The card says the model is state of the art \"among omni-modal models under 100B parameters.\" It pairs each rival with one test, in order, with the word \"respectively.\" The full result tables on the card are images, and DECHIVE did not read them.\n\nOn speed and memory, the card credits a method called Lookahead Expert Scheduling 2.0 (LES 2.0), combined with on-device memory and quantization work. The card says this cuts the memory footprint by 82%, from 42.4 GiB to 7.58 GiB. It says P95 frame-level decision latency drops from 2.28 s to 0.88 s, and that this allows real-time local full-duplex use on an M4 iPad [1]. The card does not say which quantized version or settings gave these numbers.\n\nWhat the official sources don't say\n\nThe release date on the Hugging Face model card. The only date DECHIVE found for the open weights is the 2026-12-29 entry in the GitHub news list.\n\nThe exact active parameter count in words. The card only uses the label \"35B-A3B.\"\n\nWhether typed text is a main input. The card's overview names live video and audio streams. Its realtime server notes say that in no-FC mode a request needs at least one of audio, frames or text, but they do not say whether text works in FC mode.\n\nThe number of experts and how many run per token.\n\nHow much GPU memory or RAM you need, except the 7.58 GiB figure tied to LES 2.0 on device.\n\nFile sizes for each quantized version.\n\nWhich version and settings were used for the M4 iPad claim.\n\nWhich languages the model speaks beyond the English and Chinese tags.\n\nThe benchmark details in the image tables, which DECHIVE did not read.\n\nWhat the OpenBMB blog says. DECHIVE could not open the blog page. Before\n\nOpenBMB released a MiniCPM-o 5.5 API on its own platform first. The GitHub news entry for that is dated 2026-12-23 [3]. The model card also cites a paper on the earlier MiniCPM-o 4.5 [1].\n\nNow\n\nThe MiniCPM-o 5.5 weights and code are open under Apache 2.0, with GGUF, GPTQ, AWQ and INT4 versions [1]. The GitHub news entry for the open release is dated 2026-12-29 [3].\n\nWhat it means — DECHIVE's read\n\nApache 2.0 is a permissive license. It usually allows commercial use and changes, with notice rules. That makes MiniCPM-o 5.5 easier to build on than models with custom licenses. Still, read the license files in each repository before you ship a product.\n\nThe design aims at live voice and video chat, not only text. If the \"A3B\" label holds, only a small part of the 35B model runs per token. That may explain how OpenBMB claims real-time use on an iPad. But the card does not give the exact setup for that claim.\n\nThe benchmark wins come from OpenBMB itself, and the gap on FDB v3 is small (60.0 vs 59.0). Treat them as early, self-reported numbers until outside tests appear. DECHIVE did not find an outside test. Use case A — Building a voice and video assistant that runs locally\n\nWho it's for: developers who want an assistant that listens and talks at the same time, without a cloud API.\n\nHow to start: try the GGUF weights with llama.cpp-omni, as the card's Quick Start suggests [1].\n\nWatch out: the card gives no clear memory needs for each version. The iPad claim depends on LES 2.0 and optimizations the card does not fully describe [1].\n\nUse case B — Serving the model on a GPU server\n\nWho it's for: teams that want to host a real-time omni model for many users.\n\nHow to start: use the BF16, GPTQ or AWQ weights with vLLM-Omni or SGLang-Omni, which the card lists [1].\n\nWatch out: the card's realtime server allows one active session by default [1]. Plan your own load tests.\n\nUse case C — Testing before you download\n\nWho it's for: people who want to hear the model before they set it up.\n\nHow to start: OpenBMB's GitHub page links an official platform and an API guide for MiniCPM-o 5.5 [3].\n\nWatch out: the hosted API is a separate service. Its pricing and terms are not on the model card, and DECHIVE did not check them.\n\nSources checked\n\nOpenBMB, \"MiniCPM-o 5.5 model card\" on Hugging Face — \"35B-A3B MoE,\" \"world's first native full-duplex omni-modal agent model\" claim, live video and audio input, text and speech output, Apache License 2.0 for weights and code, the six-row Model Weights table, DSpark limits, run options, transformers 5.27.0 requirement, benchmark scores and rivals, LES 2.0 memory and latency figures, M4 iPad claim, default of one active session, the no-FC mode note on audio, frames or text, no release date, \"36B params\" in the sidebar.\n\nHugging Face, \"model API record for openbmb/MiniCPM-o-5_5\" — created December 28, 2026, 07:14 UTC; last modified December 30, 2026, 06:04 UTC; 35,944,829,138 BF16 parameters; license apache-2.0; not gated; en and zh tags.\n\nOpenBMB, \"MiniCPM-o repository\" on GitHub — news entries dated 2026-12-29 (open-source release) and 2026-12-23 (API release), \"Code and model weights are released under Apache-2.0,\" links to the official platform and API guide.\n\nHugging Face, \"model API record for openbmb/MiniCPM-o-5_5-gguf\" — license apache-2.0; Q4_K_M, Q8_0, BF16 and mixed-precision GGUF files with separate vision, audio and speech files.\n\nHugging Face, \"model API record for openbmb/MiniCPM-o-5_5-int4\" — license apache-2.0, not gated.\n\nHugging Face, \"model API record for openbmb/MiniCPM-o-5_5-GPTQ\" — license apache-2.0, not gated.\n\nHugging Face, \"model API record for openbmb/MiniCPM-o-5_5-AWQ\" — license apache-2.0, not gated.\n\nHugging Face, \"model API record for openbmb/MiniCPM-o-5_5-VL-only-DSpark\" — license apache-2.0, not gated.",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "b7",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1",
+            "_type": "link",
+            "href": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l4",
+            "_type": "link",
+            "href": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s0",
+            "marks": [],
+            "text": "OpenBMB has posted MiniCPM-o 5.5 on Hugging Face as an open model. The model card describes it as built on a \"35B-A3B MoE architecture\" "
+          },
+          { "_type": "span", "_key": "s2", "marks": ["l1"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s3",
+            "marks": [],
+            "text": ". MoE means mixture-of-experts: only part of the model runs for each token. In common model naming, \"35B-A3B\" means about 35B parameters in total and about 3B active. The card itself does not spell out the active count in words "
+          },
+          { "_type": "span", "_key": "s5", "marks": ["l4"], "text": "[1]" },
+          { "_type": "span", "_key": "s6", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bi",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l9",
+            "_type": "link",
+            "href": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
+            "openInNewTab": true
+          },
+          {
+            "_key": "lc",
+            "_type": "link",
+            "href": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
+            "openInNewTab": true
+          },
+          {
+            "_key": "lf",
+            "_type": "link",
+            "href": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8",
+            "marks": [],
+            "text": "MiniCPM-o 5.5 takes live video and audio streams, and it answers in text and speech "
+          },
+          { "_type": "span", "_key": "sa", "marks": ["l9"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "sb",
+            "marks": [],
+            "text": ". The model card says the weights and code are released under the Apache License 2.0 "
+          },
+          { "_type": "span", "_key": "sd", "marks": ["lc"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "se",
+            "marks": [],
+            "text": ". OpenBMB also lists GGUF, GPTQ, AWQ and INT4 versions "
+          },
+          { "_type": "span", "_key": "sg", "marks": ["lf"], "text": "[1]" },
+          { "_type": "span", "_key": "sh", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bk",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sj",
+            "marks": [],
+            "text": "Dates and scope"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bp",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lm",
+            "_type": "link",
+            "href": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sl",
+            "marks": [],
+            "text": "Announced: Not stated on the Hugging Face model card. DECHIVE found no release date on that page "
+          },
+          { "_type": "span", "_key": "sn", "marks": ["lm"], "text": "[1]" },
+          { "_type": "span", "_key": "so", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b10",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lr",
+            "_type": "link",
+            "href": "https://github.com/OpenBMB/MiniCPM-o",
+            "openInNewTab": true
+          },
+          {
+            "_key": "lu",
+            "_type": "link",
+            "href": "https://github.com/OpenBMB/MiniCPM-o",
+            "openInNewTab": true
+          },
+          {
+            "_key": "lx",
+            "_type": "link",
+            "href": "https://huggingface.co/api/models/openbmb/MiniCPM-o-5_5",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sq",
+            "marks": [],
+            "text": "Other dates we saw: The news list in OpenBMB's GitHub repository has an entry dated 2026-12-29 that says OpenBMB open-sourced MiniCPM-o 5.5, with the blog, weights and deployment guides "
+          },
+          { "_type": "span", "_key": "ss", "marks": ["lr"], "text": "[3]" },
+          {
+            "_type": "span",
+            "_key": "st",
+            "marks": [],
+            "text": ". An earlier entry, dated 2026-12-23, is about the MiniCPM-o 5.5 API, not the open weights "
+          },
+          { "_type": "span", "_key": "sv", "marks": ["lu"], "text": "[3]" },
+          {
+            "_type": "span",
+            "_key": "sw",
+            "marks": [],
+            "text": ". Hugging Face's public data lists the main repository as created on December 28, 2026, 07:14 UTC, and last modified on December 30, 2026, 06:04 UTC "
+          },
+          { "_type": "span", "_key": "sy", "marks": ["lx"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "sz",
+            "marks": [],
+            "text": ". A creation date may not be the date the files went public."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b12",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s11",
+            "marks": [],
+            "text": "Recorded by DECHIVE: December 31, 2026, 12:00 KST"
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1a",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l14",
+            "_type": "link",
+            "href": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l17",
+            "_type": "link",
+            "href": "https://huggingface.co/api/models/openbmb/MiniCPM-o-5_5",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s13",
+            "marks": [],
+            "text": "Availability: Free download from Hugging Face. OpenBMB says ModelScope mirrors exist "
+          },
+          { "_type": "span", "_key": "s15", "marks": ["l14"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s16",
+            "marks": [],
+            "text": ". The repository is not gated "
+          },
+          { "_type": "span", "_key": "s18", "marks": ["l17"], "text": "[2]" },
+          { "_type": "span", "_key": "s19", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1c",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1b",
+            "marks": [],
+            "text": "What did OpenBMB release?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1h",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1e",
+            "_type": "link",
+            "href": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1d",
+            "marks": [],
+            "text": "OpenBMB calls MiniCPM-o 5.5 \"the world's first native full-duplex omni-modal agent model\" "
+          },
+          { "_type": "span", "_key": "s1f", "marks": ["l1e"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s1g",
+            "marks": [],
+            "text": ". That is OpenBMB's own claim. DECHIVE did not check it."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1m",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1j",
+            "_type": "link",
+            "href": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1i",
+            "marks": [],
+            "text": "Full-duplex means the model can listen and talk at the same time, like a phone call. The card says MiniCPM-o 5.5 keeps processing live video and audio streams while it speaks, reasons and takes actions "
+          },
+          { "_type": "span", "_key": "s1k", "marks": ["l1j"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s1l",
+            "marks": [],
+            "text": ". Actions here means tool use, such as calling outside functions."
+          }
+        ]
+      },
+      {
+        "_type": "relatedImage",
+        "_key": "i1n",
+        "alt": "Diagram titled \"MiniCPM-o 5.5: what goes in, what comes out.\" A left box labeled Inputs lists live video and live audio. An arrow points to a middle box labeled Model: MiniCPM-o 5.5, 35B-A3B MoE, with the note \"Full-duplex: it keeps watching and listening while it talks.\" A second arrow points to a right box labeled Outputs: text and speech. A footer says the weights and code are under the Apache License 2.0, with information from the OpenBMB model card on Hugging Face.",
+        "caption": "MiniCPM-o 5.5 takes live video and audio, and answers in text and speech. Information: OpenBMB model card · DECHIVE",
+        "asset": {
+          "_id": "992d0f4337cfc881dfed063d546d7801af9485f6-1672x941",
+          "url": "/media/992d0f4337cfc881dfed063d546d7801af9485f6-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
+        "_type": "table",
+        "_key": "t1w",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r1o",
+            "cells": ["Item", "What the OpenBMB sources say"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1p",
+            "cells": [
+              "Architecture",
+              "\"35B-A3B MoE\" [[1]](https://huggingface.co/openbmb/MiniCPM-o-5_5)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1q",
+            "cells": [
+              "Parameters in the main files",
+              "35,944,829,138, all BF16, per Hugging Face data [[2]](https://huggingface.co/api/models/openbmb/MiniCPM-o-5_5). The sidebar rounds this to 36B."
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1r",
+            "cells": [
+              "Input",
+              "Live video and audio streams [[1]](https://huggingface.co/openbmb/MiniCPM-o-5_5)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1s",
+            "cells": [
+              "Output",
+              "Text and speech [[1]](https://huggingface.co/openbmb/MiniCPM-o-5_5)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1t",
+            "cells": [
+              "Languages in the tags",
+              "English and Chinese [[2]](https://huggingface.co/api/models/openbmb/MiniCPM-o-5_5)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1u",
+            "cells": [
+              "License",
+              "Apache License 2.0 for weights and code [[1]](https://huggingface.co/openbmb/MiniCPM-o-5_5) [[3]](https://github.com/OpenBMB/MiniCPM-o)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1v",
+            "cells": [
+              "Python library",
+              "transformers 5.27.0 or later, tested with Python 3.12, on NVIDIA GPUs in the examples [[1]](https://huggingface.co/openbmb/MiniCPM-o-5_5)"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1y",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1x",
+            "marks": [],
+            "text": "Which versions can I download?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b23",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l20",
+            "_type": "link",
+            "href": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1z",
+            "marks": [],
+            "text": "The model card's \"Model Weights\" table lists six repositories "
+          },
+          { "_type": "span", "_key": "s21", "marks": ["l20"], "text": "[1]" },
+          { "_type": "span", "_key": "s22", "marks": [], "text": ":" }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t2b",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r24",
+            "cells": ["Version", "Format", "Hugging Face repository"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r25",
+            "cells": ["MiniCPM-o 5.5", "BF16", "openbmb/MiniCPM-o-5_5"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r26",
+            "cells": ["GGUF", "GGUF", "openbmb/MiniCPM-o-5_5-gguf"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r27",
+            "cells": ["GPTQ", "GPTQ", "openbmb/MiniCPM-o-5_5-GPTQ"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r28",
+            "cells": ["AWQ", "AWQ", "openbmb/MiniCPM-o-5_5-AWQ"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r29",
+            "cells": ["INT4", "INT4", "openbmb/MiniCPM-o-5_5-int4"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2a",
+            "cells": [
+              "DSpark (VL Only)",
+              "BF16",
+              "openbmb/MiniCPM-o-5_5-VL-only-DSpark"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2g",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2d",
+            "_type": "link",
+            "href": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2c",
+            "marks": [],
+            "text": "DSpark is not a smaller copy of the model. The card calls it an optional draft model for speculative decoding. It handles only text and vision, and it does not support duplex mode "
+          },
+          { "_type": "span", "_key": "s2e", "marks": ["l2d"], "text": "[1]" },
+          { "_type": "span", "_key": "s2f", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b30",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2i",
+            "_type": "link",
+            "href": "https://huggingface.co/api/models/openbmb/MiniCPM-o-5_5-gguf",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l2l",
+            "_type": "link",
+            "href": "https://huggingface.co/api/models/openbmb/MiniCPM-o-5_5-gguf",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l2o",
+            "_type": "link",
+            "href": "https://huggingface.co/api/models/openbmb/MiniCPM-o-5_5-int4",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l2r",
+            "_type": "link",
+            "href": "https://huggingface.co/api/models/openbmb/MiniCPM-o-5_5-GPTQ",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l2u",
+            "_type": "link",
+            "href": "https://huggingface.co/api/models/openbmb/MiniCPM-o-5_5-AWQ",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l2x",
+            "_type": "link",
+            "href": "https://huggingface.co/api/models/openbmb/MiniCPM-o-5_5-VL-only-DSpark",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2h",
+            "marks": [],
+            "text": "The GGUF repository has Q4_K_M, Q8_0, BF16 and mixed-precision files, plus separate vision, audio and speech files "
+          },
+          { "_type": "span", "_key": "s2j", "marks": ["l2i"], "text": "[4]" },
+          {
+            "_type": "span",
+            "_key": "s2k",
+            "marks": [],
+            "text": ". The GGUF and INT4 repositories are also listed as Apache 2.0 "
+          },
+          { "_type": "span", "_key": "s2m", "marks": ["l2l"], "text": "[4]" },
+          { "_type": "span", "_key": "s2n", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s2p", "marks": ["l2o"], "text": "[5]" },
+          {
+            "_type": "span",
+            "_key": "s2q",
+            "marks": [],
+            "text": ". Hugging Face data lists the GPTQ, AWQ and DSpark repositories as Apache 2.0 and not gated, too "
+          },
+          { "_type": "span", "_key": "s2s", "marks": ["l2r"], "text": "[6]" },
+          { "_type": "span", "_key": "s2t", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s2v", "marks": ["l2u"], "text": "[7]" },
+          { "_type": "span", "_key": "s2w", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s2y", "marks": ["l2x"], "text": "[8]" },
+          { "_type": "span", "_key": "s2z", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b32",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s31",
+            "marks": [],
+            "text": "How can I run it?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b37",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l34",
+            "_type": "link",
+            "href": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s33",
+            "marks": [],
+            "text": "The card lists these options "
+          },
+          { "_type": "span", "_key": "s35", "marks": ["l34"], "text": "[1]" },
+          { "_type": "span", "_key": "s36", "marks": [], "text": ":" }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t3e",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r38",
+            "cells": ["Option", "What the card says"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r39",
+            "cells": [
+              "Transformers",
+              "Load with `trust_remote_code=True`. Needs transformers 5.27.0 or later."
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3a",
+            "cells": [
+              "Realtime server",
+              "A simple Python server, `minicpmo-serve`"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3b",
+            "cells": ["Serving engines", "vLLM, vLLM-Omni and SGLang-Omni"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3c",
+            "cells": [
+              "On-device",
+              "llama.cpp and llama.cpp-omni, with the GGUF weights"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3d",
+            "cells": [
+              "Other chips",
+              "\"Day-0\" support for Huawei Ascend, Intel, MetaX and Houmo AI, plus more chips through FlagOS"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3j",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3g",
+            "_type": "link",
+            "href": "https://github.com/OpenBMB/MiniCPM-o",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3f",
+            "marks": [],
+            "text": "OpenBMB also runs a hosted demo and an API on its own platform "
+          },
+          { "_type": "span", "_key": "s3h", "marks": ["l3g"], "text": "[3]" },
+          {
+            "_type": "span",
+            "_key": "s3i",
+            "marks": [],
+            "text": ". DECHIVE did not try the demo or the API."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3l",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3k",
+            "marks": [],
+            "text": "What does OpenBMB claim about speed and scores?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3n",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3m",
+            "marks": [],
+            "text": "All numbers in this section are OpenBMB's own. DECHIVE did not test them."
+          }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t3s",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r3o",
+            "cells": ["Test", "MiniCPM-o 5.5", "Model OpenBMB compares against"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3p",
+            "cells": [
+              "Omni-StreamingEval",
+              "76.6",
+              "Doubao-Seed-Realtime-1.0: 61.5"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3q",
+            "cells": ["FDB v1.5", "86.4", "GPT-Live-1: 80.1"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3r",
+            "cells": ["FDB v3", "60.0", "Gemini 4 Live: 59.0"]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3x",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3u",
+            "_type": "link",
+            "href": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3t",
+            "marks": [],
+            "text": "Source: OpenBMB model card "
+          },
+          { "_type": "span", "_key": "s3v", "marks": ["l3u"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s3w",
+            "marks": [],
+            "text": ". The card says the model is state of the art \"among omni-modal models under 100B parameters.\" It pairs each rival with one test, in order, with the word \"respectively.\" The full result tables on the card are images, and DECHIVE did not read them."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b42",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3z",
+            "_type": "link",
+            "href": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3y",
+            "marks": [],
+            "text": "On speed and memory, the card credits a method called Lookahead Expert Scheduling 2.0 (LES 2.0), combined with on-device memory and quantization work. The card says this cuts the memory footprint by 82%, from 42.4 GiB to 7.58 GiB. It says P95 frame-level decision latency drops from 2.28 s to 0.88 s, and that this allows real-time local full-duplex use on an M4 iPad "
+          },
+          { "_type": "span", "_key": "s40", "marks": ["l3z"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s41",
+            "marks": [],
+            "text": ". The card does not say which quantized version or settings gave these numbers."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b44",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s43",
+            "marks": [],
+            "text": "What the official sources don't say"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b46",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s45",
+            "marks": [],
+            "text": "The release date on the Hugging Face model card. The only date DECHIVE found for the open weights is the 2026-12-29 entry in the GitHub news list."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b48",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s47",
+            "marks": [],
+            "text": "The exact active parameter count in words. The card only uses the label \"35B-A3B.\""
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4a",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s49",
+            "marks": [],
+            "text": "Whether typed text is a main input. The card's overview names live video and audio streams. Its realtime server notes say that in no-FC mode a request needs at least one of audio, frames or text, but they do not say whether text works in FC mode."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4c",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4b",
+            "marks": [],
+            "text": "The number of experts and how many run per token."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4e",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4d",
+            "marks": [],
+            "text": "How much GPU memory or RAM you need, except the 7.58 GiB figure tied to LES 2.0 on device."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4g",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4f",
+            "marks": [],
+            "text": "File sizes for each quantized version."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4i",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4h",
+            "marks": [],
+            "text": "Which version and settings were used for the M4 iPad claim."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4k",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4j",
+            "marks": [],
+            "text": "Which languages the model speaks beyond the English and Chinese tags."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4m",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4l",
+            "marks": [],
+            "text": "The benchmark details in the image tables, which DECHIVE did not read."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4o",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4n",
+            "marks": [],
+            "text": "What the OpenBMB blog says. DECHIVE could not open the blog page."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      }
+    ],
+    "changes": [
+      {
+        "_type": "block",
+        "_key": "b4q",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s4p", "marks": [], "text": "Before" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4y",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4s",
+            "_type": "link",
+            "href": "https://github.com/OpenBMB/MiniCPM-o",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l4v",
+            "_type": "link",
+            "href": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4r",
+            "marks": [],
+            "text": "OpenBMB released a MiniCPM-o 5.5 API on its own platform first. The GitHub news entry for that is dated 2026-12-23 "
+          },
+          { "_type": "span", "_key": "s4t", "marks": ["l4s"], "text": "[3]" },
+          {
+            "_type": "span",
+            "_key": "s4u",
+            "marks": [],
+            "text": ". The model card also cites a paper on the earlier MiniCPM-o 4.5 "
+          },
+          { "_type": "span", "_key": "s4w", "marks": ["l4v"], "text": "[1]" },
+          { "_type": "span", "_key": "s4x", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b50",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s4z", "marks": [], "text": "Now" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b58",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l52",
+            "_type": "link",
+            "href": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l55",
+            "_type": "link",
+            "href": "https://github.com/OpenBMB/MiniCPM-o",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s51",
+            "marks": [],
+            "text": "The MiniCPM-o 5.5 weights and code are open under Apache 2.0, with GGUF, GPTQ, AWQ and INT4 versions "
+          },
+          { "_type": "span", "_key": "s53", "marks": ["l52"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s54",
+            "marks": [],
+            "text": ". The GitHub news entry for the open release is dated 2026-12-29 "
+          },
+          { "_type": "span", "_key": "s56", "marks": ["l55"], "text": "[3]" },
+          { "_type": "span", "_key": "s57", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5a",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s59",
+            "marks": [],
+            "text": "What it means — DECHIVE's read"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5c",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5b",
+            "marks": [],
+            "text": "Apache 2.0 is a permissive license. It usually allows commercial use and changes, with notice rules. That makes MiniCPM-o 5.5 easier to build on than models with custom licenses. Still, read the license files in each repository before you ship a product."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5e",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5d",
+            "marks": [],
+            "text": "The design aims at live voice and video chat, not only text. If the \"A3B\" label holds, only a small part of the 35B model runs per token. That may explain how OpenBMB claims real-time use on an iPad. But the card does not give the exact setup for that claim."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5g",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5f",
+            "marks": [],
+            "text": "The benchmark wins come from OpenBMB itself, and the gap on FDB v3 is small (60.0 vs 59.0). Treat them as early, self-reported numbers until outside tests appear. DECHIVE did not find an outside test."
+          }
+        ]
+      }
+    ],
+    "possibilities": [
+      {
+        "_type": "block",
+        "_key": "b5i",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5h",
+            "marks": [],
+            "text": "Use case A — Building a voice and video assistant that runs locally"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5k",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5j",
+            "marks": [],
+            "text": "Who it's for: developers who want an assistant that listens and talks at the same time, without a cloud API."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5p",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5m",
+            "_type": "link",
+            "href": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5l",
+            "marks": [],
+            "text": "How to start: try the GGUF weights with llama.cpp-omni, as the card's Quick Start suggests "
+          },
+          { "_type": "span", "_key": "s5n", "marks": ["l5m"], "text": "[1]" },
+          { "_type": "span", "_key": "s5o", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5u",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5r",
+            "_type": "link",
+            "href": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5q",
+            "marks": [],
+            "text": "Watch out: the card gives no clear memory needs for each version. The iPad claim depends on LES 2.0 and optimizations the card does not fully describe "
+          },
+          { "_type": "span", "_key": "s5s", "marks": ["l5r"], "text": "[1]" },
+          { "_type": "span", "_key": "s5t", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5w",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5v",
+            "marks": [],
+            "text": "Use case B — Serving the model on a GPU server"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5y",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5x",
+            "marks": [],
+            "text": "Who it's for: teams that want to host a real-time omni model for many users."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b63",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l60",
+            "_type": "link",
+            "href": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5z",
+            "marks": [],
+            "text": "How to start: use the BF16, GPTQ or AWQ weights with vLLM-Omni or SGLang-Omni, which the card lists "
+          },
+          { "_type": "span", "_key": "s61", "marks": ["l60"], "text": "[1]" },
+          { "_type": "span", "_key": "s62", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b68",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l65",
+            "_type": "link",
+            "href": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s64",
+            "marks": [],
+            "text": "Watch out: the card's realtime server allows one active session by default "
+          },
+          { "_type": "span", "_key": "s66", "marks": ["l65"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s67",
+            "marks": [],
+            "text": ". Plan your own load tests."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6a",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s69",
+            "marks": [],
+            "text": "Use case C — Testing before you download"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6c",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6b",
+            "marks": [],
+            "text": "Who it's for: people who want to hear the model before they set it up."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6h",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6e",
+            "_type": "link",
+            "href": "https://github.com/OpenBMB/MiniCPM-o",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6d",
+            "marks": [],
+            "text": "How to start: OpenBMB's GitHub page links an official platform and an API guide for MiniCPM-o 5.5 "
+          },
+          { "_type": "span", "_key": "s6f", "marks": ["l6e"], "text": "[3]" },
+          { "_type": "span", "_key": "s6g", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6j",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6i",
+            "marks": [],
+            "text": "Watch out: the hosted API is a separate service. Its pricing and terms are not on the model card, and DECHIVE did not check them."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6l",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6k",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6q",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6n",
+            "_type": "link",
+            "href": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6m",
+            "marks": [],
+            "text": "OpenBMB, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s6o",
+            "marks": ["l6n"],
+            "text": "MiniCPM-o 5.5 model card"
+          },
+          {
+            "_type": "span",
+            "_key": "s6p",
+            "marks": [],
+            "text": "\" on Hugging Face — \"35B-A3B MoE,\" \"world's first native full-duplex omni-modal agent model\" claim, live video and audio input, text and speech output, Apache License 2.0 for weights and code, the six-row Model Weights table, DSpark limits, run options, transformers 5.27.0 requirement, benchmark scores and rivals, LES 2.0 memory and latency figures, M4 iPad claim, default of one active session, the no-FC mode note on audio, frames or text, no release date, \"36B params\" in the sidebar."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b6v",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6s",
+            "_type": "link",
+            "href": "https://huggingface.co/api/models/openbmb/MiniCPM-o-5_5",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6r",
+            "marks": [],
+            "text": "Hugging Face, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s6t",
+            "marks": ["l6s"],
+            "text": "model API record for openbmb/MiniCPM-o-5_5"
+          },
+          {
+            "_type": "span",
+            "_key": "s6u",
+            "marks": [],
+            "text": "\" — created December 28, 2026, 07:14 UTC; last modified December 30, 2026, 06:04 UTC; 35,944,829,138 BF16 parameters; license apache-2.0; not gated; en and zh tags."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b70",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6x",
+            "_type": "link",
+            "href": "https://github.com/OpenBMB/MiniCPM-o",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6w",
+            "marks": [],
+            "text": "OpenBMB, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s6y",
+            "marks": ["l6x"],
+            "text": "MiniCPM-o repository"
+          },
+          {
+            "_type": "span",
+            "_key": "s6z",
+            "marks": [],
+            "text": "\" on GitHub — news entries dated 2026-12-29 (open-source release) and 2026-12-23 (API release), \"Code and model weights are released under Apache-2.0,\" links to the official platform and API guide."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b75",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l72",
+            "_type": "link",
+            "href": "https://huggingface.co/api/models/openbmb/MiniCPM-o-5_5-gguf",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s71",
+            "marks": [],
+            "text": "Hugging Face, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s73",
+            "marks": ["l72"],
+            "text": "model API record for openbmb/MiniCPM-o-5_5-gguf"
+          },
+          {
+            "_type": "span",
+            "_key": "s74",
+            "marks": [],
+            "text": "\" — license apache-2.0; Q4_K_M, Q8_0, BF16 and mixed-precision GGUF files with separate vision, audio and speech files."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b7a",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l77",
+            "_type": "link",
+            "href": "https://huggingface.co/api/models/openbmb/MiniCPM-o-5_5-int4",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s76",
+            "marks": [],
+            "text": "Hugging Face, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s78",
+            "marks": ["l77"],
+            "text": "model API record for openbmb/MiniCPM-o-5_5-int4"
+          },
+          {
+            "_type": "span",
+            "_key": "s79",
+            "marks": [],
+            "text": "\" — license apache-2.0, not gated."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b7f",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l7c",
+            "_type": "link",
+            "href": "https://huggingface.co/api/models/openbmb/MiniCPM-o-5_5-GPTQ",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7b",
+            "marks": [],
+            "text": "Hugging Face, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s7d",
+            "marks": ["l7c"],
+            "text": "model API record for openbmb/MiniCPM-o-5_5-GPTQ"
+          },
+          {
+            "_type": "span",
+            "_key": "s7e",
+            "marks": [],
+            "text": "\" — license apache-2.0, not gated."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b7k",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l7h",
+            "_type": "link",
+            "href": "https://huggingface.co/api/models/openbmb/MiniCPM-o-5_5-AWQ",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7g",
+            "marks": [],
+            "text": "Hugging Face, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s7i",
+            "marks": ["l7h"],
+            "text": "model API record for openbmb/MiniCPM-o-5_5-AWQ"
+          },
+          {
+            "_type": "span",
+            "_key": "s7j",
+            "marks": [],
+            "text": "\" — license apache-2.0, not gated."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b7p",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l7m",
+            "_type": "link",
+            "href": "https://huggingface.co/api/models/openbmb/MiniCPM-o-5_5-VL-only-DSpark",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7l",
+            "marks": [],
+            "text": "Hugging Face, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s7n",
+            "marks": ["l7m"],
+            "text": "model API record for openbmb/MiniCPM-o-5_5-VL-only-DSpark"
+          },
+          {
+            "_type": "span",
+            "_key": "s7o",
+            "marks": [],
+            "text": "\" — license apache-2.0, not gated."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      }
+    ],
+    "officialLink": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
+    "officialLinkLabel": "OpenBMB — MiniCPM-o 5.5 model card on Hugging Face"
+  },
+  {
     "_id": "ai-update-ai-export-control-bill-becomes-law-without-signature",
     "title": "AI chip export bill to become law as Trump declines to sign",
     "summary": "Trump said on December 27, 2026 he won't sign S. 6088, the AI chip export bill, but will let it become law. See its chip, cloud and AI model rules.",
