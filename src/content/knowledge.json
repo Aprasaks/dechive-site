@@ -1069,6 +1069,981 @@
     ]
   },
   {
+    "_id": "knowledge-what-is-ai-model-security-weight-theft",
+    "title": "How do AI companies protect their models — and what happens if model code or weights are stolen?",
+    "summary": "AI companies limit who can access model files and watch for unusual transfers. Stolen weights may let someone run a copy without the provider’s filters.",
+    "slug": "what-is-ai-model-security-weight-theft",
+    "publishedAt": "2026-12-30T09:42:03+09:00",
+    "updatedAt": "2026-12-30T09:42:03+09:00",
+    "category": "Safety & Security",
+    "categorySlug": "safety-security",
+    "layer": "topics",
+    "tags": ["cybersecurity"],
+    "keywords": [
+      "how AI companies protect their models",
+      "AI model security",
+      "model code vs weights",
+      "what are model weights",
+      "AI model weight theft",
+      "can stolen AI code run a model",
+      "Gemini 4 code theft"
+    ],
+    "thumbnail": {
+      "_type": "image",
+      "alt": "A black portable drive sits inside an open brass safe beside a blueprint of the safe.",
+      "caption": "The blueprint stands for the model’s design and the drive for the weights it learned during training. · DECHIVE",
+      "asset": {
+        "_id": "3ca2af8436ac9b8e04fa83632c78cff99b5703ab-1672x941",
+        "url": "/media/3ca2af8436ac9b8e04fa83632c78cff99b5703ab-1672x941",
+        "metadata": {
+          "dimensions": {
+            "width": 1672,
+            "height": 941,
+            "aspectRatio": 1.7768331562167907
+          }
+        }
+      }
+    },
+    "bodyText": "AI companies protect their models by restricting access to model files and watching for unusual transfers. [1] [2] A thief who gets the trained weights may be able to run a copy beyond the reach of the company’s safety filters. [2] So when a company reports stolen code, what does that tell you about the weights?\n\nOn December 29, 2026, Google said an attacker had copied code from versions of Gemini 4 Hydrogen and Gemini 4 Carbon. The intrusion took place on December 24 and 25, 2026, in a separate cloud environment used for testing. Google said the attacker exploited a flaw involving an employee credential. The company blocked the attacker’s access but didn’t specify the type of credential involved. [3] Google didn’t say how much code the attacker copied or whether the files included model weights. [3]\n\nWhat’s the difference between model code and weights?\n\nIs that a sneaker, a sandal or an ankle boot? In a PyTorch tutorial, a model looks at pictures and picks from a list of labels that includes all three. [4]\n\nThe model code tells the computer how to turn the picture into a prediction. Weights are numbers the model learns during training. They help determine how much each feature of the picture affects the prediction. [1]\n\nIn the PyTorch example, the model makes a prediction for each training image. The training program compares each prediction with the correct label and uses the error to adjust the weights. The program saves the learned values in a file called model.pth. [4]\n\nTo use the model again, PyTorch first rebuilds the network from code. Then it loads the saved values from model.pth. In the tutorial’s test, the restored model correctly identifies an ankle boot. [4]\n\nWhat could a thief do with the weights?\n\nTraining a large model from scratch takes time and computing power. [1] With usable weights and the right software, a thief could run the trained model without repeating that work. [4]\n\nWhere the model runs also matters. A company that hosts a model can limit how often you send requests and filter the replies. [1] If someone runs a copy elsewhere, requests to that copy could bypass the company’s filters. [2]\n\nWould the copy answer every question? Anthropic described training its models to refuse certain dangerous requests. It also described separate software that checks requests and replies for specific risks. Anthropic’s announcement didn’t say how a copy running outside its systems would respond to those requests. [2]\n\nHow do companies protect the files?\n\nLimit access. Anthropic said its AI Safety Level 3 protections for Claude Opus 4 required two parties to approve access to the weights. [2] Microsoft recommends giving developers only the permissions they need and granting extra access only when a task calls for it. [5]\n\nProtect credentials. People and programs use credentials to prove who they are. For automated jobs, Microsoft recommends credentials that expire quickly and work only for the intended task. Microsoft also advises keeping secrets in a dedicated store, replacing them and scanning code for exposed copies. [5]\n\nSeparate testing from the live service. Microsoft recommends giving test and deployment jobs separate identities when they need different permissions. [5]\n\nWatch what leaves. Anthropic said it had begun limiting how fast data could leave systems that hold weights. Weight files can be large. A slower transfer can give security teams more time to spot unusual activity. Anthropic said its systems could block suspicious traffic. [2]\n\nDoes stolen code mean someone read my chats?\n\nCode theft alone doesn’t tell you whether anyone accessed your chats. On December 29, 2026, Google said it had found no signs of unauthorized access to customer, user or training data. Google also reported no signs that anyone had changed the models. [3]\n\nEven a confirmed theft of weights wouldn’t prove that someone accessed the original training records. There’s a separate privacy risk, though. A model can memorize and repeat some of its training material. [1]\n\nHow to check what a model theft report confirms\n\nLook for the company’s exact wording. Google reported “copies of code.” DECHIVE couldn’t verify from the statement whether the attacker could run either model independently. [3]\n\nCheck the file contents. Some formats bundle the network structure and weights together. Does the report say what the package held? [1]\n\nCheck the version. A checkpoint saves progress so training can resume. If a company reports losing a checkpoint, did it use that version in its live service? [1]\n\nRead the findings about user data separately. Which records did the company mention? What had investigators found by the date of the statement? [3]\n\nTo judge a code theft, ask whether the thief also got the weights needed to run that version of the model. [1]\n\nSources checked\n\nGoogle, \"Secure AI Development Primer\" — model code, training, checkpoints, file formats and controls on hosted models.\n\nAnthropic, \"Activating AI Safety Level 3 protections\" — approvals for weight access, early limits on outbound transfers and safeguards applied when serving a model.\n\nGoogle, \"Unauthorized exfiltration from a testing environment\" — what Google reported about the Gemini 4 incident and the limits of its findings.\n\nPyTorch, \"Quickstart\" — how the tutorial saves and reloads a network and identifies an ankle boot.\n\nMicrosoft, \"Development security implementation patterns\" — limited permissions, short-lived credentials and separate identities for testing and deployment. What was copied? What could a thief learn? What’s still needed to run that model? Model code alone How the network’s layers fit together and what each one calculates. [[1]](https://saif.google/latest-insights/ai-development-primer) The values the network learned during training. [[4]](https://docs.pytorch.org/tutorials/beginner/basics/quickstart_tutorial.html) Trained weights alone The values that shape the model’s predictions. [[1]](https://saif.google/latest-insights/ai-development-primer) Software that can load those values into a matching network. [[4]](https://docs.pytorch.org/tutorials/beginner/basics/quickstart_tutorial.html)",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "bb",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2",
+            "_type": "link",
+            "href": "https://saif.google/latest-insights/ai-development-primer",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l5",
+            "_type": "link",
+            "href": "https://www.anthropic.com/news/activating-asl3-protections",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l8",
+            "_type": "link",
+            "href": "https://www.anthropic.com/news/activating-asl3-protections",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s0",
+            "marks": ["strong"],
+            "text": "AI companies protect their models by restricting access to model files and watching for unusual transfers."
+          },
+          { "_type": "span", "_key": "s1", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s3", "marks": ["l2"], "text": "[1]" },
+          { "_type": "span", "_key": "s4", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s6", "marks": ["l5"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "s7",
+            "marks": [],
+            "text": " A thief who gets the trained weights may be able to run a copy beyond the reach of the company’s safety filters. "
+          },
+          { "_type": "span", "_key": "s9", "marks": ["l8"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "sa",
+            "marks": [],
+            "text": " So when a company reports stolen code, what does that tell you about the weights?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bk",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "ld",
+            "_type": "link",
+            "href": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+            "openInNewTab": true
+          },
+          {
+            "_key": "li",
+            "_type": "link",
+            "href": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sc",
+            "marks": [],
+            "text": "On December 29, 2026, Google said an attacker had copied code from versions of Gemini 4 Hydrogen and Gemini 4 Carbon. The intrusion took place on December 24 and 25, 2026, in a separate cloud environment used for testing. Google said the attacker exploited a flaw involving an employee credential. The company blocked the attacker’s access but didn’t specify the type of credential involved. "
+          },
+          { "_type": "span", "_key": "se", "marks": ["ld"], "text": "[3]" },
+          { "_type": "span", "_key": "sf", "marks": [], "text": " " },
+          {
+            "_type": "span",
+            "_key": "sg",
+            "marks": ["strong"],
+            "text": "Google didn’t say how much code the attacker copied or whether the files included model weights."
+          },
+          { "_type": "span", "_key": "sh", "marks": [], "text": " " },
+          { "_type": "span", "_key": "sj", "marks": ["li"], "text": "[3]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bm",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sl",
+            "marks": [],
+            "text": "What’s the difference between model code and weights?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bq",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lo",
+            "_type": "link",
+            "href": "https://docs.pytorch.org/tutorials/beginner/basics/quickstart_tutorial.html",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sn",
+            "marks": [],
+            "text": "Is that a sneaker, a sandal or an ankle boot? In a PyTorch tutorial, a model looks at pictures and picks from a list of labels that includes all three. "
+          },
+          { "_type": "span", "_key": "sp", "marks": ["lo"], "text": "[4]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "by",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lw",
+            "_type": "link",
+            "href": "https://saif.google/latest-insights/ai-development-primer",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "sr", "marks": [], "text": "The " },
+          {
+            "_type": "span",
+            "_key": "ss",
+            "marks": ["strong"],
+            "text": "model code"
+          },
+          {
+            "_type": "span",
+            "_key": "st",
+            "marks": [],
+            "text": " tells the computer how to turn the picture into a prediction. "
+          },
+          {
+            "_type": "span",
+            "_key": "su",
+            "marks": ["strong"],
+            "text": "Weights"
+          },
+          {
+            "_type": "span",
+            "_key": "sv",
+            "marks": [],
+            "text": " are numbers the model learns during training. They help determine how much each feature of the picture affects the prediction. "
+          },
+          { "_type": "span", "_key": "sx", "marks": ["lw"], "text": "[1]" }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t12",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "rz",
+            "cells": [
+              "What was copied?",
+              "What could a thief learn?",
+              "What’s still needed to run that model?"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r10",
+            "cells": [
+              "Model code alone",
+              "How the network’s layers fit together and what each one calculates. [[1]](https://saif.google/latest-insights/ai-development-primer)",
+              "The values the network learned during training. [[4]](https://docs.pytorch.org/tutorials/beginner/basics/quickstart_tutorial.html)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r11",
+            "cells": [
+              "Trained weights alone",
+              "The values that shape the model’s predictions. [[1]](https://saif.google/latest-insights/ai-development-primer)",
+              "Software that can load those values into a matching network. [[4]](https://docs.pytorch.org/tutorials/beginner/basics/quickstart_tutorial.html)"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b18",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l16",
+            "_type": "link",
+            "href": "https://docs.pytorch.org/tutorials/beginner/basics/quickstart_tutorial.html",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s13",
+            "marks": [],
+            "text": "In the PyTorch example, the model makes a prediction for each training image. The training program compares each prediction with the correct label and uses the error to adjust the weights. The program saves the learned values in a file called "
+          },
+          {
+            "_type": "span",
+            "_key": "s14",
+            "marks": ["code"],
+            "text": "model.pth"
+          },
+          { "_type": "span", "_key": "s15", "marks": [], "text": ". " },
+          { "_type": "span", "_key": "s17", "marks": ["l16"], "text": "[4]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1e",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1c",
+            "_type": "link",
+            "href": "https://docs.pytorch.org/tutorials/beginner/basics/quickstart_tutorial.html",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s19",
+            "marks": [],
+            "text": "To use the model again, PyTorch first rebuilds the network from code. Then it loads the saved values from "
+          },
+          {
+            "_type": "span",
+            "_key": "s1a",
+            "marks": ["code"],
+            "text": "model.pth"
+          },
+          {
+            "_type": "span",
+            "_key": "s1b",
+            "marks": [],
+            "text": ". In the tutorial’s test, the restored model correctly identifies an ankle boot. "
+          },
+          { "_type": "span", "_key": "s1d", "marks": ["l1c"], "text": "[4]" }
+        ]
+      },
+      {
+        "_type": "bodyImage",
+        "_key": "i1f",
+        "alt": "Arrows connect a network, a file and an ankle boot. In the PyTorch example, code rebuilds the network, the file model.pth supplies the learned weights, and the restored model identifies an ankle boot.",
+        "caption": "In this PyTorch example, the code rebuilds the network and the saved weights restore what it learned. · DECHIVE",
+        "asset": {
+          "_id": "58486ee675ec54ce0e09a4ad6435ede60569b0d8-1672x941",
+          "url": "/media/58486ee675ec54ce0e09a4ad6435ede60569b0d8-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
+        "_type": "block",
+        "_key": "b1h",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1g",
+            "marks": [],
+            "text": "What could a thief do with the weights?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1o",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1j",
+            "_type": "link",
+            "href": "https://saif.google/latest-insights/ai-development-primer",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l1m",
+            "_type": "link",
+            "href": "https://docs.pytorch.org/tutorials/beginner/basics/quickstart_tutorial.html",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1i",
+            "marks": [],
+            "text": "Training a large model from scratch takes time and computing power. "
+          },
+          { "_type": "span", "_key": "s1k", "marks": ["l1j"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s1l",
+            "marks": [],
+            "text": " With usable weights and the right software, a thief could run the trained model without repeating that work. "
+          },
+          { "_type": "span", "_key": "s1n", "marks": ["l1m"], "text": "[4]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1v",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1q",
+            "_type": "link",
+            "href": "https://saif.google/latest-insights/ai-development-primer",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l1t",
+            "_type": "link",
+            "href": "https://www.anthropic.com/news/activating-asl3-protections",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1p",
+            "marks": [],
+            "text": "Where the model runs also matters. A company that hosts a model can limit how often you send requests and filter the replies. "
+          },
+          { "_type": "span", "_key": "s1r", "marks": ["l1q"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s1s",
+            "marks": [],
+            "text": " If someone runs a copy elsewhere, requests to that copy could bypass the company’s filters. "
+          },
+          { "_type": "span", "_key": "s1u", "marks": ["l1t"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1z",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1x",
+            "_type": "link",
+            "href": "https://www.anthropic.com/news/activating-asl3-protections",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1w",
+            "marks": [],
+            "text": "Would the copy answer every question? Anthropic described training its models to refuse certain dangerous requests. It also described separate software that checks requests and replies for specific risks. Anthropic’s announcement didn’t say how a copy running outside its systems would respond to those requests. "
+          },
+          { "_type": "span", "_key": "s1y", "marks": ["l1x"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b21",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s20",
+            "marks": [],
+            "text": "How do companies protect the files?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b29",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l24",
+            "_type": "link",
+            "href": "https://www.anthropic.com/news/activating-asl3-protections",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l27",
+            "_type": "link",
+            "href": "https://learn.microsoft.com/en-us/security/saf/disciplines/development/implementation-patterns",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s22",
+            "marks": ["strong"],
+            "text": "Limit access."
+          },
+          {
+            "_type": "span",
+            "_key": "s23",
+            "marks": [],
+            "text": " Anthropic said its AI Safety Level 3 protections for Claude Opus 4 required two parties to approve access to the weights. "
+          },
+          { "_type": "span", "_key": "s25", "marks": ["l24"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "s26",
+            "marks": [],
+            "text": " Microsoft recommends giving developers only the permissions they need and granting extra access only when a task calls for it. "
+          },
+          { "_type": "span", "_key": "s28", "marks": ["l27"], "text": "[5]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2e",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2c",
+            "_type": "link",
+            "href": "https://learn.microsoft.com/en-us/security/saf/disciplines/development/implementation-patterns",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2a",
+            "marks": ["strong"],
+            "text": "Protect credentials."
+          },
+          {
+            "_type": "span",
+            "_key": "s2b",
+            "marks": [],
+            "text": " People and programs use credentials to prove who they are. For automated jobs, Microsoft recommends credentials that expire quickly and work only for the intended task. Microsoft also advises keeping secrets in a dedicated store, replacing them and scanning code for exposed copies. "
+          },
+          { "_type": "span", "_key": "s2d", "marks": ["l2c"], "text": "[5]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2j",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2h",
+            "_type": "link",
+            "href": "https://learn.microsoft.com/en-us/security/saf/disciplines/development/implementation-patterns",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2f",
+            "marks": ["strong"],
+            "text": "Separate testing from the live service."
+          },
+          {
+            "_type": "span",
+            "_key": "s2g",
+            "marks": [],
+            "text": " Microsoft recommends giving test and deployment jobs separate identities when they need different permissions. "
+          },
+          { "_type": "span", "_key": "s2i", "marks": ["l2h"], "text": "[5]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2o",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2m",
+            "_type": "link",
+            "href": "https://www.anthropic.com/news/activating-asl3-protections",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2k",
+            "marks": ["strong"],
+            "text": "Watch what leaves."
+          },
+          {
+            "_type": "span",
+            "_key": "s2l",
+            "marks": [],
+            "text": " Anthropic said it had begun limiting how fast data could leave systems that hold weights. Weight files can be large. A slower transfer can give security teams more time to spot unusual activity. Anthropic said its systems could block suspicious traffic. "
+          },
+          { "_type": "span", "_key": "s2n", "marks": ["l2m"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2q",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2p",
+            "marks": [],
+            "text": "Does stolen code mean someone read my chats?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2w",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2u",
+            "_type": "link",
+            "href": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2r",
+            "marks": [],
+            "text": "Code theft alone doesn’t tell you whether anyone accessed your chats. On December 29, 2026, Google said it had found "
+          },
+          {
+            "_type": "span",
+            "_key": "s2s",
+            "marks": ["strong"],
+            "text": "no signs"
+          },
+          {
+            "_type": "span",
+            "_key": "s2t",
+            "marks": [],
+            "text": " of unauthorized access to customer, user or training data. Google also reported no signs that anyone had changed the models. "
+          },
+          { "_type": "span", "_key": "s2v", "marks": ["l2u"], "text": "[3]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b30",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2y",
+            "_type": "link",
+            "href": "https://saif.google/latest-insights/ai-development-primer",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2x",
+            "marks": [],
+            "text": "Even a confirmed theft of weights wouldn’t prove that someone accessed the original training records. There’s a separate privacy risk, though. A model can memorize and repeat some of its training material. "
+          },
+          { "_type": "span", "_key": "s2z", "marks": ["l2y"], "text": "[1]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b32",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s31",
+            "marks": [],
+            "text": "How to check what a model theft report confirms"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b37",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l35",
+            "_type": "link",
+            "href": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s33",
+            "marks": ["strong"],
+            "text": "Look for the company’s exact wording."
+          },
+          {
+            "_type": "span",
+            "_key": "s34",
+            "marks": [],
+            "text": " Google reported “copies of code.” DECHIVE couldn’t verify from the statement whether the attacker could run either model independently. "
+          },
+          { "_type": "span", "_key": "s36", "marks": ["l35"], "text": "[3]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3c",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3a",
+            "_type": "link",
+            "href": "https://saif.google/latest-insights/ai-development-primer",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s38",
+            "marks": ["strong"],
+            "text": "Check the file contents."
+          },
+          {
+            "_type": "span",
+            "_key": "s39",
+            "marks": [],
+            "text": " Some formats bundle the network structure and weights together. Does the report say what the package held? "
+          },
+          { "_type": "span", "_key": "s3b", "marks": ["l3a"], "text": "[1]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3j",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3h",
+            "_type": "link",
+            "href": "https://saif.google/latest-insights/ai-development-primer",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3d",
+            "marks": ["strong"],
+            "text": "Check the version."
+          },
+          { "_type": "span", "_key": "s3e", "marks": [], "text": " A " },
+          {
+            "_type": "span",
+            "_key": "s3f",
+            "marks": ["em"],
+            "text": "checkpoint"
+          },
+          {
+            "_type": "span",
+            "_key": "s3g",
+            "marks": [],
+            "text": " saves progress so training can resume. If a company reports losing a checkpoint, did it use that version in its live service? "
+          },
+          { "_type": "span", "_key": "s3i", "marks": ["l3h"], "text": "[1]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3o",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3m",
+            "_type": "link",
+            "href": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3k",
+            "marks": ["strong"],
+            "text": "Read the findings about user data separately."
+          },
+          {
+            "_type": "span",
+            "_key": "s3l",
+            "marks": [],
+            "text": " Which records did the company mention? What had investigators found by the date of the statement? "
+          },
+          { "_type": "span", "_key": "s3n", "marks": ["l3m"], "text": "[3]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3t",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3r",
+            "_type": "link",
+            "href": "https://saif.google/latest-insights/ai-development-primer",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3p",
+            "marks": ["strong"],
+            "text": "To judge a code theft, ask whether the thief also got the weights needed to run that version of the model."
+          },
+          { "_type": "span", "_key": "s3q", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s3s", "marks": ["l3r"], "text": "[1]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3v",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3u",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b40",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3x",
+            "_type": "link",
+            "href": "https://saif.google/latest-insights/ai-development-primer",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s3w", "marks": [], "text": "Google, \"" },
+          {
+            "_type": "span",
+            "_key": "s3y",
+            "marks": ["l3x"],
+            "text": "Secure AI Development Primer"
+          },
+          {
+            "_type": "span",
+            "_key": "s3z",
+            "marks": [],
+            "text": "\" — model code, training, checkpoints, file formats and controls on hosted models."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b45",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l42",
+            "_type": "link",
+            "href": "https://www.anthropic.com/news/activating-asl3-protections",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s41",
+            "marks": [],
+            "text": "Anthropic, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s43",
+            "marks": ["l42"],
+            "text": "Activating AI Safety Level 3 protections"
+          },
+          {
+            "_type": "span",
+            "_key": "s44",
+            "marks": [],
+            "text": "\" — approvals for weight access, early limits on outbound transfers and safeguards applied when serving a model."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4a",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l47",
+            "_type": "link",
+            "href": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s46", "marks": [], "text": "Google, \"" },
+          {
+            "_type": "span",
+            "_key": "s48",
+            "marks": ["l47"],
+            "text": "Unauthorized exfiltration from a testing environment"
+          },
+          {
+            "_type": "span",
+            "_key": "s49",
+            "marks": [],
+            "text": "\" — what Google reported about the Gemini 4 incident and the limits of its findings."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4f",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4c",
+            "_type": "link",
+            "href": "https://docs.pytorch.org/tutorials/beginner/basics/quickstart_tutorial.html",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4b",
+            "marks": [],
+            "text": "PyTorch, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s4d",
+            "marks": ["l4c"],
+            "text": "Quickstart"
+          },
+          {
+            "_type": "span",
+            "_key": "s4e",
+            "marks": [],
+            "text": "\" — how the tutorial saves and reloads a network and identifies an ankle boot."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4k",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4h",
+            "_type": "link",
+            "href": "https://learn.microsoft.com/en-us/security/saf/disciplines/development/implementation-patterns",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4g",
+            "marks": [],
+            "text": "Microsoft, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s4i",
+            "marks": ["l4h"],
+            "text": "Development security implementation patterns"
+          },
+          {
+            "_type": "span",
+            "_key": "s4j",
+            "marks": [],
+            "text": "\" — limited permissions, short-lived credentials and separate identities for testing and deployment."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      }
+    ]
+  },
+  {
     "_id": "knowledge-is-my-data-used-to-train-ai-opt-out",
     "title": "Is my personal data used to train AI — and can I opt out?",
     "summary": "PlayStation may use personal data to train AI, but its U.S. policy lists no training opt-out. ChatGPT offers one for new chats, with a feedback exception.",
