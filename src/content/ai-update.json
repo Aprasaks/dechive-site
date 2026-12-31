@@ -3425,6 +3425,2048 @@
     "officialLinkLabel": "OpenBMB — MiniCPM-o 5.5 model card on Hugging Face"
   },
   {
+    "_id": "ai-update-qwen-image-3-5-edits-transparent-images",
+    "title": "Qwen-Image-3.5 launches with 100+ round edits, transparent images",
+    "summary": "Alibaba says Qwen-Image-3.5 keeps edits consistent over 100+ rounds and outputs transparent RGBA images. See API switches, prices and gaps.",
+    "slug": "qwen-image-3-5-edits-transparent-images",
+    "publishedAt": "2026-12-31T03:00:00.000Z",
+    "updatedAt": "2026-12-31T00:13:23+09:00",
+    "thumbnail": {
+      "_type": "image",
+      "alt": "Qwen's official blog post in English, titled \"Qwen-Image-3.5: From Generation to the 100th Edit\", dated 2026/12/30 by QwenTeam. The intro says Alibaba ATH is introducing Qwen-Image-3.5, a new model for image generation and editing. Below is a banner image of an armored rider on a horse beside a black flag.",
+      "caption": "Source: Qwen official blog post (screenshot)",
+      "asset": {
+        "_id": "9b091edfb2a7e7c08ba606b332c96193d76b4651-1672x941",
+        "url": "/media/9b091edfb2a7e7c08ba606b332c96193d76b4651-1672x941",
+        "metadata": {
+          "dimensions": {
+            "width": 1672,
+            "height": 941,
+            "aspectRatio": 1.7768331562167907
+          }
+        }
+      }
+    },
+    "bodyText": "Alibaba has released Qwen-Image-3.5, one model for both making and editing images. Alibaba Cloud's release log calls it \"a unified model for image generation and editing\" and dates it December 30, 2026 [2]. The same log says the model keeps pixel-level consistency across more than 100 rounds of iterative editing, takes up to 10 reference images, and can output transparent RGBA images [2]. These are Alibaba's own claims. DECHIVE found no independent test.\n\nDates and scope\n\nAnnounced: December 30, 2026 (Alibaba Cloud Model Studio release log, Singapore tab) [2]. Qwen also posted a blog post; its English page, in DECHIVE's screenshot, shows the date 2026/12/30 [1]. DECHIVE could not read the full text.\n\nRecorded by DECHIVE: December 31, 2026, 12:00 KST\n\nAvailability: An API on Alibaba Cloud Model Studio, under the model name qwen-image-3.5 [2] [4]. The release log lists it under the Singapore tab with the scope \"International and Global\" [2]. Use in Qwen Chat: not stated in the sources DECHIVE could read.\n\nWhat did Alibaba announce?\n\nQwen-Image-3.5 makes images from text and edits images you give it. The table lists what DECHIVE could check in Alibaba Cloud's own documents.\n\nThe release log also says Qwen-Image-3.5 is faster than the model before it [2]. DECHIVE found no speed number for that claim.\n\nTwo English outlets describe the demos in Qwen's blog post. DECHIVE could not read the full blog body, so these are second-hand. The Decoder reports a Mona Lisa that tries on 500 outfits, a handwritten letter built over 158 steps, and a 42-step Sokoban puzzle [6]. Unite.AI also reports a terrarium changed across 365 edits [7]. The Decoder says the announcement includes no independent benchmarks [6].\n\nHow does the 100-round editing work?\n\nThe long editing chain is not on by default. In the API, it sits behind a switch called consistent_edit, which is false by default [3].\n\nThe API reference says this about consistent_edit [3]:\n\nIt applies only to image editing with Qwen-Image-3.5.\n\nWhen it is on, the model needs a reference image and \"tries to preserve areas outside the requested edit.\"\n\nTo keep editing, you use the previous result as the reference image, together with the new instruction.\n\nYou should use RGB reference images and not ask for a transparent background in the prompt.\n\nNote the wording. The release log speaks of \"pixel-level consistency\" over 100+ rounds [2]. The API reference only says the model \"tries to preserve\" the rest of the image [3]. The API reference does not mention 100 rounds.\n\nHow do transparent images work?\n\nAn RGBA image has a fourth channel, alpha, that stores how see-through each pixel is. With it, you can place the result on any background without cutting it out first.\n\nIn the API, transparent output uses a second switch, force_rgba, also false by default. It forces RGBA output with an alpha channel and applies only to Qwen-Image-3.5 [3]. The API reference's FAQ says to turn on force_rgba, describe the transparent areas in the prompt, and leave consistent_edit off [3].\n\nThe two switches cannot be used together. The API reference says force_rgba \"is mutually exclusive with consistent_edit\" [3]. So one request can be part of a long edit chain or give a forced transparent result, but not both.\n\nThe Decoder reports that Qwen's blog names glass, hair and glow effects as cases for transparent output, plus recoloring an icon while keeping its transparency [6]. DECHIVE did not see these examples itself.\n\nHow much does it cost?\n\nAlibaba Cloud's pricing page lists these prices per image for the Singapore region, International scope. The page says \"Last Updated: Dec 30, 2026\" [4].\n\nSource: Alibaba Cloud pricing page [4]. For 2K, the page shows one price in a single cell, and DECHIVE could not tell from the text whether it is the input price, the output price, or both. Unite.AI reads the 2K price as the output price, with input at $0.008 for both 1K and 2K [7].\n\nOther points on the pricing page [4]:\n\nYou pay for input images and for output images that are made successfully. Failed requests are not billed and do not use the free quota.\n\nThe free quota applies only in the Singapore region. It lasts 90 days from Model Studio activation, the model's release or application approval, whichever is later.\n\nThe page also lists slightly lower \"Global\" deployment prices, for example $0.011307 per 1K output image for qwen-image-3.5.\n\nThese are list prices. Discounts show up in the console and on the bill.\n\nEach later round in an editing chain sends the last result back as a reference image [3]. Under the billing rule above, that reference counts as an input image, so a long chain pays for inputs and outputs each round. This is DECHIVE's reading of the two pages, not a statement from Alibaba.\n\nAre the weights open, and what is the license?\n\nDECHIVE could not confirm either one from a Qwen or Alibaba source.\n\nWeights: On December 31, 2026, the list of Qwen's Hugging Face models with \"Qwen-Image\" in the name showed no Qwen-Image-3.5 or Qwen-Image-3.0. The newest was Qwen-Image-2.1 and its variants [5]. The Decoder reports that Alibaba has not released the weights [6].\n\nLicense: not stated in the sources DECHIVE could read. The Decoder also says the announcement gives no license information [6].\n\nWhat the official sources don't say\n\nThe full body of Qwen's blog post. DECHIVE saw only its top part in a screenshot [1].\n\nWhether Qwen-Image-3.5 weights will be released, and under what license.\n\nWhether Qwen-Image-3.5 is in Qwen Chat.\n\nHow the \"more than 100 rounds\" claim was measured, and any benchmark scores.\n\nHow much faster Qwen-Image-3.5 is than the model before it.\n\nWhether the 2K price of $0.024 is for input, output or both.\n\nWhether the OpenAI-compatible API can do long edit chains. The API reference says that mode is synchronous only and does not support /images/edits, multipart or masks [3]. Before\n\nThe earlier qwen-image-3.0 and qwen-image-3.0-pro models take 1 to 3 reference images [3]. Neither has the consistent_edit or force_rgba switches, which apply only to Qwen-Image-3.5 [3]. Their 1K output prices are $0.03 and $0.04 per image [4].\n\nNow\n\nqwen-image-3.5 takes 1 to 10 reference images and adds an opt-in iterative-editing switch and a forced-RGBA switch [3]. Its 1K output price is $0.012 per image, but its input price is $0.008 per image, up from $0.003 [4].\n\nWhat it means — DECHIVE's read\n\nThe 100-round claim targets a real pain. With many image tools, each new edit can slowly change parts you did not touch. If Qwen-Image-3.5 holds the rest of the image steady, long design work in one chain gets easier. But the claim is Alibaba's own, and the API reference words it more softly: the model \"tries to preserve\" the rest. Test it on your own images before you plan around 100 rounds.\n\nTransparent output may save a cutout step for icons, product shots and stickers. The catch is that it cannot run in the same request as the consistent editing mode. A workflow that needs both may have to split them into separate steps.\n\nOn price, output got cheaper and input got dearer. A long edit chain sends a reference image every round, so check the total cost for your own use.\n\nWeights and license are not confirmed. For now, plan on Qwen-Image-3.5 as a cloud API, not a model you can run yourself. Use case A — Long, step-by-step design edits\n\nWho it's for: designers and developers who change one image many times, like adding items to a scene one by one.\n\nHow to start: call the API with consistent_edit set to true, a reference image and your instruction. For the next step, send the previous result back as the reference [3].\n\nWatch out: use RGB references and do not ask for a transparent background in this mode [3]. Each round's reference image is billed as input [4].\n\nUse case B — Icons and product cutouts on a clear background\n\nWho it's for: people who make app icons, stickers or product images for web pages.\n\nHow to start: set force_rgba to true and say in the prompt which areas should be transparent [3].\n\nWatch out: keep consistent_edit off in that request [3]. Check edges like hair or glass yourself; DECHIVE did not test the output.\n\nUse case C — Combining several references in one picture\n\nWho it's for: marketing teams that mix a person, clothes, props and a setting into one shot.\n\nHow to start: send up to 10 reference images in one request [3].\n\nWatch out: every reference image is an input image, listed at $0.008 each in the 1K row of the Singapore International price list [4]. Ten references at that price cost more than the 1K output image itself. The input price for 2K is not clear on the page.\n\nSources checked\n\nQwen, \"Qwen-Image-3.5 blog post\" — opened December 31, 2026. Text fetch gave only the Chinese title \"Qwen-Image-3.5正式发布：生编一体，百轮如初\". The English page screenshot shows the title \"Qwen-Image-3.5: From Generation to the 100th Edit\", dated 2026/12/30, QwenTeam. Full body and links not read.\n\nAlibaba Cloud, \"Model Studio newly released models\" — qwen-image-3.5 dated December 30, 2026, Singapore tab, \"International and Global\"; \"a unified model for image generation and editing\"; faster than its predecessor; up to 10 reference images; pixel-level consistency across more than 100 rounds of iterative editing; RGBA output.\n\nAlibaba Cloud, \"Qwen-Image generation and editing API reference\" — consistent_edit and force_rgba defaults, behavior and mutual exclusion; use the previous result as the reference; RGB references; transparent-background FAQ; 1 to 10 reference images (3.0 series 1 to 3); 1 to 6 output images; size range; agent prompt rewriting; OpenAI-compatible limits. No mention of 100 rounds.\n\nAlibaba Cloud, \"Model Studio model pricing\" — last updated December 30, 2026; Singapore International and Global prices for qwen-image-3.5, 3.0 and 3.0-pro; billing rule; free quota of 10 images in Singapore only, 90 days; failed requests not billed.\n\nHugging Face, \"model list for author Qwen, search Qwen-Image\" — checked December 31, 2026; no Qwen-Image-3.5 or 3.0 repository listed; newest is Qwen-Image-2.1 and variants.\n\nThe Decoder, \"Alibaba says Qwen-Image-3.5 can preserve image details through hundreds of edits\" (December 30, 2026) — demos from Qwen's blog (500 outfits, 158-step letter, 42-step Sokoban), transparent-output examples, no independent benchmarks, no license information, weights not released.\n\nUnite.AI, \"Alibaba's Qwen-Image-3.5 targets consistency beyond 100 edits\" (December 30, 2026) — 365-edit terrarium demo; reads the 2K price as output with $0.008 input.",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "b7",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1",
+            "_type": "link",
+            "href": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/newly-released-models.md",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l4",
+            "_type": "link",
+            "href": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/newly-released-models.md",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s0",
+            "marks": [],
+            "text": "Alibaba has released Qwen-Image-3.5, one model for both making and editing images. Alibaba Cloud's release log calls it \"a unified model for image generation and editing\" and dates it December 30, 2026 "
+          },
+          { "_type": "span", "_key": "s2", "marks": ["l1"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "s3",
+            "marks": [],
+            "text": ". The same log says the model keeps pixel-level consistency across more than 100 rounds of iterative editing, takes up to 10 reference images, and can output transparent RGBA images "
+          },
+          { "_type": "span", "_key": "s5", "marks": ["l4"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "s6",
+            "marks": [],
+            "text": ". These are Alibaba's own claims. DECHIVE found no independent test."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b9",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8",
+            "marks": [],
+            "text": "Dates and scope"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bh",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lb",
+            "_type": "link",
+            "href": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/newly-released-models.md",
+            "openInNewTab": true
+          },
+          {
+            "_key": "le",
+            "_type": "link",
+            "href": "https://qwen.ai/blog?id=qwen-image-3.5",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sa",
+            "marks": [],
+            "text": "Announced: December 30, 2026 (Alibaba Cloud Model Studio release log, Singapore tab) "
+          },
+          { "_type": "span", "_key": "sc", "marks": ["lb"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "sd",
+            "marks": [],
+            "text": ". Qwen also posted a blog post; its English page, in DECHIVE's screenshot, shows the date 2026/12/30 "
+          },
+          { "_type": "span", "_key": "sf", "marks": ["le"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "sg",
+            "marks": [],
+            "text": ". DECHIVE could not read the full text."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bj",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "si",
+            "marks": [],
+            "text": "Recorded by DECHIVE: December 31, 2026, 12:00 KST"
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bw",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "ln",
+            "_type": "link",
+            "href": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/newly-released-models.md",
+            "openInNewTab": true
+          },
+          {
+            "_key": "lq",
+            "_type": "link",
+            "href": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+            "openInNewTab": true
+          },
+          {
+            "_key": "lt",
+            "_type": "link",
+            "href": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/newly-released-models.md",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sk",
+            "marks": [],
+            "text": "Availability: An API on Alibaba Cloud Model Studio, under the model name "
+          },
+          {
+            "_type": "span",
+            "_key": "sl",
+            "marks": ["code"],
+            "text": "qwen-image-3.5"
+          },
+          { "_type": "span", "_key": "sm", "marks": [], "text": " " },
+          { "_type": "span", "_key": "so", "marks": ["ln"], "text": "[2]" },
+          { "_type": "span", "_key": "sp", "marks": [], "text": " " },
+          { "_type": "span", "_key": "sr", "marks": ["lq"], "text": "[4]" },
+          {
+            "_type": "span",
+            "_key": "ss",
+            "marks": [],
+            "text": ". The release log lists it under the Singapore tab with the scope \"International and Global\" "
+          },
+          { "_type": "span", "_key": "su", "marks": ["lt"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "sv",
+            "marks": [],
+            "text": ". Use in Qwen Chat: not stated in the sources DECHIVE could read."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "by",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sx",
+            "marks": [],
+            "text": "What did Alibaba announce?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b10",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sz",
+            "marks": [],
+            "text": "Qwen-Image-3.5 makes images from text and edits images you give it. The table lists what DECHIVE could check in Alibaba Cloud's own documents."
+          }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t1a",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r11",
+            "cells": ["Item", "What Alibaba Cloud's documents say"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r12",
+            "cells": [
+              "Model name",
+              "`qwen-image-3.5` [[2]](https://docs.modelstudio.console.alibabacloud.com/en/model-studio/newly-released-models.md)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r13",
+            "cells": [
+              "Release date",
+              "December 30, 2026, in the release log [[2]](https://docs.modelstudio.console.alibabacloud.com/en/model-studio/newly-released-models.md)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r14",
+            "cells": [
+              "Editing claim",
+              "Pixel-level consistency across more than 100 rounds of iterative editing [[2]](https://docs.modelstudio.console.alibabacloud.com/en/model-studio/newly-released-models.md)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r15",
+            "cells": [
+              "Transparent output",
+              "RGBA output with an alpha channel [[2]](https://docs.modelstudio.console.alibabacloud.com/en/model-studio/newly-released-models.md) [[3]](https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen-image-generation-and-editing-api-reference)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r16",
+            "cells": [
+              "Reference images",
+              "1 to 10 per request (the 3.0 series takes 1 to 3) [[3]](https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen-image-generation-and-editing-api-reference)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r17",
+            "cells": [
+              "Images per request",
+              "1 to 6, default 1 [[3]](https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen-image-generation-and-editing-api-reference)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r18",
+            "cells": [
+              "Size",
+              "512×512 to 2048×2048 pixels in area, aspect ratio 1:8 to 8:1 [[3]](https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen-image-generation-and-editing-api-reference)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r19",
+            "cells": [
+              "Prompt rewriting",
+              "Defaults to `agent` mode for Qwen-Image-3.5, for both making and editing images [[3]](https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen-image-generation-and-editing-api-reference)"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1f",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1c",
+            "_type": "link",
+            "href": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/newly-released-models.md",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1b",
+            "marks": [],
+            "text": "The release log also says Qwen-Image-3.5 is faster than the model before it "
+          },
+          { "_type": "span", "_key": "s1d", "marks": ["l1c"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "s1e",
+            "marks": [],
+            "text": ". DECHIVE found no speed number for that claim."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1q",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1h",
+            "_type": "link",
+            "href": "https://the-decoder.com/alibaba-says-qwen-image-3-5-can-preserve-image-details-through-hundreds-of-edits/",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l1k",
+            "_type": "link",
+            "href": "https://www.unite.ai/alibabas-qwen-image-3-5-targets-consistency-beyond-100-edits/",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l1n",
+            "_type": "link",
+            "href": "https://the-decoder.com/alibaba-says-qwen-image-3-5-can-preserve-image-details-through-hundreds-of-edits/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1g",
+            "marks": [],
+            "text": "Two English outlets describe the demos in Qwen's blog post. DECHIVE could not read the full blog body, so these are second-hand. The Decoder reports a Mona Lisa that tries on 500 outfits, a handwritten letter built over 158 steps, and a 42-step Sokoban puzzle "
+          },
+          { "_type": "span", "_key": "s1i", "marks": ["l1h"], "text": "[6]" },
+          {
+            "_type": "span",
+            "_key": "s1j",
+            "marks": [],
+            "text": ". Unite.AI also reports a terrarium changed across 365 edits "
+          },
+          { "_type": "span", "_key": "s1l", "marks": ["l1k"], "text": "[7]" },
+          {
+            "_type": "span",
+            "_key": "s1m",
+            "marks": [],
+            "text": ". The Decoder says the announcement includes no independent benchmarks "
+          },
+          { "_type": "span", "_key": "s1o", "marks": ["l1n"], "text": "[6]" },
+          { "_type": "span", "_key": "s1p", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1s",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1r",
+            "marks": [],
+            "text": "How does the 100-round editing work?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b21",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1y",
+            "_type": "link",
+            "href": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen-image-generation-and-editing-api-reference",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1t",
+            "marks": [],
+            "text": "The long editing chain is not on by default. In the API, it sits behind a switch called "
+          },
+          {
+            "_type": "span",
+            "_key": "s1u",
+            "marks": ["code"],
+            "text": "consistent_edit"
+          },
+          {
+            "_type": "span",
+            "_key": "s1v",
+            "marks": [],
+            "text": ", which is "
+          },
+          {
+            "_type": "span",
+            "_key": "s1w",
+            "marks": ["code"],
+            "text": "false"
+          },
+          {
+            "_type": "span",
+            "_key": "s1x",
+            "marks": [],
+            "text": " by default "
+          },
+          { "_type": "span", "_key": "s1z", "marks": ["l1y"], "text": "[3]" },
+          { "_type": "span", "_key": "s20", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b28",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l25",
+            "_type": "link",
+            "href": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen-image-generation-and-editing-api-reference",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s22",
+            "marks": [],
+            "text": "The API reference says this about "
+          },
+          {
+            "_type": "span",
+            "_key": "s23",
+            "marks": ["code"],
+            "text": "consistent_edit"
+          },
+          { "_type": "span", "_key": "s24", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s26", "marks": ["l25"], "text": "[3]" },
+          { "_type": "span", "_key": "s27", "marks": [], "text": ":" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2a",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s29",
+            "marks": [],
+            "text": "It applies only to image editing with Qwen-Image-3.5."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2c",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2b",
+            "marks": [],
+            "text": "When it is on, the model needs a reference image and \"tries to preserve areas outside the requested edit.\""
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2e",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2d",
+            "marks": [],
+            "text": "To keep editing, you use the previous result as the reference image, together with the new instruction."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2g",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2f",
+            "marks": [],
+            "text": "You should use RGB reference images and not ask for a transparent background in the prompt."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2o",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2i",
+            "_type": "link",
+            "href": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/newly-released-models.md",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l2l",
+            "_type": "link",
+            "href": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen-image-generation-and-editing-api-reference",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2h",
+            "marks": [],
+            "text": "Note the wording. The release log speaks of \"pixel-level consistency\" over 100+ rounds "
+          },
+          { "_type": "span", "_key": "s2j", "marks": ["l2i"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "s2k",
+            "marks": [],
+            "text": ". The API reference only says the model \"tries to preserve\" the rest of the image "
+          },
+          { "_type": "span", "_key": "s2m", "marks": ["l2l"], "text": "[3]" },
+          {
+            "_type": "span",
+            "_key": "s2n",
+            "marks": [],
+            "text": ". The API reference does not mention 100 rounds."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2q",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2p",
+            "marks": [],
+            "text": "How do transparent images work?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2s",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2r",
+            "marks": [],
+            "text": "An RGBA image has a fourth channel, alpha, that stores how see-through each pixel is. With it, you can place the result on any background without cutting it out first."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b38",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2y",
+            "_type": "link",
+            "href": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen-image-generation-and-editing-api-reference",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l35",
+            "_type": "link",
+            "href": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen-image-generation-and-editing-api-reference",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2t",
+            "marks": [],
+            "text": "In the API, transparent output uses a second switch, "
+          },
+          {
+            "_type": "span",
+            "_key": "s2u",
+            "marks": ["code"],
+            "text": "force_rgba"
+          },
+          { "_type": "span", "_key": "s2v", "marks": [], "text": ", also " },
+          {
+            "_type": "span",
+            "_key": "s2w",
+            "marks": ["code"],
+            "text": "false"
+          },
+          {
+            "_type": "span",
+            "_key": "s2x",
+            "marks": [],
+            "text": " by default. It forces RGBA output with an alpha channel and applies only to Qwen-Image-3.5 "
+          },
+          { "_type": "span", "_key": "s2z", "marks": ["l2y"], "text": "[3]" },
+          {
+            "_type": "span",
+            "_key": "s30",
+            "marks": [],
+            "text": ". The API reference's FAQ says to turn on "
+          },
+          {
+            "_type": "span",
+            "_key": "s31",
+            "marks": ["code"],
+            "text": "force_rgba"
+          },
+          {
+            "_type": "span",
+            "_key": "s32",
+            "marks": [],
+            "text": ", describe the transparent areas in the prompt, and leave "
+          },
+          {
+            "_type": "span",
+            "_key": "s33",
+            "marks": ["code"],
+            "text": "consistent_edit"
+          },
+          { "_type": "span", "_key": "s34", "marks": [], "text": " off " },
+          { "_type": "span", "_key": "s36", "marks": ["l35"], "text": "[3]" },
+          { "_type": "span", "_key": "s37", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3h",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3e",
+            "_type": "link",
+            "href": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen-image-generation-and-editing-api-reference",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s39",
+            "marks": [],
+            "text": "The two switches cannot be used together. The API reference says "
+          },
+          {
+            "_type": "span",
+            "_key": "s3a",
+            "marks": ["code"],
+            "text": "force_rgba"
+          },
+          {
+            "_type": "span",
+            "_key": "s3b",
+            "marks": [],
+            "text": " \"is mutually exclusive with "
+          },
+          {
+            "_type": "span",
+            "_key": "s3c",
+            "marks": ["code"],
+            "text": "consistent_edit"
+          },
+          { "_type": "span", "_key": "s3d", "marks": [], "text": "\" " },
+          { "_type": "span", "_key": "s3f", "marks": ["l3e"], "text": "[3]" },
+          {
+            "_type": "span",
+            "_key": "s3g",
+            "marks": [],
+            "text": ". So one request can be part of a long edit chain or give a forced transparent result, but not both."
+          }
+        ]
+      },
+      {
+        "_type": "relatedImage",
+        "_key": "i3i",
+        "alt": "Diagram titled \"Qwen-Image-3.5 API: two switches, one per request.\" Left box, consistent_edit, iterative editing: off by default; needs a reference image; tries to keep areas outside the edit; to go on, send the last result back as the reference; use RGB references. Right box, force_rgba, transparent output: off by default; forces RGBA output with an alpha channel; say in the prompt which areas are transparent; leave consistent_edit off. Between the boxes: \"Not both at once.\" Source: Alibaba Cloud Model Studio API reference, read December 31, 2026.",
+        "caption": "In the Qwen-Image-3.5 API, the iterative-editing switch and the transparent-output switch cannot be used in the same request. Information: Alibaba Cloud Model Studio API reference · DECHIVE",
+        "asset": {
+          "_id": "5f6874df5bd2359f973b8a47aa3d883dcc726c16-1672x941",
+          "url": "/media/5f6874df5bd2359f973b8a47aa3d883dcc726c16-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
+        "_type": "block",
+        "_key": "b3n",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3k",
+            "_type": "link",
+            "href": "https://the-decoder.com/alibaba-says-qwen-image-3-5-can-preserve-image-details-through-hundreds-of-edits/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3j",
+            "marks": [],
+            "text": "The Decoder reports that Qwen's blog names glass, hair and glow effects as cases for transparent output, plus recoloring an icon while keeping its transparency "
+          },
+          { "_type": "span", "_key": "s3l", "marks": ["l3k"], "text": "[6]" },
+          {
+            "_type": "span",
+            "_key": "s3m",
+            "marks": [],
+            "text": ". DECHIVE did not see these examples itself."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3p",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3o",
+            "marks": [],
+            "text": "How much does it cost?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3u",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3r",
+            "_type": "link",
+            "href": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3q",
+            "marks": [],
+            "text": "Alibaba Cloud's pricing page lists these prices per image for the Singapore region, International scope. The page says \"Last Updated: Dec 30, 2026\" "
+          },
+          { "_type": "span", "_key": "s3s", "marks": ["l3r"], "text": "[4]" },
+          { "_type": "span", "_key": "s3t", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t3z",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r3v",
+            "cells": [
+              "Model",
+              "Input image (1K)",
+              "Output image (1K)",
+              "2K",
+              "Free quota"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3w",
+            "cells": [
+              "qwen-image-3.5",
+              "$0.008",
+              "$0.012",
+              "$0.024",
+              "10 images, input and output together"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3x",
+            "cells": [
+              "qwen-image-3.0-pro",
+              "$0.003",
+              "$0.04",
+              "$0.075",
+              "10 images, input and output together"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3y",
+            "cells": [
+              "qwen-image-3.0",
+              "$0.003",
+              "$0.03",
+              "$0.03",
+              "10 images, input and output together"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b47",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l41",
+            "_type": "link",
+            "href": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l44",
+            "_type": "link",
+            "href": "https://www.unite.ai/alibabas-qwen-image-3-5-targets-consistency-beyond-100-edits/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s40",
+            "marks": [],
+            "text": "Source: Alibaba Cloud pricing page "
+          },
+          { "_type": "span", "_key": "s42", "marks": ["l41"], "text": "[4]" },
+          {
+            "_type": "span",
+            "_key": "s43",
+            "marks": [],
+            "text": ". For 2K, the page shows one price in a single cell, and DECHIVE could not tell from the text whether it is the input price, the output price, or both. Unite.AI reads the 2K price as the output price, with input at $0.008 for both 1K and 2K "
+          },
+          { "_type": "span", "_key": "s45", "marks": ["l44"], "text": "[7]" },
+          { "_type": "span", "_key": "s46", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4c",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l49",
+            "_type": "link",
+            "href": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s48",
+            "marks": [],
+            "text": "Other points on the pricing page "
+          },
+          { "_type": "span", "_key": "s4a", "marks": ["l49"], "text": "[4]" },
+          { "_type": "span", "_key": "s4b", "marks": [], "text": ":" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4e",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4d",
+            "marks": [],
+            "text": "You pay for input images and for output images that are made successfully. Failed requests are not billed and do not use the free quota."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4g",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4f",
+            "marks": [],
+            "text": "The free quota applies only in the Singapore region. It lasts 90 days from Model Studio activation, the model's release or application approval, whichever is later."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4i",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4h",
+            "marks": [],
+            "text": "The page also lists slightly lower \"Global\" deployment prices, for example $0.011307 per 1K output image for qwen-image-3.5."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4k",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4j",
+            "marks": [],
+            "text": "These are list prices. Discounts show up in the console and on the bill."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4p",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4m",
+            "_type": "link",
+            "href": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen-image-generation-and-editing-api-reference",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4l",
+            "marks": [],
+            "text": "Each later round in an editing chain sends the last result back as a reference image "
+          },
+          { "_type": "span", "_key": "s4n", "marks": ["l4m"], "text": "[3]" },
+          {
+            "_type": "span",
+            "_key": "s4o",
+            "marks": [],
+            "text": ". Under the billing rule above, that reference counts as an input image, so a long chain pays for inputs and outputs each round. This is DECHIVE's reading of the two pages, not a statement from Alibaba."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4r",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4q",
+            "marks": [],
+            "text": "Are the weights open, and what is the license?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4t",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4s",
+            "marks": [],
+            "text": "DECHIVE could not confirm either one from a Qwen or Alibaba source."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b51",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4v",
+            "_type": "link",
+            "href": "https://huggingface.co/api/models?author=Qwen&search=Qwen-Image",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l4y",
+            "_type": "link",
+            "href": "https://the-decoder.com/alibaba-says-qwen-image-3-5-can-preserve-image-details-through-hundreds-of-edits/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4u",
+            "marks": [],
+            "text": "Weights: On December 31, 2026, the list of Qwen's Hugging Face models with \"Qwen-Image\" in the name showed no Qwen-Image-3.5 or Qwen-Image-3.0. The newest was Qwen-Image-2.1 and its variants "
+          },
+          { "_type": "span", "_key": "s4w", "marks": ["l4v"], "text": "[5]" },
+          {
+            "_type": "span",
+            "_key": "s4x",
+            "marks": [],
+            "text": ". The Decoder reports that Alibaba has not released the weights "
+          },
+          { "_type": "span", "_key": "s4z", "marks": ["l4y"], "text": "[6]" },
+          { "_type": "span", "_key": "s50", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b56",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l53",
+            "_type": "link",
+            "href": "https://the-decoder.com/alibaba-says-qwen-image-3-5-can-preserve-image-details-through-hundreds-of-edits/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s52",
+            "marks": [],
+            "text": "License: not stated in the sources DECHIVE could read. The Decoder also says the announcement gives no license information "
+          },
+          { "_type": "span", "_key": "s54", "marks": ["l53"], "text": "[6]" },
+          { "_type": "span", "_key": "s55", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b58",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s57",
+            "marks": [],
+            "text": "What the official sources don't say"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5d",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5a",
+            "_type": "link",
+            "href": "https://qwen.ai/blog?id=qwen-image-3.5",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s59",
+            "marks": [],
+            "text": "The full body of Qwen's blog post. DECHIVE saw only its top part in a screenshot "
+          },
+          { "_type": "span", "_key": "s5b", "marks": ["l5a"], "text": "[1]" },
+          { "_type": "span", "_key": "s5c", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5f",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5e",
+            "marks": [],
+            "text": "Whether Qwen-Image-3.5 weights will be released, and under what license."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5h",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5g",
+            "marks": [],
+            "text": "Whether Qwen-Image-3.5 is in Qwen Chat."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5j",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5i",
+            "marks": [],
+            "text": "How the \"more than 100 rounds\" claim was measured, and any benchmark scores."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5l",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5k",
+            "marks": [],
+            "text": "How much faster Qwen-Image-3.5 is than the model before it."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5n",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5m",
+            "marks": [],
+            "text": "Whether the 2K price of $0.024 is for input, output or both."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5u",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5r",
+            "_type": "link",
+            "href": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen-image-generation-and-editing-api-reference",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5o",
+            "marks": [],
+            "text": "Whether the OpenAI-compatible API can do long edit chains. The API reference says that mode is synchronous only and does not support "
+          },
+          {
+            "_type": "span",
+            "_key": "s5p",
+            "marks": ["code"],
+            "text": "/images/edits"
+          },
+          {
+            "_type": "span",
+            "_key": "s5q",
+            "marks": [],
+            "text": ", multipart or masks "
+          },
+          { "_type": "span", "_key": "s5s", "marks": ["l5r"], "text": "[3]" },
+          { "_type": "span", "_key": "s5t", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      }
+    ],
+    "changes": [
+      {
+        "_type": "block",
+        "_key": "b5w",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s5v", "marks": [], "text": "Before" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6f",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l62",
+            "_type": "link",
+            "href": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen-image-generation-and-editing-api-reference",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l69",
+            "_type": "link",
+            "href": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen-image-generation-and-editing-api-reference",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l6c",
+            "_type": "link",
+            "href": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5x",
+            "marks": [],
+            "text": "The earlier "
+          },
+          {
+            "_type": "span",
+            "_key": "s5y",
+            "marks": ["code"],
+            "text": "qwen-image-3.0"
+          },
+          { "_type": "span", "_key": "s5z", "marks": [], "text": " and " },
+          {
+            "_type": "span",
+            "_key": "s60",
+            "marks": ["code"],
+            "text": "qwen-image-3.0-pro"
+          },
+          {
+            "_type": "span",
+            "_key": "s61",
+            "marks": [],
+            "text": " models take 1 to 3 reference images "
+          },
+          { "_type": "span", "_key": "s63", "marks": ["l62"], "text": "[3]" },
+          {
+            "_type": "span",
+            "_key": "s64",
+            "marks": [],
+            "text": ". Neither has the "
+          },
+          {
+            "_type": "span",
+            "_key": "s65",
+            "marks": ["code"],
+            "text": "consistent_edit"
+          },
+          { "_type": "span", "_key": "s66", "marks": [], "text": " or " },
+          {
+            "_type": "span",
+            "_key": "s67",
+            "marks": ["code"],
+            "text": "force_rgba"
+          },
+          {
+            "_type": "span",
+            "_key": "s68",
+            "marks": [],
+            "text": " switches, which apply only to Qwen-Image-3.5 "
+          },
+          { "_type": "span", "_key": "s6a", "marks": ["l69"], "text": "[3]" },
+          {
+            "_type": "span",
+            "_key": "s6b",
+            "marks": [],
+            "text": ". Their 1K output prices are $0.03 and $0.04 per image "
+          },
+          { "_type": "span", "_key": "s6d", "marks": ["l6c"], "text": "[4]" },
+          { "_type": "span", "_key": "s6e", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6h",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s6g", "marks": [], "text": "Now" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6q",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6k",
+            "_type": "link",
+            "href": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen-image-generation-and-editing-api-reference",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l6n",
+            "_type": "link",
+            "href": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6i",
+            "marks": ["code"],
+            "text": "qwen-image-3.5"
+          },
+          {
+            "_type": "span",
+            "_key": "s6j",
+            "marks": [],
+            "text": " takes 1 to 10 reference images and adds an opt-in iterative-editing switch and a forced-RGBA switch "
+          },
+          { "_type": "span", "_key": "s6l", "marks": ["l6k"], "text": "[3]" },
+          {
+            "_type": "span",
+            "_key": "s6m",
+            "marks": [],
+            "text": ". Its 1K output price is $0.012 per image, but its input price is $0.008 per image, up from $0.003 "
+          },
+          { "_type": "span", "_key": "s6o", "marks": ["l6n"], "text": "[4]" },
+          { "_type": "span", "_key": "s6p", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6s",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6r",
+            "marks": [],
+            "text": "What it means — DECHIVE's read"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6u",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6t",
+            "marks": [],
+            "text": "The 100-round claim targets a real pain. With many image tools, each new edit can slowly change parts you did not touch. If Qwen-Image-3.5 holds the rest of the image steady, long design work in one chain gets easier. But the claim is Alibaba's own, and the API reference words it more softly: the model \"tries to preserve\" the rest. Test it on your own images before you plan around 100 rounds."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6w",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6v",
+            "marks": [],
+            "text": "Transparent output may save a cutout step for icons, product shots and stickers. The catch is that it cannot run in the same request as the consistent editing mode. A workflow that needs both may have to split them into separate steps."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6y",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6x",
+            "marks": [],
+            "text": "On price, output got cheaper and input got dearer. A long edit chain sends a reference image every round, so check the total cost for your own use."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b70",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6z",
+            "marks": [],
+            "text": "Weights and license are not confirmed. For now, plan on Qwen-Image-3.5 as a cloud API, not a model you can run yourself."
+          }
+        ]
+      }
+    ],
+    "possibilities": [
+      {
+        "_type": "block",
+        "_key": "b72",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s71",
+            "marks": [],
+            "text": "Use case A — Long, step-by-step design edits"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b74",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s73",
+            "marks": [],
+            "text": "Who it's for: designers and developers who change one image many times, like adding items to a scene one by one."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7d",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l7a",
+            "_type": "link",
+            "href": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen-image-generation-and-editing-api-reference",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s75",
+            "marks": [],
+            "text": "How to start: call the API with "
+          },
+          {
+            "_type": "span",
+            "_key": "s76",
+            "marks": ["code"],
+            "text": "consistent_edit"
+          },
+          { "_type": "span", "_key": "s77", "marks": [], "text": " set to " },
+          { "_type": "span", "_key": "s78", "marks": ["code"], "text": "true" },
+          {
+            "_type": "span",
+            "_key": "s79",
+            "marks": [],
+            "text": ", a reference image and your instruction. For the next step, send the previous result back as the reference "
+          },
+          { "_type": "span", "_key": "s7b", "marks": ["l7a"], "text": "[3]" },
+          { "_type": "span", "_key": "s7c", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7l",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l7f",
+            "_type": "link",
+            "href": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen-image-generation-and-editing-api-reference",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l7i",
+            "_type": "link",
+            "href": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7e",
+            "marks": [],
+            "text": "Watch out: use RGB references and do not ask for a transparent background in this mode "
+          },
+          { "_type": "span", "_key": "s7g", "marks": ["l7f"], "text": "[3]" },
+          {
+            "_type": "span",
+            "_key": "s7h",
+            "marks": [],
+            "text": ". Each round's reference image is billed as input "
+          },
+          { "_type": "span", "_key": "s7j", "marks": ["l7i"], "text": "[4]" },
+          { "_type": "span", "_key": "s7k", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7n",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7m",
+            "marks": [],
+            "text": "Use case B — Icons and product cutouts on a clear background"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7p",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7o",
+            "marks": [],
+            "text": "Who it's for: people who make app icons, stickers or product images for web pages."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7y",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l7v",
+            "_type": "link",
+            "href": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen-image-generation-and-editing-api-reference",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7q",
+            "marks": [],
+            "text": "How to start: set "
+          },
+          {
+            "_type": "span",
+            "_key": "s7r",
+            "marks": ["code"],
+            "text": "force_rgba"
+          },
+          { "_type": "span", "_key": "s7s", "marks": [], "text": " to " },
+          { "_type": "span", "_key": "s7t", "marks": ["code"], "text": "true" },
+          {
+            "_type": "span",
+            "_key": "s7u",
+            "marks": [],
+            "text": " and say in the prompt which areas should be transparent "
+          },
+          { "_type": "span", "_key": "s7w", "marks": ["l7v"], "text": "[3]" },
+          { "_type": "span", "_key": "s7x", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b85",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l82",
+            "_type": "link",
+            "href": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen-image-generation-and-editing-api-reference",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7z",
+            "marks": [],
+            "text": "Watch out: keep "
+          },
+          {
+            "_type": "span",
+            "_key": "s80",
+            "marks": ["code"],
+            "text": "consistent_edit"
+          },
+          {
+            "_type": "span",
+            "_key": "s81",
+            "marks": [],
+            "text": " off in that request "
+          },
+          { "_type": "span", "_key": "s83", "marks": ["l82"], "text": "[3]" },
+          {
+            "_type": "span",
+            "_key": "s84",
+            "marks": [],
+            "text": ". Check edges like hair or glass yourself; DECHIVE did not test the output."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b87",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s86",
+            "marks": [],
+            "text": "Use case C — Combining several references in one picture"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b89",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s88",
+            "marks": [],
+            "text": "Who it's for: marketing teams that mix a person, clothes, props and a setting into one shot."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b8e",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l8b",
+            "_type": "link",
+            "href": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen-image-generation-and-editing-api-reference",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8a",
+            "marks": [],
+            "text": "How to start: send up to 10 reference images in one request "
+          },
+          { "_type": "span", "_key": "s8c", "marks": ["l8b"], "text": "[3]" },
+          { "_type": "span", "_key": "s8d", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b8j",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l8g",
+            "_type": "link",
+            "href": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8f",
+            "marks": [],
+            "text": "Watch out: every reference image is an input image, listed at $0.008 each in the 1K row of the Singapore International price list "
+          },
+          { "_type": "span", "_key": "s8h", "marks": ["l8g"], "text": "[4]" },
+          {
+            "_type": "span",
+            "_key": "s8i",
+            "marks": [],
+            "text": ". Ten references at that price cost more than the 1K output image itself. The input price for 2K is not clear on the page."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b8l",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8k",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b8q",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l8n",
+            "_type": "link",
+            "href": "https://qwen.ai/blog?id=qwen-image-3.5",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s8m", "marks": [], "text": "Qwen, \"" },
+          {
+            "_type": "span",
+            "_key": "s8o",
+            "marks": ["l8n"],
+            "text": "Qwen-Image-3.5 blog post"
+          },
+          {
+            "_type": "span",
+            "_key": "s8p",
+            "marks": [],
+            "text": "\" — opened December 31, 2026. Text fetch gave only the Chinese title \"Qwen-Image-3.5正式发布：生编一体，百轮如初\". The English page screenshot shows the title \"Qwen-Image-3.5: From Generation to the 100th Edit\", dated 2026/12/30, QwenTeam. Full body and links not read."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b8v",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l8s",
+            "_type": "link",
+            "href": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/newly-released-models.md",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8r",
+            "marks": [],
+            "text": "Alibaba Cloud, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s8t",
+            "marks": ["l8s"],
+            "text": "Model Studio newly released models"
+          },
+          {
+            "_type": "span",
+            "_key": "s8u",
+            "marks": [],
+            "text": "\" — qwen-image-3.5 dated December 30, 2026, Singapore tab, \"International and Global\"; \"a unified model for image generation and editing\"; faster than its predecessor; up to 10 reference images; pixel-level consistency across more than 100 rounds of iterative editing; RGBA output."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b96",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l8x",
+            "_type": "link",
+            "href": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen-image-generation-and-editing-api-reference",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8w",
+            "marks": [],
+            "text": "Alibaba Cloud, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s8y",
+            "marks": ["l8x"],
+            "text": "Qwen-Image generation and editing API reference"
+          },
+          { "_type": "span", "_key": "s8z", "marks": [], "text": "\" — " },
+          {
+            "_type": "span",
+            "_key": "s90",
+            "marks": ["code"],
+            "text": "consistent_edit"
+          },
+          { "_type": "span", "_key": "s91", "marks": [], "text": " and " },
+          {
+            "_type": "span",
+            "_key": "s92",
+            "marks": ["code"],
+            "text": "force_rgba"
+          },
+          {
+            "_type": "span",
+            "_key": "s93",
+            "marks": [],
+            "text": " defaults, behavior and mutual exclusion; use the previous result as the reference; RGB references; transparent-background FAQ; 1 to 10 reference images (3.0 series 1 to 3); 1 to 6 output images; size range; "
+          },
+          {
+            "_type": "span",
+            "_key": "s94",
+            "marks": ["code"],
+            "text": "agent"
+          },
+          {
+            "_type": "span",
+            "_key": "s95",
+            "marks": [],
+            "text": " prompt rewriting; OpenAI-compatible limits. No mention of 100 rounds."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b9b",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l98",
+            "_type": "link",
+            "href": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s97",
+            "marks": [],
+            "text": "Alibaba Cloud, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s99",
+            "marks": ["l98"],
+            "text": "Model Studio model pricing"
+          },
+          {
+            "_type": "span",
+            "_key": "s9a",
+            "marks": [],
+            "text": "\" — last updated December 30, 2026; Singapore International and Global prices for qwen-image-3.5, 3.0 and 3.0-pro; billing rule; free quota of 10 images in Singapore only, 90 days; failed requests not billed."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b9g",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l9d",
+            "_type": "link",
+            "href": "https://huggingface.co/api/models?author=Qwen&search=Qwen-Image",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s9c",
+            "marks": [],
+            "text": "Hugging Face, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s9e",
+            "marks": ["l9d"],
+            "text": "model list for author Qwen, search Qwen-Image"
+          },
+          {
+            "_type": "span",
+            "_key": "s9f",
+            "marks": [],
+            "text": "\" — checked December 31, 2026; no Qwen-Image-3.5 or 3.0 repository listed; newest is Qwen-Image-2.1 and variants."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b9l",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l9i",
+            "_type": "link",
+            "href": "https://the-decoder.com/alibaba-says-qwen-image-3-5-can-preserve-image-details-through-hundreds-of-edits/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s9h",
+            "marks": [],
+            "text": "The Decoder, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s9j",
+            "marks": ["l9i"],
+            "text": "Alibaba says Qwen-Image-3.5 can preserve image details through hundreds of edits"
+          },
+          {
+            "_type": "span",
+            "_key": "s9k",
+            "marks": [],
+            "text": "\" (December 30, 2026) — demos from Qwen's blog (500 outfits, 158-step letter, 42-step Sokoban), transparent-output examples, no independent benchmarks, no license information, weights not released."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b9q",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l9n",
+            "_type": "link",
+            "href": "https://www.unite.ai/alibabas-qwen-image-3-5-targets-consistency-beyond-100-edits/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s9m",
+            "marks": [],
+            "text": "Unite.AI, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s9o",
+            "marks": ["l9n"],
+            "text": "Alibaba's Qwen-Image-3.5 targets consistency beyond 100 edits"
+          },
+          {
+            "_type": "span",
+            "_key": "s9p",
+            "marks": [],
+            "text": "\" (December 30, 2026) — 365-edit terrarium demo; reads the 2K price as output with $0.008 input."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      }
+    ],
+    "officialLink": "https://qwen.ai/blog?id=qwen-image-3.5",
+    "officialLinkLabel": "Qwen — Qwen-Image-3.5 blog post"
+  },
+  {
     "_id": "ai-update-ai-export-control-bill-becomes-law-without-signature",
     "title": "AI chip export bill to become law as Trump declines to sign",
     "summary": "Trump said on December 27, 2026 he won't sign S. 6088, the AI chip export bill, but will let it become law. See its chip, cloud and AI model rules.",
