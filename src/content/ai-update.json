@@ -1698,6 +1698,1828 @@
     "officialLinkLabel": "Anthropic — Subprocessors"
   },
   {
+    "_id": "ai-update-flux-3-image-klein-comfyui-open-weights",
+    "title": "FLUX 3 Image Klein lands in ComfyUI in BF16, int8 and NVFP4",
+    "summary": "Black Forest Labs repackaged its 5.6B FLUX 3 Image Klein for ComfyUI on Hugging Face, in BF16, int8 and NVFP4. Commercial output use needs under US$5M revenue.",
+    "slug": "flux-3-image-klein-comfyui-open-weights",
+    "publishedAt": "2027-01-01T03:00:00.000Z",
+    "updatedAt": "2027-01-01T00:13:49+09:00",
+    "thumbnail": {
+      "_type": "image",
+      "alt": "Hugging Face page for the repository black-forest-labs/flux-3-image-klein-comfy, with tags including comfyui and License: flux-kommunity-license, a notice that you must agree to share your Hugging Face information and accept the FLUX Kommunity License to access the model, the model card heading \"FLUX 3 Image Klein for ComfyUI\" above a grid of sample images, and 1,240,185 downloads last month.",
+      "caption": "Source: Black Forest Labs official Hugging Face model card \"FLUX 3 Image Klein for ComfyUI\" (screenshot)",
+      "asset": {
+        "_id": "a355180d9d901e9979195133398854037ad0b304-1672x941",
+        "url": "/media/a355180d9d901e9979195133398854037ad0b304-1672x941",
+        "metadata": {
+          "dimensions": {
+            "width": 1672,
+            "height": 941,
+            "aspectRatio": 1.7768331562167907
+          }
+        }
+      }
+    },
+    "bodyText": "Black Forest Labs has a Hugging Face repository that packages FLUX 3 Image Klein for ComfyUI, with weights in BF16, int8 and NVFP4 [1]. FLUX 3 Image Klein is a 5.6B-parameter open-weights model for image editing that also does text-to-image and multi-reference generation [1]. The 5.6B figure counts only the image transformer. The text encoder, Qwen3-VL-4B-Instruct, is separate [1].\n\nThe weights are under the FLUX Kommunity License v1.0. Using the images you make for commercial purposes is allowed only for \"Qualifying Users\" whose gross annualized revenue, with affiliates, is less than US$5,000,000 [2]. The ComfyUI repository page does not show a release date [1].\n\nDates and scope\n\nAnnounced: October 15, 2026 (Black Forest Labs blog post on the FLUX 3 Image Klein model). The ComfyUI repository page gives no release date, and DECHIVE could not confirm when the ComfyUI repository became public [1]. The blog post says the model is \"available today as open weights and through the BFL API,\" but it does not name this ComfyUI repository [3].\n\nRepository metadata: Hugging Face's public API lists the ComfyUI repository as created on 2026-10-14T12:00:13Z and last modified on 2026-11-19T14:15:46Z [4]. A creation time is not necessarily the time a repository went public.\n\nRecorded by DECHIVE: January 1, 2027, 12:00 KST\n\nAvailability: Download from Hugging Face after you log in, agree to share your Hugging Face information, accept the FLUX Kommunity License and acknowledge the Acceptable Use Policy [1]. The NVFP4 files need an NVIDIA Blackwell GPU [1]. Regions: not stated in official sources.\n\nWhat was announced\n\nThe model card says the repository repackages the original model files for ComfyUI [1]. It holds two checkpoints, each in three formats.\n\nWhat can FLUX 3 Image Klein do?\n\nThe model card says FLUX 3 Image Klein takes a prompt and up to 10 reference images and returns one image [1]. The model card lists three main features [1]:\n\nEditing, text-to-image and composition with up to 10 images, in one model.\n\nBounding boxes in the prompt to guide where things go and how big they are. The boxes are not hard masks.\n\nText rendering inside images.\n\nBlack Forest Labs' blog post adds native 4K generation [3]. The blog post says that with the INT8 build, the model runs on NVIDIA GeForce RTX GPUs \"with as little as 8GB of VRAM\" [3]. The blog post also says ComfyUI had \"day-one support\" [3].\n\nHow do you run it in ComfyUI?\n\nLog in to Hugging Face and accept the license on the repository page [1].\n\nPut the files in ComfyUI/models/, under diffusion_models/, text_encoders/ and vae/ [1].\n\nLoad a workflow from the repository's workflows/ folder [1].\n\nKeep the prompt upsampler on unless your prompt is already a full caption. The model card says the model was trained on full scene captions, and short prompts give generic results [1].\n\nComfy's own launch page says you need ComfyUI 0.44.0 or newer [5]. DECHIVE did not find this version number on Black Forest Labs' pages.\n\nWhat does the license allow?\n\nThe model card lists banned uses from Section 4 of the license. They include military use, surveillance, biometric processing, and using the model or its outputs to improve other AI models with similar functions [1]. The text encoder and the prompt upsampler are under Apache-2.0 [1].\n\nBlack Forest Labs' blog post describes the license more broadly, as allowing free commercial use for individuals and companies \"with annual revenue under $5M\" [3]. The license text itself is narrower: its commercial permission covers outputs [2]. Read the license text, not the summary.\n\nWhat are the known limits?\n\nThe model card lists these limits [1]:\n\nText in images may be wrong or distorted.\n\nResults may not match the prompt. Short prompts give generic results.\n\nBounding boxes are not hard masks. Things can spill past their boxes, small things may be missing, and edits can change areas outside the box.\n\nThe model may reflect or amplify biases in its training data.\n\nWhat the official sources don't say\n\nWhen the ComfyUI repository became public. The repository page shows no date. The Hugging Face API shows only a creation time and a last-modified time [4].\n\nWhether the ComfyUI repository went public on the same day as the October 15, 2026 blog post. The blog post does not name the ComfyUI repository [3].\n\nWhy the formats differ between pages. The blog post mentions FP8, INT8 and NVFP4 builds and 11.2 GB in BF16 [3]. The ComfyUI repository lists BF16, int8 and NVFP4, with BF16 at 11.1 GB and no FP8 file [1].\n\nHow much GPU memory the BF16 and NVFP4 files need in ComfyUI. The model card gives a GPU example only for int8.\n\nHow the license counts revenue in detail, for example for new companies or a revenue change during the year. The license says \"at any time\" but DECHIVE did not find worked examples [2].\n\nPrices for a commercial self-hosting license.\n\nHow to use the NVFP4 files with the ready-made workflows. The workflows folder lists only BF16 and int8 workflows, and DECHIVE could not open the folder's README because it needs a login [7]. Before\n\nTo run FLUX 3 Image Klein, you could use the original Hugging Face repository. That repository has a BF16 transformer plus FP8 and NVFP4 variants, and lists Diffusers as its library [6].\n\nNow\n\nThe ComfyUI repository puts the diffusion model, text encoder, prompt upsampler, VAE and workflows in ComfyUI's folder layout [1]. It adds int8 files, which the model card says run on 8 GB GPUs and on RTX 30 series cards without FP8 support [1].\n\nWhat it means — DECHIVE's read\n\nThe int8 files may matter most. They could let people with older 8 GB NVIDIA cards try the model without building their own quantized files. DECHIVE did not test this.\n\nThe license is the main thing to check before work use. Small studios and freelancers under US$5M may use the images commercially. Selling a product built on the model, or a commercial fine-tune, appears to need a separate deal. Black Forest Labs' own short summary sounds wider than the license text, so the license text should be the guide.\n\nThe full workflow is large. The prompt upsampler alone is 6.7 GB even in w4a8 [1]. Small GPUs may struggle with the default setup, but DECHIVE did not measure this. Use case A — Hobbyists with an 8 GB NVIDIA card\n\nWho it's for: people with an RTX 3070 or a similar 8 GB GPU.\n\nHow to start: download the int8 diffusion model, the int8 text encoder, the VAE and the required prompt upsampler. Then load a workflow from the workflows/ folder [1].\n\nWatch out: the int8 prompt upsampler is another 9.8 GB file [1]. You can turn it off only if you write full captions yourself.\n\nUse case B — Freelancers and small studios making client images\n\nWho it's for: people who sell images and have less than US$5,000,000 in yearly revenue, including affiliates.\n\nHow to start: read the FLUX Kommunity License v1.0 on Hugging Face, then use the distilled checkpoint for edits and new images [2].\n\nWatch out: the license asks you to filter or review outputs and to add AI notices where the law requires [2].\n\nUse case C — Researchers and LoRA trainers\n\nWho it's for: people who want to fine-tune or study the model.\n\nHow to start: use Klein Base, the undistilled checkpoint made for fine-tuning, LoRA training and research [1].\n\nWatch out: the license bans using the model or its outputs to improve other AI models with similar functions [1]. Commercial fine-tunes need a license from Black Forest Labs [5].\n\nSources checked\n\nBlack Forest Labs, \"FLUX 3 Image Klein for ComfyUI\" (Hugging Face model card, black-forest-labs/flux-3-image-klein-comfy) — 5.6B image transformer, separate Qwen3-VL-4B-Instruct text encoder, up to 10 reference images, Klein and Klein Base checkpoints with steps and guidance, BF16/int8/NVFP4 file sizes, int8 on 8 GB GPUs such as RTX 3070, NVFP4 needs Blackwell, folder layout, workflows, prompt upsampler advice, limits, banned uses, gated access, Apache-2.0 for text encoder and upsampler. No release date on the page.\n\nBlack Forest Labs, \"FLUX Kommunity License v.1.0\" (LICENSE.md in the repository) — Qualifying User definition (less than US$5,000,000 gross annualized revenue with affiliates), non-commercial examples, commercial use of outputs only for Qualifying Users, other commercial use needs a separate license, no ownership of outputs, filtering and disclosure duties.\n\nBlack Forest Labs, \"FLUX 3 Image Klein: open weights, 5.6B parameters,\" October 15, 2026 — \"available today as open weights and through the BFL API,\" native 4K, FP8/INT8/NVFP4 builds, 11.2 GB in BF16, INT8 on RTX GPUs \"with as little as 8GB of VRAM,\" day-one ComfyUI support, license summary with \"annual revenue under $5M.\"\n\nHugging Face, \"API: black-forest-labs/flux-3-image-klein-comfy\" — createdAt 2026-10-14T12:00:13Z, lastModified 2026-11-19T14:15:46Z, gated.\n\nComfy, \"FLUX 3 Image Klein Launch\" (page marked \"Updated October 2026\") — ComfyUI 0.44.0 or newer, commercial fine-tunes need a license from Black Forest Labs.\n\nBlack Forest Labs, \"FLUX 3 Image Klein\" (original Hugging Face model card) — BF16 transformer, FP8 and NVFP4 variants, Diffusers library, same license.\n\nBlack Forest Labs, \"workflows folder\" (file list in the Hugging Face repository) — 12 workflow files named by checkpoint (Klein, Klein Base), format (bf16, int8) and task (t2i, i2i, mi2i). No NVFP4 workflow listed. The folder's README needs a login and was not read.",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "ba",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1",
+            "_type": "link",
+            "href": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l4",
+            "_type": "link",
+            "href": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l7",
+            "_type": "link",
+            "href": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s0",
+            "marks": [],
+            "text": "Black Forest Labs has a Hugging Face repository that packages FLUX 3 Image Klein for ComfyUI, with weights in BF16, int8 and NVFP4 "
+          },
+          { "_type": "span", "_key": "s2", "marks": ["l1"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s3",
+            "marks": [],
+            "text": ". FLUX 3 Image Klein is a 5.6B-parameter open-weights model for image editing that also does text-to-image and multi-reference generation "
+          },
+          { "_type": "span", "_key": "s5", "marks": ["l4"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s6",
+            "marks": [],
+            "text": ". The 5.6B figure counts only the image transformer. The text encoder, Qwen3-VL-4B-Instruct, is separate "
+          },
+          { "_type": "span", "_key": "s8", "marks": ["l7"], "text": "[1]" },
+          { "_type": "span", "_key": "s9", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bi",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lc",
+            "_type": "link",
+            "href": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/blob/main/LICENSE.md",
+            "openInNewTab": true
+          },
+          {
+            "_key": "lf",
+            "_type": "link",
+            "href": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sb",
+            "marks": [],
+            "text": "The weights are under the FLUX Kommunity License v1.0. Using the images you make for commercial purposes is allowed only for \"Qualifying Users\" whose gross annualized revenue, with affiliates, is less than US$5,000,000 "
+          },
+          { "_type": "span", "_key": "sd", "marks": ["lc"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "se",
+            "marks": [],
+            "text": ". The ComfyUI repository page does not show a release date "
+          },
+          { "_type": "span", "_key": "sg", "marks": ["lf"], "text": "[1]" },
+          { "_type": "span", "_key": "sh", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bk",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sj",
+            "marks": [],
+            "text": "Dates and scope"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bs",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lm",
+            "_type": "link",
+            "href": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy",
+            "openInNewTab": true
+          },
+          {
+            "_key": "lp",
+            "_type": "link",
+            "href": "https://bfl.ai/blog/flux-3-image-klein",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sl",
+            "marks": [],
+            "text": "Announced: October 15, 2026 (Black Forest Labs blog post on the FLUX 3 Image Klein model). The ComfyUI repository page gives no release date, and DECHIVE could not confirm when the ComfyUI repository became public "
+          },
+          { "_type": "span", "_key": "sn", "marks": ["lm"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "so",
+            "marks": [],
+            "text": ". The blog post says the model is \"available today as open weights and through the BFL API,\" but it does not name this ComfyUI repository "
+          },
+          { "_type": "span", "_key": "sq", "marks": ["lp"], "text": "[3]" },
+          { "_type": "span", "_key": "sr", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bx",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lu",
+            "_type": "link",
+            "href": "https://huggingface.co/api/models/black-forest-labs/flux-3-image-klein-comfy",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "st",
+            "marks": [],
+            "text": "Repository metadata: Hugging Face's public API lists the ComfyUI repository as created on 2026-10-14T12:00:13Z and last modified on 2026-11-19T14:15:46Z "
+          },
+          { "_type": "span", "_key": "sv", "marks": ["lu"], "text": "[4]" },
+          {
+            "_type": "span",
+            "_key": "sw",
+            "marks": [],
+            "text": ". A creation time is not necessarily the time a repository went public."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bz",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sy",
+            "marks": [],
+            "text": "Recorded by DECHIVE: January 1, 2027, 12:00 KST"
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b17",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l11",
+            "_type": "link",
+            "href": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l14",
+            "_type": "link",
+            "href": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s10",
+            "marks": [],
+            "text": "Availability: Download from Hugging Face after you log in, agree to share your Hugging Face information, accept the FLUX Kommunity License and acknowledge the Acceptable Use Policy "
+          },
+          { "_type": "span", "_key": "s12", "marks": ["l11"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s13",
+            "marks": [],
+            "text": ". The NVFP4 files need an NVIDIA Blackwell GPU "
+          },
+          { "_type": "span", "_key": "s15", "marks": ["l14"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s16",
+            "marks": [],
+            "text": ". Regions: not stated in official sources."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b19",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s18",
+            "marks": [],
+            "text": "What was announced"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1e",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1b",
+            "_type": "link",
+            "href": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1a",
+            "marks": [],
+            "text": "The model card says the repository repackages the original model files for ComfyUI "
+          },
+          { "_type": "span", "_key": "s1c", "marks": ["l1b"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s1d",
+            "marks": [],
+            "text": ". It holds two checkpoints, each in three formats."
+          }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t1p",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r1f",
+            "cells": ["Item", "What the model card says", "Source"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1g",
+            "cells": [
+              "Klein (distilled)",
+              "For editing, generation and self-hosting. 16 steps, no guidance. The card calls it the checkpoint behind the BFL API.",
+              "[[1]](https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1h",
+            "cells": [
+              "Klein Base",
+              "Undistilled. For fine-tuning, LoRA training and research. 50 steps, guidance 3.5.",
+              "[[1]](https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1i",
+            "cells": [
+              "BF16 file",
+              "11.1 GB for each checkpoint. Matches the original repositories' files.",
+              "[[1]](https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1j",
+            "cells": [
+              "int8 file",
+              "5.8 GB for each checkpoint. Runs on 8 GB GPUs such as the RTX 3070, and on GPUs without FP8 support (RTX 30 series and older).",
+              "[[1]](https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1k",
+            "cells": [
+              "NVFP4 file",
+              "5.3 GB for each checkpoint. Needs a Blackwell GPU.",
+              "[[1]](https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1l",
+            "cells": [
+              "Text encoder",
+              "Qwen3-VL-4B-Instruct: BF16 8.9 GB, int8 4.9 GB. Apache-2.0.",
+              "[[1]](https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1m",
+            "cells": [
+              "Prompt upsampler",
+              "Based on Qwen3.5-9B: BF16 18.8 GB, int8 9.8 GB, w4a8 6.7 GB. Apache-2.0.",
+              "[[1]](https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1n",
+            "cells": [
+              "VAE",
+              "flux2-vae.safetensors, 0.3 GB",
+              "[[1]](https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1o",
+            "cells": [
+              "Workflows",
+              "The workflows folder lists 12 files: t2i, i2i and mi2i for each checkpoint, each in BF16 and int8. No NVFP4 workflow is listed.",
+              "[[7]](https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/tree/main/workflows)"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "relatedImage",
+        "_key": "i1q",
+        "alt": "Table titled \"FLUX 3 Image Klein for ComfyUI: three weight formats,\" subtitled \"Diffusion model file sizes as listed on the Hugging Face model card.\" Columns: Format, Klein (distilled), Klein Base, What the card says. BF16: 11.1 GB and 11.1 GB, same as the original model files. int8: 5.8 GB and 5.8 GB, runs on 8 GB GPUs such as the RTX 3070. NVFP4: 5.3 GB and 5.3 GB, needs a Blackwell GPU. Note below: text encoder (int8 4.9 GB, BF16 8.9 GB), the required prompt upsampler (6.7 to 18.8 GB) and VAE (0.3 GB) are separate downloads.",
+        "caption": "int8 and NVFP4 roughly halve the BF16 file size; NVFP4 needs a Blackwell GPU. Information: Black Forest Labs Hugging Face model card · DECHIVE",
+        "asset": {
+          "_id": "51be43ee9c8b15ed7c05deeb4cf3428580293540-1672x941",
+          "url": "/media/51be43ee9c8b15ed7c05deeb4cf3428580293540-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
+        "_type": "block",
+        "_key": "b1s",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1r",
+            "marks": [],
+            "text": "What can FLUX 3 Image Klein do?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b20",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1u",
+            "_type": "link",
+            "href": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l1x",
+            "_type": "link",
+            "href": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1t",
+            "marks": [],
+            "text": "The model card says FLUX 3 Image Klein takes a prompt and up to 10 reference images and returns one image "
+          },
+          { "_type": "span", "_key": "s1v", "marks": ["l1u"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s1w",
+            "marks": [],
+            "text": ". The model card lists three main features "
+          },
+          { "_type": "span", "_key": "s1y", "marks": ["l1x"], "text": "[1]" },
+          { "_type": "span", "_key": "s1z", "marks": [], "text": ":" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b22",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s21",
+            "marks": [],
+            "text": "Editing, text-to-image and composition with up to 10 images, in one model."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b24",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s23",
+            "marks": [],
+            "text": "Bounding boxes in the prompt to guide where things go and how big they are. The boxes are not hard masks."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b26",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s25",
+            "marks": [],
+            "text": "Text rendering inside images."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2h",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l28",
+            "_type": "link",
+            "href": "https://bfl.ai/blog/flux-3-image-klein",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l2b",
+            "_type": "link",
+            "href": "https://bfl.ai/blog/flux-3-image-klein",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l2e",
+            "_type": "link",
+            "href": "https://bfl.ai/blog/flux-3-image-klein",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s27",
+            "marks": [],
+            "text": "Black Forest Labs' blog post adds native 4K generation "
+          },
+          { "_type": "span", "_key": "s29", "marks": ["l28"], "text": "[3]" },
+          {
+            "_type": "span",
+            "_key": "s2a",
+            "marks": [],
+            "text": ". The blog post says that with the INT8 build, the model runs on NVIDIA GeForce RTX GPUs \"with as little as 8GB of VRAM\" "
+          },
+          { "_type": "span", "_key": "s2c", "marks": ["l2b"], "text": "[3]" },
+          {
+            "_type": "span",
+            "_key": "s2d",
+            "marks": [],
+            "text": ". The blog post also says ComfyUI had \"day-one support\" "
+          },
+          { "_type": "span", "_key": "s2f", "marks": ["l2e"], "text": "[3]" },
+          { "_type": "span", "_key": "s2g", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2j",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2i",
+            "marks": [],
+            "text": "How do you run it in ComfyUI?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2o",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2l",
+            "_type": "link",
+            "href": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2k",
+            "marks": [],
+            "text": "Log in to Hugging Face and accept the license on the repository page "
+          },
+          { "_type": "span", "_key": "s2m", "marks": ["l2l"], "text": "[1]" },
+          { "_type": "span", "_key": "s2n", "marks": [], "text": "." }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b31",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2y",
+            "_type": "link",
+            "href": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2p",
+            "marks": [],
+            "text": "Put the files in "
+          },
+          {
+            "_type": "span",
+            "_key": "s2q",
+            "marks": ["code"],
+            "text": "ComfyUI/models/"
+          },
+          { "_type": "span", "_key": "s2r", "marks": [], "text": ", under " },
+          {
+            "_type": "span",
+            "_key": "s2s",
+            "marks": ["code"],
+            "text": "diffusion_models/"
+          },
+          { "_type": "span", "_key": "s2t", "marks": [], "text": ", " },
+          {
+            "_type": "span",
+            "_key": "s2u",
+            "marks": ["code"],
+            "text": "text_encoders/"
+          },
+          { "_type": "span", "_key": "s2v", "marks": [], "text": " and " },
+          { "_type": "span", "_key": "s2w", "marks": ["code"], "text": "vae/" },
+          { "_type": "span", "_key": "s2x", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s2z", "marks": ["l2y"], "text": "[1]" },
+          { "_type": "span", "_key": "s30", "marks": [], "text": "." }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b38",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l35",
+            "_type": "link",
+            "href": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s32",
+            "marks": [],
+            "text": "Load a workflow from the repository's "
+          },
+          {
+            "_type": "span",
+            "_key": "s33",
+            "marks": ["code"],
+            "text": "workflows/"
+          },
+          { "_type": "span", "_key": "s34", "marks": [], "text": " folder " },
+          { "_type": "span", "_key": "s36", "marks": ["l35"], "text": "[1]" },
+          { "_type": "span", "_key": "s37", "marks": [], "text": "." }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3d",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3a",
+            "_type": "link",
+            "href": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s39",
+            "marks": [],
+            "text": "Keep the prompt upsampler on unless your prompt is already a full caption. The model card says the model was trained on full scene captions, and short prompts give generic results "
+          },
+          { "_type": "span", "_key": "s3b", "marks": ["l3a"], "text": "[1]" },
+          { "_type": "span", "_key": "s3c", "marks": [], "text": "." }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3i",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3f",
+            "_type": "link",
+            "href": "https://comfy.org/flux-klein/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3e",
+            "marks": [],
+            "text": "Comfy's own launch page says you need ComfyUI 0.44.0 or newer "
+          },
+          { "_type": "span", "_key": "s3g", "marks": ["l3f"], "text": "[5]" },
+          {
+            "_type": "span",
+            "_key": "s3h",
+            "marks": [],
+            "text": ". DECHIVE did not find this version number on Black Forest Labs' pages."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3k",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3j",
+            "marks": [],
+            "text": "What does the license allow?"
+          }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t3s",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r3l",
+            "cells": [
+              "Use",
+              "What the FLUX Kommunity License v1.0 says",
+              "Source"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3m",
+            "cells": [
+              "Non-commercial use",
+              "Allowed. Examples include personal research, hobby projects, and testing or evaluation by companies in a non-production environment.",
+              "[[2]](https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/blob/main/LICENSE.md)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3n",
+            "cells": [
+              "Commercial use of outputs",
+              "Allowed only for Qualifying Users: gross annualized revenue, with affiliates, less than US$5,000,000",
+              "[[2]](https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/blob/main/LICENSE.md)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3o",
+            "cells": [
+              "Other commercial use",
+              "Needs a separate license from Black Forest Labs",
+              "[[2]](https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/blob/main/LICENSE.md)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3p",
+            "cells": [
+              "Revenue-generating use, such as production",
+              "Not counted as non-commercial",
+              "[[2]](https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/blob/main/LICENSE.md)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3q",
+            "cells": [
+              "Ownership of outputs",
+              "Black Forest Labs claims no ownership of outputs",
+              "[[2]](https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/blob/main/LICENSE.md)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3r",
+            "cells": [
+              "Duties for Qualifying Users",
+              "Filter or review outputs for unlawful or infringing content, and add AI-generation notices where the law requires",
+              "[[2]](https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/blob/main/LICENSE.md)"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b40",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3u",
+            "_type": "link",
+            "href": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l3x",
+            "_type": "link",
+            "href": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3t",
+            "marks": [],
+            "text": "The model card lists banned uses from Section 4 of the license. They include military use, surveillance, biometric processing, and using the model or its outputs to improve other AI models with similar functions "
+          },
+          { "_type": "span", "_key": "s3v", "marks": ["l3u"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s3w",
+            "marks": [],
+            "text": ". The text encoder and the prompt upsampler are under Apache-2.0 "
+          },
+          { "_type": "span", "_key": "s3y", "marks": ["l3x"], "text": "[1]" },
+          { "_type": "span", "_key": "s3z", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b48",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l42",
+            "_type": "link",
+            "href": "https://bfl.ai/blog/flux-3-image-klein",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l45",
+            "_type": "link",
+            "href": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/blob/main/LICENSE.md",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s41",
+            "marks": [],
+            "text": "Black Forest Labs' blog post describes the license more broadly, as allowing free commercial use for individuals and companies \"with annual revenue under $5M\" "
+          },
+          { "_type": "span", "_key": "s43", "marks": ["l42"], "text": "[3]" },
+          {
+            "_type": "span",
+            "_key": "s44",
+            "marks": [],
+            "text": ". The license text itself is narrower: its commercial permission covers outputs "
+          },
+          { "_type": "span", "_key": "s46", "marks": ["l45"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "s47",
+            "marks": [],
+            "text": ". Read the license text, not the summary."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4a",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s49",
+            "marks": [],
+            "text": "What are the known limits?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4f",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4c",
+            "_type": "link",
+            "href": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4b",
+            "marks": [],
+            "text": "The model card lists these limits "
+          },
+          { "_type": "span", "_key": "s4d", "marks": ["l4c"], "text": "[1]" },
+          { "_type": "span", "_key": "s4e", "marks": [], "text": ":" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4h",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4g",
+            "marks": [],
+            "text": "Text in images may be wrong or distorted."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4j",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4i",
+            "marks": [],
+            "text": "Results may not match the prompt. Short prompts give generic results."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4l",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4k",
+            "marks": [],
+            "text": "Bounding boxes are not hard masks. Things can spill past their boxes, small things may be missing, and edits can change areas outside the box."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4n",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4m",
+            "marks": [],
+            "text": "The model may reflect or amplify biases in its training data."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4p",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4o",
+            "marks": [],
+            "text": "What the official sources don't say"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4u",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4r",
+            "_type": "link",
+            "href": "https://huggingface.co/api/models/black-forest-labs/flux-3-image-klein-comfy",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4q",
+            "marks": [],
+            "text": "When the ComfyUI repository became public. The repository page shows no date. The Hugging Face API shows only a creation time and a last-modified time "
+          },
+          { "_type": "span", "_key": "s4s", "marks": ["l4r"], "text": "[4]" },
+          { "_type": "span", "_key": "s4t", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4z",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4w",
+            "_type": "link",
+            "href": "https://bfl.ai/blog/flux-3-image-klein",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4v",
+            "marks": [],
+            "text": "Whether the ComfyUI repository went public on the same day as the October 15, 2026 blog post. The blog post does not name the ComfyUI repository "
+          },
+          { "_type": "span", "_key": "s4x", "marks": ["l4w"], "text": "[3]" },
+          { "_type": "span", "_key": "s4y", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b57",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l51",
+            "_type": "link",
+            "href": "https://bfl.ai/blog/flux-3-image-klein",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l54",
+            "_type": "link",
+            "href": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s50",
+            "marks": [],
+            "text": "Why the formats differ between pages. The blog post mentions FP8, INT8 and NVFP4 builds and 11.2 GB in BF16 "
+          },
+          { "_type": "span", "_key": "s52", "marks": ["l51"], "text": "[3]" },
+          {
+            "_type": "span",
+            "_key": "s53",
+            "marks": [],
+            "text": ". The ComfyUI repository lists BF16, int8 and NVFP4, with BF16 at 11.1 GB and no FP8 file "
+          },
+          { "_type": "span", "_key": "s55", "marks": ["l54"], "text": "[1]" },
+          { "_type": "span", "_key": "s56", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b59",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s58",
+            "marks": [],
+            "text": "How much GPU memory the BF16 and NVFP4 files need in ComfyUI. The model card gives a GPU example only for int8."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5e",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5b",
+            "_type": "link",
+            "href": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/blob/main/LICENSE.md",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5a",
+            "marks": [],
+            "text": "How the license counts revenue in detail, for example for new companies or a revenue change during the year. The license says \"at any time\" but DECHIVE did not find worked examples "
+          },
+          { "_type": "span", "_key": "s5c", "marks": ["l5b"], "text": "[2]" },
+          { "_type": "span", "_key": "s5d", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5g",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5f",
+            "marks": [],
+            "text": "Prices for a commercial self-hosting license."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5l",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5i",
+            "_type": "link",
+            "href": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/tree/main/workflows",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5h",
+            "marks": [],
+            "text": "How to use the NVFP4 files with the ready-made workflows. The workflows folder lists only BF16 and int8 workflows, and DECHIVE could not open the folder's README because it needs a login "
+          },
+          { "_type": "span", "_key": "s5j", "marks": ["l5i"], "text": "[7]" },
+          { "_type": "span", "_key": "s5k", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      }
+    ],
+    "changes": [
+      {
+        "_type": "block",
+        "_key": "b5n",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s5m", "marks": [], "text": "Before" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5s",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5p",
+            "_type": "link",
+            "href": "https://huggingface.co/black-forest-labs/flux-3-image-klein",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5o",
+            "marks": [],
+            "text": "To run FLUX 3 Image Klein, you could use the original Hugging Face repository. That repository has a BF16 transformer plus FP8 and NVFP4 variants, and lists Diffusers as its library "
+          },
+          { "_type": "span", "_key": "s5q", "marks": ["l5p"], "text": "[6]" },
+          { "_type": "span", "_key": "s5r", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5u",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s5t", "marks": [], "text": "Now" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b62",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5w",
+            "_type": "link",
+            "href": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l5z",
+            "_type": "link",
+            "href": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5v",
+            "marks": [],
+            "text": "The ComfyUI repository puts the diffusion model, text encoder, prompt upsampler, VAE and workflows in ComfyUI's folder layout "
+          },
+          { "_type": "span", "_key": "s5x", "marks": ["l5w"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s5y",
+            "marks": [],
+            "text": ". It adds int8 files, which the model card says run on 8 GB GPUs and on RTX 30 series cards without FP8 support "
+          },
+          { "_type": "span", "_key": "s60", "marks": ["l5z"], "text": "[1]" },
+          { "_type": "span", "_key": "s61", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b64",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s63",
+            "marks": [],
+            "text": "What it means — DECHIVE's read"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b66",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s65",
+            "marks": [],
+            "text": "The int8 files may matter most. They could let people with older 8 GB NVIDIA cards try the model without building their own quantized files. DECHIVE did not test this."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b68",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s67",
+            "marks": [],
+            "text": "The license is the main thing to check before work use. Small studios and freelancers under US$5M may use the images commercially. Selling a product built on the model, or a commercial fine-tune, appears to need a separate deal. Black Forest Labs' own short summary sounds wider than the license text, so the license text should be the guide."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6d",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6a",
+            "_type": "link",
+            "href": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s69",
+            "marks": [],
+            "text": "The full workflow is large. The prompt upsampler alone is 6.7 GB even in w4a8 "
+          },
+          { "_type": "span", "_key": "s6b", "marks": ["l6a"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s6c",
+            "marks": [],
+            "text": ". Small GPUs may struggle with the default setup, but DECHIVE did not measure this."
+          }
+        ]
+      }
+    ],
+    "possibilities": [
+      {
+        "_type": "block",
+        "_key": "b6f",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6e",
+            "marks": [],
+            "text": "Use case A — Hobbyists with an 8 GB NVIDIA card"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6h",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6g",
+            "marks": [],
+            "text": "Who it's for: people with an RTX 3070 or a similar 8 GB GPU."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6o",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6l",
+            "_type": "link",
+            "href": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6i",
+            "marks": [],
+            "text": "How to start: download the int8 diffusion model, the int8 text encoder, the VAE and the required prompt upsampler. Then load a workflow from the "
+          },
+          {
+            "_type": "span",
+            "_key": "s6j",
+            "marks": ["code"],
+            "text": "workflows/"
+          },
+          { "_type": "span", "_key": "s6k", "marks": [], "text": " folder " },
+          { "_type": "span", "_key": "s6m", "marks": ["l6l"], "text": "[1]" },
+          { "_type": "span", "_key": "s6n", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6t",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6q",
+            "_type": "link",
+            "href": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6p",
+            "marks": [],
+            "text": "Watch out: the int8 prompt upsampler is another 9.8 GB file "
+          },
+          { "_type": "span", "_key": "s6r", "marks": ["l6q"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s6s",
+            "marks": [],
+            "text": ". You can turn it off only if you write full captions yourself."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6v",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6u",
+            "marks": [],
+            "text": "Use case B — Freelancers and small studios making client images"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6x",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6w",
+            "marks": [],
+            "text": "Who it's for: people who sell images and have less than US$5,000,000 in yearly revenue, including affiliates."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b72",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6z",
+            "_type": "link",
+            "href": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/blob/main/LICENSE.md",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6y",
+            "marks": [],
+            "text": "How to start: read the FLUX Kommunity License v1.0 on Hugging Face, then use the distilled checkpoint for edits and new images "
+          },
+          { "_type": "span", "_key": "s70", "marks": ["l6z"], "text": "[2]" },
+          { "_type": "span", "_key": "s71", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b77",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l74",
+            "_type": "link",
+            "href": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/blob/main/LICENSE.md",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s73",
+            "marks": [],
+            "text": "Watch out: the license asks you to filter or review outputs and to add AI notices where the law requires "
+          },
+          { "_type": "span", "_key": "s75", "marks": ["l74"], "text": "[2]" },
+          { "_type": "span", "_key": "s76", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b79",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s78",
+            "marks": [],
+            "text": "Use case C — Researchers and LoRA trainers"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7b",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7a",
+            "marks": [],
+            "text": "Who it's for: people who want to fine-tune or study the model."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7g",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l7d",
+            "_type": "link",
+            "href": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7c",
+            "marks": [],
+            "text": "How to start: use Klein Base, the undistilled checkpoint made for fine-tuning, LoRA training and research "
+          },
+          { "_type": "span", "_key": "s7e", "marks": ["l7d"], "text": "[1]" },
+          { "_type": "span", "_key": "s7f", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7o",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l7i",
+            "_type": "link",
+            "href": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l7l",
+            "_type": "link",
+            "href": "https://comfy.org/flux-klein/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7h",
+            "marks": [],
+            "text": "Watch out: the license bans using the model or its outputs to improve other AI models with similar functions "
+          },
+          { "_type": "span", "_key": "s7j", "marks": ["l7i"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s7k",
+            "marks": [],
+            "text": ". Commercial fine-tunes need a license from Black Forest Labs "
+          },
+          { "_type": "span", "_key": "s7m", "marks": ["l7l"], "text": "[5]" },
+          { "_type": "span", "_key": "s7n", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7q",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7p",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7v",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l7s",
+            "_type": "link",
+            "href": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7r",
+            "marks": [],
+            "text": "Black Forest Labs, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s7t",
+            "marks": ["l7s"],
+            "text": "FLUX 3 Image Klein for ComfyUI"
+          },
+          {
+            "_type": "span",
+            "_key": "s7u",
+            "marks": [],
+            "text": "\" (Hugging Face model card, black-forest-labs/flux-3-image-klein-comfy) — 5.6B image transformer, separate Qwen3-VL-4B-Instruct text encoder, up to 10 reference images, Klein and Klein Base checkpoints with steps and guidance, BF16/int8/NVFP4 file sizes, int8 on 8 GB GPUs such as RTX 3070, NVFP4 needs Blackwell, folder layout, workflows, prompt upsampler advice, limits, banned uses, gated access, Apache-2.0 for text encoder and upsampler. No release date on the page."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b80",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l7x",
+            "_type": "link",
+            "href": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/blob/main/LICENSE.md",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7w",
+            "marks": [],
+            "text": "Black Forest Labs, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s7y",
+            "marks": ["l7x"],
+            "text": "FLUX Kommunity License v.1.0"
+          },
+          {
+            "_type": "span",
+            "_key": "s7z",
+            "marks": [],
+            "text": "\" (LICENSE.md in the repository) — Qualifying User definition (less than US$5,000,000 gross annualized revenue with affiliates), non-commercial examples, commercial use of outputs only for Qualifying Users, other commercial use needs a separate license, no ownership of outputs, filtering and disclosure duties."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b85",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l82",
+            "_type": "link",
+            "href": "https://bfl.ai/blog/flux-3-image-klein",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s81",
+            "marks": [],
+            "text": "Black Forest Labs, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s83",
+            "marks": ["l82"],
+            "text": "FLUX 3 Image Klein: open weights, 5.6B parameters"
+          },
+          {
+            "_type": "span",
+            "_key": "s84",
+            "marks": [],
+            "text": ",\" October 15, 2026 — \"available today as open weights and through the BFL API,\" native 4K, FP8/INT8/NVFP4 builds, 11.2 GB in BF16, INT8 on RTX GPUs \"with as little as 8GB of VRAM,\" day-one ComfyUI support, license summary with \"annual revenue under $5M.\""
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b8a",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l87",
+            "_type": "link",
+            "href": "https://huggingface.co/api/models/black-forest-labs/flux-3-image-klein-comfy",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s86",
+            "marks": [],
+            "text": "Hugging Face, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s88",
+            "marks": ["l87"],
+            "text": "API: black-forest-labs/flux-3-image-klein-comfy"
+          },
+          {
+            "_type": "span",
+            "_key": "s89",
+            "marks": [],
+            "text": "\" — createdAt 2026-10-14T12:00:13Z, lastModified 2026-11-19T14:15:46Z, gated."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b8f",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l8c",
+            "_type": "link",
+            "href": "https://comfy.org/flux-klein/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s8b", "marks": [], "text": "Comfy, \"" },
+          {
+            "_type": "span",
+            "_key": "s8d",
+            "marks": ["l8c"],
+            "text": "FLUX 3 Image Klein Launch"
+          },
+          {
+            "_type": "span",
+            "_key": "s8e",
+            "marks": [],
+            "text": "\" (page marked \"Updated October 2026\") — ComfyUI 0.44.0 or newer, commercial fine-tunes need a license from Black Forest Labs."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b8k",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l8h",
+            "_type": "link",
+            "href": "https://huggingface.co/black-forest-labs/flux-3-image-klein",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8g",
+            "marks": [],
+            "text": "Black Forest Labs, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s8i",
+            "marks": ["l8h"],
+            "text": "FLUX 3 Image Klein"
+          },
+          {
+            "_type": "span",
+            "_key": "s8j",
+            "marks": [],
+            "text": "\" (original Hugging Face model card) — BF16 transformer, FP8 and NVFP4 variants, Diffusers library, same license."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b8p",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l8m",
+            "_type": "link",
+            "href": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/tree/main/workflows",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8l",
+            "marks": [],
+            "text": "Black Forest Labs, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s8n",
+            "marks": ["l8m"],
+            "text": "workflows folder"
+          },
+          {
+            "_type": "span",
+            "_key": "s8o",
+            "marks": [],
+            "text": "\" (file list in the Hugging Face repository) — 12 workflow files named by checkpoint (Klein, Klein Base), format (bf16, int8) and task (t2i, i2i, mi2i). No NVFP4 workflow listed. The folder's README needs a login and was not read."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      }
+    ],
+    "officialLink": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy",
+    "officialLinkLabel": "Black Forest Labs — FLUX 3 Image Klein for ComfyUI (Hugging Face model card)"
+  },
+  {
     "_id": "ai-update-meta-stem-fission-music-source-separation-mit",
     "title": "Meta releases Stem Fission music splitter under MIT license",
     "summary": "Meta released Stem Fission, an MIT-licensed model that splits songs into vocals, drums, bass and other stems. Three models are listed, with no release date.",
