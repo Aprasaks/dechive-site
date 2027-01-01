@@ -1,5 +1,841 @@
 [
   {
+    "_id": "knowledge-what-is-a-third-party-tracker-in-an-app",
+    "title": "What is a third-party tracker in an app — and what data can it send about you?",
+    "summary": "A third-party tracker can send another company details about your activity, such as a page title or an account ID. Here’s how to check what left your browser.",
+    "slug": "what-is-a-third-party-tracker-in-an-app",
+    "publishedAt": "2027-01-01T00:07:41+09:00",
+    "updatedAt": "2027-01-01T00:07:41+09:00",
+    "category": "Checking AI",
+    "categorySlug": "checking-ai",
+    "layer": "topics",
+    "tags": ["privacy"],
+    "keywords": [
+      "what is a third-party tracker in an app",
+      "what data do trackers collect",
+      "can analytics see page titles",
+      "fraud detection tracking",
+      "how to check app trackers on iPhone",
+      "Chrome DevTools request payload"
+    ],
+    "thumbnail": {
+      "_type": "image",
+      "alt": "A closed notebook has a tag on its spine. A matching tag sits in a brass mail tray.",
+      "caption": "The loose tag represents a page title that can travel separately from the text inside. · DECHIVE",
+      "asset": {
+        "_id": "a50a91c39297a56ba32d37211dbc1c5451a4fdde-1672x941",
+        "url": "/media/a50a91c39297a56ba32d37211dbc1c5451a4fdde-1672x941",
+        "metadata": {
+          "dimensions": {
+            "width": 1672,
+            "height": 941,
+            "aspectRatio": 1.7768331562167907
+          }
+        }
+      }
+    },
+    "bodyText": "A third-party tracker is code in an app or website that collects information about your activity or device and sends it to an outside provider. [5] [1] [2] The term has no single official definition. This one follows Google’s web.dev description of third-party scripts that pass data about a user’s browser back to their originator. [5] A page title alone can give away the subject of a private chat. How can you tell whether a tracker sent the title, the messages or neither?\n\nTake Google Analytics. When a site uses the Google tag with its default settings, loading a page sends Google Analytics a record of the visit called a page_view. The record can include the page’s title and web address. Google also shows developers how to replace the title with a generic label, homepage. [2]\n\nWhy would an app use a tracker?\n\nA site owner might want to count page views. A fraud team might want to connect activity on a device with an account. The reason for collecting data gives you a starting point. To see what the provider can learn, look at the individual pieces of data, or fields, it receives. [1] [2]\n\nHow could a chat title leave the page?\n\nImagine opening a conversation in an AI web app. Look at the name in the browser tab. Does it show the app’s name or the subject of your conversation?\n\nThe distinction matters because Google Analytics uses the web document’s title as the default value of page_title. If the app puts the conversation name there and uses that default, the name can go to Google Analytics with the pageview. A conversation name visible only in a sidebar wouldn’t become the document title just by appearing there. [2]\n\nThe address travels in a separate field, page_location. By default, Google Analytics leaves out the fragment, the part of the address that starts with #. Changing the title to a generic label still leaves the address to check. [2]\n\nYou might also see a pageview when you switch conversations without reloading the site. Google Analytics can record changes to browser history when a site updates it. With Enhanced Measurement enabled, those events can continue even if the developer turns off the initial pageview in the Google tag. [2]\n\nDoes a first-party cookie mean the data stays with the site?\n\nSift’s website code illustrates why the cookie alone can’t answer that question. The code sets a cookie called __ssid on the site’s own domain. That makes it a first-party cookie. Sift says it uses the cookie only to identify unique visitors. The same integration sends device and activity information to Sift, an outside provider. [1]\n\nThere’s another route to consider. Sift supplies code for websites and software development kits for mobile apps. Those tools collect information automatically once installed. Separately, an application can report actions such as creating an account or placing an order directly to Sift through a software interface called an API. [1]\n\nA browser log covers requests the browser makes while it’s recording. If the service’s own server passes data along later, the browser log alone can’t confirm that step. [3] [1]\n\nHow to check what an app sends\n\nOn an iPhone or iPad, start with the destinations. Open Settings → Privacy & Security → App Privacy Report. Turn it on, then use the app. Recording begins only after you enable the report. Under App Network Activity, look for domains contacted over the past 7 days. An embedded video can account for a connection. The domain list alone won’t tell you whether a chat title went along. [4]\n\nOn the web, record a specific action. Open Chrome DevTools and select Network before opening a test conversation. Use a harmless, distinctive title. Keep DevTools open as you switch conversations. Chrome records requests by default while DevTools is open. [3]\n\nCheck where each request went. Add the optional Domain column to the Requests table. The Network filter can narrow the list by domain. Filtering by URL alone can miss a title sent as form data. [3]\n\nRead the outgoing values. Select the request and open Payload. Check the query parameters and form data for your test title. Chrome can show decoded text, so a readable title in this view alone doesn’t establish how it looked in transit. [3]\n\nDescribe exactly what you found. If you see the title, record the destination and field alongside it. A title match alone leaves the message contents unaccounted for. If the purpose is unclear, check the app’s privacy policy or ask the developer what the recipient uses the field for. [4]\n\nTo check what a tracker sent, match the destination to the values in the same outgoing request. [3]\n\nSources checked\n\nSift, \"Fraud Detection Service Integration Docs\" — website and mobile data collection, visitor IDs, cookies and events sent by the application.\n\nGoogle, \"Measure pageviews\" — default title and URL values, overrides and browser history changes.\n\nGoogle, \"Network features reference\" — recording requests, the Domain column, filtering by domain and reading decoded values.\n\nApple, \"About App Privacy Report\" — when recording starts and which connections appear under App Network Activity.\n\nGoogle, \"What is a third-party?\" — third-party scripts that collect browser data and send it back to their originator. What does the provider help with? What can the app or site send? What does that tell the provider? Measuring website traffic with Google Analytics Page title and URL Which page someone opened, down to the details in its title and address. [[2]](https://developers.google.com/analytics/devguides/collection/ga4/views) Detecting fraud with Sift Device information, pages visited and time spent on each page How someone used the service and which device they used. [[1]](https://developers.sift.com/docs/v204) Connecting a visit to an account in Sift A browsing session ID and, if known, a user ID Which account goes with a visit. A site can use a username or even an email address as the user ID. [[1]](https://developers.sift.com/docs/v204)",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "be",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2",
+            "_type": "link",
+            "href": "https://web.dev/learn/privacy/third-parties",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l5",
+            "_type": "link",
+            "href": "https://developers.sift.com/docs/v204",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l8",
+            "_type": "link",
+            "href": "https://developers.google.com/analytics/devguides/collection/ga4/views",
+            "openInNewTab": true
+          },
+          {
+            "_key": "lb",
+            "_type": "link",
+            "href": "https://web.dev/learn/privacy/third-parties",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s0",
+            "marks": ["strong"],
+            "text": "A third-party tracker is code in an app or website that collects information about your activity or device and sends it to an outside provider."
+          },
+          { "_type": "span", "_key": "s1", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s3", "marks": ["l2"], "text": "[5]" },
+          { "_type": "span", "_key": "s4", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s6", "marks": ["l5"], "text": "[1]" },
+          { "_type": "span", "_key": "s7", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s9", "marks": ["l8"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "sa",
+            "marks": [],
+            "text": " The term has no single official definition. This one follows Google’s web.dev description of third-party scripts that pass data about a user’s browser back to their originator. "
+          },
+          { "_type": "span", "_key": "sc", "marks": ["lb"], "text": "[5]" },
+          {
+            "_type": "span",
+            "_key": "sd",
+            "marks": [],
+            "text": " A page title alone can give away the subject of a private chat. How can you tell whether a tracker sent the title, the messages or neither?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bm",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lk",
+            "_type": "link",
+            "href": "https://developers.google.com/analytics/devguides/collection/ga4/views",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sf",
+            "marks": [],
+            "text": "Take Google Analytics. When a site uses the Google tag with its default settings, loading a page sends Google Analytics a record of the visit called a "
+          },
+          {
+            "_type": "span",
+            "_key": "sg",
+            "marks": ["code"],
+            "text": "page_view"
+          },
+          {
+            "_type": "span",
+            "_key": "sh",
+            "marks": [],
+            "text": ". The record can include the page’s title and web address. Google also shows developers how to replace the title with a generic label, "
+          },
+          {
+            "_type": "span",
+            "_key": "si",
+            "marks": ["code"],
+            "text": "homepage"
+          },
+          { "_type": "span", "_key": "sj", "marks": [], "text": ". " },
+          { "_type": "span", "_key": "sl", "marks": ["lk"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bo",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sn",
+            "marks": [],
+            "text": "Why would an app use a tracker?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bx",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "ls",
+            "_type": "link",
+            "href": "https://developers.sift.com/docs/v204",
+            "openInNewTab": true
+          },
+          {
+            "_key": "lv",
+            "_type": "link",
+            "href": "https://developers.google.com/analytics/devguides/collection/ga4/views",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sp",
+            "marks": [],
+            "text": "A site owner might want to count page views. A fraud team might want to connect activity on a device with an account. The reason for collecting data gives you a starting point. To see what the provider can learn, look at the individual pieces of data, or "
+          },
+          { "_type": "span", "_key": "sq", "marks": ["em"], "text": "fields" },
+          {
+            "_type": "span",
+            "_key": "sr",
+            "marks": [],
+            "text": ", it receives. "
+          },
+          { "_type": "span", "_key": "st", "marks": ["ls"], "text": "[1]" },
+          { "_type": "span", "_key": "su", "marks": [], "text": " " },
+          { "_type": "span", "_key": "sw", "marks": ["lv"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t12",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "ry",
+            "cells": [
+              "What does the provider help with?",
+              "What can the app or site send?",
+              "What does that tell the provider?"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rz",
+            "cells": [
+              "Measuring website traffic with Google Analytics",
+              "Page title and URL",
+              "Which page someone opened, down to the details in its title and address. [[2]](https://developers.google.com/analytics/devguides/collection/ga4/views)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r10",
+            "cells": [
+              "Detecting fraud with Sift",
+              "Device information, pages visited and time spent on each page",
+              "How someone used the service and which device they used. [[1]](https://developers.sift.com/docs/v204)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r11",
+            "cells": [
+              "Connecting a visit to an account in Sift",
+              "A browsing session ID and, if known, a user ID",
+              "Which account goes with a visit. A site can use a username or even an email address as the user ID. [[1]](https://developers.sift.com/docs/v204)"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "bodyImage",
+        "_key": "i13",
+        "alt": "For Google Analytics web pageviews, arrows point from the default page_title setting to the document title and from Google’s override example to homepage.",
+        "caption": "A site can replace the document title with a value it chooses for Google Analytics pageviews. · DECHIVE",
+        "asset": {
+          "_id": "83fbe868cd0cc790467a278d9419f0b1892a8b4d-1672x941",
+          "url": "/media/83fbe868cd0cc790467a278d9419f0b1892a8b4d-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
+        "_type": "block",
+        "_key": "b15",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s14",
+            "marks": [],
+            "text": "How could a chat title leave the page?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b17",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s16",
+            "marks": [],
+            "text": "Imagine opening a conversation in an AI web app. Look at the name in the browser tab. Does it show the app’s name or the subject of your conversation?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1d",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1b",
+            "_type": "link",
+            "href": "https://developers.google.com/analytics/devguides/collection/ga4/views",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s18",
+            "marks": [],
+            "text": "The distinction matters because Google Analytics uses the web document’s title as the default value of "
+          },
+          {
+            "_type": "span",
+            "_key": "s19",
+            "marks": ["code"],
+            "text": "page_title"
+          },
+          {
+            "_type": "span",
+            "_key": "s1a",
+            "marks": [],
+            "text": ". If the app puts the conversation name there and uses that default, the name can go to Google Analytics with the pageview. A conversation name visible only in a sidebar wouldn’t become the document title just by appearing there. "
+          },
+          { "_type": "span", "_key": "s1c", "marks": ["l1b"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1l",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1j",
+            "_type": "link",
+            "href": "https://developers.google.com/analytics/devguides/collection/ga4/views",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1e",
+            "marks": [],
+            "text": "The address travels in a separate field, "
+          },
+          {
+            "_type": "span",
+            "_key": "s1f",
+            "marks": ["code"],
+            "text": "page_location"
+          },
+          {
+            "_type": "span",
+            "_key": "s1g",
+            "marks": [],
+            "text": ". By default, Google Analytics leaves out the fragment, the part of the address that starts with "
+          },
+          { "_type": "span", "_key": "s1h", "marks": ["code"], "text": "#" },
+          {
+            "_type": "span",
+            "_key": "s1i",
+            "marks": [],
+            "text": ". Changing the title to a generic label still leaves the address to check. "
+          },
+          { "_type": "span", "_key": "s1k", "marks": ["l1j"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1p",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1n",
+            "_type": "link",
+            "href": "https://developers.google.com/analytics/devguides/collection/ga4/views",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1m",
+            "marks": [],
+            "text": "You might also see a pageview when you switch conversations without reloading the site. Google Analytics can record changes to browser history when a site updates it. With Enhanced Measurement enabled, those events can continue even if the developer turns off the initial pageview in the Google tag. "
+          },
+          { "_type": "span", "_key": "s1o", "marks": ["l1n"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1r",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1q",
+            "marks": [],
+            "text": "Does a first-party cookie mean the data stays with the site?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1z",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1x",
+            "_type": "link",
+            "href": "https://developers.sift.com/docs/v204",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1s",
+            "marks": [],
+            "text": "Sift’s website code illustrates why the cookie alone can’t answer that question. The code sets a cookie called "
+          },
+          {
+            "_type": "span",
+            "_key": "s1t",
+            "marks": ["code"],
+            "text": "__ssid"
+          },
+          {
+            "_type": "span",
+            "_key": "s1u",
+            "marks": [],
+            "text": " on the site’s own domain. That makes it a "
+          },
+          {
+            "_type": "span",
+            "_key": "s1v",
+            "marks": ["em"],
+            "text": "first-party cookie"
+          },
+          {
+            "_type": "span",
+            "_key": "s1w",
+            "marks": [],
+            "text": ". Sift says it uses the cookie only to identify unique visitors. The same integration sends device and activity information to Sift, an outside provider. "
+          },
+          { "_type": "span", "_key": "s1y", "marks": ["l1x"], "text": "[1]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b23",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l21",
+            "_type": "link",
+            "href": "https://developers.sift.com/docs/v204",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s20",
+            "marks": [],
+            "text": "There’s another route to consider. Sift supplies code for websites and software development kits for mobile apps. Those tools collect information automatically once installed. Separately, an application can report actions such as creating an account or placing an order directly to Sift through a software interface called an API. "
+          },
+          { "_type": "span", "_key": "s22", "marks": ["l21"], "text": "[1]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2a",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l25",
+            "_type": "link",
+            "href": "https://developer.chrome.com/docs/devtools/network/reference",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l28",
+            "_type": "link",
+            "href": "https://developers.sift.com/docs/v204",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s24",
+            "marks": [],
+            "text": "A browser log covers requests the browser makes while it’s recording. If the service’s own server passes data along later, the browser log alone can’t confirm that step. "
+          },
+          { "_type": "span", "_key": "s26", "marks": ["l25"], "text": "[3]" },
+          { "_type": "span", "_key": "s27", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s29", "marks": ["l28"], "text": "[1]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2c",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2b",
+            "marks": [],
+            "text": "How to check what an app sends"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2h",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2f",
+            "_type": "link",
+            "href": "https://support.apple.com/en-us/102188",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2d",
+            "marks": ["strong"],
+            "text": "On an iPhone or iPad, start with the destinations."
+          },
+          {
+            "_type": "span",
+            "_key": "s2e",
+            "marks": [],
+            "text": " Open Settings → Privacy & Security → App Privacy Report. Turn it on, then use the app. Recording begins only after you enable the report. Under App Network Activity, look for domains contacted over the past 7 days. An embedded video can account for a connection. The domain list alone won’t tell you whether a chat title went along. "
+          },
+          { "_type": "span", "_key": "s2g", "marks": ["l2f"], "text": "[4]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2m",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2k",
+            "_type": "link",
+            "href": "https://developer.chrome.com/docs/devtools/network/reference",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2i",
+            "marks": ["strong"],
+            "text": "On the web, record a specific action."
+          },
+          {
+            "_type": "span",
+            "_key": "s2j",
+            "marks": [],
+            "text": " Open Chrome DevTools and select Network before opening a test conversation. Use a harmless, distinctive title. Keep DevTools open as you switch conversations. Chrome records requests by default while DevTools is open. "
+          },
+          { "_type": "span", "_key": "s2l", "marks": ["l2k"], "text": "[3]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2r",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2p",
+            "_type": "link",
+            "href": "https://developer.chrome.com/docs/devtools/network/reference",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2n",
+            "marks": ["strong"],
+            "text": "Check where each request went."
+          },
+          {
+            "_type": "span",
+            "_key": "s2o",
+            "marks": [],
+            "text": " Add the optional Domain column to the Requests table. The Network filter can narrow the list by domain. Filtering by URL alone can miss a title sent as form data. "
+          },
+          { "_type": "span", "_key": "s2q", "marks": ["l2p"], "text": "[3]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2w",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2u",
+            "_type": "link",
+            "href": "https://developer.chrome.com/docs/devtools/network/reference",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2s",
+            "marks": ["strong"],
+            "text": "Read the outgoing values."
+          },
+          {
+            "_type": "span",
+            "_key": "s2t",
+            "marks": [],
+            "text": " Select the request and open Payload. Check the query parameters and form data for your test title. Chrome can show decoded text, so a readable title in this view alone doesn’t establish how it looked in transit. "
+          },
+          { "_type": "span", "_key": "s2v", "marks": ["l2u"], "text": "[3]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b31",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2z",
+            "_type": "link",
+            "href": "https://support.apple.com/en-us/102188",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2x",
+            "marks": ["strong"],
+            "text": "Describe exactly what you found."
+          },
+          {
+            "_type": "span",
+            "_key": "s2y",
+            "marks": [],
+            "text": " If you see the title, record the destination and field alongside it. A title match alone leaves the message contents unaccounted for. If the purpose is unclear, check the app’s privacy policy or ask the developer what the recipient uses the field for. "
+          },
+          { "_type": "span", "_key": "s30", "marks": ["l2z"], "text": "[4]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b36",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l34",
+            "_type": "link",
+            "href": "https://developer.chrome.com/docs/devtools/network/reference",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s32",
+            "marks": ["strong"],
+            "text": "To check what a tracker sent, match the destination to the values in the same outgoing request."
+          },
+          { "_type": "span", "_key": "s33", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s35", "marks": ["l34"], "text": "[3]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b38",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s37",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3d",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3a",
+            "_type": "link",
+            "href": "https://developers.sift.com/docs/v204",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s39", "marks": [], "text": "Sift, \"" },
+          {
+            "_type": "span",
+            "_key": "s3b",
+            "marks": ["l3a"],
+            "text": "Fraud Detection Service Integration Docs"
+          },
+          {
+            "_type": "span",
+            "_key": "s3c",
+            "marks": [],
+            "text": "\" — website and mobile data collection, visitor IDs, cookies and events sent by the application."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3i",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3f",
+            "_type": "link",
+            "href": "https://developers.google.com/analytics/devguides/collection/ga4/views",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s3e", "marks": [], "text": "Google, \"" },
+          {
+            "_type": "span",
+            "_key": "s3g",
+            "marks": ["l3f"],
+            "text": "Measure pageviews"
+          },
+          {
+            "_type": "span",
+            "_key": "s3h",
+            "marks": [],
+            "text": "\" — default title and URL values, overrides and browser history changes."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3n",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3k",
+            "_type": "link",
+            "href": "https://developer.chrome.com/docs/devtools/network/reference",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s3j", "marks": [], "text": "Google, \"" },
+          {
+            "_type": "span",
+            "_key": "s3l",
+            "marks": ["l3k"],
+            "text": "Network features reference"
+          },
+          {
+            "_type": "span",
+            "_key": "s3m",
+            "marks": [],
+            "text": "\" — recording requests, the Domain column, filtering by domain and reading decoded values."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3s",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3p",
+            "_type": "link",
+            "href": "https://support.apple.com/en-us/102188",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s3o", "marks": [], "text": "Apple, \"" },
+          {
+            "_type": "span",
+            "_key": "s3q",
+            "marks": ["l3p"],
+            "text": "About App Privacy Report"
+          },
+          {
+            "_type": "span",
+            "_key": "s3r",
+            "marks": [],
+            "text": "\" — when recording starts and which connections appear under App Network Activity."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3x",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3u",
+            "_type": "link",
+            "href": "https://web.dev/learn/privacy/third-parties",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s3t", "marks": [], "text": "Google, \"" },
+          {
+            "_type": "span",
+            "_key": "s3v",
+            "marks": ["l3u"],
+            "text": "What is a third-party?"
+          },
+          {
+            "_type": "span",
+            "_key": "s3w",
+            "marks": [],
+            "text": "\" — third-party scripts that collect browser data and send it back to their originator."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      }
+    ]
+  },
+  {
     "_id": "knowledge-what-is-music-stem-separation",
     "title": "What is stem separation — how does AI split a song into vocals, drums and bass?",
     "summary": "Stem separation uses AI to estimate individual parts of a mixed song. The way a model handles leftover sound explains why a voice can turn up in another track.",
