@@ -1,5 +1,856 @@
 [
   {
+    "_id": "knowledge-what-is-deprecated-cryptography",
+    "title": "What does deprecated mean in cryptography — and why are DSA and old Diffie-Hellman groups at risk?",
+    "summary": "A deprecated algorithm may still be allowed if you accept the security risk. Check which settings control signatures and key exchange in OpenSSH.",
+    "slug": "what-is-deprecated-cryptography",
+    "publishedAt": "2027-01-01T00:12:37+09:00",
+    "updatedAt": "2027-01-01T00:12:37+09:00",
+    "category": "Safety & Security",
+    "categorySlug": "safety-security",
+    "layer": "topics",
+    "tags": ["cybersecurity"],
+    "keywords": [
+      "what does deprecated encryption mean",
+      "deprecated cryptography",
+      "why is DSA deprecated",
+      "old Diffie-Hellman groups",
+      "ssh-dss",
+      "OpenSSH key exchange settings"
+    ],
+    "thumbnail": {
+      "_type": "image",
+      "alt": "A brass oak-leaf seal stamp lies beside an envelope sealed with a matching red wax impression under a desk lamp.",
+      "caption": "The seal can retire while its mark on an old envelope remains available to check. · DECHIVE",
+      "asset": {
+        "_id": "b61e40854818c45941972f55b0397fb18b80c3cb-1672x941",
+        "url": "/media/b61e40854818c45941972f55b0397fb18b80c3cb-1672x941",
+        "metadata": {
+          "dimensions": {
+            "width": 1672,
+            "height": 941,
+            "aspectRatio": 1.7768331562167907
+          }
+        }
+      }
+    },
+    "bodyText": "In guidance from the National Institute of Standards and Technology (NIST), a deprecated algorithm or key length can still protect new data if you accept some security risk. [1] The same guidance can set different rules for encrypting a new file and opening an old one. [1] So what should you change when a warning names a method your system supports?\n\nOn December 30, 2026, the U.S. government said mathematical discoveries by what it calls “US frontier SI labs” put some public key cryptography at risk. The statement doesn’t define “SI.” Among the methods listed, officials identified the Digital Signature Algorithm (DSA), deprecated Diffie-Hellman groups and pairing-based cryptography as the most vulnerable. They said those methods should be mitigated immediately. [2]\n\nHow is deprecated different from disallowed?\n\nStart with the job the software is doing. In NIST Special Publication 800-131A Revision 2, the first question is whether you’re applying protection or working with something that someone already protected. [1]\n\nThe same distinction matters for signatures. Suppose you find DSA in software that checks signed documents. When was the signature made? Under the Digital Signature Standard (FIPS 186-5), software may use DSA to verify a signature made before the standard’s implementation date. The standard no longer approves DSA for creating signatures. [3]\n\nWhy are DSA and old Diffie-Hellman groups a priority?\n\nA warning about “encryption” can send you to the wrong setting. Consider a Secure Shell (SSH) connection. The server has to prove its identity. The two sides also need keys for the connection. A separate setting controls the cipher that encrypts the traffic. [4]\n\nDSA is a signature algorithm. In OpenSSH, the name ssh-dss refers to DSA. If a server offers only ssh-dss as its host key type, a client that won’t accept it can’t authenticate the server that way. Changing the traffic cipher won’t resolve the mismatch. [4]\n\nDiffie-Hellman is a way to agree on keys. A group specifies mathematical parameters for that exchange. The group matters even when the method’s name looks familiar. For example, the Internet Engineering Task Force says the 1024-bit group in diffie-hellman-group1-sha1 is too small for the ciphers used in SSH. RFC 9142 recommends against implementing that method. [5]\n\nThe U.S. statement gives examples from another protocol, Internet Key Exchange (IKE). It names IKE groups 22, 23 and 24 as examples of deprecated groups. The warning singles out deprecated groups, so keep the protocol and group name together when you record a finding. [2]\n\nDoes a warning mean someone broke into my system?\n\nThe joint statement describes a risk to certain methods. It doesn’t establish whether anyone compromised a particular connection. [2] Even an SSH error that names a weak method can describe a connection that failed. [4]\n\nIn OpenSSH’s example, a server offers only diffie-hellman-group1-sha1. The client and server can’t agree on a key exchange method. The error tells you what the server offered. The two sides never agreed to use it. [4]\n\nHow can I check my OpenSSH settings?\n\nCheck what the client supports. Run ssh -Q kex to list key exchange methods and ssh -Q key to list public key types. Treat the results as a list of capabilities. [4]\n\nCheck the destination. Run ssh -G user@somehost.example.com with your own user and host. Look at KexAlgorithms for key exchange and HostKeyAlgorithms for server identity. These are the client settings for that host. [4]\n\nMatch the error to the setting. If the error mentions a host key type, check the server’s key. If it mentions key exchange, check the methods the server offers. OpenSSH recommends upgrading the other end or replacing weak keys. [4]\n\nDecide what needs attention first. For the same algorithm and exposure, U.S. officials put high-value systems first. Also consider internet exposure, how long data must stay private and how long a change will take. [2]\n\nFor sensitive systems, the agencies urge a faster move to post-quantum cryptography. Where that takes time, they recommend interim steps such as switching to approved methods or adding protection until updates are possible. [2]\n\nBefore replacing a method, check which job it does and whether your system still uses it to apply new protection. [1]\n\nSources checked\n\nNIST, \"Transitioning the Use of Cryptographic Algorithms and Key Lengths\" — status definitions and the three-key TDEA schedule in Table 1.\n\nNIST, \"USG Follow-Up Joint Statement on Post Quantum Cryptography\" — immediate priorities, IKE examples and interim measures.\n\nNIST, \"Digital Signature Standard (DSS)\" — the cutoff for checking existing DSA signatures.\n\nOpenSSH, \"OpenSSH: Legacy Options\" — negotiation errors, configuration checks and upgrade advice.\n\nIETF, \"RFC 9142: Key Exchange (KEX) Method Updates and Recommendations for Secure Shell (SSH)\" — the size of SSH group1 and the recommendation against its use. NIST term What can you do? Example from the NIST transition schedule Deprecated Apply protection if you accept the risk. NIST gave three-key TDEA encryption this status through 2023. [[1]](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-131Ar2.pdf) Disallowed You can no longer apply protection for that use. After 2023, the schedule disallowed three-key TDEA encryption unless other NIST guidance specifically allows it. [[1]](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-131Ar2.pdf) Legacy use Process information that already has protection. The schedule still allowed three-key TDEA to decrypt existing data. [[1]](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-131Ar2.pdf)",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "b8",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2",
+            "_type": "link",
+            "href": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-131Ar2.pdf",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l5",
+            "_type": "link",
+            "href": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-131Ar2.pdf",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s0",
+            "marks": ["strong"],
+            "text": "In guidance from the National Institute of Standards and Technology (NIST), a deprecated algorithm or key length can still protect new data if you accept some security risk."
+          },
+          { "_type": "span", "_key": "s1", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s3", "marks": ["l2"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s4",
+            "marks": [],
+            "text": " The same guidance can set different rules for encrypting a new file and opening an old one. "
+          },
+          { "_type": "span", "_key": "s6", "marks": ["l5"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s7",
+            "marks": [],
+            "text": " So what should you change when a warning names a method your system supports?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bc",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "la",
+            "_type": "link",
+            "href": "https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s9",
+            "marks": [],
+            "text": "On December 30, 2026, the U.S. government said mathematical discoveries by what it calls “US frontier SI labs” put some public key cryptography at risk. The statement doesn’t define “SI.” Among the methods listed, officials identified the Digital Signature Algorithm (DSA), deprecated Diffie-Hellman groups and pairing-based cryptography as the most vulnerable. They said those methods should be mitigated immediately. "
+          },
+          { "_type": "span", "_key": "sb", "marks": ["la"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "be",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sd",
+            "marks": [],
+            "text": "How is deprecated different from disallowed?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bi",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lg",
+            "_type": "link",
+            "href": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-131Ar2.pdf",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sf",
+            "marks": [],
+            "text": "Start with the job the software is doing. In NIST Special Publication 800-131A Revision 2, the first question is whether you’re applying protection or working with something that someone already protected. "
+          },
+          { "_type": "span", "_key": "sh", "marks": ["lg"], "text": "[1]" }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "tn",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "rj",
+            "cells": [
+              "NIST term",
+              "What can you do?",
+              "Example from the NIST transition schedule"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rk",
+            "cells": [
+              "Deprecated",
+              "Apply protection if you accept the risk.",
+              "NIST gave three-key TDEA encryption this status through 2023. [[1]](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-131Ar2.pdf)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rl",
+            "cells": [
+              "Disallowed",
+              "You can no longer apply protection for that use.",
+              "After 2023, the schedule disallowed three-key TDEA encryption unless other NIST guidance specifically allows it. [[1]](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-131Ar2.pdf)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rm",
+            "cells": [
+              "Legacy use",
+              "Process information that already has protection.",
+              "The schedule still allowed three-key TDEA to decrypt existing data. [[1]](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-131Ar2.pdf)"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "br",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lp",
+            "_type": "link",
+            "href": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-5.pdf",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "so",
+            "marks": [],
+            "text": "The same distinction matters for signatures. Suppose you find DSA in software that checks signed documents. When was the signature made? Under the Digital Signature Standard (FIPS 186-5), software may use DSA to verify a signature made before the standard’s implementation date. The standard no longer approves DSA for creating signatures. "
+          },
+          { "_type": "span", "_key": "sq", "marks": ["lp"], "text": "[3]" }
+        ]
+      },
+      {
+        "_type": "bodyImage",
+        "_key": "is",
+        "alt": "Under NIST FIPS 186-5, DSA is not approved for new digital signatures. DSA may verify signatures made before the standard’s implementation date.",
+        "caption": "FIPS 186-5 allows DSA verification only for signatures made before the standard’s implementation date. · DECHIVE",
+        "asset": {
+          "_id": "66486b0559065b8136a90e1640e5f7b868812cf8-1672x941",
+          "url": "/media/66486b0559065b8136a90e1640e5f7b868812cf8-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
+        "_type": "block",
+        "_key": "bu",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "st",
+            "marks": [],
+            "text": "Why are DSA and old Diffie-Hellman groups a priority?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "by",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lw",
+            "_type": "link",
+            "href": "https://www.openssh.org/legacy.html",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sv",
+            "marks": [],
+            "text": "A warning about “encryption” can send you to the wrong setting. Consider a Secure Shell (SSH) connection. The server has to prove its identity. The two sides also need keys for the connection. A separate setting controls the cipher that encrypts the traffic. "
+          },
+          { "_type": "span", "_key": "sx", "marks": ["lw"], "text": "[4]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b17",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l15",
+            "_type": "link",
+            "href": "https://www.openssh.org/legacy.html",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sz",
+            "marks": ["strong"],
+            "text": "DSA is a signature algorithm."
+          },
+          {
+            "_type": "span",
+            "_key": "s10",
+            "marks": [],
+            "text": " In OpenSSH, the name "
+          },
+          {
+            "_type": "span",
+            "_key": "s11",
+            "marks": ["code"],
+            "text": "ssh-dss"
+          },
+          {
+            "_type": "span",
+            "_key": "s12",
+            "marks": [],
+            "text": " refers to DSA. If a server offers only "
+          },
+          {
+            "_type": "span",
+            "_key": "s13",
+            "marks": ["code"],
+            "text": "ssh-dss"
+          },
+          {
+            "_type": "span",
+            "_key": "s14",
+            "marks": [],
+            "text": " as its host key type, a client that won’t accept it can’t authenticate the server that way. Changing the traffic cipher won’t resolve the mismatch. "
+          },
+          { "_type": "span", "_key": "s16", "marks": ["l15"], "text": "[4]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1e",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1c",
+            "_type": "link",
+            "href": "https://www.rfc-editor.org/rfc/rfc9142.html",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s18",
+            "marks": ["strong"],
+            "text": "Diffie-Hellman is a way to agree on keys."
+          },
+          {
+            "_type": "span",
+            "_key": "s19",
+            "marks": [],
+            "text": " A group specifies mathematical parameters for that exchange. The group matters even when the method’s name looks familiar. For example, the Internet Engineering Task Force says the 1024-bit group in "
+          },
+          {
+            "_type": "span",
+            "_key": "s1a",
+            "marks": ["code"],
+            "text": "diffie-hellman-group1-sha1"
+          },
+          {
+            "_type": "span",
+            "_key": "s1b",
+            "marks": [],
+            "text": " is too small for the ciphers used in SSH. RFC 9142 recommends against implementing that method. "
+          },
+          { "_type": "span", "_key": "s1d", "marks": ["l1c"], "text": "[5]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1i",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1g",
+            "_type": "link",
+            "href": "https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1f",
+            "marks": [],
+            "text": "The U.S. statement gives examples from another protocol, Internet Key Exchange (IKE). It names IKE groups 22, 23 and 24 as examples of deprecated groups. The warning singles out deprecated groups, so keep the protocol and group name together when you record a finding. "
+          },
+          { "_type": "span", "_key": "s1h", "marks": ["l1g"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1k",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1j",
+            "marks": [],
+            "text": "Does a warning mean someone broke into my system?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1r",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1m",
+            "_type": "link",
+            "href": "https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l1p",
+            "_type": "link",
+            "href": "https://www.openssh.org/legacy.html",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1l",
+            "marks": [],
+            "text": "The joint statement describes a risk to certain methods. It doesn’t establish whether anyone compromised a particular connection. "
+          },
+          { "_type": "span", "_key": "s1n", "marks": ["l1m"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "s1o",
+            "marks": [],
+            "text": " Even an SSH error that names a weak method can describe a connection that failed. "
+          },
+          { "_type": "span", "_key": "s1q", "marks": ["l1p"], "text": "[4]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1x",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1v",
+            "_type": "link",
+            "href": "https://www.openssh.org/legacy.html",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1s",
+            "marks": [],
+            "text": "In OpenSSH’s example, a server offers only "
+          },
+          {
+            "_type": "span",
+            "_key": "s1t",
+            "marks": ["code"],
+            "text": "diffie-hellman-group1-sha1"
+          },
+          {
+            "_type": "span",
+            "_key": "s1u",
+            "marks": [],
+            "text": ". The client and server can’t agree on a key exchange method. The error tells you what the server offered. The two sides never agreed to use it. "
+          },
+          { "_type": "span", "_key": "s1w", "marks": ["l1v"], "text": "[4]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1z",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1y",
+            "marks": [],
+            "text": "How can I check my OpenSSH settings?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b28",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l26",
+            "_type": "link",
+            "href": "https://www.openssh.org/legacy.html",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s20",
+            "marks": ["strong"],
+            "text": "Check what the client supports."
+          },
+          { "_type": "span", "_key": "s21", "marks": [], "text": " Run " },
+          {
+            "_type": "span",
+            "_key": "s22",
+            "marks": ["code"],
+            "text": "ssh -Q kex"
+          },
+          {
+            "_type": "span",
+            "_key": "s23",
+            "marks": [],
+            "text": " to list key exchange methods and "
+          },
+          {
+            "_type": "span",
+            "_key": "s24",
+            "marks": ["code"],
+            "text": "ssh -Q key"
+          },
+          {
+            "_type": "span",
+            "_key": "s25",
+            "marks": [],
+            "text": " to list public key types. Treat the results as a list of capabilities. "
+          },
+          { "_type": "span", "_key": "s27", "marks": ["l26"], "text": "[4]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2j",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2h",
+            "_type": "link",
+            "href": "https://www.openssh.org/legacy.html",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s29",
+            "marks": ["strong"],
+            "text": "Check the destination."
+          },
+          { "_type": "span", "_key": "s2a", "marks": [], "text": " Run " },
+          {
+            "_type": "span",
+            "_key": "s2b",
+            "marks": ["code"],
+            "text": "ssh -G user@somehost.example.com"
+          },
+          {
+            "_type": "span",
+            "_key": "s2c",
+            "marks": [],
+            "text": " with your own user and host. Look at "
+          },
+          {
+            "_type": "span",
+            "_key": "s2d",
+            "marks": ["code"],
+            "text": "KexAlgorithms"
+          },
+          {
+            "_type": "span",
+            "_key": "s2e",
+            "marks": [],
+            "text": " for key exchange and "
+          },
+          {
+            "_type": "span",
+            "_key": "s2f",
+            "marks": ["code"],
+            "text": "HostKeyAlgorithms"
+          },
+          {
+            "_type": "span",
+            "_key": "s2g",
+            "marks": [],
+            "text": " for server identity. These are the client settings for that host. "
+          },
+          { "_type": "span", "_key": "s2i", "marks": ["l2h"], "text": "[4]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2o",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2m",
+            "_type": "link",
+            "href": "https://www.openssh.org/legacy.html",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2k",
+            "marks": ["strong"],
+            "text": "Match the error to the setting."
+          },
+          {
+            "_type": "span",
+            "_key": "s2l",
+            "marks": [],
+            "text": " If the error mentions a host key type, check the server’s key. If it mentions key exchange, check the methods the server offers. OpenSSH recommends upgrading the other end or replacing weak keys. "
+          },
+          { "_type": "span", "_key": "s2n", "marks": ["l2m"], "text": "[4]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2t",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2r",
+            "_type": "link",
+            "href": "https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2p",
+            "marks": ["strong"],
+            "text": "Decide what needs attention first."
+          },
+          {
+            "_type": "span",
+            "_key": "s2q",
+            "marks": [],
+            "text": " For the same algorithm and exposure, U.S. officials put high-value systems first. Also consider internet exposure, how long data must stay private and how long a change will take. "
+          },
+          { "_type": "span", "_key": "s2s", "marks": ["l2r"], "text": "[2]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2x",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2v",
+            "_type": "link",
+            "href": "https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2u",
+            "marks": [],
+            "text": "For sensitive systems, the agencies urge a faster move to post-quantum cryptography. Where that takes time, they recommend interim steps such as switching to approved methods or adding protection until updates are possible. "
+          },
+          { "_type": "span", "_key": "s2w", "marks": ["l2v"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b32",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l30",
+            "_type": "link",
+            "href": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-131Ar2.pdf",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2y",
+            "marks": ["strong"],
+            "text": "Before replacing a method, check which job it does and whether your system still uses it to apply new protection."
+          },
+          { "_type": "span", "_key": "s2z", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s31", "marks": ["l30"], "text": "[1]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b34",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s33",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b39",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l36",
+            "_type": "link",
+            "href": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-131Ar2.pdf",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s35", "marks": [], "text": "NIST, \"" },
+          {
+            "_type": "span",
+            "_key": "s37",
+            "marks": ["l36"],
+            "text": "Transitioning the Use of Cryptographic Algorithms and Key Lengths"
+          },
+          {
+            "_type": "span",
+            "_key": "s38",
+            "marks": [],
+            "text": "\" — status definitions and the three-key TDEA schedule in Table 1."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3e",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3b",
+            "_type": "link",
+            "href": "https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s3a", "marks": [], "text": "NIST, \"" },
+          {
+            "_type": "span",
+            "_key": "s3c",
+            "marks": ["l3b"],
+            "text": "USG Follow-Up Joint Statement on Post Quantum Cryptography"
+          },
+          {
+            "_type": "span",
+            "_key": "s3d",
+            "marks": [],
+            "text": "\" — immediate priorities, IKE examples and interim measures."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3j",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3g",
+            "_type": "link",
+            "href": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-5.pdf",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s3f", "marks": [], "text": "NIST, \"" },
+          {
+            "_type": "span",
+            "_key": "s3h",
+            "marks": ["l3g"],
+            "text": "Digital Signature Standard (DSS)"
+          },
+          {
+            "_type": "span",
+            "_key": "s3i",
+            "marks": [],
+            "text": "\" — the cutoff for checking existing DSA signatures."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3o",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3l",
+            "_type": "link",
+            "href": "https://www.openssh.org/legacy.html",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3k",
+            "marks": [],
+            "text": "OpenSSH, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s3m",
+            "marks": ["l3l"],
+            "text": "OpenSSH: Legacy Options"
+          },
+          {
+            "_type": "span",
+            "_key": "s3n",
+            "marks": [],
+            "text": "\" — negotiation errors, configuration checks and upgrade advice."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3t",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3q",
+            "_type": "link",
+            "href": "https://www.rfc-editor.org/rfc/rfc9142.html",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s3p", "marks": [], "text": "IETF, \"" },
+          {
+            "_type": "span",
+            "_key": "s3r",
+            "marks": ["l3q"],
+            "text": "RFC 9142: Key Exchange (KEX) Method Updates and Recommendations for Secure Shell (SSH)"
+          },
+          {
+            "_type": "span",
+            "_key": "s3s",
+            "marks": [],
+            "text": "\" — the size of SSH group1 and the recommendation against its use."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      }
+    ]
+  },
+  {
     "_id": "knowledge-what-is-a-third-party-tracker-in-an-app",
     "title": "What is a third-party tracker in an app — and what data can it send about you?",
     "summary": "A third-party tracker can send another company details about your activity, such as a page title or an account ID. Here’s how to check what left your browser.",
