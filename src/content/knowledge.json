@@ -1,5 +1,996 @@
 [
   {
+    "_id": "knowledge-what-is-music-stem-separation",
+    "title": "What is stem separation — how does AI split a song into vocals, drums and bass?",
+    "summary": "Stem separation uses AI to estimate individual parts of a mixed song. The way a model handles leftover sound explains why a voice can turn up in another track.",
+    "slug": "what-is-music-stem-separation",
+    "publishedAt": "2027-01-01T00:01:58+09:00",
+    "updatedAt": "2027-01-01T00:01:58+09:00",
+    "category": "How AI Works",
+    "categorySlug": "how-ai-works",
+    "layer": "topics",
+    "tags": ["training", "voice"],
+    "keywords": [
+      "what is stem separation",
+      "how AI separates vocals",
+      "music source separation",
+      "isolate drums and bass",
+      "Stem Fission",
+      "remove reverb from vocals"
+    ],
+    "thumbnail": {
+      "_type": "image",
+      "alt": "A braided cord opens into four colored strands beside a vinyl record.",
+      "caption": "The braid stands for a song mix and the strands for the parts AI tries to separate. · DECHIVE",
+      "asset": {
+        "_id": "13e1e6f1a5d330c1f195afea9f9f7828f3e3bb7c-1672x941",
+        "url": "/media/13e1e6f1a5d330c1f195afea9f9f7828f3e3bb7c-1672x941",
+        "metadata": {
+          "dimensions": {
+            "width": 1672,
+            "height": 941,
+            "aspectRatio": 1.7768331562167907
+          }
+        }
+      }
+    },
+    "bodyText": "Stem separation is the process of estimating individual parts of a mixed song so you can hear each part on its own. [1] Say you want to practice singing a song. You can listen to the singer alone, then play along with the remaining parts. But what happens if the original voice still comes through on the backing track?\n\nMeta’s Stem Fission offers a clue. Give its default model, v1-Large, a song and you get four tracks labeled vocals, drums, bass and other. [2] The model estimates the first three parts. Subtract those estimates from the song and you have the fourth. [3]\n\nWhat’s the difference between a stem and an instrument?\n\nA stem is a part of a mix. A single stem can hold several instruments. Look at what Stem Fission offers if you want to hear a guitar solo. The song models have a bass output and a drum output. Neither has a dedicated guitar output. [2]\n\nFor v1-Large, the software calculates other by subtracting the other outputs from the song. [3] Here is DECHIVE’s own example, not one from Stem Fission’s documentation. Imagine the vocal estimate misses the end of a word. If the drum and bass estimates also leave that sound alone, the end of the word stays in other. That follows from the subtraction. You could mute the vocal track and still hear a syllable.\n\nHow does AI learn which sounds belong together?\n\nOne way to teach a separator is to give it a mix alongside the isolated parts used to make it. The mix is the question. The separate recordings give the model examples of what a good answer sounds like. The challenge is finding enough music with all those parts available. [4]\n\nThe Stem Fission researchers also brought in what another model had learned from songs without separate tracks. They used a model called PupuM2D-Huge that had already learned patterns from mixed music. They kept that model fixed while training the separator. Its job was to supply clues about the music as it played. [4]\n\nHow do those clues turn into sound? Follow the vocal part through the design in the researchers’ paper.\n\nMap the mix. A spectrogram shows how sound at different frequencies changes over time. [6]\n\nEstimate the voice. The separator combines information from the mix with the patterns the pretrained model picks up. It predicts a set of adjustments called a mask. The mask can change the strength and phase of each piece of the chart. [4]\n\nTurn the estimate back into audio. The system applies the mask and converts the result back into a sound wave. The researchers also feed estimates back through the system so it can refine them over successive passes. [4]\n\nThe key to that chart is the time axis. The separator combines frequency information as it changes over time. [4] So a mask can treat the same frequency differently from one moment to the next. The next example is DECHIVE’s, not the paper’s. Imagine a bass note fading as a singer comes in. A fixed volume cut at that frequency would affect both sounds.\n\nWhy can an isolated voice still sound like it’s in a room?\n\nListen to the gap after a singer finishes a line. If the sound of the voice lingers, you may be hearing reverberation, or reverb. [7] Separating the singer from the band can leave that sound with the voice. [3]\n\nDereverb is a separate step. Stem Fission’s dereverb-v1-Large takes an isolated vocal track as input. If you start with a full song, run a song model first. Then pass its vocal output to the dereverb model. [2] [3]\n\nThe outputs are labeled vocals and reverb. Here again, subtraction matters. The reverb track is what remains when the new vocal estimate comes out of the input vocal track. Listen to that remainder to hear exactly what the process took away. [3]\n\nHow to check a stem before using it\n\nListen alone. Pick a passage where the band and singer overlap. Play the stem by itself. Listen for missing words, broken notes or sounds from another part.\n\nListen in context. Mute the stem and replay the same passage. If you want a backing track, judge the parts you’ll actually keep.\n\nCheck the license. Meta’s MIT license covers Stem Fission’s code and weights. Look separately for permission to use the music in a remix you plan to share. [2]\n\nCheck both works. In the U.S., the recording and the underlying music and lyrics can have different owners. Check which permissions or licenses cover your use, whether an exception applies or whether the works are in the public domain. The U.S. Copyright Office gives no minimum clip length that automatically excuses a use requiring permission. [5]\n\nA separated stem is an estimate, so listen both to what the model picked out and to what it left behind.\n\nSources checked\n\nAlexandre Défossez and coauthors, \"Music Source Separation in the Waveform Domain\" — what a stem represents.\n\nMeta, \"Stem Fission\" — model inputs, outputs and license.\n\nMeta, \"Stem Fission\" — how to run dereverb and how the software calculates residual tracks.\n\nReuben Dunn and coauthors, \"Stem Fission: Source Separation Using Pre-learned Embeddings\" — training data, masks and repeated refinement.\n\nU.S. Copyright Office, \"What Musicians Should Know about Copyright\" — separate rights and options for using someone else’s music.\n\nAudacity, \"Spectrogram View\" — how to read frequency changes over time.\n\nAudacity, \"Reverb\" — how repeated sounds blend with a voice. What do you want to hear? Where would you start? What else should you check? The bass line Play the bass stem. Can you follow the notes when the drums come in? A guitar solo Play the other stem. What else plays alongside the guitar? The singer alone Play the vocals stem. Does the voice still ring out after each line?",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "b5",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2",
+            "_type": "link",
+            "href": "https://arxiv.org/abs/1911.13254",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s0",
+            "marks": ["strong"],
+            "text": "Stem separation is the process of estimating individual parts of a mixed song so you can hear each part on its own."
+          },
+          { "_type": "span", "_key": "s1", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s3", "marks": ["l2"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s4",
+            "marks": [],
+            "text": " Say you want to practice singing a song. You can listen to the singer alone, then play along with the remaining parts. But what happens if the original voice still comes through on the backing track?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bm",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lh",
+            "_type": "link",
+            "href": "https://huggingface.co/facebook/stem-fission",
+            "openInNewTab": true
+          },
+          {
+            "_key": "lk",
+            "_type": "link",
+            "href": "https://github.com/facebookresearch/stem-fission",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6",
+            "marks": [],
+            "text": "Meta’s Stem Fission offers a clue. Give its default model, "
+          },
+          {
+            "_type": "span",
+            "_key": "s7",
+            "marks": ["code"],
+            "text": "v1-Large"
+          },
+          {
+            "_type": "span",
+            "_key": "s8",
+            "marks": [],
+            "text": ", a song and you get four tracks labeled "
+          },
+          {
+            "_type": "span",
+            "_key": "s9",
+            "marks": ["code"],
+            "text": "vocals"
+          },
+          { "_type": "span", "_key": "sa", "marks": [], "text": ", " },
+          { "_type": "span", "_key": "sb", "marks": ["code"], "text": "drums" },
+          { "_type": "span", "_key": "sc", "marks": [], "text": ", " },
+          { "_type": "span", "_key": "sd", "marks": ["code"], "text": "bass" },
+          { "_type": "span", "_key": "se", "marks": [], "text": " and " },
+          { "_type": "span", "_key": "sf", "marks": ["code"], "text": "other" },
+          { "_type": "span", "_key": "sg", "marks": [], "text": ". " },
+          { "_type": "span", "_key": "si", "marks": ["lh"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "sj",
+            "marks": [],
+            "text": " The model estimates the first three parts. Subtract those estimates from the song and you have the fourth. "
+          },
+          { "_type": "span", "_key": "sl", "marks": ["lk"], "text": "[3]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bo",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sn",
+            "marks": [],
+            "text": "What’s the difference between a stem and an instrument?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bs",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lq",
+            "_type": "link",
+            "href": "https://huggingface.co/facebook/stem-fission",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sp",
+            "marks": [],
+            "text": "A stem is a part of a mix. A single stem can hold several instruments. Look at what Stem Fission offers if you want to hear a guitar solo. The song models have a bass output and a drum output. Neither has a dedicated guitar output. "
+          },
+          { "_type": "span", "_key": "sr", "marks": ["lq"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "tx",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "rt",
+            "cells": [
+              "What do you want to hear?",
+              "Where would you start?",
+              "What else should you check?"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "ru",
+            "cells": [
+              "The bass line",
+              "Play the bass stem.",
+              "Can you follow the notes when the drums come in?"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rv",
+            "cells": [
+              "A guitar solo",
+              "Play the other stem.",
+              "What else plays alongside the guitar?"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rw",
+            "cells": [
+              "The singer alone",
+              "Play the vocals stem.",
+              "Does the voice still ring out after each line?"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "bodyImage",
+        "_key": "iy",
+        "alt": "Stem Fission v1-Large subtracts the estimated vocals, drums and bass from the song mix to get the other stem.",
+        "caption": "The other stem contains whatever remains after v1-Large subtracts its three estimates. · DECHIVE",
+        "asset": {
+          "_id": "adeeb2bef08fb5a0960676f98069d1a54f8cdad0-1672x941",
+          "url": "/media/adeeb2bef08fb5a0960676f98069d1a54f8cdad0-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
+        "_type": "block",
+        "_key": "b19",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l14",
+            "_type": "link",
+            "href": "https://github.com/facebookresearch/stem-fission",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "sz", "marks": [], "text": "For " },
+          {
+            "_type": "span",
+            "_key": "s10",
+            "marks": ["code"],
+            "text": "v1-Large"
+          },
+          {
+            "_type": "span",
+            "_key": "s11",
+            "marks": [],
+            "text": ", the software calculates "
+          },
+          {
+            "_type": "span",
+            "_key": "s12",
+            "marks": ["code"],
+            "text": "other"
+          },
+          {
+            "_type": "span",
+            "_key": "s13",
+            "marks": [],
+            "text": " by subtracting the other outputs from the song. "
+          },
+          { "_type": "span", "_key": "s15", "marks": ["l14"], "text": "[3]" },
+          {
+            "_type": "span",
+            "_key": "s16",
+            "marks": [],
+            "text": " Here is DECHIVE’s own example, not one from Stem Fission’s documentation. Imagine the vocal estimate misses the end of a word. If the drum and bass estimates also leave that sound alone, the end of the word stays in "
+          },
+          {
+            "_type": "span",
+            "_key": "s17",
+            "marks": ["code"],
+            "text": "other"
+          },
+          {
+            "_type": "span",
+            "_key": "s18",
+            "marks": [],
+            "text": ". That follows from the subtraction. You could mute the vocal track and still hear a syllable."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1b",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1a",
+            "marks": [],
+            "text": "How does AI learn which sounds belong together?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1f",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1d",
+            "_type": "link",
+            "href": "https://arxiv.org/pdf/2612.27694",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1c",
+            "marks": [],
+            "text": "One way to teach a separator is to give it a mix alongside the isolated parts used to make it. The mix is the question. The separate recordings give the model examples of what a good answer sounds like. The challenge is finding enough music with all those parts available. "
+          },
+          { "_type": "span", "_key": "s1e", "marks": ["l1d"], "text": "[4]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1j",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1h",
+            "_type": "link",
+            "href": "https://arxiv.org/pdf/2612.27694",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1g",
+            "marks": [],
+            "text": "The Stem Fission researchers also brought in what another model had learned from songs without separate tracks. They used a model called PupuM2D-Huge that had already learned patterns from mixed music. They kept that model fixed while training the separator. Its job was to supply clues about the music as it played. "
+          },
+          { "_type": "span", "_key": "s1i", "marks": ["l1h"], "text": "[4]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1l",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1k",
+            "marks": [],
+            "text": "How do those clues turn into sound? Follow the vocal part through the design in the researchers’ paper."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1q",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1o",
+            "_type": "link",
+            "href": "https://manual.audacityteam.org/man/spectrogram_view.html",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1m",
+            "marks": ["strong"],
+            "text": "Map the mix."
+          },
+          {
+            "_type": "span",
+            "_key": "s1n",
+            "marks": [],
+            "text": " A spectrogram shows how sound at different frequencies changes over time. "
+          },
+          { "_type": "span", "_key": "s1p", "marks": ["l1o"], "text": "[6]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1v",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1t",
+            "_type": "link",
+            "href": "https://arxiv.org/pdf/2612.27694",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1r",
+            "marks": ["strong"],
+            "text": "Estimate the voice."
+          },
+          {
+            "_type": "span",
+            "_key": "s1s",
+            "marks": [],
+            "text": " The separator combines information from the mix with the patterns the pretrained model picks up. It predicts a set of adjustments called a mask. The mask can change the strength and phase of each piece of the chart. "
+          },
+          { "_type": "span", "_key": "s1u", "marks": ["l1t"], "text": "[4]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b20",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1y",
+            "_type": "link",
+            "href": "https://arxiv.org/pdf/2612.27694",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1w",
+            "marks": ["strong"],
+            "text": "Turn the estimate back into audio."
+          },
+          {
+            "_type": "span",
+            "_key": "s1x",
+            "marks": [],
+            "text": " The system applies the mask and converts the result back into a sound wave. The researchers also feed estimates back through the system so it can refine them over successive passes. "
+          },
+          { "_type": "span", "_key": "s1z", "marks": ["l1y"], "text": "[4]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b25",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l22",
+            "_type": "link",
+            "href": "https://arxiv.org/pdf/2612.27694",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s21",
+            "marks": [],
+            "text": "The key to that chart is the time axis. The separator combines frequency information as it changes over time. "
+          },
+          { "_type": "span", "_key": "s23", "marks": ["l22"], "text": "[4]" },
+          {
+            "_type": "span",
+            "_key": "s24",
+            "marks": [],
+            "text": " So a mask can treat the same frequency differently from one moment to the next. The next example is DECHIVE’s, not the paper’s. Imagine a bass note fading as a singer comes in. A fixed volume cut at that frequency would affect both sounds."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b27",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s26",
+            "marks": [],
+            "text": "Why can an isolated voice still sound like it’s in a room?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2e",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l29",
+            "_type": "link",
+            "href": "https://manual.audacityteam.org/man/reverb.html",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l2c",
+            "_type": "link",
+            "href": "https://github.com/facebookresearch/stem-fission",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s28",
+            "marks": [],
+            "text": "Listen to the gap after a singer finishes a line. If the sound of the voice lingers, you may be hearing reverberation, or reverb. "
+          },
+          { "_type": "span", "_key": "s2a", "marks": ["l29"], "text": "[7]" },
+          {
+            "_type": "span",
+            "_key": "s2b",
+            "marks": [],
+            "text": " Separating the singer from the band can leave that sound with the voice. "
+          },
+          { "_type": "span", "_key": "s2d", "marks": ["l2c"], "text": "[3]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2o",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2j",
+            "_type": "link",
+            "href": "https://huggingface.co/facebook/stem-fission",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l2m",
+            "_type": "link",
+            "href": "https://github.com/facebookresearch/stem-fission",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2f",
+            "marks": ["strong"],
+            "text": "Dereverb is a separate step."
+          },
+          {
+            "_type": "span",
+            "_key": "s2g",
+            "marks": [],
+            "text": " Stem Fission’s "
+          },
+          {
+            "_type": "span",
+            "_key": "s2h",
+            "marks": ["code"],
+            "text": "dereverb-v1-Large"
+          },
+          {
+            "_type": "span",
+            "_key": "s2i",
+            "marks": [],
+            "text": " takes an isolated vocal track as input. If you start with a full song, run a song model first. Then pass its vocal output to the dereverb model. "
+          },
+          { "_type": "span", "_key": "s2k", "marks": ["l2j"], "text": "[2]" },
+          { "_type": "span", "_key": "s2l", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s2n", "marks": ["l2m"], "text": "[3]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2w",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2u",
+            "_type": "link",
+            "href": "https://github.com/facebookresearch/stem-fission",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2p",
+            "marks": [],
+            "text": "The outputs are labeled "
+          },
+          {
+            "_type": "span",
+            "_key": "s2q",
+            "marks": ["code"],
+            "text": "vocals"
+          },
+          { "_type": "span", "_key": "s2r", "marks": [], "text": " and " },
+          {
+            "_type": "span",
+            "_key": "s2s",
+            "marks": ["code"],
+            "text": "reverb"
+          },
+          {
+            "_type": "span",
+            "_key": "s2t",
+            "marks": [],
+            "text": ". Here again, subtraction matters. The reverb track is what remains when the new vocal estimate comes out of the input vocal track. Listen to that remainder to hear exactly what the process took away. "
+          },
+          { "_type": "span", "_key": "s2v", "marks": ["l2u"], "text": "[3]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2y",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2x",
+            "marks": [],
+            "text": "How to check a stem before using it"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b31",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2z",
+            "marks": ["strong"],
+            "text": "Listen alone."
+          },
+          {
+            "_type": "span",
+            "_key": "s30",
+            "marks": [],
+            "text": " Pick a passage where the band and singer overlap. Play the stem by itself. Listen for missing words, broken notes or sounds from another part."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b34",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s32",
+            "marks": ["strong"],
+            "text": "Listen in context."
+          },
+          {
+            "_type": "span",
+            "_key": "s33",
+            "marks": [],
+            "text": " Mute the stem and replay the same passage. If you want a backing track, judge the parts you’ll actually keep."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b39",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l37",
+            "_type": "link",
+            "href": "https://huggingface.co/facebook/stem-fission",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s35",
+            "marks": ["strong"],
+            "text": "Check the license."
+          },
+          {
+            "_type": "span",
+            "_key": "s36",
+            "marks": [],
+            "text": " Meta’s MIT license covers Stem Fission’s code and weights. Look separately for permission to use the music in a remix you plan to share. "
+          },
+          { "_type": "span", "_key": "s38", "marks": ["l37"], "text": "[2]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3e",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3c",
+            "_type": "link",
+            "href": "https://www.copyright.gov/engage/musicians/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3a",
+            "marks": ["strong"],
+            "text": "Check both works."
+          },
+          {
+            "_type": "span",
+            "_key": "s3b",
+            "marks": [],
+            "text": " In the U.S., the recording and the underlying music and lyrics can have different owners. Check which permissions or licenses cover your use, whether an exception applies or whether the works are in the public domain. The U.S. Copyright Office gives no minimum clip length that automatically excuses a use requiring permission. "
+          },
+          { "_type": "span", "_key": "s3d", "marks": ["l3c"], "text": "[5]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3g",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3f",
+            "marks": ["strong"],
+            "text": "A separated stem is an estimate, so listen both to what the model picked out and to what it left behind."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3i",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3h",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3n",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3k",
+            "_type": "link",
+            "href": "https://arxiv.org/abs/1911.13254",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3j",
+            "marks": [],
+            "text": "Alexandre Défossez and coauthors, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s3l",
+            "marks": ["l3k"],
+            "text": "Music Source Separation in the Waveform Domain"
+          },
+          {
+            "_type": "span",
+            "_key": "s3m",
+            "marks": [],
+            "text": "\" — what a stem represents."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3s",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3p",
+            "_type": "link",
+            "href": "https://huggingface.co/facebook/stem-fission",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s3o", "marks": [], "text": "Meta, \"" },
+          {
+            "_type": "span",
+            "_key": "s3q",
+            "marks": ["l3p"],
+            "text": "Stem Fission"
+          },
+          {
+            "_type": "span",
+            "_key": "s3r",
+            "marks": [],
+            "text": "\" — model inputs, outputs and license."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3x",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3u",
+            "_type": "link",
+            "href": "https://github.com/facebookresearch/stem-fission",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s3t", "marks": [], "text": "Meta, \"" },
+          {
+            "_type": "span",
+            "_key": "s3v",
+            "marks": ["l3u"],
+            "text": "Stem Fission"
+          },
+          {
+            "_type": "span",
+            "_key": "s3w",
+            "marks": [],
+            "text": "\" — how to run dereverb and how the software calculates residual tracks."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b42",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3z",
+            "_type": "link",
+            "href": "https://arxiv.org/pdf/2612.27694",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3y",
+            "marks": [],
+            "text": "Reuben Dunn and coauthors, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s40",
+            "marks": ["l3z"],
+            "text": "Stem Fission: Source Separation Using Pre-learned Embeddings"
+          },
+          {
+            "_type": "span",
+            "_key": "s41",
+            "marks": [],
+            "text": "\" — training data, masks and repeated refinement."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b47",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l44",
+            "_type": "link",
+            "href": "https://www.copyright.gov/engage/musicians/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s43",
+            "marks": [],
+            "text": "U.S. Copyright Office, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s45",
+            "marks": ["l44"],
+            "text": "What Musicians Should Know about Copyright"
+          },
+          {
+            "_type": "span",
+            "_key": "s46",
+            "marks": [],
+            "text": "\" — separate rights and options for using someone else’s music."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4c",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l49",
+            "_type": "link",
+            "href": "https://manual.audacityteam.org/man/spectrogram_view.html",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s48",
+            "marks": [],
+            "text": "Audacity, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s4a",
+            "marks": ["l49"],
+            "text": "Spectrogram View"
+          },
+          {
+            "_type": "span",
+            "_key": "s4b",
+            "marks": [],
+            "text": "\" — how to read frequency changes over time."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4h",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4e",
+            "_type": "link",
+            "href": "https://manual.audacityteam.org/man/reverb.html",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4d",
+            "marks": [],
+            "text": "Audacity, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s4f",
+            "marks": ["l4e"],
+            "text": "Reverb"
+          },
+          {
+            "_type": "span",
+            "_key": "s4g",
+            "marks": [],
+            "text": "\" — how repeated sounds blend with a voice."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      }
+    ]
+  },
+  {
     "_id": "knowledge-what-is-ai-circular-financing",
     "title": "What is circular financing in AI — and why do investors worry about it?",
     "summary": "An AI company can use money from a chipmaker to buy chips from that same supplier. Investors want to know who can pay for the next order.",
