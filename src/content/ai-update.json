@@ -1698,6 +1698,1662 @@
     "officialLinkLabel": "Anthropic — Subprocessors"
   },
   {
+    "_id": "ai-update-us-agencies-dsa-diffie-hellman-pairing-crypto-mitigation",
+    "title": "US agencies urge immediate fix for DSA, deprecated DH, pairings",
+    "summary": "On December 30, 2026, five US agencies said DSA, deprecated Diffie-Hellman groups and pairing-based cryptography should be mitigated immediately. The warning follows math findings by US frontier labs; this piece lists what developers should check.",
+    "slug": "us-agencies-dsa-diffie-hellman-pairing-crypto-mitigation",
+    "publishedAt": "2027-01-01T03:00:00.000Z",
+    "updatedAt": "2027-01-01T00:05:42+09:00",
+    "thumbnail": {
+      "_type": "image",
+      "alt": "CISA news page titled \"USG Follow-Up Joint Statement on Post Quantum Cryptography,\" the December 30, 2026 statement from ODNI, ONCD, NSA, CISA and NIST.",
+      "caption": "Source: CISA official \"USG Follow-Up Joint Statement on Post Quantum Cryptography\" page (screenshot)",
+      "asset": {
+        "_id": "7de22d00ba80e352038f628f56b223a91cb02cc4-1672x941",
+        "url": "/media/7de22d00ba80e352038f628f56b223a91cb02cc4-1672x941",
+        "metadata": {
+          "dimensions": {
+            "width": 1672,
+            "height": 941,
+            "aspectRatio": 1.7768331562167907
+          }
+        }
+      }
+    },
+    "bodyText": "Five US agencies say DSA, deprecated Diffie-Hellman groups and pairing-based cryptography are \"the most vulnerable\" and should be mitigated immediately [1]. The agencies are ODNI, ONCD, NSA, CISA and NIST. Their joint statement, released December 30, 2026, says to mitigate by configuring or updating to approved cryptography, by compensating controls, or by adding layers of protection [1].\n\nThe statement links the warning to \"mathematical discoveries by U.S. frontier SI labs\" [1]. \"SI\" stands for Super Intelligence in the agencies' earlier December 2, 2026 statement [4]. The December 30 statement also says to move quickly off prime-field elliptic curves such as P-256 and Ed25519 [1].\n\nDates and scope\n\nAnnounced: December 30, 2026 (\"USG Follow-Up Joint Statement on Post Quantum Cryptography,\" published on CISA's site) [1]. Nextgov/FCW reported the same day, at 5:00 PM ET, that senior officials briefed reporters on December 30 [2].\n\nEarlier statement: December 2, 2026, from ONCD, NSA and CISA. It did not name any algorithm [4].\n\nRecorded by DECHIVE: January 1, 2027, 12:00 KST\n\nWho it applies to: the statement urges faster migration to NIST's PQC standards. As an interim step where needed, industry should move to algorithms that stay approved in NIST's revised guidelines. National security system owners should move to CNSA 2.0, or CNSA 1.0 in the meantime [1].\n\nDeadline for \"immediately\": not stated in official sources. NIST's transition page gives a separate date for P-256 and Ed25519: disallowed after December 31, 2027 [3].\n\nWhat was announced?\n\nThe December 30 statement lists four groups of public-key cryptography for faster migration to post-quantum cryptography [1]. It puts the first three at the top.\n\nThe statement does not list P-384 or P-521 in any group [1]. One official told Nextgov/FCW that the government remains confident in P-384 and P-521 [2]. NIST's page still marks RSA and elliptic curves on P-384 and larger as deprecated after December 31, 2028 [3].\n\nWhat did the AI labs find?\n\nThe official statements give few details. The December 30 statement says frontier lab discoveries \"have revealed novel findings\" that put some traditional public-key cryptography at risk [1]. It does not name the labs.\n\nNextgov/FCW reports more, based on the officials' briefing [2]:\n\nOpenAI and Anthropic said earlier in December that researchers testing unreleased AI models found weaknesses in the math behind internet cryptography. They did not name algorithms then.\n\nThe officials said the labs showed techniques that could greatly speed up finding a private key from an algorithm's public parts.\n\nA quantum computer is not necessarily needed to use some of these weaknesses.\n\nOne official called it \"a fairly low-resource attack comparatively.\"\n\nThe officials did not say whether China or another foreign adversary has repeated the labs' work.\n\nThe labs' own joint statement, dated December 5, 2026, says researchers at OpenAI and Anthropic \"separately found weaknesses in some of the cryptography that protects the internet\" while testing unreleased models [6]. That statement names no algorithms. It says the weaknesses do not affect NIST's post-quantum standards and are not an immediate threat to the public [6].\n\nOn December 2, 2026, the agencies had said the advances \"do not present an immediate and widespread threat to that cryptography\" [4]. The December 30 statement asks the private sector for more urgency [1].\n\nWhat should developers check?\n\nThe official checks come from the joint statement [1] and NIST's transition page [3]. Where to look in real systems comes from Symbolic Software, a security firm, not from the agencies [5].\n\nOfficials also told Nextgov/FCW that critical infrastructure operators should look first at internet-connected systems. Those systems may still depend on DSA, even though the government began phasing it out years ago [2].\n\nWhat the official sources don't say\n\nWhich labs made the findings. The statements say \"U.S. frontier SI labs\" [1]. The names OpenAI and Anthropic come from Nextgov/FCW [2] and from the two companies' own December 5, 2026 joint statement [6].\n\nHow the attacks work, or how much security each algorithm loses. No numbers are given.\n\nA date for \"immediately.\" The statement gives no deadline.\n\nA full list of \"deprecated Diffie-Hellman groups.\" The statement names only IKE groups 22, 23 and 24 as examples.\n\nWhich pairing-based schemes or curves are covered. The statement says only \"Elliptic Curve Pairing-based cryptography.\"\n\nDSA and pairing-based cryptography on NIST's transition page. As of January 1, 2027, the page does not mention either. The page shows \"Last Updated: December 30, 2026\" but does not say what changed [3].\n\nWhether RSA is affected by the new findings. The December 30 statement does not list RSA.\n\nWhether other countries have repeated the work [2].\n\nThe exact steps in the NSA advisory (CSA) the statement links to. The statement points to it, but DECHIVE could not open the PDF. Before\n\nOn December 2, 2026, ONCD, NSA and CISA said American SI companies had disclosed discoveries that affect some cryptography in use. They named no algorithms. They said the advances did not present an immediate and widespread threat [4].\n\nNow\n\nOn December 30, 2026, five agencies named the algorithms. DSA, deprecated Diffie-Hellman groups and pairing-based cryptography should be mitigated immediately. Other prime-field curves, except P-384 and P-521, should be moved off quickly [1]. NIST's page, last updated December 30, 2026, marks P-256 and Ed25519 as deprecated now and disallowed after December 31, 2027 [3].\n\nWhat it means — DECHIVE's read\n\nPost-quantum migration used to be planned around a future quantum computer. Officials now say some of these weaknesses may not need one [2]. If that holds, old algorithms become a problem for today, not for later.\n\nThe top three groups are mostly old or niche. DSA and the named Diffie-Hellman groups are already outdated, so many teams may find little. The bigger job may be P-256 and Ed25519, which are common. NIST's December 31, 2027 date gives about a year for systems that follow NIST rules.\n\nDetails are still thin. No official source explains the attack or gives numbers. Treat the lists as the agencies' priority order, not as a full map of what is broken or safe. Use case A — Backend and app developers\n\nWho it's for: teams that run TLS, SSH or code signing.\n\nHow to start: search your configs and key stores for DSA, DHE suites and P-256 or Ed25519 keys. Fix DSA first, as the statement asks [1].\n\nWatch out: moving from P-256 to P-384 is not the end goal. NIST marks P-384 as deprecated after December 31, 2028 [3].\n\nUse case B — Network and VPN admins\n\nWho it's for: people who manage IPsec VPNs and site-to-site links.\n\nHow to start: check IKE proposals for groups 22, 23 and 24, which the statement names [1]. Symbolic Software notes that old proposals often stay on for partner links [5].\n\nWatch out: if a partner can't change yet, the statement asks for compensating controls or extra layers of protection until the change is done [1].\n\nUse case C — Blockchain and zero-knowledge developers\n\nWho it's for: teams that use BLS signatures or pairing-based SNARKs.\n\nHow to start: list where pairings sit in your system. Symbolic Software names BLS12-381 and Groth16 on BN254 as examples [5].\n\nWatch out: the agencies did not say which pairing schemes are affected. Immutable contracts can't be upgraded. Symbolic Software suggests exiting immutable pools such as Tornado Cash, auditing paths where a forged pairing proof could move funds, and checking non-cryptographic safeguards, such as withdrawal limits [5].\n\nSources checked\n\nCISA (ODNI, ONCD, NSA, CISA, NIST), \"USG Follow-Up Joint Statement on Post Quantum Cryptography,\" December 30, 2026 — \"U.S. frontier SI labs\" findings; four groups for faster migration; DSA, deprecated Diffie-Hellman groups (such as IKE groups 22, 23 and 24) and pairing-based cryptography \"most vulnerable\" and to be mitigated immediately; prime-field curves other than P-384 or P-521 (ECDH P-256, ECDSA P-256, Ed25519) to be transitioned quickly; compensating controls; high-value assets and long-term sensitive data first; NIST revised guidelines for industry, CNSA 2.0 (or CNSA 1.0) for national security systems.\n\nDavid DiMolfetta, Nextgov/FCW, \"US officials detail cryptography most at risk from recent AI labs' discoveries,\" December 30, 2026, 5:00 PM ET — briefing by senior officials; OpenAI and Anthropic findings earlier in December; faster private-key recovery; quantum computer not necessarily needed; \"a fairly low-resource attack comparatively\"; confidence in P-384 and P-521; internet-connected systems still on DSA; no word on foreign replication.\n\nNIST CSRC, \"Cryptographic Algorithm Transitions,\" last updated December 30, 2026 — curves under 384 bits, including P-256 and Ed25519, deprecated now and disallowed after December 31, 2027 except legacy use; finite-field DH and MQV with FIPS 186-type parameters disallowed; RSA and P-384+ deprecated after December 31, 2028; ML-KEM, ML-DSA, SLH-DSA. No mention of DSA or pairing-based cryptography.\n\nCISA (ONCD, NSA, CISA), \"Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities,\" December 2, 2026 — Super Intelligence (SI) models; disclosures by American SI companies; \"do not present an immediate and widespread threat\"; no algorithms named.\n\nSymbolic Software, \"How to Interpret the NSA's Followup Guidance on Post-Quantum Migration,\" December 31, 2026 — where to look: SSH ssh-dss, certificate authorities, IPsec and TLS DHE, BLS12-381, Groth16 on BN254, hybrid X25519MLKEM768, isolating endpoints. Analysis by a security firm, not an official source.\n\nOpenAI, \"Joint statement from OpenAI and Anthropic on recent advances in cryptography,\" December 5, 2026 — researchers at both companies separately found weaknesses while testing unreleased models; no algorithms named; NIST's post-quantum standards not affected; not an immediate threat to the public.",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "b7",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1",
+            "_type": "link",
+            "href": "https://www.cisa.gov/news-events/news/usg-follow-joint-statement-post-quantum-cryptography",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l4",
+            "_type": "link",
+            "href": "https://www.cisa.gov/news-events/news/usg-follow-joint-statement-post-quantum-cryptography",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s0",
+            "marks": [],
+            "text": "Five US agencies say DSA, deprecated Diffie-Hellman groups and pairing-based cryptography are \"the most vulnerable\" and should be mitigated immediately "
+          },
+          { "_type": "span", "_key": "s2", "marks": ["l1"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s3",
+            "marks": [],
+            "text": ". The agencies are ODNI, ONCD, NSA, CISA and NIST. Their joint statement, released December 30, 2026, says to mitigate by configuring or updating to approved cryptography, by compensating controls, or by adding layers of protection "
+          },
+          { "_type": "span", "_key": "s5", "marks": ["l4"], "text": "[1]" },
+          { "_type": "span", "_key": "s6", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bi",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l9",
+            "_type": "link",
+            "href": "https://www.cisa.gov/news-events/news/usg-follow-joint-statement-post-quantum-cryptography",
+            "openInNewTab": true
+          },
+          {
+            "_key": "lc",
+            "_type": "link",
+            "href": "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities",
+            "openInNewTab": true
+          },
+          {
+            "_key": "lf",
+            "_type": "link",
+            "href": "https://www.cisa.gov/news-events/news/usg-follow-joint-statement-post-quantum-cryptography",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8",
+            "marks": [],
+            "text": "The statement links the warning to \"mathematical discoveries by U.S. frontier SI labs\" "
+          },
+          { "_type": "span", "_key": "sa", "marks": ["l9"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "sb",
+            "marks": [],
+            "text": ". \"SI\" stands for Super Intelligence in the agencies' earlier December 2, 2026 statement "
+          },
+          { "_type": "span", "_key": "sd", "marks": ["lc"], "text": "[4]" },
+          {
+            "_type": "span",
+            "_key": "se",
+            "marks": [],
+            "text": ". The December 30 statement also says to move quickly off prime-field elliptic curves such as P-256 and Ed25519 "
+          },
+          { "_type": "span", "_key": "sg", "marks": ["lf"], "text": "[1]" },
+          { "_type": "span", "_key": "sh", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bk",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sj",
+            "marks": [],
+            "text": "Dates and scope"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bs",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lm",
+            "_type": "link",
+            "href": "https://www.cisa.gov/news-events/news/usg-follow-joint-statement-post-quantum-cryptography",
+            "openInNewTab": true
+          },
+          {
+            "_key": "lp",
+            "_type": "link",
+            "href": "https://www.nextgov.com/cybersecurity/2026/12/us-officials-detail-cryptography-most-risk-recent-ai-labs-discoveries/418028/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sl",
+            "marks": [],
+            "text": "Announced: December 30, 2026 (\"USG Follow-Up Joint Statement on Post Quantum Cryptography,\" published on CISA's site) "
+          },
+          { "_type": "span", "_key": "sn", "marks": ["lm"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "so",
+            "marks": [],
+            "text": ". Nextgov/FCW reported the same day, at 5:00 PM ET, that senior officials briefed reporters on December 30 "
+          },
+          { "_type": "span", "_key": "sq", "marks": ["lp"], "text": "[2]" },
+          { "_type": "span", "_key": "sr", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bx",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lu",
+            "_type": "link",
+            "href": "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "st",
+            "marks": [],
+            "text": "Earlier statement: December 2, 2026, from ONCD, NSA and CISA. It did not name any algorithm "
+          },
+          { "_type": "span", "_key": "sv", "marks": ["lu"], "text": "[4]" },
+          { "_type": "span", "_key": "sw", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bz",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sy",
+            "marks": [],
+            "text": "Recorded by DECHIVE: January 1, 2027, 12:00 KST"
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b14",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l11",
+            "_type": "link",
+            "href": "https://www.cisa.gov/news-events/news/usg-follow-joint-statement-post-quantum-cryptography",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s10",
+            "marks": [],
+            "text": "Who it applies to: the statement urges faster migration to NIST's PQC standards. As an interim step where needed, industry should move to algorithms that stay approved in NIST's revised guidelines. National security system owners should move to CNSA 2.0, or CNSA 1.0 in the meantime "
+          },
+          { "_type": "span", "_key": "s12", "marks": ["l11"], "text": "[1]" },
+          { "_type": "span", "_key": "s13", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b19",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l16",
+            "_type": "link",
+            "href": "https://csrc.nist.gov/projects/crypto-transitions",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s15",
+            "marks": [],
+            "text": "Deadline for \"immediately\": not stated in official sources. NIST's transition page gives a separate date for P-256 and Ed25519: disallowed after December 31, 2027 "
+          },
+          { "_type": "span", "_key": "s17", "marks": ["l16"], "text": "[3]" },
+          { "_type": "span", "_key": "s18", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1b",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1a",
+            "marks": [],
+            "text": "What was announced?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1g",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1d",
+            "_type": "link",
+            "href": "https://www.cisa.gov/news-events/news/usg-follow-joint-statement-post-quantum-cryptography",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1c",
+            "marks": [],
+            "text": "The December 30 statement lists four groups of public-key cryptography for faster migration to post-quantum cryptography "
+          },
+          { "_type": "span", "_key": "s1e", "marks": ["l1d"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s1f",
+            "marks": [],
+            "text": ". It puts the first three at the top."
+          }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t1m",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r1h",
+            "cells": [
+              "Group",
+              "What the statement says",
+              "NIST transition page",
+              "Sources"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1i",
+            "cells": [
+              "DSA (Digital Signature Algorithm)",
+              "Most vulnerable. Mitigate immediately.",
+              "Not mentioned on the page",
+              "[[1]](https://www.cisa.gov/news-events/news/usg-follow-joint-statement-post-quantum-cryptography) [[3]](https://csrc.nist.gov/projects/crypto-transitions)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1j",
+            "cells": [
+              "Deprecated Diffie-Hellman groups, such as IKE groups 22, 23 and 24",
+              "Most vulnerable. Mitigate immediately.",
+              "Finite-field Diffie-Hellman and MQV with FIPS 186-type parameters are disallowed now",
+              "[[1]](https://www.cisa.gov/news-events/news/usg-follow-joint-statement-post-quantum-cryptography) [[3]](https://csrc.nist.gov/projects/crypto-transitions)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1k",
+            "cells": [
+              "Elliptic curve pairing-based cryptography",
+              "Most vulnerable. Mitigate immediately.",
+              "Not mentioned on the page",
+              "[[1]](https://www.cisa.gov/news-events/news/usg-follow-joint-statement-post-quantum-cryptography) [[3]](https://csrc.nist.gov/projects/crypto-transitions)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1l",
+            "cells": [
+              "Prime-field elliptic curves other than P-384 or P-521, such as ECDH P-256, ECDSA P-256 or Ed25519",
+              "Transition quickly, following NSA's advisory and NIST and CISA guidance",
+              "Deprecated now. Disallowed after December 31, 2027, except legacy use",
+              "[[1]](https://www.cisa.gov/news-events/news/usg-follow-joint-statement-post-quantum-cryptography) [[3]](https://csrc.nist.gov/projects/crypto-transitions)"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1x",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1o",
+            "_type": "link",
+            "href": "https://www.cisa.gov/news-events/news/usg-follow-joint-statement-post-quantum-cryptography",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l1r",
+            "_type": "link",
+            "href": "https://www.nextgov.com/cybersecurity/2026/12/us-officials-detail-cryptography-most-risk-recent-ai-labs-discoveries/418028/",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l1u",
+            "_type": "link",
+            "href": "https://csrc.nist.gov/projects/crypto-transitions",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1n",
+            "marks": [],
+            "text": "The statement does not list P-384 or P-521 in any group "
+          },
+          { "_type": "span", "_key": "s1p", "marks": ["l1o"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s1q",
+            "marks": [],
+            "text": ". One official told Nextgov/FCW that the government remains confident in P-384 and P-521 "
+          },
+          { "_type": "span", "_key": "s1s", "marks": ["l1r"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "s1t",
+            "marks": [],
+            "text": ". NIST's page still marks RSA and elliptic curves on P-384 and larger as deprecated after December 31, 2028 "
+          },
+          { "_type": "span", "_key": "s1v", "marks": ["l1u"], "text": "[3]" },
+          { "_type": "span", "_key": "s1w", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "relatedImage",
+        "_key": "i1y",
+        "alt": "Three-column chart titled \"Which public-key crypto to fix first,\" subtitled \"US joint statement of Dec 30, 2026, with NIST's transition dates.\" Column 1, tagged \"1 · Now\": Mitigate immediately. DSA; deprecated Diffie-Hellman groups (e.g. IKE groups 22, 23, 24); pairing-based cryptography. Note: called \"most vulnerable\" in the statement. Column 2, tagged \"2 · Soon\": Transition quickly. Prime-field elliptic curves other than P-384 or P-521, e.g. ECDH P-256, ECDSA P-256, Ed25519. Note: NIST says deprecated now, disallowed after Dec 31, 2027. Column 3, tagged \"3 · Not listed\": Not on the priority list. P-384 and P-521. Note: NIST says deprecated after Dec 31, 2028, along with RSA. Footer: Information: CISA joint statement, NIST Crypto Transitions page.",
+        "caption": "DSA, deprecated Diffie-Hellman groups and pairing-based crypto come first; P-256 and Ed25519 follow, with a NIST cutoff after December 31, 2027. Information: CISA, NIST · DECHIVE",
+        "asset": {
+          "_id": "fae62a1801ef38af7fa92bdb1329bbafb1477815-1672x941",
+          "url": "/media/fae62a1801ef38af7fa92bdb1329bbafb1477815-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
+        "_type": "block",
+        "_key": "b20",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1z",
+            "marks": [],
+            "text": "What did the AI labs find?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b25",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l22",
+            "_type": "link",
+            "href": "https://www.cisa.gov/news-events/news/usg-follow-joint-statement-post-quantum-cryptography",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s21",
+            "marks": [],
+            "text": "The official statements give few details. The December 30 statement says frontier lab discoveries \"have revealed novel findings\" that put some traditional public-key cryptography at risk "
+          },
+          { "_type": "span", "_key": "s23", "marks": ["l22"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s24",
+            "marks": [],
+            "text": ". It does not name the labs."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2a",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l27",
+            "_type": "link",
+            "href": "https://www.nextgov.com/cybersecurity/2026/12/us-officials-detail-cryptography-most-risk-recent-ai-labs-discoveries/418028/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s26",
+            "marks": [],
+            "text": "Nextgov/FCW reports more, based on the officials' briefing "
+          },
+          { "_type": "span", "_key": "s28", "marks": ["l27"], "text": "[2]" },
+          { "_type": "span", "_key": "s29", "marks": [], "text": ":" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2c",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2b",
+            "marks": [],
+            "text": "OpenAI and Anthropic said earlier in December that researchers testing unreleased AI models found weaknesses in the math behind internet cryptography. They did not name algorithms then."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2e",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2d",
+            "marks": [],
+            "text": "The officials said the labs showed techniques that could greatly speed up finding a private key from an algorithm's public parts."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2g",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2f",
+            "marks": [],
+            "text": "A quantum computer is not necessarily needed to use some of these weaknesses."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2i",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2h",
+            "marks": [],
+            "text": "One official called it \"a fairly low-resource attack comparatively.\""
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2k",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2j",
+            "marks": [],
+            "text": "The officials did not say whether China or another foreign adversary has repeated the labs' work."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2s",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2m",
+            "_type": "link",
+            "href": "https://openai.com/index/joint-statement-recent-advances-cryptography/",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l2p",
+            "_type": "link",
+            "href": "https://openai.com/index/joint-statement-recent-advances-cryptography/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2l",
+            "marks": [],
+            "text": "The labs' own joint statement, dated December 5, 2026, says researchers at OpenAI and Anthropic \"separately found weaknesses in some of the cryptography that protects the internet\" while testing unreleased models "
+          },
+          { "_type": "span", "_key": "s2n", "marks": ["l2m"], "text": "[6]" },
+          {
+            "_type": "span",
+            "_key": "s2o",
+            "marks": [],
+            "text": ". That statement names no algorithms. It says the weaknesses do not affect NIST's post-quantum standards and are not an immediate threat to the public "
+          },
+          { "_type": "span", "_key": "s2q", "marks": ["l2p"], "text": "[6]" },
+          { "_type": "span", "_key": "s2r", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b30",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2u",
+            "_type": "link",
+            "href": "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l2x",
+            "_type": "link",
+            "href": "https://www.cisa.gov/news-events/news/usg-follow-joint-statement-post-quantum-cryptography",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2t",
+            "marks": [],
+            "text": "On December 2, 2026, the agencies had said the advances \"do not present an immediate and widespread threat to that cryptography\" "
+          },
+          { "_type": "span", "_key": "s2v", "marks": ["l2u"], "text": "[4]" },
+          {
+            "_type": "span",
+            "_key": "s2w",
+            "marks": [],
+            "text": ". The December 30 statement asks the private sector for more urgency "
+          },
+          { "_type": "span", "_key": "s2y", "marks": ["l2x"], "text": "[1]" },
+          { "_type": "span", "_key": "s2z", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b32",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s31",
+            "marks": [],
+            "text": "What should developers check?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3d",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l34",
+            "_type": "link",
+            "href": "https://www.cisa.gov/news-events/news/usg-follow-joint-statement-post-quantum-cryptography",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l37",
+            "_type": "link",
+            "href": "https://csrc.nist.gov/projects/crypto-transitions",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l3a",
+            "_type": "link",
+            "href": "https://symbolic.software/blog/2026-12-31-usg-post-quantum-follow-up/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s33",
+            "marks": [],
+            "text": "The official checks come from the joint statement "
+          },
+          { "_type": "span", "_key": "s35", "marks": ["l34"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s36",
+            "marks": [],
+            "text": " and NIST's transition page "
+          },
+          { "_type": "span", "_key": "s38", "marks": ["l37"], "text": "[3]" },
+          {
+            "_type": "span",
+            "_key": "s39",
+            "marks": [],
+            "text": ". Where to look in real systems comes from Symbolic Software, a security firm, not from the agencies "
+          },
+          { "_type": "span", "_key": "s3b", "marks": ["l3a"], "text": "[5]" },
+          { "_type": "span", "_key": "s3c", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t3m",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r3e",
+            "cells": [
+              "Check",
+              "Official recommendation",
+              "Where to look (Symbolic Software's view)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3f",
+            "cells": [
+              "1. Any DSA keys or signatures",
+              "Mitigate immediately by configuring or updating to approved cryptography [[1]](https://www.cisa.gov/news-events/news/usg-follow-joint-statement-post-quantum-cryptography)",
+              "DSA host keys on SSH servers (`ssh-dss`), and DSA keys in internal certificate authorities and trust stores [[5]](https://symbolic.software/blog/2026-12-31-usg-post-quantum-follow-up/)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3g",
+            "cells": [
+              "2. Deprecated Diffie-Hellman groups, such as IKE groups 22, 23 and 24",
+              "Mitigate immediately [[1]](https://www.cisa.gov/news-events/news/usg-follow-joint-statement-post-quantum-cryptography). NIST disallows finite-field DH with FIPS 186-type parameters [[3]](https://csrc.nist.gov/projects/crypto-transitions)",
+              "IPsec VPN and site-to-site configs, including old proposals kept for partner links, and TLS `DHE` cipher suites [[5]](https://symbolic.software/blog/2026-12-31-usg-post-quantum-follow-up/)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3h",
+            "cells": [
+              "3. Pairing-based cryptography",
+              "Mitigate immediately [[1]](https://www.cisa.gov/news-events/news/usg-follow-joint-statement-post-quantum-cryptography)",
+              "BLS12-381 (for example, threshold signatures) and Groth16 zkSNARK verifiers on BN254 [[5]](https://symbolic.software/blog/2026-12-31-usg-post-quantum-follow-up/)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3i",
+            "cells": [
+              "4. P-256, Ed25519 and other prime-field curves except P-384 and P-521",
+              "Transition quickly [[1]](https://www.cisa.gov/news-events/news/usg-follow-joint-statement-post-quantum-cryptography). NIST: deprecated now, disallowed after December 31, 2027, except legacy use such as verifying signatures [[3]](https://csrc.nist.gov/projects/crypto-transitions)",
+              "Hybrid key exchange such as `X25519MLKEM768` in TLS [[5]](https://symbolic.software/blog/2026-12-31-usg-post-quantum-follow-up/)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3j",
+            "cells": [
+              "5. Systems you can't change yet",
+              "Use compensating controls that remove exposure to attack, and/or add layers of protection until the change is done [[1]](https://www.cisa.gov/news-events/news/usg-follow-joint-statement-post-quantum-cryptography)",
+              "Isolate the endpoint [[5]](https://symbolic.software/blog/2026-12-31-usg-post-quantum-follow-up/)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3k",
+            "cells": [
+              "6. What to fix first",
+              "High-value assets first, when algorithms and exposure are the same. Count long-term confidentiality risk for sensitive data [[1]](https://www.cisa.gov/news-events/news/usg-follow-joint-statement-post-quantum-cryptography)",
+              "—"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3l",
+            "cells": [
+              "7. What to move to",
+              "NIST's PQC standards; as an interim step, algorithms that stay approved in NIST's revised guidelines; CNSA 2.0 for national security systems [[1]](https://www.cisa.gov/news-events/news/usg-follow-joint-statement-post-quantum-cryptography). NIST names ML-KEM (FIPS 203), ML-DSA (FIPS 204) and SLH-DSA (FIPS 205) [[3]](https://csrc.nist.gov/projects/crypto-transitions)",
+              "—"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3r",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3o",
+            "_type": "link",
+            "href": "https://www.nextgov.com/cybersecurity/2026/12/us-officials-detail-cryptography-most-risk-recent-ai-labs-discoveries/418028/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3n",
+            "marks": [],
+            "text": "Officials also told Nextgov/FCW that critical infrastructure operators should look first at internet-connected systems. Those systems may still depend on DSA, even though the government began phasing it out years ago "
+          },
+          { "_type": "span", "_key": "s3p", "marks": ["l3o"], "text": "[2]" },
+          { "_type": "span", "_key": "s3q", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3t",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3s",
+            "marks": [],
+            "text": "What the official sources don't say"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b44",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3v",
+            "_type": "link",
+            "href": "https://www.cisa.gov/news-events/news/usg-follow-joint-statement-post-quantum-cryptography",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l3y",
+            "_type": "link",
+            "href": "https://www.nextgov.com/cybersecurity/2026/12/us-officials-detail-cryptography-most-risk-recent-ai-labs-discoveries/418028/",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l41",
+            "_type": "link",
+            "href": "https://openai.com/index/joint-statement-recent-advances-cryptography/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3u",
+            "marks": [],
+            "text": "Which labs made the findings. The statements say \"U.S. frontier SI labs\" "
+          },
+          { "_type": "span", "_key": "s3w", "marks": ["l3v"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s3x",
+            "marks": [],
+            "text": ". The names OpenAI and Anthropic come from Nextgov/FCW "
+          },
+          { "_type": "span", "_key": "s3z", "marks": ["l3y"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "s40",
+            "marks": [],
+            "text": " and from the two companies' own December 5, 2026 joint statement "
+          },
+          { "_type": "span", "_key": "s42", "marks": ["l41"], "text": "[6]" },
+          { "_type": "span", "_key": "s43", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b46",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s45",
+            "marks": [],
+            "text": "How the attacks work, or how much security each algorithm loses. No numbers are given."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b48",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s47",
+            "marks": [],
+            "text": "A date for \"immediately.\" The statement gives no deadline."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4a",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s49",
+            "marks": [],
+            "text": "A full list of \"deprecated Diffie-Hellman groups.\" The statement names only IKE groups 22, 23 and 24 as examples."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4c",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4b",
+            "marks": [],
+            "text": "Which pairing-based schemes or curves are covered. The statement says only \"Elliptic Curve Pairing-based cryptography.\""
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4h",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4e",
+            "_type": "link",
+            "href": "https://csrc.nist.gov/projects/crypto-transitions",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4d",
+            "marks": [],
+            "text": "DSA and pairing-based cryptography on NIST's transition page. As of January 1, 2027, the page does not mention either. The page shows \"Last Updated: December 30, 2026\" but does not say what changed "
+          },
+          { "_type": "span", "_key": "s4f", "marks": ["l4e"], "text": "[3]" },
+          { "_type": "span", "_key": "s4g", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4j",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4i",
+            "marks": [],
+            "text": "Whether RSA is affected by the new findings. The December 30 statement does not list RSA."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4o",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4l",
+            "_type": "link",
+            "href": "https://www.nextgov.com/cybersecurity/2026/12/us-officials-detail-cryptography-most-risk-recent-ai-labs-discoveries/418028/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4k",
+            "marks": [],
+            "text": "Whether other countries have repeated the work "
+          },
+          { "_type": "span", "_key": "s4m", "marks": ["l4l"], "text": "[2]" },
+          { "_type": "span", "_key": "s4n", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4q",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4p",
+            "marks": [],
+            "text": "The exact steps in the NSA advisory (CSA) the statement links to. The statement points to it, but DECHIVE could not open the PDF."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      }
+    ],
+    "changes": [
+      {
+        "_type": "block",
+        "_key": "b4s",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s4r", "marks": [], "text": "Before" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4x",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4u",
+            "_type": "link",
+            "href": "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4t",
+            "marks": [],
+            "text": "On December 2, 2026, ONCD, NSA and CISA said American SI companies had disclosed discoveries that affect some cryptography in use. They named no algorithms. They said the advances did not present an immediate and widespread threat "
+          },
+          { "_type": "span", "_key": "s4v", "marks": ["l4u"], "text": "[4]" },
+          { "_type": "span", "_key": "s4w", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4z",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s4y", "marks": [], "text": "Now" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b57",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l51",
+            "_type": "link",
+            "href": "https://www.cisa.gov/news-events/news/usg-follow-joint-statement-post-quantum-cryptography",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l54",
+            "_type": "link",
+            "href": "https://csrc.nist.gov/projects/crypto-transitions",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s50",
+            "marks": [],
+            "text": "On December 30, 2026, five agencies named the algorithms. DSA, deprecated Diffie-Hellman groups and pairing-based cryptography should be mitigated immediately. Other prime-field curves, except P-384 and P-521, should be moved off quickly "
+          },
+          { "_type": "span", "_key": "s52", "marks": ["l51"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s53",
+            "marks": [],
+            "text": ". NIST's page, last updated December 30, 2026, marks P-256 and Ed25519 as deprecated now and disallowed after December 31, 2027 "
+          },
+          { "_type": "span", "_key": "s55", "marks": ["l54"], "text": "[3]" },
+          { "_type": "span", "_key": "s56", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b59",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s58",
+            "marks": [],
+            "text": "What it means — DECHIVE's read"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5e",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5b",
+            "_type": "link",
+            "href": "https://www.nextgov.com/cybersecurity/2026/12/us-officials-detail-cryptography-most-risk-recent-ai-labs-discoveries/418028/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5a",
+            "marks": [],
+            "text": "Post-quantum migration used to be planned around a future quantum computer. Officials now say some of these weaknesses may not need one "
+          },
+          { "_type": "span", "_key": "s5c", "marks": ["l5b"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "s5d",
+            "marks": [],
+            "text": ". If that holds, old algorithms become a problem for today, not for later."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5g",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5f",
+            "marks": [],
+            "text": "The top three groups are mostly old or niche. DSA and the named Diffie-Hellman groups are already outdated, so many teams may find little. The bigger job may be P-256 and Ed25519, which are common. NIST's December 31, 2027 date gives about a year for systems that follow NIST rules."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5i",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5h",
+            "marks": [],
+            "text": "Details are still thin. No official source explains the attack or gives numbers. Treat the lists as the agencies' priority order, not as a full map of what is broken or safe."
+          }
+        ]
+      }
+    ],
+    "possibilities": [
+      {
+        "_type": "block",
+        "_key": "b5k",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5j",
+            "marks": [],
+            "text": "Use case A — Backend and app developers"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5m",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5l",
+            "marks": [],
+            "text": "Who it's for: teams that run TLS, SSH or code signing."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5t",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5q",
+            "_type": "link",
+            "href": "https://www.cisa.gov/news-events/news/usg-follow-joint-statement-post-quantum-cryptography",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5n",
+            "marks": [],
+            "text": "How to start: search your configs and key stores for DSA, "
+          },
+          { "_type": "span", "_key": "s5o", "marks": ["code"], "text": "DHE" },
+          {
+            "_type": "span",
+            "_key": "s5p",
+            "marks": [],
+            "text": " suites and P-256 or Ed25519 keys. Fix DSA first, as the statement asks "
+          },
+          { "_type": "span", "_key": "s5r", "marks": ["l5q"], "text": "[1]" },
+          { "_type": "span", "_key": "s5s", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5y",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5v",
+            "_type": "link",
+            "href": "https://csrc.nist.gov/projects/crypto-transitions",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5u",
+            "marks": [],
+            "text": "Watch out: moving from P-256 to P-384 is not the end goal. NIST marks P-384 as deprecated after December 31, 2028 "
+          },
+          { "_type": "span", "_key": "s5w", "marks": ["l5v"], "text": "[3]" },
+          { "_type": "span", "_key": "s5x", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b60",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5z",
+            "marks": [],
+            "text": "Use case B — Network and VPN admins"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b62",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s61",
+            "marks": [],
+            "text": "Who it's for: people who manage IPsec VPNs and site-to-site links."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6a",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l64",
+            "_type": "link",
+            "href": "https://www.cisa.gov/news-events/news/usg-follow-joint-statement-post-quantum-cryptography",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l67",
+            "_type": "link",
+            "href": "https://symbolic.software/blog/2026-12-31-usg-post-quantum-follow-up/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s63",
+            "marks": [],
+            "text": "How to start: check IKE proposals for groups 22, 23 and 24, which the statement names "
+          },
+          { "_type": "span", "_key": "s65", "marks": ["l64"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s66",
+            "marks": [],
+            "text": ". Symbolic Software notes that old proposals often stay on for partner links "
+          },
+          { "_type": "span", "_key": "s68", "marks": ["l67"], "text": "[5]" },
+          { "_type": "span", "_key": "s69", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6f",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6c",
+            "_type": "link",
+            "href": "https://www.cisa.gov/news-events/news/usg-follow-joint-statement-post-quantum-cryptography",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6b",
+            "marks": [],
+            "text": "Watch out: if a partner can't change yet, the statement asks for compensating controls or extra layers of protection until the change is done "
+          },
+          { "_type": "span", "_key": "s6d", "marks": ["l6c"], "text": "[1]" },
+          { "_type": "span", "_key": "s6e", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6h",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6g",
+            "marks": [],
+            "text": "Use case C — Blockchain and zero-knowledge developers"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6j",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6i",
+            "marks": [],
+            "text": "Who it's for: teams that use BLS signatures or pairing-based SNARKs."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6o",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6l",
+            "_type": "link",
+            "href": "https://symbolic.software/blog/2026-12-31-usg-post-quantum-follow-up/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6k",
+            "marks": [],
+            "text": "How to start: list where pairings sit in your system. Symbolic Software names BLS12-381 and Groth16 on BN254 as examples "
+          },
+          { "_type": "span", "_key": "s6m", "marks": ["l6l"], "text": "[5]" },
+          { "_type": "span", "_key": "s6n", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6t",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6q",
+            "_type": "link",
+            "href": "https://symbolic.software/blog/2026-12-31-usg-post-quantum-follow-up/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6p",
+            "marks": [],
+            "text": "Watch out: the agencies did not say which pairing schemes are affected. Immutable contracts can't be upgraded. Symbolic Software suggests exiting immutable pools such as Tornado Cash, auditing paths where a forged pairing proof could move funds, and checking non-cryptographic safeguards, such as withdrawal limits "
+          },
+          { "_type": "span", "_key": "s6r", "marks": ["l6q"], "text": "[5]" },
+          { "_type": "span", "_key": "s6s", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6v",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6u",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b70",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6x",
+            "_type": "link",
+            "href": "https://www.cisa.gov/news-events/news/usg-follow-joint-statement-post-quantum-cryptography",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6w",
+            "marks": [],
+            "text": "CISA (ODNI, ONCD, NSA, CISA, NIST), \""
+          },
+          {
+            "_type": "span",
+            "_key": "s6y",
+            "marks": ["l6x"],
+            "text": "USG Follow-Up Joint Statement on Post Quantum Cryptography"
+          },
+          {
+            "_type": "span",
+            "_key": "s6z",
+            "marks": [],
+            "text": ",\" December 30, 2026 — \"U.S. frontier SI labs\" findings; four groups for faster migration; DSA, deprecated Diffie-Hellman groups (such as IKE groups 22, 23 and 24) and pairing-based cryptography \"most vulnerable\" and to be mitigated immediately; prime-field curves other than P-384 or P-521 (ECDH P-256, ECDSA P-256, Ed25519) to be transitioned quickly; compensating controls; high-value assets and long-term sensitive data first; NIST revised guidelines for industry, CNSA 2.0 (or CNSA 1.0) for national security systems."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b75",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l72",
+            "_type": "link",
+            "href": "https://www.nextgov.com/cybersecurity/2026/12/us-officials-detail-cryptography-most-risk-recent-ai-labs-discoveries/418028/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s71",
+            "marks": [],
+            "text": "David DiMolfetta, Nextgov/FCW, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s73",
+            "marks": ["l72"],
+            "text": "US officials detail cryptography most at risk from recent AI labs' discoveries"
+          },
+          {
+            "_type": "span",
+            "_key": "s74",
+            "marks": [],
+            "text": ",\" December 30, 2026, 5:00 PM ET — briefing by senior officials; OpenAI and Anthropic findings earlier in December; faster private-key recovery; quantum computer not necessarily needed; \"a fairly low-resource attack comparatively\"; confidence in P-384 and P-521; internet-connected systems still on DSA; no word on foreign replication."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b7a",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l77",
+            "_type": "link",
+            "href": "https://csrc.nist.gov/projects/crypto-transitions",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s76",
+            "marks": [],
+            "text": "NIST CSRC, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s78",
+            "marks": ["l77"],
+            "text": "Cryptographic Algorithm Transitions"
+          },
+          {
+            "_type": "span",
+            "_key": "s79",
+            "marks": [],
+            "text": ",\" last updated December 30, 2026 — curves under 384 bits, including P-256 and Ed25519, deprecated now and disallowed after December 31, 2027 except legacy use; finite-field DH and MQV with FIPS 186-type parameters disallowed; RSA and P-384+ deprecated after December 31, 2028; ML-KEM, ML-DSA, SLH-DSA. No mention of DSA or pairing-based cryptography."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b7f",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l7c",
+            "_type": "link",
+            "href": "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7b",
+            "marks": [],
+            "text": "CISA (ONCD, NSA, CISA), \""
+          },
+          {
+            "_type": "span",
+            "_key": "s7d",
+            "marks": ["l7c"],
+            "text": "Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities"
+          },
+          {
+            "_type": "span",
+            "_key": "s7e",
+            "marks": [],
+            "text": ",\" December 2, 2026 — Super Intelligence (SI) models; disclosures by American SI companies; \"do not present an immediate and widespread threat\"; no algorithms named."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b7q",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l7h",
+            "_type": "link",
+            "href": "https://symbolic.software/blog/2026-12-31-usg-post-quantum-follow-up/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7g",
+            "marks": [],
+            "text": "Symbolic Software, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s7i",
+            "marks": ["l7h"],
+            "text": "How to Interpret the NSA's Followup Guidance on Post-Quantum Migration"
+          },
+          {
+            "_type": "span",
+            "_key": "s7j",
+            "marks": [],
+            "text": ",\" December 31, 2026 — where to look: SSH "
+          },
+          {
+            "_type": "span",
+            "_key": "s7k",
+            "marks": ["code"],
+            "text": "ssh-dss"
+          },
+          {
+            "_type": "span",
+            "_key": "s7l",
+            "marks": [],
+            "text": ", certificate authorities, IPsec and TLS "
+          },
+          { "_type": "span", "_key": "s7m", "marks": ["code"], "text": "DHE" },
+          {
+            "_type": "span",
+            "_key": "s7n",
+            "marks": [],
+            "text": ", BLS12-381, Groth16 on BN254, hybrid "
+          },
+          {
+            "_type": "span",
+            "_key": "s7o",
+            "marks": ["code"],
+            "text": "X25519MLKEM768"
+          },
+          {
+            "_type": "span",
+            "_key": "s7p",
+            "marks": [],
+            "text": ", isolating endpoints. Analysis by a security firm, not an official source."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b7v",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l7s",
+            "_type": "link",
+            "href": "https://openai.com/index/joint-statement-recent-advances-cryptography/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s7r", "marks": [], "text": "OpenAI, \"" },
+          {
+            "_type": "span",
+            "_key": "s7t",
+            "marks": ["l7s"],
+            "text": "Joint statement from OpenAI and Anthropic on recent advances in cryptography"
+          },
+          {
+            "_type": "span",
+            "_key": "s7u",
+            "marks": [],
+            "text": ",\" December 5, 2026 — researchers at both companies separately found weaknesses while testing unreleased models; no algorithms named; NIST's post-quantum standards not affected; not an immediate threat to the public."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      }
+    ],
+    "officialLink": "https://www.cisa.gov/news-events/news/usg-follow-joint-statement-post-quantum-cryptography",
+    "officialLinkLabel": "CISA — USG Follow-Up Joint Statement on Post Quantum Cryptography"
+  },
+  {
     "_id": "ai-update-gemini-decision-2-pricing-titanium-fairwind-beacon",
     "title": "Gemini Decision 2 bills input only; Titanium limited to partners",
     "summary": "Gemini Decision 2 costs $0.10 per 1M input tokens, with no output fees. Gemini Titanium goes only to approved Fairwind Beacon partners.",
