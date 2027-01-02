@@ -1,5 +1,694 @@
 [
   {
+    "_id": "knowledge-what-is-a-base-model-vs-instruct-model",
+    "title": "What is a base model — and how is it different from a chat or instruct model?",
+    "summary": "A base model learns to continue text during pretraining. An instruct model gets extra training to follow requests, and a chat model learns to take turns.",
+    "slug": "what-is-a-base-model-vs-instruct-model",
+    "publishedAt": "2027-01-02T00:09:46+09:00",
+    "updatedAt": "2027-01-02T00:09:46+09:00",
+    "category": "How AI Works",
+    "categorySlug": "how-ai-works",
+    "layer": "topics",
+    "tags": ["model-types", "training"],
+    "keywords": [
+      "what is a base model",
+      "base vs instruct model",
+      "base model vs chat model",
+      "instruction tuning",
+      "chat template",
+      "pretraining vs fine-tuning"
+    ],
+    "thumbnail": {
+      "_type": "image",
+      "alt": "A roll of paper sits beside two interlocking wooden speech bubbles.",
+      "caption": "The paper suggests text that keeps going, and the speech bubbles suggest taking turns. · DECHIVE",
+      "asset": {
+        "_id": "60d82adb5d92cd496ad18b378e3997a6dce16791-1672x941",
+        "url": "/media/60d82adb5d92cd496ad18b378e3997a6dce16791-1672x941",
+        "metadata": {
+          "dimensions": {
+            "width": 1672,
+            "height": 941,
+            "aspectRatio": 1.7768331562167907
+          }
+        }
+      }
+    },
+    "bodyText": "A base model is a language model that has learned to continue text through pretraining and hasn’t yet been tuned to follow instructions or hold a conversation. [2] [1] Ask for the opposite of “hot” and there’s a catch. Writing another question could fit the page just as well as writing an answer.\n\nRiver AI gives a practical example in the instructions for River-1 Base. The model card tells readers to give the model part of a document or some code to complete. River AI explicitly rules out both instruction tuning and chat training for this version. [1]\n\nHow is a base model different from an instruct or chat model?\n\nImagine a vocabulary worksheet. The last line reads, “Write the opposite of ‘hot.’” If you’re writing the worksheet, you might add “Write the opposite of ‘fast.’” If you’re filling it in, you’d write “Cold.” We invented both continuations to illustrate the choice. Neither came from a model test.\n\nDuring pretraining, a language model like GPT‑3 practices predicting what comes next in text. The training goal leaves room for both readings of the worksheet. A person typing into a chat box usually has a particular reading in mind. OpenAI describes that gap as a reason to train models further. [3]\n\nThe last two labels can overlap. “Instruct” tells you about the task of following a request. “Chat” tells you how the model learned to handle a conversation. An assistant can follow a request within a conversation. To find out how to send that request, look at the model’s input example. [2] [3]\n\nWhat changes during instruction tuning?\n\nConsider what a trainer could add to our worksheet. A worked example could pair the question with “Cold.” A reviewer could also read both continuations and pick the one that answers the question. The example shows what to write. The comparison tells the trainer which of two plausible responses a reader prefers.\n\nOpenAI used both kinds of feedback to train InstructGPT. First, people wrote responses to prompts that customers had sent through OpenAI’s API. OpenAI used those examples for supervised fine-tuning, a stage where the model learns from supplied answers. [3]\n\nNext, reviewers ranked several model responses. OpenAI trained a separate model to predict which response reviewers would prefer. That predictor, called a reward model, supplied a score. OpenAI then trained GPT‑3 further to earn higher scores. This is one way to use reinforcement learning from human feedback (RLHF). [3]\n\nWhat did that buy users? In OpenAI’s evaluations, reviewers preferred InstructGPT’s responses to GPT‑3’s. OpenAI also reported that InstructGPT made up facts less often. A preference for an answer still doesn’t establish that the answer is true. [3]\n\nCan a chat template turn a base model into an assistant?\n\nA chat template formats the input. Chat tuning trains the model on conversations. The distinction matters because even a chat model still generates a continuation, one token at a time. Tokens are the units the model reads and writes. [2]\n\nSuppose you follow up with “Now do ‘fast.’” In our example, the earlier exchange tells the assistant what “do” means. A chat application can send the original question, the assistant’s answer and the follow-up as separate messages. A template turns those messages into a single sequence, marking who said what. [2]\n\nAdding speaker labels to a worksheet changes what the model sees. It doesn’t give the model practice responding as the assistant. Even chat models built from the same base can expect different markers. Using the wrong ones can hurt performance. [2]\n\nHow to check which model you need\n\nFor conversation, check the intended use. Qwen specifically advises against using its Qwen2.5-7B base model for conversation. Look for a version documented for dialogue and check its message format. [4] [2]\n\nFor text completion, check where the example stops. A developer testing River-1 Base on code can leave the code unfinished and let the model continue from that point. [1]\n\nFor your own training project, check the starting point. A team with its own examples of good answers can start with a base model and fine-tune it. Qwen lists post-training options for its base model, such as SFT, RLHF and continued pretraining. [4] [3]\n\nChoose a base model to continue text or train further, and look for an instruct or chat model when you want an assistant to answer you.\n\nSources checked\n\nRiver AI, \"River-1 Base\" — Training stage and document or code completion prompts.\n\nHugging Face, \"Chat templates\" — Chat training, message roles and model-specific templates.\n\nOpenAI, \"Aligning language models to follow instructions\" — GPT‑3 pretraining, human feedback and InstructGPT evaluations.\n\nQwen, \"Qwen2.5-7B\" — Conversation guidance and options for further training. Model label What the training emphasizes What to try Base Continuing a sequence of text [[2]](https://huggingface.co/docs/transformers/chat_templating) Give it an unfinished document. [[1]](https://huggingface.co/riverai-org/River-1-Base) Instruct Following the intent of a request [[3]](https://openai.com/index/instruction-following/) Ask it to complete a task. Chat Responding in a conversation formatted as messages [[2]](https://huggingface.co/docs/transformers/chat_templating) Send the conversation with each speaker’s role.",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "b8",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2",
+            "_type": "link",
+            "href": "https://huggingface.co/docs/transformers/chat_templating",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l5",
+            "_type": "link",
+            "href": "https://huggingface.co/riverai-org/River-1-Base",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s0",
+            "marks": ["strong"],
+            "text": "A base model is a language model that has learned to continue text through pretraining and hasn’t yet been tuned to follow instructions or hold a conversation."
+          },
+          { "_type": "span", "_key": "s1", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s3", "marks": ["l2"], "text": "[2]" },
+          { "_type": "span", "_key": "s4", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s6", "marks": ["l5"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s7",
+            "marks": [],
+            "text": " Ask for the opposite of “hot” and there’s a catch. Writing another question could fit the page just as well as writing an answer."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bc",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "la",
+            "_type": "link",
+            "href": "https://huggingface.co/riverai-org/River-1-Base",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s9",
+            "marks": [],
+            "text": "River AI gives a practical example in the instructions for River-1 Base. The model card tells readers to give the model part of a document or some code to complete. River AI explicitly rules out both instruction tuning and chat training for this version. "
+          },
+          { "_type": "span", "_key": "sb", "marks": ["la"], "text": "[1]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "be",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sd",
+            "marks": [],
+            "text": "How is a base model different from an instruct or chat model?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bg",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sf",
+            "marks": [],
+            "text": "Imagine a vocabulary worksheet. The last line reads, “Write the opposite of ‘hot.’” If you’re writing the worksheet, you might add “Write the opposite of ‘fast.’” If you’re filling it in, you’d write “Cold.” We invented both continuations to illustrate the choice. Neither came from a model test."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bk",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "li",
+            "_type": "link",
+            "href": "https://openai.com/index/instruction-following/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sh",
+            "marks": [],
+            "text": "During pretraining, a language model like GPT‑3 practices predicting what comes next in text. The training goal leaves room for both readings of the worksheet. A person typing into a chat box usually has a particular reading in mind. OpenAI describes that gap as a reason to train models further. "
+          },
+          { "_type": "span", "_key": "sj", "marks": ["li"], "text": "[3]" }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "tp",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "rl",
+            "cells": [
+              "Model label",
+              "What the training emphasizes",
+              "What to try"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rm",
+            "cells": [
+              "Base",
+              "Continuing a sequence of text [[2]](https://huggingface.co/docs/transformers/chat_templating)",
+              "Give it an unfinished document. [[1]](https://huggingface.co/riverai-org/River-1-Base)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rn",
+            "cells": [
+              "Instruct",
+              "Following the intent of a request [[3]](https://openai.com/index/instruction-following/)",
+              "Ask it to complete a task."
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "ro",
+            "cells": [
+              "Chat",
+              "Responding in a conversation formatted as messages [[2]](https://huggingface.co/docs/transformers/chat_templating)",
+              "Send the conversation with each speaker’s role."
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "bodyImage",
+        "_key": "iq",
+        "alt": "An invented worksheet asks for the opposite of hot. One continuation asks for the opposite of fast. The other gives the answer, cold.",
+        "caption": "Adding another question fits the worksheet, but only “Cold” answers the request. · DECHIVE",
+        "asset": {
+          "_id": "ca19e6196a5706fe64b82eb066761dec69fb95f5-1672x941",
+          "url": "/media/ca19e6196a5706fe64b82eb066761dec69fb95f5-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
+        "_type": "block",
+        "_key": "bx",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "ls",
+            "_type": "link",
+            "href": "https://huggingface.co/docs/transformers/chat_templating",
+            "openInNewTab": true
+          },
+          {
+            "_key": "lv",
+            "_type": "link",
+            "href": "https://openai.com/index/instruction-following/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sr",
+            "marks": [],
+            "text": "The last two labels can overlap. “Instruct” tells you about the task of following a request. “Chat” tells you how the model learned to handle a conversation. An assistant can follow a request within a conversation. To find out how to send that request, look at the model’s input example. "
+          },
+          { "_type": "span", "_key": "st", "marks": ["ls"], "text": "[2]" },
+          { "_type": "span", "_key": "su", "marks": [], "text": " " },
+          { "_type": "span", "_key": "sw", "marks": ["lv"], "text": "[3]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bz",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sy",
+            "marks": [],
+            "text": "What changes during instruction tuning?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b11",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s10",
+            "marks": [],
+            "text": "Consider what a trainer could add to our worksheet. A worked example could pair the question with “Cold.” A reviewer could also read both continuations and pick the one that answers the question. The example shows what to write. The comparison tells the trainer which of two plausible responses a reader prefers."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b15",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l13",
+            "_type": "link",
+            "href": "https://openai.com/index/instruction-following/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s12",
+            "marks": [],
+            "text": "OpenAI used both kinds of feedback to train InstructGPT. First, people wrote responses to prompts that customers had sent through OpenAI’s API. OpenAI used those examples for supervised fine-tuning, a stage where the model learns from supplied answers. "
+          },
+          { "_type": "span", "_key": "s14", "marks": ["l13"], "text": "[3]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b19",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l17",
+            "_type": "link",
+            "href": "https://openai.com/index/instruction-following/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s16",
+            "marks": [],
+            "text": "Next, reviewers ranked several model responses. OpenAI trained a separate model to predict which response reviewers would prefer. That predictor, called a reward model, supplied a score. OpenAI then trained GPT‑3 further to earn higher scores. This is one way to use reinforcement learning from human feedback (RLHF). "
+          },
+          { "_type": "span", "_key": "s18", "marks": ["l17"], "text": "[3]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1d",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1b",
+            "_type": "link",
+            "href": "https://openai.com/index/instruction-following/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1a",
+            "marks": [],
+            "text": "What did that buy users? In OpenAI’s evaluations, reviewers preferred InstructGPT’s responses to GPT‑3’s. OpenAI also reported that InstructGPT made up facts less often. A preference for an answer still doesn’t establish that the answer is true. "
+          },
+          { "_type": "span", "_key": "s1c", "marks": ["l1b"], "text": "[3]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1f",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1e",
+            "marks": [],
+            "text": "Can a chat template turn a base model into an assistant?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1j",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1h",
+            "_type": "link",
+            "href": "https://huggingface.co/docs/transformers/chat_templating",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1g",
+            "marks": [],
+            "text": "A chat template formats the input. Chat tuning trains the model on conversations. The distinction matters because even a chat model still generates a continuation, one token at a time. Tokens are the units the model reads and writes. "
+          },
+          { "_type": "span", "_key": "s1i", "marks": ["l1h"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1n",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1l",
+            "_type": "link",
+            "href": "https://huggingface.co/docs/transformers/chat_templating",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1k",
+            "marks": [],
+            "text": "Suppose you follow up with “Now do ‘fast.’” In our example, the earlier exchange tells the assistant what “do” means. A chat application can send the original question, the assistant’s answer and the follow-up as separate messages. A template turns those messages into a single sequence, marking who said what. "
+          },
+          { "_type": "span", "_key": "s1m", "marks": ["l1l"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1r",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1p",
+            "_type": "link",
+            "href": "https://huggingface.co/docs/transformers/chat_templating",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1o",
+            "marks": [],
+            "text": "Adding speaker labels to a worksheet changes what the model sees. It doesn’t give the model practice responding as the assistant. Even chat models built from the same base can expect different markers. Using the wrong ones can hurt performance. "
+          },
+          { "_type": "span", "_key": "s1q", "marks": ["l1p"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1t",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1s",
+            "marks": [],
+            "text": "How to check which model you need"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b21",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1w",
+            "_type": "link",
+            "href": "https://huggingface.co/Qwen/Qwen2.5-7B",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l1z",
+            "_type": "link",
+            "href": "https://huggingface.co/docs/transformers/chat_templating",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1u",
+            "marks": ["strong"],
+            "text": "For conversation, check the intended use."
+          },
+          {
+            "_type": "span",
+            "_key": "s1v",
+            "marks": [],
+            "text": " Qwen specifically advises against using its Qwen2.5-7B base model for conversation. Look for a version documented for dialogue and check its message format. "
+          },
+          { "_type": "span", "_key": "s1x", "marks": ["l1w"], "text": "[4]" },
+          { "_type": "span", "_key": "s1y", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s20", "marks": ["l1z"], "text": "[2]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b26",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l24",
+            "_type": "link",
+            "href": "https://huggingface.co/riverai-org/River-1-Base",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s22",
+            "marks": ["strong"],
+            "text": "For text completion, check where the example stops."
+          },
+          {
+            "_type": "span",
+            "_key": "s23",
+            "marks": [],
+            "text": " A developer testing River-1 Base on code can leave the code unfinished and let the model continue from that point. "
+          },
+          { "_type": "span", "_key": "s25", "marks": ["l24"], "text": "[1]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2e",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l29",
+            "_type": "link",
+            "href": "https://huggingface.co/Qwen/Qwen2.5-7B",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l2c",
+            "_type": "link",
+            "href": "https://openai.com/index/instruction-following/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s27",
+            "marks": ["strong"],
+            "text": "For your own training project, check the starting point."
+          },
+          {
+            "_type": "span",
+            "_key": "s28",
+            "marks": [],
+            "text": " A team with its own examples of good answers can start with a base model and fine-tune it. Qwen lists post-training options for its base model, such as SFT, RLHF and continued pretraining. "
+          },
+          { "_type": "span", "_key": "s2a", "marks": ["l29"], "text": "[4]" },
+          { "_type": "span", "_key": "s2b", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s2d", "marks": ["l2c"], "text": "[3]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2g",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2f",
+            "marks": ["strong"],
+            "text": "Choose a base model to continue text or train further, and look for an instruct or chat model when you want an assistant to answer you."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2i",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2h",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2n",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2k",
+            "_type": "link",
+            "href": "https://huggingface.co/riverai-org/River-1-Base",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2j",
+            "marks": [],
+            "text": "River AI, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s2l",
+            "marks": ["l2k"],
+            "text": "River-1 Base"
+          },
+          {
+            "_type": "span",
+            "_key": "s2m",
+            "marks": [],
+            "text": "\" — Training stage and document or code completion prompts."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2s",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2p",
+            "_type": "link",
+            "href": "https://huggingface.co/docs/transformers/chat_templating",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2o",
+            "marks": [],
+            "text": "Hugging Face, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s2q",
+            "marks": ["l2p"],
+            "text": "Chat templates"
+          },
+          {
+            "_type": "span",
+            "_key": "s2r",
+            "marks": [],
+            "text": "\" — Chat training, message roles and model-specific templates."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2x",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2u",
+            "_type": "link",
+            "href": "https://openai.com/index/instruction-following/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s2t", "marks": [], "text": "OpenAI, \"" },
+          {
+            "_type": "span",
+            "_key": "s2v",
+            "marks": ["l2u"],
+            "text": "Aligning language models to follow instructions"
+          },
+          {
+            "_type": "span",
+            "_key": "s2w",
+            "marks": [],
+            "text": "\" — GPT‑3 pretraining, human feedback and InstructGPT evaluations."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b32",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2z",
+            "_type": "link",
+            "href": "https://huggingface.co/Qwen/Qwen2.5-7B",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s2y", "marks": [], "text": "Qwen, \"" },
+          {
+            "_type": "span",
+            "_key": "s30",
+            "marks": ["l2z"],
+            "text": "Qwen2.5-7B"
+          },
+          {
+            "_type": "span",
+            "_key": "s31",
+            "marks": [],
+            "text": "\" — Conversation guidance and options for further training."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      }
+    ]
+  },
+  {
     "_id": "knowledge-what-is-mcp",
     "title": "What is MCP (Model Context Protocol) — and how does it connect AI agents to tools and data?",
     "summary": "MCP gives AI apps a standard way to find tools and request data. See what a server URL unlocks and what to check before sharing a query.",
