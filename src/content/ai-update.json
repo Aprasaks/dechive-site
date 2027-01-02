@@ -1,5 +1,1730 @@
 [
   {
+    "_id": "ai-update-agentic-resource-discovery-1-0-banyan-mcp",
+    "title": "ARD reaches 1.0 with Banyan, a no-key MCP search for open data",
+    "summary": "A Hugging Face blog post announced Agentic Resource Discovery 1.0 on December 30, 2026. Banyan, built on it, indexes 125,000+ public variables via one no-key MCP URL.",
+    "slug": "agentic-resource-discovery-1-0-banyan-mcp",
+    "publishedAt": "2027-01-02T03:00:00.000Z",
+    "updatedAt": "2027-01-02T00:14:17+09:00",
+    "thumbnail": {
+      "_type": "image",
+      "alt": "The Hugging Face blog page for the post \"Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data,\" published December 30, 2026.",
+      "caption": "Source: Hugging Face official blog post on Agentic Resource Discovery 1.0 and Banyan (screenshot)",
+      "asset": {
+        "_id": "24761fdfd03fdc2adf8a4f981dee0e1a407100d8-1672x941",
+        "url": "/media/24761fdfd03fdc2adf8a4f981dee0e1a407100d8-1672x941",
+        "metadata": {
+          "dimensions": {
+            "width": 1672,
+            "height": 941,
+            "aspectRatio": 1.7768331562167907
+          }
+        }
+      }
+    },
+    "bodyText": "Agentic Resource Discovery (ARD) 1.0 is out, and a Hugging Face blog post published on December 30, 2026 says ARD 1.0 stabilizes the protocol [1]. ARD is a specification that helps AI agents find tools, skills and data. In ARD 1.0, every entry and every search result is an AI Catalog entry, and entries can carry trust manifests [1].\n\nThe same post introduces Banyan, a discovery service built on ARD 1.0. Banyan indexes over 125,000 public variables from sources such as the SEC, the World Bank, Eurostat and the US Census [1]. You connect Banyan to an agent by adding one MCP server URL. The post says no API key is required [1].\n\nDates and scope\n\nAnnounced: December 30, 2026, in the Hugging Face blog post \"Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data\" [1]. The page lists two authors: Shaun Smith (evalstate) and Ramanathan V Guha (rvguha, listed as a guest). The post gives no release time.\n\nRecorded by DECHIVE: January 2, 2027, 12:00 KST\n\nAvailability: Banyan runs as a Hugging Face Space. On January 2, 2027, the Space page showed \"Running\" [4]. Price: the post says no API key is needed, but it does not say whether Banyan is free or has usage limits.\n\nWhat was announced?\n\nThe post announces two things: a new version of the ARD protocol, and a search service that uses it [1].\n\nWhat changed in ARD 1.0?\n\nThe post says ARD 1.0 stabilizes the protocol around three core pieces [1]:\n\nAI Catalog is a separate open specification. Its GitHub repository describes it as \"a typed, nestable JSON container for discovering heterogeneous AI artifacts,\" and describes Trust Manifests as optional and independently signed [3].\n\nARD itself is not new. Hugging Face first wrote about ARD on June 17, 2026, and called it a \"draft, open specification\" at the time [2]. The December post links to that June post as the ARD 0.5 launch [1].\n\nWhat is Banyan?\n\nBanyan is a discovery service built on ARD 1.0 and the Open Knowledge Format (OKF) [1]. Banyan describes data sources in OKF instead of copying their tables. An agent uses Banyan to find the right variable, then gets live numbers from the publisher [1].\n\nThe post lists these sources and variable counts [1]:\n\nThe post calls 125,000 variables a start. It says the variables cover companies, countries, states, counties, industries and ocean regions [1].\n\nHow do you connect Banyan to your agent?\n\nThe post gives one step: add https://huggingface-banyan-search.hf.space/mcp as a remote Streamable HTTP server in your MCP client [1]. No API key is required. The agent then searches with Banyan's search_datasets tool, which is backed by ARD 1.0 search [1].\n\nThe post does not give setup steps for any specific app, such as Claude, ChatGPT or an IDE. The Banyan Space page itself did not show the MCP URL or setup instructions when DECHIVE checked it on January 2, 2027 [4].\n\nThe post names two other ways to run Banyan [1]:\n\nRun your own copy. The full index runs on a standard Hugging Face CPU Space with the BAAI/bge-small-en-v1.5 model and precomputed vectors. It needs no external API keys, and the post says queries never leave the Space.\n\nCopy the OKF files to disk from the huggingface/banyan-okf bucket. The post says this works well for a local coding agent at the current scale.\n\nWhat does the post's example show?\n\nThe post asks whether Apple spent more on R&D in 2023 than all of Spain. Banyan returned OKF records for the matching SEC and World Bank variables, and the agent queried those publishers directly [1]. The post's answer: Apple's fiscal 2023 R&D expense was about $29.9B, and Spain's was about $24.2B (1.49% of a $1,619B GDP) [1]. DECHIVE did not check these figures against the SEC or World Bank.\n\nDoes Banyan make agents faster or cheaper?\n\nThe post reports that it does, in the authors' own test. The test used 18 multi-step public-data questions, with five runs per model and 720 attempts per setup [1]. The post reports these results with live discovery:\n\nThe post also reports 83% fewer cumulative input tokens across turns, and says accuracy matched or improved on every model tested [1]. The post does not name the models. It only refers to \"frontier\" and \"smaller open-weight\" models. In one web search on January 2, 2027, DECHIVE found no outside check of these results.\n\nWhat the official sources don't say\n\nWhich models were in the efficiency test, or which agent setup was used for the \"without\" case.\n\nWhether Banyan is free for all use, and whether it has rate limits.\n\nHow often Banyan's index is updated.\n\nSetup steps for specific MCP clients (Claude, ChatGPT, IDEs and others).\n\nWho runs and governs the ARD 1.0 specification after release. DECHIVE tried to open the specification site (agenticresourcediscovery.org) on January 2, 2027, but the page did not load, so this article does not cite it.\n\nWhether the ARD 0.5 to 1.0 change breaks older ARD entries, and how to migrate.\n\nA full list of companies behind ARD 1.0. The December post does not list them. Before\n\nIn June 2026, Hugging Face described ARD as a \"draft, open specification\" for letting agents search for tools, skills and other agents [2]. The December post calls that version ARD 0.5 [1].\n\nNow\n\nARD is at 1.0. Every entry and search result is an AI Catalog entry, entries can carry trust manifests, and registries can pass searches to each other while keeping the source of each result [1]. Banyan applies ARD 1.0 to open data: over 125,000 public variables, reachable by one MCP URL with no API key [1]. The post says Hugging Face's existing Discover endpoint is federated with Banyan, so agents can search tools, skills and open data together [1].\n\nWhat it means — DECHIVE's read\n\nA \"1.0\" label usually tells builders the format should stay put for a while. If that holds, it may be a safer time to publish an ai-catalog.json file. The post itself does not promise any stability period.\n\nBanyan's design may matter as much as its size. Banyan stores descriptions, not the data, so the numbers come from the publisher. That could help with stale numbers. It does not check whether the agent read the right column or did the math right.\n\nThe efficiency numbers come from the authors' own test with unnamed models. Treat them as a claim to try on your own questions. Use case A — Analysts who ask agents about public data\n\nWho it's for: people who ask an AI agent questions like \"How did this county's population change?\" or \"What did this company spend on R&D?\" (DECHIVE's examples, not from the post).\n\nHow to start: add https://huggingface-banyan-search.hf.space/mcp as a remote Streamable HTTP server in your MCP client [1]. Ask a question and see which variable and publisher the agent picks.\n\nWatch out: check the final number on the publisher's own page before you use it. The post does not say how often the index is updated.\n\nUse case B — Companies with internal data catalogs\n\nWho it's for: data teams that want agents to find internal tables without showing every table to every user.\n\nHow to start: the post suggests hosting an internal ARD 1.0 endpoint behind your firewall that enforces per-caller permissions, generating OKF from your own warehouse metadata, and federating with public registries [1].\n\nWatch out: the post notes that inside an organization, even knowing a table exists can be access-controlled [1]. Plan who can search what before you connect anything.\n\nUse case C — Builders who publish tools or datasets\n\nWho it's for: teams that want agents to find their MCP server, skill or dataset.\n\nHow to start: read the AI Catalog specification [3] and publish an entry at /.well-known/ai-catalog.json on your domain [1].\n\nWatch out: trust manifests are optional in the AI Catalog repository [3]. An entry without one gives agents less to check.\n\nSources checked\n\nHugging Face, \"Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data,\" December 30, 2026 — authors; ARD 1.0 stabilizes the protocol around three core pieces; AI Catalog entries at /.well-known/ai-catalog.json; urn:air identifiers; trustManifests; JSON-LD vocabularies; POST /search federation; Banyan built on ARD 1.0 and OKF; over 125,000 public variables and the source table; MCP URL, Streamable HTTP, no API key, search_datasets; CPU Space, BAAI/bge-small-en-v1.5, queries never leave the Space; huggingface/banyan-okf bucket; Apple and Spain example; 18 questions, five runs per model, 720 attempts per setup, 65%, 56%, 83%, 50% results; unnamed models; internal endpoints with per-caller permissions; Discover endpoint federated with Banyan; link to the ARD 0.5 launch post.\n\nHugging Face, \"Agentic Resource Discovery: Let agents search for tools, skills, and other agents,\" June 17, 2026 — first ARD post; ARD described as a \"draft, open specification.\"\n\nAgent-Card, \"Common AI Catalog and Registry Standard (ai-catalog),\" GitHub repository, checked January 2, 2027 — \"a typed, nestable JSON container for discovering heterogeneous AI artifacts\"; /.well-known/ai-catalog.json; optional, independently signed Trust Manifests.\n\nHugging Face, \"Banyan Search,\" Space page, checked January 2, 2027 — status \"Running\"; no MCP URL or setup steps shown on the page.",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "b7",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1",
+            "_type": "link",
+            "href": "https://huggingface.co/blog/agentic-resource-discovery",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l4",
+            "_type": "link",
+            "href": "https://huggingface.co/blog/agentic-resource-discovery",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s0",
+            "marks": [],
+            "text": "Agentic Resource Discovery (ARD) 1.0 is out, and a Hugging Face blog post published on December 30, 2026 says ARD 1.0 stabilizes the protocol "
+          },
+          { "_type": "span", "_key": "s2", "marks": ["l1"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s3",
+            "marks": [],
+            "text": ". ARD is a specification that helps AI agents find tools, skills and data. In ARD 1.0, every entry and every search result is an AI Catalog entry, and entries can carry trust manifests "
+          },
+          { "_type": "span", "_key": "s5", "marks": ["l4"], "text": "[1]" },
+          { "_type": "span", "_key": "s6", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bf",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l9",
+            "_type": "link",
+            "href": "https://huggingface.co/blog/agentic-resource-discovery",
+            "openInNewTab": true
+          },
+          {
+            "_key": "lc",
+            "_type": "link",
+            "href": "https://huggingface.co/blog/agentic-resource-discovery",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8",
+            "marks": [],
+            "text": "The same post introduces Banyan, a discovery service built on ARD 1.0. Banyan indexes over 125,000 public variables from sources such as the SEC, the World Bank, Eurostat and the US Census "
+          },
+          { "_type": "span", "_key": "sa", "marks": ["l9"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "sb",
+            "marks": [],
+            "text": ". You connect Banyan to an agent by adding one MCP server URL. The post says no API key is required "
+          },
+          { "_type": "span", "_key": "sd", "marks": ["lc"], "text": "[1]" },
+          { "_type": "span", "_key": "se", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bh",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sg",
+            "marks": [],
+            "text": "Dates and scope"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bm",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lj",
+            "_type": "link",
+            "href": "https://huggingface.co/blog/agentic-resource-discovery",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "si",
+            "marks": [],
+            "text": "Announced: December 30, 2026, in the Hugging Face blog post \"Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data\" "
+          },
+          { "_type": "span", "_key": "sk", "marks": ["lj"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "sl",
+            "marks": [],
+            "text": ". The page lists two authors: Shaun Smith (evalstate) and Ramanathan V Guha (rvguha, listed as a guest). The post gives no release time."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bo",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sn",
+            "marks": [],
+            "text": "Recorded by DECHIVE: January 2, 2027, 12:00 KST"
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bt",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lq",
+            "_type": "link",
+            "href": "https://huggingface.co/spaces/huggingface/banyan-search",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sp",
+            "marks": [],
+            "text": "Availability: Banyan runs as a Hugging Face Space. On January 2, 2027, the Space page showed \"Running\" "
+          },
+          { "_type": "span", "_key": "sr", "marks": ["lq"], "text": "[4]" },
+          {
+            "_type": "span",
+            "_key": "ss",
+            "marks": [],
+            "text": ". Price: the post says no API key is needed, but it does not say whether Banyan is free or has usage limits."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bv",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "su",
+            "marks": [],
+            "text": "What was announced?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b10",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lx",
+            "_type": "link",
+            "href": "https://huggingface.co/blog/agentic-resource-discovery",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sw",
+            "marks": [],
+            "text": "The post announces two things: a new version of the ARD protocol, and a search service that uses it "
+          },
+          { "_type": "span", "_key": "sy", "marks": ["lx"], "text": "[1]" },
+          { "_type": "span", "_key": "sz", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b12",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s11",
+            "marks": [],
+            "text": "What changed in ARD 1.0?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b17",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l14",
+            "_type": "link",
+            "href": "https://huggingface.co/blog/agentic-resource-discovery",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s13",
+            "marks": [],
+            "text": "The post says ARD 1.0 stabilizes the protocol around three core pieces "
+          },
+          { "_type": "span", "_key": "s15", "marks": ["l14"], "text": "[1]" },
+          { "_type": "span", "_key": "s16", "marks": [], "text": ":" }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t1c",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r18",
+            "cells": ["Piece", "What the post says"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r19",
+            "cells": [
+              "One entry format",
+              "Every ARD entry and every search result is a standard AI Catalog entry, served at `/.well-known/ai-catalog.json`. Entries share publisher-bound `urn:air` identifiers, semantic multi-version resolution, and `trustManifests` for contributor identity, provenance and compliance attestations."
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1a",
+            "cells": [
+              "Open vocabularies",
+              "Entries keep a small default format. Each domain can add its own typed metadata through JSON-LD (`@context`), such as `okf:*` fields for statistical tables and financial concepts, without changing the core spec."
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1b",
+            "cells": [
+              "Federation",
+              "Registries offer a simple HTTP `POST /search` endpoint. A registry can pass a query on to other registries, keep the `source` of each result, and keep credentials inside each boundary."
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1h",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1e",
+            "_type": "link",
+            "href": "https://github.com/Agent-Card/ai-catalog",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1d",
+            "marks": [],
+            "text": "AI Catalog is a separate open specification. Its GitHub repository describes it as \"a typed, nestable JSON container for discovering heterogeneous AI artifacts,\" and describes Trust Manifests as optional and independently signed "
+          },
+          { "_type": "span", "_key": "s1f", "marks": ["l1e"], "text": "[3]" },
+          { "_type": "span", "_key": "s1g", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1p",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1j",
+            "_type": "link",
+            "href": "https://huggingface.co/blog/agentic-resource-discovery-launch",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l1m",
+            "_type": "link",
+            "href": "https://huggingface.co/blog/agentic-resource-discovery",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1i",
+            "marks": [],
+            "text": "ARD itself is not new. Hugging Face first wrote about ARD on June 17, 2026, and called it a \"draft, open specification\" at the time "
+          },
+          { "_type": "span", "_key": "s1k", "marks": ["l1j"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "s1l",
+            "marks": [],
+            "text": ". The December post links to that June post as the ARD 0.5 launch "
+          },
+          { "_type": "span", "_key": "s1n", "marks": ["l1m"], "text": "[1]" },
+          { "_type": "span", "_key": "s1o", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1r",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1q",
+            "marks": [],
+            "text": "What is Banyan?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1z",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1t",
+            "_type": "link",
+            "href": "https://huggingface.co/blog/agentic-resource-discovery",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l1w",
+            "_type": "link",
+            "href": "https://huggingface.co/blog/agentic-resource-discovery",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1s",
+            "marks": [],
+            "text": "Banyan is a discovery service built on ARD 1.0 and the Open Knowledge Format (OKF) "
+          },
+          { "_type": "span", "_key": "s1u", "marks": ["l1t"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s1v",
+            "marks": [],
+            "text": ". Banyan describes data sources in OKF instead of copying their tables. An agent uses Banyan to find the right variable, then gets live numbers from the publisher "
+          },
+          { "_type": "span", "_key": "s1x", "marks": ["l1w"], "text": "[1]" },
+          { "_type": "span", "_key": "s1y", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "relatedImage",
+        "_key": "i20",
+        "alt": "Diagram titled \"How an agent uses Banyan,\" subtitled \"Banyan finds the right variable. The publisher gives the numbers.\" Three boxes joined by arrows. Step 1, Your agent: connects to Banyan's MCP server URL with no API key and searches with the search_datasets tool. Step 2, Banyan: searches over 125,000 public variables with ARD 1.0 and returns OKF records that point to the source. Step 3, The publisher, for example the SEC or the World Bank: the agent gets live numbers from here. A note below says Banyan describes data sources in OKF and does not copy the data tables.",
+        "caption": "Banyan points an agent to the right public variable; the agent then gets live numbers from the publisher. Information: Hugging Face blog · DECHIVE",
+        "asset": {
+          "_id": "84d08df7c14319f08ec8af13d559f0c277003306-1672x941",
+          "url": "/media/84d08df7c14319f08ec8af13d559f0c277003306-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
+        "_type": "block",
+        "_key": "b25",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l22",
+            "_type": "link",
+            "href": "https://huggingface.co/blog/agentic-resource-discovery",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s21",
+            "marks": [],
+            "text": "The post lists these sources and variable counts "
+          },
+          { "_type": "span", "_key": "s23", "marks": ["l22"], "text": "[1]" },
+          { "_type": "span", "_key": "s24", "marks": [], "text": ":" }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t2k",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r26",
+            "cells": ["Source", "Variables"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r27",
+            "cells": ["US Census", "48,299"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r28",
+            "cells": [
+              "National statistics offices (Estonia, Slovenia, Philippines, Sweden, Singapore and others)",
+              "20,623"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r29",
+            "cells": ["Census business statistics", "15,668"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2a",
+            "cells": ["Data Commons", "15,097"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2b",
+            "cells": ["SEC EDGAR", "8,000+"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2c",
+            "cells": ["Eurostat", "7,559"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2d",
+            "cells": ["NOAA ERDDAP (ocean)", "3,438"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2e",
+            "cells": ["World Bank", "1,498"]
+          },
+          { "_type": "tableRow", "_key": "r2f", "cells": ["UN SDG", "713"] },
+          {
+            "_type": "tableRow",
+            "_key": "r2g",
+            "cells": ["Federal Reserve G.17", "400"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2h",
+            "cells": ["US Treasury", "186"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2i",
+            "cells": ["Other sources (including USGS and CDC PLACES)", "4,218"]
+          },
+          { "_type": "tableRow", "_key": "r2j", "cells": ["Total", "125,000+"] }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2p",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2m",
+            "_type": "link",
+            "href": "https://huggingface.co/blog/agentic-resource-discovery",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2l",
+            "marks": [],
+            "text": "The post calls 125,000 variables a start. It says the variables cover companies, countries, states, counties, industries and ocean regions "
+          },
+          { "_type": "span", "_key": "s2n", "marks": ["l2m"], "text": "[1]" },
+          { "_type": "span", "_key": "s2o", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2r",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2q",
+            "marks": [],
+            "text": "How do you connect Banyan to your agent?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b33",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2v",
+            "_type": "link",
+            "href": "https://huggingface.co/blog/agentic-resource-discovery",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l30",
+            "_type": "link",
+            "href": "https://huggingface.co/blog/agentic-resource-discovery",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2s",
+            "marks": [],
+            "text": "The post gives one step: add "
+          },
+          {
+            "_type": "span",
+            "_key": "s2t",
+            "marks": ["code"],
+            "text": "https://huggingface-banyan-search.hf.space/mcp"
+          },
+          {
+            "_type": "span",
+            "_key": "s2u",
+            "marks": [],
+            "text": " as a remote Streamable HTTP server in your MCP client "
+          },
+          { "_type": "span", "_key": "s2w", "marks": ["l2v"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s2x",
+            "marks": [],
+            "text": ". No API key is required. The agent then searches with Banyan's "
+          },
+          {
+            "_type": "span",
+            "_key": "s2y",
+            "marks": ["code"],
+            "text": "search_datasets"
+          },
+          {
+            "_type": "span",
+            "_key": "s2z",
+            "marks": [],
+            "text": " tool, which is backed by ARD 1.0 search "
+          },
+          { "_type": "span", "_key": "s31", "marks": ["l30"], "text": "[1]" },
+          { "_type": "span", "_key": "s32", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t39",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r34",
+            "cells": ["What you need", "Value from the post"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r35",
+            "cells": [
+              "Server URL",
+              "`https://huggingface-banyan-search.hf.space/mcp`"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r36",
+            "cells": ["Server type", "Remote Streamable HTTP MCP server"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r37",
+            "cells": ["API key", "Not required"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r38",
+            "cells": ["Search tool", "`search_datasets`"]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3e",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3b",
+            "_type": "link",
+            "href": "https://huggingface.co/spaces/huggingface/banyan-search",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3a",
+            "marks": [],
+            "text": "The post does not give setup steps for any specific app, such as Claude, ChatGPT or an IDE. The Banyan Space page itself did not show the MCP URL or setup instructions when DECHIVE checked it on January 2, 2027 "
+          },
+          { "_type": "span", "_key": "s3c", "marks": ["l3b"], "text": "[4]" },
+          { "_type": "span", "_key": "s3d", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3j",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3g",
+            "_type": "link",
+            "href": "https://huggingface.co/blog/agentic-resource-discovery",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3f",
+            "marks": [],
+            "text": "The post names two other ways to run Banyan "
+          },
+          { "_type": "span", "_key": "s3h", "marks": ["l3g"], "text": "[1]" },
+          { "_type": "span", "_key": "s3i", "marks": [], "text": ":" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3n",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3k",
+            "marks": [],
+            "text": "Run your own copy. The full index runs on a standard Hugging Face CPU Space with the "
+          },
+          {
+            "_type": "span",
+            "_key": "s3l",
+            "marks": ["code"],
+            "text": "BAAI/bge-small-en-v1.5"
+          },
+          {
+            "_type": "span",
+            "_key": "s3m",
+            "marks": [],
+            "text": " model and precomputed vectors. It needs no external API keys, and the post says queries never leave the Space."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3r",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3o",
+            "marks": [],
+            "text": "Copy the OKF files to disk from the "
+          },
+          {
+            "_type": "span",
+            "_key": "s3p",
+            "marks": ["code"],
+            "text": "huggingface/banyan-okf"
+          },
+          {
+            "_type": "span",
+            "_key": "s3q",
+            "marks": [],
+            "text": " bucket. The post says this works well for a local coding agent at the current scale."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3t",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3s",
+            "marks": [],
+            "text": "What does the post's example show?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b41",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3v",
+            "_type": "link",
+            "href": "https://huggingface.co/blog/agentic-resource-discovery",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l3y",
+            "_type": "link",
+            "href": "https://huggingface.co/blog/agentic-resource-discovery",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3u",
+            "marks": [],
+            "text": "The post asks whether Apple spent more on R&D in 2023 than all of Spain. Banyan returned OKF records for the matching SEC and World Bank variables, and the agent queried those publishers directly "
+          },
+          { "_type": "span", "_key": "s3w", "marks": ["l3v"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s3x",
+            "marks": [],
+            "text": ". The post's answer: Apple's fiscal 2023 R&D expense was about $29.9B, and Spain's was about $24.2B (1.49% of a $1,619B GDP) "
+          },
+          { "_type": "span", "_key": "s3z", "marks": ["l3y"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s40",
+            "marks": [],
+            "text": ". DECHIVE did not check these figures against the SEC or World Bank."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b43",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s42",
+            "marks": [],
+            "text": "Does Banyan make agents faster or cheaper?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b48",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l45",
+            "_type": "link",
+            "href": "https://huggingface.co/blog/agentic-resource-discovery",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s44",
+            "marks": [],
+            "text": "The post reports that it does, in the authors' own test. The test used 18 multi-step public-data questions, with five runs per model and 720 attempts per setup "
+          },
+          { "_type": "span", "_key": "s46", "marks": ["l45"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s47",
+            "marks": [],
+            "text": ". The post reports these results with live discovery:"
+          }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t4d",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r49",
+            "cells": ["Measure", "Without", "With live discovery", "Change"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r4a",
+            "cells": ["Average wall time", "130.8 s", "45.9 s", "65% less"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r4b",
+            "cells": [
+              "Agent context and output tokens",
+              "41.2k",
+              "18.3k",
+              "56% less"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r4c",
+            "cells": [
+              "Average inference cost (includes discovery)",
+              "4.30¢",
+              "2.15¢",
+              "50% less"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4i",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4f",
+            "_type": "link",
+            "href": "https://huggingface.co/blog/agentic-resource-discovery",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4e",
+            "marks": [],
+            "text": "The post also reports 83% fewer cumulative input tokens across turns, and says accuracy matched or improved on every model tested "
+          },
+          { "_type": "span", "_key": "s4g", "marks": ["l4f"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s4h",
+            "marks": [],
+            "text": ". The post does not name the models. It only refers to \"frontier\" and \"smaller open-weight\" models. In one web search on January 2, 2027, DECHIVE found no outside check of these results."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4k",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4j",
+            "marks": [],
+            "text": "What the official sources don't say"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4m",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4l",
+            "marks": [],
+            "text": "Which models were in the efficiency test, or which agent setup was used for the \"without\" case."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4o",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4n",
+            "marks": [],
+            "text": "Whether Banyan is free for all use, and whether it has rate limits."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4q",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4p",
+            "marks": [],
+            "text": "How often Banyan's index is updated."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4s",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4r",
+            "marks": [],
+            "text": "Setup steps for specific MCP clients (Claude, ChatGPT, IDEs and others)."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4u",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4t",
+            "marks": [],
+            "text": "Who runs and governs the ARD 1.0 specification after release. DECHIVE tried to open the specification site (agenticresourcediscovery.org) on January 2, 2027, but the page did not load, so this article does not cite it."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4w",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4v",
+            "marks": [],
+            "text": "Whether the ARD 0.5 to 1.0 change breaks older ARD entries, and how to migrate."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4y",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4x",
+            "marks": [],
+            "text": "A full list of companies behind ARD 1.0. The December post does not list them."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      }
+    ],
+    "changes": [
+      {
+        "_type": "block",
+        "_key": "b50",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s4z", "marks": [], "text": "Before" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b58",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l52",
+            "_type": "link",
+            "href": "https://huggingface.co/blog/agentic-resource-discovery-launch",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l55",
+            "_type": "link",
+            "href": "https://huggingface.co/blog/agentic-resource-discovery",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s51",
+            "marks": [],
+            "text": "In June 2026, Hugging Face described ARD as a \"draft, open specification\" for letting agents search for tools, skills and other agents "
+          },
+          { "_type": "span", "_key": "s53", "marks": ["l52"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "s54",
+            "marks": [],
+            "text": ". The December post calls that version ARD 0.5 "
+          },
+          { "_type": "span", "_key": "s56", "marks": ["l55"], "text": "[1]" },
+          { "_type": "span", "_key": "s57", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5a",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s59", "marks": [], "text": "Now" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5l",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5c",
+            "_type": "link",
+            "href": "https://huggingface.co/blog/agentic-resource-discovery",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l5f",
+            "_type": "link",
+            "href": "https://huggingface.co/blog/agentic-resource-discovery",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l5i",
+            "_type": "link",
+            "href": "https://huggingface.co/blog/agentic-resource-discovery",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5b",
+            "marks": [],
+            "text": "ARD is at 1.0. Every entry and search result is an AI Catalog entry, entries can carry trust manifests, and registries can pass searches to each other while keeping the source of each result "
+          },
+          { "_type": "span", "_key": "s5d", "marks": ["l5c"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s5e",
+            "marks": [],
+            "text": ". Banyan applies ARD 1.0 to open data: over 125,000 public variables, reachable by one MCP URL with no API key "
+          },
+          { "_type": "span", "_key": "s5g", "marks": ["l5f"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s5h",
+            "marks": [],
+            "text": ". The post says Hugging Face's existing Discover endpoint is federated with Banyan, so agents can search tools, skills and open data together "
+          },
+          { "_type": "span", "_key": "s5j", "marks": ["l5i"], "text": "[1]" },
+          { "_type": "span", "_key": "s5k", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5n",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5m",
+            "marks": [],
+            "text": "What it means — DECHIVE's read"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5r",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5o",
+            "marks": [],
+            "text": "A \"1.0\" label usually tells builders the format should stay put for a while. If that holds, it may be a safer time to publish an "
+          },
+          {
+            "_type": "span",
+            "_key": "s5p",
+            "marks": ["code"],
+            "text": "ai-catalog.json"
+          },
+          {
+            "_type": "span",
+            "_key": "s5q",
+            "marks": [],
+            "text": " file. The post itself does not promise any stability period."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5t",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5s",
+            "marks": [],
+            "text": "Banyan's design may matter as much as its size. Banyan stores descriptions, not the data, so the numbers come from the publisher. That could help with stale numbers. It does not check whether the agent read the right column or did the math right."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5v",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5u",
+            "marks": [],
+            "text": "The efficiency numbers come from the authors' own test with unnamed models. Treat them as a claim to try on your own questions."
+          }
+        ]
+      }
+    ],
+    "possibilities": [
+      {
+        "_type": "block",
+        "_key": "b5x",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5w",
+            "marks": [],
+            "text": "Use case A — Analysts who ask agents about public data"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5z",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5y",
+            "marks": [],
+            "text": "Who it's for: people who ask an AI agent questions like \"How did this county's population change?\" or \"What did this company spend on R&D?\" (DECHIVE's examples, not from the post)."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b66",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l63",
+            "_type": "link",
+            "href": "https://huggingface.co/blog/agentic-resource-discovery",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s60",
+            "marks": [],
+            "text": "How to start: add "
+          },
+          {
+            "_type": "span",
+            "_key": "s61",
+            "marks": ["code"],
+            "text": "https://huggingface-banyan-search.hf.space/mcp"
+          },
+          {
+            "_type": "span",
+            "_key": "s62",
+            "marks": [],
+            "text": " as a remote Streamable HTTP server in your MCP client "
+          },
+          { "_type": "span", "_key": "s64", "marks": ["l63"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s65",
+            "marks": [],
+            "text": ". Ask a question and see which variable and publisher the agent picks."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b68",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s67",
+            "marks": [],
+            "text": "Watch out: check the final number on the publisher's own page before you use it. The post does not say how often the index is updated."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6a",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s69",
+            "marks": [],
+            "text": "Use case B — Companies with internal data catalogs"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6c",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6b",
+            "marks": [],
+            "text": "Who it's for: data teams that want agents to find internal tables without showing every table to every user."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6h",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6e",
+            "_type": "link",
+            "href": "https://huggingface.co/blog/agentic-resource-discovery",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6d",
+            "marks": [],
+            "text": "How to start: the post suggests hosting an internal ARD 1.0 endpoint behind your firewall that enforces per-caller permissions, generating OKF from your own warehouse metadata, and federating with public registries "
+          },
+          { "_type": "span", "_key": "s6f", "marks": ["l6e"], "text": "[1]" },
+          { "_type": "span", "_key": "s6g", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6m",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6j",
+            "_type": "link",
+            "href": "https://huggingface.co/blog/agentic-resource-discovery",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6i",
+            "marks": [],
+            "text": "Watch out: the post notes that inside an organization, even knowing a table exists can be access-controlled "
+          },
+          { "_type": "span", "_key": "s6k", "marks": ["l6j"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s6l",
+            "marks": [],
+            "text": ". Plan who can search what before you connect anything."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6o",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6n",
+            "marks": [],
+            "text": "Use case C — Builders who publish tools or datasets"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6q",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6p",
+            "marks": [],
+            "text": "Who it's for: teams that want agents to find their MCP server, skill or dataset."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b70",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6s",
+            "_type": "link",
+            "href": "https://github.com/Agent-Card/ai-catalog",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l6x",
+            "_type": "link",
+            "href": "https://huggingface.co/blog/agentic-resource-discovery",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6r",
+            "marks": [],
+            "text": "How to start: read the AI Catalog specification "
+          },
+          { "_type": "span", "_key": "s6t", "marks": ["l6s"], "text": "[3]" },
+          {
+            "_type": "span",
+            "_key": "s6u",
+            "marks": [],
+            "text": " and publish an entry at "
+          },
+          {
+            "_type": "span",
+            "_key": "s6v",
+            "marks": ["code"],
+            "text": "/.well-known/ai-catalog.json"
+          },
+          {
+            "_type": "span",
+            "_key": "s6w",
+            "marks": [],
+            "text": " on your domain "
+          },
+          { "_type": "span", "_key": "s6y", "marks": ["l6x"], "text": "[1]" },
+          { "_type": "span", "_key": "s6z", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b75",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l72",
+            "_type": "link",
+            "href": "https://github.com/Agent-Card/ai-catalog",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s71",
+            "marks": [],
+            "text": "Watch out: trust manifests are optional in the AI Catalog repository "
+          },
+          { "_type": "span", "_key": "s73", "marks": ["l72"], "text": "[3]" },
+          {
+            "_type": "span",
+            "_key": "s74",
+            "marks": [],
+            "text": ". An entry without one gives agents less to check."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b77",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s76",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7q",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l79",
+            "_type": "link",
+            "href": "https://huggingface.co/blog/agentic-resource-discovery",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s78",
+            "marks": [],
+            "text": "Hugging Face, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s7a",
+            "marks": ["l79"],
+            "text": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data"
+          },
+          {
+            "_type": "span",
+            "_key": "s7b",
+            "marks": [],
+            "text": ",\" December 30, 2026 — authors; ARD 1.0 stabilizes the protocol around three core pieces; AI Catalog entries at "
+          },
+          {
+            "_type": "span",
+            "_key": "s7c",
+            "marks": ["code"],
+            "text": "/.well-known/ai-catalog.json"
+          },
+          { "_type": "span", "_key": "s7d", "marks": [], "text": "; " },
+          {
+            "_type": "span",
+            "_key": "s7e",
+            "marks": ["code"],
+            "text": "urn:air"
+          },
+          {
+            "_type": "span",
+            "_key": "s7f",
+            "marks": [],
+            "text": " identifiers; "
+          },
+          {
+            "_type": "span",
+            "_key": "s7g",
+            "marks": ["code"],
+            "text": "trustManifests"
+          },
+          {
+            "_type": "span",
+            "_key": "s7h",
+            "marks": [],
+            "text": "; JSON-LD vocabularies; "
+          },
+          {
+            "_type": "span",
+            "_key": "s7i",
+            "marks": ["code"],
+            "text": "POST /search"
+          },
+          {
+            "_type": "span",
+            "_key": "s7j",
+            "marks": [],
+            "text": " federation; Banyan built on ARD 1.0 and OKF; over 125,000 public variables and the source table; MCP URL, Streamable HTTP, no API key, "
+          },
+          {
+            "_type": "span",
+            "_key": "s7k",
+            "marks": ["code"],
+            "text": "search_datasets"
+          },
+          {
+            "_type": "span",
+            "_key": "s7l",
+            "marks": [],
+            "text": "; CPU Space, "
+          },
+          {
+            "_type": "span",
+            "_key": "s7m",
+            "marks": ["code"],
+            "text": "BAAI/bge-small-en-v1.5"
+          },
+          {
+            "_type": "span",
+            "_key": "s7n",
+            "marks": [],
+            "text": ", queries never leave the Space; "
+          },
+          {
+            "_type": "span",
+            "_key": "s7o",
+            "marks": ["code"],
+            "text": "huggingface/banyan-okf"
+          },
+          {
+            "_type": "span",
+            "_key": "s7p",
+            "marks": [],
+            "text": " bucket; Apple and Spain example; 18 questions, five runs per model, 720 attempts per setup, 65%, 56%, 83%, 50% results; unnamed models; internal endpoints with per-caller permissions; Discover endpoint federated with Banyan; link to the ARD 0.5 launch post."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b7v",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l7s",
+            "_type": "link",
+            "href": "https://huggingface.co/blog/agentic-resource-discovery-launch",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7r",
+            "marks": [],
+            "text": "Hugging Face, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s7t",
+            "marks": ["l7s"],
+            "text": "Agentic Resource Discovery: Let agents search for tools, skills, and other agents"
+          },
+          {
+            "_type": "span",
+            "_key": "s7u",
+            "marks": [],
+            "text": ",\" June 17, 2026 — first ARD post; ARD described as a \"draft, open specification.\""
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b82",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l7x",
+            "_type": "link",
+            "href": "https://github.com/Agent-Card/ai-catalog",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7w",
+            "marks": [],
+            "text": "Agent-Card, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s7y",
+            "marks": ["l7x"],
+            "text": "Common AI Catalog and Registry Standard (ai-catalog)"
+          },
+          {
+            "_type": "span",
+            "_key": "s7z",
+            "marks": [],
+            "text": ",\" GitHub repository, checked January 2, 2027 — \"a typed, nestable JSON container for discovering heterogeneous AI artifacts\"; "
+          },
+          {
+            "_type": "span",
+            "_key": "s80",
+            "marks": ["code"],
+            "text": "/.well-known/ai-catalog.json"
+          },
+          {
+            "_type": "span",
+            "_key": "s81",
+            "marks": [],
+            "text": "; optional, independently signed Trust Manifests."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b87",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l84",
+            "_type": "link",
+            "href": "https://huggingface.co/spaces/huggingface/banyan-search",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s83",
+            "marks": [],
+            "text": "Hugging Face, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s85",
+            "marks": ["l84"],
+            "text": "Banyan Search"
+          },
+          {
+            "_type": "span",
+            "_key": "s86",
+            "marks": [],
+            "text": ",\" Space page, checked January 2, 2027 — status \"Running\"; no MCP URL or setup steps shown on the page."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      }
+    ],
+    "officialLink": "https://huggingface.co/blog/agentic-resource-discovery",
+    "officialLinkLabel": "Hugging Face — Agentic Resource Discovery 1.0 and Banyan blog post"
+  },
+  {
     "_id": "ai-update-anthropic-apologizes-privacy-incidents-vendor-audits",
     "title": "Anthropic apologizes for two privacy incidents; audits vendors",
     "summary": "Anthropic engineering lead Rahul Patil apologized for two privacy incidents and said Anthropic is auditing all its vendor relationships. This piece covers both incidents, the promised changes, and the app versions to install.",
