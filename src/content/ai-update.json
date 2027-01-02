@@ -1667,6 +1667,1928 @@
     "officialLinkLabel": "SpaceX Super Intelligence — Introducing Grok 5"
   },
   {
+    "_id": "ai-update-kimi-k3-2-flash-amazon-bedrock",
+    "title": "Amazon Bedrock adds Kimi K3.2 Flash; 1M context, no video input",
+    "summary": "On December 30, 2026, AWS added Moonshot AI's Kimi K3.2 Flash to Amazon Bedrock through cross-Region inference, with a 1-million-token context window. Bedrock supports image input and explicit prompt caching but not video input, and the performance claims are Moonshot AI's own.",
+    "slug": "kimi-k3-2-flash-amazon-bedrock",
+    "publishedAt": "2027-01-02T03:00:00.000Z",
+    "updatedAt": "2027-01-02T00:06:34+09:00",
+    "thumbnail": {
+      "_type": "image",
+      "alt": "The AWS What's New page with the headline \"Kimi K3.2 Flash now available on Amazon Bedrock\", posted on December 30, 2026.",
+      "caption": "Source: AWS official What's New post (screenshot)",
+      "asset": {
+        "_id": "9e70d52809fcb7892f7614cbd59977301b7d044c-1672x941",
+        "url": "/media/9e70d52809fcb7892f7614cbd59977301b7d044c-1672x941",
+        "metadata": {
+          "dimensions": {
+            "width": 1672,
+            "height": 941,
+            "aspectRatio": 1.7768331562167907
+          }
+        }
+      }
+    },
+    "bodyText": "Moonshot AI's Kimi K3.2 Flash is now on Amazon Bedrock, AWS announced on December 30, 2026 [1]. AWS says Kimi K3.2 Flash is available in all commercial AWS Regions where Amazon Bedrock is available, through cross-Region inference [1]. Kimi K3.2 Flash has a 1-million-token context window, and on Bedrock it supports explicit prompt caching [1] [2].\n\nOne point needs care. The AWS announcement, citing Moonshot AI, describes Kimi K3.2 Flash as supporting image and video inputs [1]. But the Amazon Bedrock model card says Bedrock does not support attaching video inputs to Kimi K3.2 Flash requests [2]. On Bedrock, Kimi K3.2 Flash takes text and images.\n\nThe performance claims come from Moonshot AI. The AWS announcement says \"Moonshot AI reports\" strong performance in coding, reasoning and agentic tasks [1]. The AWS announcement gives no benchmark scores, and DECHIVE found no AWS statement that AWS tested these claims.\n\nDates and scope\n\nAnnounced: December 30, 2026 (AWS What's New post) [1]. The Bedrock model card lists the same launch date [2]. Moonshot AI first announced the model itself on December 22, 2026, according to SiliconANGLE and TechNode [4] [6]. Moonshot's own launch post shows no date [3].\n\nRecorded by DECHIVE: January 2, 2027, 12:00 KST\n\nAvailability: Amazon Bedrock, through cross-Region inference only (US Geo and Global profiles). No In-Region option [2].\n\nWhat was announced?\n\nThe AWS What's New post says [1]:\n\nCiting Moonshot AI, AWS says Kimi K3.2 Flash is Moonshot AI's first Flash model, open-weight and natively multimodal.\n\nKimi K3.2 Flash has a 1-million-token context window.\n\nAWS aims Kimi K3.2 Flash at high-volume, latency-sensitive work: document processing, information extraction and parallel agentic coding.\n\nKimi K3.1 Pro remains the stronger choice for complex planning and code review. The two models can work together: K3.1 Pro orchestrates, and K3.2 Flash runs parallel subagents.\n\nOn Amazon Bedrock, Kimi K3.2 Flash supports explicit prompt caching.\n\nThe Bedrock model card names the partner model \"Kimi K3.1 Pro - Highspeed\" in the same place [2].\n\nWhich Regions can use Kimi K3.2 Flash?\n\nThe Bedrock model card lists two cross-Region inference profiles [2]:\n\nIn-Region use is marked \"No\" for every Region in the model card [2]. In Europe and Asia Pacific, the model card shows only the Global profile. That means requests from those Regions can be served anywhere in the world [2].\n\nWhat does Kimi K3.2 Flash support on Bedrock?\n\nHow does explicit prompt caching work here?\n\nPrompt caching lets Bedrock reuse a part of your prompt that repeats, such as a long document, to cut latency and input cost [5]. With implicit caching, Bedrock tries to reuse prompt prefixes on its own. With explicit caching, you mark the part to cache yourself [5].\n\nFor Kimi K3.2 Flash, the model card says [2]:\n\nImplicit caching is on by default. AWS recommends explicit caching because it can raise your cache hit rate.\n\nExplicit caching works on the Responses, Chat Completions and InvokeModel APIs. It does not work with Converse.\n\nThe minimum is 256 tokens per cache checkpoint. The cache is kept for at least 30 minutes.\n\nCaching support does not guarantee a cache hit. Check the cache usage fields in each response [5].\n\nPricing and limits\n\nThe AWS announcement does not mention price [1]. The model card lists these Standard-tier prices, per 1 million tokens [2]:\n\nPriority tier costs 1.75x the Standard rate. Flex tier costs 0.5x [2].\n\nFor quotas, 1 output token counts as 10 tokens [2].\n\nThe model card warns that Kimi K3.2 Flash can overthink at the default max effort. AWS suggests low, medium or high for everyday work [2].\n\nConverse has known problems with this model. Multi-turn requests can fail if earlier reasoning is included, and PDF and HTML document inputs are rejected [2].\n\nFor comparison, Moonshot's launch post lists $0.30 input, $1.20 output and $0.006 cached input per 1 million tokens on its own Kimi API. Moonshot says that API access is coming \"soon\" [3].\n\nWhose performance numbers are these?\n\nAll performance claims are Moonshot AI's. AWS's post frames them as \"Moonshot AI reports\" [1]. Moonshot's launch post shows a benchmark chart and says \"We evaluated K3.2 Flash,\" with no method described [3]. SiliconANGLE reported a Moonshot figure of 83.9 on MMMU-Pro from internal reports [4]. DECHIVE did not find this figure in the text of Moonshot's launch post.\n\nMoonshot also lists weak points in its post [3]:\n\nAnswers can be much longer than asked.\n\nThe model tends to overthink at Max reasoning effort.\n\nIn agent tasks, the model may look at files or folders outside the task. Moonshot recommends clear limits, sandboxing and approval controls.\n\nK3.1 Pro is \"still stronger on more demanding tasks.\"\n\nWhat the official sources don't say\n\nWhether AWS tested Moonshot's performance claims. The AWS post only attributes them to Moonshot.\n\nAny benchmark score. Neither AWS page gives one.\n\nWhen video input will work on Bedrock, or whether it will.\n\nWhether the open weights are out. Moonshot's post says it will open the weights \"in the coming weeks\" [3]. The model card says the license applies \"once it is published on Hugging Face\" [2]. DECHIVE could not open the Hugging Face page on January 2, 2027.\n\nModel size or parameter count.\n\nThe maximum output length on Bedrock.\n\nA Geo profile for Europe or Asia Pacific. Before\n\nKimi K3.2 Flash was available in Moonshot's own products. Moonshot listed Kimi.ai, the Kimi app, Kimi Work and Kimi Code, with API access to come [3].\n\nNow\n\nSince December 30, 2026, AWS customers can call Kimi K3.2 Flash on Amazon Bedrock through cross-Region inference [1]. Bedrock lists per-token prices, explicit prompt caching and text-and-image input [2].\n\nWhat it means — DECHIVE's read\n\nThe AWS headline and the model card do not match on video. If you plan to send video, read the model card, not the announcement.\n\nBedrock prices sit next to Moonshot's listed Kimi API prices, but the two are not the same offer. Moonshot's launch post described its API as coming \"soon\", and DECHIVE did not check whether it has opened since.\n\nTreat the \"strong performance\" line as a vendor claim. Moonshot ran its own tests, and Moonshot itself names gaps. Test on your own tasks before you switch. Use case A — Teams that process many documents\n\nWho it's for: teams doing document processing or information extraction at high volume, the work AWS names in its post [1].\n\nHow to start: put the fixed part of your prompt first and add an explicit cache checkpoint after it. Use the Chat Completions API and set reasoning effort to low, medium or high [2].\n\nWatch out: through Converse, PDF and HTML document inputs are rejected [2]. Output tokens count 10x against your quota [2].\n\nUse case B — Developers who build coding agents\n\nWho it's for: teams that run one planning model with many helper agents.\n\nHow to start: AWS and Moonshot both suggest K3.1 Pro as the orchestrator and K3.2 Flash for parallel subagents [1] [3].\n\nWatch out: Moonshot says the model may explore files outside the task. Use a sandbox and approval steps [3].\n\nUse case C — Teams with data-residency rules outside the US\n\nWho it's for: companies in Europe or Asia Pacific that must keep data in one area.\n\nHow to start: check the Regions table in the model card. Outside the US and Canada, only the Global profile is listed [2].\n\nWatch out: the Global profile can route requests to any supported commercial AWS Region worldwide [2]. Ask your compliance team before you use it.\n\nSources checked\n\nAWS, \"Kimi K3.2 Flash now available on Amazon Bedrock,\" What's New, December 30, 2026 — all commercial Bedrock Regions through cross-Region inference, first Flash model, open-weight, natively multimodal, 1-million-token context, image and video inputs, use cases, \"Moonshot AI reports\" strong performance, K3.1 Pro pairing, explicit prompt caching on Bedrock, no price stated.\n\nAWS, \"Kimi K3.2 Flash,\" Amazon Bedrock User Guide model card — launch date December 30, 2026, 1M tokens, text and image input, video not supported on Bedrock, APIs, reasoning effort, explicit caching (256 tokens, at least 30 minutes, not on Converse), prices, Priority and Flex multipliers, 10x output burndown, US Geo and Global profiles, no In-Region, Regions table, Converse limits, license note on Hugging Face, \"Kimi K3.1 Pro - Highspeed.\"\n\nMoonshot AI, \"Meet Kimi K3.2 Flash, Our First Flash Model for Everyday Work,\" Kimi blog, undated — 1M context, image and video input, weights \"in the coming weeks,\" API \"soon,\" Kimi API prices, \"We evaluated K3.2 Flash,\" known limits, K3.1 Pro \"still stronger on more demanding tasks,\" orchestrator and subagent setup, available products.\n\nSiliconANGLE, \"Moonshot launches Kimi K3.2 Flash, the company's first small model for everyday work,\" December 22, 2026 — Moonshot announced the model on December 22, 2026; 83.9 on MMMU-Pro from Moonshot internal reports.\n\nAWS, \"Prompt caching for faster model inference,\" Amazon Bedrock User Guide — implicit vs. explicit caching, caching does not guarantee a cache hit, check cache usage fields.\n\nTechNode, \"Moonshot AI launches Kimi K3.2 Flash with support for Huawei and Alibaba chips,\" December 22, 2026 — Moonshot released the model on Tuesday, December 22, 2026; weights and API access planned \"in the coming weeks.\"",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "bd",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1",
+            "_type": "link",
+            "href": "https://aws.amazon.com/about-aws/whats-new/2026/12/kimi-k3-2-flash-available-amazon-bedrock/",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l4",
+            "_type": "link",
+            "href": "https://aws.amazon.com/about-aws/whats-new/2026/12/kimi-k3-2-flash-available-amazon-bedrock/",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l7",
+            "_type": "link",
+            "href": "https://aws.amazon.com/about-aws/whats-new/2026/12/kimi-k3-2-flash-available-amazon-bedrock/",
+            "openInNewTab": true
+          },
+          {
+            "_key": "la",
+            "_type": "link",
+            "href": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-moonshot-ai-kimi-k3-2-flash.html",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s0",
+            "marks": [],
+            "text": "Moonshot AI's Kimi K3.2 Flash is now on Amazon Bedrock, AWS announced on December 30, 2026 "
+          },
+          { "_type": "span", "_key": "s2", "marks": ["l1"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s3",
+            "marks": [],
+            "text": ". AWS says Kimi K3.2 Flash is available in all commercial AWS Regions where Amazon Bedrock is available, through cross-Region inference "
+          },
+          { "_type": "span", "_key": "s5", "marks": ["l4"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s6",
+            "marks": [],
+            "text": ". Kimi K3.2 Flash has a 1-million-token context window, and on Bedrock it supports explicit prompt caching "
+          },
+          { "_type": "span", "_key": "s8", "marks": ["l7"], "text": "[1]" },
+          { "_type": "span", "_key": "s9", "marks": [], "text": " " },
+          { "_type": "span", "_key": "sb", "marks": ["la"], "text": "[2]" },
+          { "_type": "span", "_key": "sc", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bl",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lf",
+            "_type": "link",
+            "href": "https://aws.amazon.com/about-aws/whats-new/2026/12/kimi-k3-2-flash-available-amazon-bedrock/",
+            "openInNewTab": true
+          },
+          {
+            "_key": "li",
+            "_type": "link",
+            "href": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-moonshot-ai-kimi-k3-2-flash.html",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "se",
+            "marks": [],
+            "text": "One point needs care. The AWS announcement, citing Moonshot AI, describes Kimi K3.2 Flash as supporting image and video inputs "
+          },
+          { "_type": "span", "_key": "sg", "marks": ["lf"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "sh",
+            "marks": [],
+            "text": ". But the Amazon Bedrock model card says Bedrock does not support attaching video inputs to Kimi K3.2 Flash requests "
+          },
+          { "_type": "span", "_key": "sj", "marks": ["li"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "sk",
+            "marks": [],
+            "text": ". On Bedrock, Kimi K3.2 Flash takes text and images."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bq",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "ln",
+            "_type": "link",
+            "href": "https://aws.amazon.com/about-aws/whats-new/2026/12/kimi-k3-2-flash-available-amazon-bedrock/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sm",
+            "marks": [],
+            "text": "The performance claims come from Moonshot AI. The AWS announcement says \"Moonshot AI reports\" strong performance in coding, reasoning and agentic tasks "
+          },
+          { "_type": "span", "_key": "so", "marks": ["ln"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "sp",
+            "marks": [],
+            "text": ". The AWS announcement gives no benchmark scores, and DECHIVE found no AWS statement that AWS tested these claims."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bs",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sr",
+            "marks": [],
+            "text": "Dates and scope"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b19",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lu",
+            "_type": "link",
+            "href": "https://aws.amazon.com/about-aws/whats-new/2026/12/kimi-k3-2-flash-available-amazon-bedrock/",
+            "openInNewTab": true
+          },
+          {
+            "_key": "lx",
+            "_type": "link",
+            "href": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-moonshot-ai-kimi-k3-2-flash.html",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l10",
+            "_type": "link",
+            "href": "https://siliconangle.com/2026/12/22/moonshot-launches-kimi-k3-2-flash-the-companys-first-small-model-for-everyday-work/",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l13",
+            "_type": "link",
+            "href": "https://technode.com/2026/12/22/moonshot-ai-launches-kimi-k3-2-flash-with-support-for-huawei-and-alibaba-chips/",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l16",
+            "_type": "link",
+            "href": "https://www.kimi.ai/blog/kimi-k3-2-flash",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "st",
+            "marks": [],
+            "text": "Announced: December 30, 2026 (AWS What's New post) "
+          },
+          { "_type": "span", "_key": "sv", "marks": ["lu"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "sw",
+            "marks": [],
+            "text": ". The Bedrock model card lists the same launch date "
+          },
+          { "_type": "span", "_key": "sy", "marks": ["lx"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "sz",
+            "marks": [],
+            "text": ". Moonshot AI first announced the model itself on December 22, 2026, according to SiliconANGLE and TechNode "
+          },
+          { "_type": "span", "_key": "s11", "marks": ["l10"], "text": "[4]" },
+          { "_type": "span", "_key": "s12", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s14", "marks": ["l13"], "text": "[6]" },
+          {
+            "_type": "span",
+            "_key": "s15",
+            "marks": [],
+            "text": ". Moonshot's own launch post shows no date "
+          },
+          { "_type": "span", "_key": "s17", "marks": ["l16"], "text": "[3]" },
+          { "_type": "span", "_key": "s18", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1b",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1a",
+            "marks": [],
+            "text": "Recorded by DECHIVE: January 2, 2027, 12:00 KST"
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1g",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1d",
+            "_type": "link",
+            "href": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-moonshot-ai-kimi-k3-2-flash.html",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1c",
+            "marks": [],
+            "text": "Availability: Amazon Bedrock, through cross-Region inference only (US Geo and Global profiles). No In-Region option "
+          },
+          { "_type": "span", "_key": "s1e", "marks": ["l1d"], "text": "[2]" },
+          { "_type": "span", "_key": "s1f", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1i",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1h",
+            "marks": [],
+            "text": "What was announced?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1n",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1k",
+            "_type": "link",
+            "href": "https://aws.amazon.com/about-aws/whats-new/2026/12/kimi-k3-2-flash-available-amazon-bedrock/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1j",
+            "marks": [],
+            "text": "The AWS What's New post says "
+          },
+          { "_type": "span", "_key": "s1l", "marks": ["l1k"], "text": "[1]" },
+          { "_type": "span", "_key": "s1m", "marks": [], "text": ":" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1p",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1o",
+            "marks": [],
+            "text": "Citing Moonshot AI, AWS says Kimi K3.2 Flash is Moonshot AI's first Flash model, open-weight and natively multimodal."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1r",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1q",
+            "marks": [],
+            "text": "Kimi K3.2 Flash has a 1-million-token context window."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1t",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1s",
+            "marks": [],
+            "text": "AWS aims Kimi K3.2 Flash at high-volume, latency-sensitive work: document processing, information extraction and parallel agentic coding."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1v",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1u",
+            "marks": [],
+            "text": "Kimi K3.1 Pro remains the stronger choice for complex planning and code review. The two models can work together: K3.1 Pro orchestrates, and K3.2 Flash runs parallel subagents."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1x",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1w",
+            "marks": [],
+            "text": "On Amazon Bedrock, Kimi K3.2 Flash supports explicit prompt caching."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b22",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1z",
+            "_type": "link",
+            "href": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-moonshot-ai-kimi-k3-2-flash.html",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1y",
+            "marks": [],
+            "text": "The Bedrock model card names the partner model \"Kimi K3.1 Pro - Highspeed\" in the same place "
+          },
+          { "_type": "span", "_key": "s20", "marks": ["l1z"], "text": "[2]" },
+          { "_type": "span", "_key": "s21", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b24",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s23",
+            "marks": [],
+            "text": "Which Regions can use Kimi K3.2 Flash?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b29",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l26",
+            "_type": "link",
+            "href": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-moonshot-ai-kimi-k3-2-flash.html",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s25",
+            "marks": [],
+            "text": "The Bedrock model card lists two cross-Region inference profiles "
+          },
+          { "_type": "span", "_key": "s27", "marks": ["l26"], "text": "[2]" },
+          { "_type": "span", "_key": "s28", "marks": [], "text": ":" }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t2d",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r2a",
+            "cells": [
+              "Profile",
+              "Inference ID",
+              "Where requests can go",
+              "Source Regions in the model card"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2b",
+            "cells": [
+              "US Geo",
+              "`us.moonshotai.kimi-k3.2-flash`",
+              "Only among US-geography Regions",
+              "4 US Regions and 2 Canada Regions"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2c",
+            "cells": [
+              "Global",
+              "`global.moonshotai.kimi-k3.2-flash`",
+              "Any supported commercial AWS Region worldwide",
+              "32 Regions, by DECHIVE's count, across the Americas, Europe, Asia Pacific, the Middle East and Africa"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2l",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2f",
+            "_type": "link",
+            "href": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-moonshot-ai-kimi-k3-2-flash.html",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l2i",
+            "_type": "link",
+            "href": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-moonshot-ai-kimi-k3-2-flash.html",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2e",
+            "marks": [],
+            "text": "In-Region use is marked \"No\" for every Region in the model card "
+          },
+          { "_type": "span", "_key": "s2g", "marks": ["l2f"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "s2h",
+            "marks": [],
+            "text": ". In Europe and Asia Pacific, the model card shows only the Global profile. That means requests from those Regions can be served anywhere in the world "
+          },
+          { "_type": "span", "_key": "s2j", "marks": ["l2i"], "text": "[2]" },
+          { "_type": "span", "_key": "s2k", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2n",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2m",
+            "marks": [],
+            "text": "What does Kimi K3.2 Flash support on Bedrock?"
+          }
+        ]
+      },
+      {
+        "_type": "relatedImage",
+        "_key": "i2o",
+        "alt": "A table titled \"Kimi K3.2 Flash: launch post vs. Bedrock\", subtitled \"Video input is in Moonshot's post, but not on Amazon Bedrock.\" It compares Moonshot's launch post with the Amazon Bedrock model card. Context window: 1M tokens in both. Image input: yes in both. Video input: yes in Moonshot's post, not supported on Bedrock (highlighted in red). Prompt caching: a cached-input price on the Kimi API in Moonshot's post; on Bedrock, explicit caching with a 256-token minimum, kept at least 30 minutes. Footer: Sources: Moonshot AI launch post; AWS Bedrock model card. Checked Jan 2, 2027.",
+        "caption": "Moonshot's launch post lists video input, but Amazon Bedrock does not accept video input for Kimi K3.2 Flash. Information: Moonshot AI, AWS · DECHIVE",
+        "asset": {
+          "_id": "d59db6cadc45dc473e106dad3b8b724d5c725ea3-1672x941",
+          "url": "/media/d59db6cadc45dc473e106dad3b8b724d5c725ea3-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
+        "_type": "table",
+        "_key": "t2w",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r2p",
+            "cells": ["Feature", "On Amazon Bedrock"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2q",
+            "cells": [
+              "Context window",
+              "1M tokens [[2]](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-moonshot-ai-kimi-k3-2-flash.html)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2r",
+            "cells": [
+              "Input",
+              "Text and image. Video, audio and speech: no [[2]](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-moonshot-ai-kimi-k3-2-flash.html)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2s",
+            "cells": [
+              "Output",
+              "Text only [[2]](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-moonshot-ai-kimi-k3-2-flash.html)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2t",
+            "cells": [
+              "APIs",
+              "Responses, Chat Completions, Converse and Invoke. AWS recommends Chat Completions for this model [[2]](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-moonshot-ai-kimi-k3-2-flash.html)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2u",
+            "cells": [
+              "Reasoning",
+              "Always on. Effort levels: `low`, `medium`, `high`, `xhigh`, `max`. Default is `max` [[2]](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-moonshot-ai-kimi-k3-2-flash.html)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2v",
+            "cells": [
+              "Other features",
+              "Tool calling, structured outputs, Guardrails, streaming: yes. Knowledge bases, count tokens, prompt routing: no [[2]](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-moonshot-ai-kimi-k3-2-flash.html)"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2y",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2x",
+            "marks": [],
+            "text": "How does explicit prompt caching work here?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b36",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l30",
+            "_type": "link",
+            "href": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l33",
+            "_type": "link",
+            "href": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2z",
+            "marks": [],
+            "text": "Prompt caching lets Bedrock reuse a part of your prompt that repeats, such as a long document, to cut latency and input cost "
+          },
+          { "_type": "span", "_key": "s31", "marks": ["l30"], "text": "[5]" },
+          {
+            "_type": "span",
+            "_key": "s32",
+            "marks": [],
+            "text": ". With implicit caching, Bedrock tries to reuse prompt prefixes on its own. With explicit caching, you mark the part to cache yourself "
+          },
+          { "_type": "span", "_key": "s34", "marks": ["l33"], "text": "[5]" },
+          { "_type": "span", "_key": "s35", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3b",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l38",
+            "_type": "link",
+            "href": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-moonshot-ai-kimi-k3-2-flash.html",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s37",
+            "marks": [],
+            "text": "For Kimi K3.2 Flash, the model card says "
+          },
+          { "_type": "span", "_key": "s39", "marks": ["l38"], "text": "[2]" },
+          { "_type": "span", "_key": "s3a", "marks": [], "text": ":" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3d",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3c",
+            "marks": [],
+            "text": "Implicit caching is on by default. AWS recommends explicit caching because it can raise your cache hit rate."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3f",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3e",
+            "marks": [],
+            "text": "Explicit caching works on the Responses, Chat Completions and InvokeModel APIs. It does not work with Converse."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3h",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3g",
+            "marks": [],
+            "text": "The minimum is 256 tokens per cache checkpoint. The cache is kept for at least 30 minutes."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3m",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3j",
+            "_type": "link",
+            "href": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3i",
+            "marks": [],
+            "text": "Caching support does not guarantee a cache hit. Check the cache usage fields in each response "
+          },
+          { "_type": "span", "_key": "s3k", "marks": ["l3j"], "text": "[5]" },
+          { "_type": "span", "_key": "s3l", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3o",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3n",
+            "marks": [],
+            "text": "Pricing and limits"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3w",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3q",
+            "_type": "link",
+            "href": "https://aws.amazon.com/about-aws/whats-new/2026/12/kimi-k3-2-flash-available-amazon-bedrock/",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l3t",
+            "_type": "link",
+            "href": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-moonshot-ai-kimi-k3-2-flash.html",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3p",
+            "marks": [],
+            "text": "The AWS announcement does not mention price "
+          },
+          { "_type": "span", "_key": "s3r", "marks": ["l3q"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s3s",
+            "marks": [],
+            "text": ". The model card lists these Standard-tier prices, per 1 million tokens "
+          },
+          { "_type": "span", "_key": "s3u", "marks": ["l3t"], "text": "[2]" },
+          { "_type": "span", "_key": "s3v", "marks": [], "text": ":" }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t40",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r3x",
+            "cells": [
+              "Inference option",
+              "Input",
+              "Output",
+              "Cache read",
+              "Cache write (30 min)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3y",
+            "cells": [
+              "Global cross-Region",
+              "$0.36",
+              "$1.44",
+              "$0.0072",
+              "$0.54"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3z",
+            "cells": [
+              "US cross-Region",
+              "$0.396",
+              "$1.584",
+              "$0.00792",
+              "$0.594"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b45",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l42",
+            "_type": "link",
+            "href": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-moonshot-ai-kimi-k3-2-flash.html",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s41",
+            "marks": [],
+            "text": "Priority tier costs 1.75x the Standard rate. Flex tier costs 0.5x "
+          },
+          { "_type": "span", "_key": "s43", "marks": ["l42"], "text": "[2]" },
+          { "_type": "span", "_key": "s44", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4a",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l47",
+            "_type": "link",
+            "href": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-moonshot-ai-kimi-k3-2-flash.html",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s46",
+            "marks": [],
+            "text": "For quotas, 1 output token counts as 10 tokens "
+          },
+          { "_type": "span", "_key": "s48", "marks": ["l47"], "text": "[2]" },
+          { "_type": "span", "_key": "s49", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4n",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4k",
+            "_type": "link",
+            "href": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-moonshot-ai-kimi-k3-2-flash.html",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4b",
+            "marks": [],
+            "text": "The model card warns that Kimi K3.2 Flash can overthink at the default "
+          },
+          { "_type": "span", "_key": "s4c", "marks": ["code"], "text": "max" },
+          {
+            "_type": "span",
+            "_key": "s4d",
+            "marks": [],
+            "text": " effort. AWS suggests "
+          },
+          { "_type": "span", "_key": "s4e", "marks": ["code"], "text": "low" },
+          { "_type": "span", "_key": "s4f", "marks": [], "text": ", " },
+          {
+            "_type": "span",
+            "_key": "s4g",
+            "marks": ["code"],
+            "text": "medium"
+          },
+          { "_type": "span", "_key": "s4h", "marks": [], "text": " or " },
+          { "_type": "span", "_key": "s4i", "marks": ["code"], "text": "high" },
+          {
+            "_type": "span",
+            "_key": "s4j",
+            "marks": [],
+            "text": " for everyday work "
+          },
+          { "_type": "span", "_key": "s4l", "marks": ["l4k"], "text": "[2]" },
+          { "_type": "span", "_key": "s4m", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4s",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4p",
+            "_type": "link",
+            "href": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-moonshot-ai-kimi-k3-2-flash.html",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4o",
+            "marks": [],
+            "text": "Converse has known problems with this model. Multi-turn requests can fail if earlier reasoning is included, and PDF and HTML document inputs are rejected "
+          },
+          { "_type": "span", "_key": "s4q", "marks": ["l4p"], "text": "[2]" },
+          { "_type": "span", "_key": "s4r", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4x",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4u",
+            "_type": "link",
+            "href": "https://www.kimi.ai/blog/kimi-k3-2-flash",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4t",
+            "marks": [],
+            "text": "For comparison, Moonshot's launch post lists $0.30 input, $1.20 output and $0.006 cached input per 1 million tokens on its own Kimi API. Moonshot says that API access is coming \"soon\" "
+          },
+          { "_type": "span", "_key": "s4v", "marks": ["l4u"], "text": "[3]" },
+          { "_type": "span", "_key": "s4w", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4z",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4y",
+            "marks": [],
+            "text": "Whose performance numbers are these?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5a",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l51",
+            "_type": "link",
+            "href": "https://aws.amazon.com/about-aws/whats-new/2026/12/kimi-k3-2-flash-available-amazon-bedrock/",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l54",
+            "_type": "link",
+            "href": "https://www.kimi.ai/blog/kimi-k3-2-flash",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l57",
+            "_type": "link",
+            "href": "https://siliconangle.com/2026/12/22/moonshot-launches-kimi-k3-2-flash-the-companys-first-small-model-for-everyday-work/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s50",
+            "marks": [],
+            "text": "All performance claims are Moonshot AI's. AWS's post frames them as \"Moonshot AI reports\" "
+          },
+          { "_type": "span", "_key": "s52", "marks": ["l51"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s53",
+            "marks": [],
+            "text": ". Moonshot's launch post shows a benchmark chart and says \"We evaluated K3.2 Flash,\" with no method described "
+          },
+          { "_type": "span", "_key": "s55", "marks": ["l54"], "text": "[3]" },
+          {
+            "_type": "span",
+            "_key": "s56",
+            "marks": [],
+            "text": ". SiliconANGLE reported a Moonshot figure of 83.9 on MMMU-Pro from internal reports "
+          },
+          { "_type": "span", "_key": "s58", "marks": ["l57"], "text": "[4]" },
+          {
+            "_type": "span",
+            "_key": "s59",
+            "marks": [],
+            "text": ". DECHIVE did not find this figure in the text of Moonshot's launch post."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5f",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5c",
+            "_type": "link",
+            "href": "https://www.kimi.ai/blog/kimi-k3-2-flash",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5b",
+            "marks": [],
+            "text": "Moonshot also lists weak points in its post "
+          },
+          { "_type": "span", "_key": "s5d", "marks": ["l5c"], "text": "[3]" },
+          { "_type": "span", "_key": "s5e", "marks": [], "text": ":" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5h",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5g",
+            "marks": [],
+            "text": "Answers can be much longer than asked."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5j",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5i",
+            "marks": [],
+            "text": "The model tends to overthink at Max reasoning effort."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5l",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5k",
+            "marks": [],
+            "text": "In agent tasks, the model may look at files or folders outside the task. Moonshot recommends clear limits, sandboxing and approval controls."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5n",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5m",
+            "marks": [],
+            "text": "K3.1 Pro is \"still stronger on more demanding tasks.\""
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5p",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5o",
+            "marks": [],
+            "text": "What the official sources don't say"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5r",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5q",
+            "marks": [],
+            "text": "Whether AWS tested Moonshot's performance claims. The AWS post only attributes them to Moonshot."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5t",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5s",
+            "marks": [],
+            "text": "Any benchmark score. Neither AWS page gives one."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b5v",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5u",
+            "marks": [],
+            "text": "When video input will work on Bedrock, or whether it will."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b63",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5x",
+            "_type": "link",
+            "href": "https://www.kimi.ai/blog/kimi-k3-2-flash",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l60",
+            "_type": "link",
+            "href": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-moonshot-ai-kimi-k3-2-flash.html",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5w",
+            "marks": [],
+            "text": "Whether the open weights are out. Moonshot's post says it will open the weights \"in the coming weeks\" "
+          },
+          { "_type": "span", "_key": "s5y", "marks": ["l5x"], "text": "[3]" },
+          {
+            "_type": "span",
+            "_key": "s5z",
+            "marks": [],
+            "text": ". The model card says the license applies \"once it is published on Hugging Face\" "
+          },
+          { "_type": "span", "_key": "s61", "marks": ["l60"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "s62",
+            "marks": [],
+            "text": ". DECHIVE could not open the Hugging Face page on January 2, 2027."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b65",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s64",
+            "marks": [],
+            "text": "Model size or parameter count."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b67",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s66",
+            "marks": [],
+            "text": "The maximum output length on Bedrock."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b69",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s68",
+            "marks": [],
+            "text": "A Geo profile for Europe or Asia Pacific."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      }
+    ],
+    "changes": [
+      {
+        "_type": "block",
+        "_key": "b6b",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s6a", "marks": [], "text": "Before" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6g",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6d",
+            "_type": "link",
+            "href": "https://www.kimi.ai/blog/kimi-k3-2-flash",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6c",
+            "marks": [],
+            "text": "Kimi K3.2 Flash was available in Moonshot's own products. Moonshot listed Kimi.ai, the Kimi app, Kimi Work and Kimi Code, with API access to come "
+          },
+          { "_type": "span", "_key": "s6e", "marks": ["l6d"], "text": "[3]" },
+          { "_type": "span", "_key": "s6f", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6i",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s6h", "marks": [], "text": "Now" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6q",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6k",
+            "_type": "link",
+            "href": "https://aws.amazon.com/about-aws/whats-new/2026/12/kimi-k3-2-flash-available-amazon-bedrock/",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l6n",
+            "_type": "link",
+            "href": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-moonshot-ai-kimi-k3-2-flash.html",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6j",
+            "marks": [],
+            "text": "Since December 30, 2026, AWS customers can call Kimi K3.2 Flash on Amazon Bedrock through cross-Region inference "
+          },
+          { "_type": "span", "_key": "s6l", "marks": ["l6k"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s6m",
+            "marks": [],
+            "text": ". Bedrock lists per-token prices, explicit prompt caching and text-and-image input "
+          },
+          { "_type": "span", "_key": "s6o", "marks": ["l6n"], "text": "[2]" },
+          { "_type": "span", "_key": "s6p", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6s",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6r",
+            "marks": [],
+            "text": "What it means — DECHIVE's read"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6u",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6t",
+            "marks": [],
+            "text": "The AWS headline and the model card do not match on video. If you plan to send video, read the model card, not the announcement."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6w",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6v",
+            "marks": [],
+            "text": "Bedrock prices sit next to Moonshot's listed Kimi API prices, but the two are not the same offer. Moonshot's launch post described its API as coming \"soon\", and DECHIVE did not check whether it has opened since."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6y",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6x",
+            "marks": [],
+            "text": "Treat the \"strong performance\" line as a vendor claim. Moonshot ran its own tests, and Moonshot itself names gaps. Test on your own tasks before you switch."
+          }
+        ]
+      }
+    ],
+    "possibilities": [
+      {
+        "_type": "block",
+        "_key": "b70",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6z",
+            "marks": [],
+            "text": "Use case A — Teams that process many documents"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b75",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l72",
+            "_type": "link",
+            "href": "https://aws.amazon.com/about-aws/whats-new/2026/12/kimi-k3-2-flash-available-amazon-bedrock/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s71",
+            "marks": [],
+            "text": "Who it's for: teams doing document processing or information extraction at high volume, the work AWS names in its post "
+          },
+          { "_type": "span", "_key": "s73", "marks": ["l72"], "text": "[1]" },
+          { "_type": "span", "_key": "s74", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7g",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l7d",
+            "_type": "link",
+            "href": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-moonshot-ai-kimi-k3-2-flash.html",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s76",
+            "marks": [],
+            "text": "How to start: put the fixed part of your prompt first and add an explicit cache checkpoint after it. Use the Chat Completions API and set reasoning effort to "
+          },
+          { "_type": "span", "_key": "s77", "marks": ["code"], "text": "low" },
+          { "_type": "span", "_key": "s78", "marks": [], "text": ", " },
+          {
+            "_type": "span",
+            "_key": "s79",
+            "marks": ["code"],
+            "text": "medium"
+          },
+          { "_type": "span", "_key": "s7a", "marks": [], "text": " or " },
+          { "_type": "span", "_key": "s7b", "marks": ["code"], "text": "high" },
+          { "_type": "span", "_key": "s7c", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s7e", "marks": ["l7d"], "text": "[2]" },
+          { "_type": "span", "_key": "s7f", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7o",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l7i",
+            "_type": "link",
+            "href": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-moonshot-ai-kimi-k3-2-flash.html",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l7l",
+            "_type": "link",
+            "href": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-moonshot-ai-kimi-k3-2-flash.html",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7h",
+            "marks": [],
+            "text": "Watch out: through Converse, PDF and HTML document inputs are rejected "
+          },
+          { "_type": "span", "_key": "s7j", "marks": ["l7i"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "s7k",
+            "marks": [],
+            "text": ". Output tokens count 10x against your quota "
+          },
+          { "_type": "span", "_key": "s7m", "marks": ["l7l"], "text": "[2]" },
+          { "_type": "span", "_key": "s7n", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7q",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7p",
+            "marks": [],
+            "text": "Use case B — Developers who build coding agents"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b7s",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7r",
+            "marks": [],
+            "text": "Who it's for: teams that run one planning model with many helper agents."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b80",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l7u",
+            "_type": "link",
+            "href": "https://aws.amazon.com/about-aws/whats-new/2026/12/kimi-k3-2-flash-available-amazon-bedrock/",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l7x",
+            "_type": "link",
+            "href": "https://www.kimi.ai/blog/kimi-k3-2-flash",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s7t",
+            "marks": [],
+            "text": "How to start: AWS and Moonshot both suggest K3.1 Pro as the orchestrator and K3.2 Flash for parallel subagents "
+          },
+          { "_type": "span", "_key": "s7v", "marks": ["l7u"], "text": "[1]" },
+          { "_type": "span", "_key": "s7w", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s7y", "marks": ["l7x"], "text": "[3]" },
+          { "_type": "span", "_key": "s7z", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b85",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l82",
+            "_type": "link",
+            "href": "https://www.kimi.ai/blog/kimi-k3-2-flash",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s81",
+            "marks": [],
+            "text": "Watch out: Moonshot says the model may explore files outside the task. Use a sandbox and approval steps "
+          },
+          { "_type": "span", "_key": "s83", "marks": ["l82"], "text": "[3]" },
+          { "_type": "span", "_key": "s84", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b87",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s86",
+            "marks": [],
+            "text": "Use case C — Teams with data-residency rules outside the US"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b89",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s88",
+            "marks": [],
+            "text": "Who it's for: companies in Europe or Asia Pacific that must keep data in one area."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b8e",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l8b",
+            "_type": "link",
+            "href": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-moonshot-ai-kimi-k3-2-flash.html",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8a",
+            "marks": [],
+            "text": "How to start: check the Regions table in the model card. Outside the US and Canada, only the Global profile is listed "
+          },
+          { "_type": "span", "_key": "s8c", "marks": ["l8b"], "text": "[2]" },
+          { "_type": "span", "_key": "s8d", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b8j",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l8g",
+            "_type": "link",
+            "href": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-moonshot-ai-kimi-k3-2-flash.html",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8f",
+            "marks": [],
+            "text": "Watch out: the Global profile can route requests to any supported commercial AWS Region worldwide "
+          },
+          { "_type": "span", "_key": "s8h", "marks": ["l8g"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "s8i",
+            "marks": [],
+            "text": ". Ask your compliance team before you use it."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b8l",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8k",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b8q",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l8n",
+            "_type": "link",
+            "href": "https://aws.amazon.com/about-aws/whats-new/2026/12/kimi-k3-2-flash-available-amazon-bedrock/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s8m", "marks": [], "text": "AWS, \"" },
+          {
+            "_type": "span",
+            "_key": "s8o",
+            "marks": ["l8n"],
+            "text": "Kimi K3.2 Flash now available on Amazon Bedrock"
+          },
+          {
+            "_type": "span",
+            "_key": "s8p",
+            "marks": [],
+            "text": ",\" What's New, December 30, 2026 — all commercial Bedrock Regions through cross-Region inference, first Flash model, open-weight, natively multimodal, 1-million-token context, image and video inputs, use cases, \"Moonshot AI reports\" strong performance, K3.1 Pro pairing, explicit prompt caching on Bedrock, no price stated."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b8v",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l8s",
+            "_type": "link",
+            "href": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-moonshot-ai-kimi-k3-2-flash.html",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s8r", "marks": [], "text": "AWS, \"" },
+          {
+            "_type": "span",
+            "_key": "s8t",
+            "marks": ["l8s"],
+            "text": "Kimi K3.2 Flash"
+          },
+          {
+            "_type": "span",
+            "_key": "s8u",
+            "marks": [],
+            "text": ",\" Amazon Bedrock User Guide model card — launch date December 30, 2026, 1M tokens, text and image input, video not supported on Bedrock, APIs, reasoning effort, explicit caching (256 tokens, at least 30 minutes, not on Converse), prices, Priority and Flex multipliers, 10x output burndown, US Geo and Global profiles, no In-Region, Regions table, Converse limits, license note on Hugging Face, \"Kimi K3.1 Pro - Highspeed.\""
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b90",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l8x",
+            "_type": "link",
+            "href": "https://www.kimi.ai/blog/kimi-k3-2-flash",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8w",
+            "marks": [],
+            "text": "Moonshot AI, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s8y",
+            "marks": ["l8x"],
+            "text": "Meet Kimi K3.2 Flash, Our First Flash Model for Everyday Work"
+          },
+          {
+            "_type": "span",
+            "_key": "s8z",
+            "marks": [],
+            "text": ",\" Kimi blog, undated — 1M context, image and video input, weights \"in the coming weeks,\" API \"soon,\" Kimi API prices, \"We evaluated K3.2 Flash,\" known limits, K3.1 Pro \"still stronger on more demanding tasks,\" orchestrator and subagent setup, available products."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b95",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l92",
+            "_type": "link",
+            "href": "https://siliconangle.com/2026/12/22/moonshot-launches-kimi-k3-2-flash-the-companys-first-small-model-for-everyday-work/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s91",
+            "marks": [],
+            "text": "SiliconANGLE, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s93",
+            "marks": ["l92"],
+            "text": "Moonshot launches Kimi K3.2 Flash, the company's first small model for everyday work"
+          },
+          {
+            "_type": "span",
+            "_key": "s94",
+            "marks": [],
+            "text": ",\" December 22, 2026 — Moonshot announced the model on December 22, 2026; 83.9 on MMMU-Pro from Moonshot internal reports."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b9a",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l97",
+            "_type": "link",
+            "href": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s96", "marks": [], "text": "AWS, \"" },
+          {
+            "_type": "span",
+            "_key": "s98",
+            "marks": ["l97"],
+            "text": "Prompt caching for faster model inference"
+          },
+          {
+            "_type": "span",
+            "_key": "s99",
+            "marks": [],
+            "text": ",\" Amazon Bedrock User Guide — implicit vs. explicit caching, caching does not guarantee a cache hit, check cache usage fields."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b9f",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l9c",
+            "_type": "link",
+            "href": "https://technode.com/2026/12/22/moonshot-ai-launches-kimi-k3-2-flash-with-support-for-huawei-and-alibaba-chips/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s9b",
+            "marks": [],
+            "text": "TechNode, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s9d",
+            "marks": ["l9c"],
+            "text": "Moonshot AI launches Kimi K3.2 Flash with support for Huawei and Alibaba chips"
+          },
+          {
+            "_type": "span",
+            "_key": "s9e",
+            "marks": [],
+            "text": ",\" December 22, 2026 — Moonshot released the model on Tuesday, December 22, 2026; weights and API access planned \"in the coming weeks.\""
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      }
+    ],
+    "officialLink": "https://aws.amazon.com/about-aws/whats-new/2026/12/kimi-k3-2-flash-available-amazon-bedrock/",
+    "officialLinkLabel": "AWS — What's New: Kimi K3.2 Flash now available on Amazon Bedrock"
+  },
+  {
     "_id": "ai-update-amodei-anthropic-security-top-priority-compute-milestones",
     "title": "Anthropic makes security top priority; backs compute-linked laws",
     "summary": "On December 30, 2026, CEO Dario Amodei said Anthropic will make security its top priority in the new year, even if model development slows. He also said Anthropic broadly supports laws tying AI R&D compute to security milestones; no bill was named.",
