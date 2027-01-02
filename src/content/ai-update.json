@@ -6830,6 +6830,1512 @@
     "officialLinkLabel": "AWS — What's New: Kimi K3.2 Flash now available on Amazon Bedrock"
   },
   {
+    "_id": "ai-update-muse-glimmer-1-5-30b-gguf-ora-computing",
+    "title": "Ora Computing shrinks Muse-Glimmer-1.5-30B to 8.88 GB GGUF",
+    "summary": "Ora Computing released Meta's Muse-Glimmer-1.5-30B as 10.74 GB and 8.88 GB llama.cpp GGUF files under Apache 2.0. Ora's accuracy results are text-only.",
+    "slug": "muse-glimmer-1-5-30b-gguf-ora-computing",
+    "publishedAt": "2027-01-02T03:00:00.000Z",
+    "updatedAt": "2027-01-02T00:20:03+09:00",
+    "thumbnail": {
+      "_type": "image",
+      "alt": "The Hugging Face model card page for oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF, with the model name at the top and the card's opening line, which describes Muse-Glimmer-1.5-30B for llama.cpp as up to 6× smaller.",
+      "caption": "Source: Ora Computing official Hugging Face model card (screenshot)",
+      "asset": {
+        "_id": "eb14b0b9e27e5ec4be3def494f04a7d2428acfdb-1672x941",
+        "url": "/media/eb14b0b9e27e5ec4be3def494f04a7d2428acfdb-1672x941",
+        "metadata": {
+          "dimensions": {
+            "width": 1672,
+            "height": 941,
+            "aspectRatio": 1.7768331562167907
+          }
+        }
+      }
+    },
+    "bodyText": "Ora Computing has released Meta's Muse-Glimmer-1.5-30B as two GGUF files for llama.cpp: a 3.1bpw file of 10.74 GB and a 2.5bpw file of 8.88 GB [1]. The original BF16 model is 55.71 GB, according to Ora's model card [1]. Ora Computing's files are released under the Apache License 2.0 [1].\n\nOra Computing's results are text-only. The model card says: \"we did not evaluate vision\" [1].\n\nDates and scope\n\nAnnounced: No date appears on Ora Computing's model card [1]. The repository's commit history shows the first upload on December 22, 2026, a 2.5bpw \"v2\" update on December 28, 2026, and a 3.1bpw \"v2\" update on December 31, 2026 [3]. The commit page does not show a time zone. In a web search on January 2, 2027, DECHIVE found no separate Ora Computing blog post or press release.\n\nRecorded by DECHIVE: January 2, 2027, 12:00 KST\n\nAvailability: Download from Hugging Face, for llama.cpp [1]. Ora Computing says it tested with llama.cpp v1.2.0 [1]. Regions: not stated in official sources.\n\nWhat was announced\n\nOra Computing's repository holds two quantized versions of Muse-Glimmer-1.5-30B [1]. Quantization stores each model weight in fewer bits, so the file gets smaller. The card's opening line calls the files \"up to 6× smaller\" [1].\n\nThe base model, Muse-Glimmer-1.5-30B, is listed on Hugging Face under Meta's meta-models organization. Meta's model card names the authors as Meta Superintelligence Labs and gives the license as Apache 2.0 [2].\n\nSource for the table: Ora Computing's model card [1]. The sizes cover the language model only, which the card gives as 27.9B parameters [1].\n\nHow does Ora Computing measure accuracy?\n\nOra Computing's \"accuracy retention\" is the mean, over eight benchmarks, of each score divided by the original model's score [1]. The eight benchmarks are IFEval, MBPP+, AIME26, GPQA Diamond, LiveCodeBench v6, tau2-bench retail, BFCL single-turn and BFCL multi-turn [1]. The card says a value above 100% \"is noise, not an improvement\" [1].\n\nThe card lists three limits on these numbers [1]:\n\nAll results are text-only. Ora Computing did not evaluate vision.\n\nThe tests ran in vLLM 0.32.0, with the GGUF weights dequantized to BF16. So the scores do not cover llama.cpp's own kernels.\n\nBFCL scores used the OpenAI function-calling handler. The card says they are not comparable with BFCL's own handlers.\n\nThe card also compares other GGUF files in Ora Computing's own tests [1]:\n\nFor long agentic coding tasks, the card tested only the 2.5bpw (v2) file against the original [1]. On DeepSWE v1.1, the 2.5bpw file scored 68.1 and the original 66.4; the card gives the paired difference as +1.8 ± 4.5, where ± is one standard error. On Terminal-Bench 2.1, both scored 74.2 [1].\n\nWhat hardware does Ora Computing say it needs?\n\nOra Computing's card says: \"Both models fit on a 16 GB GPU with the drafter and a 65,536-token context\" [1]. The card tested this on an RTX 5060 Ti (16 GB). It says the largest case, 3.1bpw with the drafter, leaves about 3 GB free on a machine without a display [1].\n\nThe \"drafter\" is Meta's DFlash-2 drafter, a 1.9 GB file in the same repository, used for speculative decoding [1]. Ora Computing's speed results in llama.cpp [1]:\n\nThe card says the drafter speedup on the RTX 4090 differs by task: about 2× on math and JSON, 1.4× on code and 1.2× on a short story [1].\n\nHow do you use images with it?\n\nThe vision encoder is not in Ora Computing's repository [1]. For image input, the card says to download a separate 3.9 GB file, mmproj-Muse-Glimmer-1.5-30B-BF16.gguf, from Unsloth's GGUF repository [1]. Ora Computing did not test image quality with its quantized files [1].\n\nWhat the official sources don't say\n\nA release date. Ora Computing's card has none; only the commit history shows dates.\n\nAny vision or image results for the quantized files.\n\nWhether the 16 GB fit includes the 3.9 GB vision encoder. The card says all its results are text-only, and its memory figures do not mention the vision encoder.\n\nScores measured inside llama.cpp itself. The card's scores come from vLLM with dequantized weights.\n\nLong agentic coding results (DeepSWE, Terminal-Bench) for the 3.1bpw file.\n\nWho Ora Computing is. The card says only \"Quantized by Ora Computing.\"\n\nHow the 3.1bpw v2 file was changed. The card describes a revised layer allocation only for the 2.5bpw v2 file. For 3.1bpw, the card gives only a result: at the same 10.74 GB size, v2 lowers held-out KL divergence from 0.050 to 0.049.\n\nWhat the \"Pi\" agent harness used in the agentic tests is. The card names it but does not explain it. Before\n\nMeta's Muse-Glimmer-1.5-30B is a BF16 model of 55.71 GB, according to Ora Computing's card [1]. Meta's card lists the model's release as \"December 2026\" [2].\n\nNow\n\nOra Computing offers 10.74 GB and 8.88 GB GGUF files of the language model, under Apache 2.0 [1]. Ora Computing reports 99.5% and 98.9% accuracy retention in its own text-only tests [1]. Users of the earlier 2.5bpw file are told they can re-download it \"for improved long-context tool-calling stability\" [1].\n\nWhat it means — DECHIVE's read\n\nThe main change is size. Per Ora Computing's numbers, a 30B-class model now fits in the memory of one 16 GB consumer GPU for text work.\n\nThe accuracy numbers are Ora Computing's own. They come from vLLM, not llama.cpp. In a short web search on January 2, 2027, DECHIVE did not find outside tests of them. Treat them as the publisher's results.\n\nSmall gaps may not mean much. On DeepSWE v1.1, the standard error (4.5) is larger than the difference (+1.8). Ora Computing itself says retention above 100% is noise. So DECHIVE would not read the 2.5bpw file as \"better\" than the original.\n\nIf you need image input, you are on your own. Ora Computing did not test vision, and the vision encoder adds a separate 3.9 GB file. Use case A — Running a 30B-class model at home for text\n\nWho it's for: people with one 16 GB GPU who use llama.cpp.\n\nHow to start: read the usage section of the model card [1]. The card's example command loads the 3.1bpw file with llama-server -hf oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF:3.1bpw and a 65,536-token context.\n\nWatch out: Ora Computing's 16 GB claim is for a machine without a display. A GPU that also drives your screen has less free memory.\n\nUse case B — Local agentic coding tools\n\nWho it's for: developers who run coding agents against a local model.\n\nHow to start: the 2.5bpw (v2) file is the one Ora Computing tested on DeepSWE v1.1 and Terminal-Bench 2.1 [1]. If you downloaded the 2.5bpw file before the December 28, 2026 update [3], download it again.\n\nWatch out: Ora Computing tested with the \"Pi\" agent harness named on the card. Your own agent and settings may give different results.\n\nUse case C — Image tasks\n\nWho it's for: people who want to send pictures or screenshots to the model.\n\nHow to start: get the 3.9 GB vision encoder from Unsloth's repository, as the card describes [1].\n\nWatch out: no vision results exist for Ora Computing's files. Test on your own images before you rely on it.\n\nSources checked\n\nOra Computing, \"oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF · Hugging Face,\" model card, no date on page — two GGUF files, 3.1bpw (v2) 10.74 GB / 3.08 bpw and 2.5bpw (v2) 8.88 GB / 2.55 bpw, original BF16 55.71 GB, 27.9B-parameter language model, \"up to 6× smaller,\" Apache License 2.0 inherited from the base model, accuracy retention 99.5% and 98.9% over eight benchmarks, \"we did not evaluate vision,\" vLLM 0.32.0 with dequantized weights, BFCL handler note, Unsloth and ISTA comparison, DeepSWE v1.1 and Terminal-Bench 2.1 for 2.5bpw only, RTX 4090 and RTX 5060 Ti speeds and memory, 16 GB fit with drafter and 65,536-token context, DFlash-2 drafter 1.9 GB, separate 3.9 GB vision encoder from Unsloth, llama.cpp v1.2.0, re-download note for the 2.5bpw file.\n\nMeta, \"meta-models/Muse-Glimmer-1.5-30B · Hugging Face,\" model card — authors Meta Superintelligence Labs, Apache 2.0, release \"December 2026.\"\n\nOra Computing, \"Commits · oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF,\" Hugging Face — first upload December 22, 2026; 2.5bpw v2 on December 28, 2026; 3.1bpw v2 on December 31, 2026.",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "ba",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1",
+            "_type": "link",
+            "href": "https://huggingface.co/oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l4",
+            "_type": "link",
+            "href": "https://huggingface.co/oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l7",
+            "_type": "link",
+            "href": "https://huggingface.co/oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s0",
+            "marks": [],
+            "text": "Ora Computing has released Meta's Muse-Glimmer-1.5-30B as two GGUF files for llama.cpp: a 3.1bpw file of 10.74 GB and a 2.5bpw file of 8.88 GB "
+          },
+          { "_type": "span", "_key": "s2", "marks": ["l1"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s3",
+            "marks": [],
+            "text": ". The original BF16 model is 55.71 GB, according to Ora's model card "
+          },
+          { "_type": "span", "_key": "s5", "marks": ["l4"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s6",
+            "marks": [],
+            "text": ". Ora Computing's files are released under the Apache License 2.0 "
+          },
+          { "_type": "span", "_key": "s8", "marks": ["l7"], "text": "[1]" },
+          { "_type": "span", "_key": "s9", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bf",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lc",
+            "_type": "link",
+            "href": "https://huggingface.co/oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sb",
+            "marks": [],
+            "text": "Ora Computing's results are text-only. The model card says: \"we did not evaluate vision\" "
+          },
+          { "_type": "span", "_key": "sd", "marks": ["lc"], "text": "[1]" },
+          { "_type": "span", "_key": "se", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bh",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sg",
+            "marks": [],
+            "text": "Dates and scope"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bp",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lj",
+            "_type": "link",
+            "href": "https://huggingface.co/oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF",
+            "openInNewTab": true
+          },
+          {
+            "_key": "lm",
+            "_type": "link",
+            "href": "https://huggingface.co/oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF/commits/main",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "si",
+            "marks": [],
+            "text": "Announced: No date appears on Ora Computing's model card "
+          },
+          { "_type": "span", "_key": "sk", "marks": ["lj"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "sl",
+            "marks": [],
+            "text": ". The repository's commit history shows the first upload on December 22, 2026, a 2.5bpw \"v2\" update on December 28, 2026, and a 3.1bpw \"v2\" update on December 31, 2026 "
+          },
+          { "_type": "span", "_key": "sn", "marks": ["lm"], "text": "[3]" },
+          {
+            "_type": "span",
+            "_key": "so",
+            "marks": [],
+            "text": ". The commit page does not show a time zone. In a web search on January 2, 2027, DECHIVE found no separate Ora Computing blog post or press release."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "br",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sq",
+            "marks": [],
+            "text": "Recorded by DECHIVE: January 2, 2027, 12:00 KST"
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "bz",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lt",
+            "_type": "link",
+            "href": "https://huggingface.co/oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF",
+            "openInNewTab": true
+          },
+          {
+            "_key": "lw",
+            "_type": "link",
+            "href": "https://huggingface.co/oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "ss",
+            "marks": [],
+            "text": "Availability: Download from Hugging Face, for llama.cpp "
+          },
+          { "_type": "span", "_key": "su", "marks": ["lt"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "sv",
+            "marks": [],
+            "text": ". Ora Computing says it tested with llama.cpp v1.2.0 "
+          },
+          { "_type": "span", "_key": "sx", "marks": ["lw"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "sy",
+            "marks": [],
+            "text": ". Regions: not stated in official sources."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b11",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s10",
+            "marks": [],
+            "text": "What was announced"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b19",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l13",
+            "_type": "link",
+            "href": "https://huggingface.co/oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l16",
+            "_type": "link",
+            "href": "https://huggingface.co/oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s12",
+            "marks": [],
+            "text": "Ora Computing's repository holds two quantized versions of Muse-Glimmer-1.5-30B "
+          },
+          { "_type": "span", "_key": "s14", "marks": ["l13"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s15",
+            "marks": [],
+            "text": ". Quantization stores each model weight in fewer bits, so the file gets smaller. The card's opening line calls the files \"up to 6× smaller\" "
+          },
+          { "_type": "span", "_key": "s17", "marks": ["l16"], "text": "[1]" },
+          { "_type": "span", "_key": "s18", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1e",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1b",
+            "_type": "link",
+            "href": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1a",
+            "marks": [],
+            "text": "The base model, Muse-Glimmer-1.5-30B, is listed on Hugging Face under Meta's meta-models organization. Meta's model card names the authors as Meta Superintelligence Labs and gives the license as Apache 2.0 "
+          },
+          { "_type": "span", "_key": "s1c", "marks": ["l1b"], "text": "[2]" },
+          { "_type": "span", "_key": "s1d", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t1j",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r1f",
+            "cells": [
+              "File",
+              "Size",
+              "Bits per weight",
+              "Accuracy retention (Ora's text-only tests)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1g",
+            "cells": ["Original (BF16)", "55.71 GB", "16.00", "100%"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1h",
+            "cells": ["Ora 3.1bpw (v2)", "10.74 GB", "3.08", "99.5%"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1i",
+            "cells": ["Ora 2.5bpw (v2)", "8.88 GB", "2.55", "98.9%"]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1r",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1l",
+            "_type": "link",
+            "href": "https://huggingface.co/oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l1o",
+            "_type": "link",
+            "href": "https://huggingface.co/oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1k",
+            "marks": [],
+            "text": "Source for the table: Ora Computing's model card "
+          },
+          { "_type": "span", "_key": "s1m", "marks": ["l1l"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s1n",
+            "marks": [],
+            "text": ". The sizes cover the language model only, which the card gives as 27.9B parameters "
+          },
+          { "_type": "span", "_key": "s1p", "marks": ["l1o"], "text": "[1]" },
+          { "_type": "span", "_key": "s1q", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "relatedImage",
+        "_key": "i1s",
+        "alt": "Bar chart titled \"Muse-Glimmer-1.5-30B: file size by version,\" with the subtitle \"Language model only. The 3.9 GB vision encoder is a separate file.\" Three bars: Original (BF16), 55.71 GB; Ora 3.1bpw (v2), 10.74 GB with 99.5% retention; Ora 2.5bpw (v2), 8.88 GB with 98.9% retention. A note below says retention comes from Ora's own text-only tests on eight benchmarks, run in vLLM, and that vision was not evaluated.",
+        "caption": "Ora's two files are a fraction of the 55.71 GB original, but the retention numbers are Ora's own text-only tests. Information: Ora Computing · DECHIVE",
+        "asset": {
+          "_id": "042606f9afb292f8b6d4a7d8fe03a71e62c9d6ad-1672x941",
+          "url": "/media/042606f9afb292f8b6d4a7d8fe03a71e62c9d6ad-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
+        "_type": "block",
+        "_key": "b1u",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1t",
+            "marks": [],
+            "text": "How does Ora Computing measure accuracy?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b25",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1w",
+            "_type": "link",
+            "href": "https://huggingface.co/oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l1z",
+            "_type": "link",
+            "href": "https://huggingface.co/oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l22",
+            "_type": "link",
+            "href": "https://huggingface.co/oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1v",
+            "marks": [],
+            "text": "Ora Computing's \"accuracy retention\" is the mean, over eight benchmarks, of each score divided by the original model's score "
+          },
+          { "_type": "span", "_key": "s1x", "marks": ["l1w"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s1y",
+            "marks": [],
+            "text": ". The eight benchmarks are IFEval, MBPP+, AIME26, GPQA Diamond, LiveCodeBench v6, tau2-bench retail, BFCL single-turn and BFCL multi-turn "
+          },
+          { "_type": "span", "_key": "s20", "marks": ["l1z"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s21",
+            "marks": [],
+            "text": ". The card says a value above 100% \"is noise, not an improvement\" "
+          },
+          { "_type": "span", "_key": "s23", "marks": ["l22"], "text": "[1]" },
+          { "_type": "span", "_key": "s24", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2a",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l27",
+            "_type": "link",
+            "href": "https://huggingface.co/oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s26",
+            "marks": [],
+            "text": "The card lists three limits on these numbers "
+          },
+          { "_type": "span", "_key": "s28", "marks": ["l27"], "text": "[1]" },
+          { "_type": "span", "_key": "s29", "marks": [], "text": ":" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2c",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2b",
+            "marks": [],
+            "text": "All results are text-only. Ora Computing did not evaluate vision."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2e",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2d",
+            "marks": [],
+            "text": "The tests ran in vLLM 0.32.0, with the GGUF weights dequantized to BF16. So the scores do not cover llama.cpp's own kernels."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2g",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2f",
+            "marks": [],
+            "text": "BFCL scores used the OpenAI function-calling handler. The card says they are not comparable with BFCL's own handlers."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2l",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2i",
+            "_type": "link",
+            "href": "https://huggingface.co/oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2h",
+            "marks": [],
+            "text": "The card also compares other GGUF files in Ora Computing's own tests "
+          },
+          { "_type": "span", "_key": "s2j", "marks": ["l2i"], "text": "[1]" },
+          { "_type": "span", "_key": "s2k", "marks": [], "text": ":" }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t2r",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r2m",
+            "cells": ["File (Ora's test)", "Size", "Accuracy retention"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2n",
+            "cells": ["Unsloth UD-IQ2_XXS", "10.74 GB", "99.2%"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2o",
+            "cells": ["ISTA GSQ-RCO IQ2_XS", "10.99 GB", "97.8%"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2p",
+            "cells": ["Ora 3.1bpw (v2)", "10.74 GB", "99.5%"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r2q",
+            "cells": ["Ora 2.5bpw (v2)", "8.88 GB", "98.9%"]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2z",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2t",
+            "_type": "link",
+            "href": "https://huggingface.co/oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l2w",
+            "_type": "link",
+            "href": "https://huggingface.co/oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2s",
+            "marks": [],
+            "text": "For long agentic coding tasks, the card tested only the 2.5bpw (v2) file against the original "
+          },
+          { "_type": "span", "_key": "s2u", "marks": ["l2t"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s2v",
+            "marks": [],
+            "text": ". On DeepSWE v1.1, the 2.5bpw file scored 68.1 and the original 66.4; the card gives the paired difference as +1.8 ± 4.5, where ± is one standard error. On Terminal-Bench 2.1, both scored 74.2 "
+          },
+          { "_type": "span", "_key": "s2x", "marks": ["l2w"], "text": "[1]" },
+          { "_type": "span", "_key": "s2y", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b31",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s30",
+            "marks": [],
+            "text": "What hardware does Ora Computing say it needs?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b39",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l33",
+            "_type": "link",
+            "href": "https://huggingface.co/oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l36",
+            "_type": "link",
+            "href": "https://huggingface.co/oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s32",
+            "marks": [],
+            "text": "Ora Computing's card says: \"Both models fit on a 16 GB GPU with the drafter and a 65,536-token context\" "
+          },
+          { "_type": "span", "_key": "s34", "marks": ["l33"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s35",
+            "marks": [],
+            "text": ". The card tested this on an RTX 5060 Ti (16 GB). It says the largest case, 3.1bpw with the drafter, leaves about 3 GB free on a machine without a display "
+          },
+          { "_type": "span", "_key": "s37", "marks": ["l36"], "text": "[1]" },
+          { "_type": "span", "_key": "s38", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3h",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3b",
+            "_type": "link",
+            "href": "https://huggingface.co/oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l3e",
+            "_type": "link",
+            "href": "https://huggingface.co/oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3a",
+            "marks": [],
+            "text": "The \"drafter\" is Meta's DFlash-2 drafter, a 1.9 GB file in the same repository, used for speculative decoding "
+          },
+          { "_type": "span", "_key": "s3c", "marks": ["l3b"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s3d",
+            "marks": [],
+            "text": ". Ora Computing's speed results in llama.cpp "
+          },
+          { "_type": "span", "_key": "s3f", "marks": ["l3e"], "text": "[1]" },
+          { "_type": "span", "_key": "s3g", "marks": [], "text": ":" }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t3n",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r3i",
+            "cells": [
+              "GPU",
+              "File",
+              "Without drafter",
+              "With drafter",
+              "GPU memory (without / with)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3j",
+            "cells": [
+              "RTX 4090",
+              "3.1bpw",
+              "68.9 tokens/s",
+              "109.2 tokens/s",
+              "11.6 / 14.2 GB"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3k",
+            "cells": [
+              "RTX 4090",
+              "2.5bpw",
+              "77.6 tokens/s",
+              "119.3 tokens/s",
+              "9.8 / 12.4 GB"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3l",
+            "cells": [
+              "RTX 5060 Ti (16 GB)",
+              "3.1bpw",
+              "33.1 tokens/s",
+              "51.2 tokens/s",
+              "11.3 / 13.9 GB"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3m",
+            "cells": [
+              "RTX 5060 Ti (16 GB)",
+              "2.5bpw",
+              "36.5 tokens/s",
+              "49.7 tokens/s",
+              "9.5 / 12.1 GB"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3s",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3p",
+            "_type": "link",
+            "href": "https://huggingface.co/oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3o",
+            "marks": [],
+            "text": "The card says the drafter speedup on the RTX 4090 differs by task: about 2× on math and JSON, 1.4× on code and 1.2× on a short story "
+          },
+          { "_type": "span", "_key": "s3q", "marks": ["l3p"], "text": "[1]" },
+          { "_type": "span", "_key": "s3r", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3u",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3t",
+            "marks": [],
+            "text": "How do you use images with it?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b47",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3w",
+            "_type": "link",
+            "href": "https://huggingface.co/oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l41",
+            "_type": "link",
+            "href": "https://huggingface.co/oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l44",
+            "_type": "link",
+            "href": "https://huggingface.co/oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3v",
+            "marks": [],
+            "text": "The vision encoder is not in Ora Computing's repository "
+          },
+          { "_type": "span", "_key": "s3x", "marks": ["l3w"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s3y",
+            "marks": [],
+            "text": ". For image input, the card says to download a separate 3.9 GB file, "
+          },
+          {
+            "_type": "span",
+            "_key": "s3z",
+            "marks": ["code"],
+            "text": "mmproj-Muse-Glimmer-1.5-30B-BF16.gguf"
+          },
+          {
+            "_type": "span",
+            "_key": "s40",
+            "marks": [],
+            "text": ", from Unsloth's GGUF repository "
+          },
+          { "_type": "span", "_key": "s42", "marks": ["l41"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s43",
+            "marks": [],
+            "text": ". Ora Computing did not test image quality with its quantized files "
+          },
+          { "_type": "span", "_key": "s45", "marks": ["l44"], "text": "[1]" },
+          { "_type": "span", "_key": "s46", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b49",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s48",
+            "marks": [],
+            "text": "What the official sources don't say"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4b",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4a",
+            "marks": [],
+            "text": "A release date. Ora Computing's card has none; only the commit history shows dates."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4d",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4c",
+            "marks": [],
+            "text": "Any vision or image results for the quantized files."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4f",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4e",
+            "marks": [],
+            "text": "Whether the 16 GB fit includes the 3.9 GB vision encoder. The card says all its results are text-only, and its memory figures do not mention the vision encoder."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4h",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4g",
+            "marks": [],
+            "text": "Scores measured inside llama.cpp itself. The card's scores come from vLLM with dequantized weights."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4j",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4i",
+            "marks": [],
+            "text": "Long agentic coding results (DeepSWE, Terminal-Bench) for the 3.1bpw file."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4l",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4k",
+            "marks": [],
+            "text": "Who Ora Computing is. The card says only \"Quantized by Ora Computing.\""
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4n",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4m",
+            "marks": [],
+            "text": "How the 3.1bpw v2 file was changed. The card describes a revised layer allocation only for the 2.5bpw v2 file. For 3.1bpw, the card gives only a result: at the same 10.74 GB size, v2 lowers held-out KL divergence from 0.050 to 0.049."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4p",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4o",
+            "marks": [],
+            "text": "What the \"Pi\" agent harness used in the agentic tests is. The card names it but does not explain it."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      }
+    ],
+    "changes": [
+      {
+        "_type": "block",
+        "_key": "b4r",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s4q", "marks": [], "text": "Before" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4z",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4t",
+            "_type": "link",
+            "href": "https://huggingface.co/oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l4w",
+            "_type": "link",
+            "href": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4s",
+            "marks": [],
+            "text": "Meta's Muse-Glimmer-1.5-30B is a BF16 model of 55.71 GB, according to Ora Computing's card "
+          },
+          { "_type": "span", "_key": "s4u", "marks": ["l4t"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s4v",
+            "marks": [],
+            "text": ". Meta's card lists the model's release as \"December 2026\" "
+          },
+          { "_type": "span", "_key": "s4x", "marks": ["l4w"], "text": "[2]" },
+          { "_type": "span", "_key": "s4y", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b51",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s50", "marks": [], "text": "Now" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5c",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l53",
+            "_type": "link",
+            "href": "https://huggingface.co/oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l56",
+            "_type": "link",
+            "href": "https://huggingface.co/oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l59",
+            "_type": "link",
+            "href": "https://huggingface.co/oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s52",
+            "marks": [],
+            "text": "Ora Computing offers 10.74 GB and 8.88 GB GGUF files of the language model, under Apache 2.0 "
+          },
+          { "_type": "span", "_key": "s54", "marks": ["l53"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s55",
+            "marks": [],
+            "text": ". Ora Computing reports 99.5% and 98.9% accuracy retention in its own text-only tests "
+          },
+          { "_type": "span", "_key": "s57", "marks": ["l56"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s58",
+            "marks": [],
+            "text": ". Users of the earlier 2.5bpw file are told they can re-download it \"for improved long-context tool-calling stability\" "
+          },
+          { "_type": "span", "_key": "s5a", "marks": ["l59"], "text": "[1]" },
+          { "_type": "span", "_key": "s5b", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5e",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5d",
+            "marks": [],
+            "text": "What it means — DECHIVE's read"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5g",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5f",
+            "marks": [],
+            "text": "The main change is size. Per Ora Computing's numbers, a 30B-class model now fits in the memory of one 16 GB consumer GPU for text work."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5i",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5h",
+            "marks": [],
+            "text": "The accuracy numbers are Ora Computing's own. They come from vLLM, not llama.cpp. In a short web search on January 2, 2027, DECHIVE did not find outside tests of them. Treat them as the publisher's results."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5k",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5j",
+            "marks": [],
+            "text": "Small gaps may not mean much. On DeepSWE v1.1, the standard error (4.5) is larger than the difference (+1.8). Ora Computing itself says retention above 100% is noise. So DECHIVE would not read the 2.5bpw file as \"better\" than the original."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5m",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5l",
+            "marks": [],
+            "text": "If you need image input, you are on your own. Ora Computing did not test vision, and the vision encoder adds a separate 3.9 GB file."
+          }
+        ]
+      }
+    ],
+    "possibilities": [
+      {
+        "_type": "block",
+        "_key": "b5o",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5n",
+            "marks": [],
+            "text": "Use case A — Running a 30B-class model at home for text"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5q",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5p",
+            "marks": [],
+            "text": "Who it's for: people with one 16 GB GPU who use llama.cpp."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5x",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5s",
+            "_type": "link",
+            "href": "https://huggingface.co/oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5r",
+            "marks": [],
+            "text": "How to start: read the usage section of the model card "
+          },
+          { "_type": "span", "_key": "s5t", "marks": ["l5s"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s5u",
+            "marks": [],
+            "text": ". The card's example command loads the 3.1bpw file with "
+          },
+          {
+            "_type": "span",
+            "_key": "s5v",
+            "marks": ["code"],
+            "text": "llama-server -hf oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF:3.1bpw"
+          },
+          {
+            "_type": "span",
+            "_key": "s5w",
+            "marks": [],
+            "text": " and a 65,536-token context."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5z",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5y",
+            "marks": [],
+            "text": "Watch out: Ora Computing's 16 GB claim is for a machine without a display. A GPU that also drives your screen has less free memory."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b61",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s60",
+            "marks": [],
+            "text": "Use case B — Local agentic coding tools"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b63",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s62",
+            "marks": [],
+            "text": "Who it's for: developers who run coding agents against a local model."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6b",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l65",
+            "_type": "link",
+            "href": "https://huggingface.co/oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l68",
+            "_type": "link",
+            "href": "https://huggingface.co/oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF/commits/main",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s64",
+            "marks": [],
+            "text": "How to start: the 2.5bpw (v2) file is the one Ora Computing tested on DeepSWE v1.1 and Terminal-Bench 2.1 "
+          },
+          { "_type": "span", "_key": "s66", "marks": ["l65"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s67",
+            "marks": [],
+            "text": ". If you downloaded the 2.5bpw file before the December 28, 2026 update "
+          },
+          { "_type": "span", "_key": "s69", "marks": ["l68"], "text": "[3]" },
+          {
+            "_type": "span",
+            "_key": "s6a",
+            "marks": [],
+            "text": ", download it again."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6d",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6c",
+            "marks": [],
+            "text": "Watch out: Ora Computing tested with the \"Pi\" agent harness named on the card. Your own agent and settings may give different results."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6f",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6e",
+            "marks": [],
+            "text": "Use case C — Image tasks"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6h",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6g",
+            "marks": [],
+            "text": "Who it's for: people who want to send pictures or screenshots to the model."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6m",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6j",
+            "_type": "link",
+            "href": "https://huggingface.co/oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6i",
+            "marks": [],
+            "text": "How to start: get the 3.9 GB vision encoder from Unsloth's repository, as the card describes "
+          },
+          { "_type": "span", "_key": "s6k", "marks": ["l6j"], "text": "[1]" },
+          { "_type": "span", "_key": "s6l", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6o",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6n",
+            "marks": [],
+            "text": "Watch out: no vision results exist for Ora Computing's files. Test on your own images before you rely on it."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6q",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6p",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6v",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6s",
+            "_type": "link",
+            "href": "https://huggingface.co/oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6r",
+            "marks": [],
+            "text": "Ora Computing, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s6t",
+            "marks": ["l6s"],
+            "text": "oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF · Hugging Face"
+          },
+          {
+            "_type": "span",
+            "_key": "s6u",
+            "marks": [],
+            "text": ",\" model card, no date on page — two GGUF files, 3.1bpw (v2) 10.74 GB / 3.08 bpw and 2.5bpw (v2) 8.88 GB / 2.55 bpw, original BF16 55.71 GB, 27.9B-parameter language model, \"up to 6× smaller,\" Apache License 2.0 inherited from the base model, accuracy retention 99.5% and 98.9% over eight benchmarks, \"we did not evaluate vision,\" vLLM 0.32.0 with dequantized weights, BFCL handler note, Unsloth and ISTA comparison, DeepSWE v1.1 and Terminal-Bench 2.1 for 2.5bpw only, RTX 4090 and RTX 5060 Ti speeds and memory, 16 GB fit with drafter and 65,536-token context, DFlash-2 drafter 1.9 GB, separate 3.9 GB vision encoder from Unsloth, llama.cpp v1.2.0, re-download note for the 2.5bpw file."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b70",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6x",
+            "_type": "link",
+            "href": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s6w", "marks": [], "text": "Meta, \"" },
+          {
+            "_type": "span",
+            "_key": "s6y",
+            "marks": ["l6x"],
+            "text": "meta-models/Muse-Glimmer-1.5-30B · Hugging Face"
+          },
+          {
+            "_type": "span",
+            "_key": "s6z",
+            "marks": [],
+            "text": ",\" model card — authors Meta Superintelligence Labs, Apache 2.0, release \"December 2026.\""
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b75",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l72",
+            "_type": "link",
+            "href": "https://huggingface.co/oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF/commits/main",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s71",
+            "marks": [],
+            "text": "Ora Computing, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s73",
+            "marks": ["l72"],
+            "text": "Commits · oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF"
+          },
+          {
+            "_type": "span",
+            "_key": "s74",
+            "marks": [],
+            "text": ",\" Hugging Face — first upload December 22, 2026; 2.5bpw v2 on December 28, 2026; 3.1bpw v2 on December 31, 2026."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      }
+    ],
+    "officialLink": "https://huggingface.co/oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF",
+    "officialLinkLabel": "Ora Computing — Muse-Glimmer-1.5-30B-Ora-GGUF model card on Hugging Face"
+  },
+  {
     "_id": "ai-update-river-1-base-2-66t-moe-open-weights",
     "title": "River AI opens 2.66T-parameter River-1 Base; not tuned for chat",
     "summary": "River AI released River-1 Base on December 31, 2026: an open-weight MoE base model with about 2.66T total and 52.8B active parameters per token. It supports a 1M-token context, is not chat-tuned, and its BF16 weights take about 4,957 GiB.",
