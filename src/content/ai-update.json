@@ -6830,6 +6830,1480 @@
     "officialLinkLabel": "AWS — What's New: Kimi K3.2 Flash now available on Amazon Bedrock"
   },
   {
+    "_id": "ai-update-river-1-base-2-66t-moe-open-weights",
+    "title": "River AI opens 2.66T-parameter River-1 Base; not tuned for chat",
+    "summary": "River AI released River-1 Base on December 31, 2026: an open-weight MoE base model with about 2.66T total and 52.8B active parameters per token. It supports a 1M-token context, is not chat-tuned, and its BF16 weights take about 4,957 GiB.",
+    "slug": "river-1-base-2-66t-moe-open-weights",
+    "publishedAt": "2027-01-02T03:00:00.000Z",
+    "updatedAt": "2027-01-02T00:18:59+09:00",
+    "thumbnail": {
+      "_type": "image",
+      "alt": "River AI's official announcement page for River-1-Base, titled \"Introducing River-1-Base\" with the subtitle \"Open-Weight Pretraining Beyond Frontier Efficiency,\" dated Dec 31, 2026 and credited to The River AI Team. The intro text mentions 2.66 trillion parameters, 52.8B active per token and a native 1M-token context, above a \"Download weights on Hugging Face\" button.",
+      "caption": "Source: River AI official River-1-Base announcement page (screenshot)",
+      "asset": {
+        "_id": "babfe28408c4312bcbbb3cf45288c51073dce13b-1672x941",
+        "url": "/media/babfe28408c4312bcbbb3cf45288c51073dce13b-1672x941",
+        "metadata": {
+          "dimensions": {
+            "width": 1672,
+            "height": 941,
+            "aspectRatio": 1.7768331562167907
+          }
+        }
+      }
+    },
+    "bodyText": "River AI released the weights of River-1 Base, a Mixture-of-Experts (MoE) base model, on Hugging Face on December 31, 2026 [1] [4]. The River-1 Base model card lists about 2.66T total parameters and about 52.8B active parameters per token [2]. River-1 Base reads up to 1,048,576 tokens of context, and the card calls it \"a pretrained base checkpoint, not an instruction-tuned or chat model\" [2].\n\nRiver-1 Base is large to download. The model card lists 254 safetensors shards, 4,957.64 GiB (5.32 TB), stored in BF16 [2]. The weights come under the River Open Model License Agreement [2] [3].\n\nDates and scope\n\nAnnounced: December 31, 2026, in River AI's blog post \"Introducing River-1-Base,\" credited to The River AI Team [1]. The Hugging Face commit history lists the first commit, \"Initial release of River-1-Base,\" on December 31, 2026 [4]. The exact time and time zone: not confirmed by DECHIVE. The model card itself shows no release date [2].\n\nRecorded by DECHIVE: January 2, 2027, 12:00 KST\n\nAvailability: Weights on Hugging Face as riverai-org/River-1-Base [2]. River AI also offers post-training through the River API, with River Cloud or River Cluster for deployment [1]. Countries and prices for the weights: not stated in official sources.\n\nWhat is River-1 Base?\n\nRiver-1 Base is a pretrained base model. A base model continues text; it is not set up to follow instructions or chat. The model card recommends \"raw document/code completion prompts\" [2].\n\nHow was River-1 Base trained?\n\nRiver AI's blog post says a team of 4 built River-1 Base in roughly 60 days on 2,304 NVIDIA GB300 GPUs [1]. The post says the entire run used roughly 1.38M GB300 GPU-hours, or about $7.5M all-in at an example rate of $5.45 per hour [1]. The post does not say whether this $7.5M figure includes post-training.\n\nThe context grew in steps, according to the post: 14.05T tokens at 16K, then 1.19T tokens at 262K, then a 178B-token cooldown at 1M [1].\n\nRiver AI says River-1 Base beats DeepSeek-V4-Pro-Base on many tests in its own harness. The blog labels these evaluations as self-reported [1]. The post also says River-1 Base trails DeepSeek-V4-Pro-Base on SimpleQA and TriviaQA [1]. DECHIVE did not run or check these scores.\n\nWhat do you need to run River-1 Base?\n\nThe model card's serving notes put two Engram memory tables, 437.1 GiB combined, in CPU memory [2]. GPU memory holds the remaining weights, about 1.71 TiB packed in NVFP4/MXFP8, across EP16 [2]. The card says device_map=\"auto\" is meant for smaller test configs or multi-GPU hosts with enough total GPU memory [2].\n\nThe model loads with the transformers library and needs trust_remote_code=True, so it runs River AI's own model code [2].\n\nWhat does the River Open Model License allow?\n\nThe LICENSE file in the repository shows an effective date of December 31, 2026 [3]. River AI's blog post says the license permits commercial use, fine-tuning, RL, distillation and redistribution [1]. The LICENSE text itself grants a perpetual, worldwide, royalty-free license to reproduce, modify and distribute; the word \"commercial\" appears only in the liability clause (Section 8), not in the grant [3].\n\nThe license changed on release day. The commit history shows two license updates on December 31, 2026, the last one titled \"Update license to River Open Model License Agreement\" [4]. Read the current LICENSE file before you use the weights.\n\nWhat the official sources don't say\n\nThe exact release time and time zone.\n\nWhether River AI will publish an instruction-tuned or chat version. The blog points to post-training through the River API instead [1].\n\nHow many GPUs, or which GPUs, you need for full serving. The card gives memory figures, not a parts list.\n\nWhich datasets make up the 15.42T training tokens.\n\nWhether the ~$7.5M all-in cost includes post-training.\n\nAny benchmark run by someone other than River AI.\n\nCommercial use in the LICENSE grant. Only the blog post says commercial use is allowed.\n\nA license version number. Before\n\nThe River-1 Base repository on Hugging Face shows no commits before December 31, 2026 [4]. River AI's blog compares River-1 Base with an earlier River-0-Base trained on 6.5T tokens [1].\n\nNow\n\nRiver-1 Base weights are on Hugging Face under the River Open Model License Agreement [2] [3]. The model has about 2.66T total parameters, about 52.8B active per token, and a 1M-token context, and it is not tuned for chat [2].\n\nWhat it means — DECHIVE's read\n\nRiver-1 Base is a starting point, not a finished assistant. Most people who want to chat with it will need a tuned version, and no official one is listed.\n\nThe size is a barrier. The card's serving notes split the weights between CPU memory and GPU memory across EP16, which points to multi-GPU setups. So River-1 Base looks aimed at labs and companies with GPU clusters. That is DECHIVE's reading; River AI does not say who the audience is.\n\nThe naming rule matters for anyone who fine-tunes and shares. A released model built from River-1 Base must carry \"River\" in its name, under Section 10 of the LICENSE file.\n\nTreat the speed and score claims as River AI's own. The blog marks its evaluations as self-reported. Use case A — Researchers who study base models\n\nWho it's for: people who compare pretrained models on completion tasks or long context.\n\nHow to start: read the model card [2] and use raw document or code completion prompts, as it recommends.\n\nWatch out: chat-style prompts are not what the card recommends. Compare against River AI's numbers only if you use the same setup.\n\nUse case B — Teams that plan to fine-tune and release a model\n\nWho it's for: companies or groups that want their own tuned model built on open weights.\n\nHow to start: read the LICENSE file [3], especially Sections 4, 10 and 11. River AI also offers post-training through its API [1].\n\nWatch out: a released model must have \"River\" in its name. The license changed twice on release day, so check the current version.\n\nUse case C — Infrastructure teams sizing hardware\n\nWho it's for: people who plan storage and GPU memory for large models.\n\nHow to start: use the card's serving notes: 437.1 GiB of Engram tables in CPU memory and about 1.71 TiB of packed weights in GPU memory [2].\n\nWatch out: the download is 4,957.64 GiB (5.32 TB) in BF16. The card does not name a GPU count for full serving.\n\nSources checked\n\nRiver AI, \"Introducing River-1-Base: Open-Weight Pretraining Beyond Frontier Efficiency,\" December 31, 2026 — date, The River AI Team, team of 4, about 60 days, 2,304 NVIDIA GB300 GPUs, about 1.38M GB300 GPU-hours and about $7.5M all-in at an example $5.45/hour, context steps (14.05T at 16K, 1.19T at 262K, 178B at 1M), self-reported evaluations, trails DeepSeek-V4-Pro-Base on SimpleQA and TriviaQA, River-0-Base (6.5T tokens), license permits commercial use, fine-tuning, RL, distillation and redistribution, post-training through River API, River Cloud and River Cluster.\n\nRiver AI, \"River-1 Base,\" Hugging Face model card — about 2.66T total and 52.8B active non-embedding matmul parameters per token, 50.4× sparsity, 2.7T page metadata, 62 layers, 1,536 routed experts (top-16) plus 2 shared, 1,048,576-token context, 15.42T tokens, base checkpoint not instruction-tuned or chat, raw completion prompts, 254 shards, 4,957.64 GiB (5.32 TB) in BF16 with some FP32 parts, River Open Model License Agreement, Engram tables 437.1 GiB on CPU, about 1.71 TiB packed in GPU memory across EP16, device_map=\"auto\" note, trust_remote_code=True, no release date shown.\n\nRiver AI, \"LICENSE\" (River Open Model License Agreement), Hugging Face repository — effective date December 31, 2026, perpetual worldwide royalty-free license, \"commercial\" only in Section 8, Sections 3, 4, 10 and 11.\n\nHugging Face, \"River-1-Base commit history\" — \"Initial release of River-1-Base\" and two license updates, all dated December 31, 2026.",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "bd",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1",
+            "_type": "link",
+            "href": "https://river.ai/river-1-base",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l4",
+            "_type": "link",
+            "href": "https://huggingface.co/riverai-org/River-1-Base/commits/main",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l7",
+            "_type": "link",
+            "href": "https://huggingface.co/riverai-org/River-1-Base",
+            "openInNewTab": true
+          },
+          {
+            "_key": "la",
+            "_type": "link",
+            "href": "https://huggingface.co/riverai-org/River-1-Base",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s0",
+            "marks": [],
+            "text": "River AI released the weights of River-1 Base, a Mixture-of-Experts (MoE) base model, on Hugging Face on December 31, 2026 "
+          },
+          { "_type": "span", "_key": "s2", "marks": ["l1"], "text": "[1]" },
+          { "_type": "span", "_key": "s3", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s5", "marks": ["l4"], "text": "[4]" },
+          {
+            "_type": "span",
+            "_key": "s6",
+            "marks": [],
+            "text": ". The River-1 Base model card lists about 2.66T total parameters and about 52.8B active parameters per token "
+          },
+          { "_type": "span", "_key": "s8", "marks": ["l7"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "s9",
+            "marks": [],
+            "text": ". River-1 Base reads up to 1,048,576 tokens of context, and the card calls it \"a pretrained base checkpoint, not an instruction-tuned or chat model\" "
+          },
+          { "_type": "span", "_key": "sb", "marks": ["la"], "text": "[2]" },
+          { "_type": "span", "_key": "sc", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bo",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lf",
+            "_type": "link",
+            "href": "https://huggingface.co/riverai-org/River-1-Base",
+            "openInNewTab": true
+          },
+          {
+            "_key": "li",
+            "_type": "link",
+            "href": "https://huggingface.co/riverai-org/River-1-Base",
+            "openInNewTab": true
+          },
+          {
+            "_key": "ll",
+            "_type": "link",
+            "href": "https://huggingface.co/riverai-org/River-1-Base/blob/main/LICENSE",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "se",
+            "marks": [],
+            "text": "River-1 Base is large to download. The model card lists 254 safetensors shards, 4,957.64 GiB (5.32 TB), stored in BF16 "
+          },
+          { "_type": "span", "_key": "sg", "marks": ["lf"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "sh",
+            "marks": [],
+            "text": ". The weights come under the River Open Model License Agreement "
+          },
+          { "_type": "span", "_key": "sj", "marks": ["li"], "text": "[2]" },
+          { "_type": "span", "_key": "sk", "marks": [], "text": " " },
+          { "_type": "span", "_key": "sm", "marks": ["ll"], "text": "[3]" },
+          { "_type": "span", "_key": "sn", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bq",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sp",
+            "marks": [],
+            "text": "Dates and scope"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b11",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "ls",
+            "_type": "link",
+            "href": "https://river.ai/river-1-base",
+            "openInNewTab": true
+          },
+          {
+            "_key": "lv",
+            "_type": "link",
+            "href": "https://huggingface.co/riverai-org/River-1-Base/commits/main",
+            "openInNewTab": true
+          },
+          {
+            "_key": "ly",
+            "_type": "link",
+            "href": "https://huggingface.co/riverai-org/River-1-Base",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sr",
+            "marks": [],
+            "text": "Announced: December 31, 2026, in River AI's blog post \"Introducing River-1-Base,\" credited to The River AI Team "
+          },
+          { "_type": "span", "_key": "st", "marks": ["ls"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "su",
+            "marks": [],
+            "text": ". The Hugging Face commit history lists the first commit, \"Initial release of River-1-Base,\" on December 31, 2026 "
+          },
+          { "_type": "span", "_key": "sw", "marks": ["lv"], "text": "[4]" },
+          {
+            "_type": "span",
+            "_key": "sx",
+            "marks": [],
+            "text": ". The exact time and time zone: not confirmed by DECHIVE. The model card itself shows no release date "
+          },
+          { "_type": "span", "_key": "sz", "marks": ["ly"], "text": "[2]" },
+          { "_type": "span", "_key": "s10", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b13",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s12",
+            "marks": [],
+            "text": "Recorded by DECHIVE: January 2, 2027, 12:00 KST"
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1d",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l17",
+            "_type": "link",
+            "href": "https://huggingface.co/riverai-org/River-1-Base",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l1a",
+            "_type": "link",
+            "href": "https://river.ai/river-1-base",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s14",
+            "marks": [],
+            "text": "Availability: Weights on Hugging Face as "
+          },
+          {
+            "_type": "span",
+            "_key": "s15",
+            "marks": ["code"],
+            "text": "riverai-org/River-1-Base"
+          },
+          { "_type": "span", "_key": "s16", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s18", "marks": ["l17"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "s19",
+            "marks": [],
+            "text": ". River AI also offers post-training through the River API, with River Cloud or River Cluster for deployment "
+          },
+          { "_type": "span", "_key": "s1b", "marks": ["l1a"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s1c",
+            "marks": [],
+            "text": ". Countries and prices for the weights: not stated in official sources."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b1f",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1e",
+            "marks": [],
+            "text": "What is River-1 Base?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1k",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1h",
+            "_type": "link",
+            "href": "https://huggingface.co/riverai-org/River-1-Base",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1g",
+            "marks": [],
+            "text": "River-1 Base is a pretrained base model. A base model continues text; it is not set up to follow instructions or chat. The model card recommends \"raw document/code completion prompts\" "
+          },
+          { "_type": "span", "_key": "s1i", "marks": ["l1h"], "text": "[2]" },
+          { "_type": "span", "_key": "s1j", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t1u",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r1l",
+            "cells": ["Item", "What the official sources say"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1m",
+            "cells": [
+              "Total parameters",
+              "About 2.66T (the Hugging Face page metadata rounds this to 2.7T) [[2]](https://huggingface.co/riverai-org/River-1-Base)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1n",
+            "cells": [
+              "Active parameters",
+              "About 52.8B per token, counted as non-embedding matmul parameters; 50.4× sparsity [[2]](https://huggingface.co/riverai-org/River-1-Base)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1o",
+            "cells": [
+              "Design",
+              "MoE with 62 layers; 1,536 routed experts (top-16) plus 2 shared experts [[2]](https://huggingface.co/riverai-org/River-1-Base)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1p",
+            "cells": [
+              "Context",
+              "1,048,576 tokens (\"native 1M\") [[2]](https://huggingface.co/riverai-org/River-1-Base)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1q",
+            "cells": [
+              "Training data",
+              "15.42T tokens; no dataset list [[2]](https://huggingface.co/riverai-org/River-1-Base)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1r",
+            "cells": [
+              "Tuning",
+              "Base checkpoint; not instruction-tuned, not a chat model [[2]](https://huggingface.co/riverai-org/River-1-Base)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1s",
+            "cells": [
+              "Checkpoint size",
+              "254 safetensors shards, 4,957.64 GiB (5.32 TB), BF16; some parts in FP32 [[2]](https://huggingface.co/riverai-org/River-1-Base)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r1t",
+            "cells": [
+              "License",
+              "River Open Model License Agreement [[2]](https://huggingface.co/riverai-org/River-1-Base) [[3]](https://huggingface.co/riverai-org/River-1-Base/blob/main/LICENSE)"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "relatedImage",
+        "_key": "i1v",
+        "alt": "Chart titled \"River-1 Base: total vs. active parameters,\" subtitled \"Numbers from River AI's Hugging Face model card.\" On the left, 2.66T total parameters (about). In the middle, a grid of 50 squares with 1 square lit, labeled \"1 of 50 squares lit (card: 50.4× sparsity).\" On the right, 52.8B active per token (about). A note says the card counts active parameters as non-embedding matmul parameters, and the squares are rounded to 50 by DECHIVE.",
+        "caption": "River-1 Base holds about 2.66T parameters, but the model card says about 52.8B are active for each token. Information: River AI model card · DECHIVE",
+        "asset": {
+          "_id": "239d238c6de8e4a90948d648a6b06af1bdbfafbb-1672x941",
+          "url": "/media/239d238c6de8e4a90948d648a6b06af1bdbfafbb-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
+        "_type": "block",
+        "_key": "b1x",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1w",
+            "marks": [],
+            "text": "How was River-1 Base trained?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b25",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1z",
+            "_type": "link",
+            "href": "https://river.ai/river-1-base",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l22",
+            "_type": "link",
+            "href": "https://river.ai/river-1-base",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1y",
+            "marks": [],
+            "text": "River AI's blog post says a team of 4 built River-1 Base in roughly 60 days on 2,304 NVIDIA GB300 GPUs "
+          },
+          { "_type": "span", "_key": "s20", "marks": ["l1z"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s21",
+            "marks": [],
+            "text": ". The post says the entire run used roughly 1.38M GB300 GPU-hours, or about $7.5M all-in at an example rate of $5.45 per hour "
+          },
+          { "_type": "span", "_key": "s23", "marks": ["l22"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s24",
+            "marks": [],
+            "text": ". The post does not say whether this $7.5M figure includes post-training."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2a",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l27",
+            "_type": "link",
+            "href": "https://river.ai/river-1-base",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s26",
+            "marks": [],
+            "text": "The context grew in steps, according to the post: 14.05T tokens at 16K, then 1.19T tokens at 262K, then a 178B-token cooldown at 1M "
+          },
+          { "_type": "span", "_key": "s28", "marks": ["l27"], "text": "[1]" },
+          { "_type": "span", "_key": "s29", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2i",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2c",
+            "_type": "link",
+            "href": "https://river.ai/river-1-base",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l2f",
+            "_type": "link",
+            "href": "https://river.ai/river-1-base",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2b",
+            "marks": [],
+            "text": "River AI says River-1 Base beats DeepSeek-V4-Pro-Base on many tests in its own harness. The blog labels these evaluations as self-reported "
+          },
+          { "_type": "span", "_key": "s2d", "marks": ["l2c"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s2e",
+            "marks": [],
+            "text": ". The post also says River-1 Base trails DeepSeek-V4-Pro-Base on SimpleQA and TriviaQA "
+          },
+          { "_type": "span", "_key": "s2g", "marks": ["l2f"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s2h",
+            "marks": [],
+            "text": ". DECHIVE did not run or check these scores."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2k",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2j",
+            "marks": [],
+            "text": "What do you need to run River-1 Base?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2x",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2m",
+            "_type": "link",
+            "href": "https://huggingface.co/riverai-org/River-1-Base",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l2p",
+            "_type": "link",
+            "href": "https://huggingface.co/riverai-org/River-1-Base",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l2u",
+            "_type": "link",
+            "href": "https://huggingface.co/riverai-org/River-1-Base",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2l",
+            "marks": [],
+            "text": "The model card's serving notes put two Engram memory tables, 437.1 GiB combined, in CPU memory "
+          },
+          { "_type": "span", "_key": "s2n", "marks": ["l2m"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "s2o",
+            "marks": [],
+            "text": ". GPU memory holds the remaining weights, about 1.71 TiB packed in NVFP4/MXFP8, across EP16 "
+          },
+          { "_type": "span", "_key": "s2q", "marks": ["l2p"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "s2r",
+            "marks": [],
+            "text": ". The card says "
+          },
+          {
+            "_type": "span",
+            "_key": "s2s",
+            "marks": ["code"],
+            "text": "device_map=\"auto\""
+          },
+          {
+            "_type": "span",
+            "_key": "s2t",
+            "marks": [],
+            "text": " is meant for smaller test configs or multi-GPU hosts with enough total GPU memory "
+          },
+          { "_type": "span", "_key": "s2v", "marks": ["l2u"], "text": "[2]" },
+          { "_type": "span", "_key": "s2w", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b36",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l33",
+            "_type": "link",
+            "href": "https://huggingface.co/riverai-org/River-1-Base",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2y",
+            "marks": [],
+            "text": "The model loads with the "
+          },
+          {
+            "_type": "span",
+            "_key": "s2z",
+            "marks": ["code"],
+            "text": "transformers"
+          },
+          {
+            "_type": "span",
+            "_key": "s30",
+            "marks": [],
+            "text": " library and needs "
+          },
+          {
+            "_type": "span",
+            "_key": "s31",
+            "marks": ["code"],
+            "text": "trust_remote_code=True"
+          },
+          {
+            "_type": "span",
+            "_key": "s32",
+            "marks": [],
+            "text": ", so it runs River AI's own model code "
+          },
+          { "_type": "span", "_key": "s34", "marks": ["l33"], "text": "[2]" },
+          { "_type": "span", "_key": "s35", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b38",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s37",
+            "marks": [],
+            "text": "What does the River Open Model License allow?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3j",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3a",
+            "_type": "link",
+            "href": "https://huggingface.co/riverai-org/River-1-Base/blob/main/LICENSE",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l3d",
+            "_type": "link",
+            "href": "https://river.ai/river-1-base",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l3g",
+            "_type": "link",
+            "href": "https://huggingface.co/riverai-org/River-1-Base/blob/main/LICENSE",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s39",
+            "marks": [],
+            "text": "The LICENSE file in the repository shows an effective date of December 31, 2026 "
+          },
+          { "_type": "span", "_key": "s3b", "marks": ["l3a"], "text": "[3]" },
+          {
+            "_type": "span",
+            "_key": "s3c",
+            "marks": [],
+            "text": ". River AI's blog post says the license permits commercial use, fine-tuning, RL, distillation and redistribution "
+          },
+          { "_type": "span", "_key": "s3e", "marks": ["l3d"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s3f",
+            "marks": [],
+            "text": ". The LICENSE text itself grants a perpetual, worldwide, royalty-free license to reproduce, modify and distribute; the word \"commercial\" appears only in the liability clause (Section 8), not in the grant "
+          },
+          { "_type": "span", "_key": "s3h", "marks": ["l3g"], "text": "[3]" },
+          { "_type": "span", "_key": "s3i", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "t3p",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "r3k",
+            "cells": ["License point", "What the LICENSE file says"]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3l",
+            "cells": [
+              "Naming (Section 10)",
+              "A model you build, train, fine-tune or improve with the Work and then release must have \"River\" in its name [[3]](https://huggingface.co/riverai-org/River-1-Base/blob/main/LICENSE)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3m",
+            "cells": [
+              "Notices (Section 4)",
+              "Pass on a copy of the license, mark changed files, keep the notices and NOTICE file contents [[3]](https://huggingface.co/riverai-org/River-1-Base/blob/main/LICENSE)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3n",
+            "cells": [
+              "Patents (Section 3)",
+              "The patent license ends if you sue claiming the Work infringes a patent [[3]](https://huggingface.co/riverai-org/River-1-Base/blob/main/LICENSE)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "r3o",
+            "cells": [
+              "Use rules (Section 11)",
+              "Bans uses such as harming people or property, illegal activity, and misleading people about the source of outputs, including your use of AI [[3]](https://huggingface.co/riverai-org/River-1-Base/blob/main/LICENSE)"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3u",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3r",
+            "_type": "link",
+            "href": "https://huggingface.co/riverai-org/River-1-Base/commits/main",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3q",
+            "marks": [],
+            "text": "The license changed on release day. The commit history shows two license updates on December 31, 2026, the last one titled \"Update license to River Open Model License Agreement\" "
+          },
+          { "_type": "span", "_key": "s3s", "marks": ["l3r"], "text": "[4]" },
+          {
+            "_type": "span",
+            "_key": "s3t",
+            "marks": [],
+            "text": ". Read the current LICENSE file before you use the weights."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3w",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3v",
+            "marks": [],
+            "text": "What the official sources don't say"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3y",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3x",
+            "marks": [],
+            "text": "The exact release time and time zone."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b43",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l40",
+            "_type": "link",
+            "href": "https://river.ai/river-1-base",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3z",
+            "marks": [],
+            "text": "Whether River AI will publish an instruction-tuned or chat version. The blog points to post-training through the River API instead "
+          },
+          { "_type": "span", "_key": "s41", "marks": ["l40"], "text": "[1]" },
+          { "_type": "span", "_key": "s42", "marks": [], "text": "." }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b45",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s44",
+            "marks": [],
+            "text": "How many GPUs, or which GPUs, you need for full serving. The card gives memory figures, not a parts list."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b47",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s46",
+            "marks": [],
+            "text": "Which datasets make up the 15.42T training tokens."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b49",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s48",
+            "marks": [],
+            "text": "Whether the ~$7.5M all-in cost includes post-training."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4b",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4a",
+            "marks": [],
+            "text": "Any benchmark run by someone other than River AI."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4d",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4c",
+            "marks": [],
+            "text": "Commercial use in the LICENSE grant. Only the blog post says commercial use is allowed."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b4f",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4e",
+            "marks": [],
+            "text": "A license version number."
+          }
+        ],
+        "listItem": "bullet",
+        "level": 1
+      }
+    ],
+    "changes": [
+      {
+        "_type": "block",
+        "_key": "b4h",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s4g", "marks": [], "text": "Before" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4p",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4j",
+            "_type": "link",
+            "href": "https://huggingface.co/riverai-org/River-1-Base/commits/main",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l4m",
+            "_type": "link",
+            "href": "https://river.ai/river-1-base",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4i",
+            "marks": [],
+            "text": "The River-1 Base repository on Hugging Face shows no commits before December 31, 2026 "
+          },
+          { "_type": "span", "_key": "s4k", "marks": ["l4j"], "text": "[4]" },
+          {
+            "_type": "span",
+            "_key": "s4l",
+            "marks": [],
+            "text": ". River AI's blog compares River-1 Base with an earlier River-0-Base trained on 6.5T tokens "
+          },
+          { "_type": "span", "_key": "s4n", "marks": ["l4m"], "text": "[1]" },
+          { "_type": "span", "_key": "s4o", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b4r",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          { "_type": "span", "_key": "s4q", "marks": [], "text": "Now" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b52",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l4t",
+            "_type": "link",
+            "href": "https://huggingface.co/riverai-org/River-1-Base",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l4w",
+            "_type": "link",
+            "href": "https://huggingface.co/riverai-org/River-1-Base/blob/main/LICENSE",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l4z",
+            "_type": "link",
+            "href": "https://huggingface.co/riverai-org/River-1-Base",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s4s",
+            "marks": [],
+            "text": "River-1 Base weights are on Hugging Face under the River Open Model License Agreement "
+          },
+          { "_type": "span", "_key": "s4u", "marks": ["l4t"], "text": "[2]" },
+          { "_type": "span", "_key": "s4v", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s4x", "marks": ["l4w"], "text": "[3]" },
+          {
+            "_type": "span",
+            "_key": "s4y",
+            "marks": [],
+            "text": ". The model has about 2.66T total parameters, about 52.8B active per token, and a 1M-token context, and it is not tuned for chat "
+          },
+          { "_type": "span", "_key": "s50", "marks": ["l4z"], "text": "[2]" },
+          { "_type": "span", "_key": "s51", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b54",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s53",
+            "marks": [],
+            "text": "What it means — DECHIVE's read"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b56",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s55",
+            "marks": [],
+            "text": "River-1 Base is a starting point, not a finished assistant. Most people who want to chat with it will need a tuned version, and no official one is listed."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b58",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s57",
+            "marks": [],
+            "text": "The size is a barrier. The card's serving notes split the weights between CPU memory and GPU memory across EP16, which points to multi-GPU setups. So River-1 Base looks aimed at labs and companies with GPU clusters. That is DECHIVE's reading; River AI does not say who the audience is."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5a",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s59",
+            "marks": [],
+            "text": "The naming rule matters for anyone who fine-tunes and shares. A released model built from River-1 Base must carry \"River\" in its name, under Section 10 of the LICENSE file."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5c",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5b",
+            "marks": [],
+            "text": "Treat the speed and score claims as River AI's own. The blog marks its evaluations as self-reported."
+          }
+        ]
+      }
+    ],
+    "possibilities": [
+      {
+        "_type": "block",
+        "_key": "b5e",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5d",
+            "marks": [],
+            "text": "Use case A — Researchers who study base models"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5g",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5f",
+            "marks": [],
+            "text": "Who it's for: people who compare pretrained models on completion tasks or long context."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5l",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5i",
+            "_type": "link",
+            "href": "https://huggingface.co/riverai-org/River-1-Base",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5h",
+            "marks": [],
+            "text": "How to start: read the model card "
+          },
+          { "_type": "span", "_key": "s5j", "marks": ["l5i"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "s5k",
+            "marks": [],
+            "text": " and use raw document or code completion prompts, as it recommends."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5n",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5m",
+            "marks": [],
+            "text": "Watch out: chat-style prompts are not what the card recommends. Compare against River AI's numbers only if you use the same setup."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5p",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5o",
+            "marks": [],
+            "text": "Use case B — Teams that plan to fine-tune and release a model"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5r",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5q",
+            "marks": [],
+            "text": "Who it's for: companies or groups that want their own tuned model built on open weights."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b5z",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l5t",
+            "_type": "link",
+            "href": "https://huggingface.co/riverai-org/River-1-Base/blob/main/LICENSE",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l5w",
+            "_type": "link",
+            "href": "https://river.ai/river-1-base",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s5s",
+            "marks": [],
+            "text": "How to start: read the LICENSE file "
+          },
+          { "_type": "span", "_key": "s5u", "marks": ["l5t"], "text": "[3]" },
+          {
+            "_type": "span",
+            "_key": "s5v",
+            "marks": [],
+            "text": ", especially Sections 4, 10 and 11. River AI also offers post-training through its API "
+          },
+          { "_type": "span", "_key": "s5x", "marks": ["l5w"], "text": "[1]" },
+          { "_type": "span", "_key": "s5y", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b61",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s60",
+            "marks": [],
+            "text": "Watch out: a released model must have \"River\" in its name. The license changed twice on release day, so check the current version."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b63",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s62",
+            "marks": [],
+            "text": "Use case C — Infrastructure teams sizing hardware"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b65",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s64",
+            "marks": [],
+            "text": "Who it's for: people who plan storage and GPU memory for large models."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6a",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l67",
+            "_type": "link",
+            "href": "https://huggingface.co/riverai-org/River-1-Base",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s66",
+            "marks": [],
+            "text": "How to start: use the card's serving notes: 437.1 GiB of Engram tables in CPU memory and about 1.71 TiB of packed weights in GPU memory "
+          },
+          { "_type": "span", "_key": "s68", "marks": ["l67"], "text": "[2]" },
+          { "_type": "span", "_key": "s69", "marks": [], "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6c",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6b",
+            "marks": [],
+            "text": "Watch out: the download is 4,957.64 GiB (5.32 TB) in BF16. The card does not name a GPU count for full serving."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6e",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6d",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b6j",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6g",
+            "_type": "link",
+            "href": "https://river.ai/river-1-base",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6f",
+            "marks": [],
+            "text": "River AI, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s6h",
+            "marks": ["l6g"],
+            "text": "Introducing River-1-Base: Open-Weight Pretraining Beyond Frontier Efficiency"
+          },
+          {
+            "_type": "span",
+            "_key": "s6i",
+            "marks": [],
+            "text": ",\" December 31, 2026 — date, The River AI Team, team of 4, about 60 days, 2,304 NVIDIA GB300 GPUs, about 1.38M GB300 GPU-hours and about $7.5M all-in at an example $5.45/hour, context steps (14.05T at 16K, 1.19T at 262K, 178B at 1M), self-reported evaluations, trails DeepSeek-V4-Pro-Base on SimpleQA and TriviaQA, River-0-Base (6.5T tokens), license permits commercial use, fine-tuning, RL, distillation and redistribution, post-training through River API, River Cloud and River Cluster."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b6s",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6l",
+            "_type": "link",
+            "href": "https://huggingface.co/riverai-org/River-1-Base",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6k",
+            "marks": [],
+            "text": "River AI, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s6m",
+            "marks": ["l6l"],
+            "text": "River-1 Base"
+          },
+          {
+            "_type": "span",
+            "_key": "s6n",
+            "marks": [],
+            "text": ",\" Hugging Face model card — about 2.66T total and 52.8B active non-embedding matmul parameters per token, 50.4× sparsity, 2.7T page metadata, 62 layers, 1,536 routed experts (top-16) plus 2 shared, 1,048,576-token context, 15.42T tokens, base checkpoint not instruction-tuned or chat, raw completion prompts, 254 shards, 4,957.64 GiB (5.32 TB) in BF16 with some FP32 parts, River Open Model License Agreement, Engram tables 437.1 GiB on CPU, about 1.71 TiB packed in GPU memory across EP16, "
+          },
+          {
+            "_type": "span",
+            "_key": "s6o",
+            "marks": ["code"],
+            "text": "device_map=\"auto\""
+          },
+          { "_type": "span", "_key": "s6p", "marks": [], "text": " note, " },
+          {
+            "_type": "span",
+            "_key": "s6q",
+            "marks": ["code"],
+            "text": "trust_remote_code=True"
+          },
+          {
+            "_type": "span",
+            "_key": "s6r",
+            "marks": [],
+            "text": ", no release date shown."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b6x",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6u",
+            "_type": "link",
+            "href": "https://huggingface.co/riverai-org/River-1-Base/blob/main/LICENSE",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6t",
+            "marks": [],
+            "text": "River AI, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s6v",
+            "marks": ["l6u"],
+            "text": "LICENSE"
+          },
+          {
+            "_type": "span",
+            "_key": "s6w",
+            "marks": [],
+            "text": "\" (River Open Model License Agreement), Hugging Face repository — effective date December 31, 2026, perpetual worldwide royalty-free license, \"commercial\" only in Section 8, Sections 3, 4, 10 and 11."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b72",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l6z",
+            "_type": "link",
+            "href": "https://huggingface.co/riverai-org/River-1-Base/commits/main",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s6y",
+            "marks": [],
+            "text": "Hugging Face, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s70",
+            "marks": ["l6z"],
+            "text": "River-1-Base commit history"
+          },
+          {
+            "_type": "span",
+            "_key": "s71",
+            "marks": [],
+            "text": "\" — \"Initial release of River-1-Base\" and two license updates, all dated December 31, 2026."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      }
+    ],
+    "officialLink": "https://river.ai/river-1-base",
+    "officialLinkLabel": "River AI — Introducing River-1-Base"
+  },
+  {
     "_id": "ai-update-amodei-anthropic-security-top-priority-compute-milestones",
     "title": "Anthropic makes security top priority; backs compute-linked laws",
     "summary": "On December 30, 2026, CEO Dario Amodei said Anthropic will make security its top priority in the new year, even if model development slows. He also said Anthropic broadly supports laws tying AI R&D compute to security milestones; no bill was named.",
