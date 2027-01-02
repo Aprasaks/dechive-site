@@ -1,5 +1,901 @@
 [
   {
+    "_id": "knowledge-what-is-mcp",
+    "title": "What is MCP (Model Context Protocol) — and how does it connect AI agents to tools and data?",
+    "summary": "MCP gives AI apps a standard way to find tools and request data. See what a server URL unlocks and what to check before sharing a query.",
+    "slug": "what-is-mcp",
+    "publishedAt": "2027-01-02T00:01:54+09:00",
+    "updatedAt": "2027-01-02T00:01:54+09:00",
+    "category": "Using AI",
+    "categorySlug": "using-ai",
+    "layer": "topics",
+    "tags": ["agents", "connectors", "human-in-the-loop"],
+    "keywords": [
+      "what is MCP",
+      "Model Context Protocol",
+      "MCP server URL",
+      "how AI agents use tools",
+      "MCP client vs server",
+      "MCP permissions",
+      "Banyan MCP server"
+    ],
+    "thumbnail": {
+      "_type": "image",
+      "alt": "A braided cable plugs into a brass adapter beside a wooden card catalog.",
+      "caption": "Like an adapter with matching sockets, MCP gives an app a common way to connect to different tools. · DECHIVE",
+      "asset": {
+        "_id": "44466f452c144a7fa6bbb2d179fd6af77d07c9ee-1672x941",
+        "url": "/media/44466f452c144a7fa6bbb2d179fd6af77d07c9ee-1672x941",
+        "metadata": {
+          "dimensions": {
+            "width": 1672,
+            "height": 941,
+            "aspectRatio": 1.7768331562167907
+          }
+        }
+      }
+    },
+    "bodyText": "The Model Context Protocol (MCP) is a standard way for AI apps to discover tools, call them and read data from servers. [1] When you add a remote server’s URL, you tell the app where to ask for help. What can the agent do there, and what information will it send? [3]\n\nConsider a question from a December 30, 2026 post on Hugging Face. Did Apple spend more on research and development than Spain did in 2023? In the example, an agent used a service called Banyan to find the right financial and economic data. Anyone with a compatible MCP client could search the hosted catalog without an API key. The agent still had to go to the original publishers for the figures. [2]\n\nWhat’s the difference between an MCP client and a server?\n\nThe AI app you use is the host. The host creates a client for each server it connects to. The client handles the conversation with that server. A server is a program that tells the client what it offers and responds to requests. Some servers run on your computer. Others accept requests over the web. [1]\n\nWhat comes back depends on what you ask for. MCP gives servers several ways to help with the same task. Take the travel planning example in the MCP documentation. [4]\n\nA calendar makes the distinction easy to see. Reading your schedule through a resource leaves it intact. Adding a trip requires a tool that can change the calendar. Even a tool that only searches for flights needs information about where and when you want to travel. [4]\n\nWhat happens after you add a server URL?\n\nFor Banyan, the address Hugging Face gives for a remote MCP connection is https://huggingface-banyan-search.hf.space/mcp. The catalog describes public data from sources including the World Bank and the U.S. Securities and Exchange Commission (SEC). [2] The post does not give uptime or availability details. As of January 2, 2027, DECHIVE had not confirmed that the Banyan server is still online.\n\nThe app finds the tools. A client can send a request called tools/list. The server replies with tool names, descriptions and the inputs each tool accepts. The app can then show the model which tools are available. [1]\n\nThe agent asks for a search. When the model selects a tool, the client can send its name and inputs in a separate request called tools/call. [1] In the Apple and Spain example, the tool is search_datasets. Banyan returns records that explain what each variable measures, how to request it and what to watch out for. [2]\n\nThe agent follows the records to the source. Apple reports an expense in dollars. The World Bank indicator for Spain gives research spending as a share of gross domestic product (GDP). To compare dollars with dollars, the agent also needs Spain’s GDP in current U.S. dollars. [2]\n\nThat explains why a successful search can still leave a question unanswered. The example agent could make separate requests to the SEC and World Bank. If your agent can only search the catalog, ask it for the variable names and source links. You can check the figures at the source. [2]\n\nDoes a key-free search mean my query stays private?\n\nA remote search sends the search terms to the server. Even if the data you want is public, the words you send can reveal private information. OpenAI warns that a malicious server can try to extract sensitive details available to the model. [3]\n\nImagine asking an agent to compare a confidential research budget with Spain’s spending. In this hypothetical example, the public search only needs the country and the measure. Leave your budget out of the search terms.\n\nHow can I check what an agent is allowed to do?\n\nVerify the address. Compare the URL with the service provider’s documentation. OpenAI recommends choosing servers run by the provider itself. [3]\n\nCheck account access. A remote server may require an API key or an access token. Check which account you’re connecting and whether the task needs permission to make changes. [1] [4]\n\nLimit the tools. For a calendar lookup, leave event creation disabled if your app allows it. [4] In OpenAI’s Responses API, developers can use allowed_tools to import only the tools they choose from a server. [3]\n\nReview the actual request. Check the destination and the inputs before approving a call. OpenAI’s Responses API asks for approval by default before sharing data with a remote MCP server. Developers can change that setting. [3]\n\nRead results with care. A malicious server may include hidden instructions that try to steer the model. That’s called prompt injection. Reject unexpected requests to share data and verify unfamiliar links before following them. [3]\n\nBefore approving a tool call, check what the agent can do and what data it will send to the server. [3]\n\nSources checked\n\nModel Context Protocol, \"Architecture overview\" — host and client roles, remote connections and tool calls.\n\nHugging Face, \"Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World’s Open Data\" — Banyan’s endpoint, key-free search and the Apple and Spain comparison.\n\nOpenAI, \"MCP servers\" — tool filters, approvals and prompt injection risks.\n\nModel Context Protocol, \"Understanding MCP servers\" — resources, tools and prompts in a travel workflow. What the server offers Who uses it? Travel example Resource The app reads information and decides what to show the model. Check which dates are free on a calendar. [[4]](https://modelcontextprotocol.io/docs/learn/server-concepts) Tool The model can request an action that the server runs. Search for flights or add a calendar event. [[4]](https://modelcontextprotocol.io/docs/learn/server-concepts) Prompt You choose a prepared set of instructions. Start planning a vacation with a trip template. [[4]](https://modelcontextprotocol.io/docs/learn/server-concepts)",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "b7",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2",
+            "_type": "link",
+            "href": "https://modelcontextprotocol.io/docs/learn/architecture",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l5",
+            "_type": "link",
+            "href": "https://developers.openai.com/api/docs/guides/tools-connectors-mcp/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s0",
+            "marks": ["strong"],
+            "text": "The Model Context Protocol (MCP) is a standard way for AI apps to discover tools, call them and read data from servers."
+          },
+          { "_type": "span", "_key": "s1", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s3", "marks": ["l2"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s4",
+            "marks": [],
+            "text": " When you add a remote server’s URL, you tell the app where to ask for help. What can the agent do there, and what information will it send? "
+          },
+          { "_type": "span", "_key": "s6", "marks": ["l5"], "text": "[3]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bb",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l9",
+            "_type": "link",
+            "href": "https://huggingface.co/blog/agentic-resource-discovery",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s8",
+            "marks": [],
+            "text": "Consider a question from a December 30, 2026 post on Hugging Face. Did Apple spend more on research and development than Spain did in 2023? In the example, an agent used a service called Banyan to find the right financial and economic data. Anyone with a compatible MCP client could search the hosted catalog without an API key. The agent still had to go to the original publishers for the figures. "
+          },
+          { "_type": "span", "_key": "sa", "marks": ["l9"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bd",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sc",
+            "marks": [],
+            "text": "What’s the difference between an MCP client and a server?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "bn",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "ll",
+            "_type": "link",
+            "href": "https://modelcontextprotocol.io/docs/learn/architecture",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "se",
+            "marks": [],
+            "text": "The AI app you use is the "
+          },
+          {
+            "_type": "span",
+            "_key": "sf",
+            "marks": ["strong"],
+            "text": "host"
+          },
+          {
+            "_type": "span",
+            "_key": "sg",
+            "marks": [],
+            "text": ". The host creates a "
+          },
+          {
+            "_type": "span",
+            "_key": "sh",
+            "marks": ["strong"],
+            "text": "client"
+          },
+          {
+            "_type": "span",
+            "_key": "si",
+            "marks": [],
+            "text": " for each server it connects to. The client handles the conversation with that server. A "
+          },
+          {
+            "_type": "span",
+            "_key": "sj",
+            "marks": ["strong"],
+            "text": "server"
+          },
+          {
+            "_type": "span",
+            "_key": "sk",
+            "marks": [],
+            "text": " is a program that tells the client what it offers and responds to requests. Some servers run on your computer. Others accept requests over the web. "
+          },
+          { "_type": "span", "_key": "sm", "marks": ["ll"], "text": "[1]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "br",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "lp",
+            "_type": "link",
+            "href": "https://modelcontextprotocol.io/docs/learn/server-concepts",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "so",
+            "marks": [],
+            "text": "What comes back depends on what you ask for. MCP gives servers several ways to help with the same task. Take the travel planning example in the MCP documentation. "
+          },
+          { "_type": "span", "_key": "sq", "marks": ["lp"], "text": "[4]" }
+        ]
+      },
+      {
+        "_type": "table",
+        "_key": "tw",
+        "rows": [
+          {
+            "_type": "tableRow",
+            "_key": "rs",
+            "cells": [
+              "What the server offers",
+              "Who uses it?",
+              "Travel example"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rt",
+            "cells": [
+              "Resource",
+              "The app reads information and decides what to show the model.",
+              "Check which dates are free on a calendar. [[4]](https://modelcontextprotocol.io/docs/learn/server-concepts)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "ru",
+            "cells": [
+              "Tool",
+              "The model can request an action that the server runs.",
+              "Search for flights or add a calendar event. [[4]](https://modelcontextprotocol.io/docs/learn/server-concepts)"
+            ]
+          },
+          {
+            "_type": "tableRow",
+            "_key": "rv",
+            "cells": [
+              "Prompt",
+              "You choose a prepared set of instructions.",
+              "Start planning a vacation with a trip template. [[4]](https://modelcontextprotocol.io/docs/learn/server-concepts)"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b10",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "ly",
+            "_type": "link",
+            "href": "https://modelcontextprotocol.io/docs/learn/server-concepts",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "sx",
+            "marks": [],
+            "text": "A calendar makes the distinction easy to see. Reading your schedule through a resource leaves it intact. Adding a trip requires a tool that can change the calendar. Even a tool that only searches for flights needs information about where and when you want to travel. "
+          },
+          { "_type": "span", "_key": "sz", "marks": ["ly"], "text": "[4]" }
+        ]
+      },
+      {
+        "_type": "bodyImage",
+        "_key": "i11",
+        "alt": "Banyan search explains what a variable means and how to request it. The publisher’s API returns the values the agent requested.",
+        "caption": "Banyan helps the agent find the variable, and the publisher supplies the numbers. · DECHIVE",
+        "asset": {
+          "_id": "f30eca16210347c63c09e1b4382301d68dc40a5b-1672x941",
+          "url": "/media/f30eca16210347c63c09e1b4382301d68dc40a5b-1672x941",
+          "metadata": {
+            "dimensions": {
+              "width": 1672,
+              "height": 941,
+              "aspectRatio": 1.7768331562167907
+            }
+          }
+        }
+      },
+      {
+        "_type": "block",
+        "_key": "b13",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s12",
+            "marks": [],
+            "text": "What happens after you add a server URL?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1a",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l17",
+            "_type": "link",
+            "href": "https://huggingface.co/blog/agentic-resource-discovery",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s14",
+            "marks": [],
+            "text": "For Banyan, the address Hugging Face gives for a remote MCP connection is "
+          },
+          {
+            "_type": "span",
+            "_key": "s15",
+            "marks": ["code"],
+            "text": "https://huggingface-banyan-search.hf.space/mcp"
+          },
+          {
+            "_type": "span",
+            "_key": "s16",
+            "marks": [],
+            "text": ". The catalog describes public data from sources including the World Bank and the U.S. Securities and Exchange Commission (SEC). "
+          },
+          { "_type": "span", "_key": "s18", "marks": ["l17"], "text": "[2]" },
+          {
+            "_type": "span",
+            "_key": "s19",
+            "marks": [],
+            "text": " The post does not give uptime or availability details. As of January 2, 2027, DECHIVE had not confirmed that the Banyan server is still online."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1h",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1f",
+            "_type": "link",
+            "href": "https://modelcontextprotocol.io/docs/learn/architecture",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1b",
+            "marks": ["strong"],
+            "text": "The app finds the tools."
+          },
+          {
+            "_type": "span",
+            "_key": "s1c",
+            "marks": [],
+            "text": " A client can send a request called "
+          },
+          {
+            "_type": "span",
+            "_key": "s1d",
+            "marks": ["code"],
+            "text": "tools/list"
+          },
+          {
+            "_type": "span",
+            "_key": "s1e",
+            "marks": [],
+            "text": ". The server replies with tool names, descriptions and the inputs each tool accepts. The app can then show the model which tools are available. "
+          },
+          { "_type": "span", "_key": "s1g", "marks": ["l1f"], "text": "[1]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1t",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1m",
+            "_type": "link",
+            "href": "https://modelcontextprotocol.io/docs/learn/architecture",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l1r",
+            "_type": "link",
+            "href": "https://huggingface.co/blog/agentic-resource-discovery",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1i",
+            "marks": ["strong"],
+            "text": "The agent asks for a search."
+          },
+          {
+            "_type": "span",
+            "_key": "s1j",
+            "marks": [],
+            "text": " When the model selects a tool, the client can send its name and inputs in a separate request called "
+          },
+          {
+            "_type": "span",
+            "_key": "s1k",
+            "marks": ["code"],
+            "text": "tools/call"
+          },
+          { "_type": "span", "_key": "s1l", "marks": [], "text": ". " },
+          { "_type": "span", "_key": "s1n", "marks": ["l1m"], "text": "[1]" },
+          {
+            "_type": "span",
+            "_key": "s1o",
+            "marks": [],
+            "text": " In the Apple and Spain example, the tool is "
+          },
+          {
+            "_type": "span",
+            "_key": "s1p",
+            "marks": ["code"],
+            "text": "search_datasets"
+          },
+          {
+            "_type": "span",
+            "_key": "s1q",
+            "marks": [],
+            "text": ". Banyan returns records that explain what each variable measures, how to request it and what to watch out for. "
+          },
+          { "_type": "span", "_key": "s1s", "marks": ["l1r"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b1y",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l1w",
+            "_type": "link",
+            "href": "https://huggingface.co/blog/agentic-resource-discovery",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1u",
+            "marks": ["strong"],
+            "text": "The agent follows the records to the source."
+          },
+          {
+            "_type": "span",
+            "_key": "s1v",
+            "marks": [],
+            "text": " Apple reports an expense in dollars. The World Bank indicator for Spain gives research spending as a share of gross domestic product (GDP). To compare dollars with dollars, the agent also needs Spain’s GDP in current U.S. dollars. "
+          },
+          { "_type": "span", "_key": "s1x", "marks": ["l1w"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b22",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l20",
+            "_type": "link",
+            "href": "https://huggingface.co/blog/agentic-resource-discovery",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s1z",
+            "marks": [],
+            "text": "That explains why a successful search can still leave a question unanswered. The example agent could make separate requests to the SEC and World Bank. If your agent can only search the catalog, ask it for the variable names and source links. You can check the figures at the source. "
+          },
+          { "_type": "span", "_key": "s21", "marks": ["l20"], "text": "[2]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b24",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s23",
+            "marks": [],
+            "text": "Does a key-free search mean my query stays private?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b28",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l26",
+            "_type": "link",
+            "href": "https://developers.openai.com/api/docs/guides/tools-connectors-mcp/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s25",
+            "marks": [],
+            "text": "A remote search sends the search terms to the server. Even if the data you want is public, the words you send can reveal private information. OpenAI warns that a malicious server can try to extract sensitive details available to the model. "
+          },
+          { "_type": "span", "_key": "s27", "marks": ["l26"], "text": "[3]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2a",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s29",
+            "marks": [],
+            "text": "Imagine asking an agent to compare a confidential research budget with Spain’s spending. In this hypothetical example, the public search only needs the country and the measure. Leave your budget out of the search terms."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2c",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2b",
+            "marks": [],
+            "text": "How can I check what an agent is allowed to do?"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2h",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2f",
+            "_type": "link",
+            "href": "https://developers.openai.com/api/docs/guides/tools-connectors-mcp/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2d",
+            "marks": ["strong"],
+            "text": "Verify the address."
+          },
+          {
+            "_type": "span",
+            "_key": "s2e",
+            "marks": [],
+            "text": " Compare the URL with the service provider’s documentation. OpenAI recommends choosing servers run by the provider itself. "
+          },
+          { "_type": "span", "_key": "s2g", "marks": ["l2f"], "text": "[3]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2p",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2k",
+            "_type": "link",
+            "href": "https://modelcontextprotocol.io/docs/learn/architecture",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l2n",
+            "_type": "link",
+            "href": "https://modelcontextprotocol.io/docs/learn/server-concepts",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2i",
+            "marks": ["strong"],
+            "text": "Check account access."
+          },
+          {
+            "_type": "span",
+            "_key": "s2j",
+            "marks": [],
+            "text": " A remote server may require an API key or an access token. Check which account you’re connecting and whether the task needs permission to make changes. "
+          },
+          { "_type": "span", "_key": "s2l", "marks": ["l2k"], "text": "[1]" },
+          { "_type": "span", "_key": "s2m", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s2o", "marks": ["l2n"], "text": "[4]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b2z",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l2s",
+            "_type": "link",
+            "href": "https://modelcontextprotocol.io/docs/learn/server-concepts",
+            "openInNewTab": true
+          },
+          {
+            "_key": "l2x",
+            "_type": "link",
+            "href": "https://developers.openai.com/api/docs/guides/tools-connectors-mcp/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s2q",
+            "marks": ["strong"],
+            "text": "Limit the tools."
+          },
+          {
+            "_type": "span",
+            "_key": "s2r",
+            "marks": [],
+            "text": " For a calendar lookup, leave event creation disabled if your app allows it. "
+          },
+          { "_type": "span", "_key": "s2t", "marks": ["l2s"], "text": "[4]" },
+          {
+            "_type": "span",
+            "_key": "s2u",
+            "marks": [],
+            "text": " In OpenAI’s Responses API, developers can use "
+          },
+          {
+            "_type": "span",
+            "_key": "s2v",
+            "marks": ["code"],
+            "text": "allowed_tools"
+          },
+          {
+            "_type": "span",
+            "_key": "s2w",
+            "marks": [],
+            "text": " to import only the tools they choose from a server. "
+          },
+          { "_type": "span", "_key": "s2y", "marks": ["l2x"], "text": "[3]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b34",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l32",
+            "_type": "link",
+            "href": "https://developers.openai.com/api/docs/guides/tools-connectors-mcp/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s30",
+            "marks": ["strong"],
+            "text": "Review the actual request."
+          },
+          {
+            "_type": "span",
+            "_key": "s31",
+            "marks": [],
+            "text": " Check the destination and the inputs before approving a call. OpenAI’s Responses API asks for approval by default before sharing data with a remote MCP server. Developers can change that setting. "
+          },
+          { "_type": "span", "_key": "s33", "marks": ["l32"], "text": "[3]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b39",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l37",
+            "_type": "link",
+            "href": "https://developers.openai.com/api/docs/guides/tools-connectors-mcp/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s35",
+            "marks": ["strong"],
+            "text": "Read results with care."
+          },
+          {
+            "_type": "span",
+            "_key": "s36",
+            "marks": [],
+            "text": " A malicious server may include hidden instructions that try to steer the model. That’s called prompt injection. Reject unexpected requests to share data and verify unfamiliar links before following them. "
+          },
+          { "_type": "span", "_key": "s38", "marks": ["l37"], "text": "[3]" }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3e",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3c",
+            "_type": "link",
+            "href": "https://developers.openai.com/api/docs/guides/tools-connectors-mcp/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3a",
+            "marks": ["strong"],
+            "text": "Before approving a tool call, check what the agent can do and what data it will send to the server."
+          },
+          { "_type": "span", "_key": "s3b", "marks": [], "text": " " },
+          { "_type": "span", "_key": "s3d", "marks": ["l3c"], "text": "[3]" }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3g",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3f",
+            "marks": [],
+            "text": "Sources checked"
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b3l",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3i",
+            "_type": "link",
+            "href": "https://modelcontextprotocol.io/docs/learn/architecture",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3h",
+            "marks": [],
+            "text": "Model Context Protocol, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s3j",
+            "marks": ["l3i"],
+            "text": "Architecture overview"
+          },
+          {
+            "_type": "span",
+            "_key": "s3k",
+            "marks": [],
+            "text": "\" — host and client roles, remote connections and tool calls."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3q",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3n",
+            "_type": "link",
+            "href": "https://huggingface.co/blog/agentic-resource-discovery",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3m",
+            "marks": [],
+            "text": "Hugging Face, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s3o",
+            "marks": ["l3n"],
+            "text": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World’s Open Data"
+          },
+          {
+            "_type": "span",
+            "_key": "s3p",
+            "marks": [],
+            "text": "\" — Banyan’s endpoint, key-free search and the Apple and Spain comparison."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b3v",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3s",
+            "_type": "link",
+            "href": "https://developers.openai.com/api/docs/guides/tools-connectors-mcp/",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          { "_type": "span", "_key": "s3r", "marks": [], "text": "OpenAI, \"" },
+          {
+            "_type": "span",
+            "_key": "s3t",
+            "marks": ["l3s"],
+            "text": "MCP servers"
+          },
+          {
+            "_type": "span",
+            "_key": "s3u",
+            "marks": [],
+            "text": "\" — tool filters, approvals and prompt injection risks."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      },
+      {
+        "_type": "block",
+        "_key": "b40",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_key": "l3x",
+            "_type": "link",
+            "href": "https://modelcontextprotocol.io/docs/learn/server-concepts",
+            "openInNewTab": true
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "s3w",
+            "marks": [],
+            "text": "Model Context Protocol, \""
+          },
+          {
+            "_type": "span",
+            "_key": "s3y",
+            "marks": ["l3x"],
+            "text": "Understanding MCP servers"
+          },
+          {
+            "_type": "span",
+            "_key": "s3z",
+            "marks": [],
+            "text": "\" — resources, tools and prompts in a travel workflow."
+          }
+        ],
+        "listItem": "number",
+        "level": 1
+      }
+    ]
+  },
+  {
     "_id": "knowledge-what-is-deprecated-cryptography",
     "title": "What does deprecated mean in cryptography — and why are DSA and old Diffie-Hellman groups at risk?",
     "summary": "A deprecated algorithm may still be allowed if you accept the security risk. Check which settings control signatures and key exchange in OpenSSH.",
